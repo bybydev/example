@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/smittytone/HighlighterSwift",
       "state" : {
-        "revision" : "81f2ab8f65eeec0b18e1a03f1dac369a159d0368",
-        "version" : "3.0.3"
+        "revision" : "1c8db80d7f75dabebf1c24d3984aba3c50aff877",
+        "version" : "4.0.0"
       }
     },
     {

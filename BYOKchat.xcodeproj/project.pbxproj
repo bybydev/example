@@ -1432,7 +1432,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hoangbkit.byokchat;
 				PRODUCT_MODULE_NAME = BYOKmac;
-				PRODUCT_NAME = BYOKchat;
+				PRODUCT_NAME = "BYOK Chat";
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
@@ -1472,7 +1472,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hoangbkit.byokchat;
 				PRODUCT_MODULE_NAME = BYOKmac;
-				PRODUCT_NAME = BYOKchat;
+				PRODUCT_NAME = "BYOK Chat";
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
@@ -1522,7 +1522,7 @@
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BYOKmac.app/Contents/MacOS/BYOKmac";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BYOK Chat.app/Contents/MacOS/BYOK Chat";
 			};
 			name = Release;
 		};
@@ -1622,7 +1622,7 @@
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BYOKmac.app/Contents/MacOS/BYOKmac";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BYOK Chat.app/Contents/MacOS/BYOK Chat";
 			};
 			name = Debug;
 		};
@@ -1850,7 +1850,7 @@
 			repositoryURL = "https://github.com/smittytone/HighlighterSwift";
 			requirement = {
 				kind = exactVersion;
-				version = 3.0.3;
+				version = 4.0.0;
 			};
 		};
 		25E95D2DEBF4E3A70C7A4437 /* XCRemoteSwiftPackageReference "LaTeXSwiftUI" */ = {
