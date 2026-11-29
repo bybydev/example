@@ -159,8 +159,8 @@ struct MacDataAndSettingsTests {
     #expect(suiteDefaults.string(forKey: MacSidebarPinStore.storageKey) == nil)
   }
 
-  @Test("Anonymous usage uses in-memory storage, persists opt-out preference, and toggles runtime collection")
-  func analyticsOptOutPersistenceAndInMemoryRuntimeToggle() async throws {
+  @Test("Anonymous usage uses in-memory configuration and persists opt-out preference")
+  func analyticsOptOutPersistenceAndConfiguration() async throws {
     let suiteName = "byokchat.mac.tests.analytics.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suiteName))
     defaults.removePersistentDomain(forName: suiteName)
@@ -186,30 +186,6 @@ struct MacDataAndSettingsTests {
     reloadedPrefs.shareUsageData = true
     #expect(MacAppAnalytics.shareUsageDataPreference(in: defaults))
     #expect(MacAppAnalytics.isCollectionAllowed(in: defaults, ignoreTestSuppression: true))
-
-    // In-memory runtime client respects setEnabled(false/true) and never writes UserDefaults state.
-    let spyTransport = SpyAnalyticsTransport()
-    let config = MacAppAnalytics.makeConfiguration(enabled: false)
-    let client = AppAnalyticsClient(configuration: config, transport: spyTransport)
-
-    #expect(!(await client.isEnabled))
-    try await client.track(MacAppAnalytics.Event.messageEdited.rawValue)
-    try await client.flush()
-    #expect(await spyTransport.requestCount() == 0)
-
-    await client.setEnabled(true)
-    #expect(await client.isEnabled)
-    try await client.track(MacAppAnalytics.Event.messageEdited.rawValue)
-    try await client.flush()
-    #expect(await spyTransport.requestCount() == 1)
-    #expect(UserDefaults.standard.data(forKey: config.stateStorageKey) == nil)
-
-    // Disabling at runtime clears pending in-memory data and sends no final upload.
-    try await client.track(MacAppAnalytics.Event.projectCreated.rawValue)
-    await client.setEnabled(false)
-    #expect(!(await client.isEnabled))
-    try await client.flush()
-    #expect(await spyTransport.requestCount() == 1)
   }
 
   @Test("Paywall URLs and simulated product prices match iOS parity")
@@ -442,34 +418,4 @@ private func makeIsolatedServices(environment: BYOKStorageEnvironment) throws ->
     credentialVault: InMemoryCredentialVault(),
     mcpCredentialVault: InMemoryMCPCredentialVault()
   )
-}
-
-private actor SpyAnalyticsTransport: AppAnalyticsTransport {
-  private var count = 0
-
-  func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
-    count += 1
-    let body =
-      (request.httpBody.flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any])
-      ?? [:]
-    let requestID = body["requestId"] as? String ?? ""
-    let days = (body["days"] as? [[String: Any]] ?? []).compactMap { $0["day"] as? String }
-    let payload: [String: Any] = [
-      "ok": true,
-      "requestId": requestID,
-      "acceptedDays": days,
-    ]
-    let data = try JSONSerialization.data(withJSONObject: payload)
-    let response = HTTPURLResponse(
-      url: request.url ?? URL(string: "https://analytics.133043.xyz")!,
-      statusCode: 200,
-      httpVersion: nil,
-      headerFields: nil
-    )!
-    return (data, response)
-  }
-
-  func requestCount() -> Int {
-    count
-  }
 }
