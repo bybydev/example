@@ -488,11 +488,12 @@ struct MacChatSessionModelTests {
     let context = try await makeMacCoreTestContext()
     defer { context.cleanup() }
 
+    let deepSeekModelID = try #require(ProviderKind.deepSeek.seedModels.first?.id)
     let account = try await context.services.accountManager.createAccount(
       kind: .deepSeek,
       label: "Primary DeepSeek",
       credential: "ds-key",
-      defaultModelID: "deepseek-v4-flash"
+      defaultModelID: deepSeekModelID
     )
     try await context.services.providerWorkspace.mergeModels(
       ProviderKind.deepSeek.seedModels,
@@ -522,7 +523,7 @@ struct MacChatSessionModelTests {
     let healthyCloud = ChatConversation(
       providerID: account.providerID,
       accountID: account.id,
-      modelID: "deepseek-v4-flash"
+      modelID: deepSeekModelID
     )
     #expect(session.configurationIssue(for: healthyCloud) == nil)
 
@@ -538,7 +539,7 @@ struct MacChatSessionModelTests {
     let missingProvider = ChatConversation(
       providerID: "nonexistent-provider",
       accountID: account.id,
-      modelID: "deepseek-v4-flash"
+      modelID: deepSeekModelID
     )
     #expect(session.configurationIssue(for: missingProvider) == .providerMissing)
 
@@ -546,7 +547,7 @@ struct MacChatSessionModelTests {
     let missingAccount = ChatConversation(
       providerID: account.providerID,
       accountID: "deleted-account",
-      modelID: "deepseek-v4-flash"
+      modelID: deepSeekModelID
     )
     #expect(session.configurationIssue(for: missingAccount) == .accountMissing)
 
@@ -736,7 +737,7 @@ struct MacChatNavigationTests {
 
   @Test("Recent transcripts are reused and retention is bounded to three")
   func boundedRetention() async {
-    let navigation = MacChatNavigation()
+    let navigation = MacChatNavigation(limit: 3)
     var preparations = 0
     for id: ConversationID in ["a", "b", "c", "a", "d"] {
       navigation.requestedID = id

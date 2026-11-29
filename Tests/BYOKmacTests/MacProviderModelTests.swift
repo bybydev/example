@@ -12,11 +12,7 @@ struct MacProviderModelTests {
     let context = try await makeMacProviderTestContext()
     defer { context.cleanup() }
 
-    let staleModel = ProviderModel(
-      providerID: ProviderKind.deepSeek.defaultProviderID!,
-      id: "stale-model",
-      displayName: "Stale"
-    )
+    let staleModelID: ModelID = "stale-model"
     let availableModel = ProviderModel(
       providerID: ProviderKind.deepSeek.defaultProviderID!,
       id: "available-model",
@@ -26,11 +22,7 @@ struct MacProviderModelTests {
       kind: .deepSeek,
       label: "DeepSeek",
       credential: "test-key",
-      defaultModelID: staleModel.id
-    )
-    try await context.services.providerWorkspace.mergeModels(
-      [staleModel, availableModel],
-      for: account.id
+      defaultModelID: staleModelID
     )
     try await context.services.providerWorkspace.mergeModels(
       [availableModel],
@@ -42,7 +34,7 @@ struct MacProviderModelTests {
 
     #expect(model.account(account.id)?.defaultModelID == availableModel.id)
     #expect(model.preferredTarget()?.modelID == availableModel.id)
-    #expect((try await context.services.providerWorkspace.account(id: account.id)).defaultModelID == staleModel.id)
+    #expect((try await context.services.providerWorkspace.account(id: account.id)).defaultModelID == staleModelID)
   }
 
   @Test("Hiding the stored default immediately falls back to another available model")
@@ -107,7 +99,7 @@ struct MacProviderModelTests {
       credential: nil,
       chatCompletionsPath: "/chat/completions",
       modelsPath: nil,
-      authChoice: .none,
+      authChoice: ProviderAuthentication.none,
       seedModelIDs: ["local-model"],
       baseURLOverride: URL(string: "https://local.example.test/v1")
     )
@@ -142,7 +134,7 @@ struct MacProviderModelTests {
       metadata: [:],
       chatCompletionsPath: "/chat/completions",
       modelsPath: nil,
-      authChoice: .none,
+      authChoice: ProviderAuthentication.none,
       seedModelIDs: ["local-a", "local-b", "local-a"]
     )
     let accountID = try #require(createdAccountID)
@@ -172,7 +164,7 @@ struct MacProviderModelTests {
       metadata: [:],
       chatCompletionsPath: "/chat/completions",
       modelsPath: nil,
-      authChoice: .none,
+      authChoice: ProviderAuthentication.none,
       seedModelIDs: ["model-a"]
     )
     let accountID = try #require(createdID)
@@ -186,7 +178,7 @@ struct MacProviderModelTests {
       metadata: [:],
       chatCompletionsPath: "/chat/completions",
       modelsPath: nil,
-      authChoice: .none,
+      authChoice: ProviderAuthentication.none,
       seedModelIDs: ["model-a", "model-b"]
     )
 
@@ -203,7 +195,7 @@ struct MacProviderModelTests {
       metadata: [:],
       chatCompletionsPath: "/chat/completions",
       modelsPath: nil,
-      authChoice: .none,
+      authChoice: ProviderAuthentication.none,
       seedModelIDs: ["model-b"]
     )
     #expect(pruned)
@@ -270,24 +262,19 @@ struct MacProviderModelTests {
       id: "available-model",
       displayName: "Available"
     )
-    let unavailable = ProviderModel(
-      providerID: ProviderKind.deepSeek.defaultProviderID!,
-      id: "unavailable-model",
-      displayName: "Unavailable"
-    )
+    let unavailableID: ModelID = "unavailable-model"
     let account = try await context.services.accountManager.createAccount(
       kind: .deepSeek,
       label: "DeepSeek",
       credential: "test-key",
       defaultModelID: available.id
     )
-    try await context.services.providerWorkspace.mergeModels([available, unavailable], for: account.id)
     try await context.services.providerWorkspace.mergeModels([available], for: account.id)
 
     let model = MacProviderModel(services: context.services)
     try await model.load()
 
-    #expect(!(await model.setDefaultModel(unavailable.id, accountID: account.id)))
+    #expect(!(await model.setDefaultModel(unavailableID, accountID: account.id)))
     #expect((try await context.services.providerWorkspace.account(id: account.id)).defaultModelID == available.id)
   }
 
@@ -384,7 +371,7 @@ struct MacProviderModelTests {
       metadata: [:],
       chatCompletionsPath: "/chat/completions",
       modelsPath: nil,
-      authChoice: .none,
+      authChoice: ProviderAuthentication.none,
       seedModelIDs: ["local-1"]
     )
     #expect(switchedToNone)
@@ -554,7 +541,7 @@ struct MacProviderModelTests {
       credential: nil,
       chatCompletionsPath: "/chat/completions",
       modelsPath: nil,
-      authChoice: .none,
+      authChoice: ProviderAuthentication.none,
       seedModelIDs: ["local-only"],
       baseURLOverride: URL(string: "https://nodiscovery.example.test/v1")
     )

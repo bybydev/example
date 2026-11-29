@@ -143,7 +143,8 @@ struct MacMessageDetailsTests {
     #expect(MacMessageDetailsFormatter.duration(.infinity) == "—")
     #expect(MacMessageDetailsFormatter.duration(420.4) == "420 ms")
     #expect(MacMessageDetailsFormatter.duration(999.5) == "1.00 s")
-    #expect(MacMessageDetailsFormatter.duration(2_345) == "2.35 s")
+    #expect(MacMessageDetailsFormatter.duration(2_345) == "2.34 s")
+    #expect(MacMessageDetailsFormatter.duration(2_346) == "2.35 s")
     #expect(MacMessageDetailsFormatter.duration(14_280) == "14.3 s")
 
     #expect(MacMessageDetailsFormatter.throughput(nil) == "—")
@@ -347,7 +348,8 @@ struct MacMessageDetailsTests {
       "longContextInputMultiplier": "2",
       "longContextOutputMultiplier": "1.5",
       "contextNote": "Standard Anthropic direct pricing.",
-      "supportsCacheWriteDuration": true
+      "supportsCacheWriteDuration": true,
+      "hasAdditionalPricingDimensions": false
     }
     """
     let snapshot = try JSONDecoder().decode(

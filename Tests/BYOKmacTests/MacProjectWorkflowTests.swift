@@ -14,15 +14,13 @@ struct MacProjectWorkflowTests {
     defer { context.cleanup() }
 
     let providerID = try #require(ProviderKind.deepSeek.defaultProviderID)
-    let stale = ProviderModel(providerID: providerID, id: "stale-model", displayName: "Stale")
     let available = ProviderModel(providerID: providerID, id: "available-model", displayName: "Available")
     let account = try await context.services.accountManager.createAccount(
       kind: .deepSeek,
       label: "DeepSeek",
       credential: "test-key",
-      defaultModelID: stale.id
+      defaultModelID: "stale-model"
     )
-    try await context.services.providerWorkspace.mergeModels([stale, available], for: account.id)
     try await context.services.providerWorkspace.mergeModels([available], for: account.id)
 
     let providers = MacProviderModel(services: context.services)
@@ -311,14 +309,13 @@ struct MacProjectWorkflowTests {
 
     let providerID = try #require(ProviderKind.deepSeek.defaultProviderID)
     let activeModel = ProviderModel(providerID: providerID, id: "active-model", displayName: "Active")
-    let staleModel = ProviderModel(providerID: providerID, id: "stale-model", displayName: "Stale")
+    let staleModelID: ModelID = "stale-model"
     let account = try await context.services.accountManager.createAccount(
       kind: .deepSeek,
       label: "DeepSeek",
       credential: "test-key",
       defaultModelID: activeModel.id
     )
-    try await context.services.providerWorkspace.mergeModels([activeModel, staleModel], for: account.id)
     try await context.services.providerWorkspace.mergeModels([activeModel], for: account.id)
 
     let providers = MacProviderModel(services: context.services)
@@ -339,7 +336,7 @@ struct MacProjectWorkflowTests {
     #expect(healthy.cardSummary == "DeepSeek · Active")
 
     let unavailableModel = MacProjectDefaultsSummary.evaluate(
-      project: ChatProject(name: "StaleModel", accountID: account.id, modelID: staleModel.id),
+      project: ChatProject(name: "StaleModel", accountID: account.id, modelID: staleModelID),
       providers: providers
     )
     #expect(unavailableModel.hasIssue)

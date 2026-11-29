@@ -329,12 +329,12 @@ struct MacAnalyticsTests {
       accountID: account.id,
       modelID: "claude-sonnet-4-5"
     )
-    try await context.services.conversationStore.renameConversation(chat.id, title: "Architecture Review")
     let turn = try await context.services.conversationStore.beginTurn(
       conversationID: chat.id,
       userText: "Review this design",
       at: now.addingTimeInterval(-120)
     )
+    try await context.services.conversationStore.renameConversation(chat.id, title: "Architecture Review")
     let responseMetadata = ChatBilling.metadata(
       existing: ["costUSD": "0.25"],
       usage: ProviderUsage(

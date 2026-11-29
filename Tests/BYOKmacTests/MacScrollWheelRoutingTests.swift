@@ -39,8 +39,10 @@ final class MacScrollWheelRoutingTests: XCTestCase {
       observer.stopObserving()
       window.close()
     }
+    await drainMainQueue()
 
     scroll.contentView.scroll(to: NSPoint(x: 0, y: 500))
+    await drainMainQueue()
     NotificationCenter.default.post(name: NSScrollView.didLiveScrollNotification, object: scroll)
     await drainMainQueue()
 
@@ -86,10 +88,13 @@ final class MacScrollWheelRoutingTests: XCTestCase {
       observer.stopObserving()
       window.close()
     }
+    await drainMainQueue()
 
     // Move away from the bottom once.
     NotificationCenter.default.post(name: NSScrollView.willStartLiveScrollNotification, object: scroll)
+    await drainMainQueue()
     scroll.contentView.scroll(to: NSPoint(x: 0, y: 400))
+    await drainMainQueue()
     NotificationCenter.default.post(name: NSScrollView.didLiveScrollNotification, object: scroll)
     await drainMainQueue()
     let countAfterLeavingBottom = snapshots.count

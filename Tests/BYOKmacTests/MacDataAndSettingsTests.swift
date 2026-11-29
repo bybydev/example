@@ -449,13 +449,24 @@ private actor SpyAnalyticsTransport: AppAnalyticsTransport {
 
   func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
     count += 1
+    let body =
+      (request.httpBody.flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any])
+      ?? [:]
+    let requestID = body["requestId"] as? String ?? ""
+    let days = (body["days"] as? [[String: Any]] ?? []).compactMap { $0["day"] as? String }
+    let payload: [String: Any] = [
+      "ok": true,
+      "requestId": requestID,
+      "acceptedDays": days,
+    ]
+    let data = try JSONSerialization.data(withJSONObject: payload)
     let response = HTTPURLResponse(
       url: request.url ?? URL(string: "https://analytics.133043.xyz")!,
       statusCode: 200,
       httpVersion: nil,
       headerFields: nil
     )!
-    return (Data("{\"ok\":true}".utf8), response)
+    return (data, response)
   }
 
   func requestCount() -> Int {
