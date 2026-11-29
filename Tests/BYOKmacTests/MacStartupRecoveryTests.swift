@@ -49,7 +49,8 @@ struct MacStartupRecoveryTests {
     await app.start()
 
     #expect(compositions == 1)
-    #expect(app.coreServices === initialServices)
+    #expect(app.coreServices?.conversationStore === initialServices.conversationStore)
+    #expect(app.coreServices?.providerWorkspace === initialServices.providerWorkspace)
     #expect(app.providers === initialProviders)
     #expect(app.chats === initialChats)
     #expect(app.isReady)
