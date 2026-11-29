@@ -1023,7 +1023,7 @@ struct MacSidebarGroupingTests {
     let base = Date(timeIntervalSince1970: 1_700_000_000)
     let conversations = (0..<25).map { index in
       makeConversation(
-        id: String(format: "conv-%02d", index),
+        id: ConversationID(rawValue: String(format: "conv-%02d", index)),
         title: "Chat \(index)",
         updatedAt: base.addingTimeInterval(TimeInterval(index * 60))
       )

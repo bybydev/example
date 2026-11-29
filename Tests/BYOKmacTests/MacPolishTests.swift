@@ -392,8 +392,8 @@ struct MacPolishTests {
 
   @Test("Message export filenames sanitize conversation titles and fall back cleanly")
   func messageExportFilenameFormatting() {
-    let assistantMessage = ChatMessage(role: .assistant, content: "Hello", status: .completed)
-    let userMessage = ChatMessage(role: .user, content: "Hi", status: .completed)
+    let assistantMessage = ChatMessage(role: .assistant, content: "Hello", status: .complete)
+    let userMessage = ChatMessage(role: .user, content: "Hi", status: .complete)
 
     #expect(
       MacMessageExportSupport.filename(

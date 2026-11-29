@@ -562,7 +562,7 @@ struct MacAnalyticsTests {
           content: "Reply",
           createdAt: date,
           updatedAt: date,
-          status: .completed,
+          status: .complete,
           providerID: BuiltInProviders.openAIID,
           modelID: ModelID(rawValue: "gpt-4o"),
           usage: ProviderUsage(inputTokens: inputTokens, outputTokens: outputTokens)

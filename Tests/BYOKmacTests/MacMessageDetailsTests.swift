@@ -202,7 +202,7 @@ struct MacMessageDetailsTests {
     let earlierAssistant = ChatMessage(role: .assistant, content: "Earlier", status: .complete)
     let latestAssistant = ChatMessage(role: .assistant, content: "Latest", status: .complete)
     let conversation = ChatConversation(
-      providerID: BuiltInProviders.openaiID,
+      providerID: BuiltInProviders.openAIID,
       accountID: "acct-1",
       modelID: "gpt-5",
       messages: [earlierAssistant, latestAssistant],
@@ -443,7 +443,7 @@ struct MacMessageDetailsTests {
       content: "Hello",
       toolRounds: rounds,
       status: .complete,
-      providerID: BuiltInProviders.openaiID,
+      providerID: BuiltInProviders.openAIID,
       modelID: "gpt-5",
       finishReason: "stop",
       usage: ProviderUsage(inputTokens: 1_000, outputTokens: 250, cachedInputTokens: 500)

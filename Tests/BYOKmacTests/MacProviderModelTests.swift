@@ -132,7 +132,7 @@ struct MacProviderModelTests {
     let model = MacProviderModel(services: context.services)
     try await model.load()
 
-    let accountID = await model.createConnection(
+    let createdAccountID = await model.createConnection(
       kind: .openAICompatible,
       label: "Local Server",
       credential: "",
@@ -145,7 +145,7 @@ struct MacProviderModelTests {
       authChoice: .none,
       seedModelIDs: ["local-a", "local-b", "local-a"]
     )
-    let accountID = try #require(accountID)
+    let accountID = try #require(createdAccountID)
 
     let ids = Set(model.models(for: accountID).map(\.model.id))
     let expected: Set<ModelID> = ["local-a", "local-b"]
