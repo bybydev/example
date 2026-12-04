@@ -91,22 +91,87 @@ What is your default stack for new AI projects right now — Cloud APIs, self-ho
 
 ---
 
-## Short-Form Video Captions (YouTube Shorts / Reels / TikTok)
+## YouTube Shorts / Reels / TikTok Publish Metadata
 
-### Short 1 — `social-short-01-open-weight-myth.mp4`
-- **Title:** Stop Calling It "Open-Source" AI (Open-Weight Explained)
-- **Caption:** Most "open-source" AI models like Llama or DeepSeek are actually open-weight. Here is the 3-layer difference every beginner developer should know. Full visual guide on Spokio Studio: <YOUTUBE_URL>
-- **Hashtags:** `#AI #OpenWeight #LLM #Coding #Developer`
+> **YouTube Studio checklist for every Short:**
+> - **Category:** `Science & Technology` · **Language:** `English`
+> - **Related Video:** Link directly to your main `8:35` video (`Open-Weight vs Closed-Source AI Models Explained`) so viewers get a clickable pill straight to the full breakdown.
+> - **Captions:** Burned-in karaoke captions are already rendered inside each vertical MP4.
 
-### Short 2 — `social-short-02-cost-crossover.mp4`
-- **Title:** When "Free" Open-Weight AI Actually Beats Paid APIs
-- **Caption:** Downloading an open AI model is free, but GPUs are not. Here is the exact crossover point where self-hosting starts saving serious money over cloud APIs. Full breakdown: <YOUTUBE_URL>
-- **Hashtags:** `#AI #OpenAI #DeepSeek #TechExplained #Programming`
+---
 
-### Short 3 — `social-short-03-hybrid-router.mp4`
-- **Title:** The 90/10 AI Router Pattern Senior Engineers Use
-- **Caption:** Open-weight vs closed APIs is rarely all-or-nothing. Route 90% of easy, private tasks to fast open models and escalate only the hardest 10% to frontier cloud APIs. Watch the full guide: <YOUTUBE_URL>
-- **Hashtags:** `#AIEngineering #LLM #Ollama #vLLM #SoftwareEngineering`
+### Short 1 — `social-short-01-open-weight-myth.mp4` (~28s)
+- **Title (62 chars):** `Stop Calling It "Open-Source" AI (Open-Weight Explained) #Shorts`
+- **Best Thumbnail Frame (pick in YouTube mobile/Studio):** `~00:24` *(3-layer anatomy matrix fully lit with `OPEN DOWNLOAD` badge)*
+- **Description (Copy-Paste Ready):**
+```text
+Most "open-source" AI models like Llama, DeepSeek, Qwen, and Gemma are actually open-weight—not open-source.
+
+Here is the 3-layer difference (training code, training dataset, and learned weights) every beginner AI developer needs to know.
+
+Watch the full visual comparison (cost, privacy, Ollama vs OpenAI/Claude/Gemini) on Spokio Studio:
+<YOUTUBE_URL>
+
+#Shorts #AI #OpenWeight #LLM #Coding #Developer
+```
+- **Tags (Copy-Paste Comma-Separated — under 500 chars):**
+```text
+open weight vs open source ai,open source ai myth,open weight models explained,llama vs gpt,deepseek explained,beginner ai developer,llm explained,hugging face beginner,ai models explained,spokio studio,shorts
+```
+- **Pinned Comment:**
+```text
+Did you already know the difference between open-source and open-weight AI? Watch the full comparison (including cost, privacy & setup) here: <YOUTUBE_URL>
+```
+
+---
+
+### Short 2 — `social-short-02-cost-crossover.mp4` (~30s)
+- **Title (61 chars):** `When "Free" Open-Weight AI Actually Beats Paid APIs #Shorts`
+- **Best Thumbnail Frame (pick in YouTube mobile/Studio):** `~00:26` *(Cost Crossover Curve fully drawn with break-even dot & savings wedge)*
+- **Description (Copy-Paste Ready):**
+```text
+Downloading an open-weight AI model is free, but running it on GPUs is not.
+
+Here is the exact volume crossover curve showing when pay-per-token APIs (GPT, Claude, Gemini) are cheaper—and when self-hosting DeepSeek, Qwen, or Mistral starts saving serious money.
+
+Watch the full visual guide on Spokio Studio:
+<YOUTUBE_URL>
+
+#Shorts #AI #OpenAI #DeepSeek #TechExplained #Programming
+```
+- **Tags (Copy-Paste Comma-Separated — under 500 chars):**
+```text
+ai api cost vs self hosting,open weight ai cost,deepseek vs openai pricing,llm pricing explained,self host llm gpu cost,claude api pricing,beginner ai engineering,open weight vs closed source,spokio studio,shorts
+```
+- **Pinned Comment:**
+```text
+Are API token bills already hurting your side project, or are you still in the pennies-a-day prototype stage? Full cost & hardware breakdown here: <YOUTUBE_URL>
+```
+
+---
+
+### Short 3 — `social-short-03-hybrid-router.mp4` (~28s)
+- **Title (56 chars):** `The 90/10 AI Router Pattern Senior Engineers Use #Shorts`
+- **Best Thumbnail Frame (pick in YouTube mobile/Studio):** `~00:24` *(90/10 Hybrid Smart Router with both Emerald & Cyan traffic branches lit)*
+- **Description (Copy-Paste Ready):**
+```text
+Choosing between open-weight models and closed cloud APIs is rarely an all-or-nothing decision.
+
+Smart engineering teams put a hybrid router in front: 90% of fast, repetitive, or private prompts go to open-weight models (Gemma, Qwen, DeepSeek), while only the toughest 10% escalate to frontier cloud APIs (GPT, Claude, Gemini).
+
+Watch the full 4-question decision playbook on Spokio Studio:
+<YOUTUBE_URL>
+
+#Shorts #AIEngineering #LLM #Ollama #vLLM #SoftwareEngineering
+```
+- **Tags (Copy-Paste Comma-Separated — under 500 chars):**
+```text
+hybrid ai router,llm routing architecture,open weight vs closed api,ollama vllm production,reduce openai api cost,ai architecture for beginners,gemma qwen deepseek,gpt claude gemini,spokio studio,shorts
+```
+- **Pinned Comment:**
+```text
+Would you run a 90/10 hybrid setup (Ollama/vLLM + cloud frontier API), or keep everything on one side? Full decision checklist here: <YOUTUBE_URL>
+```
 
 ---
 
