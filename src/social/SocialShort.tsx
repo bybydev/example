@@ -16,7 +16,7 @@ type PortraitShortSceneProps = {
   startGlobal: number;
 };
 
-const SHORT_SCENES: Record<string, React.FC<PortraitShortSceneProps>> = {
+const SHORT_SCENES: Record<string, React.FC<PortraitShortSceneProps> | undefined> = {
   Short01OpenWeightMyth,
   Short02CostCrossover,
   Short03HybridRouter,
