@@ -128,7 +128,7 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Owner:** Both (AI + Human)
 - **Instruction:**
   - Define standout `1920×1080` diagram stills (`stills`) and `1080×1920` vertical Shorts (`shorts`) in `content/social-assets.json` (each referencing a `chapterId`, `paragraph` / `paragraphs`, hook lines, and semantic tone).
-  - Register all social stills (`<SocialStill />` as 1-frame `<Composition>` at `timeline.fps` with shifted `<Sequence>`) and vertical Shorts (`<SocialShort />` with top hook header, scaled 16:9 stage viewport, synced Whisper karaoke captions, and audio) in `src/Root.tsx` from `src/social/config.ts`.
+  - Register all social stills (`<SocialStill />` as 1-frame `<Composition>` at `timeline.fps` with shifted `<Sequence>`) and native portrait vertical Shorts (`<SocialShort />` + bespoke `1080×1920` scenes in `src/social/shorts/` that reuse only voiceover + Whisper timings, never shrinking 16:9 landscape layouts, with refined bottom captions) in `src/Root.tsx` from `src/social/config.ts`.
   - Write platform-ready launch copy in `content/social-launch.md` (X single post + mini-thread, LinkedIn post, Shorts/Reels/TikTok captions, Reddit/dev community summary, YouTube Community poll, and 72-hour rollout cadence).
   - Ensure `.github/workflows/render.yml` renders all stills (`out/social/*.png`) and vertical Shorts (`out/social/*.mp4`) and attaches them to the GitHub pre-release via the `composition` picker (`Main`, `SocialOnly`, or `Full`).
 - **Input:** Implemented chapters (`src/chapters/`), `src/generated/timeline.json`, and `content/youtube-metadata.md`.
