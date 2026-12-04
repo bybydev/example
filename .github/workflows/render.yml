@@ -4,20 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Composition ID to render (Main, SocialOnly, a chapter ID, or a Short ID)"
-        required: false
+        description: "What to render"
+        required: true
         default: "Main"
-        type: string
-      frames:
-        description: "Optional frame range for quick previews (e.g. 0-900)"
-        required: false
-        default: ""
-        type: string
-      render_social:
-        description: "Render social stills & vertical Shorts from content/social-assets.json"
-        required: false
-        default: true
-        type: boolean
+        type: choice
+        options:
+          - Main
+          - SocialOnly
+          - Full
 
 permissions:
   contents: write
@@ -73,48 +67,37 @@ jobs:
       - name: Render video
         env:
           COMPOSITION: ${{ inputs.composition || 'Main' }}
-          FRAMES: ${{ inputs.frames || '' }}
         run: |
           set -euo pipefail
           mkdir -p out
-          if [ "$COMPOSITION" = "SocialOnly" ]; then
-            echo "Skipping main video render (composition=SocialOnly)"
-          elif [ "$COMPOSITION" = "Main" ] && [ -z "$FRAMES" ]; then
+          if [ "$COMPOSITION" = "Main" ] || [ "$COMPOSITION" = "Full" ]; then
             npm run build
           else
-            slug="$(echo "$COMPOSITION" | tr '[:upper:]' '[:lower:]')"
-            if [ -n "$FRAMES" ]; then
-              npx remotion render src/index.ts "$COMPOSITION" "out/${slug}-${FRAMES}.mp4" --frames="$FRAMES"
-            else
-              npx remotion render src/index.ts "$COMPOSITION" "out/${slug}.mp4"
-            fi
+            echo "Skipping main video render (composition=${COMPOSITION})"
           fi
 
       - name: Render thumbnail
+        env:
+          COMPOSITION: ${{ inputs.composition || 'Main' }}
         run: |
           set -euo pipefail
           mkdir -p out
-          npx remotion still src/index.ts Thumbnail out/thumbnail.png
+          if [ "$COMPOSITION" = "Main" ] || [ "$COMPOSITION" = "Full" ]; then
+            npx remotion still src/index.ts Thumbnail out/thumbnail.png
+          else
+            echo "Skipping thumbnail render (composition=${COMPOSITION})"
+          fi
 
       - name: Render social launch assets
         env:
           COMPOSITION: ${{ inputs.composition || 'Main' }}
-          FRAMES: ${{ inputs.frames || '' }}
-          RENDER_SOCIAL: ${{ inputs.render_social }}
         run: |
           set -euo pipefail
-          if [ ! -f content/social-assets.json ]; then
-            echo "No content/social-assets.json found — skipping social assets"
-            exit 0
+          if [ "$COMPOSITION" = "SocialOnly" ] || [ "$COMPOSITION" = "Full" ]; then
+            node scripts/render-social.mjs
+          else
+            echo "Skipping social launch assets (composition=${COMPOSITION})"
           fi
-          if [ "$COMPOSITION" != "SocialOnly" ]; then
-            if [ "$RENDER_SOCIAL" != "true" ] || [ "$COMPOSITION" != "Main" ] || [ -n "$FRAMES" ]; then
-              echo "Skipping social launch assets for partial/disabled render"
-              exit 0
-            fi
-          fi
-
-          node scripts/render-social.mjs
 
       - name: Stage release assets
         run: |
