@@ -1,0 +1,39 @@
+1
+00:00:00,300 --> 00:00:01,167
+Welcome to this video.
+
+2
+00:00:01,767 --> 00:00:04,333
+Replace this hook paragraph with
+your real opening narration.
+
+3
+00:00:07,200 --> 00:00:08,167
+Here is the main point.
+
+4
+00:00:08,433 --> 00:00:12,733
+Split your script into one paragraph
+per blank line so each paragraph maps to
+
+5
+00:00:12,733 --> 00:00:15,467
+one voiceover clip and one
+Whisper timing sidecar.
+
+6
+00:00:17,067 --> 00:00:18,633
+If this helped, hit like,
+
+7
+00:00:18,800 --> 00:00:19,900
+subscribe to Spokio Studio,
+
+8
+00:00:20,200 --> 00:00:21,200
+and drop a comment below.
+
+9
+00:00:21,600 --> 00:00:23,433
+Thanks for watching, and
+see you in the next one.

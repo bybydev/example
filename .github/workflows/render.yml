@@ -1,0 +1,145 @@
+name: Render Remotion Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID to render (Main or a chapter composition ID)"
+        required: false
+        default: "Main"
+        type: string
+      frames:
+        description: "Optional frame range for quick previews (e.g. 0-900)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remotion-release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: remotion-build-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Resolve video slug
+        env:
+          FALLBACK_SLUG: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          raw_slug="$(node -e "const fs = require('fs'); if (!fs.existsSync('video.config.json')) process.exit(0); const cfg = JSON.parse(fs.readFileSync('video.config.json', 'utf8')); console.log(typeof cfg.slug === 'string' ? cfg.slug.trim() : '');")"
+          raw_slug="${raw_slug:-$FALLBACK_SLUG}"
+          video_slug="$(printf '%s' "$raw_slug" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^[-._]+|[-._]+$//g')"
+          if [ -z "$video_slug" ]; then
+            echo "error: could not resolve a valid video slug from video.config.json" >&2
+            exit 1
+          fi
+          echo "VIDEO_SLUG=${video_slug}" >> "$GITHUB_ENV"
+          echo "Resolved VIDEO_SLUG=${video_slug}"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci || (sleep 5 && npm ci)
+          else
+            npm install || (sleep 5 && npm install)
+          fi
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Install Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Render video
+        env:
+          COMPOSITION: ${{ inputs.composition || 'Main' }}
+          FRAMES: ${{ inputs.frames || '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [ "$COMPOSITION" = "Main" ] && [ -z "$FRAMES" ]; then
+            npm run build
+          else
+            slug="$(echo "$COMPOSITION" | tr '[:upper:]' '[:lower:]')"
+            if [ -n "$FRAMES" ]; then
+              npx remotion render src/index.ts "$COMPOSITION" "out/${slug}-${FRAMES}.mp4" --frames="$FRAMES"
+            else
+              npx remotion render src/index.ts "$COMPOSITION" "out/${slug}.mp4"
+            fi
+          fi
+
+      - name: Render thumbnail
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          npx remotion still src/index.ts Thumbnail out/thumbnail.png
+
+      - name: Stage release assets
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          if (( ${#videos[@]} == 0 )); then
+            echo "error: render produced no MP4 files in out/" >&2
+            exit 1
+          fi
+
+          mkdir -p artifacts
+          for video in "${videos[@]}"; do
+            name="$(basename "$video" .mp4)"
+            cp "$video" "artifacts/${VIDEO_SLUG}-${name}-${RELEASE_TAG}.mp4"
+          done
+
+          if [ -s out/thumbnail.png ]; then
+            cp out/thumbnail.png "artifacts/${VIDEO_SLUG}-thumbnail-${RELEASE_TAG}.png"
+          fi
+
+          if [ -s content/subtitles.srt ]; then
+            cp content/subtitles.srt "artifacts/${VIDEO_SLUG}-${RELEASE_TAG}.srt"
+          fi
+
+      - name: Verify release assets
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=(artifacts/*.mp4 artifacts/*.png artifacts/*.srt)
+          if (( ${#assets[@]} == 0 )); then
+            echo "error: no release assets staged" >&2
+            exit 1
+          fi
+
+          for asset in "${assets[@]}"; do
+            test -s "$asset"
+            bytes=$(stat -c%s "$asset")
+            if (( bytes >= 2147483648 )); then
+              echo "error: $asset exceeds GitHub's 2 GiB release asset limit" >&2
+              exit 1
+            fi
+            echo "$asset: $bytes bytes"
+          done
+
+      - name: Create pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_TAG" artifacts/* \
+            --target "$GITHUB_SHA" \
+            --title "$RELEASE_TAG" \
+            --prerelease \
+            --generate-notes
