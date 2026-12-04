@@ -1,0 +1,934 @@
+{
+  "audio": "017.to-lock-this.mp3",
+  "paragraph": 17,
+  "text": "To lock this all in, remember the trade off in one clean mental model. Closed source models give you maximum frontier intelligence and instant convenience, in exchange for ongoing API costs and external dependency. Open weight models hand you ownership, offline privacy, deep customization, and lower cost at scale, in exchange for managing hardware and setup yourself. Neither side is universally better. Once you see both options as complementary tools in the same toolkit, you can build faster today and scale smarter tomorrow.",
+  "transcript": "To lock this all in, remember the trade-off in one clean mental model. Closed-source models give you maximum frontier intelligence and instant convenience in exchange for ongoing API costs and external dependency. Open-weight models hand you ownership, offline privacy, deep customization, and lower cost at scale in exchange for managing hardware and setup yourself. Neither side is universally better. Once you see both options as complementary tools in the same toolkit, you can build faster today and scale smarter tomorrow.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.96,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "lock",
+      "start": 0.24,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.42,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 0.6,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "in,",
+      "start": 0.8,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "remember",
+      "start": 1.14,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.56,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "trade",
+      "start": 1.78,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "off",
+      "start": 1.98,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.22,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 2.36,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 2.54,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "mental",
+      "start": 2.86,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "model.",
+      "start": 3.14,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "Closed",
+      "start": 4.0,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 4.56,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 4.68,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 5.08,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 5.32,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "maximum",
+      "start": 5.46,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 5.76,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "intelligence",
+      "start": 6.12,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.66,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "instant",
+      "start": 7.04,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "convenience,",
+      "start": 7.3,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 7.7,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "exchange",
+      "start": 8.32,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 8.6,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "ongoing",
+      "start": 8.92,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 9.2,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "costs",
+      "start": 9.62,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.1,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "external",
+      "start": 10.4,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "dependency.",
+      "start": 10.68,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "Open",
+      "start": 11.7,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 12.2,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 12.4,
+      "end": 12.74,
+      "match": "exact"
+    },
+    {
+      "word": "hand",
+      "start": 12.74,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 12.98,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "ownership,",
+      "start": 13.1,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "offline",
+      "start": 13.7,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "privacy,",
+      "start": 13.96,
+      "end": 14.42,
+      "match": "exact"
+    },
+    {
+      "word": "deep",
+      "start": 14.7,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "customization,",
+      "start": 14.88,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.7,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "lower",
+      "start": 15.88,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 16.02,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 16.3,
+      "end": 16.48,
+      "match": "exact"
+    },
+    {
+      "word": "scale,",
+      "start": 16.48,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 16.7,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "exchange",
+      "start": 17.14,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 17.42,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "managing",
+      "start": 17.72,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "hardware",
+      "start": 17.98,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.36,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "setup",
+      "start": 18.66,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "yourself.",
+      "start": 18.88,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "Neither",
+      "start": 19.58,
+      "end": 20.04,
+      "match": "exact"
+    },
+    {
+      "word": "side",
+      "start": 20.04,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 20.36,
+      "end": 20.58,
+      "match": "exact"
+    },
+    {
+      "word": "universally",
+      "start": 20.58,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "better.",
+      "start": 20.84,
+      "end": 21.28,
+      "match": "exact"
+    },
+    {
+      "word": "Once",
+      "start": 21.68,
+      "end": 22.24,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 22.24,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 22.34,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 22.5,
+      "end": 22.72,
+      "match": "exact"
+    },
+    {
+      "word": "options",
+      "start": 22.72,
+      "end": 23.12,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 23.12,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "complementary",
+      "start": 23.34,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 23.62,
+      "end": 24.12,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 24.12,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.34,
+      "end": 24.36,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 24.36,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "toolkit,",
+      "start": 24.54,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 25.1,
+      "end": 25.38,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 25.38,
+      "end": 25.52,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 25.52,
+      "end": 25.68,
+      "match": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 25.68,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "today",
+      "start": 26.04,
+      "end": 26.36,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.36,
+      "end": 26.62,
+      "match": "exact"
+    },
+    {
+      "word": "scale",
+      "start": 26.62,
+      "end": 26.84,
+      "match": "exact"
+    },
+    {
+      "word": "smarter",
+      "start": 26.84,
+      "end": 27.14,
+      "match": "exact"
+    },
+    {
+      "word": "tomorrow.",
+      "start": 27.14,
+      "end": 27.46,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "lock",
+      "start": 0.24,
+      "end": 0.42
+    },
+    {
+      "word": "this",
+      "start": 0.42,
+      "end": 0.6
+    },
+    {
+      "word": "all",
+      "start": 0.6,
+      "end": 0.8
+    },
+    {
+      "word": "in,",
+      "start": 0.8,
+      "end": 1.04
+    },
+    {
+      "word": "remember",
+      "start": 1.14,
+      "end": 1.56
+    },
+    {
+      "word": "the",
+      "start": 1.56,
+      "end": 1.78
+    },
+    {
+      "word": "trade",
+      "start": 1.78,
+      "end": 1.98
+    },
+    {
+      "word": "-off",
+      "start": 1.98,
+      "end": 2.22
+    },
+    {
+      "word": "in",
+      "start": 2.22,
+      "end": 2.36
+    },
+    {
+      "word": "one",
+      "start": 2.36,
+      "end": 2.54
+    },
+    {
+      "word": "clean",
+      "start": 2.54,
+      "end": 2.86
+    },
+    {
+      "word": "mental",
+      "start": 2.86,
+      "end": 3.14
+    },
+    {
+      "word": "model.",
+      "start": 3.14,
+      "end": 3.56
+    },
+    {
+      "word": "Closed",
+      "start": 4.0,
+      "end": 4.56
+    },
+    {
+      "word": "-source",
+      "start": 4.56,
+      "end": 4.68
+    },
+    {
+      "word": "models",
+      "start": 4.68,
+      "end": 5.08
+    },
+    {
+      "word": "give",
+      "start": 5.08,
+      "end": 5.32
+    },
+    {
+      "word": "you",
+      "start": 5.32,
+      "end": 5.46
+    },
+    {
+      "word": "maximum",
+      "start": 5.46,
+      "end": 5.76
+    },
+    {
+      "word": "frontier",
+      "start": 5.76,
+      "end": 6.12
+    },
+    {
+      "word": "intelligence",
+      "start": 6.12,
+      "end": 6.66
+    },
+    {
+      "word": "and",
+      "start": 6.66,
+      "end": 7.04
+    },
+    {
+      "word": "instant",
+      "start": 7.04,
+      "end": 7.3
+    },
+    {
+      "word": "convenience",
+      "start": 7.3,
+      "end": 7.7
+    },
+    {
+      "word": "in",
+      "start": 7.7,
+      "end": 8.32
+    },
+    {
+      "word": "exchange",
+      "start": 8.32,
+      "end": 8.6
+    },
+    {
+      "word": "for",
+      "start": 8.6,
+      "end": 8.92
+    },
+    {
+      "word": "ongoing",
+      "start": 8.92,
+      "end": 9.2
+    },
+    {
+      "word": "API",
+      "start": 9.2,
+      "end": 9.62
+    },
+    {
+      "word": "costs",
+      "start": 9.62,
+      "end": 10.1
+    },
+    {
+      "word": "and",
+      "start": 10.1,
+      "end": 10.4
+    },
+    {
+      "word": "external",
+      "start": 10.4,
+      "end": 10.68
+    },
+    {
+      "word": "dependency.",
+      "start": 10.68,
+      "end": 11.08
+    },
+    {
+      "word": "Open",
+      "start": 11.7,
+      "end": 12.2
+    },
+    {
+      "word": "-weight",
+      "start": 12.2,
+      "end": 12.4
+    },
+    {
+      "word": "models",
+      "start": 12.4,
+      "end": 12.74
+    },
+    {
+      "word": "hand",
+      "start": 12.74,
+      "end": 12.98
+    },
+    {
+      "word": "you",
+      "start": 12.98,
+      "end": 13.1
+    },
+    {
+      "word": "ownership,",
+      "start": 13.1,
+      "end": 13.46
+    },
+    {
+      "word": "offline",
+      "start": 13.7,
+      "end": 13.96
+    },
+    {
+      "word": "privacy,",
+      "start": 13.96,
+      "end": 14.42
+    },
+    {
+      "word": "deep",
+      "start": 14.7,
+      "end": 14.88
+    },
+    {
+      "word": "customization,",
+      "start": 14.88,
+      "end": 15.32
+    },
+    {
+      "word": "and",
+      "start": 15.7,
+      "end": 15.88
+    },
+    {
+      "word": "lower",
+      "start": 15.88,
+      "end": 16.02
+    },
+    {
+      "word": "cost",
+      "start": 16.02,
+      "end": 16.3
+    },
+    {
+      "word": "at",
+      "start": 16.3,
+      "end": 16.48
+    },
+    {
+      "word": "scale",
+      "start": 16.48,
+      "end": 16.7
+    },
+    {
+      "word": "in",
+      "start": 16.7,
+      "end": 17.14
+    },
+    {
+      "word": "exchange",
+      "start": 17.14,
+      "end": 17.42
+    },
+    {
+      "word": "for",
+      "start": 17.42,
+      "end": 17.72
+    },
+    {
+      "word": "managing",
+      "start": 17.72,
+      "end": 17.98
+    },
+    {
+      "word": "hardware",
+      "start": 17.98,
+      "end": 18.36
+    },
+    {
+      "word": "and",
+      "start": 18.36,
+      "end": 18.66
+    },
+    {
+      "word": "setup",
+      "start": 18.66,
+      "end": 18.88
+    },
+    {
+      "word": "yourself.",
+      "start": 18.88,
+      "end": 19.14
+    },
+    {
+      "word": "Neither",
+      "start": 19.58,
+      "end": 20.04
+    },
+    {
+      "word": "side",
+      "start": 20.04,
+      "end": 20.36
+    },
+    {
+      "word": "is",
+      "start": 20.36,
+      "end": 20.58
+    },
+    {
+      "word": "universally",
+      "start": 20.58,
+      "end": 20.84
+    },
+    {
+      "word": "better.",
+      "start": 20.84,
+      "end": 21.28
+    },
+    {
+      "word": "Once",
+      "start": 21.68,
+      "end": 22.24
+    },
+    {
+      "word": "you",
+      "start": 22.24,
+      "end": 22.34
+    },
+    {
+      "word": "see",
+      "start": 22.34,
+      "end": 22.5
+    },
+    {
+      "word": "both",
+      "start": 22.5,
+      "end": 22.72
+    },
+    {
+      "word": "options",
+      "start": 22.72,
+      "end": 23.12
+    },
+    {
+      "word": "as",
+      "start": 23.12,
+      "end": 23.34
+    },
+    {
+      "word": "complementary",
+      "start": 23.34,
+      "end": 23.62
+    },
+    {
+      "word": "tools",
+      "start": 23.62,
+      "end": 24.12
+    },
+    {
+      "word": "in",
+      "start": 24.12,
+      "end": 24.34
+    },
+    {
+      "word": "the",
+      "start": 24.34,
+      "end": 24.36
+    },
+    {
+      "word": "same",
+      "start": 24.36,
+      "end": 24.54
+    },
+    {
+      "word": "toolkit,",
+      "start": 24.54,
+      "end": 24.86
+    },
+    {
+      "word": "you",
+      "start": 25.1,
+      "end": 25.38
+    },
+    {
+      "word": "can",
+      "start": 25.38,
+      "end": 25.52
+    },
+    {
+      "word": "build",
+      "start": 25.52,
+      "end": 25.68
+    },
+    {
+      "word": "faster",
+      "start": 25.68,
+      "end": 26.04
+    },
+    {
+      "word": "today",
+      "start": 26.04,
+      "end": 26.36
+    },
+    {
+      "word": "and",
+      "start": 26.36,
+      "end": 26.62
+    },
+    {
+      "word": "scale",
+      "start": 26.62,
+      "end": 26.84
+    },
+    {
+      "word": "smarter",
+      "start": 26.84,
+      "end": 27.14
+    },
+    {
+      "word": "tomorrow.",
+      "start": 27.14,
+      "end": 27.46
+    }
+  ]
+}

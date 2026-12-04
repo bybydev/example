@@ -30,23 +30,68 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The Free vs Paid Paradox",
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-the-recipe",
+      "title": "Open-Source vs Open-Weight vs Closed-Source",
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
+      "id": "03-intelligence-and-speed",
+      "title": "Intelligence, Reasoning & Speed",
+      "paragraphs": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "04-cost-and-hardware",
+      "title": "True Cost & Hardware Reality",
+      "paragraphs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-privacy-and-control",
+      "title": "Privacy, Customization & Lock-In",
+      "paragraphs": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "06-ecosystem-and-setup",
+      "title": "Developer Experience & Setup",
+      "paragraphs": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "07-decision-playbook",
+      "title": "How to Choose & The Hybrid Router",
+      "paragraphs": [
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "08-outro",
       "title": "Outro",
       "paragraphs": [
-        3
+        18
       ]
     }
   ]

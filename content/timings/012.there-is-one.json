@@ -1,0 +1,978 @@
+{
+  "audio": "012.there-is-one.mp3",
+  "paragraph": 12,
+  "text": "There is one more hidden risk beginners overlook until it hurts, vendor lock in. Closed providers regularly update behavior behind the scenes, change pricing tiers, or retire older model versions completely. A prompt that worked flawlessly in January can suddenly behave differently six months later, forcing you to scramble and rewrite your workflow. When you pin an open weight checkpoint on your own infrastructure, that exact snapshot behaves identically today, tomorrow, and three years from now. Nobody can quietly deprecate a model sitting on your own drive.",
+  "transcript": "There is one more hidden risk beginners overlook until it hurts, vendor lock-in. Closed providers regularly update behavior behind the scenes, change pricing tiers, or retire older model versions completely. A prompt that worked flawlessly in January can suddenly behave differently six months later, forcing you to scramble and rewrite your workflow. When you pin an open-weight checkpoint on your own infrastructure, that exact snapshot behaves identically today, tomorrow, and three years from now. Nobody can quietly deprecate a model sitting on your own drive.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.16,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "There",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.3,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 0.4,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 0.56,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 0.78,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "risk",
+      "start": 1.04,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "beginners",
+      "start": 1.24,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "overlook",
+      "start": 1.6,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "until",
+      "start": 1.94,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 2.34,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "hurts,",
+      "start": 2.52,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "vendor",
+      "start": 2.92,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "lock",
+      "start": 3.3,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "in.",
+      "start": 3.56,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "Closed",
+      "start": 4.18,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "providers",
+      "start": 4.7,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "regularly",
+      "start": 5.1,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "update",
+      "start": 5.48,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "behavior",
+      "start": 5.9,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "behind",
+      "start": 6.24,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.62,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "scenes,",
+      "start": 6.84,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "change",
+      "start": 7.34,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "pricing",
+      "start": 7.64,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "tiers,",
+      "start": 8.04,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 8.58,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "retire",
+      "start": 8.82,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "older",
+      "start": 9.06,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 9.46,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "versions",
+      "start": 9.72,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "completely.",
+      "start": 10.08,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 10.86,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 11.38,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.68,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "worked",
+      "start": 11.82,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "flawlessly",
+      "start": 12.04,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 12.5,
+      "end": 12.7,
+      "match": "exact"
+    },
+    {
+      "word": "January",
+      "start": 12.7,
+      "end": 13.04,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 13.04,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "suddenly",
+      "start": 13.36,
+      "end": 13.66,
+      "match": "exact"
+    },
+    {
+      "word": "behave",
+      "start": 13.66,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "differently",
+      "start": 13.96,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 14.38,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "months",
+      "start": 14.7,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "later,",
+      "start": 14.92,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "forcing",
+      "start": 15.38,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 15.78,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.92,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "scramble",
+      "start": 16.04,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.44,
+      "end": 16.58,
+      "match": "exact"
+    },
+    {
+      "word": "rewrite",
+      "start": 16.58,
+      "end": 16.78,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 16.78,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "workflow.",
+      "start": 16.98,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 17.6,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 18.12,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "pin",
+      "start": 18.24,
+      "end": 18.38,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 18.38,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 18.54,
+      "end": 18.74,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 18.74,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "checkpoint",
+      "start": 18.9,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 19.2,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 19.5,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 19.6,
+      "end": 19.8,
+      "match": "exact"
+    },
+    {
+      "word": "infrastructure,",
+      "start": 19.8,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 20.54,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 20.84,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "snapshot",
+      "start": 21.1,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "behaves",
+      "start": 21.56,
+      "end": 22.02,
+      "match": "exact"
+    },
+    {
+      "word": "identically",
+      "start": 22.02,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "today,",
+      "start": 22.64,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "tomorrow,",
+      "start": 23.14,
+      "end": 23.52,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.04,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 24.04,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "years",
+      "start": 24.18,
+      "end": 24.42,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 24.42,
+      "end": 24.58,
+      "match": "exact"
+    },
+    {
+      "word": "now.",
+      "start": 24.58,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "Nobody",
+      "start": 24.92,
+      "end": 25.42,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 25.42,
+      "end": 25.68,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 25.68,
+      "end": 25.98,
+      "match": "exact"
+    },
+    {
+      "word": "deprecate",
+      "start": 25.98,
+      "end": 26.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 26.52,
+      "end": 26.62,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 26.62,
+      "end": 26.82,
+      "match": "exact"
+    },
+    {
+      "word": "sitting",
+      "start": 26.82,
+      "end": 27.06,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 27.06,
+      "end": 27.28,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 27.28,
+      "end": 27.4,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 27.4,
+      "end": 27.58,
+      "match": "exact"
+    },
+    {
+      "word": "drive.",
+      "start": 27.58,
+      "end": 27.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "There",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "is",
+      "start": 0.3,
+      "end": 0.4
+    },
+    {
+      "word": "one",
+      "start": 0.4,
+      "end": 0.56
+    },
+    {
+      "word": "more",
+      "start": 0.56,
+      "end": 0.78
+    },
+    {
+      "word": "hidden",
+      "start": 0.78,
+      "end": 1.04
+    },
+    {
+      "word": "risk",
+      "start": 1.04,
+      "end": 1.24
+    },
+    {
+      "word": "beginners",
+      "start": 1.24,
+      "end": 1.6
+    },
+    {
+      "word": "overlook",
+      "start": 1.6,
+      "end": 1.94
+    },
+    {
+      "word": "until",
+      "start": 1.94,
+      "end": 2.34
+    },
+    {
+      "word": "it",
+      "start": 2.34,
+      "end": 2.52
+    },
+    {
+      "word": "hurts,",
+      "start": 2.52,
+      "end": 2.74
+    },
+    {
+      "word": "vendor",
+      "start": 2.92,
+      "end": 3.3
+    },
+    {
+      "word": "lock",
+      "start": 3.3,
+      "end": 3.56
+    },
+    {
+      "word": "-in.",
+      "start": 3.56,
+      "end": 3.82
+    },
+    {
+      "word": "Closed",
+      "start": 4.18,
+      "end": 4.7
+    },
+    {
+      "word": "providers",
+      "start": 4.7,
+      "end": 5.1
+    },
+    {
+      "word": "regularly",
+      "start": 5.1,
+      "end": 5.48
+    },
+    {
+      "word": "update",
+      "start": 5.48,
+      "end": 5.9
+    },
+    {
+      "word": "behavior",
+      "start": 5.9,
+      "end": 6.24
+    },
+    {
+      "word": "behind",
+      "start": 6.24,
+      "end": 6.62
+    },
+    {
+      "word": "the",
+      "start": 6.62,
+      "end": 6.84
+    },
+    {
+      "word": "scenes,",
+      "start": 6.84,
+      "end": 7.16
+    },
+    {
+      "word": "change",
+      "start": 7.34,
+      "end": 7.64
+    },
+    {
+      "word": "pricing",
+      "start": 7.64,
+      "end": 8.04
+    },
+    {
+      "word": "tiers,",
+      "start": 8.04,
+      "end": 8.32
+    },
+    {
+      "word": "or",
+      "start": 8.58,
+      "end": 8.82
+    },
+    {
+      "word": "retire",
+      "start": 8.82,
+      "end": 9.06
+    },
+    {
+      "word": "older",
+      "start": 9.06,
+      "end": 9.46
+    },
+    {
+      "word": "model",
+      "start": 9.46,
+      "end": 9.72
+    },
+    {
+      "word": "versions",
+      "start": 9.72,
+      "end": 10.08
+    },
+    {
+      "word": "completely.",
+      "start": 10.08,
+      "end": 10.44
+    },
+    {
+      "word": "A",
+      "start": 10.86,
+      "end": 11.38
+    },
+    {
+      "word": "prompt",
+      "start": 11.38,
+      "end": 11.68
+    },
+    {
+      "word": "that",
+      "start": 11.68,
+      "end": 11.82
+    },
+    {
+      "word": "worked",
+      "start": 11.82,
+      "end": 12.04
+    },
+    {
+      "word": "flawlessly",
+      "start": 12.04,
+      "end": 12.5
+    },
+    {
+      "word": "in",
+      "start": 12.5,
+      "end": 12.7
+    },
+    {
+      "word": "January",
+      "start": 12.7,
+      "end": 13.04
+    },
+    {
+      "word": "can",
+      "start": 13.04,
+      "end": 13.36
+    },
+    {
+      "word": "suddenly",
+      "start": 13.36,
+      "end": 13.66
+    },
+    {
+      "word": "behave",
+      "start": 13.66,
+      "end": 13.96
+    },
+    {
+      "word": "differently",
+      "start": 13.96,
+      "end": 14.38
+    },
+    {
+      "word": "six",
+      "start": 14.38,
+      "end": 14.7
+    },
+    {
+      "word": "months",
+      "start": 14.7,
+      "end": 14.92
+    },
+    {
+      "word": "later,",
+      "start": 14.92,
+      "end": 15.22
+    },
+    {
+      "word": "forcing",
+      "start": 15.38,
+      "end": 15.78
+    },
+    {
+      "word": "you",
+      "start": 15.78,
+      "end": 15.92
+    },
+    {
+      "word": "to",
+      "start": 15.92,
+      "end": 16.04
+    },
+    {
+      "word": "scramble",
+      "start": 16.04,
+      "end": 16.44
+    },
+    {
+      "word": "and",
+      "start": 16.44,
+      "end": 16.58
+    },
+    {
+      "word": "rewrite",
+      "start": 16.58,
+      "end": 16.78
+    },
+    {
+      "word": "your",
+      "start": 16.78,
+      "end": 16.98
+    },
+    {
+      "word": "workflow.",
+      "start": 16.98,
+      "end": 17.26
+    },
+    {
+      "word": "When",
+      "start": 17.6,
+      "end": 18.12
+    },
+    {
+      "word": "you",
+      "start": 18.12,
+      "end": 18.24
+    },
+    {
+      "word": "pin",
+      "start": 18.24,
+      "end": 18.38
+    },
+    {
+      "word": "an",
+      "start": 18.38,
+      "end": 18.54
+    },
+    {
+      "word": "open",
+      "start": 18.54,
+      "end": 18.74
+    },
+    {
+      "word": "-weight",
+      "start": 18.74,
+      "end": 18.9
+    },
+    {
+      "word": "checkpoint",
+      "start": 18.9,
+      "end": 19.2
+    },
+    {
+      "word": "on",
+      "start": 19.2,
+      "end": 19.5
+    },
+    {
+      "word": "your",
+      "start": 19.5,
+      "end": 19.6
+    },
+    {
+      "word": "own",
+      "start": 19.6,
+      "end": 19.8
+    },
+    {
+      "word": "infrastructure,",
+      "start": 19.8,
+      "end": 20.22
+    },
+    {
+      "word": "that",
+      "start": 20.54,
+      "end": 20.84
+    },
+    {
+      "word": "exact",
+      "start": 20.84,
+      "end": 21.1
+    },
+    {
+      "word": "snapshot",
+      "start": 21.1,
+      "end": 21.56
+    },
+    {
+      "word": "behaves",
+      "start": 21.56,
+      "end": 22.02
+    },
+    {
+      "word": "identically",
+      "start": 22.02,
+      "end": 22.64
+    },
+    {
+      "word": "today,",
+      "start": 22.64,
+      "end": 22.9
+    },
+    {
+      "word": "tomorrow,",
+      "start": 23.14,
+      "end": 23.52
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.04
+    },
+    {
+      "word": "three",
+      "start": 24.04,
+      "end": 24.18
+    },
+    {
+      "word": "years",
+      "start": 24.18,
+      "end": 24.42
+    },
+    {
+      "word": "from",
+      "start": 24.42,
+      "end": 24.58
+    },
+    {
+      "word": "now.",
+      "start": 24.58,
+      "end": 24.76
+    },
+    {
+      "word": "Nobody",
+      "start": 24.92,
+      "end": 25.42
+    },
+    {
+      "word": "can",
+      "start": 25.42,
+      "end": 25.68
+    },
+    {
+      "word": "quietly",
+      "start": 25.68,
+      "end": 25.98
+    },
+    {
+      "word": "deprecate",
+      "start": 25.98,
+      "end": 26.52
+    },
+    {
+      "word": "a",
+      "start": 26.52,
+      "end": 26.62
+    },
+    {
+      "word": "model",
+      "start": 26.62,
+      "end": 26.82
+    },
+    {
+      "word": "sitting",
+      "start": 26.82,
+      "end": 27.06
+    },
+    {
+      "word": "on",
+      "start": 27.06,
+      "end": 27.28
+    },
+    {
+      "word": "your",
+      "start": 27.28,
+      "end": 27.4
+    },
+    {
+      "word": "own",
+      "start": 27.4,
+      "end": 27.58
+    },
+    {
+      "word": "drive.",
+      "start": 27.58,
+      "end": 27.78
+    }
+  ]
+}

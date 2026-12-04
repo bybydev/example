@@ -1,0 +1,989 @@
+{
+  "audio": "010.beyond-price-the.mp3",
+  "paragraph": 10,
+  "text": "Beyond price, the sharpest divide between these two worlds is privacy and control. Whenever you call a closed API, your prompt leaves your machine and travels to someone else's cloud. Top providers offer strong enterprise agreements promising not to train on API data, which works well for most startups. Still, if you build software for hospitals, banks, legal teams, or air gapped internal tools, sending sensitive records outside your own network can be a dealbreaker. With open weights, every single token can stay completely offline inside your perimeter.",
+  "transcript": "Beyond price, the sharpest divide between these two worlds is privacy and control. Whenever you call a closed API, your prompt leaves your machine and travels to someone else's cloud. Top providers offer strong enterprise agreements promising not to train on API data, which works well for most startups. Still, if you build software for hospitals, banks, legal teams, or air-gapped internal tools, sending sensitive records outside your own network can be a deal-breaker. With OpenWeights, every single token can stay completely offline inside your perimeter.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.6,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Beyond",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "price,",
+      "start": 0.32,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.82,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "sharpest",
+      "start": 1.04,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "divide",
+      "start": 1.44,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "between",
+      "start": 1.58,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "these",
+      "start": 1.92,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 2.14,
+      "end": 2.3,
+      "match": "exact"
+    },
+    {
+      "word": "worlds",
+      "start": 2.3,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 2.6,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "privacy",
+      "start": 2.86,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.24,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "control.",
+      "start": 3.52,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "Whenever",
+      "start": 4.18,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 4.7,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 4.88,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.04,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 5.18,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "API,",
+      "start": 5.42,
+      "end": 5.68,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.02,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 6.38,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "leaves",
+      "start": 6.66,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.88,
+      "end": 7.08,
+      "match": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 7.08,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.34,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "travels",
+      "start": 7.64,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 7.9,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "someone",
+      "start": 8.04,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "else's",
+      "start": 8.24,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "cloud.",
+      "start": 8.6,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "Top",
+      "start": 9.4,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "providers",
+      "start": 9.7,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "offer",
+      "start": 10.04,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "strong",
+      "start": 10.42,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "enterprise",
+      "start": 10.8,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "agreements",
+      "start": 11.08,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "promising",
+      "start": 11.54,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 12.06,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.36,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "train",
+      "start": 12.48,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 12.72,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 12.96,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "data,",
+      "start": 13.18,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 13.72,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "works",
+      "start": 14.04,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 14.26,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 14.48,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 14.66,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "startups.",
+      "start": 14.84,
+      "end": 15.1,
+      "match": "exact"
+    },
+    {
+      "word": "Still,",
+      "start": 15.72,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 16.28,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 16.54,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 16.62,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 16.82,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 17.16,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "hospitals,",
+      "start": 17.38,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "banks,",
+      "start": 17.98,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "legal",
+      "start": 18.46,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "teams,",
+      "start": 18.6,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 19.16,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "air",
+      "start": 19.34,
+      "end": 19.58,
+      "match": "exact"
+    },
+    {
+      "word": "gapped",
+      "start": 19.58,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 19.82,
+      "end": 19.98,
+      "match": "exact"
+    },
+    {
+      "word": "tools,",
+      "start": 19.98,
+      "end": 20.44,
+      "match": "exact"
+    },
+    {
+      "word": "sending",
+      "start": 20.72,
+      "end": 21.12,
+      "match": "exact"
+    },
+    {
+      "word": "sensitive",
+      "start": 21.12,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "records",
+      "start": 21.48,
+      "end": 21.82,
+      "match": "exact"
+    },
+    {
+      "word": "outside",
+      "start": 21.82,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 22.14,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 22.4,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "network",
+      "start": 22.52,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 22.8,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "be",
+      "start": 23.08,
+      "end": 23.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.22,
+      "end": 23.32,
+      "match": "exact"
+    },
+    {
+      "word": "dealbreaker.",
+      "start": 23.32,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "With",
+      "start": 23.86,
+      "end": 24.28,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 24.28,
+      "end": 24.455,
+      "match": "exact"
+    },
+    {
+      "word": "weights,",
+      "start": 24.455,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 24.94,
+      "end": 25.26,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 25.26,
+      "end": 25.5,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 25.5,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 25.82,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "stay",
+      "start": 26.04,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "completely",
+      "start": 26.24,
+      "end": 26.54,
+      "match": "exact"
+    },
+    {
+      "word": "offline",
+      "start": 26.54,
+      "end": 26.98,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 26.98,
+      "end": 27.4,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 27.4,
+      "end": 27.62,
+      "match": "exact"
+    },
+    {
+      "word": "perimeter.",
+      "start": 27.62,
+      "end": 27.88,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Beyond",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "price,",
+      "start": 0.32,
+      "end": 0.58
+    },
+    {
+      "word": "the",
+      "start": 0.82,
+      "end": 1.04
+    },
+    {
+      "word": "sharpest",
+      "start": 1.04,
+      "end": 1.44
+    },
+    {
+      "word": "divide",
+      "start": 1.44,
+      "end": 1.58
+    },
+    {
+      "word": "between",
+      "start": 1.58,
+      "end": 1.92
+    },
+    {
+      "word": "these",
+      "start": 1.92,
+      "end": 2.14
+    },
+    {
+      "word": "two",
+      "start": 2.14,
+      "end": 2.3
+    },
+    {
+      "word": "worlds",
+      "start": 2.3,
+      "end": 2.6
+    },
+    {
+      "word": "is",
+      "start": 2.6,
+      "end": 2.86
+    },
+    {
+      "word": "privacy",
+      "start": 2.86,
+      "end": 3.24
+    },
+    {
+      "word": "and",
+      "start": 3.24,
+      "end": 3.52
+    },
+    {
+      "word": "control.",
+      "start": 3.52,
+      "end": 3.84
+    },
+    {
+      "word": "Whenever",
+      "start": 4.18,
+      "end": 4.7
+    },
+    {
+      "word": "you",
+      "start": 4.7,
+      "end": 4.88
+    },
+    {
+      "word": "call",
+      "start": 4.88,
+      "end": 5.04
+    },
+    {
+      "word": "a",
+      "start": 5.04,
+      "end": 5.18
+    },
+    {
+      "word": "closed",
+      "start": 5.18,
+      "end": 5.42
+    },
+    {
+      "word": "API,",
+      "start": 5.42,
+      "end": 5.68
+    },
+    {
+      "word": "your",
+      "start": 6.02,
+      "end": 6.38
+    },
+    {
+      "word": "prompt",
+      "start": 6.38,
+      "end": 6.66
+    },
+    {
+      "word": "leaves",
+      "start": 6.66,
+      "end": 6.88
+    },
+    {
+      "word": "your",
+      "start": 6.88,
+      "end": 7.08
+    },
+    {
+      "word": "machine",
+      "start": 7.08,
+      "end": 7.34
+    },
+    {
+      "word": "and",
+      "start": 7.34,
+      "end": 7.64
+    },
+    {
+      "word": "travels",
+      "start": 7.64,
+      "end": 7.9
+    },
+    {
+      "word": "to",
+      "start": 7.9,
+      "end": 8.04
+    },
+    {
+      "word": "someone",
+      "start": 8.04,
+      "end": 8.24
+    },
+    {
+      "word": "else's",
+      "start": 8.24,
+      "end": 8.6
+    },
+    {
+      "word": "cloud.",
+      "start": 8.6,
+      "end": 8.8
+    },
+    {
+      "word": "Top",
+      "start": 9.4,
+      "end": 9.7
+    },
+    {
+      "word": "providers",
+      "start": 9.7,
+      "end": 10.04
+    },
+    {
+      "word": "offer",
+      "start": 10.04,
+      "end": 10.42
+    },
+    {
+      "word": "strong",
+      "start": 10.42,
+      "end": 10.8
+    },
+    {
+      "word": "enterprise",
+      "start": 10.8,
+      "end": 11.08
+    },
+    {
+      "word": "agreements",
+      "start": 11.08,
+      "end": 11.54
+    },
+    {
+      "word": "promising",
+      "start": 11.54,
+      "end": 12.06
+    },
+    {
+      "word": "not",
+      "start": 12.06,
+      "end": 12.36
+    },
+    {
+      "word": "to",
+      "start": 12.36,
+      "end": 12.48
+    },
+    {
+      "word": "train",
+      "start": 12.48,
+      "end": 12.72
+    },
+    {
+      "word": "on",
+      "start": 12.72,
+      "end": 12.96
+    },
+    {
+      "word": "API",
+      "start": 12.96,
+      "end": 13.18
+    },
+    {
+      "word": "data,",
+      "start": 13.18,
+      "end": 13.54
+    },
+    {
+      "word": "which",
+      "start": 13.72,
+      "end": 14.04
+    },
+    {
+      "word": "works",
+      "start": 14.04,
+      "end": 14.26
+    },
+    {
+      "word": "well",
+      "start": 14.26,
+      "end": 14.48
+    },
+    {
+      "word": "for",
+      "start": 14.48,
+      "end": 14.66
+    },
+    {
+      "word": "most",
+      "start": 14.66,
+      "end": 14.84
+    },
+    {
+      "word": "startups.",
+      "start": 14.84,
+      "end": 15.1
+    },
+    {
+      "word": "Still,",
+      "start": 15.72,
+      "end": 16.1
+    },
+    {
+      "word": "if",
+      "start": 16.28,
+      "end": 16.54
+    },
+    {
+      "word": "you",
+      "start": 16.54,
+      "end": 16.62
+    },
+    {
+      "word": "build",
+      "start": 16.62,
+      "end": 16.82
+    },
+    {
+      "word": "software",
+      "start": 16.82,
+      "end": 17.16
+    },
+    {
+      "word": "for",
+      "start": 17.16,
+      "end": 17.38
+    },
+    {
+      "word": "hospitals,",
+      "start": 17.38,
+      "end": 17.72
+    },
+    {
+      "word": "banks,",
+      "start": 17.98,
+      "end": 18.14
+    },
+    {
+      "word": "legal",
+      "start": 18.46,
+      "end": 18.6
+    },
+    {
+      "word": "teams,",
+      "start": 18.6,
+      "end": 18.96
+    },
+    {
+      "word": "or",
+      "start": 19.16,
+      "end": 19.34
+    },
+    {
+      "word": "air",
+      "start": 19.34,
+      "end": 19.58
+    },
+    {
+      "word": "-gapped",
+      "start": 19.58,
+      "end": 19.82
+    },
+    {
+      "word": "internal",
+      "start": 19.82,
+      "end": 19.98
+    },
+    {
+      "word": "tools,",
+      "start": 19.98,
+      "end": 20.44
+    },
+    {
+      "word": "sending",
+      "start": 20.72,
+      "end": 21.12
+    },
+    {
+      "word": "sensitive",
+      "start": 21.12,
+      "end": 21.48
+    },
+    {
+      "word": "records",
+      "start": 21.48,
+      "end": 21.82
+    },
+    {
+      "word": "outside",
+      "start": 21.82,
+      "end": 22.14
+    },
+    {
+      "word": "your",
+      "start": 22.14,
+      "end": 22.4
+    },
+    {
+      "word": "own",
+      "start": 22.4,
+      "end": 22.52
+    },
+    {
+      "word": "network",
+      "start": 22.52,
+      "end": 22.8
+    },
+    {
+      "word": "can",
+      "start": 22.8,
+      "end": 23.08
+    },
+    {
+      "word": "be",
+      "start": 23.08,
+      "end": 23.22
+    },
+    {
+      "word": "a",
+      "start": 23.22,
+      "end": 23.32
+    },
+    {
+      "word": "deal",
+      "start": 23.32,
+      "end": 23.46
+    },
+    {
+      "word": "-breaker.",
+      "start": 23.46,
+      "end": 23.64
+    },
+    {
+      "word": "With",
+      "start": 23.86,
+      "end": 24.28
+    },
+    {
+      "word": "OpenWeights,",
+      "start": 24.28,
+      "end": 24.76
+    },
+    {
+      "word": "every",
+      "start": 24.94,
+      "end": 25.26
+    },
+    {
+      "word": "single",
+      "start": 25.26,
+      "end": 25.5
+    },
+    {
+      "word": "token",
+      "start": 25.5,
+      "end": 25.82
+    },
+    {
+      "word": "can",
+      "start": 25.82,
+      "end": 26.04
+    },
+    {
+      "word": "stay",
+      "start": 26.04,
+      "end": 26.24
+    },
+    {
+      "word": "completely",
+      "start": 26.24,
+      "end": 26.54
+    },
+    {
+      "word": "offline",
+      "start": 26.54,
+      "end": 26.98
+    },
+    {
+      "word": "inside",
+      "start": 26.98,
+      "end": 27.4
+    },
+    {
+      "word": "your",
+      "start": 27.4,
+      "end": 27.62
+    },
+    {
+      "word": "perimeter.",
+      "start": 27.62,
+      "end": 27.88
+    }
+  ]
+}

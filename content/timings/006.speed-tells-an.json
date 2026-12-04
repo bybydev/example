@@ -1,0 +1,998 @@
+{
+  "audio": "006.speed-tells-an.mp3",
+  "paragraph": 6,
+  "text": "Speed tells an equally interesting story. Closed APIs stream tokens fast because providers spread your prompt across massive clusters, yet every single message still travels over the internet and waits in a shared queue. Compact open models like Gemma or smaller Qwen variants can run directly on a modern laptop with near instant startup and predictable speed. Even better, smaller open models are often tuned for one focused job, like extracting structured data or routing support tickets, where a nimble local model easily outruns a giant cloud brain.",
+  "transcript": "Speed tells an equally interesting story. Closed APIs stream tokens fast because providers spread your prompt across massive clusters, yet every single message still travels over the internet and waits in a shared queue. Compact open models like Gemma or smaller Qen variants can run directly on a modern laptop with near-instant startup and predictable speed. Even better, smaller open models are often tuned for one focused job, like extracting structured data or routing support tickets, where a nimble local model easily outruns a giant cloud brain.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 28.68,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 41,
+      "word": "Qwen",
+      "match": "approx",
+      "heard": "Qen",
+      "start": 14.26
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Speed",
+      "start": 0.0,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "tells",
+      "start": 0.42,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 0.64,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "equally",
+      "start": 1.0,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "interesting",
+      "start": 1.26,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "story.",
+      "start": 1.58,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "Closed",
+      "start": 2.64,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "APIs",
+      "start": 3.2,
+      "end": 3.54,
+      "match": "exact"
+    },
+    {
+      "word": "stream",
+      "start": 3.54,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 4.02,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 4.26,
+      "end": 4.74,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 4.74,
+      "end": 5.12,
+      "match": "exact"
+    },
+    {
+      "word": "providers",
+      "start": 5.12,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "spread",
+      "start": 5.56,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 5.88,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 6.08,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 6.36,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "massive",
+      "start": 6.6,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "clusters,",
+      "start": 7.0,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "yet",
+      "start": 7.64,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 8.02,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 8.22,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "message",
+      "start": 8.5,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 8.84,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "travels",
+      "start": 9.12,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 9.52,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.72,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "internet",
+      "start": 9.86,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.1,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "waits",
+      "start": 10.34,
+      "end": 10.54,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 10.54,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.7,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "shared",
+      "start": 10.8,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "queue.",
+      "start": 10.96,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "Compact",
+      "start": 12.02,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 12.58,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 12.76,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 13.1,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "Gemma",
+      "start": 13.38,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.76,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "smaller",
+      "start": 13.94,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "Qwen",
+      "start": 14.26,
+      "end": 14.6,
+      "match": "approx",
+      "heard": "Qen"
+    },
+    {
+      "word": "variants",
+      "start": 14.6,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 14.9,
+      "end": 15.24,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 15.24,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 15.4,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 15.76,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.92,
+      "end": 15.98,
+      "match": "exact"
+    },
+    {
+      "word": "modern",
+      "start": 15.98,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "laptop",
+      "start": 16.2,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 16.56,
+      "end": 16.84,
+      "match": "exact"
+    },
+    {
+      "word": "near",
+      "start": 16.84,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "instant",
+      "start": 17.02,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "startup",
+      "start": 17.26,
+      "end": 17.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.68,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "predictable",
+      "start": 17.9,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "speed.",
+      "start": 18.18,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 18.88,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "better,",
+      "start": 19.4,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "smaller",
+      "start": 19.84,
+      "end": 20.28,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 20.28,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 20.52,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 20.82,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "often",
+      "start": 21.02,
+      "end": 21.24,
+      "match": "exact"
+    },
+    {
+      "word": "tuned",
+      "start": 21.24,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 21.5,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 21.68,
+      "end": 21.84,
+      "match": "exact"
+    },
+    {
+      "word": "focused",
+      "start": 21.84,
+      "end": 22.16,
+      "match": "exact"
+    },
+    {
+      "word": "job,",
+      "start": 22.16,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 22.62,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "extracting",
+      "start": 22.9,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "structured",
+      "start": 23.34,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 23.62,
+      "end": 24.02,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 24.02,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "routing",
+      "start": 24.34,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "support",
+      "start": 24.62,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "tickets,",
+      "start": 24.84,
+      "end": 25.22,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 25.42,
+      "end": 25.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 25.68,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "nimble",
+      "start": 25.82,
+      "end": 26.12,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 26.12,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 26.28,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "easily",
+      "start": 26.64,
+      "end": 27.0,
+      "match": "exact"
+    },
+    {
+      "word": "outruns",
+      "start": 27.0,
+      "end": 27.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 27.62,
+      "end": 27.62,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 27.62,
+      "end": 27.84,
+      "match": "exact"
+    },
+    {
+      "word": "cloud",
+      "start": 27.84,
+      "end": 28.1,
+      "match": "exact"
+    },
+    {
+      "word": "brain.",
+      "start": 28.1,
+      "end": 28.36,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Speed",
+      "start": 0.0,
+      "end": 0.42
+    },
+    {
+      "word": "tells",
+      "start": 0.42,
+      "end": 0.64
+    },
+    {
+      "word": "an",
+      "start": 0.64,
+      "end": 1.0
+    },
+    {
+      "word": "equally",
+      "start": 1.0,
+      "end": 1.26
+    },
+    {
+      "word": "interesting",
+      "start": 1.26,
+      "end": 1.58
+    },
+    {
+      "word": "story.",
+      "start": 1.58,
+      "end": 2.04
+    },
+    {
+      "word": "Closed",
+      "start": 2.64,
+      "end": 3.2
+    },
+    {
+      "word": "APIs",
+      "start": 3.2,
+      "end": 3.54
+    },
+    {
+      "word": "stream",
+      "start": 3.54,
+      "end": 4.02
+    },
+    {
+      "word": "tokens",
+      "start": 4.02,
+      "end": 4.26
+    },
+    {
+      "word": "fast",
+      "start": 4.26,
+      "end": 4.74
+    },
+    {
+      "word": "because",
+      "start": 4.74,
+      "end": 5.12
+    },
+    {
+      "word": "providers",
+      "start": 5.12,
+      "end": 5.56
+    },
+    {
+      "word": "spread",
+      "start": 5.56,
+      "end": 5.88
+    },
+    {
+      "word": "your",
+      "start": 5.88,
+      "end": 6.08
+    },
+    {
+      "word": "prompt",
+      "start": 6.08,
+      "end": 6.36
+    },
+    {
+      "word": "across",
+      "start": 6.36,
+      "end": 6.6
+    },
+    {
+      "word": "massive",
+      "start": 6.6,
+      "end": 7.0
+    },
+    {
+      "word": "clusters,",
+      "start": 7.0,
+      "end": 7.36
+    },
+    {
+      "word": "yet",
+      "start": 7.64,
+      "end": 8.02
+    },
+    {
+      "word": "every",
+      "start": 8.02,
+      "end": 8.22
+    },
+    {
+      "word": "single",
+      "start": 8.22,
+      "end": 8.5
+    },
+    {
+      "word": "message",
+      "start": 8.5,
+      "end": 8.84
+    },
+    {
+      "word": "still",
+      "start": 8.84,
+      "end": 9.12
+    },
+    {
+      "word": "travels",
+      "start": 9.12,
+      "end": 9.52
+    },
+    {
+      "word": "over",
+      "start": 9.52,
+      "end": 9.72
+    },
+    {
+      "word": "the",
+      "start": 9.72,
+      "end": 9.86
+    },
+    {
+      "word": "internet",
+      "start": 9.86,
+      "end": 10.1
+    },
+    {
+      "word": "and",
+      "start": 10.1,
+      "end": 10.34
+    },
+    {
+      "word": "waits",
+      "start": 10.34,
+      "end": 10.54
+    },
+    {
+      "word": "in",
+      "start": 10.54,
+      "end": 10.7
+    },
+    {
+      "word": "a",
+      "start": 10.7,
+      "end": 10.8
+    },
+    {
+      "word": "shared",
+      "start": 10.8,
+      "end": 10.96
+    },
+    {
+      "word": "queue.",
+      "start": 10.96,
+      "end": 11.22
+    },
+    {
+      "word": "Compact",
+      "start": 12.02,
+      "end": 12.58
+    },
+    {
+      "word": "open",
+      "start": 12.58,
+      "end": 12.76
+    },
+    {
+      "word": "models",
+      "start": 12.76,
+      "end": 13.1
+    },
+    {
+      "word": "like",
+      "start": 13.1,
+      "end": 13.38
+    },
+    {
+      "word": "Gemma",
+      "start": 13.38,
+      "end": 13.76
+    },
+    {
+      "word": "or",
+      "start": 13.76,
+      "end": 13.94
+    },
+    {
+      "word": "smaller",
+      "start": 13.94,
+      "end": 14.26
+    },
+    {
+      "word": "Qen",
+      "start": 14.26,
+      "end": 14.6
+    },
+    {
+      "word": "variants",
+      "start": 14.6,
+      "end": 14.9
+    },
+    {
+      "word": "can",
+      "start": 14.9,
+      "end": 15.24
+    },
+    {
+      "word": "run",
+      "start": 15.24,
+      "end": 15.4
+    },
+    {
+      "word": "directly",
+      "start": 15.4,
+      "end": 15.76
+    },
+    {
+      "word": "on",
+      "start": 15.76,
+      "end": 15.92
+    },
+    {
+      "word": "a",
+      "start": 15.92,
+      "end": 15.98
+    },
+    {
+      "word": "modern",
+      "start": 15.98,
+      "end": 16.2
+    },
+    {
+      "word": "laptop",
+      "start": 16.2,
+      "end": 16.56
+    },
+    {
+      "word": "with",
+      "start": 16.56,
+      "end": 16.84
+    },
+    {
+      "word": "near",
+      "start": 16.84,
+      "end": 17.02
+    },
+    {
+      "word": "-instant",
+      "start": 17.02,
+      "end": 17.26
+    },
+    {
+      "word": "startup",
+      "start": 17.26,
+      "end": 17.68
+    },
+    {
+      "word": "and",
+      "start": 17.68,
+      "end": 17.9
+    },
+    {
+      "word": "predictable",
+      "start": 17.9,
+      "end": 18.18
+    },
+    {
+      "word": "speed.",
+      "start": 18.18,
+      "end": 18.58
+    },
+    {
+      "word": "Even",
+      "start": 18.88,
+      "end": 19.4
+    },
+    {
+      "word": "better,",
+      "start": 19.4,
+      "end": 19.68
+    },
+    {
+      "word": "smaller",
+      "start": 19.84,
+      "end": 20.28
+    },
+    {
+      "word": "open",
+      "start": 20.28,
+      "end": 20.52
+    },
+    {
+      "word": "models",
+      "start": 20.52,
+      "end": 20.82
+    },
+    {
+      "word": "are",
+      "start": 20.82,
+      "end": 21.02
+    },
+    {
+      "word": "often",
+      "start": 21.02,
+      "end": 21.24
+    },
+    {
+      "word": "tuned",
+      "start": 21.24,
+      "end": 21.5
+    },
+    {
+      "word": "for",
+      "start": 21.5,
+      "end": 21.68
+    },
+    {
+      "word": "one",
+      "start": 21.68,
+      "end": 21.84
+    },
+    {
+      "word": "focused",
+      "start": 21.84,
+      "end": 22.16
+    },
+    {
+      "word": "job,",
+      "start": 22.16,
+      "end": 22.52
+    },
+    {
+      "word": "like",
+      "start": 22.62,
+      "end": 22.9
+    },
+    {
+      "word": "extracting",
+      "start": 22.9,
+      "end": 23.34
+    },
+    {
+      "word": "structured",
+      "start": 23.34,
+      "end": 23.62
+    },
+    {
+      "word": "data",
+      "start": 23.62,
+      "end": 24.02
+    },
+    {
+      "word": "or",
+      "start": 24.02,
+      "end": 24.34
+    },
+    {
+      "word": "routing",
+      "start": 24.34,
+      "end": 24.62
+    },
+    {
+      "word": "support",
+      "start": 24.62,
+      "end": 24.84
+    },
+    {
+      "word": "tickets,",
+      "start": 24.84,
+      "end": 25.22
+    },
+    {
+      "word": "where",
+      "start": 25.42,
+      "end": 25.68
+    },
+    {
+      "word": "a",
+      "start": 25.68,
+      "end": 25.82
+    },
+    {
+      "word": "nimble",
+      "start": 25.82,
+      "end": 26.12
+    },
+    {
+      "word": "local",
+      "start": 26.12,
+      "end": 26.28
+    },
+    {
+      "word": "model",
+      "start": 26.28,
+      "end": 26.64
+    },
+    {
+      "word": "easily",
+      "start": 26.64,
+      "end": 27.0
+    },
+    {
+      "word": "outruns",
+      "start": 27.0,
+      "end": 27.62
+    },
+    {
+      "word": "a",
+      "start": 27.62,
+      "end": 27.62
+    },
+    {
+      "word": "giant",
+      "start": 27.62,
+      "end": 27.84
+    },
+    {
+      "word": "cloud",
+      "start": 27.84,
+      "end": 28.1
+    },
+    {
+      "word": "brain.",
+      "start": 28.1,
+      "end": 28.36
+    }
+  ]
+}

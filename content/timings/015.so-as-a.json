@@ -1,0 +1,989 @@
+{
+  "audio": "015.so-as-a.mp3",
+  "paragraph": 15,
+  "text": "So as a beginner builder, which path should you actually pick? Let us walk through a simple four question checklist. First, are you still prototyping an idea and testing whether users even want it? Start with a closed API and move fast. Second, does your app touch strict private data that can never leave a local network? Choose an open weight model you can self host. Third, do you need the absolute highest frontier reasoning on complex tasks? Reach for a closed flagship like GPT, Claude, or Gemini.",
+  "transcript": "So, as a beginner builder, which path should you actually pick? Let us walk through a simple four-question checklist. First, are you still prototyping an idea and testing whether users even want it? Start with a closed API and move fast. Second, does your app touch strict private data that can never leave a local network? Choose an open-weight model you can self-host. Third, do you need the absolute highest frontier reasoning on complex tasks? Reach for a closed flagship like GPT, Claude, or Gemini.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.68,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 0.46,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.86,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "beginner",
+      "start": 0.98,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "builder,",
+      "start": 1.16,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 1.64,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 1.88,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "should",
+      "start": 2.16,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 2.4,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 2.58,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "pick?",
+      "start": 2.86,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "Let",
+      "start": 3.4,
+      "end": 3.8,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 3.8,
+      "end": 3.92,
+      "match": "exact"
+    },
+    {
+      "word": "walk",
+      "start": 3.92,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 4.08,
+      "end": 4.24,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.24,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "simple",
+      "start": 4.36,
+      "end": 4.62,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 4.62,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 4.88,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "checklist.",
+      "start": 5.38,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 6.28,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 6.98,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 7.32,
+      "end": 7.42,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 7.42,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "prototyping",
+      "start": 7.6,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 8.24,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "idea",
+      "start": 8.34,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.62,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "testing",
+      "start": 8.9,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "whether",
+      "start": 9.22,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "users",
+      "start": 9.4,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 9.7,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "want",
+      "start": 10.0,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "it?",
+      "start": 10.26,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "Start",
+      "start": 10.68,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 11.04,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.22,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 11.28,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 11.5,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.76,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "move",
+      "start": 12.22,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "fast.",
+      "start": 12.38,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 13.42,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 14.12,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 14.3,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "app",
+      "start": 14.44,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "touch",
+      "start": 14.62,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 14.88,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 15.18,
+      "end": 15.48,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 15.48,
+      "end": 15.82,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.82,
+      "end": 16.0,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 16.0,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 16.1,
+      "end": 16.32,
+      "match": "exact"
+    },
+    {
+      "word": "leave",
+      "start": 16.32,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.54,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 16.66,
+      "end": 16.78,
+      "match": "exact"
+    },
+    {
+      "word": "network?",
+      "start": 16.78,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "Choose",
+      "start": 17.42,
+      "end": 17.86,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 17.86,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 18.0,
+      "end": 18.2,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 18.2,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 18.36,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 18.6,
+      "end": 18.82,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 18.82,
+      "end": 18.94,
+      "match": "exact"
+    },
+    {
+      "word": "self",
+      "start": 18.94,
+      "end": 19.16,
+      "match": "exact"
+    },
+    {
+      "word": "host.",
+      "start": 19.16,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "Third,",
+      "start": 20.0,
+      "end": 20.48,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 20.68,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 21.0,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 21.1,
+      "end": 21.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.22,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "absolute",
+      "start": 21.34,
+      "end": 21.64,
+      "match": "exact"
+    },
+    {
+      "word": "highest",
+      "start": 21.64,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 21.98,
+      "end": 22.38,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 22.38,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 22.8,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "complex",
+      "start": 23.02,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "tasks?",
+      "start": 23.34,
+      "end": 23.68,
+      "match": "exact"
+    },
+    {
+      "word": "Reach",
+      "start": 24.08,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 24.48,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 24.62,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 24.76,
+      "end": 24.96,
+      "match": "exact"
+    },
+    {
+      "word": "flagship",
+      "start": 24.96,
+      "end": 25.28,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 25.28,
+      "end": 25.66,
+      "match": "exact"
+    },
+    {
+      "word": "GPT,",
+      "start": 25.66,
+      "end": 26.18,
+      "match": "exact"
+    },
+    {
+      "word": "Claude,",
+      "start": 26.32,
+      "end": 26.76,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 26.8,
+      "end": 26.9,
+      "match": "exact"
+    },
+    {
+      "word": "Gemini.",
+      "start": 26.9,
+      "end": 27.22,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "So,",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "as",
+      "start": 0.46,
+      "end": 0.86
+    },
+    {
+      "word": "a",
+      "start": 0.86,
+      "end": 0.98
+    },
+    {
+      "word": "beginner",
+      "start": 0.98,
+      "end": 1.16
+    },
+    {
+      "word": "builder,",
+      "start": 1.16,
+      "end": 1.44
+    },
+    {
+      "word": "which",
+      "start": 1.64,
+      "end": 1.88
+    },
+    {
+      "word": "path",
+      "start": 1.88,
+      "end": 2.16
+    },
+    {
+      "word": "should",
+      "start": 2.16,
+      "end": 2.4
+    },
+    {
+      "word": "you",
+      "start": 2.4,
+      "end": 2.58
+    },
+    {
+      "word": "actually",
+      "start": 2.58,
+      "end": 2.86
+    },
+    {
+      "word": "pick?",
+      "start": 2.86,
+      "end": 3.16
+    },
+    {
+      "word": "Let",
+      "start": 3.4,
+      "end": 3.8
+    },
+    {
+      "word": "us",
+      "start": 3.8,
+      "end": 3.92
+    },
+    {
+      "word": "walk",
+      "start": 3.92,
+      "end": 4.08
+    },
+    {
+      "word": "through",
+      "start": 4.08,
+      "end": 4.24
+    },
+    {
+      "word": "a",
+      "start": 4.24,
+      "end": 4.36
+    },
+    {
+      "word": "simple",
+      "start": 4.36,
+      "end": 4.62
+    },
+    {
+      "word": "four",
+      "start": 4.62,
+      "end": 4.88
+    },
+    {
+      "word": "-question",
+      "start": 4.88,
+      "end": 5.38
+    },
+    {
+      "word": "checklist.",
+      "start": 5.38,
+      "end": 5.58
+    },
+    {
+      "word": "First,",
+      "start": 6.28,
+      "end": 6.76
+    },
+    {
+      "word": "are",
+      "start": 6.98,
+      "end": 7.32
+    },
+    {
+      "word": "you",
+      "start": 7.32,
+      "end": 7.42
+    },
+    {
+      "word": "still",
+      "start": 7.42,
+      "end": 7.6
+    },
+    {
+      "word": "prototyping",
+      "start": 7.6,
+      "end": 8.24
+    },
+    {
+      "word": "an",
+      "start": 8.24,
+      "end": 8.34
+    },
+    {
+      "word": "idea",
+      "start": 8.34,
+      "end": 8.62
+    },
+    {
+      "word": "and",
+      "start": 8.62,
+      "end": 8.9
+    },
+    {
+      "word": "testing",
+      "start": 8.9,
+      "end": 9.22
+    },
+    {
+      "word": "whether",
+      "start": 9.22,
+      "end": 9.4
+    },
+    {
+      "word": "users",
+      "start": 9.4,
+      "end": 9.7
+    },
+    {
+      "word": "even",
+      "start": 9.7,
+      "end": 10.0
+    },
+    {
+      "word": "want",
+      "start": 10.0,
+      "end": 10.26
+    },
+    {
+      "word": "it?",
+      "start": 10.26,
+      "end": 10.42
+    },
+    {
+      "word": "Start",
+      "start": 10.68,
+      "end": 11.04
+    },
+    {
+      "word": "with",
+      "start": 11.04,
+      "end": 11.22
+    },
+    {
+      "word": "a",
+      "start": 11.22,
+      "end": 11.28
+    },
+    {
+      "word": "closed",
+      "start": 11.28,
+      "end": 11.5
+    },
+    {
+      "word": "API",
+      "start": 11.5,
+      "end": 11.76
+    },
+    {
+      "word": "and",
+      "start": 11.76,
+      "end": 12.22
+    },
+    {
+      "word": "move",
+      "start": 12.22,
+      "end": 12.38
+    },
+    {
+      "word": "fast.",
+      "start": 12.38,
+      "end": 12.64
+    },
+    {
+      "word": "Second,",
+      "start": 13.42,
+      "end": 13.9
+    },
+    {
+      "word": "does",
+      "start": 14.12,
+      "end": 14.3
+    },
+    {
+      "word": "your",
+      "start": 14.3,
+      "end": 14.44
+    },
+    {
+      "word": "app",
+      "start": 14.44,
+      "end": 14.62
+    },
+    {
+      "word": "touch",
+      "start": 14.62,
+      "end": 14.88
+    },
+    {
+      "word": "strict",
+      "start": 14.88,
+      "end": 15.18
+    },
+    {
+      "word": "private",
+      "start": 15.18,
+      "end": 15.48
+    },
+    {
+      "word": "data",
+      "start": 15.48,
+      "end": 15.82
+    },
+    {
+      "word": "that",
+      "start": 15.82,
+      "end": 16.0
+    },
+    {
+      "word": "can",
+      "start": 16.0,
+      "end": 16.1
+    },
+    {
+      "word": "never",
+      "start": 16.1,
+      "end": 16.32
+    },
+    {
+      "word": "leave",
+      "start": 16.32,
+      "end": 16.54
+    },
+    {
+      "word": "a",
+      "start": 16.54,
+      "end": 16.66
+    },
+    {
+      "word": "local",
+      "start": 16.66,
+      "end": 16.78
+    },
+    {
+      "word": "network?",
+      "start": 16.78,
+      "end": 17.12
+    },
+    {
+      "word": "Choose",
+      "start": 17.42,
+      "end": 17.86
+    },
+    {
+      "word": "an",
+      "start": 17.86,
+      "end": 18.0
+    },
+    {
+      "word": "open",
+      "start": 18.0,
+      "end": 18.2
+    },
+    {
+      "word": "-weight",
+      "start": 18.2,
+      "end": 18.36
+    },
+    {
+      "word": "model",
+      "start": 18.36,
+      "end": 18.6
+    },
+    {
+      "word": "you",
+      "start": 18.6,
+      "end": 18.82
+    },
+    {
+      "word": "can",
+      "start": 18.82,
+      "end": 18.94
+    },
+    {
+      "word": "self",
+      "start": 18.94,
+      "end": 19.16
+    },
+    {
+      "word": "-host.",
+      "start": 19.16,
+      "end": 19.4
+    },
+    {
+      "word": "Third,",
+      "start": 20.0,
+      "end": 20.48
+    },
+    {
+      "word": "do",
+      "start": 20.68,
+      "end": 21.0
+    },
+    {
+      "word": "you",
+      "start": 21.0,
+      "end": 21.1
+    },
+    {
+      "word": "need",
+      "start": 21.1,
+      "end": 21.22
+    },
+    {
+      "word": "the",
+      "start": 21.22,
+      "end": 21.34
+    },
+    {
+      "word": "absolute",
+      "start": 21.34,
+      "end": 21.64
+    },
+    {
+      "word": "highest",
+      "start": 21.64,
+      "end": 21.98
+    },
+    {
+      "word": "frontier",
+      "start": 21.98,
+      "end": 22.38
+    },
+    {
+      "word": "reasoning",
+      "start": 22.38,
+      "end": 22.8
+    },
+    {
+      "word": "on",
+      "start": 22.8,
+      "end": 23.02
+    },
+    {
+      "word": "complex",
+      "start": 23.02,
+      "end": 23.34
+    },
+    {
+      "word": "tasks?",
+      "start": 23.34,
+      "end": 23.68
+    },
+    {
+      "word": "Reach",
+      "start": 24.08,
+      "end": 24.48
+    },
+    {
+      "word": "for",
+      "start": 24.48,
+      "end": 24.62
+    },
+    {
+      "word": "a",
+      "start": 24.62,
+      "end": 24.76
+    },
+    {
+      "word": "closed",
+      "start": 24.76,
+      "end": 24.96
+    },
+    {
+      "word": "flagship",
+      "start": 24.96,
+      "end": 25.28
+    },
+    {
+      "word": "like",
+      "start": 25.28,
+      "end": 25.66
+    },
+    {
+      "word": "GPT,",
+      "start": 25.66,
+      "end": 26.18
+    },
+    {
+      "word": "Claude,",
+      "start": 26.32,
+      "end": 26.76
+    },
+    {
+      "word": "or",
+      "start": 26.8,
+      "end": 26.9
+    },
+    {
+      "word": "Gemini.",
+      "start": 26.9,
+      "end": 27.22
+    }
+  ]
+}

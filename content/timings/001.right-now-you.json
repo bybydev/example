@@ -1,0 +1,1064 @@
+{
+  "audio": "001.right-now-you.mp3",
+  "paragraph": 1,
+  "text": "Right now, you can head over to Hugging Face and download a frontier class AI model like DeepSeek or Qwen completely for free. No monthly fee, no credit card, and no API key required. Yet millions of developers still happily pay OpenAI, Anthropic, and Google every single day to call GPT, Claude, and Gemini over the cloud. Why pay for something when free weights are sitting right there? Understanding the real difference between open weight and closed source AI models will save you money, protect your data, and help you build much smarter apps.",
+  "transcript": "Right now, you can head over to Hugging Face and download a frontier-class AI model like DeepSeek or Quinn completely for free. No monthly fee, no credit card, and no API key required. Yet millions of developers still happily pay OpenAI, Anthropic, and Google every single day to call GPT, Claude, and Gemini over the cloud. Why pay for something when free weights are sitting right there? Understanding the real difference between open weight and closed-source AI models will save you money, protect your data, and help you build much smarter apps.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 28.2,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 19,
+      "word": "Qwen",
+      "match": "approx",
+      "heard": "Quinn",
+      "start": 4.6
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Right",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "now,",
+      "start": 0.3,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.58,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 0.7,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "head",
+      "start": 0.82,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 0.96,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.14,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "Hugging",
+      "start": 1.26,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "Face",
+      "start": 1.54,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.72,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "download",
+      "start": 1.94,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.22,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 2.44,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "class",
+      "start": 2.74,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 3.04,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 3.4,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 3.7,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "DeepSeek",
+      "start": 3.96,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 4.44,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "Qwen",
+      "start": 4.6,
+      "end": 4.84,
+      "match": "approx",
+      "heard": "Quinn"
+    },
+    {
+      "word": "completely",
+      "start": 4.84,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 5.36,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "free.",
+      "start": 5.64,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "No",
+      "start": 6.04,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "monthly",
+      "start": 6.48,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "fee,",
+      "start": 6.76,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 7.18,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "credit",
+      "start": 7.34,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "card,",
+      "start": 7.6,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.96,
+      "end": 8.14,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 8.14,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 8.28,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "key",
+      "start": 8.62,
+      "end": 8.88,
+      "match": "exact"
+    },
+    {
+      "word": "required.",
+      "start": 8.88,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 9.54,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "millions",
+      "start": 9.94,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 10.2,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "developers",
+      "start": 10.44,
+      "end": 10.86,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 10.86,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "happily",
+      "start": 11.18,
+      "end": 11.56,
+      "match": "exact"
+    },
+    {
+      "word": "pay",
+      "start": 11.56,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "OpenAI,",
+      "start": 11.84,
+      "end": 12.34,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic,",
+      "start": 12.62,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.24,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "Google",
+      "start": 13.38,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 13.54,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 13.94,
+      "end": 14.22,
+      "match": "exact"
+    },
+    {
+      "word": "day",
+      "start": 14.22,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.48,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 14.68,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "GPT,",
+      "start": 14.84,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "Claude,",
+      "start": 15.5,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.98,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "Gemini",
+      "start": 16.1,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 16.38,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.7,
+      "end": 16.86,
+      "match": "exact"
+    },
+    {
+      "word": "cloud.",
+      "start": 16.86,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "Why",
+      "start": 17.34,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "pay",
+      "start": 17.82,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 18.0,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "something",
+      "start": 18.18,
+      "end": 18.4,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 18.4,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "free",
+      "start": 18.7,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "weights",
+      "start": 18.9,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 19.14,
+      "end": 19.3,
+      "match": "exact"
+    },
+    {
+      "word": "sitting",
+      "start": 19.3,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 19.48,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "there?",
+      "start": 19.68,
+      "end": 19.92,
+      "match": "exact"
+    },
+    {
+      "word": "Understanding",
+      "start": 20.72,
+      "end": 21.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.22,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 21.5,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "difference",
+      "start": 21.68,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "between",
+      "start": 21.98,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 22.34,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 22.64,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.9,
+      "end": 23.12,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 23.12,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 23.34,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 23.6,
+      "end": 23.9,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 23.9,
+      "end": 24.26,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 24.26,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "save",
+      "start": 24.54,
+      "end": 24.74,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 24.74,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "money,",
+      "start": 24.88,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "protect",
+      "start": 25.22,
+      "end": 25.46,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 25.46,
+      "end": 25.72,
+      "match": "exact"
+    },
+    {
+      "word": "data,",
+      "start": 25.72,
+      "end": 26.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.1,
+      "end": 26.3,
+      "match": "exact"
+    },
+    {
+      "word": "help",
+      "start": 26.3,
+      "end": 26.44,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 26.44,
+      "end": 26.56,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 26.56,
+      "end": 26.76,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 26.76,
+      "end": 26.98,
+      "match": "exact"
+    },
+    {
+      "word": "smarter",
+      "start": 26.98,
+      "end": 27.38,
+      "match": "exact"
+    },
+    {
+      "word": "apps.",
+      "start": 27.38,
+      "end": 27.8,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Right",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "now,",
+      "start": 0.3,
+      "end": 0.5
+    },
+    {
+      "word": "you",
+      "start": 0.58,
+      "end": 0.7
+    },
+    {
+      "word": "can",
+      "start": 0.7,
+      "end": 0.82
+    },
+    {
+      "word": "head",
+      "start": 0.82,
+      "end": 0.96
+    },
+    {
+      "word": "over",
+      "start": 0.96,
+      "end": 1.14
+    },
+    {
+      "word": "to",
+      "start": 1.14,
+      "end": 1.26
+    },
+    {
+      "word": "Hugging",
+      "start": 1.26,
+      "end": 1.54
+    },
+    {
+      "word": "Face",
+      "start": 1.54,
+      "end": 1.72
+    },
+    {
+      "word": "and",
+      "start": 1.72,
+      "end": 1.94
+    },
+    {
+      "word": "download",
+      "start": 1.94,
+      "end": 2.22
+    },
+    {
+      "word": "a",
+      "start": 2.22,
+      "end": 2.44
+    },
+    {
+      "word": "frontier",
+      "start": 2.44,
+      "end": 2.74
+    },
+    {
+      "word": "-class",
+      "start": 2.74,
+      "end": 3.04
+    },
+    {
+      "word": "AI",
+      "start": 3.04,
+      "end": 3.4
+    },
+    {
+      "word": "model",
+      "start": 3.4,
+      "end": 3.7
+    },
+    {
+      "word": "like",
+      "start": 3.7,
+      "end": 3.96
+    },
+    {
+      "word": "DeepSeek",
+      "start": 3.96,
+      "end": 4.44
+    },
+    {
+      "word": "or",
+      "start": 4.44,
+      "end": 4.6
+    },
+    {
+      "word": "Quinn",
+      "start": 4.6,
+      "end": 4.84
+    },
+    {
+      "word": "completely",
+      "start": 4.84,
+      "end": 5.36
+    },
+    {
+      "word": "for",
+      "start": 5.36,
+      "end": 5.64
+    },
+    {
+      "word": "free.",
+      "start": 5.64,
+      "end": 5.88
+    },
+    {
+      "word": "No",
+      "start": 6.04,
+      "end": 6.48
+    },
+    {
+      "word": "monthly",
+      "start": 6.48,
+      "end": 6.76
+    },
+    {
+      "word": "fee,",
+      "start": 6.76,
+      "end": 7.02
+    },
+    {
+      "word": "no",
+      "start": 7.18,
+      "end": 7.34
+    },
+    {
+      "word": "credit",
+      "start": 7.34,
+      "end": 7.6
+    },
+    {
+      "word": "card,",
+      "start": 7.6,
+      "end": 7.88
+    },
+    {
+      "word": "and",
+      "start": 7.96,
+      "end": 8.14
+    },
+    {
+      "word": "no",
+      "start": 8.14,
+      "end": 8.28
+    },
+    {
+      "word": "API",
+      "start": 8.28,
+      "end": 8.62
+    },
+    {
+      "word": "key",
+      "start": 8.62,
+      "end": 8.88
+    },
+    {
+      "word": "required.",
+      "start": 8.88,
+      "end": 9.26
+    },
+    {
+      "word": "Yet",
+      "start": 9.54,
+      "end": 9.94
+    },
+    {
+      "word": "millions",
+      "start": 9.94,
+      "end": 10.2
+    },
+    {
+      "word": "of",
+      "start": 10.2,
+      "end": 10.44
+    },
+    {
+      "word": "developers",
+      "start": 10.44,
+      "end": 10.86
+    },
+    {
+      "word": "still",
+      "start": 10.86,
+      "end": 11.18
+    },
+    {
+      "word": "happily",
+      "start": 11.18,
+      "end": 11.56
+    },
+    {
+      "word": "pay",
+      "start": 11.56,
+      "end": 11.84
+    },
+    {
+      "word": "OpenAI,",
+      "start": 11.84,
+      "end": 12.34
+    },
+    {
+      "word": "Anthropic,",
+      "start": 12.62,
+      "end": 13.18
+    },
+    {
+      "word": "and",
+      "start": 13.24,
+      "end": 13.38
+    },
+    {
+      "word": "Google",
+      "start": 13.38,
+      "end": 13.54
+    },
+    {
+      "word": "every",
+      "start": 13.54,
+      "end": 13.94
+    },
+    {
+      "word": "single",
+      "start": 13.94,
+      "end": 14.22
+    },
+    {
+      "word": "day",
+      "start": 14.22,
+      "end": 14.48
+    },
+    {
+      "word": "to",
+      "start": 14.48,
+      "end": 14.68
+    },
+    {
+      "word": "call",
+      "start": 14.68,
+      "end": 14.84
+    },
+    {
+      "word": "GPT,",
+      "start": 14.84,
+      "end": 15.38
+    },
+    {
+      "word": "Claude,",
+      "start": 15.5,
+      "end": 15.96
+    },
+    {
+      "word": "and",
+      "start": 15.98,
+      "end": 16.1
+    },
+    {
+      "word": "Gemini",
+      "start": 16.1,
+      "end": 16.38
+    },
+    {
+      "word": "over",
+      "start": 16.38,
+      "end": 16.7
+    },
+    {
+      "word": "the",
+      "start": 16.7,
+      "end": 16.86
+    },
+    {
+      "word": "cloud.",
+      "start": 16.86,
+      "end": 17.08
+    },
+    {
+      "word": "Why",
+      "start": 17.34,
+      "end": 17.82
+    },
+    {
+      "word": "pay",
+      "start": 17.82,
+      "end": 18.0
+    },
+    {
+      "word": "for",
+      "start": 18.0,
+      "end": 18.18
+    },
+    {
+      "word": "something",
+      "start": 18.18,
+      "end": 18.4
+    },
+    {
+      "word": "when",
+      "start": 18.4,
+      "end": 18.7
+    },
+    {
+      "word": "free",
+      "start": 18.7,
+      "end": 18.9
+    },
+    {
+      "word": "weights",
+      "start": 18.9,
+      "end": 19.14
+    },
+    {
+      "word": "are",
+      "start": 19.14,
+      "end": 19.3
+    },
+    {
+      "word": "sitting",
+      "start": 19.3,
+      "end": 19.48
+    },
+    {
+      "word": "right",
+      "start": 19.48,
+      "end": 19.68
+    },
+    {
+      "word": "there?",
+      "start": 19.68,
+      "end": 19.92
+    },
+    {
+      "word": "Understanding",
+      "start": 20.72,
+      "end": 21.22
+    },
+    {
+      "word": "the",
+      "start": 21.22,
+      "end": 21.5
+    },
+    {
+      "word": "real",
+      "start": 21.5,
+      "end": 21.68
+    },
+    {
+      "word": "difference",
+      "start": 21.68,
+      "end": 21.98
+    },
+    {
+      "word": "between",
+      "start": 21.98,
+      "end": 22.34
+    },
+    {
+      "word": "open",
+      "start": 22.34,
+      "end": 22.64
+    },
+    {
+      "word": "weight",
+      "start": 22.64,
+      "end": 22.9
+    },
+    {
+      "word": "and",
+      "start": 22.9,
+      "end": 23.12
+    },
+    {
+      "word": "closed",
+      "start": 23.12,
+      "end": 23.34
+    },
+    {
+      "word": "-source",
+      "start": 23.34,
+      "end": 23.6
+    },
+    {
+      "word": "AI",
+      "start": 23.6,
+      "end": 23.9
+    },
+    {
+      "word": "models",
+      "start": 23.9,
+      "end": 24.26
+    },
+    {
+      "word": "will",
+      "start": 24.26,
+      "end": 24.54
+    },
+    {
+      "word": "save",
+      "start": 24.54,
+      "end": 24.74
+    },
+    {
+      "word": "you",
+      "start": 24.74,
+      "end": 24.88
+    },
+    {
+      "word": "money,",
+      "start": 24.88,
+      "end": 25.1
+    },
+    {
+      "word": "protect",
+      "start": 25.22,
+      "end": 25.46
+    },
+    {
+      "word": "your",
+      "start": 25.46,
+      "end": 25.72
+    },
+    {
+      "word": "data,",
+      "start": 25.72,
+      "end": 26.0
+    },
+    {
+      "word": "and",
+      "start": 26.1,
+      "end": 26.3
+    },
+    {
+      "word": "help",
+      "start": 26.3,
+      "end": 26.44
+    },
+    {
+      "word": "you",
+      "start": 26.44,
+      "end": 26.56
+    },
+    {
+      "word": "build",
+      "start": 26.56,
+      "end": 26.76
+    },
+    {
+      "word": "much",
+      "start": 26.76,
+      "end": 26.98
+    },
+    {
+      "word": "smarter",
+      "start": 26.98,
+      "end": 27.38
+    },
+    {
+      "word": "apps.",
+      "start": 27.38,
+      "end": 27.8
+    }
+  ]
+}

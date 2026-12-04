@@ -5,43 +5,113 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 725,
-  "totalSeconds": 24.167,
+  "totalFrames": 15461,
+  "totalSeconds": 515.367,
   "chapters": [
     {
       "id": "01-hook",
       "compositionId": "Chapter01Hook",
-      "title": "Hook",
+      "title": "The Free vs Paid Paradox",
       "startFrame": 0,
-      "durationInFrames": 207,
+      "durationInFrames": 915,
       "startSeconds": 0.0,
-      "durationSeconds": 6.9,
+      "durationSeconds": 30.5,
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "compositionId": "Chapter02MainPoint",
-      "title": "Main Point",
-      "startFrame": 207,
-      "durationInFrames": 296,
-      "startSeconds": 6.9,
-      "durationSeconds": 9.867,
+      "id": "02-the-recipe",
+      "compositionId": "Chapter02TheRecipe",
+      "title": "Open-Source vs Open-Weight vs Closed-Source",
+      "startFrame": 915,
+      "durationInFrames": 1707,
+      "startSeconds": 30.5,
+      "durationSeconds": 56.9,
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
-      "compositionId": "Chapter03Outro",
-      "title": "Outro",
-      "startFrame": 503,
-      "durationInFrames": 222,
-      "startSeconds": 16.767,
-      "durationSeconds": 7.4,
+      "id": "03-intelligence-and-speed",
+      "compositionId": "Chapter03IntelligenceAndSpeed",
+      "title": "Intelligence, Reasoning & Speed",
+      "startFrame": 2622,
+      "durationInFrames": 2727,
+      "startSeconds": 87.4,
+      "durationSeconds": 90.9,
       "paragraphs": [
-        3
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "04-cost-and-hardware",
+      "compositionId": "Chapter04CostAndHardware",
+      "title": "True Cost & Hardware Reality",
+      "startFrame": 5349,
+      "durationInFrames": 2611,
+      "startSeconds": 178.3,
+      "durationSeconds": 87.033,
+      "paragraphs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-privacy-and-control",
+      "compositionId": "Chapter05PrivacyAndControl",
+      "title": "Privacy, Customization & Lock-In",
+      "startFrame": 7960,
+      "durationInFrames": 2561,
+      "startSeconds": 265.333,
+      "durationSeconds": 85.367,
+      "paragraphs": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "06-ecosystem-and-setup",
+      "compositionId": "Chapter06EcosystemAndSetup",
+      "title": "Developer Experience & Setup",
+      "startFrame": 10521,
+      "durationInFrames": 1725,
+      "startSeconds": 350.7,
+      "durationSeconds": 57.5,
+      "paragraphs": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "07-decision-playbook",
+      "compositionId": "Chapter07DecisionPlaybook",
+      "title": "How to Choose & The Hybrid Router",
+      "startFrame": 12246,
+      "durationInFrames": 2567,
+      "startSeconds": 408.2,
+      "durationSeconds": 85.567,
+      "paragraphs": [
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "08-outro",
+      "compositionId": "Chapter08Outro",
+      "title": "Outro",
+      "startFrame": 14813,
+      "durationInFrames": 648,
+      "startSeconds": 493.767,
+      "durationSeconds": 21.6,
+      "paragraphs": [
+        18
       ]
     }
   ],
@@ -50,90 +120,1869 @@
       "paragraph": 1,
       "chapterId": "01-hook",
       "startFrame": 0,
-      "durationInFrames": 159,
+      "durationInFrames": 867,
       "leadFrames": 9,
-      "voiceFrames": 138,
-      "audioFile": "voiceover/001.welcome-to-this.mp3",
+      "voiceFrames": 846,
+      "audioFile": "voiceover/001.right-now-you.mp3",
       "timingSource": "whisper",
-      "text": "Welcome to this video. Replace this hook paragraph with your real opening narration.",
+      "text": "Right now, you can head over to Hugging Face and download a frontier class AI model like DeepSeek or Qwen completely for free. No monthly fee, no credit card, and no API key required. Yet millions of developers still happily pay OpenAI, Anthropic, and Google every single day to call GPT, Claude, and Gemini over the cloud. Why pay for something when free weights are sitting right there? Understanding the real difference between open weight and closed source AI models will save you money, protect your data, and help you build much smarter apps.",
       "words": [
         {
-          "w": "Welcome",
+          "w": "Right",
           "s": 9,
-          "e": 20
+          "e": 18
+        },
+        {
+          "w": "now,",
+          "s": 18,
+          "e": 24
+        },
+        {
+          "w": "you",
+          "s": 26,
+          "e": 30
+        },
+        {
+          "w": "can",
+          "s": 30,
+          "e": 34
+        },
+        {
+          "w": "head",
+          "s": 34,
+          "e": 38
+        },
+        {
+          "w": "over",
+          "s": 38,
+          "e": 43
         },
         {
           "w": "to",
-          "s": 20,
-          "e": 25
+          "s": 43,
+          "e": 47
         },
         {
-          "w": "this",
-          "s": 25,
-          "e": 28
+          "w": "Hugging",
+          "s": 47,
+          "e": 55
         },
         {
-          "w": "video.",
-          "s": 28,
-          "e": 35
+          "w": "Face",
+          "s": 55,
+          "e": 61
         },
         {
-          "w": "Replace",
-          "s": 53,
+          "w": "and",
+          "s": 61,
           "e": 67
         },
         {
-          "w": "this",
+          "w": "download",
           "s": 67,
-          "e": 71
-        },
-        {
-          "w": "hook",
-          "s": 71,
           "e": 76
         },
         {
-          "w": "paragraph",
+          "w": "a",
           "s": 76,
-          "e": 86
+          "e": 82
         },
         {
-          "w": "with",
-          "s": 86,
-          "e": 98
+          "w": "frontier",
+          "s": 82,
+          "e": 91
         },
         {
-          "w": "your",
-          "s": 98,
-          "e": 103
+          "w": "class",
+          "s": 91,
+          "e": 100
         },
         {
-          "w": "real",
-          "s": 103,
-          "e": 110
+          "w": "AI",
+          "s": 100,
+          "e": 111
         },
         {
-          "w": "opening",
-          "s": 110,
+          "w": "model",
+          "s": 111,
           "e": 120
         },
         {
-          "w": "narration.",
+          "w": "like",
           "s": 120,
-          "e": 130
+          "e": 128
+        },
+        {
+          "w": "DeepSeek",
+          "s": 128,
+          "e": 142
+        },
+        {
+          "w": "or",
+          "s": 142,
+          "e": 147
+        },
+        {
+          "w": "Qwen",
+          "s": 147,
+          "e": 154
+        },
+        {
+          "w": "completely",
+          "s": 154,
+          "e": 170
+        },
+        {
+          "w": "for",
+          "s": 170,
+          "e": 178
+        },
+        {
+          "w": "free.",
+          "s": 178,
+          "e": 185
+        },
+        {
+          "w": "No",
+          "s": 190,
+          "e": 203
+        },
+        {
+          "w": "monthly",
+          "s": 203,
+          "e": 212
+        },
+        {
+          "w": "fee,",
+          "s": 212,
+          "e": 220
+        },
+        {
+          "w": "no",
+          "s": 224,
+          "e": 229
+        },
+        {
+          "w": "credit",
+          "s": 229,
+          "e": 237
+        },
+        {
+          "w": "card,",
+          "s": 237,
+          "e": 245
+        },
+        {
+          "w": "and",
+          "s": 248,
+          "e": 253
+        },
+        {
+          "w": "no",
+          "s": 253,
+          "e": 257
+        },
+        {
+          "w": "API",
+          "s": 257,
+          "e": 268
+        },
+        {
+          "w": "key",
+          "s": 268,
+          "e": 275
+        },
+        {
+          "w": "required.",
+          "s": 275,
+          "e": 287
+        },
+        {
+          "w": "Yet",
+          "s": 295,
+          "e": 307
+        },
+        {
+          "w": "millions",
+          "s": 307,
+          "e": 315
+        },
+        {
+          "w": "of",
+          "s": 315,
+          "e": 322
+        },
+        {
+          "w": "developers",
+          "s": 322,
+          "e": 335
+        },
+        {
+          "w": "still",
+          "s": 335,
+          "e": 344
+        },
+        {
+          "w": "happily",
+          "s": 344,
+          "e": 356
+        },
+        {
+          "w": "pay",
+          "s": 356,
+          "e": 364
+        },
+        {
+          "w": "OpenAI,",
+          "s": 364,
+          "e": 379
+        },
+        {
+          "w": "Anthropic,",
+          "s": 388,
+          "e": 404
+        },
+        {
+          "w": "and",
+          "s": 406,
+          "e": 410
+        },
+        {
+          "w": "Google",
+          "s": 410,
+          "e": 415
+        },
+        {
+          "w": "every",
+          "s": 415,
+          "e": 427
+        },
+        {
+          "w": "single",
+          "s": 427,
+          "e": 436
+        },
+        {
+          "w": "day",
+          "s": 436,
+          "e": 443
+        },
+        {
+          "w": "to",
+          "s": 443,
+          "e": 449
+        },
+        {
+          "w": "call",
+          "s": 449,
+          "e": 454
+        },
+        {
+          "w": "GPT,",
+          "s": 454,
+          "e": 470
+        },
+        {
+          "w": "Claude,",
+          "s": 474,
+          "e": 488
+        },
+        {
+          "w": "and",
+          "s": 488,
+          "e": 492
+        },
+        {
+          "w": "Gemini",
+          "s": 492,
+          "e": 500
+        },
+        {
+          "w": "over",
+          "s": 500,
+          "e": 510
+        },
+        {
+          "w": "the",
+          "s": 510,
+          "e": 515
+        },
+        {
+          "w": "cloud.",
+          "s": 515,
+          "e": 521
+        },
+        {
+          "w": "Why",
+          "s": 529,
+          "e": 544
+        },
+        {
+          "w": "pay",
+          "s": 544,
+          "e": 549
+        },
+        {
+          "w": "for",
+          "s": 549,
+          "e": 554
+        },
+        {
+          "w": "something",
+          "s": 554,
+          "e": 561
+        },
+        {
+          "w": "when",
+          "s": 561,
+          "e": 570
+        },
+        {
+          "w": "free",
+          "s": 570,
+          "e": 576
+        },
+        {
+          "w": "weights",
+          "s": 576,
+          "e": 583
+        },
+        {
+          "w": "are",
+          "s": 583,
+          "e": 588
+        },
+        {
+          "w": "sitting",
+          "s": 588,
+          "e": 593
+        },
+        {
+          "w": "right",
+          "s": 593,
+          "e": 599
+        },
+        {
+          "w": "there?",
+          "s": 599,
+          "e": 607
+        },
+        {
+          "w": "Understanding",
+          "s": 631,
+          "e": 646
+        },
+        {
+          "w": "the",
+          "s": 646,
+          "e": 654
+        },
+        {
+          "w": "real",
+          "s": 654,
+          "e": 659
+        },
+        {
+          "w": "difference",
+          "s": 659,
+          "e": 668
+        },
+        {
+          "w": "between",
+          "s": 668,
+          "e": 679
+        },
+        {
+          "w": "open",
+          "s": 679,
+          "e": 688
+        },
+        {
+          "w": "weight",
+          "s": 688,
+          "e": 696
+        },
+        {
+          "w": "and",
+          "s": 696,
+          "e": 703
+        },
+        {
+          "w": "closed",
+          "s": 703,
+          "e": 709
+        },
+        {
+          "w": "source",
+          "s": 709,
+          "e": 717
+        },
+        {
+          "w": "AI",
+          "s": 717,
+          "e": 726
+        },
+        {
+          "w": "models",
+          "s": 726,
+          "e": 737
+        },
+        {
+          "w": "will",
+          "s": 737,
+          "e": 745
+        },
+        {
+          "w": "save",
+          "s": 745,
+          "e": 751
+        },
+        {
+          "w": "you",
+          "s": 751,
+          "e": 755
+        },
+        {
+          "w": "money,",
+          "s": 755,
+          "e": 762
+        },
+        {
+          "w": "protect",
+          "s": 766,
+          "e": 773
+        },
+        {
+          "w": "your",
+          "s": 773,
+          "e": 781
+        },
+        {
+          "w": "data,",
+          "s": 781,
+          "e": 789
+        },
+        {
+          "w": "and",
+          "s": 792,
+          "e": 798
+        },
+        {
+          "w": "help",
+          "s": 798,
+          "e": 802
+        },
+        {
+          "w": "you",
+          "s": 802,
+          "e": 806
+        },
+        {
+          "w": "build",
+          "s": 806,
+          "e": 812
+        },
+        {
+          "w": "much",
+          "s": 812,
+          "e": 818
+        },
+        {
+          "w": "smarter",
+          "s": 818,
+          "e": 830
+        },
+        {
+          "w": "apps.",
+          "s": 830,
+          "e": 843
         }
       ]
     },
     {
       "paragraph": 2,
-      "chapterId": "02-main-point",
-      "startFrame": 207,
-      "durationInFrames": 278,
+      "chapterId": "02-the-recipe",
+      "startFrame": 915,
+      "durationInFrames": 828,
       "leadFrames": 9,
-      "voiceFrames": 257,
-      "audioFile": "voiceover/002.here-is-the.mp3",
+      "voiceFrames": 807,
+      "audioFile": "voiceover/002.first-let-us.mp3",
       "timingSource": "whisper",
-      "text": "Here is the main point. Split your script into one paragraph per blank line so each paragraph maps to one voiceover clip and one Whisper timing sidecar.",
+      "text": "First, let us clear up the biggest naming trap in AI today. People casually call models like Llama or DeepSeek open source, but most of them are actually open weight. Think of an AI model like a complex dish with three distinct parts. You have the training code, the massive dataset of raw ingredients, and the final learned weights inside the neural network. Closed source labs lock all three behind a private wall. Open weight releases give you those finished weights to download and run, while still keeping their original training data secret.",
+      "words": [
+        {
+          "w": "First,",
+          "s": 9,
+          "e": 20
+        },
+        {
+          "w": "let",
+          "s": 27,
+          "e": 38
+        },
+        {
+          "w": "us",
+          "s": 38,
+          "e": 42
+        },
+        {
+          "w": "clear",
+          "s": 42,
+          "e": 49
+        },
+        {
+          "w": "up",
+          "s": 49,
+          "e": 53
+        },
+        {
+          "w": "the",
+          "s": 53,
+          "e": 56
+        },
+        {
+          "w": "biggest",
+          "s": 56,
+          "e": 63
+        },
+        {
+          "w": "naming",
+          "s": 63,
+          "e": 70
+        },
+        {
+          "w": "trap",
+          "s": 70,
+          "e": 78
+        },
+        {
+          "w": "in",
+          "s": 78,
+          "e": 83
+        },
+        {
+          "w": "AI",
+          "s": 83,
+          "e": 89
+        },
+        {
+          "w": "today.",
+          "s": 89,
+          "e": 98
+        },
+        {
+          "w": "People",
+          "s": 115,
+          "e": 130
+        },
+        {
+          "w": "casually",
+          "s": 130,
+          "e": 142
+        },
+        {
+          "w": "call",
+          "s": 142,
+          "e": 149
+        },
+        {
+          "w": "models",
+          "s": 149,
+          "e": 159
+        },
+        {
+          "w": "like",
+          "s": 159,
+          "e": 166
+        },
+        {
+          "w": "Llama",
+          "s": 166,
+          "e": 175
+        },
+        {
+          "w": "or",
+          "s": 175,
+          "e": 182
+        },
+        {
+          "w": "DeepSeek",
+          "s": 182,
+          "e": 197
+        },
+        {
+          "w": "open",
+          "s": 197,
+          "e": 203
+        },
+        {
+          "w": "source,",
+          "s": 203,
+          "e": 211
+        },
+        {
+          "w": "but",
+          "s": 218,
+          "e": 230
+        },
+        {
+          "w": "most",
+          "s": 230,
+          "e": 238
+        },
+        {
+          "w": "of",
+          "s": 238,
+          "e": 241
+        },
+        {
+          "w": "them",
+          "s": 241,
+          "e": 245
+        },
+        {
+          "w": "are",
+          "s": 245,
+          "e": 248
+        },
+        {
+          "w": "actually",
+          "s": 248,
+          "e": 256
+        },
+        {
+          "w": "open",
+          "s": 256,
+          "e": 264
+        },
+        {
+          "w": "weight.",
+          "s": 264,
+          "e": 271
+        },
+        {
+          "w": "Think",
+          "s": 282,
+          "e": 296
+        },
+        {
+          "w": "of",
+          "s": 296,
+          "e": 300
+        },
+        {
+          "w": "an",
+          "s": 300,
+          "e": 302
+        },
+        {
+          "w": "AI",
+          "s": 302,
+          "e": 308
+        },
+        {
+          "w": "model",
+          "s": 308,
+          "e": 316
+        },
+        {
+          "w": "like",
+          "s": 316,
+          "e": 325
+        },
+        {
+          "w": "a",
+          "s": 325,
+          "e": 328
+        },
+        {
+          "w": "complex",
+          "s": 328,
+          "e": 339
+        },
+        {
+          "w": "dish",
+          "s": 339,
+          "e": 347
+        },
+        {
+          "w": "with",
+          "s": 347,
+          "e": 356
+        },
+        {
+          "w": "three",
+          "s": 356,
+          "e": 362
+        },
+        {
+          "w": "distinct",
+          "s": 362,
+          "e": 371
+        },
+        {
+          "w": "parts.",
+          "s": 371,
+          "e": 382
+        },
+        {
+          "w": "You",
+          "s": 389,
+          "e": 400
+        },
+        {
+          "w": "have",
+          "s": 400,
+          "e": 403
+        },
+        {
+          "w": "the",
+          "s": 403,
+          "e": 406
+        },
+        {
+          "w": "training",
+          "s": 406,
+          "e": 412
+        },
+        {
+          "w": "code,",
+          "s": 412,
+          "e": 420
+        },
+        {
+          "w": "the",
+          "s": 425,
+          "e": 434
+        },
+        {
+          "w": "massive",
+          "s": 434,
+          "e": 443
+        },
+        {
+          "w": "dataset",
+          "s": 443,
+          "e": 456
+        },
+        {
+          "w": "of",
+          "s": 456,
+          "e": 460
+        },
+        {
+          "w": "raw",
+          "s": 460,
+          "e": 463
+        },
+        {
+          "w": "ingredients,",
+          "s": 463,
+          "e": 474
+        },
+        {
+          "w": "and",
+          "s": 481,
+          "e": 491
+        },
+        {
+          "w": "the",
+          "s": 491,
+          "e": 494
+        },
+        {
+          "w": "final",
+          "s": 494,
+          "e": 503
+        },
+        {
+          "w": "learned",
+          "s": 503,
+          "e": 509
+        },
+        {
+          "w": "weights",
+          "s": 509,
+          "e": 516
+        },
+        {
+          "w": "inside",
+          "s": 516,
+          "e": 524
+        },
+        {
+          "w": "the",
+          "s": 524,
+          "e": 532
+        },
+        {
+          "w": "neural",
+          "s": 532,
+          "e": 536
+        },
+        {
+          "w": "network.",
+          "s": 536,
+          "e": 545
+        },
+        {
+          "w": "Closed",
+          "s": 561,
+          "e": 574
+        },
+        {
+          "w": "source",
+          "s": 574,
+          "e": 578
+        },
+        {
+          "w": "labs",
+          "s": 578,
+          "e": 586
+        },
+        {
+          "w": "lock",
+          "s": 586,
+          "e": 597
+        },
+        {
+          "w": "all",
+          "s": 597,
+          "e": 604
+        },
+        {
+          "w": "three",
+          "s": 604,
+          "e": 612
+        },
+        {
+          "w": "behind",
+          "s": 612,
+          "e": 619
+        },
+        {
+          "w": "a",
+          "s": 619,
+          "e": 625
+        },
+        {
+          "w": "private",
+          "s": 625,
+          "e": 631
+        },
+        {
+          "w": "wall.",
+          "s": 631,
+          "e": 638
+        },
+        {
+          "w": "Open",
+          "s": 647,
+          "e": 659
+        },
+        {
+          "w": "weight",
+          "s": 659,
+          "e": 665
+        },
+        {
+          "w": "releases",
+          "s": 665,
+          "e": 673
+        },
+        {
+          "w": "give",
+          "s": 673,
+          "e": 684
+        },
+        {
+          "w": "you",
+          "s": 684,
+          "e": 687
+        },
+        {
+          "w": "those",
+          "s": 687,
+          "e": 691
+        },
+        {
+          "w": "finished",
+          "s": 691,
+          "e": 699
+        },
+        {
+          "w": "weights",
+          "s": 699,
+          "e": 706
+        },
+        {
+          "w": "to",
+          "s": 706,
+          "e": 713
+        },
+        {
+          "w": "download",
+          "s": 713,
+          "e": 721
+        },
+        {
+          "w": "and",
+          "s": 721,
+          "e": 727
+        },
+        {
+          "w": "run,",
+          "s": 727,
+          "e": 732
+        },
+        {
+          "w": "while",
+          "s": 736,
+          "e": 746
+        },
+        {
+          "w": "still",
+          "s": 746,
+          "e": 752
+        },
+        {
+          "w": "keeping",
+          "s": 752,
+          "e": 762
+        },
+        {
+          "w": "their",
+          "s": 762,
+          "e": 766
+        },
+        {
+          "w": "original",
+          "s": 766,
+          "e": 775
+        },
+        {
+          "w": "training",
+          "s": 775,
+          "e": 784
+        },
+        {
+          "w": "data",
+          "s": 784,
+          "e": 790
+        },
+        {
+          "w": "secret.",
+          "s": 790,
+          "e": 800
+        }
+      ]
+    },
+    {
+      "paragraph": 3,
+      "chapterId": "02-the-recipe",
+      "startFrame": 1743,
+      "durationInFrames": 861,
+      "leadFrames": 9,
+      "voiceFrames": 840,
+      "audioFile": "voiceover/003.and-open-weight.mp3",
+      "timingSource": "whisper",
+      "text": "And open weight does not always mean zero rules. Before you ship a project, always glance at the model license. Families like Qwen, Gemma, and Mistral offer major releases under permissive Apache licensing, which lets you modify and sell products freely. Others, like Meta Llama, use a custom community license that adds extra rules once a business reaches massive scale. Closed source models skip downloading altogether. Instead, you agree to a provider's terms of service and simply rent intelligence one request at a time from their cloud.",
+      "words": [
+        {
+          "w": "And",
+          "s": 9,
+          "e": 17
+        },
+        {
+          "w": "open",
+          "s": 17,
+          "e": 23
+        },
+        {
+          "w": "weight",
+          "s": 23,
+          "e": 29
+        },
+        {
+          "w": "does",
+          "s": 29,
+          "e": 34
+        },
+        {
+          "w": "not",
+          "s": 34,
+          "e": 40
+        },
+        {
+          "w": "always",
+          "s": 40,
+          "e": 49
+        },
+        {
+          "w": "mean",
+          "s": 49,
+          "e": 57
+        },
+        {
+          "w": "zero",
+          "s": 57,
+          "e": 63
+        },
+        {
+          "w": "rules.",
+          "s": 63,
+          "e": 73
+        },
+        {
+          "w": "Before",
+          "s": 86,
+          "e": 102
+        },
+        {
+          "w": "you",
+          "s": 102,
+          "e": 108
+        },
+        {
+          "w": "ship",
+          "s": 108,
+          "e": 112
+        },
+        {
+          "w": "a",
+          "s": 112,
+          "e": 115
+        },
+        {
+          "w": "project,",
+          "s": 115,
+          "e": 125
+        },
+        {
+          "w": "always",
+          "s": 132,
+          "e": 142
+        },
+        {
+          "w": "glance",
+          "s": 142,
+          "e": 151
+        },
+        {
+          "w": "at",
+          "s": 151,
+          "e": 157
+        },
+        {
+          "w": "the",
+          "s": 157,
+          "e": 159
+        },
+        {
+          "w": "model",
+          "s": 158,
+          "e": 164
+        },
+        {
+          "w": "license.",
+          "s": 164,
+          "e": 172
+        },
+        {
+          "w": "Families",
+          "s": 191,
+          "e": 207
+        },
+        {
+          "w": "like",
+          "s": 207,
+          "e": 214
+        },
+        {
+          "w": "Qwen,",
+          "s": 214,
+          "e": 221
+        },
+        {
+          "w": "Gemma,",
+          "s": 229,
+          "e": 242
+        },
+        {
+          "w": "and",
+          "s": 242,
+          "e": 248
+        },
+        {
+          "w": "Mistral",
+          "s": 248,
+          "e": 257
+        },
+        {
+          "w": "offer",
+          "s": 257,
+          "e": 265
+        },
+        {
+          "w": "major",
+          "s": 265,
+          "e": 275
+        },
+        {
+          "w": "releases",
+          "s": 275,
+          "e": 286
+        },
+        {
+          "w": "under",
+          "s": 286,
+          "e": 297
+        },
+        {
+          "w": "permissive",
+          "s": 297,
+          "e": 312
+        },
+        {
+          "w": "Apache",
+          "s": 312,
+          "e": 316
+        },
+        {
+          "w": "licensing,",
+          "s": 316,
+          "e": 332
+        },
+        {
+          "w": "which",
+          "s": 340,
+          "e": 353
+        },
+        {
+          "w": "lets",
+          "s": 353,
+          "e": 358
+        },
+        {
+          "w": "you",
+          "s": 358,
+          "e": 362
+        },
+        {
+          "w": "modify",
+          "s": 362,
+          "e": 371
+        },
+        {
+          "w": "and",
+          "s": 371,
+          "e": 379
+        },
+        {
+          "w": "sell",
+          "s": 379,
+          "e": 383
+        },
+        {
+          "w": "products",
+          "s": 383,
+          "e": 392
+        },
+        {
+          "w": "freely.",
+          "s": 392,
+          "e": 401
+        },
+        {
+          "w": "Others,",
+          "s": 418,
+          "e": 433
+        },
+        {
+          "w": "like",
+          "s": 436,
+          "e": 442
+        },
+        {
+          "w": "Meta",
+          "s": 442,
+          "e": 448
+        },
+        {
+          "w": "Llama,",
+          "s": 448,
+          "e": 454
+        },
+        {
+          "w": "use",
+          "s": 459,
+          "e": 466
+        },
+        {
+          "w": "a",
+          "s": 466,
+          "e": 470
+        },
+        {
+          "w": "custom",
+          "s": 470,
+          "e": 478
+        },
+        {
+          "w": "community",
+          "s": 478,
+          "e": 486
+        },
+        {
+          "w": "license",
+          "s": 486,
+          "e": 498
+        },
+        {
+          "w": "that",
+          "s": 498,
+          "e": 506
+        },
+        {
+          "w": "adds",
+          "s": 506,
+          "e": 511
+        },
+        {
+          "w": "extra",
+          "s": 511,
+          "e": 519
+        },
+        {
+          "w": "rules",
+          "s": 519,
+          "e": 527
+        },
+        {
+          "w": "once",
+          "s": 527,
+          "e": 536
+        },
+        {
+          "w": "a",
+          "s": 536,
+          "e": 540
+        },
+        {
+          "w": "business",
+          "s": 540,
+          "e": 547
+        },
+        {
+          "w": "reaches",
+          "s": 547,
+          "e": 554
+        },
+        {
+          "w": "massive",
+          "s": 554,
+          "e": 565
+        },
+        {
+          "w": "scale.",
+          "s": 565,
+          "e": 575
+        },
+        {
+          "w": "Closed",
+          "s": 590,
+          "e": 605
+        },
+        {
+          "w": "source",
+          "s": 605,
+          "e": 609
+        },
+        {
+          "w": "models",
+          "s": 609,
+          "e": 619
+        },
+        {
+          "w": "skip",
+          "s": 619,
+          "e": 626
+        },
+        {
+          "w": "downloading",
+          "s": 626,
+          "e": 637
+        },
+        {
+          "w": "altogether.",
+          "s": 637,
+          "e": 647
+        },
+        {
+          "w": "Instead,",
+          "s": 661,
+          "e": 677
+        },
+        {
+          "w": "you",
+          "s": 685,
+          "e": 691
+        },
+        {
+          "w": "agree",
+          "s": 691,
+          "e": 698
+        },
+        {
+          "w": "to",
+          "s": 698,
+          "e": 704
+        },
+        {
+          "w": "a",
+          "s": 704,
+          "e": 707
+        },
+        {
+          "w": "provider's",
+          "s": 707,
+          "e": 721
+        },
+        {
+          "w": "terms",
+          "s": 721,
+          "e": 725
+        },
+        {
+          "w": "of",
+          "s": 725,
+          "e": 731
+        },
+        {
+          "w": "service",
+          "s": 731,
+          "e": 740
+        },
+        {
+          "w": "and",
+          "s": 740,
+          "e": 748
+        },
+        {
+          "w": "simply",
+          "s": 748,
+          "e": 755
+        },
+        {
+          "w": "rent",
+          "s": 755,
+          "e": 762
+        },
+        {
+          "w": "intelligence",
+          "s": 762,
+          "e": 773
+        },
+        {
+          "w": "one",
+          "s": 773,
+          "e": 785
+        },
+        {
+          "w": "request",
+          "s": 785,
+          "e": 794
+        },
+        {
+          "w": "at",
+          "s": 794,
+          "e": 801
+        },
+        {
+          "w": "a",
+          "s": 801,
+          "e": 805
+        },
+        {
+          "w": "time",
+          "s": 805,
+          "e": 812
+        },
+        {
+          "w": "from",
+          "s": 812,
+          "e": 823
+        },
+        {
+          "w": "their",
+          "s": 823,
+          "e": 828
+        },
+        {
+          "w": "cloud.",
+          "s": 828,
+          "e": 836
+        }
+      ]
+    },
+    {
+      "paragraph": 4,
+      "chapterId": "03-intelligence-and-speed",
+      "startFrame": 2622,
+      "durationInFrames": 957,
+      "leadFrames": 9,
+      "voiceFrames": 936,
+      "audioFile": "voiceover/004.now-let-us.mp3",
+      "timingSource": "whisper",
+      "text": "Now let us compare both sides directly where developers look first, raw intelligence. Closed source flagships from OpenAI, Anthropic, and Google still hold the crown on the hardest frontier work. Think multi hour coding agents, deep scientific reasoning, and tough computer use tasks where one small mistake derails everything. Because these labs spend billions on giant data centers and custom reinforcement learning, models like GPT, Claude, and Gemini keep pushing the ceiling upward. When you need maximum accuracy with zero tinkering, closed models remain hard to beat.",
+      "words": [
+        {
+          "w": "Now",
+          "s": 9,
+          "e": 16
+        },
+        {
+          "w": "let",
+          "s": 16,
+          "e": 20
+        },
+        {
+          "w": "us",
+          "s": 20,
+          "e": 24
+        },
+        {
+          "w": "compare",
+          "s": 24,
+          "e": 31
+        },
+        {
+          "w": "both",
+          "s": 31,
+          "e": 41
+        },
+        {
+          "w": "sides",
+          "s": 41,
+          "e": 50
+        },
+        {
+          "w": "directly",
+          "s": 50,
+          "e": 62
+        },
+        {
+          "w": "where",
+          "s": 62,
+          "e": 74
+        },
+        {
+          "w": "developers",
+          "s": 74,
+          "e": 86
+        },
+        {
+          "w": "look",
+          "s": 86,
+          "e": 97
+        },
+        {
+          "w": "first,",
+          "s": 97,
+          "e": 107
+        },
+        {
+          "w": "raw",
+          "s": 113,
+          "e": 124
+        },
+        {
+          "w": "intelligence.",
+          "s": 124,
+          "e": 138
+        },
+        {
+          "w": "Closed",
+          "s": 156,
+          "e": 167
+        },
+        {
+          "w": "source",
+          "s": 167,
+          "e": 173
+        },
+        {
+          "w": "flagships",
+          "s": 173,
+          "e": 194
+        },
+        {
+          "w": "from",
+          "s": 194,
+          "e": 197
+        },
+        {
+          "w": "OpenAI,",
+          "s": 197,
+          "e": 210
+        },
+        {
+          "w": "Anthropic,",
+          "s": 220,
+          "e": 237
+        },
+        {
+          "w": "and",
+          "s": 239,
+          "e": 245
+        },
+        {
+          "w": "Google",
+          "s": 245,
+          "e": 254
+        },
+        {
+          "w": "still",
+          "s": 254,
+          "e": 272
+        },
+        {
+          "w": "hold",
+          "s": 272,
+          "e": 281
+        },
+        {
+          "w": "the",
+          "s": 281,
+          "e": 284
+        },
+        {
+          "w": "crown",
+          "s": 284,
+          "e": 292
+        },
+        {
+          "w": "on",
+          "s": 292,
+          "e": 299
+        },
+        {
+          "w": "the",
+          "s": 299,
+          "e": 301
+        },
+        {
+          "w": "hardest",
+          "s": 301,
+          "e": 310
+        },
+        {
+          "w": "frontier",
+          "s": 310,
+          "e": 319
+        },
+        {
+          "w": "work.",
+          "s": 319,
+          "e": 330
+        },
+        {
+          "w": "Think",
+          "s": 349,
+          "e": 367
+        },
+        {
+          "w": "multi",
+          "s": 367,
+          "e": 377
+        },
+        {
+          "w": "hour",
+          "s": 377,
+          "e": 382
+        },
+        {
+          "w": "coding",
+          "s": 382,
+          "e": 388
+        },
+        {
+          "w": "agents,",
+          "s": 388,
+          "e": 401
+        },
+        {
+          "w": "deep",
+          "s": 409,
+          "e": 418
+        },
+        {
+          "w": "scientific",
+          "s": 418,
+          "e": 430
+        },
+        {
+          "w": "reasoning,",
+          "s": 430,
+          "e": 445
+        },
+        {
+          "w": "and",
+          "s": 451,
+          "e": 459
+        },
+        {
+          "w": "tough",
+          "s": 459,
+          "e": 466
+        },
+        {
+          "w": "computer",
+          "s": 466,
+          "e": 475
+        },
+        {
+          "w": "use",
+          "s": 475,
+          "e": 482
+        },
+        {
+          "w": "tasks",
+          "s": 482,
+          "e": 490
+        },
+        {
+          "w": "where",
+          "s": 490,
+          "e": 503
+        },
+        {
+          "w": "one",
+          "s": 503,
+          "e": 508
+        },
+        {
+          "w": "small",
+          "s": 508,
+          "e": 516
+        },
+        {
+          "w": "mistake",
+          "s": 516,
+          "e": 527
+        },
+        {
+          "w": "derails",
+          "s": 527,
+          "e": 539
+        },
+        {
+          "w": "everything.",
+          "s": 539,
+          "e": 550
+        },
+        {
+          "w": "Because",
+          "s": 565,
+          "e": 583
+        },
+        {
+          "w": "these",
+          "s": 583,
+          "e": 589
+        },
+        {
+          "w": "labs",
+          "s": 589,
+          "e": 597
+        },
+        {
+          "w": "spend",
+          "s": 597,
+          "e": 605
+        },
+        {
+          "w": "billions",
+          "s": 605,
+          "e": 616
+        },
+        {
+          "w": "on",
+          "s": 616,
+          "e": 626
+        },
+        {
+          "w": "giant",
+          "s": 626,
+          "e": 632
+        },
+        {
+          "w": "data",
+          "s": 632,
+          "e": 640
+        },
+        {
+          "w": "centers",
+          "s": 640,
+          "e": 649
+        },
+        {
+          "w": "and",
+          "s": 649,
+          "e": 656
+        },
+        {
+          "w": "custom",
+          "s": 656,
+          "e": 663
+        },
+        {
+          "w": "reinforcement",
+          "s": 663,
+          "e": 672
+        },
+        {
+          "w": "learning,",
+          "s": 672,
+          "e": 685
+        },
+        {
+          "w": "models",
+          "s": 694,
+          "e": 707
+        },
+        {
+          "w": "like",
+          "s": 707,
+          "e": 715
+        },
+        {
+          "w": "GPT,",
+          "s": 715,
+          "e": 730
+        },
+        {
+          "w": "Claude,",
+          "s": 734,
+          "e": 746
+        },
+        {
+          "w": "and",
+          "s": 747,
+          "e": 751
+        },
+        {
+          "w": "Gemini",
+          "s": 751,
+          "e": 759
+        },
+        {
+          "w": "keep",
+          "s": 759,
+          "e": 768
+        },
+        {
+          "w": "pushing",
+          "s": 768,
+          "e": 778
+        },
+        {
+          "w": "the",
+          "s": 778,
+          "e": 782
+        },
+        {
+          "w": "ceiling",
+          "s": 782,
+          "e": 787
+        },
+        {
+          "w": "upward.",
+          "s": 787,
+          "e": 796
+        },
+        {
+          "w": "When",
+          "s": 796,
+          "e": 815
+        },
+        {
+          "w": "you",
+          "s": 815,
+          "e": 822
+        },
+        {
+          "w": "need",
+          "s": 822,
+          "e": 826
+        },
+        {
+          "w": "maximum",
+          "s": 826,
+          "e": 836
+        },
+        {
+          "w": "accuracy",
+          "s": 836,
+          "e": 848
+        },
+        {
+          "w": "with",
+          "s": 848,
+          "e": 862
+        },
+        {
+          "w": "zero",
+          "s": 862,
+          "e": 868
+        },
+        {
+          "w": "tinkering,",
+          "s": 868,
+          "e": 885
+        },
+        {
+          "w": "closed",
+          "s": 887,
+          "e": 900
+        },
+        {
+          "w": "models",
+          "s": 900,
+          "e": 911
+        },
+        {
+          "w": "remain",
+          "s": 911,
+          "e": 918
+        },
+        {
+          "w": "hard",
+          "s": 918,
+          "e": 926
+        },
+        {
+          "w": "to",
+          "s": 926,
+          "e": 929
+        },
+        {
+          "w": "beat.",
+          "s": 929,
+          "e": 934
+        }
+      ]
+    },
+    {
+      "paragraph": 5,
+      "chapterId": "03-intelligence-and-speed",
+      "startFrame": 3579,
+      "durationInFrames": 870,
+      "leadFrames": 9,
+      "voiceFrames": 849,
+      "audioFile": "voiceover/005.here-is-the.mp3",
+      "timingSource": "whisper",
+      "text": "Here is the plot twist though. The gap between closed and open weight has shrunk dramatically. Modern open releases like DeepSeek, Qwen, and Llama now deliver reasoning and coding quality that rivals frontier systems from just months earlier. A big secret behind this leap is Mixture of Experts architecture. Instead of firing all of its parameters on each word, the model wakes up only a tiny slice of specialized experts for each prompt. That means you get flagship grade intelligence without needing a supercomputer just to generate one sentence.",
       "words": [
         {
           "w": "Here",
@@ -143,276 +1992,6232 @@
         {
           "w": "is",
           "s": 19,
-          "e": 23
+          "e": 25
         },
         {
           "w": "the",
-          "s": 23,
-          "e": 26
+          "s": 25,
+          "e": 29
         },
         {
-          "w": "main",
-          "s": 26,
-          "e": 31
+          "w": "plot",
+          "s": 29,
+          "e": 36
         },
         {
-          "w": "point.",
-          "s": 31,
-          "e": 38
+          "w": "twist",
+          "s": 36,
+          "e": 42
         },
         {
-          "w": "Split",
-          "s": 46,
-          "e": 60
-        },
-        {
-          "w": "your",
-          "s": 60,
-          "e": 66
-        },
-        {
-          "w": "script",
-          "s": 66,
-          "e": 76
-        },
-        {
-          "w": "into",
-          "s": 76,
-          "e": 82
-        },
-        {
-          "w": "one",
-          "s": 82,
-          "e": 89
-        },
-        {
-          "w": "paragraph",
-          "s": 89,
-          "e": 103
-        },
-        {
-          "w": "per",
-          "s": 103,
-          "e": 112
-        },
-        {
-          "w": "blank",
-          "s": 112,
-          "e": 119
-        },
-        {
-          "w": "line",
-          "s": 119,
-          "e": 128
-        },
-        {
-          "w": "so",
-          "s": 132,
-          "e": 137
-        },
-        {
-          "w": "each",
-          "s": 137,
-          "e": 143
-        },
-        {
-          "w": "paragraph",
-          "s": 143,
-          "e": 156
-        },
-        {
-          "w": "maps",
-          "s": 156,
-          "e": 167
-        },
-        {
-          "w": "to",
-          "s": 167,
-          "e": 175
-        },
-        {
-          "w": "one",
-          "s": 175,
-          "e": 182
-        },
-        {
-          "w": "voiceover",
-          "s": 182,
-          "e": 196
-        },
-        {
-          "w": "clip",
-          "s": 196,
-          "e": 203
-        },
-        {
-          "w": "and",
-          "s": 203,
-          "e": 216
-        },
-        {
-          "w": "one",
-          "s": 216,
-          "e": 223
-        },
-        {
-          "w": "Whisper",
-          "s": 223,
-          "e": 232
-        },
-        {
-          "w": "timing",
-          "s": 232,
-          "e": 242
-        },
-        {
-          "w": "sidecar.",
-          "s": 242,
-          "e": 257
-        }
-      ]
-    },
-    {
-      "paragraph": 3,
-      "chapterId": "03-outro",
-      "startFrame": 503,
-      "durationInFrames": 222,
-      "leadFrames": 9,
-      "voiceFrames": 201,
-      "audioFile": "voiceover/003.if-this-helped.mp3",
-      "timingSource": "whisper",
-      "text": "If this helped, hit like, subscribe to Spokio Studio, and drop a comment below. Thanks for watching, and see you in the next one.",
-      "words": [
-        {
-          "w": "If",
-          "s": 9,
-          "e": 17
-        },
-        {
-          "w": "this",
-          "s": 17,
-          "e": 22
-        },
-        {
-          "w": "helped,",
-          "s": 22,
-          "e": 31
-        },
-        {
-          "w": "hit",
-          "s": 35,
+          "w": "though.",
+          "s": 42,
           "e": 49
         },
         {
-          "w": "like,",
-          "s": 49,
-          "e": 56
+          "w": "The",
+          "s": 58,
+          "e": 73
         },
         {
-          "w": "subscribe",
-          "s": 61,
-          "e": 72
+          "w": "gap",
+          "s": 73,
+          "e": 80
         },
         {
-          "w": "to",
-          "s": 72,
-          "e": 79
-        },
-        {
-          "w": "Spokio",
-          "s": 79,
+          "w": "between",
+          "s": 80,
           "e": 89
         },
         {
-          "w": "Studio,",
+          "w": "closed",
           "s": 89,
-          "e": 94
+          "e": 101
         },
         {
           "w": "and",
-          "s": 103,
-          "e": 112
+          "s": 101,
+          "e": 107
         },
         {
-          "w": "drop",
-          "s": 112,
-          "e": 117
+          "w": "open",
+          "s": 107,
+          "e": 113
         },
         {
-          "w": "a",
-          "s": 117,
+          "w": "weight",
+          "s": 113,
           "e": 120
         },
         {
-          "w": "comment",
+          "w": "has",
           "s": 120,
           "e": 126
         },
         {
-          "w": "below.",
+          "w": "shrunk",
           "s": 126,
-          "e": 133
+          "e": 135
         },
         {
-          "w": "Thanks",
-          "s": 145,
-          "e": 155
+          "w": "dramatically.",
+          "s": 135,
+          "e": 145
         },
         {
-          "w": "for",
-          "s": 155,
-          "e": 158
+          "w": "Modern",
+          "s": 163,
+          "e": 179
         },
         {
-          "w": "watching,",
-          "s": 158,
-          "e": 167
-        },
-        {
-          "w": "and",
-          "s": 171,
-          "e": 180
-        },
-        {
-          "w": "see",
-          "s": 180,
-          "e": 183
-        },
-        {
-          "w": "you",
-          "s": 183,
+          "w": "open",
+          "s": 179,
           "e": 187
         },
         {
-          "w": "in",
+          "w": "releases",
           "s": 187,
-          "e": 190
+          "e": 197
+        },
+        {
+          "w": "like",
+          "s": 197,
+          "e": 210
+        },
+        {
+          "w": "DeepSeek,",
+          "s": 210,
+          "e": 230
+        },
+        {
+          "w": "Qwen,",
+          "s": 230,
+          "e": 241
+        },
+        {
+          "w": "and",
+          "s": 245,
+          "e": 250
+        },
+        {
+          "w": "Llama",
+          "s": 250,
+          "e": 259
+        },
+        {
+          "w": "now",
+          "s": 259,
+          "e": 268
+        },
+        {
+          "w": "deliver",
+          "s": 268,
+          "e": 278
+        },
+        {
+          "w": "reasoning",
+          "s": 278,
+          "e": 291
+        },
+        {
+          "w": "and",
+          "s": 291,
+          "e": 299
+        },
+        {
+          "w": "coding",
+          "s": 299,
+          "e": 306
+        },
+        {
+          "w": "quality",
+          "s": 306,
+          "e": 317
+        },
+        {
+          "w": "that",
+          "s": 317,
+          "e": 325
+        },
+        {
+          "w": "rivals",
+          "s": 325,
+          "e": 335
+        },
+        {
+          "w": "frontier",
+          "s": 335,
+          "e": 346
+        },
+        {
+          "w": "systems",
+          "s": 346,
+          "e": 355
+        },
+        {
+          "w": "from",
+          "s": 355,
+          "e": 370
+        },
+        {
+          "w": "just",
+          "s": 370,
+          "e": 375
+        },
+        {
+          "w": "months",
+          "s": 375,
+          "e": 381
+        },
+        {
+          "w": "earlier.",
+          "s": 381,
+          "e": 391
+        },
+        {
+          "w": "A",
+          "s": 403,
+          "e": 416
+        },
+        {
+          "w": "big",
+          "s": 416,
+          "e": 422
+        },
+        {
+          "w": "secret",
+          "s": 422,
+          "e": 433
+        },
+        {
+          "w": "behind",
+          "s": 433,
+          "e": 440
+        },
+        {
+          "w": "this",
+          "s": 440,
+          "e": 448
+        },
+        {
+          "w": "leap",
+          "s": 448,
+          "e": 454
+        },
+        {
+          "w": "is",
+          "s": 454,
+          "e": 460
+        },
+        {
+          "w": "Mixture",
+          "s": 460,
+          "e": 469
+        },
+        {
+          "w": "of",
+          "s": 469,
+          "e": 474
+        },
+        {
+          "w": "Experts",
+          "s": 474,
+          "e": 481
+        },
+        {
+          "w": "architecture.",
+          "s": 481,
+          "e": 491
+        },
+        {
+          "w": "Instead",
+          "s": 509,
+          "e": 524
+        },
+        {
+          "w": "of",
+          "s": 524,
+          "e": 530
+        },
+        {
+          "w": "firing",
+          "s": 530,
+          "e": 538
+        },
+        {
+          "w": "all",
+          "s": 538,
+          "e": 547
+        },
+        {
+          "w": "of",
+          "s": 547,
+          "e": 551
+        },
+        {
+          "w": "its",
+          "s": 551,
+          "e": 554
+        },
+        {
+          "w": "parameters",
+          "s": 554,
+          "e": 562
+        },
+        {
+          "w": "on",
+          "s": 562,
+          "e": 571
+        },
+        {
+          "w": "each",
+          "s": 571,
+          "e": 576
+        },
+        {
+          "w": "word,",
+          "s": 576,
+          "e": 584
         },
         {
           "w": "the",
-          "s": 190,
-          "e": 192
+          "s": 589,
+          "e": 593
         },
         {
-          "w": "next",
+          "w": "model",
+          "s": 593,
+          "e": 601
+        },
+        {
+          "w": "wakes",
+          "s": 601,
+          "e": 606
+        },
+        {
+          "w": "up",
+          "s": 606,
+          "e": 613
+        },
+        {
+          "w": "only",
+          "s": 613,
+          "e": 621
+        },
+        {
+          "w": "a",
+          "s": 621,
+          "e": 625
+        },
+        {
+          "w": "tiny",
+          "s": 625,
+          "e": 632
+        },
+        {
+          "w": "slice",
+          "s": 632,
+          "e": 642
+        },
+        {
+          "w": "of",
+          "s": 642,
+          "e": 649
+        },
+        {
+          "w": "specialized",
+          "s": 649,
+          "e": 659
+        },
+        {
+          "w": "experts",
+          "s": 659,
+          "e": 674
+        },
+        {
+          "w": "for",
+          "s": 674,
+          "e": 682
+        },
+        {
+          "w": "each",
+          "s": 682,
+          "e": 686
+        },
+        {
+          "w": "prompt.",
+          "s": 686,
+          "e": 695
+        },
+        {
+          "w": "That",
+          "s": 703,
+          "e": 718
+        },
+        {
+          "w": "means",
+          "s": 718,
+          "e": 725
+        },
+        {
+          "w": "you",
+          "s": 725,
+          "e": 730
+        },
+        {
+          "w": "get",
+          "s": 730,
+          "e": 734
+        },
+        {
+          "w": "flagship",
+          "s": 734,
+          "e": 745
+        },
+        {
+          "w": "grade",
+          "s": 745,
+          "e": 753
+        },
+        {
+          "w": "intelligence",
+          "s": 753,
+          "e": 766
+        },
+        {
+          "w": "without",
+          "s": 766,
+          "e": 779
+        },
+        {
+          "w": "needing",
+          "s": 779,
+          "e": 785
+        },
+        {
+          "w": "a",
+          "s": 785,
+          "e": 791
+        },
+        {
+          "w": "supercomputer",
+          "s": 791,
+          "e": 799
+        },
+        {
+          "w": "just",
+          "s": 799,
+          "e": 815
+        },
+        {
+          "w": "to",
+          "s": 815,
+          "e": 820
+        },
+        {
+          "w": "generate",
+          "s": 820,
+          "e": 827
+        },
+        {
+          "w": "one",
+          "s": 827,
+          "e": 834
+        },
+        {
+          "w": "sentence.",
+          "s": 834,
+          "e": 844
+        }
+      ]
+    },
+    {
+      "paragraph": 6,
+      "chapterId": "03-intelligence-and-speed",
+      "startFrame": 4449,
+      "durationInFrames": 882,
+      "leadFrames": 9,
+      "voiceFrames": 861,
+      "audioFile": "voiceover/006.speed-tells-an.mp3",
+      "timingSource": "whisper",
+      "text": "Speed tells an equally interesting story. Closed APIs stream tokens fast because providers spread your prompt across massive clusters, yet every single message still travels over the internet and waits in a shared queue. Compact open models like Gemma or smaller Qwen variants can run directly on a modern laptop with near instant startup and predictable speed. Even better, smaller open models are often tuned for one focused job, like extracting structured data or routing support tickets, where a nimble local model easily outruns a giant cloud brain.",
+      "words": [
+        {
+          "w": "Speed",
+          "s": 9,
+          "e": 22
+        },
+        {
+          "w": "tells",
+          "s": 22,
+          "e": 28
+        },
+        {
+          "w": "an",
+          "s": 28,
+          "e": 39
+        },
+        {
+          "w": "equally",
+          "s": 39,
+          "e": 47
+        },
+        {
+          "w": "interesting",
+          "s": 47,
+          "e": 56
+        },
+        {
+          "w": "story.",
+          "s": 56,
+          "e": 70
+        },
+        {
+          "w": "Closed",
+          "s": 88,
+          "e": 105
+        },
+        {
+          "w": "APIs",
+          "s": 105,
+          "e": 115
+        },
+        {
+          "w": "stream",
+          "s": 115,
+          "e": 130
+        },
+        {
+          "w": "tokens",
+          "s": 130,
+          "e": 137
+        },
+        {
+          "w": "fast",
+          "s": 137,
+          "e": 151
+        },
+        {
+          "w": "because",
+          "s": 151,
+          "e": 163
+        },
+        {
+          "w": "providers",
+          "s": 163,
+          "e": 176
+        },
+        {
+          "w": "spread",
+          "s": 176,
+          "e": 185
+        },
+        {
+          "w": "your",
+          "s": 185,
+          "e": 191
+        },
+        {
+          "w": "prompt",
           "s": 191,
-          "e": 195
+          "e": 200
+        },
+        {
+          "w": "across",
+          "s": 200,
+          "e": 207
+        },
+        {
+          "w": "massive",
+          "s": 207,
+          "e": 219
+        },
+        {
+          "w": "clusters,",
+          "s": 219,
+          "e": 230
+        },
+        {
+          "w": "yet",
+          "s": 238,
+          "e": 250
+        },
+        {
+          "w": "every",
+          "s": 250,
+          "e": 256
+        },
+        {
+          "w": "single",
+          "s": 256,
+          "e": 264
+        },
+        {
+          "w": "message",
+          "s": 264,
+          "e": 274
+        },
+        {
+          "w": "still",
+          "s": 274,
+          "e": 283
+        },
+        {
+          "w": "travels",
+          "s": 283,
+          "e": 295
+        },
+        {
+          "w": "over",
+          "s": 295,
+          "e": 301
+        },
+        {
+          "w": "the",
+          "s": 301,
+          "e": 305
+        },
+        {
+          "w": "internet",
+          "s": 305,
+          "e": 312
+        },
+        {
+          "w": "and",
+          "s": 312,
+          "e": 319
+        },
+        {
+          "w": "waits",
+          "s": 319,
+          "e": 325
+        },
+        {
+          "w": "in",
+          "s": 325,
+          "e": 330
+        },
+        {
+          "w": "a",
+          "s": 330,
+          "e": 333
+        },
+        {
+          "w": "shared",
+          "s": 333,
+          "e": 338
+        },
+        {
+          "w": "queue.",
+          "s": 338,
+          "e": 346
+        },
+        {
+          "w": "Compact",
+          "s": 370,
+          "e": 386
+        },
+        {
+          "w": "open",
+          "s": 386,
+          "e": 392
+        },
+        {
+          "w": "models",
+          "s": 392,
+          "e": 402
+        },
+        {
+          "w": "like",
+          "s": 402,
+          "e": 410
+        },
+        {
+          "w": "Gemma",
+          "s": 410,
+          "e": 422
+        },
+        {
+          "w": "or",
+          "s": 422,
+          "e": 427
+        },
+        {
+          "w": "smaller",
+          "s": 427,
+          "e": 437
+        },
+        {
+          "w": "Qwen",
+          "s": 437,
+          "e": 447
+        },
+        {
+          "w": "variants",
+          "s": 447,
+          "e": 456
+        },
+        {
+          "w": "can",
+          "s": 456,
+          "e": 466
+        },
+        {
+          "w": "run",
+          "s": 466,
+          "e": 471
+        },
+        {
+          "w": "directly",
+          "s": 471,
+          "e": 482
+        },
+        {
+          "w": "on",
+          "s": 482,
+          "e": 487
+        },
+        {
+          "w": "a",
+          "s": 487,
+          "e": 489
+        },
+        {
+          "w": "modern",
+          "s": 488,
+          "e": 495
+        },
+        {
+          "w": "laptop",
+          "s": 495,
+          "e": 506
+        },
+        {
+          "w": "with",
+          "s": 506,
+          "e": 514
+        },
+        {
+          "w": "near",
+          "s": 514,
+          "e": 520
+        },
+        {
+          "w": "instant",
+          "s": 520,
+          "e": 527
+        },
+        {
+          "w": "startup",
+          "s": 527,
+          "e": 539
+        },
+        {
+          "w": "and",
+          "s": 539,
+          "e": 546
+        },
+        {
+          "w": "predictable",
+          "s": 546,
+          "e": 554
+        },
+        {
+          "w": "speed.",
+          "s": 554,
+          "e": 566
+        },
+        {
+          "w": "Even",
+          "s": 575,
+          "e": 591
+        },
+        {
+          "w": "better,",
+          "s": 591,
+          "e": 599
+        },
+        {
+          "w": "smaller",
+          "s": 604,
+          "e": 617
+        },
+        {
+          "w": "open",
+          "s": 617,
+          "e": 625
+        },
+        {
+          "w": "models",
+          "s": 625,
+          "e": 634
+        },
+        {
+          "w": "are",
+          "s": 634,
+          "e": 640
+        },
+        {
+          "w": "often",
+          "s": 640,
+          "e": 646
+        },
+        {
+          "w": "tuned",
+          "s": 646,
+          "e": 654
+        },
+        {
+          "w": "for",
+          "s": 654,
+          "e": 659
+        },
+        {
+          "w": "one",
+          "s": 659,
+          "e": 664
+        },
+        {
+          "w": "focused",
+          "s": 664,
+          "e": 674
+        },
+        {
+          "w": "job,",
+          "s": 674,
+          "e": 685
+        },
+        {
+          "w": "like",
+          "s": 688,
+          "e": 696
+        },
+        {
+          "w": "extracting",
+          "s": 696,
+          "e": 709
+        },
+        {
+          "w": "structured",
+          "s": 709,
+          "e": 718
+        },
+        {
+          "w": "data",
+          "s": 718,
+          "e": 730
+        },
+        {
+          "w": "or",
+          "s": 730,
+          "e": 739
+        },
+        {
+          "w": "routing",
+          "s": 739,
+          "e": 748
+        },
+        {
+          "w": "support",
+          "s": 748,
+          "e": 754
+        },
+        {
+          "w": "tickets,",
+          "s": 754,
+          "e": 766
+        },
+        {
+          "w": "where",
+          "s": 772,
+          "e": 779
+        },
+        {
+          "w": "a",
+          "s": 779,
+          "e": 784
+        },
+        {
+          "w": "nimble",
+          "s": 784,
+          "e": 793
+        },
+        {
+          "w": "local",
+          "s": 793,
+          "e": 797
+        },
+        {
+          "w": "model",
+          "s": 797,
+          "e": 808
+        },
+        {
+          "w": "easily",
+          "s": 808,
+          "e": 819
+        },
+        {
+          "w": "outruns",
+          "s": 819,
+          "e": 838
+        },
+        {
+          "w": "a",
+          "s": 838,
+          "e": 840
+        },
+        {
+          "w": "giant",
+          "s": 838,
+          "e": 844
+        },
+        {
+          "w": "cloud",
+          "s": 844,
+          "e": 852
+        },
+        {
+          "w": "brain.",
+          "s": 852,
+          "e": 860
+        }
+      ]
+    },
+    {
+      "paragraph": 7,
+      "chapterId": "04-cost-and-hardware",
+      "startFrame": 5349,
+      "durationInFrames": 824,
+      "leadFrames": 9,
+      "voiceFrames": 803,
+      "audioFile": "voiceover/007.next-up-is.mp3",
+      "timingSource": "whisper",
+      "text": "Next up is the factor that surprises beginners the most, true cost. Closed models are famously easy to start because you pay purely for what you use. Testing an idea with GPT, Claude, or Gemini might cost only pennies a day in API tokens, with zero upfront hardware investment. No graphics cards to buy, no servers to patch, and no power bills to monitor. For prototypes, weekend side projects, and early apps with light traffic, paying a few dollars per million tokens is almost impossible to beat.",
+      "words": [
+        {
+          "w": "Next",
+          "s": 9,
+          "e": 20
+        },
+        {
+          "w": "up",
+          "s": 20,
+          "e": 26
+        },
+        {
+          "w": "is",
+          "s": 26,
+          "e": 32
+        },
+        {
+          "w": "the",
+          "s": 32,
+          "e": 35
+        },
+        {
+          "w": "factor",
+          "s": 35,
+          "e": 45
+        },
+        {
+          "w": "that",
+          "s": 45,
+          "e": 49
+        },
+        {
+          "w": "surprises",
+          "s": 49,
+          "e": 61
+        },
+        {
+          "w": "beginners",
+          "s": 61,
+          "e": 72
+        },
+        {
+          "w": "the",
+          "s": 72,
+          "e": 79
+        },
+        {
+          "w": "most,",
+          "s": 79,
+          "e": 88
+        },
+        {
+          "w": "true",
+          "s": 95,
+          "e": 102
+        },
+        {
+          "w": "cost.",
+          "s": 102,
+          "e": 111
+        },
+        {
+          "w": "Closed",
+          "s": 125,
+          "e": 140
+        },
+        {
+          "w": "models",
+          "s": 140,
+          "e": 146
+        },
+        {
+          "w": "are",
+          "s": 146,
+          "e": 154
+        },
+        {
+          "w": "famously",
+          "s": 154,
+          "e": 162
+        },
+        {
+          "w": "easy",
+          "s": 162,
+          "e": 170
+        },
+        {
+          "w": "to",
+          "s": 170,
+          "e": 176
+        },
+        {
+          "w": "start",
+          "s": 176,
+          "e": 183
+        },
+        {
+          "w": "because",
+          "s": 183,
+          "e": 191
+        },
+        {
+          "w": "you",
+          "s": 191,
+          "e": 196
+        },
+        {
+          "w": "pay",
+          "s": 196,
+          "e": 200
+        },
+        {
+          "w": "purely",
+          "s": 200,
+          "e": 211
+        },
+        {
+          "w": "for",
+          "s": 211,
+          "e": 217
+        },
+        {
+          "w": "what",
+          "s": 217,
+          "e": 221
+        },
+        {
+          "w": "you",
+          "s": 221,
+          "e": 224
+        },
+        {
+          "w": "use.",
+          "s": 224,
+          "e": 233
+        },
+        {
+          "w": "Testing",
+          "s": 246,
+          "e": 260
+        },
+        {
+          "w": "an",
+          "s": 260,
+          "e": 265
+        },
+        {
+          "w": "idea",
+          "s": 265,
+          "e": 272
+        },
+        {
+          "w": "with",
+          "s": 272,
+          "e": 278
+        },
+        {
+          "w": "GPT,",
+          "s": 278,
+          "e": 292
+        },
+        {
+          "w": "Claude,",
+          "s": 296,
+          "e": 310
+        },
+        {
+          "w": "or",
+          "s": 310,
+          "e": 313
+        },
+        {
+          "w": "Gemini",
+          "s": 313,
+          "e": 322
+        },
+        {
+          "w": "might",
+          "s": 322,
+          "e": 332
+        },
+        {
+          "w": "cost",
+          "s": 332,
+          "e": 340
+        },
+        {
+          "w": "only",
+          "s": 340,
+          "e": 348
+        },
+        {
+          "w": "pennies",
+          "s": 348,
+          "e": 361
+        },
+        {
+          "w": "a",
+          "s": 361,
+          "e": 363
+        },
+        {
+          "w": "day",
+          "s": 362,
+          "e": 368
+        },
+        {
+          "w": "in",
+          "s": 368,
+          "e": 374
+        },
+        {
+          "w": "API",
+          "s": 374,
+          "e": 379
+        },
+        {
+          "w": "tokens,",
+          "s": 379,
+          "e": 392
+        },
+        {
+          "w": "with",
+          "s": 400,
+          "e": 411
+        },
+        {
+          "w": "zero",
+          "s": 411,
+          "e": 419
+        },
+        {
+          "w": "upfront",
+          "s": 419,
+          "e": 429
+        },
+        {
+          "w": "hardware",
+          "s": 429,
+          "e": 440
+        },
+        {
+          "w": "investment.",
+          "s": 440,
+          "e": 454
+        },
+        {
+          "w": "No",
+          "s": 461,
+          "e": 475
+        },
+        {
+          "w": "graphics",
+          "s": 475,
+          "e": 484
+        },
+        {
+          "w": "cards",
+          "s": 484,
+          "e": 491
+        },
+        {
+          "w": "to",
+          "s": 491,
+          "e": 499
+        },
+        {
+          "w": "buy,",
+          "s": 499,
+          "e": 503
+        },
+        {
+          "w": "no",
+          "s": 508,
+          "e": 514
+        },
+        {
+          "w": "servers",
+          "s": 514,
+          "e": 525
+        },
+        {
+          "w": "to",
+          "s": 525,
+          "e": 529
+        },
+        {
+          "w": "patch,",
+          "s": 529,
+          "e": 537
+        },
+        {
+          "w": "and",
+          "s": 542,
+          "e": 547
+        },
+        {
+          "w": "no",
+          "s": 547,
+          "e": 551
+        },
+        {
+          "w": "power",
+          "s": 551,
+          "e": 559
+        },
+        {
+          "w": "bills",
+          "s": 559,
+          "e": 563
+        },
+        {
+          "w": "to",
+          "s": 563,
+          "e": 571
+        },
+        {
+          "w": "monitor.",
+          "s": 571,
+          "e": 579
+        },
+        {
+          "w": "For",
+          "s": 590,
+          "e": 604
+        },
+        {
+          "w": "prototypes,",
+          "s": 604,
+          "e": 615
+        },
+        {
+          "w": "weekend",
+          "s": 624,
+          "e": 633
+        },
+        {
+          "w": "side",
+          "s": 633,
+          "e": 641
+        },
+        {
+          "w": "projects,",
+          "s": 641,
+          "e": 654
+        },
+        {
+          "w": "and",
+          "s": 661,
+          "e": 665
+        },
+        {
+          "w": "early",
+          "s": 665,
+          "e": 671
+        },
+        {
+          "w": "apps",
+          "s": 671,
+          "e": 679
+        },
+        {
+          "w": "with",
+          "s": 679,
+          "e": 686
+        },
+        {
+          "w": "light",
+          "s": 686,
+          "e": 691
+        },
+        {
+          "w": "traffic,",
+          "s": 691,
+          "e": 703
+        },
+        {
+          "w": "paying",
+          "s": 707,
+          "e": 717
+        },
+        {
+          "w": "a",
+          "s": 717,
+          "e": 720
+        },
+        {
+          "w": "few",
+          "s": 720,
+          "e": 724
+        },
+        {
+          "w": "dollars",
+          "s": 724,
+          "e": 731
+        },
+        {
+          "w": "per",
+          "s": 731,
+          "e": 738
+        },
+        {
+          "w": "million",
+          "s": 738,
+          "e": 744
+        },
+        {
+          "w": "tokens",
+          "s": 744,
+          "e": 755
+        },
+        {
+          "w": "is",
+          "s": 755,
+          "e": 766
+        },
+        {
+          "w": "almost",
+          "s": 766,
+          "e": 772
+        },
+        {
+          "w": "impossible",
+          "s": 772,
+          "e": 787
+        },
+        {
+          "w": "to",
+          "s": 787,
+          "e": 794
+        },
+        {
+          "w": "beat.",
+          "s": 794,
+          "e": 799
+        }
+      ]
+    },
+    {
+      "paragraph": 8,
+      "chapterId": "04-cost-and-hardware",
+      "startFrame": 6173,
+      "durationInFrames": 869,
+      "leadFrames": 9,
+      "voiceFrames": 848,
+      "audioFile": "voiceover/008.open-weight-models.mp3",
+      "timingSource": "whisper",
+      "text": "Open weight models flip that math completely. The download itself is free, but running the weights requires real compute. Think of memory like the desk space needed to hold a giant textbook open. Small models fit comfortably inside a laptop with sixteen or thirty two gigabytes of unified memory, especially after quantization shrinks each weight to take less room. Large frontier open models, however, demand expensive dedicated GPUs or rented cloud servers. If your server sits idle overnight, you still pay for the hardware every single hour.",
+      "words": [
+        {
+          "w": "Open",
+          "s": 9,
+          "e": 20
+        },
+        {
+          "w": "weight",
+          "s": 20,
+          "e": 25
+        },
+        {
+          "w": "models",
+          "s": 25,
+          "e": 32
+        },
+        {
+          "w": "flip",
+          "s": 32,
+          "e": 41
+        },
+        {
+          "w": "that",
+          "s": 41,
+          "e": 50
+        },
+        {
+          "w": "math",
+          "s": 50,
+          "e": 56
+        },
+        {
+          "w": "completely.",
+          "s": 56,
+          "e": 67
+        },
+        {
+          "w": "The",
+          "s": 77,
+          "e": 89
+        },
+        {
+          "w": "download",
+          "s": 89,
+          "e": 97
+        },
+        {
+          "w": "itself",
+          "s": 97,
+          "e": 104
+        },
+        {
+          "w": "is",
+          "s": 104,
+          "e": 112
+        },
+        {
+          "w": "free,",
+          "s": 112,
+          "e": 119
+        },
+        {
+          "w": "but",
+          "s": 124,
+          "e": 133
+        },
+        {
+          "w": "running",
+          "s": 133,
+          "e": 140
+        },
+        {
+          "w": "the",
+          "s": 140,
+          "e": 144
+        },
+        {
+          "w": "weights",
+          "s": 144,
+          "e": 150
+        },
+        {
+          "w": "requires",
+          "s": 150,
+          "e": 158
+        },
+        {
+          "w": "real",
+          "s": 158,
+          "e": 171
+        },
+        {
+          "w": "compute.",
+          "s": 171,
+          "e": 181
+        },
+        {
+          "w": "Think",
+          "s": 194,
+          "e": 209
+        },
+        {
+          "w": "of",
+          "s": 209,
+          "e": 213
+        },
+        {
+          "w": "memory",
+          "s": 213,
+          "e": 221
+        },
+        {
+          "w": "like",
+          "s": 221,
+          "e": 229
+        },
+        {
+          "w": "the",
+          "s": 229,
+          "e": 232
+        },
+        {
+          "w": "desk",
+          "s": 232,
+          "e": 239
+        },
+        {
+          "w": "space",
+          "s": 239,
+          "e": 245
+        },
+        {
+          "w": "needed",
+          "s": 245,
+          "e": 254
+        },
+        {
+          "w": "to",
+          "s": 254,
+          "e": 259
+        },
+        {
+          "w": "hold",
+          "s": 259,
+          "e": 264
+        },
+        {
+          "w": "a",
+          "s": 264,
+          "e": 268
+        },
+        {
+          "w": "giant",
+          "s": 268,
+          "e": 274
+        },
+        {
+          "w": "textbook",
+          "s": 274,
+          "e": 284
+        },
+        {
+          "w": "open.",
+          "s": 284,
+          "e": 295
+        },
+        {
+          "w": "Small",
+          "s": 310,
+          "e": 325
+        },
+        {
+          "w": "models",
+          "s": 325,
+          "e": 334
+        },
+        {
+          "w": "fit",
+          "s": 334,
+          "e": 341
+        },
+        {
+          "w": "comfortably",
+          "s": 341,
+          "e": 353
+        },
+        {
+          "w": "inside",
+          "s": 353,
+          "e": 362
+        },
+        {
+          "w": "a",
+          "s": 362,
+          "e": 368
+        },
+        {
+          "w": "laptop",
+          "s": 368,
+          "e": 376
+        },
+        {
+          "w": "with",
+          "s": 376,
+          "e": 385
+        },
+        {
+          "w": "sixteen",
+          "s": 385,
+          "e": 394
+        },
+        {
+          "w": "or",
+          "s": 394,
+          "e": 403
+        },
+        {
+          "w": "thirty",
+          "s": 403,
+          "e": 408
+        },
+        {
+          "w": "two",
+          "s": 408,
+          "e": 410
+        },
+        {
+          "w": "gigabytes",
+          "s": 410,
+          "e": 422
+        },
+        {
+          "w": "of",
+          "s": 422,
+          "e": 432
+        },
+        {
+          "w": "unified",
+          "s": 432,
+          "e": 439
+        },
+        {
+          "w": "memory,",
+          "s": 439,
+          "e": 450
+        },
+        {
+          "w": "especially",
+          "s": 457,
+          "e": 475
+        },
+        {
+          "w": "after",
+          "s": 475,
+          "e": 487
+        },
+        {
+          "w": "quantization",
+          "s": 487,
+          "e": 502
+        },
+        {
+          "w": "shrinks",
+          "s": 502,
+          "e": 518
+        },
+        {
+          "w": "each",
+          "s": 518,
+          "e": 522
+        },
+        {
+          "w": "weight",
+          "s": 522,
+          "e": 529
+        },
+        {
+          "w": "to",
+          "s": 529,
+          "e": 534
+        },
+        {
+          "w": "take",
+          "s": 534,
+          "e": 539
+        },
+        {
+          "w": "less",
+          "s": 539,
+          "e": 544
+        },
+        {
+          "w": "room.",
+          "s": 544,
+          "e": 551
+        },
+        {
+          "w": "Large",
+          "s": 574,
+          "e": 589
+        },
+        {
+          "w": "frontier",
+          "s": 589,
+          "e": 599
+        },
+        {
+          "w": "open",
+          "s": 599,
+          "e": 607
+        },
+        {
+          "w": "models,",
+          "s": 607,
+          "e": 617
+        },
+        {
+          "w": "however,",
+          "s": 620,
+          "e": 625
+        },
+        {
+          "w": "demand",
+          "s": 630,
+          "e": 639
+        },
+        {
+          "w": "expensive",
+          "s": 639,
+          "e": 657
+        },
+        {
+          "w": "dedicated",
+          "s": 660,
+          "e": 667
+        },
+        {
+          "w": "GPUs",
+          "s": 667,
+          "e": 695
+        },
+        {
+          "w": "or",
+          "s": 695,
+          "e": 697
+        },
+        {
+          "w": "rented",
+          "s": 697,
+          "e": 706
+        },
+        {
+          "w": "cloud",
+          "s": 706,
+          "e": 713
+        },
+        {
+          "w": "servers.",
+          "s": 713,
+          "e": 725
+        },
+        {
+          "w": "If",
+          "s": 735,
+          "e": 751
+        },
+        {
+          "w": "your",
+          "s": 751,
+          "e": 754
+        },
+        {
+          "w": "server",
+          "s": 754,
+          "e": 762
+        },
+        {
+          "w": "sits",
+          "s": 762,
+          "e": 766
+        },
+        {
+          "w": "idle",
+          "s": 766,
+          "e": 775
+        },
+        {
+          "w": "overnight,",
+          "s": 775,
+          "e": 784
+        },
+        {
+          "w": "you",
+          "s": 789,
+          "e": 793
+        },
+        {
+          "w": "still",
+          "s": 793,
+          "e": 798
+        },
+        {
+          "w": "pay",
+          "s": 798,
+          "e": 803
+        },
+        {
+          "w": "for",
+          "s": 803,
+          "e": 808
+        },
+        {
+          "w": "the",
+          "s": 808,
+          "e": 810
+        },
+        {
+          "w": "hardware",
+          "s": 810,
+          "e": 818
+        },
+        {
+          "w": "every",
+          "s": 818,
+          "e": 827
+        },
+        {
+          "w": "single",
+          "s": 827,
+          "e": 835
+        },
+        {
+          "w": "hour.",
+          "s": 835,
+          "e": 844
+        }
+      ]
+    },
+    {
+      "paragraph": 9,
+      "chapterId": "04-cost-and-hardware",
+      "startFrame": 7042,
+      "durationInFrames": 900,
+      "leadFrames": 9,
+      "voiceFrames": 879,
+      "audioFile": "voiceover/009.so-when-does.mp3",
+      "timingSource": "whisper",
+      "text": "So when does open weight actually become cheaper? It comes down to volume and utilization. Picture a crossover graph where your app starts small and grows to millions of daily requests. With closed APIs, your bill climbs steadily with every token you send, and heavy reasoning features multiply that cost fast. Once your traffic stays consistently high, hosting an open model like DeepSeek, Qwen, or Mistral on dedicated GPUs flattens your cost curve dramatically. Low traffic favors closed APIs, while steady high volume unlocks massive open weight savings.",
+      "words": [
+        {
+          "w": "So",
+          "s": 9,
+          "e": 17
+        },
+        {
+          "w": "when",
+          "s": 17,
+          "e": 22
+        },
+        {
+          "w": "does",
+          "s": 22,
+          "e": 26
+        },
+        {
+          "w": "open",
+          "s": 26,
+          "e": 34
+        },
+        {
+          "w": "weight",
+          "s": 34,
+          "e": 41
+        },
+        {
+          "w": "actually",
+          "s": 41,
+          "e": 51
+        },
+        {
+          "w": "become",
+          "s": 51,
+          "e": 59
+        },
+        {
+          "w": "cheaper?",
+          "s": 59,
+          "e": 71
+        },
+        {
+          "w": "It",
+          "s": 77,
+          "e": 93
+        },
+        {
+          "w": "comes",
+          "s": 93,
+          "e": 98
+        },
+        {
+          "w": "down",
+          "s": 98,
+          "e": 104
+        },
+        {
+          "w": "to",
+          "s": 104,
+          "e": 109
+        },
+        {
+          "w": "volume",
+          "s": 109,
+          "e": 119
+        },
+        {
+          "w": "and",
+          "s": 119,
+          "e": 127
+        },
+        {
+          "w": "utilization.",
+          "s": 127,
+          "e": 136
+        },
+        {
+          "w": "Picture",
+          "s": 162,
+          "e": 178
+        },
+        {
+          "w": "a",
+          "s": 178,
+          "e": 182
+        },
+        {
+          "w": "crossover",
+          "s": 182,
+          "e": 191
+        },
+        {
+          "w": "graph",
+          "s": 191,
+          "e": 201
+        },
+        {
+          "w": "where",
+          "s": 201,
+          "e": 209
+        },
+        {
+          "w": "your",
+          "s": 209,
+          "e": 213
+        },
+        {
+          "w": "app",
+          "s": 213,
+          "e": 218
+        },
+        {
+          "w": "starts",
+          "s": 218,
+          "e": 224
+        },
+        {
+          "w": "small",
+          "s": 224,
+          "e": 234
+        },
+        {
+          "w": "and",
+          "s": 234,
+          "e": 242
+        },
+        {
+          "w": "grows",
+          "s": 242,
+          "e": 250
+        },
+        {
+          "w": "to",
+          "s": 250,
+          "e": 255
+        },
+        {
+          "w": "millions",
+          "s": 255,
+          "e": 263
+        },
+        {
+          "w": "of",
+          "s": 263,
+          "e": 270
+        },
+        {
+          "w": "daily",
+          "s": 270,
+          "e": 275
+        },
+        {
+          "w": "requests.",
+          "s": 275,
+          "e": 287
+        },
+        {
+          "w": "With",
+          "s": 298,
+          "e": 313
+        },
+        {
+          "w": "closed",
+          "s": 313,
+          "e": 321
+        },
+        {
+          "w": "APIs,",
+          "s": 321,
+          "e": 331
+        },
+        {
+          "w": "your",
+          "s": 340,
+          "e": 344
+        },
+        {
+          "w": "bill",
+          "s": 344,
+          "e": 349
+        },
+        {
+          "w": "climbs",
+          "s": 349,
+          "e": 355
+        },
+        {
+          "w": "steadily",
+          "s": 355,
+          "e": 366
+        },
+        {
+          "w": "with",
+          "s": 366,
+          "e": 374
+        },
+        {
+          "w": "every",
+          "s": 374,
+          "e": 380
+        },
+        {
+          "w": "token",
+          "s": 380,
+          "e": 389
+        },
+        {
+          "w": "you",
+          "s": 389,
+          "e": 394
+        },
+        {
+          "w": "send,",
+          "s": 394,
+          "e": 402
+        },
+        {
+          "w": "and",
+          "s": 406,
+          "e": 416
+        },
+        {
+          "w": "heavy",
+          "s": 416,
+          "e": 422
+        },
+        {
+          "w": "reasoning",
+          "s": 422,
+          "e": 431
+        },
+        {
+          "w": "features",
+          "s": 431,
+          "e": 440
+        },
+        {
+          "w": "multiply",
+          "s": 440,
+          "e": 452
+        },
+        {
+          "w": "that",
+          "s": 452,
+          "e": 463
+        },
+        {
+          "w": "cost",
+          "s": 463,
+          "e": 470
+        },
+        {
+          "w": "fast.",
+          "s": 470,
+          "e": 482
+        },
+        {
+          "w": "Once",
+          "s": 493,
+          "e": 507
+        },
+        {
+          "w": "your",
+          "s": 507,
+          "e": 510
+        },
+        {
+          "w": "traffic",
+          "s": 510,
+          "e": 519
+        },
+        {
+          "w": "stays",
+          "s": 519,
+          "e": 524
+        },
+        {
+          "w": "consistently",
+          "s": 524,
+          "e": 536
+        },
+        {
+          "w": "high,",
+          "s": 536,
+          "e": 550
+        },
+        {
+          "w": "hosting",
+          "s": 554,
+          "e": 565
+        },
+        {
+          "w": "an",
+          "s": 565,
+          "e": 569
+        },
+        {
+          "w": "open",
+          "s": 569,
+          "e": 575
+        },
+        {
+          "w": "model",
+          "s": 575,
+          "e": 584
+        },
+        {
+          "w": "like",
+          "s": 584,
+          "e": 590
+        },
+        {
+          "w": "DeepSeek,",
+          "s": 590,
+          "e": 607
+        },
+        {
+          "w": "Qwen,",
+          "s": 607,
+          "e": 615
+        },
+        {
+          "w": "or",
+          "s": 619,
+          "e": 623
+        },
+        {
+          "w": "Mistral",
+          "s": 623,
+          "e": 634
+        },
+        {
+          "w": "on",
+          "s": 634,
+          "e": 640
+        },
+        {
+          "w": "dedicated",
+          "s": 640,
+          "e": 648
+        },
+        {
+          "w": "GPUs",
+          "s": 648,
+          "e": 673
+        },
+        {
+          "w": "flattens",
+          "s": 673,
+          "e": 689
+        },
+        {
+          "w": "your",
+          "s": 689,
+          "e": 692
+        },
+        {
+          "w": "cost",
+          "s": 692,
+          "e": 699
+        },
+        {
+          "w": "curve",
+          "s": 699,
+          "e": 705
+        },
+        {
+          "w": "dramatically.",
+          "s": 705,
+          "e": 715
+        },
+        {
+          "w": "Low",
+          "s": 728,
+          "e": 743
+        },
+        {
+          "w": "traffic",
+          "s": 743,
+          "e": 751
+        },
+        {
+          "w": "favors",
+          "s": 751,
+          "e": 764
+        },
+        {
+          "w": "closed",
+          "s": 764,
+          "e": 774
+        },
+        {
+          "w": "APIs,",
+          "s": 774,
+          "e": 789
+        },
+        {
+          "w": "while",
+          "s": 789,
+          "e": 801
+        },
+        {
+          "w": "steady",
+          "s": 801,
+          "e": 809
+        },
+        {
+          "w": "high",
+          "s": 809,
+          "e": 815
+        },
+        {
+          "w": "volume",
+          "s": 815,
+          "e": 824
+        },
+        {
+          "w": "unlocks",
+          "s": 824,
+          "e": 838
+        },
+        {
+          "w": "massive",
+          "s": 838,
+          "e": 846
+        },
+        {
+          "w": "open",
+          "s": 846,
+          "e": 856
+        },
+        {
+          "w": "weight",
+          "s": 856,
+          "e": 863
+        },
+        {
+          "w": "savings.",
+          "s": 863,
+          "e": 872
+        }
+      ]
+    },
+    {
+      "paragraph": 10,
+      "chapterId": "05-privacy-and-control",
+      "startFrame": 7960,
+      "durationInFrames": 879,
+      "leadFrames": 9,
+      "voiceFrames": 858,
+      "audioFile": "voiceover/010.beyond-price-the.mp3",
+      "timingSource": "whisper",
+      "text": "Beyond price, the sharpest divide between these two worlds is privacy and control. Whenever you call a closed API, your prompt leaves your machine and travels to someone else's cloud. Top providers offer strong enterprise agreements promising not to train on API data, which works well for most startups. Still, if you build software for hospitals, banks, legal teams, or air gapped internal tools, sending sensitive records outside your own network can be a dealbreaker. With open weights, every single token can stay completely offline inside your perimeter.",
+      "words": [
+        {
+          "w": "Beyond",
+          "s": 9,
+          "e": 19
+        },
+        {
+          "w": "price,",
+          "s": 19,
+          "e": 26
+        },
+        {
+          "w": "the",
+          "s": 34,
+          "e": 40
+        },
+        {
+          "w": "sharpest",
+          "s": 40,
+          "e": 52
+        },
+        {
+          "w": "divide",
+          "s": 52,
+          "e": 56
+        },
+        {
+          "w": "between",
+          "s": 56,
+          "e": 67
+        },
+        {
+          "w": "these",
+          "s": 67,
+          "e": 73
+        },
+        {
+          "w": "two",
+          "s": 73,
+          "e": 78
+        },
+        {
+          "w": "worlds",
+          "s": 78,
+          "e": 87
+        },
+        {
+          "w": "is",
+          "s": 87,
+          "e": 95
+        },
+        {
+          "w": "privacy",
+          "s": 95,
+          "e": 106
+        },
+        {
+          "w": "and",
+          "s": 106,
+          "e": 115
+        },
+        {
+          "w": "control.",
+          "s": 115,
+          "e": 124
+        },
+        {
+          "w": "Whenever",
+          "s": 134,
+          "e": 150
+        },
+        {
+          "w": "you",
+          "s": 150,
+          "e": 155
+        },
+        {
+          "w": "call",
+          "s": 155,
+          "e": 160
+        },
+        {
+          "w": "a",
+          "s": 160,
+          "e": 164
+        },
+        {
+          "w": "closed",
+          "s": 164,
+          "e": 172
+        },
+        {
+          "w": "API,",
+          "s": 172,
+          "e": 179
+        },
+        {
+          "w": "your",
+          "s": 190,
+          "e": 200
+        },
+        {
+          "w": "prompt",
+          "s": 200,
+          "e": 209
+        },
+        {
+          "w": "leaves",
+          "s": 209,
+          "e": 215
+        },
+        {
+          "w": "your",
+          "s": 215,
+          "e": 221
+        },
+        {
+          "w": "machine",
+          "s": 221,
+          "e": 229
+        },
+        {
+          "w": "and",
+          "s": 229,
+          "e": 238
+        },
+        {
+          "w": "travels",
+          "s": 238,
+          "e": 246
+        },
+        {
+          "w": "to",
+          "s": 246,
+          "e": 250
+        },
+        {
+          "w": "someone",
+          "s": 250,
+          "e": 256
+        },
+        {
+          "w": "else's",
+          "s": 256,
+          "e": 267
+        },
+        {
+          "w": "cloud.",
+          "s": 267,
+          "e": 273
+        },
+        {
+          "w": "Top",
+          "s": 291,
+          "e": 300
+        },
+        {
+          "w": "providers",
+          "s": 300,
+          "e": 310
+        },
+        {
+          "w": "offer",
+          "s": 310,
+          "e": 322
+        },
+        {
+          "w": "strong",
+          "s": 322,
+          "e": 333
+        },
+        {
+          "w": "enterprise",
+          "s": 333,
+          "e": 341
+        },
+        {
+          "w": "agreements",
+          "s": 341,
+          "e": 355
+        },
+        {
+          "w": "promising",
+          "s": 355,
+          "e": 371
+        },
+        {
+          "w": "not",
+          "s": 371,
+          "e": 380
+        },
+        {
+          "w": "to",
+          "s": 380,
+          "e": 383
+        },
+        {
+          "w": "train",
+          "s": 383,
+          "e": 391
+        },
+        {
+          "w": "on",
+          "s": 391,
+          "e": 398
+        },
+        {
+          "w": "API",
+          "s": 398,
+          "e": 404
+        },
+        {
+          "w": "data,",
+          "s": 404,
+          "e": 415
+        },
+        {
+          "w": "which",
+          "s": 421,
+          "e": 430
+        },
+        {
+          "w": "works",
+          "s": 430,
+          "e": 437
+        },
+        {
+          "w": "well",
+          "s": 437,
+          "e": 443
+        },
+        {
+          "w": "for",
+          "s": 443,
+          "e": 449
+        },
+        {
+          "w": "most",
+          "s": 449,
+          "e": 454
+        },
+        {
+          "w": "startups.",
+          "s": 454,
+          "e": 462
+        },
+        {
+          "w": "Still,",
+          "s": 481,
+          "e": 492
+        },
+        {
+          "w": "if",
+          "s": 497,
+          "e": 505
+        },
+        {
+          "w": "you",
+          "s": 505,
+          "e": 508
+        },
+        {
+          "w": "build",
+          "s": 508,
+          "e": 514
+        },
+        {
+          "w": "software",
+          "s": 514,
+          "e": 524
+        },
+        {
+          "w": "for",
+          "s": 524,
+          "e": 530
+        },
+        {
+          "w": "hospitals,",
+          "s": 530,
+          "e": 541
+        },
+        {
+          "w": "banks,",
+          "s": 548,
+          "e": 553
+        },
+        {
+          "w": "legal",
+          "s": 563,
+          "e": 567
+        },
+        {
+          "w": "teams,",
+          "s": 567,
+          "e": 578
+        },
+        {
+          "w": "or",
+          "s": 584,
+          "e": 589
+        },
+        {
+          "w": "air",
+          "s": 589,
+          "e": 596
+        },
+        {
+          "w": "gapped",
+          "s": 596,
+          "e": 604
+        },
+        {
+          "w": "internal",
+          "s": 604,
+          "e": 608
+        },
+        {
+          "w": "tools,",
+          "s": 608,
+          "e": 622
+        },
+        {
+          "w": "sending",
+          "s": 631,
+          "e": 643
+        },
+        {
+          "w": "sensitive",
+          "s": 643,
+          "e": 653
+        },
+        {
+          "w": "records",
+          "s": 653,
+          "e": 664
+        },
+        {
+          "w": "outside",
+          "s": 664,
+          "e": 673
+        },
+        {
+          "w": "your",
+          "s": 673,
+          "e": 681
+        },
+        {
+          "w": "own",
+          "s": 681,
+          "e": 685
+        },
+        {
+          "w": "network",
+          "s": 685,
+          "e": 693
+        },
+        {
+          "w": "can",
+          "s": 693,
+          "e": 701
+        },
+        {
+          "w": "be",
+          "s": 701,
+          "e": 706
+        },
+        {
+          "w": "a",
+          "s": 706,
+          "e": 709
+        },
+        {
+          "w": "dealbreaker.",
+          "s": 709,
+          "e": 718
+        },
+        {
+          "w": "With",
+          "s": 725,
+          "e": 737
+        },
+        {
+          "w": "open",
+          "s": 737,
+          "e": 743
+        },
+        {
+          "w": "weights,",
+          "s": 743,
+          "e": 752
+        },
+        {
+          "w": "every",
+          "s": 757,
+          "e": 767
+        },
+        {
+          "w": "single",
+          "s": 767,
+          "e": 774
+        },
+        {
+          "w": "token",
+          "s": 774,
+          "e": 784
+        },
+        {
+          "w": "can",
+          "s": 784,
+          "e": 790
+        },
+        {
+          "w": "stay",
+          "s": 790,
+          "e": 796
+        },
+        {
+          "w": "completely",
+          "s": 796,
+          "e": 805
+        },
+        {
+          "w": "offline",
+          "s": 805,
+          "e": 818
+        },
+        {
+          "w": "inside",
+          "s": 818,
+          "e": 831
+        },
+        {
+          "w": "your",
+          "s": 831,
+          "e": 838
+        },
+        {
+          "w": "perimeter.",
+          "s": 838,
+          "e": 845
+        }
+      ]
+    },
+    {
+      "paragraph": 11,
+      "chapterId": "05-privacy-and-control",
+      "startFrame": 8839,
+      "durationInFrames": 798,
+      "leadFrames": 9,
+      "voiceFrames": 777,
+      "audioFile": "voiceover/011.ownership-also-unlocks.mp3",
+      "timingSource": "whisper",
+      "text": "Ownership also unlocks deep customization that closed APIs rarely match. With a closed model, you mostly steer behavior through system prompts, tools, and limited hosted tuning. Because you hold the actual files of an open weight model, you can fine tune it on your own domain data using lightweight adapters like LoRA, adjust its safety filters for your specific use case, or distill a large model into a tiny specialist. You are no longer just a tenant following someone else's rules. You control the weights directly.",
+      "words": [
+        {
+          "w": "Ownership",
+          "s": 9,
+          "e": 29
+        },
+        {
+          "w": "also",
+          "s": 29,
+          "e": 35
+        },
+        {
+          "w": "unlocks",
+          "s": 35,
+          "e": 49
+        },
+        {
+          "w": "deep",
+          "s": 49,
+          "e": 56
+        },
+        {
+          "w": "customization",
+          "s": 56,
+          "e": 70
+        },
+        {
+          "w": "that",
+          "s": 70,
+          "e": 83
+        },
+        {
+          "w": "closed",
+          "s": 83,
+          "e": 92
+        },
+        {
+          "w": "APIs",
+          "s": 92,
+          "e": 106
+        },
+        {
+          "w": "rarely",
+          "s": 106,
+          "e": 118
+        },
+        {
+          "w": "match.",
+          "s": 118,
+          "e": 130
+        },
+        {
+          "w": "With",
+          "s": 137,
+          "e": 151
+        },
+        {
+          "w": "a",
+          "s": 151,
+          "e": 153
+        },
+        {
+          "w": "closed",
+          "s": 153,
+          "e": 160
+        },
+        {
+          "w": "model,",
+          "s": 160,
+          "e": 168
+        },
+        {
+          "w": "you",
+          "s": 173,
+          "e": 176
+        },
+        {
+          "w": "mostly",
+          "s": 176,
+          "e": 184
+        },
+        {
+          "w": "steer",
+          "s": 184,
+          "e": 193
+        },
+        {
+          "w": "behavior",
+          "s": 193,
+          "e": 201
+        },
+        {
+          "w": "through",
+          "s": 201,
+          "e": 211
+        },
+        {
+          "w": "system",
+          "s": 211,
+          "e": 220
+        },
+        {
+          "w": "prompts,",
+          "s": 220,
+          "e": 229
+        },
+        {
+          "w": "tools,",
+          "s": 236,
+          "e": 244
+        },
+        {
+          "w": "and",
+          "s": 249,
+          "e": 255
+        },
+        {
+          "w": "limited",
+          "s": 255,
+          "e": 262
+        },
+        {
+          "w": "hosted",
+          "s": 262,
+          "e": 269
+        },
+        {
+          "w": "tuning.",
+          "s": 269,
+          "e": 281
+        },
+        {
+          "w": "Because",
+          "s": 290,
+          "e": 303
+        },
+        {
+          "w": "you",
+          "s": 303,
+          "e": 309
+        },
+        {
+          "w": "hold",
+          "s": 309,
+          "e": 315
+        },
+        {
+          "w": "the",
+          "s": 315,
+          "e": 318
+        },
+        {
+          "w": "actual",
+          "s": 318,
+          "e": 326
+        },
+        {
+          "w": "files",
+          "s": 326,
+          "e": 339
+        },
+        {
+          "w": "of",
+          "s": 339,
+          "e": 343
+        },
+        {
+          "w": "an",
+          "s": 343,
+          "e": 347
+        },
+        {
+          "w": "open",
+          "s": 347,
+          "e": 353
+        },
+        {
+          "w": "weight",
+          "s": 353,
+          "e": 358
+        },
+        {
+          "w": "model,",
+          "s": 358,
+          "e": 364
+        },
+        {
+          "w": "you",
+          "s": 372,
+          "e": 379
+        },
+        {
+          "w": "can",
+          "s": 379,
+          "e": 383
+        },
+        {
+          "w": "fine",
+          "s": 383,
+          "e": 390
+        },
+        {
+          "w": "tune",
+          "s": 390,
+          "e": 399
+        },
+        {
+          "w": "it",
+          "s": 399,
+          "e": 401
+        },
+        {
+          "w": "on",
+          "s": 401,
+          "e": 406
+        },
+        {
+          "w": "your",
+          "s": 406,
+          "e": 408
+        },
+        {
+          "w": "own",
+          "s": 408,
+          "e": 414
+        },
+        {
+          "w": "domain",
+          "s": 414,
+          "e": 422
+        },
+        {
+          "w": "data",
+          "s": 422,
+          "e": 430
+        },
+        {
+          "w": "using",
+          "s": 430,
+          "e": 438
+        },
+        {
+          "w": "lightweight",
+          "s": 438,
+          "e": 449
+        },
+        {
+          "w": "adapters",
+          "s": 449,
+          "e": 466
+        },
+        {
+          "w": "like",
+          "s": 466,
+          "e": 471
+        },
+        {
+          "w": "LoRA,",
+          "s": 471,
+          "e": 480
+        },
+        {
+          "w": "adjust",
+          "s": 484,
+          "e": 498
+        },
+        {
+          "w": "its",
+          "s": 498,
+          "e": 506
+        },
+        {
+          "w": "safety",
+          "s": 506,
+          "e": 512
+        },
+        {
+          "w": "filters",
+          "s": 512,
+          "e": 523
+        },
+        {
+          "w": "for",
+          "s": 523,
+          "e": 529
+        },
+        {
+          "w": "your",
+          "s": 529,
+          "e": 533
+        },
+        {
+          "w": "specific",
+          "s": 533,
+          "e": 542
+        },
+        {
+          "w": "use",
+          "s": 542,
+          "e": 551
+        },
+        {
+          "w": "case,",
+          "s": 551,
+          "e": 560
+        },
+        {
+          "w": "or",
+          "s": 565,
+          "e": 570
+        },
+        {
+          "w": "distill",
+          "s": 570,
+          "e": 575
+        },
+        {
+          "w": "a",
+          "s": 575,
+          "e": 581
+        },
+        {
+          "w": "large",
+          "s": 581,
+          "e": 587
+        },
+        {
+          "w": "model",
+          "s": 587,
+          "e": 597
+        },
+        {
+          "w": "into",
+          "s": 597,
+          "e": 602
+        },
+        {
+          "w": "a",
+          "s": 602,
+          "e": 606
+        },
+        {
+          "w": "tiny",
+          "s": 606,
+          "e": 613
+        },
+        {
+          "w": "specialist.",
+          "s": 613,
+          "e": 624
+        },
+        {
+          "w": "You",
+          "s": 645,
+          "e": 661
+        },
+        {
+          "w": "are",
+          "s": 661,
+          "e": 663
+        },
+        {
+          "w": "no",
+          "s": 662,
+          "e": 665
+        },
+        {
+          "w": "longer",
+          "s": 665,
+          "e": 675
+        },
+        {
+          "w": "just",
+          "s": 675,
+          "e": 680
+        },
+        {
+          "w": "a",
+          "s": 680,
+          "e": 684
+        },
+        {
+          "w": "tenant",
+          "s": 684,
+          "e": 689
+        },
+        {
+          "w": "following",
+          "s": 689,
+          "e": 698
+        },
+        {
+          "w": "someone",
+          "s": 698,
+          "e": 709
+        },
+        {
+          "w": "else's",
+          "s": 709,
+          "e": 718
+        },
+        {
+          "w": "rules.",
+          "s": 718,
+          "e": 726
+        },
+        {
+          "w": "You",
+          "s": 732,
+          "e": 739
+        },
+        {
+          "w": "control",
+          "s": 739,
+          "e": 745
+        },
+        {
+          "w": "the",
+          "s": 745,
+          "e": 751
+        },
+        {
+          "w": "weights",
+          "s": 751,
+          "e": 755
+        },
+        {
+          "w": "directly.",
+          "s": 755,
+          "e": 764
+        }
+      ]
+    },
+    {
+      "paragraph": 12,
+      "chapterId": "05-privacy-and-control",
+      "startFrame": 9637,
+      "durationInFrames": 866,
+      "leadFrames": 9,
+      "voiceFrames": 845,
+      "audioFile": "voiceover/012.there-is-one.mp3",
+      "timingSource": "whisper",
+      "text": "There is one more hidden risk beginners overlook until it hurts, vendor lock in. Closed providers regularly update behavior behind the scenes, change pricing tiers, or retire older model versions completely. A prompt that worked flawlessly in January can suddenly behave differently six months later, forcing you to scramble and rewrite your workflow. When you pin an open weight checkpoint on your own infrastructure, that exact snapshot behaves identically today, tomorrow, and three years from now. Nobody can quietly deprecate a model sitting on your own drive.",
+      "words": [
+        {
+          "w": "There",
+          "s": 9,
+          "e": 18
+        },
+        {
+          "w": "is",
+          "s": 18,
+          "e": 21
+        },
+        {
+          "w": "one",
+          "s": 21,
+          "e": 26
+        },
+        {
+          "w": "more",
+          "s": 26,
+          "e": 32
+        },
+        {
+          "w": "hidden",
+          "s": 32,
+          "e": 40
+        },
+        {
+          "w": "risk",
+          "s": 40,
+          "e": 46
+        },
+        {
+          "w": "beginners",
+          "s": 46,
+          "e": 57
+        },
+        {
+          "w": "overlook",
+          "s": 57,
+          "e": 67
+        },
+        {
+          "w": "until",
+          "s": 67,
+          "e": 79
+        },
+        {
+          "w": "it",
+          "s": 79,
+          "e": 85
+        },
+        {
+          "w": "hurts,",
+          "s": 85,
+          "e": 91
+        },
+        {
+          "w": "vendor",
+          "s": 97,
+          "e": 108
+        },
+        {
+          "w": "lock",
+          "s": 108,
+          "e": 116
+        },
+        {
+          "w": "in.",
+          "s": 116,
+          "e": 124
+        },
+        {
+          "w": "Closed",
+          "s": 134,
+          "e": 150
+        },
+        {
+          "w": "providers",
+          "s": 150,
+          "e": 162
+        },
+        {
+          "w": "regularly",
+          "s": 162,
+          "e": 173
+        },
+        {
+          "w": "update",
+          "s": 173,
+          "e": 186
+        },
+        {
+          "w": "behavior",
+          "s": 186,
+          "e": 196
+        },
+        {
+          "w": "behind",
+          "s": 196,
+          "e": 208
+        },
+        {
+          "w": "the",
+          "s": 208,
+          "e": 214
+        },
+        {
+          "w": "scenes,",
+          "s": 214,
+          "e": 224
+        },
+        {
+          "w": "change",
+          "s": 229,
+          "e": 238
+        },
+        {
+          "w": "pricing",
+          "s": 238,
+          "e": 250
+        },
+        {
+          "w": "tiers,",
+          "s": 250,
+          "e": 259
+        },
+        {
+          "w": "or",
+          "s": 266,
+          "e": 274
+        },
+        {
+          "w": "retire",
+          "s": 274,
+          "e": 281
+        },
+        {
+          "w": "older",
+          "s": 281,
+          "e": 293
+        },
+        {
+          "w": "model",
+          "s": 293,
+          "e": 301
+        },
+        {
+          "w": "versions",
+          "s": 301,
+          "e": 311
+        },
+        {
+          "w": "completely.",
+          "s": 311,
+          "e": 322
+        },
+        {
+          "w": "A",
+          "s": 335,
+          "e": 350
+        },
+        {
+          "w": "prompt",
+          "s": 350,
+          "e": 359
+        },
+        {
+          "w": "that",
+          "s": 359,
+          "e": 364
+        },
+        {
+          "w": "worked",
+          "s": 364,
+          "e": 370
+        },
+        {
+          "w": "flawlessly",
+          "s": 370,
+          "e": 384
+        },
+        {
+          "w": "in",
+          "s": 384,
+          "e": 390
+        },
+        {
+          "w": "January",
+          "s": 390,
+          "e": 400
+        },
+        {
+          "w": "can",
+          "s": 400,
+          "e": 410
+        },
+        {
+          "w": "suddenly",
+          "s": 410,
+          "e": 419
+        },
+        {
+          "w": "behave",
+          "s": 419,
+          "e": 428
+        },
+        {
+          "w": "differently",
+          "s": 428,
+          "e": 440
+        },
+        {
+          "w": "six",
+          "s": 440,
+          "e": 450
+        },
+        {
+          "w": "months",
+          "s": 450,
+          "e": 457
+        },
+        {
+          "w": "later,",
+          "s": 457,
+          "e": 466
+        },
+        {
+          "w": "forcing",
+          "s": 470,
+          "e": 482
+        },
+        {
+          "w": "you",
+          "s": 482,
+          "e": 487
+        },
+        {
+          "w": "to",
+          "s": 487,
+          "e": 490
+        },
+        {
+          "w": "scramble",
+          "s": 490,
+          "e": 502
+        },
+        {
+          "w": "and",
+          "s": 502,
+          "e": 506
+        },
+        {
+          "w": "rewrite",
+          "s": 506,
+          "e": 512
+        },
+        {
+          "w": "your",
+          "s": 512,
+          "e": 518
+        },
+        {
+          "w": "workflow.",
+          "s": 518,
+          "e": 527
+        },
+        {
+          "w": "When",
+          "s": 537,
+          "e": 553
+        },
+        {
+          "w": "you",
+          "s": 553,
+          "e": 556
+        },
+        {
+          "w": "pin",
+          "s": 556,
+          "e": 560
+        },
+        {
+          "w": "an",
+          "s": 560,
+          "e": 565
+        },
+        {
+          "w": "open",
+          "s": 565,
+          "e": 571
+        },
+        {
+          "w": "weight",
+          "s": 571,
+          "e": 576
+        },
+        {
+          "w": "checkpoint",
+          "s": 576,
+          "e": 585
+        },
+        {
+          "w": "on",
+          "s": 585,
+          "e": 594
+        },
+        {
+          "w": "your",
+          "s": 594,
+          "e": 597
+        },
+        {
+          "w": "own",
+          "s": 597,
+          "e": 603
+        },
+        {
+          "w": "infrastructure,",
+          "s": 603,
+          "e": 616
+        },
+        {
+          "w": "that",
+          "s": 625,
+          "e": 634
+        },
+        {
+          "w": "exact",
+          "s": 634,
+          "e": 642
+        },
+        {
+          "w": "snapshot",
+          "s": 642,
+          "e": 656
+        },
+        {
+          "w": "behaves",
+          "s": 656,
+          "e": 670
+        },
+        {
+          "w": "identically",
+          "s": 670,
+          "e": 688
+        },
+        {
+          "w": "today,",
+          "s": 688,
+          "e": 696
+        },
+        {
+          "w": "tomorrow,",
+          "s": 703,
+          "e": 715
+        },
+        {
+          "w": "and",
+          "s": 723,
+          "e": 730
+        },
+        {
+          "w": "three",
+          "s": 730,
+          "e": 734
+        },
+        {
+          "w": "years",
+          "s": 734,
+          "e": 742
+        },
+        {
+          "w": "from",
+          "s": 742,
+          "e": 746
+        },
+        {
+          "w": "now.",
+          "s": 746,
+          "e": 752
+        },
+        {
+          "w": "Nobody",
+          "s": 757,
+          "e": 772
+        },
+        {
+          "w": "can",
+          "s": 772,
+          "e": 779
+        },
+        {
+          "w": "quietly",
+          "s": 779,
+          "e": 788
+        },
+        {
+          "w": "deprecate",
+          "s": 788,
+          "e": 805
+        },
+        {
+          "w": "a",
+          "s": 805,
+          "e": 808
+        },
+        {
+          "w": "model",
+          "s": 808,
+          "e": 814
+        },
+        {
+          "w": "sitting",
+          "s": 814,
+          "e": 821
+        },
+        {
+          "w": "on",
+          "s": 821,
+          "e": 827
+        },
+        {
+          "w": "your",
+          "s": 827,
+          "e": 831
+        },
+        {
+          "w": "own",
+          "s": 831,
+          "e": 836
+        },
+        {
+          "w": "drive.",
+          "s": 836,
+          "e": 842
+        }
+      ]
+    },
+    {
+      "paragraph": 13,
+      "chapterId": "06-ecosystem-and-setup",
+      "startFrame": 10521,
+      "durationInFrames": 837,
+      "leadFrames": 9,
+      "voiceFrames": 816,
+      "audioFile": "voiceover/013.now-let-us.mp3",
+      "timingSource": "whisper",
+      "text": "Now let us compare how it actually feels to build with each side on day one. Closed source models win the simplicity contest by a mile. You create an account, grab an API key, paste five lines of Python or TypeScript, and your app is talking to GPT, Claude, or Gemini in under two minutes. Providers also bundle polished extras right out of the box, including built in web search, massive context windows, vision, and reliable tool calling, so beginners spend time shipping features instead of debugging infrastructure.",
+      "words": [
+        {
+          "w": "Now",
+          "s": 9,
+          "e": 17
+        },
+        {
+          "w": "let",
+          "s": 17,
+          "e": 20
+        },
+        {
+          "w": "us",
+          "s": 20,
+          "e": 24
+        },
+        {
+          "w": "compare",
+          "s": 24,
+          "e": 32
+        },
+        {
+          "w": "how",
+          "s": 32,
+          "e": 38
+        },
+        {
+          "w": "it",
+          "s": 38,
+          "e": 42
+        },
+        {
+          "w": "actually",
+          "s": 42,
+          "e": 49
+        },
+        {
+          "w": "feels",
+          "s": 49,
+          "e": 61
+        },
+        {
+          "w": "to",
+          "s": 61,
+          "e": 65
+        },
+        {
+          "w": "build",
+          "s": 65,
+          "e": 74
+        },
+        {
+          "w": "with",
+          "s": 74,
+          "e": 80
+        },
+        {
+          "w": "each",
+          "s": 80,
+          "e": 85
+        },
+        {
+          "w": "side",
+          "s": 85,
+          "e": 92
+        },
+        {
+          "w": "on",
+          "s": 92,
+          "e": 99
+        },
+        {
+          "w": "day",
+          "s": 99,
+          "e": 102
         },
         {
           "w": "one.",
-          "s": 195,
-          "e": 200
+          "s": 102,
+          "e": 110
+        },
+        {
+          "w": "Closed",
+          "s": 125,
+          "e": 140
+        },
+        {
+          "w": "source",
+          "s": 140,
+          "e": 143
+        },
+        {
+          "w": "models",
+          "s": 143,
+          "e": 155
+        },
+        {
+          "w": "win",
+          "s": 155,
+          "e": 163
+        },
+        {
+          "w": "the",
+          "s": 163,
+          "e": 167
+        },
+        {
+          "w": "simplicity",
+          "s": 167,
+          "e": 174
+        },
+        {
+          "w": "contest",
+          "s": 174,
+          "e": 190
+        },
+        {
+          "w": "by",
+          "s": 190,
+          "e": 199
+        },
+        {
+          "w": "a",
+          "s": 199,
+          "e": 203
+        },
+        {
+          "w": "mile.",
+          "s": 203,
+          "e": 211
+        },
+        {
+          "w": "You",
+          "s": 219,
+          "e": 233
+        },
+        {
+          "w": "create",
+          "s": 233,
+          "e": 238
+        },
+        {
+          "w": "an",
+          "s": 238,
+          "e": 242
+        },
+        {
+          "w": "account,",
+          "s": 242,
+          "e": 250
+        },
+        {
+          "w": "grab",
+          "s": 256,
+          "e": 268
+        },
+        {
+          "w": "an",
+          "s": 268,
+          "e": 272
+        },
+        {
+          "w": "API",
+          "s": 272,
+          "e": 277
+        },
+        {
+          "w": "key,",
+          "s": 277,
+          "e": 289
+        },
+        {
+          "w": "paste",
+          "s": 295,
+          "e": 306
+        },
+        {
+          "w": "five",
+          "s": 306,
+          "e": 312
+        },
+        {
+          "w": "lines",
+          "s": 312,
+          "e": 322
+        },
+        {
+          "w": "of",
+          "s": 322,
+          "e": 328
+        },
+        {
+          "w": "Python",
+          "s": 328,
+          "e": 336
+        },
+        {
+          "w": "or",
+          "s": 336,
+          "e": 344
+        },
+        {
+          "w": "TypeScript,",
+          "s": 344,
+          "e": 357
+        },
+        {
+          "w": "and",
+          "s": 362,
+          "e": 369
+        },
+        {
+          "w": "your",
+          "s": 369,
+          "e": 372
+        },
+        {
+          "w": "app",
+          "s": 372,
+          "e": 378
+        },
+        {
+          "w": "is",
+          "s": 378,
+          "e": 382
+        },
+        {
+          "w": "talking",
+          "s": 382,
+          "e": 389
+        },
+        {
+          "w": "to",
+          "s": 389,
+          "e": 394
+        },
+        {
+          "w": "GPT,",
+          "s": 394,
+          "e": 410
+        },
+        {
+          "w": "Claude,",
+          "s": 414,
+          "e": 430
+        },
+        {
+          "w": "or",
+          "s": 430,
+          "e": 433
+        },
+        {
+          "w": "Gemini",
+          "s": 433,
+          "e": 445
+        },
+        {
+          "w": "in",
+          "s": 445,
+          "e": 451
+        },
+        {
+          "w": "under",
+          "s": 451,
+          "e": 456
+        },
+        {
+          "w": "two",
+          "s": 456,
+          "e": 461
+        },
+        {
+          "w": "minutes.",
+          "s": 461,
+          "e": 469
+        },
+        {
+          "w": "Providers",
+          "s": 497,
+          "e": 512
+        },
+        {
+          "w": "also",
+          "s": 512,
+          "e": 518
+        },
+        {
+          "w": "bundle",
+          "s": 518,
+          "e": 530
+        },
+        {
+          "w": "polished",
+          "s": 530,
+          "e": 540
+        },
+        {
+          "w": "extras",
+          "s": 540,
+          "e": 551
+        },
+        {
+          "w": "right",
+          "s": 551,
+          "e": 559
+        },
+        {
+          "w": "out",
+          "s": 559,
+          "e": 564
+        },
+        {
+          "w": "of",
+          "s": 564,
+          "e": 566
+        },
+        {
+          "w": "the",
+          "s": 566,
+          "e": 568
+        },
+        {
+          "w": "box,",
+          "s": 567,
+          "e": 577
+        },
+        {
+          "w": "including",
+          "s": 580,
+          "e": 590
+        },
+        {
+          "w": "built",
+          "s": 590,
+          "e": 598
+        },
+        {
+          "w": "in",
+          "s": 598,
+          "e": 604
+        },
+        {
+          "w": "web",
+          "s": 604,
+          "e": 608
+        },
+        {
+          "w": "search,",
+          "s": 608,
+          "e": 616
+        },
+        {
+          "w": "massive",
+          "s": 623,
+          "e": 633
+        },
+        {
+          "w": "context",
+          "s": 633,
+          "e": 643
+        },
+        {
+          "w": "windows,",
+          "s": 643,
+          "e": 653
+        },
+        {
+          "w": "vision,",
+          "s": 663,
+          "e": 672
+        },
+        {
+          "w": "and",
+          "s": 676,
+          "e": 681
+        },
+        {
+          "w": "reliable",
+          "s": 681,
+          "e": 690
+        },
+        {
+          "w": "tool",
+          "s": 690,
+          "e": 698
+        },
+        {
+          "w": "calling,",
+          "s": 698,
+          "e": 707
+        },
+        {
+          "w": "so",
+          "s": 712,
+          "e": 727
+        },
+        {
+          "w": "beginners",
+          "s": 727,
+          "e": 736
+        },
+        {
+          "w": "spend",
+          "s": 736,
+          "e": 743
+        },
+        {
+          "w": "time",
+          "s": 743,
+          "e": 751
+        },
+        {
+          "w": "shipping",
+          "s": 751,
+          "e": 760
+        },
+        {
+          "w": "features",
+          "s": 760,
+          "e": 772
+        },
+        {
+          "w": "instead",
+          "s": 772,
+          "e": 781
+        },
+        {
+          "w": "of",
+          "s": 781,
+          "e": 787
+        },
+        {
+          "w": "debugging",
+          "s": 787,
+          "e": 796
+        },
+        {
+          "w": "infrastructure.",
+          "s": 796,
+          "e": 806
+        }
+      ]
+    },
+    {
+      "paragraph": 14,
+      "chapterId": "06-ecosystem-and-setup",
+      "startFrame": 11358,
+      "durationInFrames": 870,
+      "leadFrames": 9,
+      "voiceFrames": 849,
+      "audioFile": "voiceover/014.the-open-weight.mp3",
+      "timingSource": "whisper",
+      "text": "The open weight developer experience used to feel intimidating, but modern tooling has made it remarkably approachable. Everything starts on Hugging Face, which works like GitHub for AI models and datasets. To test a model locally on your laptop, tools like Ollama let you download and run Gemma, Qwen, or Llama with a single terminal command. When you are ready for real production traffic, serving engines like vLLM expose an OpenAI compatible endpoint on your own GPU server, meaning you can swap models without rewriting your entire app.",
+      "words": [
+        {
+          "w": "The",
+          "s": 9,
+          "e": 17
+        },
+        {
+          "w": "open",
+          "s": 17,
+          "e": 23
+        },
+        {
+          "w": "weight",
+          "s": 23,
+          "e": 29
+        },
+        {
+          "w": "developer",
+          "s": 29,
+          "e": 37
+        },
+        {
+          "w": "experience",
+          "s": 37,
+          "e": 55
+        },
+        {
+          "w": "used",
+          "s": 55,
+          "e": 67
+        },
+        {
+          "w": "to",
+          "s": 67,
+          "e": 71
+        },
+        {
+          "w": "feel",
+          "s": 71,
+          "e": 77
+        },
+        {
+          "w": "intimidating,",
+          "s": 77,
+          "e": 91
+        },
+        {
+          "w": "but",
+          "s": 98,
+          "e": 106
+        },
+        {
+          "w": "modern",
+          "s": 106,
+          "e": 115
+        },
+        {
+          "w": "tooling",
+          "s": 115,
+          "e": 124
+        },
+        {
+          "w": "has",
+          "s": 124,
+          "e": 131
+        },
+        {
+          "w": "made",
+          "s": 131,
+          "e": 137
+        },
+        {
+          "w": "it",
+          "s": 137,
+          "e": 140
+        },
+        {
+          "w": "remarkably",
+          "s": 140,
+          "e": 150
+        },
+        {
+          "w": "approachable.",
+          "s": 150,
+          "e": 171
+        },
+        {
+          "w": "Everything",
+          "s": 182,
+          "e": 198
+        },
+        {
+          "w": "starts",
+          "s": 198,
+          "e": 211
+        },
+        {
+          "w": "on",
+          "s": 211,
+          "e": 217
+        },
+        {
+          "w": "Hugging",
+          "s": 217,
+          "e": 226
+        },
+        {
+          "w": "Face,",
+          "s": 226,
+          "e": 231
+        },
+        {
+          "w": "which",
+          "s": 238,
+          "e": 248
+        },
+        {
+          "w": "works",
+          "s": 248,
+          "e": 254
+        },
+        {
+          "w": "like",
+          "s": 254,
+          "e": 260
+        },
+        {
+          "w": "GitHub",
+          "s": 260,
+          "e": 268
+        },
+        {
+          "w": "for",
+          "s": 268,
+          "e": 277
+        },
+        {
+          "w": "AI",
+          "s": 277,
+          "e": 283
+        },
+        {
+          "w": "models",
+          "s": 283,
+          "e": 292
+        },
+        {
+          "w": "and",
+          "s": 292,
+          "e": 299
+        },
+        {
+          "w": "datasets.",
+          "s": 299,
+          "e": 308
+        },
+        {
+          "w": "To",
+          "s": 320,
+          "e": 334
+        },
+        {
+          "w": "test",
+          "s": 334,
+          "e": 340
+        },
+        {
+          "w": "a",
+          "s": 340,
+          "e": 344
+        },
+        {
+          "w": "model",
+          "s": 344,
+          "e": 349
+        },
+        {
+          "w": "locally",
+          "s": 349,
+          "e": 360
+        },
+        {
+          "w": "on",
+          "s": 360,
+          "e": 366
+        },
+        {
+          "w": "your",
+          "s": 366,
+          "e": 370
+        },
+        {
+          "w": "laptop,",
+          "s": 370,
+          "e": 377
+        },
+        {
+          "w": "tools",
+          "s": 386,
+          "e": 396
+        },
+        {
+          "w": "like",
+          "s": 396,
+          "e": 402
+        },
+        {
+          "w": "Ollama",
+          "s": 402,
+          "e": 412
+        },
+        {
+          "w": "let",
+          "s": 412,
+          "e": 418
+        },
+        {
+          "w": "you",
+          "s": 418,
+          "e": 422
+        },
+        {
+          "w": "download",
+          "s": 422,
+          "e": 430
+        },
+        {
+          "w": "and",
+          "s": 430,
+          "e": 440
+        },
+        {
+          "w": "run",
+          "s": 440,
+          "e": 443
+        },
+        {
+          "w": "Gemma,",
+          "s": 443,
+          "e": 456
+        },
+        {
+          "w": "Qwen,",
+          "s": 457,
+          "e": 470
+        },
+        {
+          "w": "or",
+          "s": 475,
+          "e": 480
+        },
+        {
+          "w": "Llama",
+          "s": 480,
+          "e": 489
+        },
+        {
+          "w": "with",
+          "s": 489,
+          "e": 497
+        },
+        {
+          "w": "a",
+          "s": 497,
+          "e": 500
+        },
+        {
+          "w": "single",
+          "s": 500,
+          "e": 508
+        },
+        {
+          "w": "terminal",
+          "s": 508,
+          "e": 517
+        },
+        {
+          "w": "command.",
+          "s": 517,
+          "e": 527
+        },
+        {
+          "w": "When",
+          "s": 545,
+          "e": 560
+        },
+        {
+          "w": "you",
+          "s": 560,
+          "e": 563
+        },
+        {
+          "w": "are",
+          "s": 563,
+          "e": 565
+        },
+        {
+          "w": "ready",
+          "s": 565,
+          "e": 572
+        },
+        {
+          "w": "for",
+          "s": 572,
+          "e": 577
+        },
+        {
+          "w": "real",
+          "s": 577,
+          "e": 581
+        },
+        {
+          "w": "production",
+          "s": 581,
+          "e": 589
+        },
+        {
+          "w": "traffic,",
+          "s": 589,
+          "e": 603
+        },
+        {
+          "w": "serving",
+          "s": 611,
+          "e": 621
+        },
+        {
+          "w": "engines",
+          "s": 621,
+          "e": 632
+        },
+        {
+          "w": "like",
+          "s": 632,
+          "e": 640
+        },
+        {
+          "w": "vLLM",
+          "s": 640,
+          "e": 658
+        },
+        {
+          "w": "expose",
+          "s": 658,
+          "e": 669
+        },
+        {
+          "w": "an",
+          "s": 669,
+          "e": 679
+        },
+        {
+          "w": "OpenAI",
+          "s": 679,
+          "e": 693
+        },
+        {
+          "w": "compatible",
+          "s": 693,
+          "e": 704
+        },
+        {
+          "w": "endpoint",
+          "s": 704,
+          "e": 721
+        },
+        {
+          "w": "on",
+          "s": 721,
+          "e": 731
+        },
+        {
+          "w": "your",
+          "s": 731,
+          "e": 734
+        },
+        {
+          "w": "own",
+          "s": 734,
+          "e": 739
+        },
+        {
+          "w": "GPU",
+          "s": 739,
+          "e": 747
+        },
+        {
+          "w": "server,",
+          "s": 747,
+          "e": 759
+        },
+        {
+          "w": "meaning",
+          "s": 766,
+          "e": 774
+        },
+        {
+          "w": "you",
+          "s": 774,
+          "e": 779
+        },
+        {
+          "w": "can",
+          "s": 779,
+          "e": 783
+        },
+        {
+          "w": "swap",
+          "s": 783,
+          "e": 790
+        },
+        {
+          "w": "models",
+          "s": 790,
+          "e": 801
+        },
+        {
+          "w": "without",
+          "s": 801,
+          "e": 810
+        },
+        {
+          "w": "rewriting",
+          "s": 810,
+          "e": 824
+        },
+        {
+          "w": "your",
+          "s": 824,
+          "e": 829
+        },
+        {
+          "w": "entire",
+          "s": 829,
+          "e": 835
+        },
+        {
+          "w": "app.",
+          "s": 835,
+          "e": 845
+        }
+      ]
+    },
+    {
+      "paragraph": 15,
+      "chapterId": "07-decision-playbook",
+      "startFrame": 12246,
+      "durationInFrames": 852,
+      "leadFrames": 9,
+      "voiceFrames": 831,
+      "audioFile": "voiceover/015.so-as-a.mp3",
+      "timingSource": "whisper",
+      "text": "So as a beginner builder, which path should you actually pick? Let us walk through a simple four question checklist. First, are you still prototyping an idea and testing whether users even want it? Start with a closed API and move fast. Second, does your app touch strict private data that can never leave a local network? Choose an open weight model you can self host. Third, do you need the absolute highest frontier reasoning on complex tasks? Reach for a closed flagship like GPT, Claude, or Gemini.",
+      "words": [
+        {
+          "w": "So",
+          "s": 9,
+          "e": 20
+        },
+        {
+          "w": "as",
+          "s": 23,
+          "e": 35
+        },
+        {
+          "w": "a",
+          "s": 35,
+          "e": 38
+        },
+        {
+          "w": "beginner",
+          "s": 38,
+          "e": 44
+        },
+        {
+          "w": "builder,",
+          "s": 44,
+          "e": 52
+        },
+        {
+          "w": "which",
+          "s": 58,
+          "e": 65
+        },
+        {
+          "w": "path",
+          "s": 65,
+          "e": 74
+        },
+        {
+          "w": "should",
+          "s": 74,
+          "e": 81
+        },
+        {
+          "w": "you",
+          "s": 81,
+          "e": 86
+        },
+        {
+          "w": "actually",
+          "s": 86,
+          "e": 95
+        },
+        {
+          "w": "pick?",
+          "s": 95,
+          "e": 104
+        },
+        {
+          "w": "Let",
+          "s": 111,
+          "e": 123
+        },
+        {
+          "w": "us",
+          "s": 123,
+          "e": 127
+        },
+        {
+          "w": "walk",
+          "s": 127,
+          "e": 131
+        },
+        {
+          "w": "through",
+          "s": 131,
+          "e": 136
+        },
+        {
+          "w": "a",
+          "s": 136,
+          "e": 140
+        },
+        {
+          "w": "simple",
+          "s": 140,
+          "e": 148
+        },
+        {
+          "w": "four",
+          "s": 148,
+          "e": 155
+        },
+        {
+          "w": "question",
+          "s": 155,
+          "e": 170
+        },
+        {
+          "w": "checklist.",
+          "s": 170,
+          "e": 176
+        },
+        {
+          "w": "First,",
+          "s": 197,
+          "e": 212
+        },
+        {
+          "w": "are",
+          "s": 218,
+          "e": 229
+        },
+        {
+          "w": "you",
+          "s": 229,
+          "e": 232
+        },
+        {
+          "w": "still",
+          "s": 232,
+          "e": 237
+        },
+        {
+          "w": "prototyping",
+          "s": 237,
+          "e": 256
+        },
+        {
+          "w": "an",
+          "s": 256,
+          "e": 259
+        },
+        {
+          "w": "idea",
+          "s": 259,
+          "e": 268
+        },
+        {
+          "w": "and",
+          "s": 268,
+          "e": 276
+        },
+        {
+          "w": "testing",
+          "s": 276,
+          "e": 286
+        },
+        {
+          "w": "whether",
+          "s": 286,
+          "e": 291
+        },
+        {
+          "w": "users",
+          "s": 291,
+          "e": 300
+        },
+        {
+          "w": "even",
+          "s": 300,
+          "e": 309
+        },
+        {
+          "w": "want",
+          "s": 309,
+          "e": 317
+        },
+        {
+          "w": "it?",
+          "s": 317,
+          "e": 322
+        },
+        {
+          "w": "Start",
+          "s": 329,
+          "e": 340
+        },
+        {
+          "w": "with",
+          "s": 340,
+          "e": 346
+        },
+        {
+          "w": "a",
+          "s": 346,
+          "e": 348
+        },
+        {
+          "w": "closed",
+          "s": 347,
+          "e": 354
+        },
+        {
+          "w": "API",
+          "s": 354,
+          "e": 362
+        },
+        {
+          "w": "and",
+          "s": 362,
+          "e": 376
+        },
+        {
+          "w": "move",
+          "s": 376,
+          "e": 380
+        },
+        {
+          "w": "fast.",
+          "s": 380,
+          "e": 388
+        },
+        {
+          "w": "Second,",
+          "s": 412,
+          "e": 426
+        },
+        {
+          "w": "does",
+          "s": 433,
+          "e": 438
+        },
+        {
+          "w": "your",
+          "s": 438,
+          "e": 442
+        },
+        {
+          "w": "app",
+          "s": 442,
+          "e": 448
+        },
+        {
+          "w": "touch",
+          "s": 448,
+          "e": 455
+        },
+        {
+          "w": "strict",
+          "s": 455,
+          "e": 464
+        },
+        {
+          "w": "private",
+          "s": 464,
+          "e": 473
+        },
+        {
+          "w": "data",
+          "s": 473,
+          "e": 484
+        },
+        {
+          "w": "that",
+          "s": 484,
+          "e": 489
+        },
+        {
+          "w": "can",
+          "s": 489,
+          "e": 492
+        },
+        {
+          "w": "never",
+          "s": 492,
+          "e": 499
+        },
+        {
+          "w": "leave",
+          "s": 499,
+          "e": 505
+        },
+        {
+          "w": "a",
+          "s": 505,
+          "e": 509
+        },
+        {
+          "w": "local",
+          "s": 509,
+          "e": 512
+        },
+        {
+          "w": "network?",
+          "s": 512,
+          "e": 523
+        },
+        {
+          "w": "Choose",
+          "s": 532,
+          "e": 545
+        },
+        {
+          "w": "an",
+          "s": 545,
+          "e": 549
+        },
+        {
+          "w": "open",
+          "s": 549,
+          "e": 555
+        },
+        {
+          "w": "weight",
+          "s": 555,
+          "e": 560
+        },
+        {
+          "w": "model",
+          "s": 560,
+          "e": 567
+        },
+        {
+          "w": "you",
+          "s": 567,
+          "e": 574
+        },
+        {
+          "w": "can",
+          "s": 574,
+          "e": 577
+        },
+        {
+          "w": "self",
+          "s": 577,
+          "e": 584
+        },
+        {
+          "w": "host.",
+          "s": 584,
+          "e": 591
+        },
+        {
+          "w": "Third,",
+          "s": 609,
+          "e": 623
+        },
+        {
+          "w": "do",
+          "s": 629,
+          "e": 639
+        },
+        {
+          "w": "you",
+          "s": 639,
+          "e": 642
+        },
+        {
+          "w": "need",
+          "s": 642,
+          "e": 646
+        },
+        {
+          "w": "the",
+          "s": 646,
+          "e": 649
+        },
+        {
+          "w": "absolute",
+          "s": 649,
+          "e": 658
+        },
+        {
+          "w": "highest",
+          "s": 658,
+          "e": 668
+        },
+        {
+          "w": "frontier",
+          "s": 668,
+          "e": 680
+        },
+        {
+          "w": "reasoning",
+          "s": 680,
+          "e": 693
+        },
+        {
+          "w": "on",
+          "s": 693,
+          "e": 700
+        },
+        {
+          "w": "complex",
+          "s": 700,
+          "e": 709
+        },
+        {
+          "w": "tasks?",
+          "s": 709,
+          "e": 719
+        },
+        {
+          "w": "Reach",
+          "s": 731,
+          "e": 743
+        },
+        {
+          "w": "for",
+          "s": 743,
+          "e": 748
+        },
+        {
+          "w": "a",
+          "s": 748,
+          "e": 752
+        },
+        {
+          "w": "closed",
+          "s": 752,
+          "e": 758
+        },
+        {
+          "w": "flagship",
+          "s": 758,
+          "e": 767
+        },
+        {
+          "w": "like",
+          "s": 767,
+          "e": 779
+        },
+        {
+          "w": "GPT,",
+          "s": 779,
+          "e": 794
+        },
+        {
+          "w": "Claude,",
+          "s": 799,
+          "e": 812
+        },
+        {
+          "w": "or",
+          "s": 813,
+          "e": 816
+        },
+        {
+          "w": "Gemini.",
+          "s": 816,
+          "e": 826
+        }
+      ]
+    },
+    {
+      "paragraph": 16,
+      "chapterId": "07-decision-playbook",
+      "startFrame": 13098,
+      "durationInFrames": 837,
+      "leadFrames": 9,
+      "voiceFrames": 816,
+      "audioFile": "voiceover/016.and-fourth-are.mp3",
+      "timingSource": "whisper",
+      "text": "And fourth, are you running millions of predictable, repetitive requests where API bills are eating your budget? That is the exact moment open weights start paying off. Here is the secret most experienced engineering teams eventually discover. This is rarely an all or nothing choice. The smartest production apps use a hybrid router. Easy, high volume tasks like tagging, summarizing, and local privacy filtering go to a fast open weight model, while only the toughest ten percent of prompts escalate to a frontier closed API.",
+      "words": [
+        {
+          "w": "And",
+          "s": 9,
+          "e": 18
+        },
+        {
+          "w": "fourth,",
+          "s": 18,
+          "e": 26
+        },
+        {
+          "w": "are",
+          "s": 32,
+          "e": 44
+        },
+        {
+          "w": "you",
+          "s": 44,
+          "e": 49
+        },
+        {
+          "w": "running",
+          "s": 49,
+          "e": 55
+        },
+        {
+          "w": "millions",
+          "s": 55,
+          "e": 67
+        },
+        {
+          "w": "of",
+          "s": 67,
+          "e": 79
+        },
+        {
+          "w": "predictable,",
+          "s": 79,
+          "e": 90
+        },
+        {
+          "w": "repetitive",
+          "s": 95,
+          "e": 104
+        },
+        {
+          "w": "requests",
+          "s": 104,
+          "e": 117
+        },
+        {
+          "w": "where",
+          "s": 117,
+          "e": 127
+        },
+        {
+          "w": "API",
+          "s": 127,
+          "e": 134
+        },
+        {
+          "w": "bills",
+          "s": 134,
+          "e": 145
+        },
+        {
+          "w": "are",
+          "s": 145,
+          "e": 150
+        },
+        {
+          "w": "eating",
+          "s": 150,
+          "e": 154
+        },
+        {
+          "w": "your",
+          "s": 154,
+          "e": 158
+        },
+        {
+          "w": "budget?",
+          "s": 158,
+          "e": 166
+        },
+        {
+          "w": "That",
+          "s": 178,
+          "e": 185
+        },
+        {
+          "w": "is",
+          "s": 185,
+          "e": 188
+        },
+        {
+          "w": "the",
+          "s": 188,
+          "e": 191
+        },
+        {
+          "w": "exact",
+          "s": 191,
+          "e": 201
+        },
+        {
+          "w": "moment",
+          "s": 201,
+          "e": 213
+        },
+        {
+          "w": "open",
+          "s": 213,
+          "e": 225
+        },
+        {
+          "w": "weights",
+          "s": 225,
+          "e": 232
+        },
+        {
+          "w": "start",
+          "s": 232,
+          "e": 237
+        },
+        {
+          "w": "paying",
+          "s": 237,
+          "e": 244
+        },
+        {
+          "w": "off.",
+          "s": 244,
+          "e": 253
+        },
+        {
+          "w": "Here",
+          "s": 259,
+          "e": 272
+        },
+        {
+          "w": "is",
+          "s": 272,
+          "e": 278
+        },
+        {
+          "w": "the",
+          "s": 278,
+          "e": 281
+        },
+        {
+          "w": "secret",
+          "s": 281,
+          "e": 291
+        },
+        {
+          "w": "most",
+          "s": 291,
+          "e": 298
+        },
+        {
+          "w": "experienced",
+          "s": 298,
+          "e": 311
+        },
+        {
+          "w": "engineering",
+          "s": 311,
+          "e": 324
+        },
+        {
+          "w": "teams",
+          "s": 324,
+          "e": 338
+        },
+        {
+          "w": "eventually",
+          "s": 338,
+          "e": 346
+        },
+        {
+          "w": "discover.",
+          "s": 346,
+          "e": 358
+        },
+        {
+          "w": "This",
+          "s": 373,
+          "e": 388
+        },
+        {
+          "w": "is",
+          "s": 388,
+          "e": 392
+        },
+        {
+          "w": "rarely",
+          "s": 392,
+          "e": 403
+        },
+        {
+          "w": "an",
+          "s": 403,
+          "e": 408
+        },
+        {
+          "w": "all",
+          "s": 408,
+          "e": 413
+        },
+        {
+          "w": "or",
+          "s": 413,
+          "e": 416
+        },
+        {
+          "w": "nothing",
+          "s": 416,
+          "e": 421
+        },
+        {
+          "w": "choice.",
+          "s": 421,
+          "e": 430
+        },
+        {
+          "w": "The",
+          "s": 440,
+          "e": 449
+        },
+        {
+          "w": "smartest",
+          "s": 449,
+          "e": 458
+        },
+        {
+          "w": "production",
+          "s": 458,
+          "e": 466
+        },
+        {
+          "w": "apps",
+          "s": 466,
+          "e": 475
+        },
+        {
+          "w": "use",
+          "s": 475,
+          "e": 481
+        },
+        {
+          "w": "a",
+          "s": 481,
+          "e": 484
+        },
+        {
+          "w": "hybrid",
+          "s": 484,
+          "e": 491
+        },
+        {
+          "w": "router.",
+          "s": 491,
+          "e": 500
+        },
+        {
+          "w": "Easy,",
+          "s": 512,
+          "e": 528
+        },
+        {
+          "w": "high",
+          "s": 530,
+          "e": 536
+        },
+        {
+          "w": "volume",
+          "s": 536,
+          "e": 547
+        },
+        {
+          "w": "tasks",
+          "s": 547,
+          "e": 552
+        },
+        {
+          "w": "like",
+          "s": 552,
+          "e": 566
+        },
+        {
+          "w": "tagging,",
+          "s": 566,
+          "e": 581
+        },
+        {
+          "w": "summarizing,",
+          "s": 583,
+          "e": 602
+        },
+        {
+          "w": "and",
+          "s": 604,
+          "e": 613
+        },
+        {
+          "w": "local",
+          "s": 613,
+          "e": 619
+        },
+        {
+          "w": "privacy",
+          "s": 619,
+          "e": 629
+        },
+        {
+          "w": "filtering",
+          "s": 629,
+          "e": 640
+        },
+        {
+          "w": "go",
+          "s": 640,
+          "e": 650
+        },
+        {
+          "w": "to",
+          "s": 650,
+          "e": 653
+        },
+        {
+          "w": "a",
+          "s": 653,
+          "e": 656
+        },
+        {
+          "w": "fast",
+          "s": 656,
+          "e": 663
+        },
+        {
+          "w": "open",
+          "s": 663,
+          "e": 670
+        },
+        {
+          "w": "weight",
+          "s": 670,
+          "e": 676
+        },
+        {
+          "w": "model,",
+          "s": 676,
+          "e": 683
+        },
+        {
+          "w": "while",
+          "s": 688,
+          "e": 700
+        },
+        {
+          "w": "only",
+          "s": 700,
+          "e": 707
+        },
+        {
+          "w": "the",
+          "s": 707,
+          "e": 711
+        },
+        {
+          "w": "toughest",
+          "s": 711,
+          "e": 719
+        },
+        {
+          "w": "ten",
+          "s": 719,
+          "e": 731
+        },
+        {
+          "w": "percent",
+          "s": 731,
+          "e": 737
+        },
+        {
+          "w": "of",
+          "s": 737,
+          "e": 743
+        },
+        {
+          "w": "prompts",
+          "s": 743,
+          "e": 749
+        },
+        {
+          "w": "escalate",
+          "s": 749,
+          "e": 768
+        },
+        {
+          "w": "to",
+          "s": 768,
+          "e": 770
+        },
+        {
+          "w": "a",
+          "s": 770,
+          "e": 773
+        },
+        {
+          "w": "frontier",
+          "s": 773,
+          "e": 782
+        },
+        {
+          "w": "closed",
+          "s": 782,
+          "e": 791
+        },
+        {
+          "w": "API.",
+          "s": 791,
+          "e": 803
+        }
+      ]
+    },
+    {
+      "paragraph": 17,
+      "chapterId": "07-decision-playbook",
+      "startFrame": 13935,
+      "durationInFrames": 860,
+      "leadFrames": 9,
+      "voiceFrames": 839,
+      "audioFile": "voiceover/017.to-lock-this.mp3",
+      "timingSource": "whisper",
+      "text": "To lock this all in, remember the trade off in one clean mental model. Closed source models give you maximum frontier intelligence and instant convenience, in exchange for ongoing API costs and external dependency. Open weight models hand you ownership, offline privacy, deep customization, and lower cost at scale, in exchange for managing hardware and setup yourself. Neither side is universally better. Once you see both options as complementary tools in the same toolkit, you can build faster today and scale smarter tomorrow.",
+      "words": [
+        {
+          "w": "To",
+          "s": 9,
+          "e": 16
+        },
+        {
+          "w": "lock",
+          "s": 16,
+          "e": 22
+        },
+        {
+          "w": "this",
+          "s": 22,
+          "e": 27
+        },
+        {
+          "w": "all",
+          "s": 27,
+          "e": 33
+        },
+        {
+          "w": "in,",
+          "s": 33,
+          "e": 40
+        },
+        {
+          "w": "remember",
+          "s": 43,
+          "e": 56
+        },
+        {
+          "w": "the",
+          "s": 56,
+          "e": 62
+        },
+        {
+          "w": "trade",
+          "s": 62,
+          "e": 68
+        },
+        {
+          "w": "off",
+          "s": 68,
+          "e": 76
+        },
+        {
+          "w": "in",
+          "s": 76,
+          "e": 80
+        },
+        {
+          "w": "one",
+          "s": 80,
+          "e": 85
+        },
+        {
+          "w": "clean",
+          "s": 85,
+          "e": 95
+        },
+        {
+          "w": "mental",
+          "s": 95,
+          "e": 103
+        },
+        {
+          "w": "model.",
+          "s": 103,
+          "e": 116
+        },
+        {
+          "w": "Closed",
+          "s": 129,
+          "e": 146
+        },
+        {
+          "w": "source",
+          "s": 146,
+          "e": 149
+        },
+        {
+          "w": "models",
+          "s": 149,
+          "e": 161
+        },
+        {
+          "w": "give",
+          "s": 161,
+          "e": 169
+        },
+        {
+          "w": "you",
+          "s": 169,
+          "e": 173
+        },
+        {
+          "w": "maximum",
+          "s": 173,
+          "e": 182
+        },
+        {
+          "w": "frontier",
+          "s": 182,
+          "e": 193
+        },
+        {
+          "w": "intelligence",
+          "s": 193,
+          "e": 209
+        },
+        {
+          "w": "and",
+          "s": 209,
+          "e": 220
+        },
+        {
+          "w": "instant",
+          "s": 220,
+          "e": 228
+        },
+        {
+          "w": "convenience,",
+          "s": 228,
+          "e": 240
+        },
+        {
+          "w": "in",
+          "s": 240,
+          "e": 259
+        },
+        {
+          "w": "exchange",
+          "s": 259,
+          "e": 267
+        },
+        {
+          "w": "for",
+          "s": 267,
+          "e": 277
+        },
+        {
+          "w": "ongoing",
+          "s": 277,
+          "e": 285
+        },
+        {
+          "w": "API",
+          "s": 285,
+          "e": 298
+        },
+        {
+          "w": "costs",
+          "s": 298,
+          "e": 312
+        },
+        {
+          "w": "and",
+          "s": 312,
+          "e": 321
+        },
+        {
+          "w": "external",
+          "s": 321,
+          "e": 329
+        },
+        {
+          "w": "dependency.",
+          "s": 329,
+          "e": 341
+        },
+        {
+          "w": "Open",
+          "s": 360,
+          "e": 375
+        },
+        {
+          "w": "weight",
+          "s": 375,
+          "e": 381
+        },
+        {
+          "w": "models",
+          "s": 381,
+          "e": 391
+        },
+        {
+          "w": "hand",
+          "s": 391,
+          "e": 398
+        },
+        {
+          "w": "you",
+          "s": 398,
+          "e": 402
+        },
+        {
+          "w": "ownership,",
+          "s": 402,
+          "e": 413
+        },
+        {
+          "w": "offline",
+          "s": 420,
+          "e": 428
+        },
+        {
+          "w": "privacy,",
+          "s": 428,
+          "e": 442
+        },
+        {
+          "w": "deep",
+          "s": 450,
+          "e": 455
+        },
+        {
+          "w": "customization,",
+          "s": 455,
+          "e": 469
+        },
+        {
+          "w": "and",
+          "s": 480,
+          "e": 485
+        },
+        {
+          "w": "lower",
+          "s": 485,
+          "e": 490
+        },
+        {
+          "w": "cost",
+          "s": 490,
+          "e": 498
+        },
+        {
+          "w": "at",
+          "s": 498,
+          "e": 503
+        },
+        {
+          "w": "scale,",
+          "s": 503,
+          "e": 510
+        },
+        {
+          "w": "in",
+          "s": 510,
+          "e": 523
+        },
+        {
+          "w": "exchange",
+          "s": 523,
+          "e": 532
+        },
+        {
+          "w": "for",
+          "s": 532,
+          "e": 541
+        },
+        {
+          "w": "managing",
+          "s": 541,
+          "e": 548
+        },
+        {
+          "w": "hardware",
+          "s": 548,
+          "e": 560
+        },
+        {
+          "w": "and",
+          "s": 560,
+          "e": 569
+        },
+        {
+          "w": "setup",
+          "s": 569,
+          "e": 575
+        },
+        {
+          "w": "yourself.",
+          "s": 575,
+          "e": 583
+        },
+        {
+          "w": "Neither",
+          "s": 596,
+          "e": 610
+        },
+        {
+          "w": "side",
+          "s": 610,
+          "e": 620
+        },
+        {
+          "w": "is",
+          "s": 620,
+          "e": 626
+        },
+        {
+          "w": "universally",
+          "s": 626,
+          "e": 634
+        },
+        {
+          "w": "better.",
+          "s": 634,
+          "e": 647
+        },
+        {
+          "w": "Once",
+          "s": 659,
+          "e": 676
+        },
+        {
+          "w": "you",
+          "s": 676,
+          "e": 679
+        },
+        {
+          "w": "see",
+          "s": 679,
+          "e": 684
+        },
+        {
+          "w": "both",
+          "s": 684,
+          "e": 691
+        },
+        {
+          "w": "options",
+          "s": 691,
+          "e": 703
+        },
+        {
+          "w": "as",
+          "s": 703,
+          "e": 709
+        },
+        {
+          "w": "complementary",
+          "s": 709,
+          "e": 718
+        },
+        {
+          "w": "tools",
+          "s": 718,
+          "e": 733
+        },
+        {
+          "w": "in",
+          "s": 733,
+          "e": 739
+        },
+        {
+          "w": "the",
+          "s": 739,
+          "e": 741
+        },
+        {
+          "w": "same",
+          "s": 740,
+          "e": 745
+        },
+        {
+          "w": "toolkit,",
+          "s": 745,
+          "e": 755
+        },
+        {
+          "w": "you",
+          "s": 762,
+          "e": 770
+        },
+        {
+          "w": "can",
+          "s": 770,
+          "e": 775
+        },
+        {
+          "w": "build",
+          "s": 775,
+          "e": 779
+        },
+        {
+          "w": "faster",
+          "s": 779,
+          "e": 790
+        },
+        {
+          "w": "today",
+          "s": 790,
+          "e": 800
+        },
+        {
+          "w": "and",
+          "s": 800,
+          "e": 808
+        },
+        {
+          "w": "scale",
+          "s": 808,
+          "e": 814
+        },
+        {
+          "w": "smarter",
+          "s": 814,
+          "e": 823
+        },
+        {
+          "w": "tomorrow.",
+          "s": 823,
+          "e": 833
+        }
+      ]
+    },
+    {
+      "paragraph": 18,
+      "chapterId": "08-outro",
+      "startFrame": 14813,
+      "durationInFrames": 648,
+      "leadFrames": 9,
+      "voiceFrames": 627,
+      "audioFile": "voiceover/018.now-you-know.mp3",
+      "timingSource": "whisper",
+      "text": "Now you know the real difference between open weight and closed source AI models, and how to pick the right one for your own build. Which side are you leaning toward for your current project, cloud APIs or running open models locally? Let me know in the comments below. If this breakdown helped you out, hit like, subscribe to Spokio Studio, and turn on notifications. Thanks so much for watching, and I will see you in the next one.",
+      "words": [
+        {
+          "w": "Now",
+          "s": 9,
+          "e": 21
+        },
+        {
+          "w": "you",
+          "s": 21,
+          "e": 24
+        },
+        {
+          "w": "know",
+          "s": 24,
+          "e": 28
+        },
+        {
+          "w": "the",
+          "s": 28,
+          "e": 32
+        },
+        {
+          "w": "real",
+          "s": 32,
+          "e": 36
+        },
+        {
+          "w": "difference",
+          "s": 36,
+          "e": 47
+        },
+        {
+          "w": "between",
+          "s": 47,
+          "e": 57
+        },
+        {
+          "w": "open",
+          "s": 57,
+          "e": 67
+        },
+        {
+          "w": "weight",
+          "s": 67,
+          "e": 73
+        },
+        {
+          "w": "and",
+          "s": 73,
+          "e": 80
+        },
+        {
+          "w": "closed",
+          "s": 80,
+          "e": 87
+        },
+        {
+          "w": "source",
+          "s": 87,
+          "e": 94
+        },
+        {
+          "w": "AI",
+          "s": 94,
+          "e": 101
+        },
+        {
+          "w": "models,",
+          "s": 101,
+          "e": 113
+        },
+        {
+          "w": "and",
+          "s": 118,
+          "e": 130
+        },
+        {
+          "w": "how",
+          "s": 130,
+          "e": 133
+        },
+        {
+          "w": "to",
+          "s": 133,
+          "e": 135
+        },
+        {
+          "w": "pick",
+          "s": 135,
+          "e": 139
+        },
+        {
+          "w": "the",
+          "s": 139,
+          "e": 143
+        },
+        {
+          "w": "right",
+          "s": 143,
+          "e": 146
+        },
+        {
+          "w": "one",
+          "s": 146,
+          "e": 152
+        },
+        {
+          "w": "for",
+          "s": 152,
+          "e": 157
+        },
+        {
+          "w": "your",
+          "s": 157,
+          "e": 160
+        },
+        {
+          "w": "own",
+          "s": 160,
+          "e": 164
+        },
+        {
+          "w": "build.",
+          "s": 164,
+          "e": 172
+        },
+        {
+          "w": "Which",
+          "s": 184,
+          "e": 196
+        },
+        {
+          "w": "side",
+          "s": 196,
+          "e": 203
+        },
+        {
+          "w": "are",
+          "s": 203,
+          "e": 208
+        },
+        {
+          "w": "you",
+          "s": 208,
+          "e": 210
+        },
+        {
+          "w": "leaning",
+          "s": 209,
+          "e": 215
+        },
+        {
+          "w": "toward",
+          "s": 215,
+          "e": 222
+        },
+        {
+          "w": "for",
+          "s": 222,
+          "e": 227
+        },
+        {
+          "w": "your",
+          "s": 227,
+          "e": 230
+        },
+        {
+          "w": "current",
+          "s": 230,
+          "e": 238
+        },
+        {
+          "w": "project,",
+          "s": 238,
+          "e": 248
+        },
+        {
+          "w": "cloud",
+          "s": 255,
+          "e": 261
+        },
+        {
+          "w": "APIs",
+          "s": 261,
+          "e": 272
+        },
+        {
+          "w": "or",
+          "s": 284,
+          "e": 289
+        },
+        {
+          "w": "running",
+          "s": 289,
+          "e": 298
+        },
+        {
+          "w": "open",
+          "s": 298,
+          "e": 305
+        },
+        {
+          "w": "models",
+          "s": 305,
+          "e": 312
+        },
+        {
+          "w": "locally?",
+          "s": 312,
+          "e": 323
+        },
+        {
+          "w": "Let",
+          "s": 343,
+          "e": 353
+        },
+        {
+          "w": "me",
+          "s": 353,
+          "e": 356
+        },
+        {
+          "w": "know",
+          "s": 356,
+          "e": 362
+        },
+        {
+          "w": "in",
+          "s": 362,
+          "e": 365
+        },
+        {
+          "w": "the",
+          "s": 365,
+          "e": 367
+        },
+        {
+          "w": "comments",
+          "s": 366,
+          "e": 373
+        },
+        {
+          "w": "below.",
+          "s": 373,
+          "e": 382
+        },
+        {
+          "w": "If",
+          "s": 397,
+          "e": 409
+        },
+        {
+          "w": "this",
+          "s": 409,
+          "e": 413
+        },
+        {
+          "w": "breakdown",
+          "s": 413,
+          "e": 421
+        },
+        {
+          "w": "helped",
+          "s": 421,
+          "e": 428
+        },
+        {
+          "w": "you",
+          "s": 428,
+          "e": 432
+        },
+        {
+          "w": "out,",
+          "s": 432,
+          "e": 439
+        },
+        {
+          "w": "hit",
+          "s": 441,
+          "e": 448
+        },
+        {
+          "w": "like,",
+          "s": 448,
+          "e": 455
+        },
+        {
+          "w": "subscribe",
+          "s": 460,
+          "e": 470
+        },
+        {
+          "w": "to",
+          "s": 470,
+          "e": 478
+        },
+        {
+          "w": "Spokio",
+          "s": 478,
+          "e": 487
+        },
+        {
+          "w": "Studio,",
+          "s": 487,
+          "e": 494
+        },
+        {
+          "w": "and",
+          "s": 502,
+          "e": 509
+        },
+        {
+          "w": "turn",
+          "s": 509,
+          "e": 513
+        },
+        {
+          "w": "on",
+          "s": 513,
+          "e": 517
+        },
+        {
+          "w": "notifications.",
+          "s": 517,
+          "e": 528
+        },
+        {
+          "w": "Thanks",
+          "s": 552,
+          "e": 564
+        },
+        {
+          "w": "so",
+          "s": 564,
+          "e": 567
+        },
+        {
+          "w": "much",
+          "s": 567,
+          "e": 571
+        },
+        {
+          "w": "for",
+          "s": 571,
+          "e": 574
+        },
+        {
+          "w": "watching,",
+          "s": 574,
+          "e": 582
+        },
+        {
+          "w": "and",
+          "s": 586,
+          "e": 592
+        },
+        {
+          "w": "I",
+          "s": 592,
+          "e": 594
+        },
+        {
+          "w": "will",
+          "s": 594,
+          "e": 596
+        },
+        {
+          "w": "see",
+          "s": 596,
+          "e": 600
+        },
+        {
+          "w": "you",
+          "s": 600,
+          "e": 603
+        },
+        {
+          "w": "in",
+          "s": 603,
+          "e": 607
+        },
+        {
+          "w": "the",
+          "s": 607,
+          "e": 609
+        },
+        {
+          "w": "next",
+          "s": 607,
+          "e": 613
+        },
+        {
+          "w": "one.",
+          "s": 613,
+          "e": 618
         }
       ]
     }
   ],
   "brandSting": {
     "afterChapterId": "01-hook",
-    "beforeChapterId": "02-main-point",
-    "startFrame": 159,
+    "beforeChapterId": "02-the-recipe",
+    "startFrame": 867,
     "durationInFrames": 60,
     "exitOverlapFrames": 12,
-    "startSeconds": 5.3,
+    "startSeconds": 28.9,
     "durationSeconds": 2.0,
     "sound": "bass",
     "volume": 0.32

@@ -1,3 +1,8 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The Free vs Paid Paradox
+00:30 Open-Source vs Open-Weight vs Closed-Source
+01:27 Intelligence, Reasoning & Speed
+02:58 True Cost & Hardware Reality
+04:25 Privacy, Customization & Lock-In
+05:51 Developer Experience & Setup
+06:48 How to Choose & The Hybrid Router
+08:14 Outro

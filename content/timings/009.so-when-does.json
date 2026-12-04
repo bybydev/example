@@ -1,0 +1,1006 @@
+{
+  "audio": "009.so-when-does.mp3",
+  "paragraph": 9,
+  "text": "So when does open weight actually become cheaper? It comes down to volume and utilization. Picture a crossover graph where your app starts small and grows to millions of daily requests. With closed APIs, your bill climbs steadily with every token you send, and heavy reasoning features multiply that cost fast. Once your traffic stays consistently high, hosting an open model like DeepSeek, Qwen, or Mistral on dedicated GPUs flattens your cost curve dramatically. Low traffic favors closed APIs, while steady high volume unlocks massive open weight savings.",
+  "transcript": "So when does open weight actually become cheaper? It comes down to volume and utilization. Picture a crossover graph where your app starts small and grows to millions of daily requests. With closed APIs, your bill climbs steadily with every token you send, and heavy reasoning features multiply that cost fast. Once your traffic stays consistently high, hosting an open model like DeepSeq, Quen, or Mistral on dedicated GPUs flattens your cost curve dramatically. Low traffic favors closed APIs while steady high volume unlocks massive open weight savings.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 29.28,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 62,
+      "word": "DeepSeek,",
+      "match": "approx",
+      "heard": "DeepSeq, Quen,",
+      "start": 19.38
+    },
+    {
+      "index": 63,
+      "word": "Qwen,",
+      "match": "approx",
+      "heard": "DeepSeq, Quen,",
+      "start": 19.927
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 0.26,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 0.42,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 0.58,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 0.82,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 1.06,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "become",
+      "start": 1.4,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "cheaper?",
+      "start": 1.66,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 2.28,
+      "end": 2.8,
+      "match": "exact"
+    },
+    {
+      "word": "comes",
+      "start": 2.8,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 2.96,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.18,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "volume",
+      "start": 3.34,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.68,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "utilization.",
+      "start": 3.94,
+      "end": 4.24,
+      "match": "exact"
+    },
+    {
+      "word": "Picture",
+      "start": 5.1,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.62,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "crossover",
+      "start": 5.78,
+      "end": 6.06,
+      "match": "exact"
+    },
+    {
+      "word": "graph",
+      "start": 6.06,
+      "end": 6.4,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 6.4,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.66,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "app",
+      "start": 6.8,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "starts",
+      "start": 6.96,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 7.16,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.5,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "grows",
+      "start": 7.78,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.04,
+      "end": 8.2,
+      "match": "exact"
+    },
+    {
+      "word": "millions",
+      "start": 8.2,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.46,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "daily",
+      "start": 8.7,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "requests.",
+      "start": 8.86,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "With",
+      "start": 9.64,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 10.12,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "APIs,",
+      "start": 10.4,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 11.04,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "bill",
+      "start": 11.16,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "climbs",
+      "start": 11.34,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "steadily",
+      "start": 11.54,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 11.9,
+      "end": 12.18,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 12.18,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 12.38,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 12.68,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "send,",
+      "start": 12.84,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.24,
+      "end": 13.56,
+      "match": "exact"
+    },
+    {
+      "word": "heavy",
+      "start": 13.56,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 13.78,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "features",
+      "start": 14.08,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "multiply",
+      "start": 14.36,
+      "end": 14.78,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.78,
+      "end": 15.14,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 15.14,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "fast.",
+      "start": 15.36,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "Once",
+      "start": 16.12,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 16.6,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "traffic",
+      "start": 16.7,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 17.0,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "consistently",
+      "start": 17.18,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "high,",
+      "start": 17.58,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "hosting",
+      "start": 18.18,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 18.54,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 18.66,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 18.86,
+      "end": 19.16,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 19.16,
+      "end": 19.38,
+      "match": "exact"
+    },
+    {
+      "word": "DeepSeek,",
+      "start": 19.38,
+      "end": 19.927,
+      "match": "approx",
+      "heard": "DeepSeq, Quen,"
+    },
+    {
+      "word": "Qwen,",
+      "start": 19.927,
+      "end": 20.2,
+      "match": "approx",
+      "heard": "DeepSeq, Quen,"
+    },
+    {
+      "word": "or",
+      "start": 20.32,
+      "end": 20.48,
+      "match": "exact"
+    },
+    {
+      "word": "Mistral",
+      "start": 20.48,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 20.82,
+      "end": 21.04,
+      "match": "exact"
+    },
+    {
+      "word": "dedicated",
+      "start": 21.04,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "GPUs",
+      "start": 21.3,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "flattens",
+      "start": 22.14,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 22.66,
+      "end": 22.78,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 22.78,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "curve",
+      "start": 23.0,
+      "end": 23.2,
+      "match": "exact"
+    },
+    {
+      "word": "dramatically.",
+      "start": 23.2,
+      "end": 23.52,
+      "match": "exact"
+    },
+    {
+      "word": "Low",
+      "start": 23.98,
+      "end": 24.46,
+      "match": "exact"
+    },
+    {
+      "word": "traffic",
+      "start": 24.46,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "favors",
+      "start": 24.72,
+      "end": 25.18,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 25.18,
+      "end": 25.5,
+      "match": "exact"
+    },
+    {
+      "word": "APIs,",
+      "start": 25.5,
+      "end": 26.0,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 26.0,
+      "end": 26.4,
+      "match": "exact"
+    },
+    {
+      "word": "steady",
+      "start": 26.4,
+      "end": 26.66,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 26.66,
+      "end": 26.86,
+      "match": "exact"
+    },
+    {
+      "word": "volume",
+      "start": 26.86,
+      "end": 27.18,
+      "match": "exact"
+    },
+    {
+      "word": "unlocks",
+      "start": 27.18,
+      "end": 27.64,
+      "match": "exact"
+    },
+    {
+      "word": "massive",
+      "start": 27.64,
+      "end": 27.9,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 27.9,
+      "end": 28.24,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 28.24,
+      "end": 28.46,
+      "match": "exact"
+    },
+    {
+      "word": "savings.",
+      "start": 28.46,
+      "end": 28.76,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "when",
+      "start": 0.26,
+      "end": 0.42
+    },
+    {
+      "word": "does",
+      "start": 0.42,
+      "end": 0.58
+    },
+    {
+      "word": "open",
+      "start": 0.58,
+      "end": 0.82
+    },
+    {
+      "word": "weight",
+      "start": 0.82,
+      "end": 1.06
+    },
+    {
+      "word": "actually",
+      "start": 1.06,
+      "end": 1.4
+    },
+    {
+      "word": "become",
+      "start": 1.4,
+      "end": 1.66
+    },
+    {
+      "word": "cheaper?",
+      "start": 1.66,
+      "end": 2.08
+    },
+    {
+      "word": "It",
+      "start": 2.28,
+      "end": 2.8
+    },
+    {
+      "word": "comes",
+      "start": 2.8,
+      "end": 2.96
+    },
+    {
+      "word": "down",
+      "start": 2.96,
+      "end": 3.18
+    },
+    {
+      "word": "to",
+      "start": 3.18,
+      "end": 3.34
+    },
+    {
+      "word": "volume",
+      "start": 3.34,
+      "end": 3.68
+    },
+    {
+      "word": "and",
+      "start": 3.68,
+      "end": 3.94
+    },
+    {
+      "word": "utilization.",
+      "start": 3.94,
+      "end": 4.24
+    },
+    {
+      "word": "Picture",
+      "start": 5.1,
+      "end": 5.62
+    },
+    {
+      "word": "a",
+      "start": 5.62,
+      "end": 5.78
+    },
+    {
+      "word": "crossover",
+      "start": 5.78,
+      "end": 6.06
+    },
+    {
+      "word": "graph",
+      "start": 6.06,
+      "end": 6.4
+    },
+    {
+      "word": "where",
+      "start": 6.4,
+      "end": 6.66
+    },
+    {
+      "word": "your",
+      "start": 6.66,
+      "end": 6.8
+    },
+    {
+      "word": "app",
+      "start": 6.8,
+      "end": 6.96
+    },
+    {
+      "word": "starts",
+      "start": 6.96,
+      "end": 7.16
+    },
+    {
+      "word": "small",
+      "start": 7.16,
+      "end": 7.5
+    },
+    {
+      "word": "and",
+      "start": 7.5,
+      "end": 7.78
+    },
+    {
+      "word": "grows",
+      "start": 7.78,
+      "end": 8.04
+    },
+    {
+      "word": "to",
+      "start": 8.04,
+      "end": 8.2
+    },
+    {
+      "word": "millions",
+      "start": 8.2,
+      "end": 8.46
+    },
+    {
+      "word": "of",
+      "start": 8.46,
+      "end": 8.7
+    },
+    {
+      "word": "daily",
+      "start": 8.7,
+      "end": 8.86
+    },
+    {
+      "word": "requests.",
+      "start": 8.86,
+      "end": 9.26
+    },
+    {
+      "word": "With",
+      "start": 9.64,
+      "end": 10.12
+    },
+    {
+      "word": "closed",
+      "start": 10.12,
+      "end": 10.4
+    },
+    {
+      "word": "APIs,",
+      "start": 10.4,
+      "end": 10.74
+    },
+    {
+      "word": "your",
+      "start": 11.04,
+      "end": 11.16
+    },
+    {
+      "word": "bill",
+      "start": 11.16,
+      "end": 11.34
+    },
+    {
+      "word": "climbs",
+      "start": 11.34,
+      "end": 11.54
+    },
+    {
+      "word": "steadily",
+      "start": 11.54,
+      "end": 11.9
+    },
+    {
+      "word": "with",
+      "start": 11.9,
+      "end": 12.18
+    },
+    {
+      "word": "every",
+      "start": 12.18,
+      "end": 12.38
+    },
+    {
+      "word": "token",
+      "start": 12.38,
+      "end": 12.68
+    },
+    {
+      "word": "you",
+      "start": 12.68,
+      "end": 12.84
+    },
+    {
+      "word": "send,",
+      "start": 12.84,
+      "end": 13.1
+    },
+    {
+      "word": "and",
+      "start": 13.24,
+      "end": 13.56
+    },
+    {
+      "word": "heavy",
+      "start": 13.56,
+      "end": 13.78
+    },
+    {
+      "word": "reasoning",
+      "start": 13.78,
+      "end": 14.08
+    },
+    {
+      "word": "features",
+      "start": 14.08,
+      "end": 14.36
+    },
+    {
+      "word": "multiply",
+      "start": 14.36,
+      "end": 14.78
+    },
+    {
+      "word": "that",
+      "start": 14.78,
+      "end": 15.14
+    },
+    {
+      "word": "cost",
+      "start": 15.14,
+      "end": 15.36
+    },
+    {
+      "word": "fast.",
+      "start": 15.36,
+      "end": 15.76
+    },
+    {
+      "word": "Once",
+      "start": 16.12,
+      "end": 16.6
+    },
+    {
+      "word": "your",
+      "start": 16.6,
+      "end": 16.7
+    },
+    {
+      "word": "traffic",
+      "start": 16.7,
+      "end": 17.0
+    },
+    {
+      "word": "stays",
+      "start": 17.0,
+      "end": 17.18
+    },
+    {
+      "word": "consistently",
+      "start": 17.18,
+      "end": 17.58
+    },
+    {
+      "word": "high,",
+      "start": 17.58,
+      "end": 18.02
+    },
+    {
+      "word": "hosting",
+      "start": 18.18,
+      "end": 18.54
+    },
+    {
+      "word": "an",
+      "start": 18.54,
+      "end": 18.66
+    },
+    {
+      "word": "open",
+      "start": 18.66,
+      "end": 18.86
+    },
+    {
+      "word": "model",
+      "start": 18.86,
+      "end": 19.16
+    },
+    {
+      "word": "like",
+      "start": 19.16,
+      "end": 19.38
+    },
+    {
+      "word": "DeepSeq,",
+      "start": 19.38,
+      "end": 19.84
+    },
+    {
+      "word": "Quen,",
+      "start": 19.98,
+      "end": 20.2
+    },
+    {
+      "word": "or",
+      "start": 20.32,
+      "end": 20.48
+    },
+    {
+      "word": "Mistral",
+      "start": 20.48,
+      "end": 20.82
+    },
+    {
+      "word": "on",
+      "start": 20.82,
+      "end": 21.04
+    },
+    {
+      "word": "dedicated",
+      "start": 21.04,
+      "end": 21.3
+    },
+    {
+      "word": "GPUs",
+      "start": 21.3,
+      "end": 22.14
+    },
+    {
+      "word": "flattens",
+      "start": 22.14,
+      "end": 22.66
+    },
+    {
+      "word": "your",
+      "start": 22.66,
+      "end": 22.78
+    },
+    {
+      "word": "cost",
+      "start": 22.78,
+      "end": 23.0
+    },
+    {
+      "word": "curve",
+      "start": 23.0,
+      "end": 23.2
+    },
+    {
+      "word": "dramatically.",
+      "start": 23.2,
+      "end": 23.52
+    },
+    {
+      "word": "Low",
+      "start": 23.98,
+      "end": 24.46
+    },
+    {
+      "word": "traffic",
+      "start": 24.46,
+      "end": 24.72
+    },
+    {
+      "word": "favors",
+      "start": 24.72,
+      "end": 25.18
+    },
+    {
+      "word": "closed",
+      "start": 25.18,
+      "end": 25.5
+    },
+    {
+      "word": "APIs",
+      "start": 25.5,
+      "end": 26.0
+    },
+    {
+      "word": "while",
+      "start": 26.0,
+      "end": 26.4
+    },
+    {
+      "word": "steady",
+      "start": 26.4,
+      "end": 26.66
+    },
+    {
+      "word": "high",
+      "start": 26.66,
+      "end": 26.86
+    },
+    {
+      "word": "volume",
+      "start": 26.86,
+      "end": 27.18
+    },
+    {
+      "word": "unlocks",
+      "start": 27.18,
+      "end": 27.64
+    },
+    {
+      "word": "massive",
+      "start": 27.64,
+      "end": 27.9
+    },
+    {
+      "word": "open",
+      "start": 27.9,
+      "end": 28.24
+    },
+    {
+      "word": "weight",
+      "start": 28.24,
+      "end": 28.46
+    },
+    {
+      "word": "savings.",
+      "start": 28.46,
+      "end": 28.76
+    }
+  ]
+}

@@ -1,0 +1,956 @@
+{
+  "audio": "016.and-fourth-are.mp3",
+  "paragraph": 16,
+  "text": "And fourth, are you running millions of predictable, repetitive requests where API bills are eating your budget? That is the exact moment open weights start paying off. Here is the secret most experienced engineering teams eventually discover. This is rarely an all or nothing choice. The smartest production apps use a hybrid router. Easy, high volume tasks like tagging, summarizing, and local privacy filtering go to a fast open weight model, while only the toughest ten percent of prompts escalate to a frontier closed API.",
+  "transcript": "And fourth, are you running millions of predictable, repetitive requests where API bills are eating your budget? That is the exact moment open weights start paying off. Here is the secret most experienced engineering teams eventually discover. This is rarely an all-or-nothing choice. The smartest production apps use a hybrid router. Easy, high-volume tasks like tagging, summarizing, and local privacy filtering go to a fast open weight model, while only the toughest 10% of prompts escalate to a frontier closed API.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.2,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "And",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "fourth,",
+      "start": 0.3,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 0.76,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 1.18,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 1.32,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "millions",
+      "start": 1.52,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.92,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "predictable,",
+      "start": 2.32,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "repetitive",
+      "start": 2.86,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 3.16,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 3.6,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 3.94,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "bills",
+      "start": 4.16,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 4.52,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "eating",
+      "start": 4.7,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.82,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "budget?",
+      "start": 4.96,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 5.62,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 5.86,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.98,
+      "end": 6.06,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 6.06,
+      "end": 6.4,
+      "match": "exact"
+    },
+    {
+      "word": "moment",
+      "start": 6.4,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 6.8,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "weights",
+      "start": 7.2,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "start",
+      "start": 7.44,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "paying",
+      "start": 7.6,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "off.",
+      "start": 7.84,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "Here",
+      "start": 8.34,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 8.76,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.96,
+      "end": 9.08,
+      "match": "exact"
+    },
+    {
+      "word": "secret",
+      "start": 9.08,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 9.4,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "experienced",
+      "start": 9.64,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 10.06,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 10.5,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "eventually",
+      "start": 10.96,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "discover.",
+      "start": 11.24,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "This",
+      "start": 12.12,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 12.64,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "rarely",
+      "start": 12.76,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 13.14,
+      "end": 13.3,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 13.3,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.48,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "nothing",
+      "start": 13.58,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "choice.",
+      "start": 13.72,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 14.38,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "smartest",
+      "start": 14.66,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 14.98,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "apps",
+      "start": 15.22,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 15.54,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.72,
+      "end": 15.82,
+      "match": "exact"
+    },
+    {
+      "word": "hybrid",
+      "start": 15.82,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "router.",
+      "start": 16.06,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "Easy,",
+      "start": 16.78,
+      "end": 17.3,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 17.36,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "volume",
+      "start": 17.58,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "tasks",
+      "start": 17.94,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 18.1,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "tagging,",
+      "start": 18.58,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "summarizing,",
+      "start": 19.12,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.84,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 20.12,
+      "end": 20.34,
+      "match": "exact"
+    },
+    {
+      "word": "privacy",
+      "start": 20.34,
+      "end": 20.68,
+      "match": "exact"
+    },
+    {
+      "word": "filtering",
+      "start": 20.68,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "go",
+      "start": 21.02,
+      "end": 21.36,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.36,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.48,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 21.56,
+      "end": 21.8,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 21.8,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 22.04,
+      "end": 22.24,
+      "match": "exact"
+    },
+    {
+      "word": "model,",
+      "start": 22.24,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 22.64,
+      "end": 23.04,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 23.04,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.26,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "toughest",
+      "start": 23.4,
+      "end": 23.68,
+      "match": "exact"
+    },
+    {
+      "word": "ten",
+      "start": 23.68,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 24.06,
+      "end": 24.28,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 24.28,
+      "end": 24.46,
+      "match": "exact"
+    },
+    {
+      "word": "prompts",
+      "start": 24.46,
+      "end": 24.66,
+      "match": "exact"
+    },
+    {
+      "word": "escalate",
+      "start": 24.66,
+      "end": 25.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 25.3,
+      "end": 25.36,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 25.36,
+      "end": 25.46,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 25.46,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 25.78,
+      "end": 26.06,
+      "match": "exact"
+    },
+    {
+      "word": "API.",
+      "start": 26.06,
+      "end": 26.46,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "And",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "fourth,",
+      "start": 0.3,
+      "end": 0.56
+    },
+    {
+      "word": "are",
+      "start": 0.76,
+      "end": 1.18
+    },
+    {
+      "word": "you",
+      "start": 1.18,
+      "end": 1.32
+    },
+    {
+      "word": "running",
+      "start": 1.32,
+      "end": 1.52
+    },
+    {
+      "word": "millions",
+      "start": 1.52,
+      "end": 1.92
+    },
+    {
+      "word": "of",
+      "start": 1.92,
+      "end": 2.32
+    },
+    {
+      "word": "predictable,",
+      "start": 2.32,
+      "end": 2.7
+    },
+    {
+      "word": "repetitive",
+      "start": 2.86,
+      "end": 3.16
+    },
+    {
+      "word": "requests",
+      "start": 3.16,
+      "end": 3.6
+    },
+    {
+      "word": "where",
+      "start": 3.6,
+      "end": 3.94
+    },
+    {
+      "word": "API",
+      "start": 3.94,
+      "end": 4.16
+    },
+    {
+      "word": "bills",
+      "start": 4.16,
+      "end": 4.52
+    },
+    {
+      "word": "are",
+      "start": 4.52,
+      "end": 4.7
+    },
+    {
+      "word": "eating",
+      "start": 4.7,
+      "end": 4.82
+    },
+    {
+      "word": "your",
+      "start": 4.82,
+      "end": 4.96
+    },
+    {
+      "word": "budget?",
+      "start": 4.96,
+      "end": 5.22
+    },
+    {
+      "word": "That",
+      "start": 5.62,
+      "end": 5.86
+    },
+    {
+      "word": "is",
+      "start": 5.86,
+      "end": 5.98
+    },
+    {
+      "word": "the",
+      "start": 5.98,
+      "end": 6.06
+    },
+    {
+      "word": "exact",
+      "start": 6.06,
+      "end": 6.4
+    },
+    {
+      "word": "moment",
+      "start": 6.4,
+      "end": 6.8
+    },
+    {
+      "word": "open",
+      "start": 6.8,
+      "end": 7.2
+    },
+    {
+      "word": "weights",
+      "start": 7.2,
+      "end": 7.44
+    },
+    {
+      "word": "start",
+      "start": 7.44,
+      "end": 7.6
+    },
+    {
+      "word": "paying",
+      "start": 7.6,
+      "end": 7.84
+    },
+    {
+      "word": "off.",
+      "start": 7.84,
+      "end": 8.12
+    },
+    {
+      "word": "Here",
+      "start": 8.34,
+      "end": 8.76
+    },
+    {
+      "word": "is",
+      "start": 8.76,
+      "end": 8.96
+    },
+    {
+      "word": "the",
+      "start": 8.96,
+      "end": 9.08
+    },
+    {
+      "word": "secret",
+      "start": 9.08,
+      "end": 9.4
+    },
+    {
+      "word": "most",
+      "start": 9.4,
+      "end": 9.64
+    },
+    {
+      "word": "experienced",
+      "start": 9.64,
+      "end": 10.06
+    },
+    {
+      "word": "engineering",
+      "start": 10.06,
+      "end": 10.5
+    },
+    {
+      "word": "teams",
+      "start": 10.5,
+      "end": 10.96
+    },
+    {
+      "word": "eventually",
+      "start": 10.96,
+      "end": 11.24
+    },
+    {
+      "word": "discover.",
+      "start": 11.24,
+      "end": 11.64
+    },
+    {
+      "word": "This",
+      "start": 12.12,
+      "end": 12.64
+    },
+    {
+      "word": "is",
+      "start": 12.64,
+      "end": 12.76
+    },
+    {
+      "word": "rarely",
+      "start": 12.76,
+      "end": 13.14
+    },
+    {
+      "word": "an",
+      "start": 13.14,
+      "end": 13.3
+    },
+    {
+      "word": "all",
+      "start": 13.3,
+      "end": 13.48
+    },
+    {
+      "word": "-or",
+      "start": 13.48,
+      "end": 13.58
+    },
+    {
+      "word": "-nothing",
+      "start": 13.58,
+      "end": 13.72
+    },
+    {
+      "word": "choice.",
+      "start": 13.72,
+      "end": 14.04
+    },
+    {
+      "word": "The",
+      "start": 14.38,
+      "end": 14.66
+    },
+    {
+      "word": "smartest",
+      "start": 14.66,
+      "end": 14.98
+    },
+    {
+      "word": "production",
+      "start": 14.98,
+      "end": 15.22
+    },
+    {
+      "word": "apps",
+      "start": 15.22,
+      "end": 15.54
+    },
+    {
+      "word": "use",
+      "start": 15.54,
+      "end": 15.72
+    },
+    {
+      "word": "a",
+      "start": 15.72,
+      "end": 15.82
+    },
+    {
+      "word": "hybrid",
+      "start": 15.82,
+      "end": 16.06
+    },
+    {
+      "word": "router.",
+      "start": 16.06,
+      "end": 16.38
+    },
+    {
+      "word": "Easy,",
+      "start": 16.78,
+      "end": 17.3
+    },
+    {
+      "word": "high",
+      "start": 17.36,
+      "end": 17.58
+    },
+    {
+      "word": "-volume",
+      "start": 17.58,
+      "end": 17.94
+    },
+    {
+      "word": "tasks",
+      "start": 17.94,
+      "end": 18.1
+    },
+    {
+      "word": "like",
+      "start": 18.1,
+      "end": 18.58
+    },
+    {
+      "word": "tagging,",
+      "start": 18.58,
+      "end": 19.06
+    },
+    {
+      "word": "summarizing,",
+      "start": 19.12,
+      "end": 19.78
+    },
+    {
+      "word": "and",
+      "start": 19.84,
+      "end": 20.12
+    },
+    {
+      "word": "local",
+      "start": 20.12,
+      "end": 20.34
+    },
+    {
+      "word": "privacy",
+      "start": 20.34,
+      "end": 20.68
+    },
+    {
+      "word": "filtering",
+      "start": 20.68,
+      "end": 21.02
+    },
+    {
+      "word": "go",
+      "start": 21.02,
+      "end": 21.36
+    },
+    {
+      "word": "to",
+      "start": 21.36,
+      "end": 21.48
+    },
+    {
+      "word": "a",
+      "start": 21.48,
+      "end": 21.56
+    },
+    {
+      "word": "fast",
+      "start": 21.56,
+      "end": 21.8
+    },
+    {
+      "word": "open",
+      "start": 21.8,
+      "end": 22.04
+    },
+    {
+      "word": "weight",
+      "start": 22.04,
+      "end": 22.24
+    },
+    {
+      "word": "model,",
+      "start": 22.24,
+      "end": 22.46
+    },
+    {
+      "word": "while",
+      "start": 22.64,
+      "end": 23.04
+    },
+    {
+      "word": "only",
+      "start": 23.04,
+      "end": 23.26
+    },
+    {
+      "word": "the",
+      "start": 23.26,
+      "end": 23.4
+    },
+    {
+      "word": "toughest",
+      "start": 23.4,
+      "end": 23.68
+    },
+    {
+      "word": "10",
+      "start": 23.68,
+      "end": 24.06
+    },
+    {
+      "word": "%",
+      "start": 24.06,
+      "end": 24.28
+    },
+    {
+      "word": "of",
+      "start": 24.28,
+      "end": 24.46
+    },
+    {
+      "word": "prompts",
+      "start": 24.46,
+      "end": 24.66
+    },
+    {
+      "word": "escalate",
+      "start": 24.66,
+      "end": 25.3
+    },
+    {
+      "word": "to",
+      "start": 25.3,
+      "end": 25.36
+    },
+    {
+      "word": "a",
+      "start": 25.36,
+      "end": 25.46
+    },
+    {
+      "word": "frontier",
+      "start": 25.46,
+      "end": 25.78
+    },
+    {
+      "word": "closed",
+      "start": 25.78,
+      "end": 26.06
+    },
+    {
+      "word": "API.",
+      "start": 26.06,
+      "end": 26.46
+    }
+  ]
+}

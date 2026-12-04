@@ -1,0 +1,1017 @@
+{
+  "audio": "005.here-is-the.mp3",
+  "paragraph": 5,
+  "text": "Here is the plot twist though. The gap between closed and open weight has shrunk dramatically. Modern open releases like DeepSeek, Qwen, and Llama now deliver reasoning and coding quality that rivals frontier systems from just months earlier. A big secret behind this leap is Mixture of Experts architecture. Instead of firing all of its parameters on each word, the model wakes up only a tiny slice of specialized experts for each prompt. That means you get flagship grade intelligence without needing a supercomputer just to generate one sentence.",
+  "transcript": "Here is the plot twist though. The gap between closed and open weight has shrunk dramatically. Modern open releases like DeepSeq, Quen, and Llama now deliver reasoning and coding quality that rivals frontier systems from just months earlier. A big secret behind this leap is mixture of experts architecture. Instead of firing all of its parameters on each word, the model wakes up only a tiny slice of specialized experts for each prompt. That means you get flagship-grade intelligence without needing a supercomputer just to generate one sentence.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 28.28,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 20,
+      "word": "DeepSeek,",
+      "match": "approx",
+      "heard": "DeepSeq, Quen,",
+      "start": 6.7
+    },
+    {
+      "index": 21,
+      "word": "Qwen,",
+      "match": "approx",
+      "heard": "DeepSeq, Quen,",
+      "start": 7.38
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Here",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.34,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.54,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "plot",
+      "start": 0.68,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "twist",
+      "start": 0.9,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "though.",
+      "start": 1.1,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 1.62,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "gap",
+      "start": 2.14,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "between",
+      "start": 2.38,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 2.68,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.08,
+      "end": 3.26,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 3.26,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 3.48,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 3.7,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "shrunk",
+      "start": 3.9,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "dramatically.",
+      "start": 4.2,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "Modern",
+      "start": 5.14,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 5.66,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "releases",
+      "start": 5.94,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 6.28,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "DeepSeek,",
+      "start": 6.7,
+      "end": 7.38,
+      "match": "approx",
+      "heard": "DeepSeq, Quen,"
+    },
+    {
+      "word": "Qwen,",
+      "start": 7.38,
+      "end": 7.72,
+      "match": "approx",
+      "heard": "DeepSeq, Quen,"
+    },
+    {
+      "word": "and",
+      "start": 7.86,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "Llama",
+      "start": 8.04,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "now",
+      "start": 8.32,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "deliver",
+      "start": 8.62,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 8.98,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.4,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 9.68,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 9.9,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 10.26,
+      "end": 10.54,
+      "match": "exact"
+    },
+    {
+      "word": "rivals",
+      "start": 10.54,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 10.88,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "systems",
+      "start": 11.24,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 11.54,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 12.02,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "months",
+      "start": 12.2,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "earlier.",
+      "start": 12.4,
+      "end": 12.74,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 13.12,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "big",
+      "start": 13.58,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "secret",
+      "start": 13.78,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "behind",
+      "start": 14.12,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 14.36,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "leap",
+      "start": 14.62,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 14.84,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "Mixture",
+      "start": 15.04,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 15.32,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "Experts",
+      "start": 15.5,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "architecture.",
+      "start": 15.74,
+      "end": 16.08,
+      "match": "exact"
+    },
+    {
+      "word": "Instead",
+      "start": 16.66,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 17.18,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "firing",
+      "start": 17.38,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 17.62,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 17.94,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 18.06,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "parameters",
+      "start": 18.16,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 18.44,
+      "end": 18.74,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 18.74,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "word,",
+      "start": 18.9,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.34,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 19.48,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "wakes",
+      "start": 19.72,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 19.9,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 20.14,
+      "end": 20.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.4,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "tiny",
+      "start": 20.54,
+      "end": 20.78,
+      "match": "exact"
+    },
+    {
+      "word": "slice",
+      "start": 20.78,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 21.1,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "specialized",
+      "start": 21.32,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "experts",
+      "start": 21.68,
+      "end": 22.16,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 22.16,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 22.42,
+      "end": 22.56,
+      "match": "exact"
+    },
+    {
+      "word": "prompt.",
+      "start": 22.56,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 23.12,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "means",
+      "start": 23.64,
+      "end": 23.86,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 23.86,
+      "end": 24.04,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 24.04,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "flagship",
+      "start": 24.18,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "grade",
+      "start": 24.54,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "intelligence",
+      "start": 24.8,
+      "end": 25.22,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 25.22,
+      "end": 25.66,
+      "match": "exact"
+    },
+    {
+      "word": "needing",
+      "start": 25.66,
+      "end": 25.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 25.88,
+      "end": 26.06,
+      "match": "exact"
+    },
+    {
+      "word": "supercomputer",
+      "start": 26.06,
+      "end": 26.34,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 26.34,
+      "end": 26.86,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 26.86,
+      "end": 27.02,
+      "match": "exact"
+    },
+    {
+      "word": "generate",
+      "start": 27.02,
+      "end": 27.28,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 27.28,
+      "end": 27.5,
+      "match": "exact"
+    },
+    {
+      "word": "sentence.",
+      "start": 27.5,
+      "end": 27.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Here",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "is",
+      "start": 0.34,
+      "end": 0.54
+    },
+    {
+      "word": "the",
+      "start": 0.54,
+      "end": 0.68
+    },
+    {
+      "word": "plot",
+      "start": 0.68,
+      "end": 0.9
+    },
+    {
+      "word": "twist",
+      "start": 0.9,
+      "end": 1.1
+    },
+    {
+      "word": "though.",
+      "start": 1.1,
+      "end": 1.34
+    },
+    {
+      "word": "The",
+      "start": 1.62,
+      "end": 2.14
+    },
+    {
+      "word": "gap",
+      "start": 2.14,
+      "end": 2.38
+    },
+    {
+      "word": "between",
+      "start": 2.38,
+      "end": 2.68
+    },
+    {
+      "word": "closed",
+      "start": 2.68,
+      "end": 3.08
+    },
+    {
+      "word": "and",
+      "start": 3.08,
+      "end": 3.26
+    },
+    {
+      "word": "open",
+      "start": 3.26,
+      "end": 3.48
+    },
+    {
+      "word": "weight",
+      "start": 3.48,
+      "end": 3.7
+    },
+    {
+      "word": "has",
+      "start": 3.7,
+      "end": 3.9
+    },
+    {
+      "word": "shrunk",
+      "start": 3.9,
+      "end": 4.2
+    },
+    {
+      "word": "dramatically.",
+      "start": 4.2,
+      "end": 4.54
+    },
+    {
+      "word": "Modern",
+      "start": 5.14,
+      "end": 5.66
+    },
+    {
+      "word": "open",
+      "start": 5.66,
+      "end": 5.94
+    },
+    {
+      "word": "releases",
+      "start": 5.94,
+      "end": 6.28
+    },
+    {
+      "word": "like",
+      "start": 6.28,
+      "end": 6.7
+    },
+    {
+      "word": "DeepSeq,",
+      "start": 6.7,
+      "end": 7.28
+    },
+    {
+      "word": "Quen,",
+      "start": 7.42,
+      "end": 7.72
+    },
+    {
+      "word": "and",
+      "start": 7.86,
+      "end": 8.04
+    },
+    {
+      "word": "Llama",
+      "start": 8.04,
+      "end": 8.32
+    },
+    {
+      "word": "now",
+      "start": 8.32,
+      "end": 8.62
+    },
+    {
+      "word": "deliver",
+      "start": 8.62,
+      "end": 8.98
+    },
+    {
+      "word": "reasoning",
+      "start": 8.98,
+      "end": 9.4
+    },
+    {
+      "word": "and",
+      "start": 9.4,
+      "end": 9.68
+    },
+    {
+      "word": "coding",
+      "start": 9.68,
+      "end": 9.9
+    },
+    {
+      "word": "quality",
+      "start": 9.9,
+      "end": 10.26
+    },
+    {
+      "word": "that",
+      "start": 10.26,
+      "end": 10.54
+    },
+    {
+      "word": "rivals",
+      "start": 10.54,
+      "end": 10.88
+    },
+    {
+      "word": "frontier",
+      "start": 10.88,
+      "end": 11.24
+    },
+    {
+      "word": "systems",
+      "start": 11.24,
+      "end": 11.54
+    },
+    {
+      "word": "from",
+      "start": 11.54,
+      "end": 12.02
+    },
+    {
+      "word": "just",
+      "start": 12.02,
+      "end": 12.2
+    },
+    {
+      "word": "months",
+      "start": 12.2,
+      "end": 12.4
+    },
+    {
+      "word": "earlier.",
+      "start": 12.4,
+      "end": 12.74
+    },
+    {
+      "word": "A",
+      "start": 13.12,
+      "end": 13.58
+    },
+    {
+      "word": "big",
+      "start": 13.58,
+      "end": 13.78
+    },
+    {
+      "word": "secret",
+      "start": 13.78,
+      "end": 14.12
+    },
+    {
+      "word": "behind",
+      "start": 14.12,
+      "end": 14.36
+    },
+    {
+      "word": "this",
+      "start": 14.36,
+      "end": 14.62
+    },
+    {
+      "word": "leap",
+      "start": 14.62,
+      "end": 14.84
+    },
+    {
+      "word": "is",
+      "start": 14.84,
+      "end": 15.04
+    },
+    {
+      "word": "mixture",
+      "start": 15.04,
+      "end": 15.32
+    },
+    {
+      "word": "of",
+      "start": 15.32,
+      "end": 15.5
+    },
+    {
+      "word": "experts",
+      "start": 15.5,
+      "end": 15.74
+    },
+    {
+      "word": "architecture.",
+      "start": 15.74,
+      "end": 16.08
+    },
+    {
+      "word": "Instead",
+      "start": 16.66,
+      "end": 17.18
+    },
+    {
+      "word": "of",
+      "start": 17.18,
+      "end": 17.38
+    },
+    {
+      "word": "firing",
+      "start": 17.38,
+      "end": 17.62
+    },
+    {
+      "word": "all",
+      "start": 17.62,
+      "end": 17.94
+    },
+    {
+      "word": "of",
+      "start": 17.94,
+      "end": 18.06
+    },
+    {
+      "word": "its",
+      "start": 18.06,
+      "end": 18.16
+    },
+    {
+      "word": "parameters",
+      "start": 18.16,
+      "end": 18.44
+    },
+    {
+      "word": "on",
+      "start": 18.44,
+      "end": 18.74
+    },
+    {
+      "word": "each",
+      "start": 18.74,
+      "end": 18.9
+    },
+    {
+      "word": "word,",
+      "start": 18.9,
+      "end": 19.18
+    },
+    {
+      "word": "the",
+      "start": 19.34,
+      "end": 19.48
+    },
+    {
+      "word": "model",
+      "start": 19.48,
+      "end": 19.72
+    },
+    {
+      "word": "wakes",
+      "start": 19.72,
+      "end": 19.9
+    },
+    {
+      "word": "up",
+      "start": 19.9,
+      "end": 20.14
+    },
+    {
+      "word": "only",
+      "start": 20.14,
+      "end": 20.4
+    },
+    {
+      "word": "a",
+      "start": 20.4,
+      "end": 20.54
+    },
+    {
+      "word": "tiny",
+      "start": 20.54,
+      "end": 20.78
+    },
+    {
+      "word": "slice",
+      "start": 20.78,
+      "end": 21.1
+    },
+    {
+      "word": "of",
+      "start": 21.1,
+      "end": 21.32
+    },
+    {
+      "word": "specialized",
+      "start": 21.32,
+      "end": 21.68
+    },
+    {
+      "word": "experts",
+      "start": 21.68,
+      "end": 22.16
+    },
+    {
+      "word": "for",
+      "start": 22.16,
+      "end": 22.42
+    },
+    {
+      "word": "each",
+      "start": 22.42,
+      "end": 22.56
+    },
+    {
+      "word": "prompt.",
+      "start": 22.56,
+      "end": 22.86
+    },
+    {
+      "word": "That",
+      "start": 23.12,
+      "end": 23.64
+    },
+    {
+      "word": "means",
+      "start": 23.64,
+      "end": 23.86
+    },
+    {
+      "word": "you",
+      "start": 23.86,
+      "end": 24.04
+    },
+    {
+      "word": "get",
+      "start": 24.04,
+      "end": 24.18
+    },
+    {
+      "word": "flagship",
+      "start": 24.18,
+      "end": 24.54
+    },
+    {
+      "word": "-grade",
+      "start": 24.54,
+      "end": 24.8
+    },
+    {
+      "word": "intelligence",
+      "start": 24.8,
+      "end": 25.22
+    },
+    {
+      "word": "without",
+      "start": 25.22,
+      "end": 25.66
+    },
+    {
+      "word": "needing",
+      "start": 25.66,
+      "end": 25.88
+    },
+    {
+      "word": "a",
+      "start": 25.88,
+      "end": 26.06
+    },
+    {
+      "word": "supercomputer",
+      "start": 26.06,
+      "end": 26.34
+    },
+    {
+      "word": "just",
+      "start": 26.34,
+      "end": 26.86
+    },
+    {
+      "word": "to",
+      "start": 26.86,
+      "end": 27.02
+    },
+    {
+      "word": "generate",
+      "start": 27.02,
+      "end": 27.28
+    },
+    {
+      "word": "one",
+      "start": 27.28,
+      "end": 27.5
+    },
+    {
+      "word": "sentence.",
+      "start": 27.5,
+      "end": 27.84
+    }
+  ]
+}

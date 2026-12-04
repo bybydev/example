@@ -1,0 +1,973 @@
+{
+  "audio": "008.open-weight-models.mp3",
+  "paragraph": 8,
+  "text": "Open weight models flip that math completely. The download itself is free, but running the weights requires real compute. Think of memory like the desk space needed to hold a giant textbook open. Small models fit comfortably inside a laptop with sixteen or thirty two gigabytes of unified memory, especially after quantization shrinks each weight to take less room. Large frontier open models, however, demand expensive dedicated GPUs or rented cloud servers. If your server sits idle overnight, you still pay for the hardware every single hour.",
+  "transcript": "Open-weight models flip that math completely. The download itself is free, but running the weights requires real compute. Think of memory like the desk space needed to hold a giant textbook open. Small models fit comfortably inside a laptop with 16 or 32 gigabytes of unified memory, especially after quantization shrinks each weight to take less room. Large frontier open models, however, demand expensive, dedicated GPUs or rented cloud servers. If your server sits idle overnight, you still pay for the hardware every single hour.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.24,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Open",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 0.38,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 0.52,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "flip",
+      "start": 0.76,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 1.08,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "math",
+      "start": 1.36,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "completely.",
+      "start": 1.58,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 2.26,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "download",
+      "start": 2.66,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "itself",
+      "start": 2.92,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 3.18,
+      "end": 3.44,
+      "match": "exact"
+    },
+    {
+      "word": "free,",
+      "start": 3.44,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 3.82,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 4.14,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.38,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "weights",
+      "start": 4.5,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "requires",
+      "start": 4.7,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 4.96,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "compute.",
+      "start": 5.4,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "Think",
+      "start": 6.16,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 6.68,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 6.8,
+      "end": 7.08,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 7.08,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.32,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "desk",
+      "start": 7.44,
+      "end": 7.68,
+      "match": "exact"
+    },
+    {
+      "word": "space",
+      "start": 7.68,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "needed",
+      "start": 7.88,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.18,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "hold",
+      "start": 8.34,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.5,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 8.64,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "textbook",
+      "start": 8.84,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "open.",
+      "start": 9.16,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "Small",
+      "start": 10.02,
+      "end": 10.54,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 10.54,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "fit",
+      "start": 10.84,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "comfortably",
+      "start": 11.08,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 11.48,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.78,
+      "end": 11.96,
+      "match": "exact"
+    },
+    {
+      "word": "laptop",
+      "start": 11.96,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 12.22,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "sixteen",
+      "start": 12.52,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 12.84,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 13.12,
+      "end": 13.293,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 13.293,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "gigabytes",
+      "start": 13.38,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.76,
+      "end": 14.1,
+      "match": "exact"
+    },
+    {
+      "word": "unified",
+      "start": 14.1,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "memory,",
+      "start": 14.32,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "especially",
+      "start": 14.92,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 15.54,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "quantization",
+      "start": 15.94,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "shrinks",
+      "start": 16.44,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 16.98,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 17.1,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.34,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "take",
+      "start": 17.5,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "less",
+      "start": 17.66,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "room.",
+      "start": 17.84,
+      "end": 18.08,
+      "match": "exact"
+    },
+    {
+      "word": "Large",
+      "start": 18.82,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 19.34,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 19.66,
+      "end": 19.94,
+      "match": "exact"
+    },
+    {
+      "word": "models,",
+      "start": 19.94,
+      "end": 20.28,
+      "match": "exact"
+    },
+    {
+      "word": "however,",
+      "start": 20.38,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "demand",
+      "start": 20.7,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "expensive",
+      "start": 21.0,
+      "end": 21.6,
+      "match": "exact"
+    },
+    {
+      "word": "dedicated",
+      "start": 21.7,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "GPUs",
+      "start": 21.92,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 22.86,
+      "end": 22.94,
+      "match": "exact"
+    },
+    {
+      "word": "rented",
+      "start": 22.94,
+      "end": 23.22,
+      "match": "exact"
+    },
+    {
+      "word": "cloud",
+      "start": 23.22,
+      "end": 23.46,
+      "match": "exact"
+    },
+    {
+      "word": "servers.",
+      "start": 23.46,
+      "end": 23.86,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 24.2,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 24.72,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 24.84,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "sits",
+      "start": 25.1,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "idle",
+      "start": 25.24,
+      "end": 25.52,
+      "match": "exact"
+    },
+    {
+      "word": "overnight,",
+      "start": 25.52,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 26.0,
+      "end": 26.12,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 26.12,
+      "end": 26.3,
+      "match": "exact"
+    },
+    {
+      "word": "pay",
+      "start": 26.3,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 26.46,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 26.64,
+      "end": 26.7,
+      "match": "exact"
+    },
+    {
+      "word": "hardware",
+      "start": 26.7,
+      "end": 26.98,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 26.98,
+      "end": 27.28,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 27.28,
+      "end": 27.54,
+      "match": "exact"
+    },
+    {
+      "word": "hour.",
+      "start": 27.54,
+      "end": 27.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Open",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "-weight",
+      "start": 0.38,
+      "end": 0.52
+    },
+    {
+      "word": "models",
+      "start": 0.52,
+      "end": 0.76
+    },
+    {
+      "word": "flip",
+      "start": 0.76,
+      "end": 1.08
+    },
+    {
+      "word": "that",
+      "start": 1.08,
+      "end": 1.36
+    },
+    {
+      "word": "math",
+      "start": 1.36,
+      "end": 1.58
+    },
+    {
+      "word": "completely.",
+      "start": 1.58,
+      "end": 1.94
+    },
+    {
+      "word": "The",
+      "start": 2.26,
+      "end": 2.66
+    },
+    {
+      "word": "download",
+      "start": 2.66,
+      "end": 2.92
+    },
+    {
+      "word": "itself",
+      "start": 2.92,
+      "end": 3.18
+    },
+    {
+      "word": "is",
+      "start": 3.18,
+      "end": 3.44
+    },
+    {
+      "word": "free,",
+      "start": 3.44,
+      "end": 3.68
+    },
+    {
+      "word": "but",
+      "start": 3.82,
+      "end": 4.14
+    },
+    {
+      "word": "running",
+      "start": 4.14,
+      "end": 4.38
+    },
+    {
+      "word": "the",
+      "start": 4.38,
+      "end": 4.5
+    },
+    {
+      "word": "weights",
+      "start": 4.5,
+      "end": 4.7
+    },
+    {
+      "word": "requires",
+      "start": 4.7,
+      "end": 4.96
+    },
+    {
+      "word": "real",
+      "start": 4.96,
+      "end": 5.4
+    },
+    {
+      "word": "compute.",
+      "start": 5.4,
+      "end": 5.72
+    },
+    {
+      "word": "Think",
+      "start": 6.16,
+      "end": 6.68
+    },
+    {
+      "word": "of",
+      "start": 6.68,
+      "end": 6.8
+    },
+    {
+      "word": "memory",
+      "start": 6.8,
+      "end": 7.08
+    },
+    {
+      "word": "like",
+      "start": 7.08,
+      "end": 7.32
+    },
+    {
+      "word": "the",
+      "start": 7.32,
+      "end": 7.44
+    },
+    {
+      "word": "desk",
+      "start": 7.44,
+      "end": 7.68
+    },
+    {
+      "word": "space",
+      "start": 7.68,
+      "end": 7.88
+    },
+    {
+      "word": "needed",
+      "start": 7.88,
+      "end": 8.18
+    },
+    {
+      "word": "to",
+      "start": 8.18,
+      "end": 8.34
+    },
+    {
+      "word": "hold",
+      "start": 8.34,
+      "end": 8.5
+    },
+    {
+      "word": "a",
+      "start": 8.5,
+      "end": 8.64
+    },
+    {
+      "word": "giant",
+      "start": 8.64,
+      "end": 8.84
+    },
+    {
+      "word": "textbook",
+      "start": 8.84,
+      "end": 9.16
+    },
+    {
+      "word": "open.",
+      "start": 9.16,
+      "end": 9.52
+    },
+    {
+      "word": "Small",
+      "start": 10.02,
+      "end": 10.54
+    },
+    {
+      "word": "models",
+      "start": 10.54,
+      "end": 10.84
+    },
+    {
+      "word": "fit",
+      "start": 10.84,
+      "end": 11.08
+    },
+    {
+      "word": "comfortably",
+      "start": 11.08,
+      "end": 11.48
+    },
+    {
+      "word": "inside",
+      "start": 11.48,
+      "end": 11.78
+    },
+    {
+      "word": "a",
+      "start": 11.78,
+      "end": 11.96
+    },
+    {
+      "word": "laptop",
+      "start": 11.96,
+      "end": 12.22
+    },
+    {
+      "word": "with",
+      "start": 12.22,
+      "end": 12.52
+    },
+    {
+      "word": "16",
+      "start": 12.52,
+      "end": 12.84
+    },
+    {
+      "word": "or",
+      "start": 12.84,
+      "end": 13.12
+    },
+    {
+      "word": "32",
+      "start": 13.12,
+      "end": 13.38
+    },
+    {
+      "word": "gigabytes",
+      "start": 13.38,
+      "end": 13.76
+    },
+    {
+      "word": "of",
+      "start": 13.76,
+      "end": 14.1
+    },
+    {
+      "word": "unified",
+      "start": 14.1,
+      "end": 14.32
+    },
+    {
+      "word": "memory,",
+      "start": 14.32,
+      "end": 14.7
+    },
+    {
+      "word": "especially",
+      "start": 14.92,
+      "end": 15.54
+    },
+    {
+      "word": "after",
+      "start": 15.54,
+      "end": 15.94
+    },
+    {
+      "word": "quantization",
+      "start": 15.94,
+      "end": 16.44
+    },
+    {
+      "word": "shrinks",
+      "start": 16.44,
+      "end": 16.98
+    },
+    {
+      "word": "each",
+      "start": 16.98,
+      "end": 17.1
+    },
+    {
+      "word": "weight",
+      "start": 17.1,
+      "end": 17.34
+    },
+    {
+      "word": "to",
+      "start": 17.34,
+      "end": 17.5
+    },
+    {
+      "word": "take",
+      "start": 17.5,
+      "end": 17.66
+    },
+    {
+      "word": "less",
+      "start": 17.66,
+      "end": 17.84
+    },
+    {
+      "word": "room.",
+      "start": 17.84,
+      "end": 18.08
+    },
+    {
+      "word": "Large",
+      "start": 18.82,
+      "end": 19.34
+    },
+    {
+      "word": "frontier",
+      "start": 19.34,
+      "end": 19.66
+    },
+    {
+      "word": "open",
+      "start": 19.66,
+      "end": 19.94
+    },
+    {
+      "word": "models,",
+      "start": 19.94,
+      "end": 20.28
+    },
+    {
+      "word": "however,",
+      "start": 20.38,
+      "end": 20.52
+    },
+    {
+      "word": "demand",
+      "start": 20.7,
+      "end": 21.0
+    },
+    {
+      "word": "expensive,",
+      "start": 21.0,
+      "end": 21.6
+    },
+    {
+      "word": "dedicated",
+      "start": 21.7,
+      "end": 21.92
+    },
+    {
+      "word": "GPUs",
+      "start": 21.92,
+      "end": 22.86
+    },
+    {
+      "word": "or",
+      "start": 22.86,
+      "end": 22.94
+    },
+    {
+      "word": "rented",
+      "start": 22.94,
+      "end": 23.22
+    },
+    {
+      "word": "cloud",
+      "start": 23.22,
+      "end": 23.46
+    },
+    {
+      "word": "servers.",
+      "start": 23.46,
+      "end": 23.86
+    },
+    {
+      "word": "If",
+      "start": 24.2,
+      "end": 24.72
+    },
+    {
+      "word": "your",
+      "start": 24.72,
+      "end": 24.84
+    },
+    {
+      "word": "server",
+      "start": 24.84,
+      "end": 25.1
+    },
+    {
+      "word": "sits",
+      "start": 25.1,
+      "end": 25.24
+    },
+    {
+      "word": "idle",
+      "start": 25.24,
+      "end": 25.52
+    },
+    {
+      "word": "overnight,",
+      "start": 25.52,
+      "end": 25.82
+    },
+    {
+      "word": "you",
+      "start": 26.0,
+      "end": 26.12
+    },
+    {
+      "word": "still",
+      "start": 26.12,
+      "end": 26.3
+    },
+    {
+      "word": "pay",
+      "start": 26.3,
+      "end": 26.46
+    },
+    {
+      "word": "for",
+      "start": 26.46,
+      "end": 26.64
+    },
+    {
+      "word": "the",
+      "start": 26.64,
+      "end": 26.7
+    },
+    {
+      "word": "hardware",
+      "start": 26.7,
+      "end": 26.98
+    },
+    {
+      "word": "every",
+      "start": 26.98,
+      "end": 27.28
+    },
+    {
+      "word": "single",
+      "start": 27.28,
+      "end": 27.54
+    },
+    {
+      "word": "hour.",
+      "start": 27.54,
+      "end": 27.84
+    }
+  ]
+}

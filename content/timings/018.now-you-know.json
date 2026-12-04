@@ -1,0 +1,890 @@
+{
+  "audio": "018.now-you-know.mp3",
+  "paragraph": 18,
+  "text": "Now you know the real difference between open weight and closed source AI models, and how to pick the right one for your own build. Which side are you leaning toward for your current project, cloud APIs or running open models locally? Let me know in the comments below. If this breakdown helped you out, hit like, subscribe to Spokio Studio, and turn on notifications. Thanks so much for watching, and I will see you in the next one.",
+  "transcript": "Now you know the real difference between open-weight and closed-source AI models, and how to pick the right one for your own build. Which side are you leaning toward for your current project, cloud APIs, or running open models locally? Let me know in the comments below. If this breakdown helped you out, hit like, subscribe to Spokio Studio, and turn on notifications. Thanks so much for watching, and I will see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 20.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.4,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "know",
+      "start": 0.5,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.64,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 0.76,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "difference",
+      "start": 0.9,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "between",
+      "start": 1.26,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 1.6,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 1.92,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.12,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 2.38,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 2.6,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 2.82,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "models,",
+      "start": 3.08,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.64,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 4.02,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.12,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "pick",
+      "start": 4.2,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.34,
+      "end": 4.46,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 4.46,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 4.58,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 4.78,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.94,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 5.02,
+      "end": 5.16,
+      "match": "exact"
+    },
+    {
+      "word": "build.",
+      "start": 5.16,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "Which",
+      "start": 5.82,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "side",
+      "start": 6.22,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 6.46,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 6.62,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "leaning",
+      "start": 6.66,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "toward",
+      "start": 6.86,
+      "end": 7.1,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 7.1,
+      "end": 7.26,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 7.26,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "current",
+      "start": 7.38,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "project,",
+      "start": 7.62,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "cloud",
+      "start": 8.2,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "APIs",
+      "start": 8.4,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 9.16,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 9.34,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 9.62,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 9.86,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "locally?",
+      "start": 10.1,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "Let",
+      "start": 11.12,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "me",
+      "start": 11.48,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "know",
+      "start": 11.58,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 11.76,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.86,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "comments",
+      "start": 11.9,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "below.",
+      "start": 12.14,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 12.92,
+      "end": 13.32,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 13.32,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "breakdown",
+      "start": 13.46,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 13.72,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 13.98,
+      "end": 14.1,
+      "match": "exact"
+    },
+    {
+      "word": "out,",
+      "start": 14.1,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 14.4,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "like,",
+      "start": 14.62,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 15.02,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.38,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "Spokio",
+      "start": 15.64,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "Studio,",
+      "start": 15.92,
+      "end": 16.16,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.44,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 16.68,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 16.8,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "notifications.",
+      "start": 16.94,
+      "end": 17.3,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 18.1,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 18.5,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 18.6,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 18.72,
+      "end": 18.82,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 18.82,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.22,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "I",
+      "start": 19.44,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 19.5,
+      "end": 19.58,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 19.58,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 19.7,
+      "end": 19.8,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 19.8,
+      "end": 19.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.92,
+      "end": 19.94,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 19.94,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 20.12,
+      "end": 20.3,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "you",
+      "start": 0.4,
+      "end": 0.5
+    },
+    {
+      "word": "know",
+      "start": 0.5,
+      "end": 0.64
+    },
+    {
+      "word": "the",
+      "start": 0.64,
+      "end": 0.76
+    },
+    {
+      "word": "real",
+      "start": 0.76,
+      "end": 0.9
+    },
+    {
+      "word": "difference",
+      "start": 0.9,
+      "end": 1.26
+    },
+    {
+      "word": "between",
+      "start": 1.26,
+      "end": 1.6
+    },
+    {
+      "word": "open",
+      "start": 1.6,
+      "end": 1.92
+    },
+    {
+      "word": "-weight",
+      "start": 1.92,
+      "end": 2.12
+    },
+    {
+      "word": "and",
+      "start": 2.12,
+      "end": 2.38
+    },
+    {
+      "word": "closed",
+      "start": 2.38,
+      "end": 2.6
+    },
+    {
+      "word": "-source",
+      "start": 2.6,
+      "end": 2.82
+    },
+    {
+      "word": "AI",
+      "start": 2.82,
+      "end": 3.08
+    },
+    {
+      "word": "models,",
+      "start": 3.08,
+      "end": 3.48
+    },
+    {
+      "word": "and",
+      "start": 3.64,
+      "end": 4.02
+    },
+    {
+      "word": "how",
+      "start": 4.02,
+      "end": 4.12
+    },
+    {
+      "word": "to",
+      "start": 4.12,
+      "end": 4.2
+    },
+    {
+      "word": "pick",
+      "start": 4.2,
+      "end": 4.34
+    },
+    {
+      "word": "the",
+      "start": 4.34,
+      "end": 4.46
+    },
+    {
+      "word": "right",
+      "start": 4.46,
+      "end": 4.58
+    },
+    {
+      "word": "one",
+      "start": 4.58,
+      "end": 4.78
+    },
+    {
+      "word": "for",
+      "start": 4.78,
+      "end": 4.94
+    },
+    {
+      "word": "your",
+      "start": 4.94,
+      "end": 5.02
+    },
+    {
+      "word": "own",
+      "start": 5.02,
+      "end": 5.16
+    },
+    {
+      "word": "build.",
+      "start": 5.16,
+      "end": 5.44
+    },
+    {
+      "word": "Which",
+      "start": 5.82,
+      "end": 6.22
+    },
+    {
+      "word": "side",
+      "start": 6.22,
+      "end": 6.46
+    },
+    {
+      "word": "are",
+      "start": 6.46,
+      "end": 6.62
+    },
+    {
+      "word": "you",
+      "start": 6.62,
+      "end": 6.66
+    },
+    {
+      "word": "leaning",
+      "start": 6.66,
+      "end": 6.86
+    },
+    {
+      "word": "toward",
+      "start": 6.86,
+      "end": 7.1
+    },
+    {
+      "word": "for",
+      "start": 7.1,
+      "end": 7.26
+    },
+    {
+      "word": "your",
+      "start": 7.26,
+      "end": 7.38
+    },
+    {
+      "word": "current",
+      "start": 7.38,
+      "end": 7.62
+    },
+    {
+      "word": "project,",
+      "start": 7.62,
+      "end": 7.98
+    },
+    {
+      "word": "cloud",
+      "start": 8.2,
+      "end": 8.4
+    },
+    {
+      "word": "APIs,",
+      "start": 8.4,
+      "end": 8.76
+    },
+    {
+      "word": "or",
+      "start": 9.16,
+      "end": 9.34
+    },
+    {
+      "word": "running",
+      "start": 9.34,
+      "end": 9.62
+    },
+    {
+      "word": "open",
+      "start": 9.62,
+      "end": 9.86
+    },
+    {
+      "word": "models",
+      "start": 9.86,
+      "end": 10.1
+    },
+    {
+      "word": "locally?",
+      "start": 10.1,
+      "end": 10.46
+    },
+    {
+      "word": "Let",
+      "start": 11.12,
+      "end": 11.48
+    },
+    {
+      "word": "me",
+      "start": 11.48,
+      "end": 11.58
+    },
+    {
+      "word": "know",
+      "start": 11.58,
+      "end": 11.76
+    },
+    {
+      "word": "in",
+      "start": 11.76,
+      "end": 11.86
+    },
+    {
+      "word": "the",
+      "start": 11.86,
+      "end": 11.9
+    },
+    {
+      "word": "comments",
+      "start": 11.9,
+      "end": 12.14
+    },
+    {
+      "word": "below.",
+      "start": 12.14,
+      "end": 12.44
+    },
+    {
+      "word": "If",
+      "start": 12.92,
+      "end": 13.32
+    },
+    {
+      "word": "this",
+      "start": 13.32,
+      "end": 13.46
+    },
+    {
+      "word": "breakdown",
+      "start": 13.46,
+      "end": 13.72
+    },
+    {
+      "word": "helped",
+      "start": 13.72,
+      "end": 13.98
+    },
+    {
+      "word": "you",
+      "start": 13.98,
+      "end": 14.1
+    },
+    {
+      "word": "out,",
+      "start": 14.1,
+      "end": 14.34
+    },
+    {
+      "word": "hit",
+      "start": 14.4,
+      "end": 14.62
+    },
+    {
+      "word": "like,",
+      "start": 14.62,
+      "end": 14.88
+    },
+    {
+      "word": "subscribe",
+      "start": 15.02,
+      "end": 15.38
+    },
+    {
+      "word": "to",
+      "start": 15.38,
+      "end": 15.64
+    },
+    {
+      "word": "Spokio",
+      "start": 15.64,
+      "end": 15.92
+    },
+    {
+      "word": "Studio,",
+      "start": 15.92,
+      "end": 16.16
+    },
+    {
+      "word": "and",
+      "start": 16.44,
+      "end": 16.68
+    },
+    {
+      "word": "turn",
+      "start": 16.68,
+      "end": 16.8
+    },
+    {
+      "word": "on",
+      "start": 16.8,
+      "end": 16.94
+    },
+    {
+      "word": "notifications.",
+      "start": 16.94,
+      "end": 17.3
+    },
+    {
+      "word": "Thanks",
+      "start": 18.1,
+      "end": 18.5
+    },
+    {
+      "word": "so",
+      "start": 18.5,
+      "end": 18.6
+    },
+    {
+      "word": "much",
+      "start": 18.6,
+      "end": 18.72
+    },
+    {
+      "word": "for",
+      "start": 18.72,
+      "end": 18.82
+    },
+    {
+      "word": "watching,",
+      "start": 18.82,
+      "end": 19.1
+    },
+    {
+      "word": "and",
+      "start": 19.22,
+      "end": 19.44
+    },
+    {
+      "word": "I",
+      "start": 19.44,
+      "end": 19.5
+    },
+    {
+      "word": "will",
+      "start": 19.5,
+      "end": 19.58
+    },
+    {
+      "word": "see",
+      "start": 19.58,
+      "end": 19.7
+    },
+    {
+      "word": "you",
+      "start": 19.7,
+      "end": 19.8
+    },
+    {
+      "word": "in",
+      "start": 19.8,
+      "end": 19.92
+    },
+    {
+      "word": "the",
+      "start": 19.92,
+      "end": 19.94
+    },
+    {
+      "word": "next",
+      "start": 19.94,
+      "end": 20.12
+    },
+    {
+      "word": "one.",
+      "start": 20.12,
+      "end": 20.3
+    }
+  ]
+}

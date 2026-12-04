@@ -1,0 +1,987 @@
+{
+  "audio": "004.now-let-us.mp3",
+  "paragraph": 4,
+  "text": "Now let us compare both sides directly where developers look first, raw intelligence. Closed source flagships from OpenAI, Anthropic, and Google still hold the crown on the hardest frontier work. Think multi hour coding agents, deep scientific reasoning, and tough computer use tasks where one small mistake derails everything. Because these labs spend billions on giant data centers and custom reinforcement learning, models like GPT, Claude, and Gemini keep pushing the ceiling upward. When you need maximum accuracy with zero tinkering, closed models remain hard to beat.",
+  "transcript": "Now let us compare both sides directly where developers look first, raw intelligence. Close source flagships from OpenAI, Anthropic, and Google still hold the crown on the hardest frontier work. Think multi-hour coding agents, deep scientific reasoning, and tough computer use tasks where one small mistake derails everything. Because these labs spend billions on giant data centers and custom reinforcement learning, models like GPT, Claude, and Gemini keep pushing the ceiling upward. When you need maximum accuracy with zero tinkering, closed models remain hard to beat.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 31.2,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 13,
+      "word": "Closed",
+      "match": "approx",
+      "heard": "Close",
+      "start": 4.9
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.22,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 0.22,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 0.36,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "compare",
+      "start": 0.5,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 0.74,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "sides",
+      "start": 1.06,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 1.38,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 1.78,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "developers",
+      "start": 2.18,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "look",
+      "start": 2.58,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "first,",
+      "start": 2.92,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 3.48,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "intelligence.",
+      "start": 3.82,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "Closed",
+      "start": 4.9,
+      "end": 5.26,
+      "match": "approx",
+      "heard": "Close"
+    },
+    {
+      "word": "source",
+      "start": 5.26,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "flagships",
+      "start": 5.48,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 6.18,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "OpenAI,",
+      "start": 6.28,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic,",
+      "start": 7.04,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.68,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "Google",
+      "start": 7.88,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 8.16,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "hold",
+      "start": 8.76,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.06,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "crown",
+      "start": 9.18,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 9.42,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.66,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "hardest",
+      "start": 9.72,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 10.02,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "work.",
+      "start": 10.34,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "Think",
+      "start": 11.34,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "multi",
+      "start": 11.94,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "hour",
+      "start": 12.26,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 12.42,
+      "end": 12.62,
+      "match": "exact"
+    },
+    {
+      "word": "agents,",
+      "start": 12.62,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "deep",
+      "start": 13.34,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "scientific",
+      "start": 13.64,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning,",
+      "start": 14.04,
+      "end": 14.52,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.74,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "tough",
+      "start": 15.0,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "computer",
+      "start": 15.22,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 15.54,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "tasks",
+      "start": 15.78,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 16.04,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 16.46,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 16.62,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "mistake",
+      "start": 16.9,
+      "end": 17.28,
+      "match": "exact"
+    },
+    {
+      "word": "derails",
+      "start": 17.28,
+      "end": 17.68,
+      "match": "exact"
+    },
+    {
+      "word": "everything.",
+      "start": 17.68,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "Because",
+      "start": 18.52,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "these",
+      "start": 19.12,
+      "end": 19.32,
+      "match": "exact"
+    },
+    {
+      "word": "labs",
+      "start": 19.32,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "spend",
+      "start": 19.6,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "billions",
+      "start": 19.86,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 20.24,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 20.56,
+      "end": 20.78,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 20.78,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "centers",
+      "start": 21.02,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.34,
+      "end": 21.58,
+      "match": "exact"
+    },
+    {
+      "word": "custom",
+      "start": 21.58,
+      "end": 21.8,
+      "match": "exact"
+    },
+    {
+      "word": "reinforcement",
+      "start": 21.8,
+      "end": 22.1,
+      "match": "exact"
+    },
+    {
+      "word": "learning,",
+      "start": 22.1,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 22.84,
+      "end": 23.28,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 23.28,
+      "end": 23.52,
+      "match": "exact"
+    },
+    {
+      "word": "GPT,",
+      "start": 23.52,
+      "end": 24.04,
+      "match": "exact"
+    },
+    {
+      "word": "Claude,",
+      "start": 24.16,
+      "end": 24.58,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 24.6,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "Gemini",
+      "start": 24.72,
+      "end": 25.0,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 25.0,
+      "end": 25.3,
+      "match": "exact"
+    },
+    {
+      "word": "pushing",
+      "start": 25.3,
+      "end": 25.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 25.62,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "ceiling",
+      "start": 25.78,
+      "end": 25.94,
+      "match": "exact"
+    },
+    {
+      "word": "upward.",
+      "start": 25.94,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 26.24,
+      "end": 26.88,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 26.88,
+      "end": 27.1,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 27.1,
+      "end": 27.24,
+      "match": "exact"
+    },
+    {
+      "word": "maximum",
+      "start": 27.24,
+      "end": 27.58,
+      "match": "exact"
+    },
+    {
+      "word": "accuracy",
+      "start": 27.58,
+      "end": 27.98,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 27.98,
+      "end": 28.42,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 28.42,
+      "end": 28.64,
+      "match": "exact"
+    },
+    {
+      "word": "tinkering,",
+      "start": 28.64,
+      "end": 29.2,
+      "match": "exact"
+    },
+    {
+      "word": "closed",
+      "start": 29.26,
+      "end": 29.7,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 29.7,
+      "end": 30.06,
+      "match": "exact"
+    },
+    {
+      "word": "remain",
+      "start": 30.06,
+      "end": 30.3,
+      "match": "exact"
+    },
+    {
+      "word": "hard",
+      "start": 30.3,
+      "end": 30.56,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 30.56,
+      "end": 30.68,
+      "match": "exact"
+    },
+    {
+      "word": "beat.",
+      "start": 30.68,
+      "end": 30.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "let",
+      "start": 0.22,
+      "end": 0.36
+    },
+    {
+      "word": "us",
+      "start": 0.36,
+      "end": 0.5
+    },
+    {
+      "word": "compare",
+      "start": 0.5,
+      "end": 0.74
+    },
+    {
+      "word": "both",
+      "start": 0.74,
+      "end": 1.06
+    },
+    {
+      "word": "sides",
+      "start": 1.06,
+      "end": 1.38
+    },
+    {
+      "word": "directly",
+      "start": 1.38,
+      "end": 1.78
+    },
+    {
+      "word": "where",
+      "start": 1.78,
+      "end": 2.18
+    },
+    {
+      "word": "developers",
+      "start": 2.18,
+      "end": 2.58
+    },
+    {
+      "word": "look",
+      "start": 2.58,
+      "end": 2.92
+    },
+    {
+      "word": "first,",
+      "start": 2.92,
+      "end": 3.28
+    },
+    {
+      "word": "raw",
+      "start": 3.48,
+      "end": 3.82
+    },
+    {
+      "word": "intelligence.",
+      "start": 3.82,
+      "end": 4.3
+    },
+    {
+      "word": "Close",
+      "start": 4.9,
+      "end": 5.26
+    },
+    {
+      "word": "source",
+      "start": 5.26,
+      "end": 5.48
+    },
+    {
+      "word": "flagships",
+      "start": 5.48,
+      "end": 6.18
+    },
+    {
+      "word": "from",
+      "start": 6.18,
+      "end": 6.28
+    },
+    {
+      "word": "OpenAI,",
+      "start": 6.28,
+      "end": 6.7
+    },
+    {
+      "word": "Anthropic,",
+      "start": 7.04,
+      "end": 7.6
+    },
+    {
+      "word": "and",
+      "start": 7.68,
+      "end": 7.88
+    },
+    {
+      "word": "Google",
+      "start": 7.88,
+      "end": 8.16
+    },
+    {
+      "word": "still",
+      "start": 8.16,
+      "end": 8.76
+    },
+    {
+      "word": "hold",
+      "start": 8.76,
+      "end": 9.06
+    },
+    {
+      "word": "the",
+      "start": 9.06,
+      "end": 9.18
+    },
+    {
+      "word": "crown",
+      "start": 9.18,
+      "end": 9.42
+    },
+    {
+      "word": "on",
+      "start": 9.42,
+      "end": 9.66
+    },
+    {
+      "word": "the",
+      "start": 9.66,
+      "end": 9.72
+    },
+    {
+      "word": "hardest",
+      "start": 9.72,
+      "end": 10.02
+    },
+    {
+      "word": "frontier",
+      "start": 10.02,
+      "end": 10.34
+    },
+    {
+      "word": "work.",
+      "start": 10.34,
+      "end": 10.7
+    },
+    {
+      "word": "Think",
+      "start": 11.34,
+      "end": 11.94
+    },
+    {
+      "word": "multi",
+      "start": 11.94,
+      "end": 12.26
+    },
+    {
+      "word": "-hour",
+      "start": 12.26,
+      "end": 12.42
+    },
+    {
+      "word": "coding",
+      "start": 12.42,
+      "end": 12.62
+    },
+    {
+      "word": "agents,",
+      "start": 12.62,
+      "end": 13.06
+    },
+    {
+      "word": "deep",
+      "start": 13.34,
+      "end": 13.64
+    },
+    {
+      "word": "scientific",
+      "start": 13.64,
+      "end": 14.04
+    },
+    {
+      "word": "reasoning,",
+      "start": 14.04,
+      "end": 14.52
+    },
+    {
+      "word": "and",
+      "start": 14.74,
+      "end": 15.0
+    },
+    {
+      "word": "tough",
+      "start": 15.0,
+      "end": 15.22
+    },
+    {
+      "word": "computer",
+      "start": 15.22,
+      "end": 15.54
+    },
+    {
+      "word": "use",
+      "start": 15.54,
+      "end": 15.78
+    },
+    {
+      "word": "tasks",
+      "start": 15.78,
+      "end": 16.04
+    },
+    {
+      "word": "where",
+      "start": 16.04,
+      "end": 16.46
+    },
+    {
+      "word": "one",
+      "start": 16.46,
+      "end": 16.62
+    },
+    {
+      "word": "small",
+      "start": 16.62,
+      "end": 16.9
+    },
+    {
+      "word": "mistake",
+      "start": 16.9,
+      "end": 17.28
+    },
+    {
+      "word": "derails",
+      "start": 17.28,
+      "end": 17.68
+    },
+    {
+      "word": "everything.",
+      "start": 17.68,
+      "end": 18.02
+    },
+    {
+      "word": "Because",
+      "start": 18.52,
+      "end": 19.12
+    },
+    {
+      "word": "these",
+      "start": 19.12,
+      "end": 19.32
+    },
+    {
+      "word": "labs",
+      "start": 19.32,
+      "end": 19.6
+    },
+    {
+      "word": "spend",
+      "start": 19.6,
+      "end": 19.86
+    },
+    {
+      "word": "billions",
+      "start": 19.86,
+      "end": 20.24
+    },
+    {
+      "word": "on",
+      "start": 20.24,
+      "end": 20.56
+    },
+    {
+      "word": "giant",
+      "start": 20.56,
+      "end": 20.78
+    },
+    {
+      "word": "data",
+      "start": 20.78,
+      "end": 21.02
+    },
+    {
+      "word": "centers",
+      "start": 21.02,
+      "end": 21.34
+    },
+    {
+      "word": "and",
+      "start": 21.34,
+      "end": 21.58
+    },
+    {
+      "word": "custom",
+      "start": 21.58,
+      "end": 21.8
+    },
+    {
+      "word": "reinforcement",
+      "start": 21.8,
+      "end": 22.1
+    },
+    {
+      "word": "learning,",
+      "start": 22.1,
+      "end": 22.54
+    },
+    {
+      "word": "models",
+      "start": 22.84,
+      "end": 23.28
+    },
+    {
+      "word": "like",
+      "start": 23.28,
+      "end": 23.52
+    },
+    {
+      "word": "GPT,",
+      "start": 23.52,
+      "end": 24.04
+    },
+    {
+      "word": "Claude,",
+      "start": 24.16,
+      "end": 24.58
+    },
+    {
+      "word": "and",
+      "start": 24.6,
+      "end": 24.72
+    },
+    {
+      "word": "Gemini",
+      "start": 24.72,
+      "end": 25.0
+    },
+    {
+      "word": "keep",
+      "start": 25.0,
+      "end": 25.3
+    },
+    {
+      "word": "pushing",
+      "start": 25.3,
+      "end": 25.62
+    },
+    {
+      "word": "the",
+      "start": 25.62,
+      "end": 25.78
+    },
+    {
+      "word": "ceiling",
+      "start": 25.78,
+      "end": 25.94
+    },
+    {
+      "word": "upward.",
+      "start": 25.94,
+      "end": 26.24
+    },
+    {
+      "word": "When",
+      "start": 26.24,
+      "end": 26.88
+    },
+    {
+      "word": "you",
+      "start": 26.88,
+      "end": 27.1
+    },
+    {
+      "word": "need",
+      "start": 27.1,
+      "end": 27.24
+    },
+    {
+      "word": "maximum",
+      "start": 27.24,
+      "end": 27.58
+    },
+    {
+      "word": "accuracy",
+      "start": 27.58,
+      "end": 27.98
+    },
+    {
+      "word": "with",
+      "start": 27.98,
+      "end": 28.42
+    },
+    {
+      "word": "zero",
+      "start": 28.42,
+      "end": 28.64
+    },
+    {
+      "word": "tinkering,",
+      "start": 28.64,
+      "end": 29.2
+    },
+    {
+      "word": "closed",
+      "start": 29.26,
+      "end": 29.7
+    },
+    {
+      "word": "models",
+      "start": 29.7,
+      "end": 30.06
+    },
+    {
+      "word": "remain",
+      "start": 30.06,
+      "end": 30.3
+    },
+    {
+      "word": "hard",
+      "start": 30.3,
+      "end": 30.56
+    },
+    {
+      "word": "to",
+      "start": 30.56,
+      "end": 30.68
+    },
+    {
+      "word": "beat.",
+      "start": 30.68,
+      "end": 30.84
+    }
+  ]
+}

@@ -1,7 +1,35 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 1572   Failed: 17 (1.08%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.right-now-you.mp3: 1/94 failed   [large-v3 (1 failed)]
+    word #19 "Qwen" @ 4.60s: heard "Quinn"
+002.first-let-us.mp3: 2/93 failed   [large-v3 (2 failed)]
+    word #17 "Llama" @ 5.24s: heard "LAMA"
+    word #19 "DeepSeek" @ 5.78s: heard "DeepSeq"
+003.and-open-weight.mp3: 5/87 failed   [large-v3 (5 failed)]
+    word #0 "And" @ 0.00s: heard "An"
+    word #2 "weight" @ 0.46s: heard "wait"
+    word #22 "Qwen," @ 6.84s: heard "Quinn,"
+    words #43-44 (2) "Meta Llama," @ 14.44s: heard "Metaloma,"
+004.now-let-us.mp3: 1/87 failed   [large-v3 (1 failed)]
+    word #13 "Closed" @ 4.90s: heard "Close"
+005.here-is-the.mp3: 2/89 failed   [large-v3 (2 failed)]
+    words #20-21 (2) "DeepSeek, Qwen," @ 6.70s: heard "DeepSeq, Quen,"
+006.speed-tells-an.mp3: 1/88 failed   [large-v3 (1 failed)]
+    word #41 "Qwen" @ 14.26s: heard "Qen"
+007.next-up-is.mp3: 0/87 failed   [large-v3 (0 failed)]
+008.open-weight-models.mp3: 0/87 failed   [large-v3 (0 failed)]
+009.so-when-does.mp3: 2/88 failed   [large-v3 (2 failed)]
+    words #62-63 (2) "DeepSeek, Qwen," @ 19.38s: heard "DeepSeq, Quen,"
+010.beyond-price-the.mp3: 0/88 failed   [large-v3 (0 failed)]
+011.ownership-also-unlocks.mp3: 0/86 failed   [large-v3 (0 failed)]
+012.there-is-one.mp3: 0/87 failed   [large-v3 (0 failed)]
+013.now-let-us.mp3: 0/88 failed   [large-v3 (0 failed)]
+014.the-open-weight.mp3: 3/88 failed   [large-v3 (3 failed)]
+    word #41 "Ollama" @ 13.10s: heard "Alama"
+    word #48 "Qwen," @ 14.94s: heard "Quen,"
+    word #67 "vLLM" @ 21.04s: heard "the LLM"
+015.so-as-a.mp3: 0/88 failed   [large-v3 (0 failed)]
+016.and-fourth-are.mp3: 0/85 failed   [large-v3 (0 failed)]
+017.to-lock-this.mp3: 0/83 failed   [large-v3 (0 failed)]
+018.now-you-know.mp3: 0/79 failed   [large-v3 (0 failed)]

@@ -3,18 +3,19 @@ import { OutroScene } from "../../ui/OutroScene";
 import { Stage } from "../../ui/Stage";
 import type { ChapterComponentProps } from "../index";
 
-/**
- * Demo closing chapter using the reusable `<OutroScene />` component:
- * - Syncs Like / Subscribe / Comment / sign-off cues directly to Whisper timings.
- * - Reserves YouTube end-screen card safe zones on the right.
- */
 export const OutroChapter: React.FC<ChapterComponentProps> = ({ chapter, clips }) => {
   return (
-    <Stage chapterIndex="03" chapterTitle={chapter.title} tone="emerald">
+    <Stage chapterIndex="08" chapterTitle="Outro" tone="emerald">
       <OutroScene
         clip={clips[0]}
         chapterStartFrame={chapter.startFrame}
         durationInFrames={chapter.durationInFrames}
+        likeWord="like"
+        subscribeWord="subscribe"
+        commentWord="comments"
+        signoffWord="next"
+        headline="Cloud APIs or Open Weights?"
+        signoff="See you in the next one!"
       />
     </Stage>
   );

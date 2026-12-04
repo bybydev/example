@@ -1,39 +1,845 @@
 1
-00:00:00,300 --> 00:00:01,167
-Welcome to this video.
+00:00:00,300 --> 00:00:04,000
+Right now, you can head over to Hugging
+Face and download a frontier class AI model
 
 2
-00:00:01,767 --> 00:00:04,333
-Replace this hook paragraph with
-your real opening narration.
+00:00:04,000 --> 00:00:06,167
+like DeepSeek or Qwen completely for free.
 
 3
-00:00:07,200 --> 00:00:08,167
-Here is the main point.
+00:00:06,333 --> 00:00:08,167
+No monthly fee, no credit card,
 
 4
-00:00:08,433 --> 00:00:12,733
-Split your script into one paragraph
-per blank line so each paragraph maps to
+00:00:08,267 --> 00:00:09,567
+and no API key required.
 
 5
-00:00:12,733 --> 00:00:15,467
-one voiceover clip and one
-Whisper timing sidecar.
+00:00:09,833 --> 00:00:12,633
+Yet millions of developers
+still happily pay OpenAI,
 
 6
-00:00:17,067 --> 00:00:18,633
-If this helped, hit like,
+00:00:12,933 --> 00:00:15,667
+Anthropic, and Google every
+single day to call GPT,
 
 7
-00:00:18,800 --> 00:00:19,900
-subscribe to Spokio Studio,
+00:00:15,800 --> 00:00:17,367
+Claude, and Gemini over the cloud.
 
 8
-00:00:20,200 --> 00:00:21,200
-and drop a comment below.
+00:00:17,633 --> 00:00:20,233
+Why pay for something when free
+weights are sitting right there?
 
 9
-00:00:21,600 --> 00:00:23,433
-Thanks for watching, and
-see you in the next one.
+00:00:21,033 --> 00:00:24,567
+Understanding the real difference between
+open weight and closed source AI models
+
+10
+00:00:24,567 --> 00:00:26,300
+will save you money, protect your data,
+
+11
+00:00:26,400 --> 00:00:28,100
+and help you build much smarter apps.
+
+12
+00:00:30,800 --> 00:00:33,767
+First, let us clear up the
+biggest naming trap in AI today.
+
+13
+00:00:34,333 --> 00:00:37,533
+People casually call models like
+Llama or DeepSeek open source,
+
+14
+00:00:37,767 --> 00:00:39,533
+but most of them are actually open weight.
+
+15
+00:00:39,900 --> 00:00:43,233
+Think of an AI model like a complex
+dish with three distinct parts.
+
+16
+00:00:43,467 --> 00:00:44,500
+You have the training code,
+
+17
+00:00:44,667 --> 00:00:46,300
+the massive dataset of raw ingredients,
+
+18
+00:00:46,533 --> 00:00:48,667
+and the final learned weights
+inside the neural network.
+
+19
+00:00:49,200 --> 00:00:51,767
+Closed source labs lock all
+three behind a private wall.
+
+20
+00:00:52,067 --> 00:00:54,900
+Open weight releases give you those
+finished weights to download and run,
+
+21
+00:00:55,033 --> 00:00:57,167
+while still keeping their
+original training data secret.
+
+22
+00:00:58,400 --> 00:01:00,533
+And open weight does not
+always mean zero rules.
+
+23
+00:01:00,967 --> 00:01:02,267
+Before you ship a project,
+
+24
+00:01:02,500 --> 00:01:03,833
+always glance at the model license.
+
+25
+00:01:04,467 --> 00:01:06,167
+Families like Qwen, Gemma,
+
+26
+00:01:06,167 --> 00:01:09,167
+and Mistral offer major releases
+under permissive Apache licensing,
+
+27
+00:01:09,433 --> 00:01:11,467
+which lets you modify
+and sell products freely.
+
+28
+00:01:12,033 --> 00:01:16,100
+Others, like Meta Llama, use a custom
+community license that adds extra rules once a
+
+29
+00:01:16,100 --> 00:01:17,267
+business reaches massive scale.
+
+30
+00:01:17,767 --> 00:01:19,667
+Closed source models skip
+downloading altogether.
+
+31
+00:01:20,133 --> 00:01:24,267
+Instead, you agree to a provider's terms
+of service and simply rent intelligence one
+
+32
+00:01:24,267 --> 00:01:25,967
+request at a time from their cloud.
+
+33
+00:01:27,700 --> 00:01:30,967
+Now let us compare both sides
+directly where developers look first,
+
+34
+00:01:31,167 --> 00:01:32,000
+raw intelligence.
+
+35
+00:01:32,600 --> 00:01:34,400
+Closed source flagships from OpenAI,
+
+36
+00:01:34,733 --> 00:01:38,400
+Anthropic, and Google still hold the
+crown on the hardest frontier work.
+
+37
+00:01:39,033 --> 00:01:40,767
+Think multi hour coding agents,
+
+38
+00:01:41,033 --> 00:01:42,233
+deep scientific reasoning,
+
+39
+00:01:42,433 --> 00:01:45,733
+and tough computer use tasks where
+one small mistake derails everything.
+
+40
+00:01:46,233 --> 00:01:49,800
+Because these labs spend billions on giant
+data centers and custom reinforcement
+
+41
+00:01:49,800 --> 00:01:51,733
+learning, models like GPT,
+
+42
+00:01:51,867 --> 00:01:53,933
+Claude, and Gemini keep
+pushing the ceiling upward.
+
+43
+00:01:53,933 --> 00:01:56,900
+When you need maximum
+accuracy with zero tinkering,
+
+44
+00:01:56,967 --> 00:01:58,533
+closed models remain hard to beat.
+
+45
+00:01:59,600 --> 00:02:00,933
+Here is the plot twist though.
+
+46
+00:02:01,233 --> 00:02:04,133
+The gap between closed and open
+weight has shrunk dramatically.
+
+47
+00:02:04,733 --> 00:02:06,967
+Modern open releases like DeepSeek,
+
+48
+00:02:06,967 --> 00:02:10,833
+Qwen, and Llama now deliver reasoning
+and coding quality that rivals frontier
+
+49
+00:02:10,833 --> 00:02:12,333
+systems from just months earlier.
+
+50
+00:02:12,733 --> 00:02:15,667
+A big secret behind this leap is
+Mixture of Experts architecture.
+
+51
+00:02:16,267 --> 00:02:18,767
+Instead of firing all of
+its parameters on each word,
+
+52
+00:02:18,933 --> 00:02:22,467
+the model wakes up only a tiny slice
+of specialized experts for each prompt.
+
+53
+00:02:22,733 --> 00:02:26,467
+That means you get flagship grade intelligence
+without needing a supercomputer just
+
+54
+00:02:26,467 --> 00:02:27,433
+to generate one sentence.
+
+55
+00:02:28,600 --> 00:02:30,633
+Speed tells an equally interesting story.
+
+56
+00:02:31,233 --> 00:02:35,600
+Closed APIs stream tokens fast because
+providers spread your prompt across massive
+
+57
+00:02:35,600 --> 00:02:39,400
+clusters, yet every single message still
+travels over the internet and waits in a
+
+58
+00:02:39,400 --> 00:02:39,833
+shared queue.
+
+59
+00:02:40,633 --> 00:02:44,800
+Compact open models like Gemma or smaller
+Qwen variants can run directly on a modern
+
+60
+00:02:44,800 --> 00:02:47,167
+laptop with near instant
+startup and predictable speed.
+
+61
+00:02:47,467 --> 00:02:51,133
+Even better, smaller open models
+are often tuned for one focused job,
+
+62
+00:02:51,233 --> 00:02:53,833
+like extracting structured data
+or routing support tickets,
+
+63
+00:02:54,033 --> 00:02:56,967
+where a nimble local model easily
+outruns a giant cloud brain.
+
+64
+00:02:58,600 --> 00:03:01,233
+Next up is the factor that
+surprises beginners the most,
+
+65
+00:03:01,467 --> 00:03:02,000
+true cost.
+
+66
+00:03:02,467 --> 00:03:06,067
+Closed models are famously easy to start
+because you pay purely for what you use.
+
+67
+00:03:06,500 --> 00:03:08,033
+Testing an idea with GPT,
+
+68
+00:03:08,167 --> 00:03:11,367
+Claude, or Gemini might cost
+only pennies a day in API tokens,
+
+69
+00:03:11,633 --> 00:03:13,433
+with zero upfront hardware investment.
+
+70
+00:03:13,667 --> 00:03:15,067
+No graphics cards to buy,
+
+71
+00:03:15,233 --> 00:03:17,600
+no servers to patch, and
+no power bills to monitor.
+
+72
+00:03:17,967 --> 00:03:20,100
+For prototypes, weekend side projects,
+
+73
+00:03:20,333 --> 00:03:21,733
+and early apps with light traffic,
+
+74
+00:03:21,867 --> 00:03:24,933
+paying a few dollars per million
+tokens is almost impossible to beat.
+
+75
+00:03:26,067 --> 00:03:28,000
+Open weight models flip
+that math completely.
+
+76
+00:03:28,333 --> 00:03:29,733
+The download itself is free,
+
+77
+00:03:29,900 --> 00:03:31,800
+but running the weights
+requires real compute.
+
+78
+00:03:32,233 --> 00:03:35,600
+Think of memory like the desk space
+needed to hold a giant textbook open.
+
+79
+00:03:36,100 --> 00:03:40,167
+Small models fit comfortably inside a laptop
+with sixteen or thirty two gigabytes of
+
+80
+00:03:40,167 --> 00:03:44,133
+unified memory, especially after quantization
+shrinks each weight to take less room.
+
+81
+00:03:44,900 --> 00:03:46,333
+Large frontier open models,
+
+82
+00:03:46,433 --> 00:03:49,933
+however, demand expensive dedicated
+GPUs or rented cloud servers.
+
+83
+00:03:50,267 --> 00:03:51,900
+If your server sits idle overnight,
+
+84
+00:03:52,067 --> 00:03:53,900
+you still pay for the
+hardware every single hour.
+
+85
+00:03:55,033 --> 00:03:57,100
+So when does open weight
+actually become cheaper?
+
+86
+00:03:57,300 --> 00:03:59,267
+It comes down to volume and utilization.
+
+87
+00:04:00,133 --> 00:04:03,900
+Picture a crossover graph where your app
+starts small and grows to millions of daily
+
+88
+00:04:03,900 --> 00:04:04,300
+requests.
+
+89
+00:04:04,667 --> 00:04:08,133
+With closed APIs, your bill climbs
+steadily with every token you send,
+
+90
+00:04:08,267 --> 00:04:10,800
+and heavy reasoning features
+multiply that cost fast.
+
+91
+00:04:11,167 --> 00:04:13,067
+Once your traffic stays consistently high,
+
+92
+00:04:13,200 --> 00:04:14,967
+hosting an open model like DeepSeek,
+
+93
+00:04:14,967 --> 00:04:18,567
+Qwen, or Mistral on dedicated GPUs
+flattens your cost curve dramatically.
+
+94
+00:04:19,000 --> 00:04:21,033
+Low traffic favors closed APIs,
+
+95
+00:04:21,033 --> 00:04:23,800
+while steady high volume unlocks
+massive open weight savings.
+
+96
+00:04:25,633 --> 00:04:29,467
+Beyond price, the sharpest divide between
+these two worlds is privacy and control.
+
+97
+00:04:29,800 --> 00:04:31,300
+Whenever you call a closed API,
+
+98
+00:04:31,667 --> 00:04:34,433
+your prompt leaves your machine and
+travels to someone else's cloud.
+
+99
+00:04:35,033 --> 00:04:39,167
+Top providers offer strong enterprise
+agreements promising not to train on API data,
+
+100
+00:04:39,367 --> 00:04:40,733
+which works well for most startups.
+
+101
+00:04:41,367 --> 00:04:43,367
+Still, if you build
+software for hospitals,
+
+102
+00:04:43,600 --> 00:04:46,067
+banks, legal teams, or
+air gapped internal tools,
+
+103
+00:04:46,367 --> 00:04:49,267
+sending sensitive records outside
+your own network can be a dealbreaker.
+
+104
+00:04:49,500 --> 00:04:53,267
+With open weights, every single token
+can stay completely offline inside your
+
+105
+00:04:53,267 --> 00:04:53,500
+perimeter.
+
+106
+00:04:54,933 --> 00:04:58,967
+Ownership also unlocks deep customization
+that closed APIs rarely match.
+
+107
+00:04:59,200 --> 00:05:02,267
+With a closed model, you mostly steer
+behavior through system prompts,
+
+108
+00:05:02,500 --> 00:05:04,000
+tools, and limited hosted tuning.
+
+109
+00:05:04,300 --> 00:05:06,767
+Because you hold the actual
+files of an open weight model,
+
+110
+00:05:07,033 --> 00:05:10,633
+you can fine tune it on your own domain
+data using lightweight adapters like LoRA,
+
+111
+00:05:10,767 --> 00:05:13,300
+adjust its safety filters
+for your specific use case,
+
+112
+00:05:13,467 --> 00:05:15,433
+or distill a large model
+into a tiny specialist.
+
+113
+00:05:16,133 --> 00:05:18,833
+You are no longer just a tenant
+following someone else's rules.
+
+114
+00:05:19,033 --> 00:05:20,100
+You control the weights directly.
+
+115
+00:05:21,533 --> 00:05:24,267
+There is one more hidden risk
+beginners overlook until it hurts,
+
+116
+00:05:24,467 --> 00:05:25,367
+vendor lock in.
+
+117
+00:05:25,700 --> 00:05:28,700
+Closed providers regularly update
+behavior behind the scenes,
+
+118
+00:05:28,867 --> 00:05:31,967
+change pricing tiers, or retire
+older model versions completely.
+
+119
+00:05:32,400 --> 00:05:36,233
+A prompt that worked flawlessly in January
+can suddenly behave differently six
+
+120
+00:05:36,233 --> 00:05:38,800
+months later, forcing you to
+scramble and rewrite your workflow.
+
+121
+00:05:39,133 --> 00:05:41,767
+When you pin an open weight
+checkpoint on your own infrastructure,
+
+122
+00:05:42,067 --> 00:05:44,433
+that exact snapshot
+behaves identically today,
+
+123
+00:05:44,667 --> 00:05:46,300
+tomorrow, and three years from now.
+
+124
+00:05:46,467 --> 00:05:49,300
+Nobody can quietly deprecate a
+model sitting on your own drive.
+
+125
+00:05:51,000 --> 00:05:54,367
+Now let us compare how it actually feels
+to build with each side on day one.
+
+126
+00:05:54,867 --> 00:05:57,733
+Closed source models win the
+simplicity contest by a mile.
+
+127
+00:05:58,000 --> 00:06:00,333
+You create an account, grab an API key,
+
+128
+00:06:00,533 --> 00:06:02,600
+paste five lines of Python or TypeScript,
+
+129
+00:06:02,767 --> 00:06:04,367
+and your app is talking to GPT,
+
+130
+00:06:04,500 --> 00:06:06,333
+Claude, or Gemini in under two minutes.
+
+131
+00:06:07,267 --> 00:06:09,933
+Providers also bundle polished
+extras right out of the box,
+
+132
+00:06:10,033 --> 00:06:11,233
+including built in web search,
+
+133
+00:06:11,467 --> 00:06:13,100
+massive context windows, vision,
+
+134
+00:06:13,233 --> 00:06:14,267
+and reliable tool calling,
+
+135
+00:06:14,433 --> 00:06:17,567
+so beginners spend time shipping features
+instead of debugging infrastructure.
+
+136
+00:06:18,900 --> 00:06:21,633
+The open weight developer experience
+used to feel intimidating,
+
+137
+00:06:21,867 --> 00:06:24,300
+but modern tooling has made
+it remarkably approachable.
+
+138
+00:06:24,667 --> 00:06:26,300
+Everything starts on Hugging Face,
+
+139
+00:06:26,533 --> 00:06:28,867
+which works like GitHub
+for AI models and datasets.
+
+140
+00:06:29,267 --> 00:06:31,167
+To test a model locally on your laptop,
+
+141
+00:06:31,467 --> 00:06:33,800
+tools like Ollama let you
+download and run Gemma,
+
+142
+00:06:33,833 --> 00:06:36,167
+Qwen, or Llama with a
+single terminal command.
+
+143
+00:06:36,767 --> 00:06:38,700
+When you are ready for
+real production traffic,
+
+144
+00:06:38,967 --> 00:06:43,233
+serving engines like vLLM expose an
+OpenAI compatible endpoint on your own
+
+145
+00:06:43,233 --> 00:06:46,767
+GPU server, meaning you can swap models
+without rewriting your entire app.
+
+146
+00:06:48,500 --> 00:06:49,933
+So as a beginner builder,
+
+147
+00:06:50,133 --> 00:06:51,667
+which path should you actually pick?
+
+148
+00:06:51,900 --> 00:06:54,067
+Let us walk through a simple
+four question checklist.
+
+149
+00:06:54,767 --> 00:06:58,933
+First, are you still prototyping an idea
+and testing whether users even want it?
+
+150
+00:06:59,167 --> 00:07:01,133
+Start with a closed API and move fast.
+
+151
+00:07:01,933 --> 00:07:05,267
+Second, does your app touch strict
+private data that can never leave a local
+
+152
+00:07:05,267 --> 00:07:05,633
+network?
+
+153
+00:07:05,933 --> 00:07:07,900
+Choose an open weight
+model you can self host.
+
+154
+00:07:08,500 --> 00:07:12,167
+Third, do you need the absolute highest
+frontier reasoning on complex tasks?
+
+155
+00:07:12,567 --> 00:07:14,667
+Reach for a closed flagship like GPT,
+
+156
+00:07:14,833 --> 00:07:15,733
+Claude, or Gemini.
+
+157
+00:07:16,900 --> 00:07:19,600
+And fourth, are you running
+millions of predictable,
+
+158
+00:07:19,767 --> 00:07:22,133
+repetitive requests where API
+bills are eating your budget?
+
+159
+00:07:22,533 --> 00:07:25,033
+That is the exact moment open
+weights start paying off.
+
+160
+00:07:25,233 --> 00:07:28,533
+Here is the secret most experienced
+engineering teams eventually discover.
+
+161
+00:07:29,033 --> 00:07:30,933
+This is rarely an all or nothing choice.
+
+162
+00:07:31,267 --> 00:07:33,267
+The smartest production
+apps use a hybrid router.
+
+163
+00:07:33,667 --> 00:07:35,967
+Easy, high volume tasks like tagging,
+
+164
+00:07:36,033 --> 00:07:39,367
+summarizing, and local privacy filtering
+go to a fast open weight model,
+
+165
+00:07:39,533 --> 00:07:43,367
+while only the toughest ten percent of
+prompts escalate to a frontier closed API.
+
+166
+00:07:44,800 --> 00:07:48,367
+To lock this all in, remember the
+trade off in one clean mental model.
+
+167
+00:07:48,800 --> 00:07:52,500
+Closed source models give you maximum
+frontier intelligence and instant convenience,
+
+168
+00:07:52,500 --> 00:07:55,867
+in exchange for ongoing API
+costs and external dependency.
+
+169
+00:07:56,500 --> 00:07:58,267
+Open weight models hand you ownership,
+
+170
+00:07:58,500 --> 00:08:00,133
+offline privacy, deep customization,
+
+171
+00:08:00,500 --> 00:08:03,933
+and lower cost at scale, in exchange for
+managing hardware and setup yourself.
+
+172
+00:08:04,367 --> 00:08:06,067
+Neither side is universally better.
+
+173
+00:08:06,467 --> 00:08:09,667
+Once you see both options as
+complementary tools in the same toolkit,
+
+174
+00:08:09,900 --> 00:08:12,267
+you can build faster today
+and scale smarter tomorrow.
+
+175
+00:08:14,067 --> 00:08:17,533
+Now you know the real difference between
+open weight and closed source AI models,
+
+176
+00:08:17,700 --> 00:08:19,500
+and how to pick the right
+one for your own build.
+
+177
+00:08:19,900 --> 00:08:22,033
+Which side are you leaning
+toward for your current project,
+
+178
+00:08:22,267 --> 00:08:24,533
+cloud APIs or running open models locally?
+
+179
+00:08:25,200 --> 00:08:26,500
+Let me know in the comments below.
+
+180
+00:08:27,000 --> 00:08:28,400
+If this breakdown helped you out,
+
+181
+00:08:28,467 --> 00:08:30,233
+hit like, subscribe to Spokio Studio,
+
+182
+00:08:30,500 --> 00:08:31,367
+and turn on notifications.
+
+183
+00:08:32,167 --> 00:08:33,167
+Thanks so much for watching,
+
+184
+00:08:33,300 --> 00:08:34,367
+and I will see you in the next one.

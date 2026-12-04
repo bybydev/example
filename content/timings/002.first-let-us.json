@@ -1,0 +1,1066 @@
+{
+  "audio": "002.first-let-us.mp3",
+  "paragraph": 2,
+  "text": "First, let us clear up the biggest naming trap in AI today. People casually call models like Llama or DeepSeek open source, but most of them are actually open weight. Think of an AI model like a complex dish with three distinct parts. You have the training code, the massive dataset of raw ingredients, and the final learned weights inside the neural network. Closed source labs lock all three behind a private wall. Open weight releases give you those finished weights to download and run, while still keeping their original training data secret.",
+  "transcript": "First, let us clear up the biggest naming trap in AI today. People casually call models like LAMA or DeepSeq open source, but most of them are actually open weight. Think of an AI model like a complex dish with three distinct parts. You have the training code, the massive data set of raw ingredients, and the final learned weights inside the neural network. Closed source labs lock all three behind a private wall. Open weight releases give you those finished weights to download and run, while still keeping their original training data secret.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 26.88,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 17,
+      "word": "Llama",
+      "match": "approx",
+      "heard": "LAMA",
+      "start": 5.24
+    },
+    {
+      "index": 19,
+      "word": "DeepSeek",
+      "match": "approx",
+      "heard": "DeepSeq",
+      "start": 5.78
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "First,",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 0.6,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 0.98,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 1.1,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 1.32,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.48,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "biggest",
+      "start": 1.58,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "naming",
+      "start": 1.8,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "trap",
+      "start": 2.04,
+      "end": 2.3,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.3,
+      "end": 2.48,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 2.48,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "today.",
+      "start": 2.68,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "People",
+      "start": 3.54,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "casually",
+      "start": 4.02,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 4.44,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 4.68,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 5.0,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "Llama",
+      "start": 5.24,
+      "end": 5.54,
+      "match": "approx",
+      "heard": "LAMA"
+    },
+    {
+      "word": "or",
+      "start": 5.54,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "DeepSeek",
+      "start": 5.78,
+      "end": 6.26,
+      "match": "approx",
+      "heard": "DeepSeq"
+    },
+    {
+      "word": "open",
+      "start": 6.26,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "source,",
+      "start": 6.48,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 6.96,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 7.38,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 7.64,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 7.72,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 7.86,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 7.98,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 8.24,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "weight.",
+      "start": 8.5,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "Think",
+      "start": 9.1,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 9.58,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 9.7,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 9.78,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 9.96,
+      "end": 10.22,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 10.22,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.52,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "complex",
+      "start": 10.62,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "dish",
+      "start": 11.0,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 11.28,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 11.58,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "distinct",
+      "start": 11.78,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "parts.",
+      "start": 12.06,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 12.66,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "have",
+      "start": 13.02,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.12,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "training",
+      "start": 13.22,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "code,",
+      "start": 13.42,
+      "end": 13.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.88,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "massive",
+      "start": 14.16,
+      "end": 14.46,
+      "match": "exact"
+    },
+    {
+      "word": "dataset",
+      "start": 14.46,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 14.9,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 15.02,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "ingredients,",
+      "start": 15.12,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.74,
+      "end": 16.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.08,
+      "end": 16.16,
+      "match": "exact"
+    },
+    {
+      "word": "final",
+      "start": 16.16,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "learned",
+      "start": 16.46,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "weights",
+      "start": 16.68,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 16.9,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.18,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "neural",
+      "start": 17.42,
+      "end": 17.56,
+      "match": "exact"
+    },
+    {
+      "word": "network.",
+      "start": 17.56,
+      "end": 17.88,
+      "match": "exact"
+    },
+    {
+      "word": "Closed",
+      "start": 18.4,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 18.84,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "labs",
+      "start": 18.96,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "lock",
+      "start": 19.24,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 19.6,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 19.82,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "behind",
+      "start": 20.1,
+      "end": 20.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.34,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 20.52,
+      "end": 20.72,
+      "match": "exact"
+    },
+    {
+      "word": "wall.",
+      "start": 20.72,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "Open",
+      "start": 21.28,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 21.68,
+      "end": 21.88,
+      "match": "exact"
+    },
+    {
+      "word": "releases",
+      "start": 21.88,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 22.14,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 22.5,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 22.6,
+      "end": 22.74,
+      "match": "exact"
+    },
+    {
+      "word": "finished",
+      "start": 22.74,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "weights",
+      "start": 23.0,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.24,
+      "end": 23.48,
+      "match": "exact"
+    },
+    {
+      "word": "download",
+      "start": 23.48,
+      "end": 23.72,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.72,
+      "end": 23.94,
+      "match": "exact"
+    },
+    {
+      "word": "run,",
+      "start": 23.94,
+      "end": 24.1,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 24.24,
+      "end": 24.58,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 24.58,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "keeping",
+      "start": 24.76,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 25.1,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "original",
+      "start": 25.24,
+      "end": 25.52,
+      "match": "exact"
+    },
+    {
+      "word": "training",
+      "start": 25.52,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 25.82,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "secret.",
+      "start": 26.04,
+      "end": 26.36,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "First,",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "let",
+      "start": 0.6,
+      "end": 0.98
+    },
+    {
+      "word": "us",
+      "start": 0.98,
+      "end": 1.1
+    },
+    {
+      "word": "clear",
+      "start": 1.1,
+      "end": 1.32
+    },
+    {
+      "word": "up",
+      "start": 1.32,
+      "end": 1.48
+    },
+    {
+      "word": "the",
+      "start": 1.48,
+      "end": 1.58
+    },
+    {
+      "word": "biggest",
+      "start": 1.58,
+      "end": 1.8
+    },
+    {
+      "word": "naming",
+      "start": 1.8,
+      "end": 2.04
+    },
+    {
+      "word": "trap",
+      "start": 2.04,
+      "end": 2.3
+    },
+    {
+      "word": "in",
+      "start": 2.3,
+      "end": 2.48
+    },
+    {
+      "word": "AI",
+      "start": 2.48,
+      "end": 2.68
+    },
+    {
+      "word": "today.",
+      "start": 2.68,
+      "end": 2.98
+    },
+    {
+      "word": "People",
+      "start": 3.54,
+      "end": 4.02
+    },
+    {
+      "word": "casually",
+      "start": 4.02,
+      "end": 4.44
+    },
+    {
+      "word": "call",
+      "start": 4.44,
+      "end": 4.68
+    },
+    {
+      "word": "models",
+      "start": 4.68,
+      "end": 5.0
+    },
+    {
+      "word": "like",
+      "start": 5.0,
+      "end": 5.24
+    },
+    {
+      "word": "LAMA",
+      "start": 5.24,
+      "end": 5.54
+    },
+    {
+      "word": "or",
+      "start": 5.54,
+      "end": 5.78
+    },
+    {
+      "word": "DeepSeq",
+      "start": 5.78,
+      "end": 6.26
+    },
+    {
+      "word": "open",
+      "start": 6.26,
+      "end": 6.48
+    },
+    {
+      "word": "source,",
+      "start": 6.48,
+      "end": 6.72
+    },
+    {
+      "word": "but",
+      "start": 6.96,
+      "end": 7.38
+    },
+    {
+      "word": "most",
+      "start": 7.38,
+      "end": 7.64
+    },
+    {
+      "word": "of",
+      "start": 7.64,
+      "end": 7.72
+    },
+    {
+      "word": "them",
+      "start": 7.72,
+      "end": 7.86
+    },
+    {
+      "word": "are",
+      "start": 7.86,
+      "end": 7.98
+    },
+    {
+      "word": "actually",
+      "start": 7.98,
+      "end": 8.24
+    },
+    {
+      "word": "open",
+      "start": 8.24,
+      "end": 8.5
+    },
+    {
+      "word": "weight.",
+      "start": 8.5,
+      "end": 8.72
+    },
+    {
+      "word": "Think",
+      "start": 9.1,
+      "end": 9.58
+    },
+    {
+      "word": "of",
+      "start": 9.58,
+      "end": 9.7
+    },
+    {
+      "word": "an",
+      "start": 9.7,
+      "end": 9.78
+    },
+    {
+      "word": "AI",
+      "start": 9.78,
+      "end": 9.96
+    },
+    {
+      "word": "model",
+      "start": 9.96,
+      "end": 10.22
+    },
+    {
+      "word": "like",
+      "start": 10.22,
+      "end": 10.52
+    },
+    {
+      "word": "a",
+      "start": 10.52,
+      "end": 10.62
+    },
+    {
+      "word": "complex",
+      "start": 10.62,
+      "end": 11.0
+    },
+    {
+      "word": "dish",
+      "start": 11.0,
+      "end": 11.28
+    },
+    {
+      "word": "with",
+      "start": 11.28,
+      "end": 11.58
+    },
+    {
+      "word": "three",
+      "start": 11.58,
+      "end": 11.78
+    },
+    {
+      "word": "distinct",
+      "start": 11.78,
+      "end": 12.06
+    },
+    {
+      "word": "parts.",
+      "start": 12.06,
+      "end": 12.42
+    },
+    {
+      "word": "You",
+      "start": 12.66,
+      "end": 13.02
+    },
+    {
+      "word": "have",
+      "start": 13.02,
+      "end": 13.12
+    },
+    {
+      "word": "the",
+      "start": 13.12,
+      "end": 13.22
+    },
+    {
+      "word": "training",
+      "start": 13.22,
+      "end": 13.42
+    },
+    {
+      "word": "code,",
+      "start": 13.42,
+      "end": 13.7
+    },
+    {
+      "word": "the",
+      "start": 13.88,
+      "end": 14.16
+    },
+    {
+      "word": "massive",
+      "start": 14.16,
+      "end": 14.46
+    },
+    {
+      "word": "data",
+      "start": 14.46,
+      "end": 14.66
+    },
+    {
+      "word": "set",
+      "start": 14.66,
+      "end": 14.9
+    },
+    {
+      "word": "of",
+      "start": 14.9,
+      "end": 15.02
+    },
+    {
+      "word": "raw",
+      "start": 15.02,
+      "end": 15.12
+    },
+    {
+      "word": "ingredients,",
+      "start": 15.12,
+      "end": 15.5
+    },
+    {
+      "word": "and",
+      "start": 15.74,
+      "end": 16.08
+    },
+    {
+      "word": "the",
+      "start": 16.08,
+      "end": 16.16
+    },
+    {
+      "word": "final",
+      "start": 16.16,
+      "end": 16.46
+    },
+    {
+      "word": "learned",
+      "start": 16.46,
+      "end": 16.68
+    },
+    {
+      "word": "weights",
+      "start": 16.68,
+      "end": 16.9
+    },
+    {
+      "word": "inside",
+      "start": 16.9,
+      "end": 17.18
+    },
+    {
+      "word": "the",
+      "start": 17.18,
+      "end": 17.42
+    },
+    {
+      "word": "neural",
+      "start": 17.42,
+      "end": 17.56
+    },
+    {
+      "word": "network.",
+      "start": 17.56,
+      "end": 17.88
+    },
+    {
+      "word": "Closed",
+      "start": 18.4,
+      "end": 18.84
+    },
+    {
+      "word": "source",
+      "start": 18.84,
+      "end": 18.96
+    },
+    {
+      "word": "labs",
+      "start": 18.96,
+      "end": 19.24
+    },
+    {
+      "word": "lock",
+      "start": 19.24,
+      "end": 19.6
+    },
+    {
+      "word": "all",
+      "start": 19.6,
+      "end": 19.82
+    },
+    {
+      "word": "three",
+      "start": 19.82,
+      "end": 20.1
+    },
+    {
+      "word": "behind",
+      "start": 20.1,
+      "end": 20.34
+    },
+    {
+      "word": "a",
+      "start": 20.34,
+      "end": 20.52
+    },
+    {
+      "word": "private",
+      "start": 20.52,
+      "end": 20.72
+    },
+    {
+      "word": "wall.",
+      "start": 20.72,
+      "end": 20.98
+    },
+    {
+      "word": "Open",
+      "start": 21.28,
+      "end": 21.68
+    },
+    {
+      "word": "weight",
+      "start": 21.68,
+      "end": 21.88
+    },
+    {
+      "word": "releases",
+      "start": 21.88,
+      "end": 22.14
+    },
+    {
+      "word": "give",
+      "start": 22.14,
+      "end": 22.5
+    },
+    {
+      "word": "you",
+      "start": 22.5,
+      "end": 22.6
+    },
+    {
+      "word": "those",
+      "start": 22.6,
+      "end": 22.74
+    },
+    {
+      "word": "finished",
+      "start": 22.74,
+      "end": 23.0
+    },
+    {
+      "word": "weights",
+      "start": 23.0,
+      "end": 23.24
+    },
+    {
+      "word": "to",
+      "start": 23.24,
+      "end": 23.48
+    },
+    {
+      "word": "download",
+      "start": 23.48,
+      "end": 23.72
+    },
+    {
+      "word": "and",
+      "start": 23.72,
+      "end": 23.94
+    },
+    {
+      "word": "run,",
+      "start": 23.94,
+      "end": 24.1
+    },
+    {
+      "word": "while",
+      "start": 24.24,
+      "end": 24.58
+    },
+    {
+      "word": "still",
+      "start": 24.58,
+      "end": 24.76
+    },
+    {
+      "word": "keeping",
+      "start": 24.76,
+      "end": 25.1
+    },
+    {
+      "word": "their",
+      "start": 25.1,
+      "end": 25.24
+    },
+    {
+      "word": "original",
+      "start": 25.24,
+      "end": 25.52
+    },
+    {
+      "word": "training",
+      "start": 25.52,
+      "end": 25.82
+    },
+    {
+      "word": "data",
+      "start": 25.82,
+      "end": 26.04
+    },
+    {
+      "word": "secret.",
+      "start": 26.04,
+      "end": 26.36
+    }
+  ]
+}
