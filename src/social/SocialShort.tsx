@@ -135,7 +135,7 @@ export const SocialShort: React.FC<SocialShortProps> = ({ spec }) => {
       }}
     >
       {/* Audio: clipped voiceover + gentle ambient music (chapter SFX play inside shifted Sequence) */}
-      <BackgroundMusic volume={0.07} startFrom={startGlobal} />
+      <BackgroundMusic volume={0.07} />
       <VoiceoverTrack clips={clips} offsetFrame={startGlobal} />
 
       {/* Vertical dark engineering backdrop matching main video */}
