@@ -3,6 +3,9 @@ import { Composition, Still } from "remotion";
 import { Thumbnail } from "./Thumbnail";
 import { ChapterPreview, Video } from "./Video";
 import { timeline } from "./lib/timeline";
+import { SocialShort } from "./social/SocialShort";
+import { SocialStill } from "./social/SocialStill";
+import { resolveShortRange, socialAssets } from "./social/config";
 import { loadFonts } from "./theme/fonts";
 import { BRAND_STING_DEFAULT_FRAMES, BrandSting } from "./ui/BrandSting";
 
@@ -49,6 +52,31 @@ export const RemotionRoot: React.FC = () => {
           }}
         />
       ))}
+      {socialAssets.stills.map((spec) => (
+        <Still
+          key={spec.id}
+          id={spec.id}
+          component={SocialStill}
+          width={timeline.width}
+          height={timeline.height}
+          defaultProps={{ spec }}
+        />
+      ))}
+      {socialAssets.shorts.map((spec) => {
+        const range = resolveShortRange(spec);
+        return (
+          <Composition
+            key={spec.id}
+            id={spec.id}
+            component={SocialShort}
+            durationInFrames={range.durationInFrames}
+            fps={timeline.fps}
+            width={1080}
+            height={1920}
+            defaultProps={{ spec }}
+          />
+        );
+      })}
     </>
   );
 };

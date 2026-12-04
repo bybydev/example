@@ -11,7 +11,8 @@ Follow the step-by-step production SOP and live checklist in **[WORKFLOW.md](WOR
 3. Sync audio, Whisper timings, timeline & SRT (`mycli remotion sync`)
 4. Implement chapters in `src/chapters/` + thumbnail in `src/Thumbnail.tsx`
 5. Finalize `content/youtube-metadata.md` & run `mycli remotion doctor`
-6. Commit, push, and dispatch `.github/workflows/render.yml` in GitHub Actions
+6. Prepare social stills, vertical Shorts & launch copy (`content/social-assets.json`, `content/social-launch.md`)
+7. Commit, push, and dispatch `.github/workflows/render.yml` in GitHub Actions (`Main` for everything or `SocialOnly` for social assets only)
 
 ## Bundled Assets & Reference Docs
 

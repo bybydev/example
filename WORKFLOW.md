@@ -1,6 +1,6 @@
 # Video Production Workflow
 
-Follow Steps 1 → 7 in order. Both human and AI can check off items (`- [x]`) as each pass condition is met.
+Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) as each pass condition is met.
 
 ---
 
@@ -13,6 +13,7 @@ Follow Steps 1 → 7 in order. Both human and AI can check off items (`- [x]`) a
 - [x] **Step 5:** Design YouTube thumbnail (`src/Thumbnail.tsx`) — *Both*
 - [x] **Step 6:** Finalize YouTube publishing metadata (`content/youtube-metadata.md`) — *Both*
 - [x] **Step 7:** Run preflight health check (`mycli remotion doctor`) & commit — *Both*
+- [x] **Step 8:** Prepare social launch kit — Remotion stills, vertical Shorts & copy (`content/social-assets.json`, `content/social-launch.md`, `src/social/`) — *Both*
 
 ---
 
@@ -123,19 +124,34 @@ Follow Steps 1 → 7 in order. Both human and AI can check off items (`- [x]`) a
   - [x] `mycli remotion doctor` exits with 0 errors and no unresolved warnings (including `Brand sting: ... (in sync)` when enabled).
   - [x] All source code and required generated assets are committed.
 
+### Step 8 — Social Launch Kit (Stills, Vertical Shorts & Copy)
+- **Owner:** Both (AI + Human)
+- **Instruction:**
+  - Define standout `1920×1080` diagram stills (`stills`) and `1080×1920` vertical Shorts (`shorts`) in `content/social-assets.json` (each referencing a `chapterId`, `paragraph` / `paragraphs`, hook lines, and semantic tone).
+  - Register all social stills (`<SocialStill />` via `<Freeze>`) and vertical Shorts (`<SocialShort />` with top hook header, scaled 16:9 stage viewport, synced Whisper karaoke captions, and audio) in `src/Root.tsx` from `src/social/config.ts`.
+  - Write platform-ready launch copy in `content/social-launch.md` (X single post + mini-thread, LinkedIn post, Shorts/Reels/TikTok captions, Reddit/dev community summary, YouTube Community poll, and 72-hour rollout cadence).
+  - Ensure `.github/workflows/render.yml` renders all stills (`out/social/*.png`) and vertical Shorts (`out/social/*.mp4`) and attaches them to the GitHub pre-release alongside `main.mp4`, `thumbnail.png`, and `content/subtitles.srt` (supporting both full `Main` renders with `render_social: true` and fast `composition: SocialOnly` renders).
+- **Input:** Implemented chapters (`src/chapters/`), `src/generated/timeline.json`, and `content/youtube-metadata.md`.
+- **Output:** `content/social-assets.json`, `src/social/` (`config.ts`, `SocialStill.tsx`, `SocialShort.tsx`), updated `src/Root.tsx` & `.github/workflows/render.yml`, and `content/social-launch.md`.
+- **Pass condition:**
+  - [x] `content/social-assets.json` defines curated social stills and vertical Shorts referencing valid chapters and paragraphs.
+  - [x] `src/Root.tsx` registers all stills (`1920×1080`) and Shorts (`1080×1920`) and `.github/workflows/render.yml` renders and attaches them to the pre-release.
+  - [x] `content/social-launch.md` has ready-to-paste copy for target social platforms and `mycli remotion doctor` exits with 0 errors.
+
 ---
 
 ## Post-Commit Reference: Push, Render in GitHub Actions, QA & Publish
 
-Handled by the human outside the checklist once Step 7 is done:
+Handled by the human outside the checklist once Step 8 is done:
 
 - Push the commit to GitHub and trigger the **Render Remotion Video** workflow (`.github/workflows/render.yml`) via GitHub Actions `workflow_dispatch`:
-  - *Fast preview:* pass a single chapter composition (e.g., `Chapter01Hook`) or a `frames` range (e.g., `0-300`).
-  - *Final render:* leave defaults (`composition: Main`, `frames: ""`) to render `main.mp4`, `thumbnail.png`, and attach `content/subtitles.srt` to a GitHub pre-release.
+  - *Fast preview:* pass a single chapter composition (e.g., `Chapter01Hook`), a single Short (e.g., `Short01OpenWeightMyth`), or a `frames` range (e.g., `0-300`).
+  - *Social assets only (when `main.mp4` is already rendered):* pass `composition: SocialOnly` to render only the social PNG stills and vertical 9:16 Shorts MP4s into a new pre-release.
+  - *Final render (all assets):* leave defaults (`composition: Main`, `frames: ""`, `render_social: true`) to render `main.mp4`, `thumbnail.png`, all social PNG stills, all vertical Shorts MP4s, and attach `content/subtitles.srt` to a GitHub pre-release.
 - Review and download the rendered release artifacts locally:
   ```bash
   mycli remotion play
   mycli remotion download
   ```
-- Confirm bundled fonts render properly, narration/SFX/music levels are balanced, transitions stay synced to speech, and captions align cleanly. If anything needs tweaks, loop back to Step 4 or Step 5 and re-dispatch.
-- Upload the final MP4, `thumbnail.png`, `content/subtitles.srt`, and metadata from `content/youtube-metadata.md` to YouTube Studio.
+- Confirm bundled fonts render properly, narration/SFX/music levels are balanced, transitions stay synced to speech, and captions align cleanly. If anything needs tweaks, loop back to Step 4, Step 5, or Step 8 and re-dispatch.
+- Upload the final MP4, `thumbnail.png`, `content/subtitles.srt`, and metadata from `content/youtube-metadata.md` to YouTube Studio, then launch the social stills & Shorts using `content/social-launch.md`.

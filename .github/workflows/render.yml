@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Composition ID to render (Main or a chapter composition ID)"
+        description: "Composition ID to render (Main, SocialOnly, a chapter ID, or a Short ID)"
         required: false
         default: "Main"
         type: string
@@ -13,6 +13,11 @@ on:
         required: false
         default: ""
         type: string
+      render_social:
+        description: "Render social stills & vertical Shorts from content/social-assets.json"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -72,7 +77,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          if [ "$COMPOSITION" = "Main" ] && [ -z "$FRAMES" ]; then
+          if [ "$COMPOSITION" = "SocialOnly" ]; then
+            echo "Skipping main video render (composition=SocialOnly)"
+          elif [ "$COMPOSITION" = "Main" ] && [ -z "$FRAMES" ]; then
             npm run build
           else
             slug="$(echo "$COMPOSITION" | tr '[:upper:]' '[:lower:]')"
@@ -89,13 +96,36 @@ jobs:
           mkdir -p out
           npx remotion still src/index.ts Thumbnail out/thumbnail.png
 
+      - name: Render social launch assets
+        env:
+          COMPOSITION: ${{ inputs.composition || 'Main' }}
+          FRAMES: ${{ inputs.frames || '' }}
+          RENDER_SOCIAL: ${{ inputs.render_social }}
+        run: |
+          set -euo pipefail
+          if [ ! -f content/social-assets.json ]; then
+            echo "No content/social-assets.json found — skipping social assets"
+            exit 0
+          fi
+          if [ "$COMPOSITION" != "SocialOnly" ]; then
+            if [ "$RENDER_SOCIAL" != "true" ] || [ "$COMPOSITION" != "Main" ] || [ -n "$FRAMES" ]; then
+              echo "Skipping social launch assets for partial/disabled render"
+              exit 0
+            fi
+          fi
+
+          node scripts/render-social.mjs
+
       - name: Stage release assets
         run: |
           set -euo pipefail
           shopt -s nullglob
           videos=(out/*.mp4)
-          if (( ${#videos[@]} == 0 )); then
-            echo "error: render produced no MP4 files in out/" >&2
+          social_pngs=(out/social/*.png)
+          social_mp4s=(out/social/*.mp4)
+
+          if (( ${#videos[@]} == 0 && ${#social_pngs[@]} == 0 && ${#social_mp4s[@]} == 0 )); then
+            echo "error: render produced no video or social assets in out/" >&2
             exit 1
           fi
 
@@ -112,6 +142,16 @@ jobs:
           if [ -s content/subtitles.srt ]; then
             cp content/subtitles.srt "artifacts/${VIDEO_SLUG}-${RELEASE_TAG}.srt"
           fi
+
+          for img in "${social_pngs[@]}"; do
+            name="$(basename "$img" .png)"
+            cp "$img" "artifacts/${VIDEO_SLUG}-social-${name}-${RELEASE_TAG}.png"
+          done
+
+          for clip in "${social_mp4s[@]}"; do
+            name="$(basename "$clip" .mp4)"
+            cp "$clip" "artifacts/${VIDEO_SLUG}-social-${name}-${RELEASE_TAG}.mp4"
+          done
 
       - name: Verify release assets
         run: |

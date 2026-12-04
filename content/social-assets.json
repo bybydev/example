@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "stills": [
+    {
+      "id": "SocialStill01Showdown",
+      "slug": "01-showdown",
+      "chapterId": "01-hook",
+      "paragraph": 1,
+      "progressInClip": 0.88,
+      "caption": "Open-Weight vs Closed-Source AI Models"
+    },
+    {
+      "id": "SocialStill02ThreeLayers",
+      "slug": "02-three-layers",
+      "chapterId": "02-the-recipe",
+      "paragraph": 2,
+      "progressInClip": 0.88,
+      "caption": "Open-Source vs Open-Weight vs Closed-Source"
+    },
+    {
+      "id": "SocialStill03CostCrossover",
+      "slug": "03-cost-crossover",
+      "chapterId": "04-cost-and-hardware",
+      "paragraph": 9,
+      "progressInClip": 0.9,
+      "caption": "The Volume Cost Crossover Curve"
+    },
+    {
+      "id": "SocialStill04HybridRouter",
+      "slug": "04-hybrid-router",
+      "chapterId": "07-decision-playbook",
+      "paragraph": 16,
+      "progressInClip": 0.88,
+      "caption": "The 90/10 Hybrid Smart Router"
+    },
+    {
+      "id": "SocialStill05ToolkitSummary",
+      "slug": "05-toolkit-summary",
+      "chapterId": "07-decision-playbook",
+      "paragraph": 17,
+      "progressInClip": 0.9,
+      "caption": "Two Tools in the Same Builder Toolkit"
+    }
+  ],
+  "shorts": [
+    {
+      "id": "Short01OpenWeightMyth",
+      "slug": "short-01-open-weight-myth",
+      "chapterId": "02-the-recipe",
+      "paragraphs": [2],
+      "eyebrow": "AI MYTH BUSTED",
+      "hookLine1": "Stop Calling It",
+      "hookLine2": "Open-Source AI",
+      "tone": "emerald"
+    },
+    {
+      "id": "Short02CostCrossover",
+      "slug": "short-02-cost-crossover",
+      "chapterId": "04-cost-and-hardware",
+      "paragraphs": [9],
+      "eyebrow": "AI COST MATH",
+      "hookLine1": "When Free AI",
+      "hookLine2": "Beats Paid APIs",
+      "tone": "amber"
+    },
+    {
+      "id": "Short03HybridRouter",
+      "slug": "short-03-hybrid-router",
+      "chapterId": "07-decision-playbook",
+      "paragraphs": [16],
+      "eyebrow": "PRODUCTION AI TIP",
+      "hookLine1": "The 90/10 AI",
+      "hookLine2": "Router Secret",
+      "tone": "cyan"
+    }
+  ]
+}
