@@ -53,10 +53,12 @@ export const RemotionRoot: React.FC = () => {
         />
       ))}
       {socialAssets.stills.map((spec) => (
-        <Still
+        <Composition
           key={spec.id}
           id={spec.id}
           component={SocialStill}
+          durationInFrames={1}
+          fps={timeline.fps}
           width={timeline.width}
           height={timeline.height}
           defaultProps={{ spec }}

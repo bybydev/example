@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Freeze, Img, staticFile } from "remotion";
+import { AbsoluteFill, Img, Sequence, staticFile } from "remotion";
 import { CHAPTER_COMPONENTS } from "../chapters";
 import { chapterById, chapterClips } from "../lib/timeline";
 import { TOKENS } from "../theme/tokens";
@@ -25,9 +25,13 @@ export const SocialStill: React.FC<SocialStillProps> = ({ spec }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: TOKENS.colors.background }}>
       {Component ? (
-        <Freeze frame={targetFrame}>
+        <Sequence
+          from={-targetFrame}
+          durationInFrames={chapter.durationInFrames}
+          layout="none"
+        >
           <Component chapter={chapter} clips={clips} />
-        </Freeze>
+        </Sequence>
       ) : null}
 
       {/* Subtle Spokio Studio attribution badge inside the bottom safe margin */}
