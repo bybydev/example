@@ -1,0 +1,763 @@
+{
+  "audio": "022.next-write-a.mp3",
+  "paragraph": 22,
+  "text": "Next, write a short numbered workflow right below that header covering exact inputs, verification checks, and the output format you expect. Keep instructions concrete and resist adding clever edge case essays upfront. Whenever one step needs strict validation, like checking broken markdown links or verifying migration timestamps, extract that check into a tiny helper inside your scripts folder so your agent runs deterministic code instead of improvising.",
+  "transcript": "Next, write a short-numbered workflow right below that header covering exact inputs, verification checks, and the output format you expect. Keep instructions concrete and resist adding clever edge case essays up front. Whenever one step needs strict validation, like checking broken markdown links or verifying migration timestamps, extract that check into a tiny helper inside your scripts folder so your agent runs deterministic code instead of improvising.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.0,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Next,",
+      "start": 0.0,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 0.64,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.82,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "short",
+      "start": 0.96,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "numbered",
+      "start": 1.18,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 1.5,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 1.76,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "below",
+      "start": 2.14,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.4,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "header",
+      "start": 2.62,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "covering",
+      "start": 2.86,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 3.2,
+      "end": 3.58,
+      "match": "exact"
+    },
+    {
+      "word": "inputs,",
+      "start": 3.58,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 4.36,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "checks,",
+      "start": 4.78,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.58,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.76,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 5.86,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "format",
+      "start": 6.12,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 6.48,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "expect.",
+      "start": 6.66,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "Keep",
+      "start": 7.42,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 7.98,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "concrete",
+      "start": 8.34,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.9,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "resist",
+      "start": 9.24,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "adding",
+      "start": 9.5,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "clever",
+      "start": 9.8,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "edge",
+      "start": 10.14,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "case",
+      "start": 10.42,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "essays",
+      "start": 10.64,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "upfront.",
+      "start": 10.98,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "Whenever",
+      "start": 12.16,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 12.44,
+      "end": 12.7,
+      "match": "exact"
+    },
+    {
+      "word": "step",
+      "start": 12.7,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "needs",
+      "start": 12.96,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 13.2,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "validation,",
+      "start": 13.44,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 14.28,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "checking",
+      "start": 14.66,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "broken",
+      "start": 14.92,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "markdown",
+      "start": 15.18,
+      "end": 15.66,
+      "match": "exact"
+    },
+    {
+      "word": "links",
+      "start": 15.66,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 15.96,
+      "end": 16.18,
+      "match": "exact"
+    },
+    {
+      "word": "verifying",
+      "start": 16.18,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "migration",
+      "start": 16.66,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "timestamps,",
+      "start": 16.92,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "extract",
+      "start": 17.88,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 18.34,
+      "end": 18.64,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 18.64,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 18.9,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.12,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "tiny",
+      "start": 19.24,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 19.44,
+      "end": 19.74,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 19.74,
+      "end": 20.0,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 20.0,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 20.3,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 20.52,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 20.8,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 21.26,
+      "end": 21.42,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 21.42,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 21.66,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 21.86,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 22.46,
+      "end": 22.74,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 22.74,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 23.0,
+      "end": 23.22,
+      "match": "exact"
+    },
+    {
+      "word": "improvising.",
+      "start": 23.22,
+      "end": 23.68,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Next,",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": "write",
+      "start": 0.64,
+      "end": 0.82
+    },
+    {
+      "word": "a",
+      "start": 0.82,
+      "end": 0.96
+    },
+    {
+      "word": "short",
+      "start": 0.96,
+      "end": 1.18
+    },
+    {
+      "word": "-numbered",
+      "start": 1.18,
+      "end": 1.5
+    },
+    {
+      "word": "workflow",
+      "start": 1.5,
+      "end": 1.76
+    },
+    {
+      "word": "right",
+      "start": 1.76,
+      "end": 2.14
+    },
+    {
+      "word": "below",
+      "start": 2.14,
+      "end": 2.4
+    },
+    {
+      "word": "that",
+      "start": 2.4,
+      "end": 2.62
+    },
+    {
+      "word": "header",
+      "start": 2.62,
+      "end": 2.86
+    },
+    {
+      "word": "covering",
+      "start": 2.86,
+      "end": 3.2
+    },
+    {
+      "word": "exact",
+      "start": 3.2,
+      "end": 3.58
+    },
+    {
+      "word": "inputs,",
+      "start": 3.58,
+      "end": 4.02
+    },
+    {
+      "word": "verification",
+      "start": 4.36,
+      "end": 4.78
+    },
+    {
+      "word": "checks,",
+      "start": 4.78,
+      "end": 5.36
+    },
+    {
+      "word": "and",
+      "start": 5.58,
+      "end": 5.76
+    },
+    {
+      "word": "the",
+      "start": 5.76,
+      "end": 5.86
+    },
+    {
+      "word": "output",
+      "start": 5.86,
+      "end": 6.12
+    },
+    {
+      "word": "format",
+      "start": 6.12,
+      "end": 6.48
+    },
+    {
+      "word": "you",
+      "start": 6.48,
+      "end": 6.66
+    },
+    {
+      "word": "expect.",
+      "start": 6.66,
+      "end": 6.96
+    },
+    {
+      "word": "Keep",
+      "start": 7.42,
+      "end": 7.98
+    },
+    {
+      "word": "instructions",
+      "start": 7.98,
+      "end": 8.34
+    },
+    {
+      "word": "concrete",
+      "start": 8.34,
+      "end": 8.9
+    },
+    {
+      "word": "and",
+      "start": 8.9,
+      "end": 9.24
+    },
+    {
+      "word": "resist",
+      "start": 9.24,
+      "end": 9.5
+    },
+    {
+      "word": "adding",
+      "start": 9.5,
+      "end": 9.8
+    },
+    {
+      "word": "clever",
+      "start": 9.8,
+      "end": 10.14
+    },
+    {
+      "word": "edge",
+      "start": 10.14,
+      "end": 10.42
+    },
+    {
+      "word": "case",
+      "start": 10.42,
+      "end": 10.64
+    },
+    {
+      "word": "essays",
+      "start": 10.64,
+      "end": 10.98
+    },
+    {
+      "word": "up",
+      "start": 10.98,
+      "end": 11.28
+    },
+    {
+      "word": "front.",
+      "start": 11.28,
+      "end": 11.5
+    },
+    {
+      "word": "Whenever",
+      "start": 12.16,
+      "end": 12.44
+    },
+    {
+      "word": "one",
+      "start": 12.44,
+      "end": 12.7
+    },
+    {
+      "word": "step",
+      "start": 12.7,
+      "end": 12.96
+    },
+    {
+      "word": "needs",
+      "start": 12.96,
+      "end": 13.2
+    },
+    {
+      "word": "strict",
+      "start": 13.2,
+      "end": 13.44
+    },
+    {
+      "word": "validation,",
+      "start": 13.44,
+      "end": 13.88
+    },
+    {
+      "word": "like",
+      "start": 14.28,
+      "end": 14.66
+    },
+    {
+      "word": "checking",
+      "start": 14.66,
+      "end": 14.92
+    },
+    {
+      "word": "broken",
+      "start": 14.92,
+      "end": 15.18
+    },
+    {
+      "word": "markdown",
+      "start": 15.18,
+      "end": 15.66
+    },
+    {
+      "word": "links",
+      "start": 15.66,
+      "end": 15.96
+    },
+    {
+      "word": "or",
+      "start": 15.96,
+      "end": 16.18
+    },
+    {
+      "word": "verifying",
+      "start": 16.18,
+      "end": 16.66
+    },
+    {
+      "word": "migration",
+      "start": 16.66,
+      "end": 16.92
+    },
+    {
+      "word": "timestamps,",
+      "start": 16.92,
+      "end": 17.74
+    },
+    {
+      "word": "extract",
+      "start": 17.88,
+      "end": 18.34
+    },
+    {
+      "word": "that",
+      "start": 18.34,
+      "end": 18.64
+    },
+    {
+      "word": "check",
+      "start": 18.64,
+      "end": 18.9
+    },
+    {
+      "word": "into",
+      "start": 18.9,
+      "end": 19.12
+    },
+    {
+      "word": "a",
+      "start": 19.12,
+      "end": 19.24
+    },
+    {
+      "word": "tiny",
+      "start": 19.24,
+      "end": 19.44
+    },
+    {
+      "word": "helper",
+      "start": 19.44,
+      "end": 19.74
+    },
+    {
+      "word": "inside",
+      "start": 19.74,
+      "end": 20.0
+    },
+    {
+      "word": "your",
+      "start": 20.0,
+      "end": 20.3
+    },
+    {
+      "word": "scripts",
+      "start": 20.3,
+      "end": 20.52
+    },
+    {
+      "word": "folder",
+      "start": 20.52,
+      "end": 20.8
+    },
+    {
+      "word": "so",
+      "start": 20.8,
+      "end": 21.26
+    },
+    {
+      "word": "your",
+      "start": 21.26,
+      "end": 21.42
+    },
+    {
+      "word": "agent",
+      "start": 21.42,
+      "end": 21.66
+    },
+    {
+      "word": "runs",
+      "start": 21.66,
+      "end": 21.86
+    },
+    {
+      "word": "deterministic",
+      "start": 21.86,
+      "end": 22.46
+    },
+    {
+      "word": "code",
+      "start": 22.46,
+      "end": 22.74
+    },
+    {
+      "word": "instead",
+      "start": 22.74,
+      "end": 23.0
+    },
+    {
+      "word": "of",
+      "start": 23.0,
+      "end": 23.22
+    },
+    {
+      "word": "improvising.",
+      "start": 23.22,
+      "end": 23.68
+    }
+  ]
+}

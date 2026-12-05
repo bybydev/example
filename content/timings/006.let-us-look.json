@@ -1,0 +1,946 @@
+{
+  "audio": "006.let-us-look.mp3",
+  "paragraph": 6,
+  "text": "Let us look at the token math at startup. When an agent harness boots, it scans your skill directories and parses only the frontmatter header from each file. It injects a compact catalog containing just each skill name and a short trigger description, roughly eighty tokens per skill. Even with thirty installed skills across coding, documents, and operations, your baseline footprint stays around two thousand four hundred tokens instead of forty thousand. You save over ninety percent of your startup context budget.",
+  "transcript": "Let us look at the token math at startup. When an agent harness boots, it scans your skill directories and parses only the frontmatter header from each file. It injects a compact catalog containing just each skill name and a short trigger description, roughly 80 tokens per skill. Even with 30 installed skills across coding, documents, and operations, your baseline footprint stays around 2,400 tokens instead of 40,000. You save over 90% of your startup context budget.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 4
+    }
+  ],
+  "duration": 26.4,
+  "failed_words": 4,
+  "failures": [
+    {
+      "index": 64,
+      "word": "thousand",
+      "match": "approx",
+      "heard": ",400",
+      "start": 20.6
+    },
+    {
+      "index": 65,
+      "word": "four",
+      "match": "approx",
+      "heard": ",400",
+      "start": 20.91
+    },
+    {
+      "index": 66,
+      "word": "hundred",
+      "match": "approx",
+      "heard": ",400",
+      "start": 20.949
+    },
+    {
+      "index": 71,
+      "word": "thousand.",
+      "match": "approx",
+      "heard": ",000.",
+      "start": 22.48
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Let",
+      "start": 0.0,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 0.52,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "look",
+      "start": 0.62,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 0.76,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.9,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 0.94,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "math",
+      "start": 1.14,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 1.4,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "startup.",
+      "start": 1.6,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 2.08,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 2.44,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 2.56,
+      "end": 2.8,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 2.8,
+      "end": 3.06,
+      "match": "exact"
+    },
+    {
+      "word": "boots,",
+      "start": 3.06,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 3.62,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "scans",
+      "start": 3.9,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.28,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 4.44,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "directories",
+      "start": 4.64,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.34,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "parses",
+      "start": 5.48,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 5.88,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.1,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "frontmatter",
+      "start": 6.3,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "header",
+      "start": 6.68,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 6.88,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 7.14,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "file.",
+      "start": 7.3,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 7.8,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "injects",
+      "start": 8.32,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.72,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "compact",
+      "start": 8.76,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "catalog",
+      "start": 9.1,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "containing",
+      "start": 9.6,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 10.0,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 10.42,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 10.74,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "name",
+      "start": 11.0,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.24,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.6,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "short",
+      "start": 11.68,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "trigger",
+      "start": 11.86,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "description,",
+      "start": 12.08,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 12.72,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 13.12,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 13.46,
+      "end": 13.84,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "start": 13.84,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "skill.",
+      "start": 14.06,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 14.7,
+      "end": 15.24,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 15.24,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 15.46,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "installed",
+      "start": 15.72,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 16.1,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 16.44,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "coding,",
+      "start": 16.76,
+      "end": 17.2,
+      "match": "exact"
+    },
+    {
+      "word": "documents,",
+      "start": 17.34,
+      "end": 17.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.86,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "operations,",
+      "start": 18.06,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 18.78,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "baseline",
+      "start": 19.12,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "footprint",
+      "start": 19.46,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 19.78,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 20.14,
+      "end": 20.48,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 20.48,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "thousand",
+      "start": 20.6,
+      "end": 20.91,
+      "match": "approx",
+      "heard": ",400"
+    },
+    {
+      "word": "four",
+      "start": 20.91,
+      "end": 20.949,
+      "match": "approx",
+      "heard": ",400"
+    },
+    {
+      "word": "hundred",
+      "start": 20.949,
+      "end": 21.22,
+      "match": "approx",
+      "heard": ",400"
+    },
+    {
+      "word": "tokens",
+      "start": 21.22,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 21.68,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 22.12,
+      "end": 22.3,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 22.3,
+      "end": 22.48,
+      "match": "exact"
+    },
+    {
+      "word": "thousand.",
+      "start": 22.48,
+      "end": 22.88,
+      "match": "approx",
+      "heard": ",000."
+    },
+    {
+      "word": "You",
+      "start": 23.02,
+      "end": 23.54,
+      "match": "exact"
+    },
+    {
+      "word": "save",
+      "start": 23.54,
+      "end": 23.7,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 23.7,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "ninety",
+      "start": 23.92,
+      "end": 24.16,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 24.16,
+      "end": 24.5,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 24.5,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 24.72,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "startup",
+      "start": 24.8,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 25.1,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "budget.",
+      "start": 25.4,
+      "end": 25.74,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Let",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "word": "us",
+      "start": 0.52,
+      "end": 0.62
+    },
+    {
+      "word": "look",
+      "start": 0.62,
+      "end": 0.76
+    },
+    {
+      "word": "at",
+      "start": 0.76,
+      "end": 0.9
+    },
+    {
+      "word": "the",
+      "start": 0.9,
+      "end": 0.94
+    },
+    {
+      "word": "token",
+      "start": 0.94,
+      "end": 1.14
+    },
+    {
+      "word": "math",
+      "start": 1.14,
+      "end": 1.4
+    },
+    {
+      "word": "at",
+      "start": 1.4,
+      "end": 1.6
+    },
+    {
+      "word": "startup.",
+      "start": 1.6,
+      "end": 1.86
+    },
+    {
+      "word": "When",
+      "start": 2.08,
+      "end": 2.44
+    },
+    {
+      "word": "an",
+      "start": 2.44,
+      "end": 2.56
+    },
+    {
+      "word": "agent",
+      "start": 2.56,
+      "end": 2.8
+    },
+    {
+      "word": "harness",
+      "start": 2.8,
+      "end": 3.06
+    },
+    {
+      "word": "boots,",
+      "start": 3.06,
+      "end": 3.34
+    },
+    {
+      "word": "it",
+      "start": 3.62,
+      "end": 3.9
+    },
+    {
+      "word": "scans",
+      "start": 3.9,
+      "end": 4.28
+    },
+    {
+      "word": "your",
+      "start": 4.28,
+      "end": 4.44
+    },
+    {
+      "word": "skill",
+      "start": 4.44,
+      "end": 4.64
+    },
+    {
+      "word": "directories",
+      "start": 4.64,
+      "end": 5.34
+    },
+    {
+      "word": "and",
+      "start": 5.34,
+      "end": 5.48
+    },
+    {
+      "word": "parses",
+      "start": 5.48,
+      "end": 5.88
+    },
+    {
+      "word": "only",
+      "start": 5.88,
+      "end": 6.1
+    },
+    {
+      "word": "the",
+      "start": 6.1,
+      "end": 6.3
+    },
+    {
+      "word": "frontmatter",
+      "start": 6.3,
+      "end": 6.68
+    },
+    {
+      "word": "header",
+      "start": 6.68,
+      "end": 6.88
+    },
+    {
+      "word": "from",
+      "start": 6.88,
+      "end": 7.14
+    },
+    {
+      "word": "each",
+      "start": 7.14,
+      "end": 7.3
+    },
+    {
+      "word": "file.",
+      "start": 7.3,
+      "end": 7.62
+    },
+    {
+      "word": "It",
+      "start": 7.8,
+      "end": 8.32
+    },
+    {
+      "word": "injects",
+      "start": 8.32,
+      "end": 8.72
+    },
+    {
+      "word": "a",
+      "start": 8.72,
+      "end": 8.76
+    },
+    {
+      "word": "compact",
+      "start": 8.76,
+      "end": 9.1
+    },
+    {
+      "word": "catalog",
+      "start": 9.1,
+      "end": 9.6
+    },
+    {
+      "word": "containing",
+      "start": 9.6,
+      "end": 10.0
+    },
+    {
+      "word": "just",
+      "start": 10.0,
+      "end": 10.42
+    },
+    {
+      "word": "each",
+      "start": 10.42,
+      "end": 10.74
+    },
+    {
+      "word": "skill",
+      "start": 10.74,
+      "end": 11.0
+    },
+    {
+      "word": "name",
+      "start": 11.0,
+      "end": 11.24
+    },
+    {
+      "word": "and",
+      "start": 11.24,
+      "end": 11.6
+    },
+    {
+      "word": "a",
+      "start": 11.6,
+      "end": 11.68
+    },
+    {
+      "word": "short",
+      "start": 11.68,
+      "end": 11.86
+    },
+    {
+      "word": "trigger",
+      "start": 11.86,
+      "end": 12.08
+    },
+    {
+      "word": "description,",
+      "start": 12.08,
+      "end": 12.44
+    },
+    {
+      "word": "roughly",
+      "start": 12.72,
+      "end": 13.12
+    },
+    {
+      "word": "80",
+      "start": 13.12,
+      "end": 13.46
+    },
+    {
+      "word": "tokens",
+      "start": 13.46,
+      "end": 13.84
+    },
+    {
+      "word": "per",
+      "start": 13.84,
+      "end": 14.06
+    },
+    {
+      "word": "skill.",
+      "start": 14.06,
+      "end": 14.32
+    },
+    {
+      "word": "Even",
+      "start": 14.7,
+      "end": 15.24
+    },
+    {
+      "word": "with",
+      "start": 15.24,
+      "end": 15.46
+    },
+    {
+      "word": "30",
+      "start": 15.46,
+      "end": 15.72
+    },
+    {
+      "word": "installed",
+      "start": 15.72,
+      "end": 16.1
+    },
+    {
+      "word": "skills",
+      "start": 16.1,
+      "end": 16.44
+    },
+    {
+      "word": "across",
+      "start": 16.44,
+      "end": 16.76
+    },
+    {
+      "word": "coding,",
+      "start": 16.76,
+      "end": 17.2
+    },
+    {
+      "word": "documents,",
+      "start": 17.34,
+      "end": 17.7
+    },
+    {
+      "word": "and",
+      "start": 17.86,
+      "end": 18.06
+    },
+    {
+      "word": "operations,",
+      "start": 18.06,
+      "end": 18.34
+    },
+    {
+      "word": "your",
+      "start": 18.78,
+      "end": 19.12
+    },
+    {
+      "word": "baseline",
+      "start": 19.12,
+      "end": 19.46
+    },
+    {
+      "word": "footprint",
+      "start": 19.46,
+      "end": 19.78
+    },
+    {
+      "word": "stays",
+      "start": 19.78,
+      "end": 20.14
+    },
+    {
+      "word": "around",
+      "start": 20.14,
+      "end": 20.48
+    },
+    {
+      "word": "2",
+      "start": 20.48,
+      "end": 20.6
+    },
+    {
+      "word": ",400",
+      "start": 20.6,
+      "end": 21.22
+    },
+    {
+      "word": "tokens",
+      "start": 21.22,
+      "end": 21.68
+    },
+    {
+      "word": "instead",
+      "start": 21.68,
+      "end": 22.12
+    },
+    {
+      "word": "of",
+      "start": 22.12,
+      "end": 22.3
+    },
+    {
+      "word": "40",
+      "start": 22.3,
+      "end": 22.48
+    },
+    {
+      "word": ",000.",
+      "start": 22.48,
+      "end": 22.88
+    },
+    {
+      "word": "You",
+      "start": 23.02,
+      "end": 23.54
+    },
+    {
+      "word": "save",
+      "start": 23.54,
+      "end": 23.7
+    },
+    {
+      "word": "over",
+      "start": 23.7,
+      "end": 23.92
+    },
+    {
+      "word": "90",
+      "start": 23.92,
+      "end": 24.16
+    },
+    {
+      "word": "%",
+      "start": 24.16,
+      "end": 24.5
+    },
+    {
+      "word": "of",
+      "start": 24.5,
+      "end": 24.72
+    },
+    {
+      "word": "your",
+      "start": 24.72,
+      "end": 24.8
+    },
+    {
+      "word": "startup",
+      "start": 24.8,
+      "end": 25.1
+    },
+    {
+      "word": "context",
+      "start": 25.1,
+      "end": 25.4
+    },
+    {
+      "word": "budget.",
+      "start": 25.4,
+      "end": 25.74
+    }
+  ]
+}

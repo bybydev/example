@@ -1,7 +1,45 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 2260   Failed: 14 (0.62%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.if-you-have.mp3: 2/90 failed   [large-v3 (2 failed)]
+    words #18-19 (2) "you have" @ 6.42s: heard "you've"
+002.at-first-putting.mp3: 0/85 failed   [large-v3 (0 failed)]
+003.picture-a-real.mp3: 1/72 failed   [large-v3 (1 failed)]
+    word #34 "thousand" @ 12.66s: heard ",000"
+    extra words heard, not in script: ,000
+004.experienced-engineers-do.mp3: 0/75 failed   [large-v3 (0 failed)]
+005.the-core-breakthrough.mp3: 0/73 failed   [large-v3 (0 failed)]
+006.let-us-look.mp3: 4/82 failed   [large-v3 (4 failed)]
+    words #64-66 (3) "thousand four hundred" @ 20.60s: heard ",400"
+    word #71 "thousand." @ 22.48s: heard ",000."
+007.now-watch-what.mp3: 0/85 failed   [large-v3 (0 failed)]
+008.tier-three-unlocks.mp3: 0/85 failed   [large-v3 (0 failed)]
+009.so-what-does.mp3: 1/83 failed   [large-v3 (1 failed)]
+    word #74 "in" @ 21.44s: heard "and"
+010.open-the-top.mp3: 0/80 failed   [large-v3 (0 failed)]
+011.below-the-frontmatter.mp3: 1/79 failed   [large-v3 (1 failed)]
+    word #30 "notes" @ 10.68s: heard "note"
+012.the-three-optional.mp3: 0/74 failed   [large-v3 (0 failed)]
+013.one-of-the.mp3: 0/75 failed   [large-v3 (0 failed)]
+014.let-us-clear.mp3: 1/86 failed   [large-v3 (1 failed)]
+    word #70 "lock" @ 24.74s: heard "locked"
+015.next-how-do.mp3: 0/82 failed   [large-v3 (0 failed)]
+016.watch-all-four.mp3: 0/78 failed   [large-v3 (0 failed)]
+017.most-disappointing-skills.mp3: 0/74 failed   [large-v3 (0 failed)]
+018.great-skill-authors.mp3: 0/70 failed   [large-v3 (0 failed)]
+019.here-is-a.mp3: 0/81 failed   [large-v3 (0 failed)]
+020.before-shipping-any.mp3: 0/71 failed   [large-v3 (0 failed)]
+021.ready-to-build.mp3: 1/72 failed   [large-v3 (1 failed)]
+    word #16 "explain" @ 4.66s: heard "explained"
+022.next-write-a.mp3: 0/67 failed   [large-v3 (0 failed)]
+023.finally-test-your.mp3: 0/70 failed   [large-v3 (0 failed)]
+024.you-do-not.mp3: 1/71 failed   [large-v3 (1 failed)]
+    word #39 "Vercel" @ 14.98s: heard "Versal"
+025.even-better-discovering.mp3: 0/72 failed   [large-v3 (0 failed)]
+026.because-agent-skills.mp3: 1/76 failed   [large-v3 (1 failed)]
+    word #34 "Claude" @ 11.62s: heard "Clawed"
+027.portability-and-ease.mp3: 0/69 failed   [large-v3 (0 failed)]
+028.the-good-news.mp3: 0/73 failed   [large-v3 (0 failed)]
+029.when-you-strip.mp3: 0/71 failed   [large-v3 (0 failed)]
+030.if-this-breakdown.mp3: 1/39 failed   [large-v3 (1 failed)]
+    word #10 "Spokio" @ 3.06s: heard "Spokeo"

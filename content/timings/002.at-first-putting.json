@@ -1,0 +1,956 @@
+{
+  "audio": "002.at-first-putting.mp3",
+  "paragraph": 2,
+  "text": "At first, putting every team workflow into a single global instructions file feels clean and obvious. You add your pull request template, then your migration safety rules, then your report generator steps. Soon that file quietly imposes three hidden taxes on every session. First, you pay the token cost on every single turn, even when you ask a trivial question. Second, unrelated instructions collide and confuse the model. Third, critical constraints get buried in the middle of a wall of text, where attention steadily fades.",
+  "transcript": "At first, putting every team workflow into a single global instructions file feels clean and obvious. You add your pull request template, then your migration safety rules, then your report generator steps. Soon, that file quietly imposes three hidden taxes on every session. First, you pay the token cost on every single turn, even when you ask a trivial question. Second, unrelated instructions collide and confuse the model. Third, critical constraints get buried in the middle of a wall of text, where attention steadily fades.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.56,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "At",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "first,",
+      "start": 0.32,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "putting",
+      "start": 0.8,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.1,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 1.36,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 1.64,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 1.88,
+      "end": 2.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.3,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 2.44,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "global",
+      "start": 2.72,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 3.04,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 3.42,
+      "end": 3.8,
+      "match": "exact"
+    },
+    {
+      "word": "feels",
+      "start": 3.8,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 4.18,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.54,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "obvious.",
+      "start": 4.88,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 5.56,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "add",
+      "start": 5.98,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.1,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 6.26,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 6.42,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "template,",
+      "start": 6.64,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 7.26,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 7.64,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "migration",
+      "start": 7.74,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "safety",
+      "start": 8.04,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "rules,",
+      "start": 8.38,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 8.98,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 9.3,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "report",
+      "start": 9.42,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "generator",
+      "start": 9.66,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "steps.",
+      "start": 9.9,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "Soon",
+      "start": 11.02,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.7,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 11.82,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 12.12,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "imposes",
+      "start": 12.48,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 13.02,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 13.24,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "taxes",
+      "start": 13.52,
+      "end": 13.84,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 13.84,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 14.06,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "session.",
+      "start": 14.26,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 15.04,
+      "end": 15.56,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 15.82,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "pay",
+      "start": 16.04,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.2,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 16.3,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 16.5,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 16.76,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 17.04,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 17.18,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "turn,",
+      "start": 17.42,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 17.84,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 18.1,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 18.24,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "ask",
+      "start": 18.32,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.52,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "trivial",
+      "start": 18.66,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "question.",
+      "start": 18.88,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 19.92,
+      "end": 20.44,
+      "match": "exact"
+    },
+    {
+      "word": "unrelated",
+      "start": 20.7,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 21.1,
+      "end": 21.58,
+      "match": "exact"
+    },
+    {
+      "word": "collide",
+      "start": 21.58,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.12,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "confuse",
+      "start": 22.42,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.64,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "model.",
+      "start": 22.86,
+      "end": 23.06,
+      "match": "exact"
+    },
+    {
+      "word": "Third,",
+      "start": 23.6,
+      "end": 24.12,
+      "match": "exact"
+    },
+    {
+      "word": "critical",
+      "start": 24.32,
+      "end": 24.74,
+      "match": "exact"
+    },
+    {
+      "word": "constraints",
+      "start": 24.74,
+      "end": 25.08,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 25.08,
+      "end": 25.38,
+      "match": "exact"
+    },
+    {
+      "word": "buried",
+      "start": 25.38,
+      "end": 25.62,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 25.62,
+      "end": 25.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 25.76,
+      "end": 25.8,
+      "match": "exact"
+    },
+    {
+      "word": "middle",
+      "start": 25.8,
+      "end": 25.96,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 25.96,
+      "end": 26.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 26.08,
+      "end": 26.12,
+      "match": "exact"
+    },
+    {
+      "word": "wall",
+      "start": 26.12,
+      "end": 26.3,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 26.3,
+      "end": 26.42,
+      "match": "exact"
+    },
+    {
+      "word": "text,",
+      "start": 26.42,
+      "end": 26.74,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 26.88,
+      "end": 27.08,
+      "match": "exact"
+    },
+    {
+      "word": "attention",
+      "start": 27.08,
+      "end": 27.32,
+      "match": "exact"
+    },
+    {
+      "word": "steadily",
+      "start": 27.32,
+      "end": 27.72,
+      "match": "exact"
+    },
+    {
+      "word": "fades.",
+      "start": 27.72,
+      "end": 28.16,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "At",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "first,",
+      "start": 0.32,
+      "end": 0.62
+    },
+    {
+      "word": "putting",
+      "start": 0.8,
+      "end": 1.1
+    },
+    {
+      "word": "every",
+      "start": 1.1,
+      "end": 1.36
+    },
+    {
+      "word": "team",
+      "start": 1.36,
+      "end": 1.64
+    },
+    {
+      "word": "workflow",
+      "start": 1.64,
+      "end": 1.88
+    },
+    {
+      "word": "into",
+      "start": 1.88,
+      "end": 2.3
+    },
+    {
+      "word": "a",
+      "start": 2.3,
+      "end": 2.44
+    },
+    {
+      "word": "single",
+      "start": 2.44,
+      "end": 2.72
+    },
+    {
+      "word": "global",
+      "start": 2.72,
+      "end": 3.04
+    },
+    {
+      "word": "instructions",
+      "start": 3.04,
+      "end": 3.42
+    },
+    {
+      "word": "file",
+      "start": 3.42,
+      "end": 3.8
+    },
+    {
+      "word": "feels",
+      "start": 3.8,
+      "end": 4.18
+    },
+    {
+      "word": "clean",
+      "start": 4.18,
+      "end": 4.54
+    },
+    {
+      "word": "and",
+      "start": 4.54,
+      "end": 4.88
+    },
+    {
+      "word": "obvious.",
+      "start": 4.88,
+      "end": 5.2
+    },
+    {
+      "word": "You",
+      "start": 5.56,
+      "end": 5.98
+    },
+    {
+      "word": "add",
+      "start": 5.98,
+      "end": 6.1
+    },
+    {
+      "word": "your",
+      "start": 6.1,
+      "end": 6.26
+    },
+    {
+      "word": "pull",
+      "start": 6.26,
+      "end": 6.42
+    },
+    {
+      "word": "request",
+      "start": 6.42,
+      "end": 6.64
+    },
+    {
+      "word": "template,",
+      "start": 6.64,
+      "end": 7.06
+    },
+    {
+      "word": "then",
+      "start": 7.26,
+      "end": 7.64
+    },
+    {
+      "word": "your",
+      "start": 7.64,
+      "end": 7.74
+    },
+    {
+      "word": "migration",
+      "start": 7.74,
+      "end": 8.04
+    },
+    {
+      "word": "safety",
+      "start": 8.04,
+      "end": 8.38
+    },
+    {
+      "word": "rules,",
+      "start": 8.38,
+      "end": 8.74
+    },
+    {
+      "word": "then",
+      "start": 8.98,
+      "end": 9.3
+    },
+    {
+      "word": "your",
+      "start": 9.3,
+      "end": 9.42
+    },
+    {
+      "word": "report",
+      "start": 9.42,
+      "end": 9.66
+    },
+    {
+      "word": "generator",
+      "start": 9.66,
+      "end": 9.9
+    },
+    {
+      "word": "steps.",
+      "start": 9.9,
+      "end": 10.36
+    },
+    {
+      "word": "Soon,",
+      "start": 11.02,
+      "end": 11.54
+    },
+    {
+      "word": "that",
+      "start": 11.7,
+      "end": 11.82
+    },
+    {
+      "word": "file",
+      "start": 11.82,
+      "end": 12.12
+    },
+    {
+      "word": "quietly",
+      "start": 12.12,
+      "end": 12.48
+    },
+    {
+      "word": "imposes",
+      "start": 12.48,
+      "end": 13.02
+    },
+    {
+      "word": "three",
+      "start": 13.02,
+      "end": 13.24
+    },
+    {
+      "word": "hidden",
+      "start": 13.24,
+      "end": 13.52
+    },
+    {
+      "word": "taxes",
+      "start": 13.52,
+      "end": 13.84
+    },
+    {
+      "word": "on",
+      "start": 13.84,
+      "end": 14.06
+    },
+    {
+      "word": "every",
+      "start": 14.06,
+      "end": 14.26
+    },
+    {
+      "word": "session.",
+      "start": 14.26,
+      "end": 14.54
+    },
+    {
+      "word": "First,",
+      "start": 15.04,
+      "end": 15.56
+    },
+    {
+      "word": "you",
+      "start": 15.82,
+      "end": 16.04
+    },
+    {
+      "word": "pay",
+      "start": 16.04,
+      "end": 16.2
+    },
+    {
+      "word": "the",
+      "start": 16.2,
+      "end": 16.3
+    },
+    {
+      "word": "token",
+      "start": 16.3,
+      "end": 16.5
+    },
+    {
+      "word": "cost",
+      "start": 16.5,
+      "end": 16.76
+    },
+    {
+      "word": "on",
+      "start": 16.76,
+      "end": 17.04
+    },
+    {
+      "word": "every",
+      "start": 17.04,
+      "end": 17.18
+    },
+    {
+      "word": "single",
+      "start": 17.18,
+      "end": 17.42
+    },
+    {
+      "word": "turn,",
+      "start": 17.42,
+      "end": 17.74
+    },
+    {
+      "word": "even",
+      "start": 17.84,
+      "end": 18.1
+    },
+    {
+      "word": "when",
+      "start": 18.1,
+      "end": 18.24
+    },
+    {
+      "word": "you",
+      "start": 18.24,
+      "end": 18.32
+    },
+    {
+      "word": "ask",
+      "start": 18.32,
+      "end": 18.52
+    },
+    {
+      "word": "a",
+      "start": 18.52,
+      "end": 18.66
+    },
+    {
+      "word": "trivial",
+      "start": 18.66,
+      "end": 18.88
+    },
+    {
+      "word": "question.",
+      "start": 18.88,
+      "end": 19.18
+    },
+    {
+      "word": "Second,",
+      "start": 19.92,
+      "end": 20.44
+    },
+    {
+      "word": "unrelated",
+      "start": 20.7,
+      "end": 21.1
+    },
+    {
+      "word": "instructions",
+      "start": 21.1,
+      "end": 21.58
+    },
+    {
+      "word": "collide",
+      "start": 21.58,
+      "end": 22.12
+    },
+    {
+      "word": "and",
+      "start": 22.12,
+      "end": 22.42
+    },
+    {
+      "word": "confuse",
+      "start": 22.42,
+      "end": 22.64
+    },
+    {
+      "word": "the",
+      "start": 22.64,
+      "end": 22.86
+    },
+    {
+      "word": "model.",
+      "start": 22.86,
+      "end": 23.06
+    },
+    {
+      "word": "Third,",
+      "start": 23.6,
+      "end": 24.12
+    },
+    {
+      "word": "critical",
+      "start": 24.32,
+      "end": 24.74
+    },
+    {
+      "word": "constraints",
+      "start": 24.74,
+      "end": 25.08
+    },
+    {
+      "word": "get",
+      "start": 25.08,
+      "end": 25.38
+    },
+    {
+      "word": "buried",
+      "start": 25.38,
+      "end": 25.62
+    },
+    {
+      "word": "in",
+      "start": 25.62,
+      "end": 25.76
+    },
+    {
+      "word": "the",
+      "start": 25.76,
+      "end": 25.8
+    },
+    {
+      "word": "middle",
+      "start": 25.8,
+      "end": 25.96
+    },
+    {
+      "word": "of",
+      "start": 25.96,
+      "end": 26.08
+    },
+    {
+      "word": "a",
+      "start": 26.08,
+      "end": 26.12
+    },
+    {
+      "word": "wall",
+      "start": 26.12,
+      "end": 26.3
+    },
+    {
+      "word": "of",
+      "start": 26.3,
+      "end": 26.42
+    },
+    {
+      "word": "text,",
+      "start": 26.42,
+      "end": 26.74
+    },
+    {
+      "word": "where",
+      "start": 26.88,
+      "end": 27.08
+    },
+    {
+      "word": "attention",
+      "start": 27.08,
+      "end": 27.32
+    },
+    {
+      "word": "steadily",
+      "start": 27.32,
+      "end": 27.72
+    },
+    {
+      "word": "fades.",
+      "start": 27.72,
+      "end": 28.16
+    }
+  ]
+}

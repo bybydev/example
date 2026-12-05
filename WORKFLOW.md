@@ -6,14 +6,14 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 
 ## Progress Checklist
 
-- [ ] **Step 1:** Plan & write storyboard with voiceover & ASCII wireframes (`content/storyboard.md`) — *Both (AI must wait for human approval before Step 2)*
-- [ ] **Step 2:** Configure video (`video.config.json`) & extract TTS-friendly narration (`content/voiceover.md`) — *Both*
-- [ ] **Step 3:** Sync voiceover, Whisper timings, timeline & SRT (`mycli remotion sync`) — *Both (AI must ask permission first)*
-- [ ] **Step 4:** Implement chapter visuals, diagrams & SFX (`src/chapters/`) — *AI (Human review)*
-- [ ] **Step 5:** Design YouTube thumbnail (`src/Thumbnail.tsx`) — *Both*
-- [ ] **Step 6:** Finalize YouTube publishing metadata (`content/youtube-metadata.md`) — *Both*
+- [x] **Step 1:** Plan & write storyboard with voiceover & ASCII wireframes (`content/storyboard.md`) — *Both (AI must wait for human approval before Step 2)*
+- [x] **Step 2:** Configure video (`video.config.json`) & extract TTS-friendly narration (`content/voiceover.md`) — *Both*
+- [x] **Step 3:** Sync voiceover, Whisper timings, timeline & SRT (`mycli remotion sync`) — *Both (AI must ask permission first)*
+- [x] **Step 4:** Implement chapter visuals, diagrams & SFX (`src/chapters/`) — *AI (Human review)*
+- [x] **Step 5:** Design YouTube thumbnail (`src/Thumbnail.tsx`) — *Both*
+- [x] **Step 6:** Finalize YouTube publishing metadata (`content/youtube-metadata.md`) — *Both*
 - [ ] **Step 7:** Run preflight health check (`mycli remotion doctor`) & commit — *Both*
-- [ ] **Step 8:** Prepare social launch kit — Remotion stills, native portrait Shorts & copy (`content/social-assets.json`, `content/social-launch.md`, `src/social/`) — *Both*
+- [x] **Step 8:** Prepare social launch kit — Remotion stills, native portrait Shorts & copy (`content/social-assets.json`, `content/social-launch.md`, `src/social/`) — *Both*
 
 ---
 
@@ -31,9 +31,9 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Input:** Video topic, research notes, target audience, and desired pacing.
 - **Output:** Approved `content/storyboard.md`.
 - **Pass condition:**
-  - [ ] Every chapter has clear goals, drafted voiceover text per beat, varied full-canvas visual beats (with 16:9 ASCII layout wireframes for key beats/archetypes, not repetitive slide decks), and cue/SFX notes.
-  - [ ] Hook chapter (`01-hook`) is tight before the brand sting — target 25–45s (~70–120 words) and under 60 seconds (checked by `mycli remotion doctor --storyboard`).
-  - [ ] Human explicitly approves `content/storyboard.md` to proceed to Step 2.
+  - [x] Every chapter has clear goals, drafted voiceover text per beat, varied full-canvas visual beats (with 16:9 ASCII layout wireframes for key beats/archetypes, not repetitive slide decks), and cue/SFX notes.
+  - [x] Hook chapter (`01-hook`) is tight before the brand sting — target 25–45s (~70–120 words) and under 60 seconds (checked by `mycli remotion doctor --storyboard`).
+  - [x] Human explicitly approves `content/storyboard.md` to proceed to Step 2.
 
 ### Step 2 — Configure Video & Extract TTS-Friendly Narration Script
 - **Owner:** Both (AI + Human)
@@ -44,9 +44,9 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Input:** Approved `content/storyboard.md` and optional custom media assets.
 - **Output:** Updated `video.config.json` and extracted, TTS-ready `content/voiceover.md` (plus optional files in `public/assets/` or `public/music/`).
 - **Pass condition:**
-  - [ ] Every chapter in `video.config.json` has a unique kebab-case `id` and contiguous 1-based `paragraphs` with no gaps or overlaps.
-  - [ ] Paragraph count in `content/voiceover.md` exactly matches the total paragraphs referenced in `video.config.json`, stays aligned with `content/storyboard.md`, and contains all planned `cueFrame()` words in sequential order.
-  - [ ] `brandSting` in `video.config.json` matches the storyboard marker (or is explicitly disabled with `"enabled": false`).
+  - [x] Every chapter in `video.config.json` has a unique kebab-case `id` and contiguous 1-based `paragraphs` with no gaps or overlaps.
+  - [x] Paragraph count in `content/voiceover.md` exactly matches the total paragraphs referenced in `video.config.json`, stays aligned with `content/storyboard.md`, and contains all planned `cueFrame()` words in sequential order.
+  - [x] `brandSting` in `video.config.json` matches the storyboard marker (or is explicitly disabled with `"enabled": false`).
 
 ### Step 3 — Sync Voiceover, Whisper Timings, Timeline & SRT
 - **Owner:** Both (AI + Human) — **AI must ask the human for permission before running** *(uses a Colab GPU session)*
@@ -63,9 +63,9 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
   - Generated timeline in `src/generated/timeline.json` *(never edit by hand)*
   - Publishing tracks `content/subtitles.srt` and `content/youtube-chapters.txt`
 - **Pass condition:**
-  - [ ] Every paragraph in `content/voiceover.md` has a non-empty MP3 and JSON sidecar.
-  - [ ] `content/timings/alignment_report.txt` reports `RESULT: PASS` with **no `extra words heard` TTS stutter loops**, and `src/generated/timeline.json` has `timingSource: "whisper"` for all clips with non-zero `totalFrames`.
-  - [ ] `content/subtitles.srt` and `content/youtube-chapters.txt` are populated.
+  - [x] Every paragraph in `content/voiceover.md` has a non-empty MP3 and JSON sidecar.
+  - [x] `content/timings/alignment_report.txt` reports `RESULT: PASS` with **no `extra words heard` TTS stutter loops**, and `src/generated/timeline.json` has `timingSource: "whisper"` for all clips with non-zero `totalFrames`.
+  - [x] `content/subtitles.srt` and `content/youtube-chapters.txt` are populated.
 
 ### Step 4 — Implement Chapter Visuals, Diagrams & SFX
 - **Owner:** AI (reviewed by Human)
@@ -83,10 +83,10 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Input:** `content/storyboard.md`, `src/generated/timeline.json`, `public/sfx/README.md`, `public/fonts/README.md`.
 - **Output:** Implemented `src/chapters/<id>/index.tsx` files and updated `src/chapters/index.ts` (plus `src/Video.tsx` / `src/Root.tsx` if adjusting `musicVolume` or `showCaptions`).
 - **Pass condition:**
-  - [ ] Every chapter in `video.config.json` is mapped in `src/chapters/index.ts`.
-  - [ ] Key animations and `<Sfx>` triggers are anchored via `cueFrame()`/`wordFrame()` (not arbitrary magic frames), with primary framing cards revealed early (no long empty-screen delays) and `{ keepAtEnd: true }` on each chapter's final beat.
-  - [ ] Visuals use `<Stage>` transient chapter badges (no permanent header/legend chrome squeezing illustrations), omit `<SectionTitle>` on busy diagram beats, leave comfortable breathing room (using boxes selectively rather than boxing everything), and fit cleanly within `1920×1080` safe margins.
-  - [ ] All referenced SFX/asset paths exist in `public/` and long SFX are trimmed/balanced.
+  - [x] Every chapter in `video.config.json` is mapped in `src/chapters/index.ts`.
+  - [x] Key animations and `<Sfx>` triggers are anchored via `cueFrame()`/`wordFrame()` (not arbitrary magic frames), with primary framing cards revealed early (no long empty-screen delays) and `{ keepAtEnd: true }` on each chapter's final beat.
+  - [x] Visuals use `<Stage>` transient chapter badges (no permanent header/legend chrome squeezing illustrations), omit `<SectionTitle>` on busy diagram beats, leave comfortable breathing room (using boxes selectively rather than boxing everything), and fit cleanly within `1920×1080` safe margins.
+  - [x] All referenced SFX/asset paths exist in `public/` and long SFX are trimmed/balanced.
 
 ### Step 5 — Design YouTube Thumbnail
 - **Owner:** Both (AI + Human)
@@ -96,8 +96,8 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Input:** Video title, visual hook concept, `src/theme/tokens.ts`.
 - **Output:** Updated `src/Thumbnail.tsx`.
 - **Pass condition:**
-  - [ ] Headline is readable at small mobile sizes and matches the video's semantic palette.
-  - [ ] Bottom-right timestamp zone is unobstructed.
+  - [x] Headline is readable at small mobile sizes and matches the video's semantic palette.
+  - [x] Bottom-right timestamp zone is unobstructed.
 
 ### Step 6 — Finalize YouTube Publishing Metadata
 - **Owner:** Both (AI + Human)
@@ -106,8 +106,8 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Input:** `content/voiceover.md`, `content/youtube-chapters.txt`, `src/generated/timeline.json`.
 - **Output:** Publish-ready `content/youtube-metadata.md`.
 - **Pass condition:**
-  - [ ] No `<placeholder>` text remains.
-  - [ ] Chapter timestamps match `content/youtube-chapters.txt` starting at `00:00`, and tags stay under 500 characters.
+  - [x] No `<placeholder>` text remains.
+  - [x] Chapter timestamps match `content/youtube-chapters.txt` starting at `00:00`, and tags stay under 500 characters.
 
 ### Step 7 — Preflight Health Check (`doctor`) & Commit
 - **Owner:** Both (AI + Human)
@@ -121,7 +121,7 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Input:** Completed workspace files (`video.config.json`, `content/`, `public/`, `src/`).
 - **Output:** Clean `mycli remotion doctor` health report and committed workspace.
 - **Pass condition:**
-  - [ ] `mycli remotion doctor` exits with 0 errors and no unresolved warnings (including `Brand sting: ... (in sync)` when enabled).
+  - [x] `mycli remotion doctor` exits with 0 errors and no unresolved warnings (including `Brand sting: ... (in sync)` when enabled).
   - [ ] All source code and required generated assets are committed.
 
 ### Step 8 — Social Launch Kit (Stills, Native Portrait Shorts & Copy)
@@ -135,9 +135,9 @@ Follow Steps 1 → 8 in order. Both human and AI can check off items (`- [x]`) a
 - **Input:** Implemented chapters (`src/chapters/`), `src/generated/timeline.json`, and `content/youtube-metadata.md`.
 - **Output:** `content/social-assets.json`, native portrait scenes in `src/social/shorts/`, updated `src/social/SocialShort.tsx`, and finalized `content/social-launch.md`.
 - **Pass condition:**
-  - [ ] `content/social-assets.json` defines curated social stills and vertical Shorts referencing valid chapters and paragraphs.
-  - [ ] Every Short in `content/social-assets.json` has a native `1080×1920` portrait scene registered in `src/social/SocialShort.tsx` (using `ShortFrame.tsx` with refined bottom captions).
-  - [ ] `content/social-launch.md` has ready-to-paste copy (including full YouTube Shorts Studio metadata) and `mycli remotion doctor` exits with 0 errors.
+  - [x] `content/social-assets.json` defines curated social stills and vertical Shorts referencing valid chapters and paragraphs.
+  - [x] Every Short in `content/social-assets.json` has a native `1080×1920` portrait scene registered in `src/social/SocialShort.tsx` (using `ShortFrame.tsx` with refined bottom captions).
+  - [x] `content/social-launch.md` has ready-to-paste copy (including full YouTube Shorts Studio metadata) and `mycli remotion doctor` exits with 0 errors.
 
 ---
 

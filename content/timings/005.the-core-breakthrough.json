@@ -1,0 +1,824 @@
+{
+  "audio": "005.the-core-breakthrough.mp3",
+  "paragraph": 5,
+  "text": "The core breakthrough behind Agent Skills is not Markdown formatting. It is an architecture called progressive disclosure, organized into three distinct loading tiers. Tier one is discovery, where tiny metadata summaries sit permanently in context so the model knows what skills exist. Tier two is activation, where the full instructions load only after a task matches. Tier three is execution, where bundled reference docs and executable scripts enter the picture strictly on demand.",
+  "transcript": "The core breakthrough behind agent skills is not markdown formatting. It is an architecture called progressive disclosure, organized into three distinct loading tiers. Tier 1 is discovery, where tiny metadata summaries sit permanently in context so the model knows what skills exist. Tier 2 is activation, where the full instructions load only after a task matches. Tier 3 is execution, where bundled reference docs and executable scripts enter the picture strictly on demand.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 25.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "core",
+      "start": 0.24,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "breakthrough",
+      "start": 0.38,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "behind",
+      "start": 0.7,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 1.0,
+      "end": 1.3,
+      "match": "exact"
+    },
+    {
+      "word": "Skills",
+      "start": 1.3,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 1.5,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 1.82,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "Markdown",
+      "start": 2.08,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "formatting.",
+      "start": 2.52,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 3.16,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 3.56,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 3.66,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 3.76,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 4.14,
+      "end": 4.46,
+      "match": "exact"
+    },
+    {
+      "word": "progressive",
+      "start": 4.46,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "disclosure,",
+      "start": 4.84,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "organized",
+      "start": 5.72,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 6.14,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 6.6,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "distinct",
+      "start": 6.86,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "loading",
+      "start": 7.22,
+      "end": 7.56,
+      "match": "exact"
+    },
+    {
+      "word": "tiers.",
+      "start": 7.56,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "Tier",
+      "start": 8.24,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 8.72,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 8.9,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "discovery,",
+      "start": 9.2,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 9.82,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "tiny",
+      "start": 10.08,
+      "end": 10.32,
+      "match": "exact"
+    },
+    {
+      "word": "metadata",
+      "start": 10.32,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "summaries",
+      "start": 10.66,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "sit",
+      "start": 11.24,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "permanently",
+      "start": 11.42,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 11.8,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 12.02,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 12.4,
+      "end": 12.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.78,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 12.92,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "knows",
+      "start": 13.18,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 13.46,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 13.68,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "exist.",
+      "start": 13.88,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "Tier",
+      "start": 14.74,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 15.2,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 15.38,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "activation,",
+      "start": 15.68,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 16.32,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.56,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 16.66,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 16.8,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "load",
+      "start": 17.18,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 17.58,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 17.94,
+      "end": 18.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.22,
+      "end": 18.38,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 18.38,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "matches.",
+      "start": 18.54,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "Tier",
+      "start": 19.26,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 19.86,
+      "end": 20.08,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 20.08,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "execution,",
+      "start": 20.38,
+      "end": 20.76,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 21.06,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "bundled",
+      "start": 21.34,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "reference",
+      "start": 21.72,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "docs",
+      "start": 21.86,
+      "end": 22.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.26,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "executable",
+      "start": 22.54,
+      "end": 23.04,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 23.04,
+      "end": 23.3,
+      "match": "exact"
+    },
+    {
+      "word": "enter",
+      "start": 23.3,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.66,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "picture",
+      "start": 23.8,
+      "end": 24.08,
+      "match": "exact"
+    },
+    {
+      "word": "strictly",
+      "start": 24.08,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 24.4,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "demand.",
+      "start": 24.7,
+      "end": 24.94,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "core",
+      "start": 0.24,
+      "end": 0.38
+    },
+    {
+      "word": "breakthrough",
+      "start": 0.38,
+      "end": 0.7
+    },
+    {
+      "word": "behind",
+      "start": 0.7,
+      "end": 1.0
+    },
+    {
+      "word": "agent",
+      "start": 1.0,
+      "end": 1.3
+    },
+    {
+      "word": "skills",
+      "start": 1.3,
+      "end": 1.5
+    },
+    {
+      "word": "is",
+      "start": 1.5,
+      "end": 1.82
+    },
+    {
+      "word": "not",
+      "start": 1.82,
+      "end": 2.08
+    },
+    {
+      "word": "markdown",
+      "start": 2.08,
+      "end": 2.52
+    },
+    {
+      "word": "formatting.",
+      "start": 2.52,
+      "end": 2.88
+    },
+    {
+      "word": "It",
+      "start": 3.16,
+      "end": 3.56
+    },
+    {
+      "word": "is",
+      "start": 3.56,
+      "end": 3.66
+    },
+    {
+      "word": "an",
+      "start": 3.66,
+      "end": 3.76
+    },
+    {
+      "word": "architecture",
+      "start": 3.76,
+      "end": 4.14
+    },
+    {
+      "word": "called",
+      "start": 4.14,
+      "end": 4.46
+    },
+    {
+      "word": "progressive",
+      "start": 4.46,
+      "end": 4.84
+    },
+    {
+      "word": "disclosure,",
+      "start": 4.84,
+      "end": 5.4
+    },
+    {
+      "word": "organized",
+      "start": 5.72,
+      "end": 6.14
+    },
+    {
+      "word": "into",
+      "start": 6.14,
+      "end": 6.6
+    },
+    {
+      "word": "three",
+      "start": 6.6,
+      "end": 6.86
+    },
+    {
+      "word": "distinct",
+      "start": 6.86,
+      "end": 7.22
+    },
+    {
+      "word": "loading",
+      "start": 7.22,
+      "end": 7.56
+    },
+    {
+      "word": "tiers.",
+      "start": 7.56,
+      "end": 7.86
+    },
+    {
+      "word": "Tier",
+      "start": 8.24,
+      "end": 8.72
+    },
+    {
+      "word": "1",
+      "start": 8.72,
+      "end": 8.9
+    },
+    {
+      "word": "is",
+      "start": 8.9,
+      "end": 9.2
+    },
+    {
+      "word": "discovery,",
+      "start": 9.2,
+      "end": 9.58
+    },
+    {
+      "word": "where",
+      "start": 9.82,
+      "end": 10.08
+    },
+    {
+      "word": "tiny",
+      "start": 10.08,
+      "end": 10.32
+    },
+    {
+      "word": "metadata",
+      "start": 10.32,
+      "end": 10.66
+    },
+    {
+      "word": "summaries",
+      "start": 10.66,
+      "end": 11.24
+    },
+    {
+      "word": "sit",
+      "start": 11.24,
+      "end": 11.42
+    },
+    {
+      "word": "permanently",
+      "start": 11.42,
+      "end": 11.8
+    },
+    {
+      "word": "in",
+      "start": 11.8,
+      "end": 12.02
+    },
+    {
+      "word": "context",
+      "start": 12.02,
+      "end": 12.4
+    },
+    {
+      "word": "so",
+      "start": 12.4,
+      "end": 12.78
+    },
+    {
+      "word": "the",
+      "start": 12.78,
+      "end": 12.92
+    },
+    {
+      "word": "model",
+      "start": 12.92,
+      "end": 13.18
+    },
+    {
+      "word": "knows",
+      "start": 13.18,
+      "end": 13.46
+    },
+    {
+      "word": "what",
+      "start": 13.46,
+      "end": 13.68
+    },
+    {
+      "word": "skills",
+      "start": 13.68,
+      "end": 13.88
+    },
+    {
+      "word": "exist.",
+      "start": 13.88,
+      "end": 14.28
+    },
+    {
+      "word": "Tier",
+      "start": 14.74,
+      "end": 15.2
+    },
+    {
+      "word": "2",
+      "start": 15.2,
+      "end": 15.38
+    },
+    {
+      "word": "is",
+      "start": 15.38,
+      "end": 15.68
+    },
+    {
+      "word": "activation,",
+      "start": 15.68,
+      "end": 16.04
+    },
+    {
+      "word": "where",
+      "start": 16.32,
+      "end": 16.56
+    },
+    {
+      "word": "the",
+      "start": 16.56,
+      "end": 16.66
+    },
+    {
+      "word": "full",
+      "start": 16.66,
+      "end": 16.8
+    },
+    {
+      "word": "instructions",
+      "start": 16.8,
+      "end": 17.18
+    },
+    {
+      "word": "load",
+      "start": 17.18,
+      "end": 17.58
+    },
+    {
+      "word": "only",
+      "start": 17.58,
+      "end": 17.94
+    },
+    {
+      "word": "after",
+      "start": 17.94,
+      "end": 18.22
+    },
+    {
+      "word": "a",
+      "start": 18.22,
+      "end": 18.38
+    },
+    {
+      "word": "task",
+      "start": 18.38,
+      "end": 18.54
+    },
+    {
+      "word": "matches.",
+      "start": 18.54,
+      "end": 18.9
+    },
+    {
+      "word": "Tier",
+      "start": 19.26,
+      "end": 19.86
+    },
+    {
+      "word": "3",
+      "start": 19.86,
+      "end": 20.08
+    },
+    {
+      "word": "is",
+      "start": 20.08,
+      "end": 20.38
+    },
+    {
+      "word": "execution,",
+      "start": 20.38,
+      "end": 20.76
+    },
+    {
+      "word": "where",
+      "start": 21.06,
+      "end": 21.34
+    },
+    {
+      "word": "bundled",
+      "start": 21.34,
+      "end": 21.72
+    },
+    {
+      "word": "reference",
+      "start": 21.72,
+      "end": 21.86
+    },
+    {
+      "word": "docs",
+      "start": 21.86,
+      "end": 22.26
+    },
+    {
+      "word": "and",
+      "start": 22.26,
+      "end": 22.54
+    },
+    {
+      "word": "executable",
+      "start": 22.54,
+      "end": 23.04
+    },
+    {
+      "word": "scripts",
+      "start": 23.04,
+      "end": 23.3
+    },
+    {
+      "word": "enter",
+      "start": 23.3,
+      "end": 23.66
+    },
+    {
+      "word": "the",
+      "start": 23.66,
+      "end": 23.8
+    },
+    {
+      "word": "picture",
+      "start": 23.8,
+      "end": 24.08
+    },
+    {
+      "word": "strictly",
+      "start": 24.08,
+      "end": 24.4
+    },
+    {
+      "word": "on",
+      "start": 24.4,
+      "end": 24.7
+    },
+    {
+      "word": "demand.",
+      "start": 24.7,
+      "end": 24.94
+    }
+  ]
+}

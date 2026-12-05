@@ -1,0 +1,813 @@
+{
+  "audio": "025.even-better-discovering.mp3",
+  "paragraph": 25,
+  "text": "Even better, discovering and installing these community workflows now feels just like using a familiar package manager. Open directories such as the skills leaderboard let you browse vetted collections by category, framework, and usage. With one lightweight command line tool, you can pull a specific skill folder straight from GitHub into your local workspace in seconds, and inspect every single line of its markdown and scripts before your agent ever runs it.",
+  "transcript": "Even better, discovering and installing these community workflows now feels just like using a familiar package manager. Open directories such as the Skills Leaderboard let you browse vetted collections by category, framework, and usage. With one lightweight command line tool, you can pull a specific skill folder straight from GitHub into your local workspace in seconds and inspect every single line of its markdown and scripts before your agent ever runs it.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 23.2,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "better,",
+      "start": 0.36,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "discovering",
+      "start": 0.76,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.26,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "installing",
+      "start": 1.62,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "these",
+      "start": 1.98,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "community",
+      "start": 2.26,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "workflows",
+      "start": 2.56,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "now",
+      "start": 2.92,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "feels",
+      "start": 3.36,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 3.76,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 3.98,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "using",
+      "start": 4.18,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.52,
+      "end": 4.74,
+      "match": "exact"
+    },
+    {
+      "word": "familiar",
+      "start": 4.74,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "package",
+      "start": 4.96,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "manager.",
+      "start": 5.34,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "Open",
+      "start": 6.12,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "directories",
+      "start": 6.62,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "such",
+      "start": 7.28,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 7.46,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.62,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 7.7,
+      "end": 7.96,
+      "match": "exact"
+    },
+    {
+      "word": "leaderboard",
+      "start": 7.96,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 8.48,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 8.8,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "browse",
+      "start": 8.96,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "vetted",
+      "start": 9.26,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "collections",
+      "start": 9.52,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 9.96,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "category,",
+      "start": 10.28,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "framework,",
+      "start": 10.94,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.5,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "usage.",
+      "start": 11.68,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "With",
+      "start": 12.32,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 12.88,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "lightweight",
+      "start": 13.06,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "command",
+      "start": 13.44,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 13.76,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "tool,",
+      "start": 14.0,
+      "end": 14.24,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 14.46,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 14.76,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 14.88,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.06,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "specific",
+      "start": 15.18,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 15.44,
+      "end": 15.8,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 15.8,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "straight",
+      "start": 16.12,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 16.42,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "GitHub",
+      "start": 16.62,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 16.9,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 17.22,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 17.36,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "workspace",
+      "start": 17.62,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 17.98,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "seconds,",
+      "start": 18.34,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.7,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 19.2,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 19.46,
+      "end": 19.76,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 19.76,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 20.06,
+      "end": 20.34,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 20.34,
+      "end": 20.48,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 20.48,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "markdown",
+      "start": 20.56,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.94,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 21.06,
+      "end": 21.28,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 21.28,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 21.66,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 21.86,
+      "end": 22.08,
+      "match": "exact"
+    },
+    {
+      "word": "ever",
+      "start": 22.08,
+      "end": 22.28,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 22.28,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 22.52,
+      "end": 22.68,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "better,",
+      "start": 0.36,
+      "end": 0.62
+    },
+    {
+      "word": "discovering",
+      "start": 0.76,
+      "end": 1.26
+    },
+    {
+      "word": "and",
+      "start": 1.26,
+      "end": 1.62
+    },
+    {
+      "word": "installing",
+      "start": 1.62,
+      "end": 1.98
+    },
+    {
+      "word": "these",
+      "start": 1.98,
+      "end": 2.26
+    },
+    {
+      "word": "community",
+      "start": 2.26,
+      "end": 2.56
+    },
+    {
+      "word": "workflows",
+      "start": 2.56,
+      "end": 2.92
+    },
+    {
+      "word": "now",
+      "start": 2.92,
+      "end": 3.36
+    },
+    {
+      "word": "feels",
+      "start": 3.36,
+      "end": 3.76
+    },
+    {
+      "word": "just",
+      "start": 3.76,
+      "end": 3.98
+    },
+    {
+      "word": "like",
+      "start": 3.98,
+      "end": 4.18
+    },
+    {
+      "word": "using",
+      "start": 4.18,
+      "end": 4.52
+    },
+    {
+      "word": "a",
+      "start": 4.52,
+      "end": 4.74
+    },
+    {
+      "word": "familiar",
+      "start": 4.74,
+      "end": 4.96
+    },
+    {
+      "word": "package",
+      "start": 4.96,
+      "end": 5.34
+    },
+    {
+      "word": "manager.",
+      "start": 5.34,
+      "end": 5.72
+    },
+    {
+      "word": "Open",
+      "start": 6.12,
+      "end": 6.62
+    },
+    {
+      "word": "directories",
+      "start": 6.62,
+      "end": 7.28
+    },
+    {
+      "word": "such",
+      "start": 7.28,
+      "end": 7.46
+    },
+    {
+      "word": "as",
+      "start": 7.46,
+      "end": 7.62
+    },
+    {
+      "word": "the",
+      "start": 7.62,
+      "end": 7.7
+    },
+    {
+      "word": "Skills",
+      "start": 7.7,
+      "end": 7.96
+    },
+    {
+      "word": "Leaderboard",
+      "start": 7.96,
+      "end": 8.48
+    },
+    {
+      "word": "let",
+      "start": 8.48,
+      "end": 8.8
+    },
+    {
+      "word": "you",
+      "start": 8.8,
+      "end": 8.96
+    },
+    {
+      "word": "browse",
+      "start": 8.96,
+      "end": 9.26
+    },
+    {
+      "word": "vetted",
+      "start": 9.26,
+      "end": 9.52
+    },
+    {
+      "word": "collections",
+      "start": 9.52,
+      "end": 9.96
+    },
+    {
+      "word": "by",
+      "start": 9.96,
+      "end": 10.28
+    },
+    {
+      "word": "category,",
+      "start": 10.28,
+      "end": 10.66
+    },
+    {
+      "word": "framework,",
+      "start": 10.94,
+      "end": 11.26
+    },
+    {
+      "word": "and",
+      "start": 11.5,
+      "end": 11.68
+    },
+    {
+      "word": "usage.",
+      "start": 11.68,
+      "end": 11.94
+    },
+    {
+      "word": "With",
+      "start": 12.32,
+      "end": 12.88
+    },
+    {
+      "word": "one",
+      "start": 12.88,
+      "end": 13.06
+    },
+    {
+      "word": "lightweight",
+      "start": 13.06,
+      "end": 13.44
+    },
+    {
+      "word": "command",
+      "start": 13.44,
+      "end": 13.76
+    },
+    {
+      "word": "line",
+      "start": 13.76,
+      "end": 14.0
+    },
+    {
+      "word": "tool,",
+      "start": 14.0,
+      "end": 14.24
+    },
+    {
+      "word": "you",
+      "start": 14.46,
+      "end": 14.76
+    },
+    {
+      "word": "can",
+      "start": 14.76,
+      "end": 14.88
+    },
+    {
+      "word": "pull",
+      "start": 14.88,
+      "end": 15.06
+    },
+    {
+      "word": "a",
+      "start": 15.06,
+      "end": 15.18
+    },
+    {
+      "word": "specific",
+      "start": 15.18,
+      "end": 15.44
+    },
+    {
+      "word": "skill",
+      "start": 15.44,
+      "end": 15.8
+    },
+    {
+      "word": "folder",
+      "start": 15.8,
+      "end": 16.12
+    },
+    {
+      "word": "straight",
+      "start": 16.12,
+      "end": 16.42
+    },
+    {
+      "word": "from",
+      "start": 16.42,
+      "end": 16.62
+    },
+    {
+      "word": "GitHub",
+      "start": 16.62,
+      "end": 16.9
+    },
+    {
+      "word": "into",
+      "start": 16.9,
+      "end": 17.22
+    },
+    {
+      "word": "your",
+      "start": 17.22,
+      "end": 17.36
+    },
+    {
+      "word": "local",
+      "start": 17.36,
+      "end": 17.62
+    },
+    {
+      "word": "workspace",
+      "start": 17.62,
+      "end": 17.98
+    },
+    {
+      "word": "in",
+      "start": 17.98,
+      "end": 18.34
+    },
+    {
+      "word": "seconds",
+      "start": 18.34,
+      "end": 18.7
+    },
+    {
+      "word": "and",
+      "start": 18.7,
+      "end": 19.2
+    },
+    {
+      "word": "inspect",
+      "start": 19.2,
+      "end": 19.46
+    },
+    {
+      "word": "every",
+      "start": 19.46,
+      "end": 19.76
+    },
+    {
+      "word": "single",
+      "start": 19.76,
+      "end": 20.06
+    },
+    {
+      "word": "line",
+      "start": 20.06,
+      "end": 20.34
+    },
+    {
+      "word": "of",
+      "start": 20.34,
+      "end": 20.48
+    },
+    {
+      "word": "its",
+      "start": 20.48,
+      "end": 20.56
+    },
+    {
+      "word": "markdown",
+      "start": 20.56,
+      "end": 20.94
+    },
+    {
+      "word": "and",
+      "start": 20.94,
+      "end": 21.06
+    },
+    {
+      "word": "scripts",
+      "start": 21.06,
+      "end": 21.28
+    },
+    {
+      "word": "before",
+      "start": 21.28,
+      "end": 21.66
+    },
+    {
+      "word": "your",
+      "start": 21.66,
+      "end": 21.86
+    },
+    {
+      "word": "agent",
+      "start": 21.86,
+      "end": 22.08
+    },
+    {
+      "word": "ever",
+      "start": 22.08,
+      "end": 22.28
+    },
+    {
+      "word": "runs",
+      "start": 22.28,
+      "end": 22.52
+    },
+    {
+      "word": "it.",
+      "start": 22.52,
+      "end": 22.68
+    }
+  ]
+}

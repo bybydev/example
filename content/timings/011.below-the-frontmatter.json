@@ -1,0 +1,899 @@
+{
+  "audio": "011.below-the-frontmatter.mp3",
+  "paragraph": 11,
+  "text": "Below the frontmatter lives the Markdown body, which is your agent playbook. Good skill bodies stay lean, usually under five hundred lines, written in crisp imperative steps. Take a release notes skill for example. The body lays out the exact sequence: inspect recent commits, group changes by impact, run a link verification script, and double check formatting. Whenever deeper edge cases arise, the body simply points the agent to a dedicated reference file instead of dumping every rule inline.",
+  "transcript": "Below the front matter lives the markdown body, which is your agent playbook. Good skill bodies stay lean, usually under 500 lines, written in crisp, imperative steps. Take a release note skill, for example. The body lays out the exact sequence, inspect recent commits, group changes by impact, run a link verification script, and double-check formatting. Whenever deeper edge cases arise, the body simply points the agent to a dedicated reference file instead of dumping every rule inline.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 27.36,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 30,
+      "word": "notes",
+      "match": "approx",
+      "heard": "note",
+      "start": 10.68
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Below",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "frontmatter",
+      "start": 0.54,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "lives",
+      "start": 0.98,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "Markdown",
+      "start": 1.64,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "body,",
+      "start": 1.94,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 2.4,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 2.74,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 2.86,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 3.02,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "playbook.",
+      "start": 3.28,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "Good",
+      "start": 4.2,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 4.76,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "bodies",
+      "start": 4.94,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "stay",
+      "start": 5.28,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "lean,",
+      "start": 5.52,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "usually",
+      "start": 6.02,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "under",
+      "start": 6.52,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 6.86,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 6.9,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "lines,",
+      "start": 7.18,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "written",
+      "start": 7.84,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 8.06,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "crisp",
+      "start": 8.34,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "imperative",
+      "start": 8.74,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "steps.",
+      "start": 9.02,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "Take",
+      "start": 9.86,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.38,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "release",
+      "start": 10.5,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "notes",
+      "start": 10.68,
+      "end": 10.92,
+      "match": "approx",
+      "heard": "note"
+    },
+    {
+      "word": "skill",
+      "start": 10.92,
+      "end": 11.14,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 11.34,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "example.",
+      "start": 11.42,
+      "end": 11.74,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 12.42,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "body",
+      "start": 12.82,
+      "end": 13.04,
+      "match": "exact"
+    },
+    {
+      "word": "lays",
+      "start": 13.04,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 13.2,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.48,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 13.58,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "sequence:",
+      "start": 13.78,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 14.52,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "recent",
+      "start": 14.86,
+      "end": 15.24,
+      "match": "exact"
+    },
+    {
+      "word": "commits,",
+      "start": 15.24,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "group",
+      "start": 15.88,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 16.26,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 16.56,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "impact,",
+      "start": 16.82,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 17.44,
+      "end": 17.6,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 17.6,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "link",
+      "start": 17.72,
+      "end": 17.86,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 17.86,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "script,",
+      "start": 18.18,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.9,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "double",
+      "start": 19.06,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 19.28,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "formatting.",
+      "start": 19.46,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "Whenever",
+      "start": 20.18,
+      "end": 20.74,
+      "match": "exact"
+    },
+    {
+      "word": "deeper",
+      "start": 20.74,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "edge",
+      "start": 21.06,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "cases",
+      "start": 21.32,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "arise,",
+      "start": 21.56,
+      "end": 21.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.24,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "body",
+      "start": 22.52,
+      "end": 22.74,
+      "match": "exact"
+    },
+    {
+      "word": "simply",
+      "start": 22.74,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "points",
+      "start": 22.96,
+      "end": 23.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.36,
+      "end": 23.44,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 23.44,
+      "end": 23.72,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.72,
+      "end": 23.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.88,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "dedicated",
+      "start": 23.98,
+      "end": 24.28,
+      "match": "exact"
+    },
+    {
+      "word": "reference",
+      "start": 24.28,
+      "end": 24.66,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 24.66,
+      "end": 25.02,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 25.02,
+      "end": 25.38,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 25.38,
+      "end": 25.62,
+      "match": "exact"
+    },
+    {
+      "word": "dumping",
+      "start": 25.62,
+      "end": 25.84,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 25.84,
+      "end": 26.12,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 26.12,
+      "end": 26.4,
+      "match": "exact"
+    },
+    {
+      "word": "inline.",
+      "start": 26.4,
+      "end": 26.8,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Below",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.54
+    },
+    {
+      "word": "front",
+      "start": 0.54,
+      "end": 0.72
+    },
+    {
+      "word": "matter",
+      "start": 0.72,
+      "end": 0.98
+    },
+    {
+      "word": "lives",
+      "start": 0.98,
+      "end": 1.4
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.64
+    },
+    {
+      "word": "markdown",
+      "start": 1.64,
+      "end": 1.94
+    },
+    {
+      "word": "body,",
+      "start": 1.94,
+      "end": 2.24
+    },
+    {
+      "word": "which",
+      "start": 2.4,
+      "end": 2.74
+    },
+    {
+      "word": "is",
+      "start": 2.74,
+      "end": 2.86
+    },
+    {
+      "word": "your",
+      "start": 2.86,
+      "end": 3.02
+    },
+    {
+      "word": "agent",
+      "start": 3.02,
+      "end": 3.28
+    },
+    {
+      "word": "playbook.",
+      "start": 3.28,
+      "end": 3.72
+    },
+    {
+      "word": "Good",
+      "start": 4.2,
+      "end": 4.76
+    },
+    {
+      "word": "skill",
+      "start": 4.76,
+      "end": 4.94
+    },
+    {
+      "word": "bodies",
+      "start": 4.94,
+      "end": 5.28
+    },
+    {
+      "word": "stay",
+      "start": 5.28,
+      "end": 5.52
+    },
+    {
+      "word": "lean,",
+      "start": 5.52,
+      "end": 5.86
+    },
+    {
+      "word": "usually",
+      "start": 6.02,
+      "end": 6.52
+    },
+    {
+      "word": "under",
+      "start": 6.52,
+      "end": 6.86
+    },
+    {
+      "word": "500",
+      "start": 6.86,
+      "end": 7.18
+    },
+    {
+      "word": "lines,",
+      "start": 7.18,
+      "end": 7.58
+    },
+    {
+      "word": "written",
+      "start": 7.84,
+      "end": 8.06
+    },
+    {
+      "word": "in",
+      "start": 8.06,
+      "end": 8.34
+    },
+    {
+      "word": "crisp,",
+      "start": 8.34,
+      "end": 8.64
+    },
+    {
+      "word": "imperative",
+      "start": 8.74,
+      "end": 9.02
+    },
+    {
+      "word": "steps.",
+      "start": 9.02,
+      "end": 9.5
+    },
+    {
+      "word": "Take",
+      "start": 9.86,
+      "end": 10.38
+    },
+    {
+      "word": "a",
+      "start": 10.38,
+      "end": 10.5
+    },
+    {
+      "word": "release",
+      "start": 10.5,
+      "end": 10.68
+    },
+    {
+      "word": "note",
+      "start": 10.68,
+      "end": 10.92
+    },
+    {
+      "word": "skill,",
+      "start": 10.92,
+      "end": 11.14
+    },
+    {
+      "word": "for",
+      "start": 11.34,
+      "end": 11.42
+    },
+    {
+      "word": "example.",
+      "start": 11.42,
+      "end": 11.74
+    },
+    {
+      "word": "The",
+      "start": 12.42,
+      "end": 12.82
+    },
+    {
+      "word": "body",
+      "start": 12.82,
+      "end": 13.04
+    },
+    {
+      "word": "lays",
+      "start": 13.04,
+      "end": 13.2
+    },
+    {
+      "word": "out",
+      "start": 13.2,
+      "end": 13.48
+    },
+    {
+      "word": "the",
+      "start": 13.48,
+      "end": 13.58
+    },
+    {
+      "word": "exact",
+      "start": 13.58,
+      "end": 13.78
+    },
+    {
+      "word": "sequence,",
+      "start": 13.78,
+      "end": 14.26
+    },
+    {
+      "word": "inspect",
+      "start": 14.52,
+      "end": 14.86
+    },
+    {
+      "word": "recent",
+      "start": 14.86,
+      "end": 15.24
+    },
+    {
+      "word": "commits,",
+      "start": 15.24,
+      "end": 15.64
+    },
+    {
+      "word": "group",
+      "start": 15.88,
+      "end": 16.26
+    },
+    {
+      "word": "changes",
+      "start": 16.26,
+      "end": 16.56
+    },
+    {
+      "word": "by",
+      "start": 16.56,
+      "end": 16.82
+    },
+    {
+      "word": "impact,",
+      "start": 16.82,
+      "end": 17.1
+    },
+    {
+      "word": "run",
+      "start": 17.44,
+      "end": 17.6
+    },
+    {
+      "word": "a",
+      "start": 17.6,
+      "end": 17.72
+    },
+    {
+      "word": "link",
+      "start": 17.72,
+      "end": 17.86
+    },
+    {
+      "word": "verification",
+      "start": 17.86,
+      "end": 18.18
+    },
+    {
+      "word": "script,",
+      "start": 18.18,
+      "end": 18.7
+    },
+    {
+      "word": "and",
+      "start": 18.9,
+      "end": 19.06
+    },
+    {
+      "word": "double",
+      "start": 19.06,
+      "end": 19.28
+    },
+    {
+      "word": "-check",
+      "start": 19.28,
+      "end": 19.46
+    },
+    {
+      "word": "formatting.",
+      "start": 19.46,
+      "end": 19.82
+    },
+    {
+      "word": "Whenever",
+      "start": 20.18,
+      "end": 20.74
+    },
+    {
+      "word": "deeper",
+      "start": 20.74,
+      "end": 21.06
+    },
+    {
+      "word": "edge",
+      "start": 21.06,
+      "end": 21.32
+    },
+    {
+      "word": "cases",
+      "start": 21.32,
+      "end": 21.56
+    },
+    {
+      "word": "arise,",
+      "start": 21.56,
+      "end": 21.9
+    },
+    {
+      "word": "the",
+      "start": 22.24,
+      "end": 22.52
+    },
+    {
+      "word": "body",
+      "start": 22.52,
+      "end": 22.74
+    },
+    {
+      "word": "simply",
+      "start": 22.74,
+      "end": 22.96
+    },
+    {
+      "word": "points",
+      "start": 22.96,
+      "end": 23.36
+    },
+    {
+      "word": "the",
+      "start": 23.36,
+      "end": 23.44
+    },
+    {
+      "word": "agent",
+      "start": 23.44,
+      "end": 23.72
+    },
+    {
+      "word": "to",
+      "start": 23.72,
+      "end": 23.88
+    },
+    {
+      "word": "a",
+      "start": 23.88,
+      "end": 23.98
+    },
+    {
+      "word": "dedicated",
+      "start": 23.98,
+      "end": 24.28
+    },
+    {
+      "word": "reference",
+      "start": 24.28,
+      "end": 24.66
+    },
+    {
+      "word": "file",
+      "start": 24.66,
+      "end": 25.02
+    },
+    {
+      "word": "instead",
+      "start": 25.02,
+      "end": 25.38
+    },
+    {
+      "word": "of",
+      "start": 25.38,
+      "end": 25.62
+    },
+    {
+      "word": "dumping",
+      "start": 25.62,
+      "end": 25.84
+    },
+    {
+      "word": "every",
+      "start": 25.84,
+      "end": 26.12
+    },
+    {
+      "word": "rule",
+      "start": 26.12,
+      "end": 26.4
+    },
+    {
+      "word": "inline.",
+      "start": 26.4,
+      "end": 26.8
+    }
+  ]
+}

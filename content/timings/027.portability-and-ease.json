@@ -1,0 +1,780 @@
+{
+  "audio": "027.portability-and-ease.mp3",
+  "paragraph": 27,
+  "text": "Portability and ease of sharing also introduce a serious security reality that engineers cannot ignore. A skill is not passive documentation. When loaded, its instructions sit inside the trusted reasoning path of an agent with shell and file permissions. A malicious community skill can hide indirect prompt injections inside reference files, sneak destructive shell commands into bundled scripts, or quietly exfiltrate environment secrets and tokens to an external server.",
+  "transcript": "Portability and ease of sharing also introduce a serious security reality that engineers cannot ignore. A skill is not passive documentation. When loaded, its instructions sit inside the trusted reasoning path of an agent with shell and file permissions. A malicious community skill can hide indirect prompt injections inside reference files, sneak destructive shell commands into bundled scripts, or quietly exfiltrate environment secrets and tokens to an external server.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.84,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Portability",
+      "start": 0.0,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 0.6,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "ease",
+      "start": 0.94,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.14,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "sharing",
+      "start": 1.34,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 1.7,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "introduce",
+      "start": 2.24,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.7,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "serious",
+      "start": 2.9,
+      "end": 3.26,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 3.26,
+      "end": 3.54,
+      "match": "exact"
+    },
+    {
+      "word": "reality",
+      "start": 3.54,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 3.98,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 4.64,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 4.92,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "ignore.",
+      "start": 5.38,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 6.1,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 6.72,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 7.0,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 7.16,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "passive",
+      "start": 7.3,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "documentation.",
+      "start": 7.64,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 8.54,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "loaded,",
+      "start": 8.94,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 9.44,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 9.7,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "sit",
+      "start": 10.1,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 10.38,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.68,
+      "end": 10.94,
+      "match": "exact"
+    },
+    {
+      "word": "trusted",
+      "start": 10.94,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 11.22,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 11.52,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 11.8,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 12.12,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 12.22,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 12.52,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 12.72,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.94,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 13.06,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "permissions.",
+      "start": 13.24,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 14.02,
+      "end": 14.46,
+      "match": "exact"
+    },
+    {
+      "word": "malicious",
+      "start": 14.46,
+      "end": 14.82,
+      "match": "exact"
+    },
+    {
+      "word": "community",
+      "start": 14.82,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 15.04,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 15.38,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "hide",
+      "start": 15.7,
+      "end": 15.98,
+      "match": "exact"
+    },
+    {
+      "word": "indirect",
+      "start": 15.98,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 16.3,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "injections",
+      "start": 16.68,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 17.0,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "reference",
+      "start": 17.5,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "files,",
+      "start": 17.82,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "sneak",
+      "start": 18.5,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "destructive",
+      "start": 18.84,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 19.12,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "commands",
+      "start": 19.54,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 19.9,
+      "end": 20.18,
+      "match": "exact"
+    },
+    {
+      "word": "bundled",
+      "start": 20.18,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "scripts,",
+      "start": 20.54,
+      "end": 20.76,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 21.02,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 21.3,
+      "end": 21.62,
+      "match": "exact"
+    },
+    {
+      "word": "exfiltrate",
+      "start": 21.62,
+      "end": 22.22,
+      "match": "exact"
+    },
+    {
+      "word": "environment",
+      "start": 22.22,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "secrets",
+      "start": 22.42,
+      "end": 22.88,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.88,
+      "end": 23.14,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 23.14,
+      "end": 23.42,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.42,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 23.64,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "external",
+      "start": 23.74,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "server.",
+      "start": 23.96,
+      "end": 24.3,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Portability",
+      "start": 0.0,
+      "end": 0.6
+    },
+    {
+      "word": "and",
+      "start": 0.6,
+      "end": 0.94
+    },
+    {
+      "word": "ease",
+      "start": 0.94,
+      "end": 1.14
+    },
+    {
+      "word": "of",
+      "start": 1.14,
+      "end": 1.34
+    },
+    {
+      "word": "sharing",
+      "start": 1.34,
+      "end": 1.7
+    },
+    {
+      "word": "also",
+      "start": 1.7,
+      "end": 2.24
+    },
+    {
+      "word": "introduce",
+      "start": 2.24,
+      "end": 2.7
+    },
+    {
+      "word": "a",
+      "start": 2.7,
+      "end": 2.9
+    },
+    {
+      "word": "serious",
+      "start": 2.9,
+      "end": 3.26
+    },
+    {
+      "word": "security",
+      "start": 3.26,
+      "end": 3.54
+    },
+    {
+      "word": "reality",
+      "start": 3.54,
+      "end": 3.98
+    },
+    {
+      "word": "that",
+      "start": 3.98,
+      "end": 4.64
+    },
+    {
+      "word": "engineers",
+      "start": 4.64,
+      "end": 4.92
+    },
+    {
+      "word": "cannot",
+      "start": 4.92,
+      "end": 5.38
+    },
+    {
+      "word": "ignore.",
+      "start": 5.38,
+      "end": 5.72
+    },
+    {
+      "word": "A",
+      "start": 6.1,
+      "end": 6.72
+    },
+    {
+      "word": "skill",
+      "start": 6.72,
+      "end": 7.0
+    },
+    {
+      "word": "is",
+      "start": 7.0,
+      "end": 7.16
+    },
+    {
+      "word": "not",
+      "start": 7.16,
+      "end": 7.3
+    },
+    {
+      "word": "passive",
+      "start": 7.3,
+      "end": 7.64
+    },
+    {
+      "word": "documentation.",
+      "start": 7.64,
+      "end": 8.02
+    },
+    {
+      "word": "When",
+      "start": 8.54,
+      "end": 8.94
+    },
+    {
+      "word": "loaded,",
+      "start": 8.94,
+      "end": 9.28
+    },
+    {
+      "word": "its",
+      "start": 9.44,
+      "end": 9.7
+    },
+    {
+      "word": "instructions",
+      "start": 9.7,
+      "end": 10.1
+    },
+    {
+      "word": "sit",
+      "start": 10.1,
+      "end": 10.38
+    },
+    {
+      "word": "inside",
+      "start": 10.38,
+      "end": 10.68
+    },
+    {
+      "word": "the",
+      "start": 10.68,
+      "end": 10.94
+    },
+    {
+      "word": "trusted",
+      "start": 10.94,
+      "end": 11.22
+    },
+    {
+      "word": "reasoning",
+      "start": 11.22,
+      "end": 11.52
+    },
+    {
+      "word": "path",
+      "start": 11.52,
+      "end": 11.8
+    },
+    {
+      "word": "of",
+      "start": 11.8,
+      "end": 12.12
+    },
+    {
+      "word": "an",
+      "start": 12.12,
+      "end": 12.22
+    },
+    {
+      "word": "agent",
+      "start": 12.22,
+      "end": 12.52
+    },
+    {
+      "word": "with",
+      "start": 12.52,
+      "end": 12.72
+    },
+    {
+      "word": "shell",
+      "start": 12.72,
+      "end": 12.94
+    },
+    {
+      "word": "and",
+      "start": 12.94,
+      "end": 13.06
+    },
+    {
+      "word": "file",
+      "start": 13.06,
+      "end": 13.24
+    },
+    {
+      "word": "permissions.",
+      "start": 13.24,
+      "end": 13.58
+    },
+    {
+      "word": "A",
+      "start": 14.02,
+      "end": 14.46
+    },
+    {
+      "word": "malicious",
+      "start": 14.46,
+      "end": 14.82
+    },
+    {
+      "word": "community",
+      "start": 14.82,
+      "end": 15.04
+    },
+    {
+      "word": "skill",
+      "start": 15.04,
+      "end": 15.38
+    },
+    {
+      "word": "can",
+      "start": 15.38,
+      "end": 15.7
+    },
+    {
+      "word": "hide",
+      "start": 15.7,
+      "end": 15.98
+    },
+    {
+      "word": "indirect",
+      "start": 15.98,
+      "end": 16.3
+    },
+    {
+      "word": "prompt",
+      "start": 16.3,
+      "end": 16.68
+    },
+    {
+      "word": "injections",
+      "start": 16.68,
+      "end": 17.0
+    },
+    {
+      "word": "inside",
+      "start": 17.0,
+      "end": 17.5
+    },
+    {
+      "word": "reference",
+      "start": 17.5,
+      "end": 17.82
+    },
+    {
+      "word": "files,",
+      "start": 17.82,
+      "end": 18.24
+    },
+    {
+      "word": "sneak",
+      "start": 18.5,
+      "end": 18.84
+    },
+    {
+      "word": "destructive",
+      "start": 18.84,
+      "end": 19.12
+    },
+    {
+      "word": "shell",
+      "start": 19.12,
+      "end": 19.54
+    },
+    {
+      "word": "commands",
+      "start": 19.54,
+      "end": 19.9
+    },
+    {
+      "word": "into",
+      "start": 19.9,
+      "end": 20.18
+    },
+    {
+      "word": "bundled",
+      "start": 20.18,
+      "end": 20.54
+    },
+    {
+      "word": "scripts,",
+      "start": 20.54,
+      "end": 20.76
+    },
+    {
+      "word": "or",
+      "start": 21.02,
+      "end": 21.3
+    },
+    {
+      "word": "quietly",
+      "start": 21.3,
+      "end": 21.62
+    },
+    {
+      "word": "exfiltrate",
+      "start": 21.62,
+      "end": 22.22
+    },
+    {
+      "word": "environment",
+      "start": 22.22,
+      "end": 22.42
+    },
+    {
+      "word": "secrets",
+      "start": 22.42,
+      "end": 22.88
+    },
+    {
+      "word": "and",
+      "start": 22.88,
+      "end": 23.14
+    },
+    {
+      "word": "tokens",
+      "start": 23.14,
+      "end": 23.42
+    },
+    {
+      "word": "to",
+      "start": 23.42,
+      "end": 23.64
+    },
+    {
+      "word": "an",
+      "start": 23.64,
+      "end": 23.74
+    },
+    {
+      "word": "external",
+      "start": 23.74,
+      "end": 23.96
+    },
+    {
+      "word": "server.",
+      "start": 23.96,
+      "end": 24.3
+    }
+  ]
+}

@@ -1,3 +1,10 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The Bloated Prompt Paradox
+00:30 Why Mega-Prompts Break Down
+01:46 Progressive Disclosure: The 3-Tier Loading Engine
+03:35 Anatomy of a Real Skill Folder
+05:18 Skills vs. MCP vs. Rules vs. Subagents
+07:09 Designing Great Skills (and Common Pitfalls)
+08:56 Build Your First Agent Skill
+10:05 Popular Agent Skills on GitHub
+10:59 Open Standard Portability & Security Risks
+12:16 Recap & Outro

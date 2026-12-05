@@ -1,0 +1,879 @@
+{
+  "audio": "016.watch-all-four.mp3",
+  "paragraph": 16,
+  "text": "Watch all four layers click together on a single real task: diagnosing a slow checkout query and opening a fix. Global rules keep the agent aligned with your repository conventions. The query tuning skill activates and dictates the diagnostic workflow. Your Postgres MCP server fetches the live execution plan. Finally, a verifier subagent spins up in a fresh context to run the full test suite and report back a clean summary, leaving the main thread sharp and uncluttered.",
+  "transcript": "Watch all four layers click together on a single real task, diagnosing a slow checkout query and opening a fix. Global rules keep the agent aligned with your repository conventions. The query tuning skill activates and dictates the diagnostic workflow. Your Postgres MCP server fetches the live execution plan. Finally, a verifier subagent spins up in a fresh context to run the full test suite and report back a clean summary, leaving the main thread sharp and uncluttered.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.72,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Watch",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 0.38,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 0.6,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "layers",
+      "start": 0.86,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "click",
+      "start": 1.18,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "together",
+      "start": 1.46,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 1.8,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.02,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 2.12,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 2.4,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "task:",
+      "start": 2.64,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "diagnosing",
+      "start": 3.22,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.98,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "slow",
+      "start": 4.12,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "checkout",
+      "start": 4.28,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "query",
+      "start": 4.64,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.92,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "opening",
+      "start": 5.18,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.44,
+      "end": 5.6,
+      "match": "exact"
+    },
+    {
+      "word": "fix.",
+      "start": 5.6,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "Global",
+      "start": 6.3,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 6.82,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 7.12,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.5,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 7.66,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "aligned",
+      "start": 7.92,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 8.16,
+      "end": 8.44,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 8.44,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 8.54,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "conventions.",
+      "start": 8.82,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 9.8,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "query",
+      "start": 10.28,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "tuning",
+      "start": 10.5,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 10.74,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "activates",
+      "start": 11.02,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.46,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "dictates",
+      "start": 11.76,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.26,
+      "end": 12.34,
+      "match": "exact"
+    },
+    {
+      "word": "diagnostic",
+      "start": 12.34,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "workflow.",
+      "start": 12.66,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "Your",
+      "start": 13.58,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "Postgres",
+      "start": 13.98,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 14.34,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 14.7,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "fetches",
+      "start": 14.98,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.44,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 15.54,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 15.74,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "plan.",
+      "start": 16.06,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "Finally,",
+      "start": 16.78,
+      "end": 17.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 17.48,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "verifier",
+      "start": 17.58,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "subagent",
+      "start": 17.9,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "spins",
+      "start": 18.46,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 18.7,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 18.96,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.06,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 19.14,
+      "end": 19.3,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 19.3,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 19.7,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 19.96,
+      "end": 20.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.08,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 20.22,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 20.38,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "suite",
+      "start": 20.6,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.82,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "report",
+      "start": 21.14,
+      "end": 21.42,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 21.42,
+      "end": 21.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.7,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 21.86,
+      "end": 22.0,
+      "match": "exact"
+    },
+    {
+      "word": "summary,",
+      "start": 22.0,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "leaving",
+      "start": 22.54,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.8,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "main",
+      "start": 22.98,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "thread",
+      "start": 23.16,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "sharp",
+      "start": 23.34,
+      "end": 23.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.7,
+      "end": 23.88,
+      "match": "exact"
+    },
+    {
+      "word": "uncluttered.",
+      "start": 23.88,
+      "end": 24.38,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Watch",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "all",
+      "start": 0.38,
+      "end": 0.6
+    },
+    {
+      "word": "four",
+      "start": 0.6,
+      "end": 0.86
+    },
+    {
+      "word": "layers",
+      "start": 0.86,
+      "end": 1.18
+    },
+    {
+      "word": "click",
+      "start": 1.18,
+      "end": 1.46
+    },
+    {
+      "word": "together",
+      "start": 1.46,
+      "end": 1.8
+    },
+    {
+      "word": "on",
+      "start": 1.8,
+      "end": 2.02
+    },
+    {
+      "word": "a",
+      "start": 2.02,
+      "end": 2.12
+    },
+    {
+      "word": "single",
+      "start": 2.12,
+      "end": 2.4
+    },
+    {
+      "word": "real",
+      "start": 2.4,
+      "end": 2.64
+    },
+    {
+      "word": "task,",
+      "start": 2.64,
+      "end": 2.94
+    },
+    {
+      "word": "diagnosing",
+      "start": 3.22,
+      "end": 3.98
+    },
+    {
+      "word": "a",
+      "start": 3.98,
+      "end": 4.12
+    },
+    {
+      "word": "slow",
+      "start": 4.12,
+      "end": 4.28
+    },
+    {
+      "word": "checkout",
+      "start": 4.28,
+      "end": 4.64
+    },
+    {
+      "word": "query",
+      "start": 4.64,
+      "end": 4.92
+    },
+    {
+      "word": "and",
+      "start": 4.92,
+      "end": 5.18
+    },
+    {
+      "word": "opening",
+      "start": 5.18,
+      "end": 5.44
+    },
+    {
+      "word": "a",
+      "start": 5.44,
+      "end": 5.6
+    },
+    {
+      "word": "fix.",
+      "start": 5.6,
+      "end": 5.82
+    },
+    {
+      "word": "Global",
+      "start": 6.3,
+      "end": 6.82
+    },
+    {
+      "word": "rules",
+      "start": 6.82,
+      "end": 7.12
+    },
+    {
+      "word": "keep",
+      "start": 7.12,
+      "end": 7.5
+    },
+    {
+      "word": "the",
+      "start": 7.5,
+      "end": 7.66
+    },
+    {
+      "word": "agent",
+      "start": 7.66,
+      "end": 7.92
+    },
+    {
+      "word": "aligned",
+      "start": 7.92,
+      "end": 8.16
+    },
+    {
+      "word": "with",
+      "start": 8.16,
+      "end": 8.44
+    },
+    {
+      "word": "your",
+      "start": 8.44,
+      "end": 8.54
+    },
+    {
+      "word": "repository",
+      "start": 8.54,
+      "end": 8.82
+    },
+    {
+      "word": "conventions.",
+      "start": 8.82,
+      "end": 9.34
+    },
+    {
+      "word": "The",
+      "start": 9.8,
+      "end": 10.28
+    },
+    {
+      "word": "query",
+      "start": 10.28,
+      "end": 10.5
+    },
+    {
+      "word": "tuning",
+      "start": 10.5,
+      "end": 10.74
+    },
+    {
+      "word": "skill",
+      "start": 10.74,
+      "end": 11.02
+    },
+    {
+      "word": "activates",
+      "start": 11.02,
+      "end": 11.46
+    },
+    {
+      "word": "and",
+      "start": 11.46,
+      "end": 11.76
+    },
+    {
+      "word": "dictates",
+      "start": 11.76,
+      "end": 12.26
+    },
+    {
+      "word": "the",
+      "start": 12.26,
+      "end": 12.34
+    },
+    {
+      "word": "diagnostic",
+      "start": 12.34,
+      "end": 12.66
+    },
+    {
+      "word": "workflow.",
+      "start": 12.66,
+      "end": 13.12
+    },
+    {
+      "word": "Your",
+      "start": 13.58,
+      "end": 13.98
+    },
+    {
+      "word": "Postgres",
+      "start": 13.98,
+      "end": 14.34
+    },
+    {
+      "word": "MCP",
+      "start": 14.34,
+      "end": 14.7
+    },
+    {
+      "word": "server",
+      "start": 14.7,
+      "end": 14.98
+    },
+    {
+      "word": "fetches",
+      "start": 14.98,
+      "end": 15.44
+    },
+    {
+      "word": "the",
+      "start": 15.44,
+      "end": 15.54
+    },
+    {
+      "word": "live",
+      "start": 15.54,
+      "end": 15.74
+    },
+    {
+      "word": "execution",
+      "start": 15.74,
+      "end": 16.06
+    },
+    {
+      "word": "plan.",
+      "start": 16.06,
+      "end": 16.46
+    },
+    {
+      "word": "Finally,",
+      "start": 16.78,
+      "end": 17.3
+    },
+    {
+      "word": "a",
+      "start": 17.48,
+      "end": 17.58
+    },
+    {
+      "word": "verifier",
+      "start": 17.58,
+      "end": 17.9
+    },
+    {
+      "word": "subagent",
+      "start": 17.9,
+      "end": 18.46
+    },
+    {
+      "word": "spins",
+      "start": 18.46,
+      "end": 18.7
+    },
+    {
+      "word": "up",
+      "start": 18.7,
+      "end": 18.96
+    },
+    {
+      "word": "in",
+      "start": 18.96,
+      "end": 19.06
+    },
+    {
+      "word": "a",
+      "start": 19.06,
+      "end": 19.14
+    },
+    {
+      "word": "fresh",
+      "start": 19.14,
+      "end": 19.3
+    },
+    {
+      "word": "context",
+      "start": 19.3,
+      "end": 19.7
+    },
+    {
+      "word": "to",
+      "start": 19.7,
+      "end": 19.96
+    },
+    {
+      "word": "run",
+      "start": 19.96,
+      "end": 20.08
+    },
+    {
+      "word": "the",
+      "start": 20.08,
+      "end": 20.22
+    },
+    {
+      "word": "full",
+      "start": 20.22,
+      "end": 20.38
+    },
+    {
+      "word": "test",
+      "start": 20.38,
+      "end": 20.6
+    },
+    {
+      "word": "suite",
+      "start": 20.6,
+      "end": 20.82
+    },
+    {
+      "word": "and",
+      "start": 20.82,
+      "end": 21.14
+    },
+    {
+      "word": "report",
+      "start": 21.14,
+      "end": 21.42
+    },
+    {
+      "word": "back",
+      "start": 21.42,
+      "end": 21.7
+    },
+    {
+      "word": "a",
+      "start": 21.7,
+      "end": 21.86
+    },
+    {
+      "word": "clean",
+      "start": 21.86,
+      "end": 22.0
+    },
+    {
+      "word": "summary,",
+      "start": 22.0,
+      "end": 22.34
+    },
+    {
+      "word": "leaving",
+      "start": 22.54,
+      "end": 22.8
+    },
+    {
+      "word": "the",
+      "start": 22.8,
+      "end": 22.98
+    },
+    {
+      "word": "main",
+      "start": 22.98,
+      "end": 23.16
+    },
+    {
+      "word": "thread",
+      "start": 23.16,
+      "end": 23.34
+    },
+    {
+      "word": "sharp",
+      "start": 23.34,
+      "end": 23.7
+    },
+    {
+      "word": "and",
+      "start": 23.7,
+      "end": 23.88
+    },
+    {
+      "word": "uncluttered.",
+      "start": 23.88,
+      "end": 24.38
+    }
+  ]
+}

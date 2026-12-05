@@ -1,0 +1,791 @@
+{
+  "audio": "018.great-skill-authors.mp3",
+  "paragraph": 18,
+  "text": "Great skill authors match instruction strictness to task fragility, a principle called calibrating degrees of freedom. For open ended tasks like architecture reviews, give the agent high freedom with clear heuristics and quality goals. For repeatable scaffolding like building API endpoints, use medium freedom with parameterized templates. For fragile, high stakes operations like database migrations or strict PDF form filling, lock down low freedom with exact commands and zero improvisation.",
+  "transcript": "Great skill authors match instruction strictness to task fragility, a principle called calibrating degrees of freedom. For open-ended tasks like architecture reviews, give the agent high freedom with clear heuristics and quality goals. For repeatable scaffolding, like building API endpoints, use medium freedom with parameterized templates. For fragile high-stakes operations like database migrations or strict PDF form filling, lock down low freedom with exact commands and zero improvisation.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 25.4,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Great",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 0.36,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "authors",
+      "start": 0.54,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "match",
+      "start": 0.9,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "instruction",
+      "start": 1.16,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "strictness",
+      "start": 1.6,
+      "end": 2.2,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.2,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 2.38,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "fragility,",
+      "start": 2.62,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.24,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "principle",
+      "start": 3.62,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 3.88,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "calibrating",
+      "start": 4.16,
+      "end": 4.72,
+      "match": "exact"
+    },
+    {
+      "word": "degrees",
+      "start": 4.72,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 4.9,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "freedom.",
+      "start": 5.18,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "For",
+      "start": 5.74,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 6.3,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "ended",
+      "start": 6.56,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "tasks",
+      "start": 6.76,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 7.06,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 7.32,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "reviews,",
+      "start": 7.66,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 8.34,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.8,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.9,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 9.12,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "freedom",
+      "start": 9.32,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 9.66,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 9.86,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "heuristics",
+      "start": 10.08,
+      "end": 10.56,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.56,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 10.8,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "goals.",
+      "start": 11.04,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "For",
+      "start": 11.74,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "repeatable",
+      "start": 12.3,
+      "end": 12.74,
+      "match": "exact"
+    },
+    {
+      "word": "scaffolding",
+      "start": 12.74,
+      "end": 13.32,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 13.34,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "building",
+      "start": 13.48,
+      "end": 13.74,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 13.74,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "endpoints,",
+      "start": 14.0,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 14.82,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "medium",
+      "start": 15.36,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "freedom",
+      "start": 15.68,
+      "end": 15.98,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 15.98,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "parameterized",
+      "start": 16.26,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "templates.",
+      "start": 16.76,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "For",
+      "start": 17.36,
+      "end": 17.8,
+      "match": "exact"
+    },
+    {
+      "word": "fragile,",
+      "start": 17.8,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 18.14,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "stakes",
+      "start": 18.34,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "operations",
+      "start": 18.62,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 18.88,
+      "end": 19.3,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 19.3,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "migrations",
+      "start": 19.6,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 20.24,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 20.38,
+      "end": 20.58,
+      "match": "exact"
+    },
+    {
+      "word": "PDF",
+      "start": 20.58,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "form",
+      "start": 20.94,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "filling,",
+      "start": 21.26,
+      "end": 21.52,
+      "match": "exact"
+    },
+    {
+      "word": "lock",
+      "start": 21.8,
+      "end": 22.22,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 22.22,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "low",
+      "start": 22.42,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "freedom",
+      "start": 22.66,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 23.02,
+      "end": 23.22,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 23.22,
+      "end": 23.44,
+      "match": "exact"
+    },
+    {
+      "word": "commands",
+      "start": 23.44,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.12,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 24.12,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "improvisation.",
+      "start": 24.32,
+      "end": 25.14,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Great",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "skill",
+      "start": 0.36,
+      "end": 0.54
+    },
+    {
+      "word": "authors",
+      "start": 0.54,
+      "end": 0.9
+    },
+    {
+      "word": "match",
+      "start": 0.9,
+      "end": 1.16
+    },
+    {
+      "word": "instruction",
+      "start": 1.16,
+      "end": 1.6
+    },
+    {
+      "word": "strictness",
+      "start": 1.6,
+      "end": 2.2
+    },
+    {
+      "word": "to",
+      "start": 2.2,
+      "end": 2.38
+    },
+    {
+      "word": "task",
+      "start": 2.38,
+      "end": 2.62
+    },
+    {
+      "word": "fragility,",
+      "start": 2.62,
+      "end": 3.1
+    },
+    {
+      "word": "a",
+      "start": 3.24,
+      "end": 3.62
+    },
+    {
+      "word": "principle",
+      "start": 3.62,
+      "end": 3.88
+    },
+    {
+      "word": "called",
+      "start": 3.88,
+      "end": 4.16
+    },
+    {
+      "word": "calibrating",
+      "start": 4.16,
+      "end": 4.72
+    },
+    {
+      "word": "degrees",
+      "start": 4.72,
+      "end": 4.9
+    },
+    {
+      "word": "of",
+      "start": 4.9,
+      "end": 5.18
+    },
+    {
+      "word": "freedom.",
+      "start": 5.18,
+      "end": 5.4
+    },
+    {
+      "word": "For",
+      "start": 5.74,
+      "end": 6.3
+    },
+    {
+      "word": "open",
+      "start": 6.3,
+      "end": 6.56
+    },
+    {
+      "word": "-ended",
+      "start": 6.56,
+      "end": 6.76
+    },
+    {
+      "word": "tasks",
+      "start": 6.76,
+      "end": 7.06
+    },
+    {
+      "word": "like",
+      "start": 7.06,
+      "end": 7.32
+    },
+    {
+      "word": "architecture",
+      "start": 7.32,
+      "end": 7.66
+    },
+    {
+      "word": "reviews,",
+      "start": 7.66,
+      "end": 8.02
+    },
+    {
+      "word": "give",
+      "start": 8.34,
+      "end": 8.8
+    },
+    {
+      "word": "the",
+      "start": 8.8,
+      "end": 8.9
+    },
+    {
+      "word": "agent",
+      "start": 8.9,
+      "end": 9.12
+    },
+    {
+      "word": "high",
+      "start": 9.12,
+      "end": 9.32
+    },
+    {
+      "word": "freedom",
+      "start": 9.32,
+      "end": 9.66
+    },
+    {
+      "word": "with",
+      "start": 9.66,
+      "end": 9.86
+    },
+    {
+      "word": "clear",
+      "start": 9.86,
+      "end": 10.08
+    },
+    {
+      "word": "heuristics",
+      "start": 10.08,
+      "end": 10.56
+    },
+    {
+      "word": "and",
+      "start": 10.56,
+      "end": 10.8
+    },
+    {
+      "word": "quality",
+      "start": 10.8,
+      "end": 11.04
+    },
+    {
+      "word": "goals.",
+      "start": 11.04,
+      "end": 11.36
+    },
+    {
+      "word": "For",
+      "start": 11.74,
+      "end": 12.3
+    },
+    {
+      "word": "repeatable",
+      "start": 12.3,
+      "end": 12.74
+    },
+    {
+      "word": "scaffolding,",
+      "start": 12.74,
+      "end": 13.32
+    },
+    {
+      "word": "like",
+      "start": 13.34,
+      "end": 13.48
+    },
+    {
+      "word": "building",
+      "start": 13.48,
+      "end": 13.74
+    },
+    {
+      "word": "API",
+      "start": 13.74,
+      "end": 14.0
+    },
+    {
+      "word": "endpoints,",
+      "start": 14.0,
+      "end": 14.62
+    },
+    {
+      "word": "use",
+      "start": 14.82,
+      "end": 15.36
+    },
+    {
+      "word": "medium",
+      "start": 15.36,
+      "end": 15.68
+    },
+    {
+      "word": "freedom",
+      "start": 15.68,
+      "end": 15.98
+    },
+    {
+      "word": "with",
+      "start": 15.98,
+      "end": 16.26
+    },
+    {
+      "word": "parameterized",
+      "start": 16.26,
+      "end": 16.76
+    },
+    {
+      "word": "templates.",
+      "start": 16.76,
+      "end": 17.08
+    },
+    {
+      "word": "For",
+      "start": 17.36,
+      "end": 17.8
+    },
+    {
+      "word": "fragile",
+      "start": 17.8,
+      "end": 18.14
+    },
+    {
+      "word": "high",
+      "start": 18.14,
+      "end": 18.34
+    },
+    {
+      "word": "-stakes",
+      "start": 18.34,
+      "end": 18.62
+    },
+    {
+      "word": "operations",
+      "start": 18.62,
+      "end": 18.88
+    },
+    {
+      "word": "like",
+      "start": 18.88,
+      "end": 19.3
+    },
+    {
+      "word": "database",
+      "start": 19.3,
+      "end": 19.6
+    },
+    {
+      "word": "migrations",
+      "start": 19.6,
+      "end": 20.24
+    },
+    {
+      "word": "or",
+      "start": 20.24,
+      "end": 20.38
+    },
+    {
+      "word": "strict",
+      "start": 20.38,
+      "end": 20.58
+    },
+    {
+      "word": "PDF",
+      "start": 20.58,
+      "end": 20.94
+    },
+    {
+      "word": "form",
+      "start": 20.94,
+      "end": 21.26
+    },
+    {
+      "word": "filling,",
+      "start": 21.26,
+      "end": 21.52
+    },
+    {
+      "word": "lock",
+      "start": 21.8,
+      "end": 22.22
+    },
+    {
+      "word": "down",
+      "start": 22.22,
+      "end": 22.42
+    },
+    {
+      "word": "low",
+      "start": 22.42,
+      "end": 22.66
+    },
+    {
+      "word": "freedom",
+      "start": 22.66,
+      "end": 23.02
+    },
+    {
+      "word": "with",
+      "start": 23.02,
+      "end": 23.22
+    },
+    {
+      "word": "exact",
+      "start": 23.22,
+      "end": 23.44
+    },
+    {
+      "word": "commands",
+      "start": 23.44,
+      "end": 23.8
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.12
+    },
+    {
+      "word": "zero",
+      "start": 24.12,
+      "end": 24.32
+    },
+    {
+      "word": "improvisation.",
+      "start": 24.32,
+      "end": 25.14
+    }
+  ]
+}

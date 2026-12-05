@@ -1,5 +1,75 @@
 {
   "schemaVersion": 1,
-  "stills": [],
-  "shorts": []
+  "stills": [
+    {
+      "id": "SocialStill01ProgressiveDisclosure",
+      "slug": "social-01-progressive-disclosure",
+      "chapterId": "03-progressive-disclosure",
+      "paragraph": 6,
+      "progressInClip": 0.9,
+      "caption": "30 installed Agent Skills via Tier 1 progressive disclosure cut startup context from 40,000 tokens to 2,400 (-94%)."
+    },
+    {
+      "id": "SocialStill02SkillAnatomy",
+      "slug": "social-02-skill-anatomy",
+      "chapterId": "04-anatomy",
+      "paragraph": 9,
+      "progressInClip": 0.9,
+      "caption": "An Agent Skill is just a plain Git-versioned directory: required SKILL.md plus optional scripts/, references/, and assets/."
+    },
+    {
+      "id": "SocialStill03EcosystemMap",
+      "slug": "social-03-ecosystem-map",
+      "chapterId": "05-ecosystem-map",
+      "paragraph": 13,
+      "progressInClip": 0.9,
+      "caption": "The 4-primitive AI agent stack mapped by loading scope and capability: Always-On Rules, MCP Servers, Agent Skills, and Subagents."
+    },
+    {
+      "id": "SocialStill04McpVsSkills",
+      "slug": "social-04-mcp-vs-skills",
+      "chapterId": "05-ecosystem-map",
+      "paragraph": 14,
+      "progressInClip": 0.9,
+      "caption": "MCP gives your AI agent hands (authenticated tools & data). Agent Skills give it the playbook (safe workflows & guardrails)."
+    }
+  ],
+  "shorts": [
+    {
+      "id": "Short01StartupTokenMath",
+      "slug": "social-short-01-startup-token-math",
+      "chapterId": "03-progressive-disclosure",
+      "paragraphs": [
+        6
+      ],
+      "eyebrow": "PROGRESSIVE DISCLOSURE",
+      "hookLine1": "Cut AI Agent Startup",
+      "hookLine2": "Tokens by 94%",
+      "tone": "cyan"
+    },
+    {
+      "id": "Short02McpVsSkills",
+      "slug": "social-short-02-mcp-vs-skills",
+      "chapterId": "05-ecosystem-map",
+      "paragraphs": [
+        14
+      ],
+      "eyebrow": "AI AGENT STACK",
+      "hookLine1": "MCP vs. Agent Skills",
+      "hookLine2": "Hands vs. Playbook",
+      "tone": "amber"
+    },
+    {
+      "id": "Short03ZeroContextScripts",
+      "slug": "social-short-03-zero-context-scripts",
+      "chapterId": "03-progressive-disclosure",
+      "paragraphs": [
+        8
+      ],
+      "eyebrow": "TIER 3 EXECUTION",
+      "hookLine1": "Run 400-Line Scripts",
+      "hookLine2": "at Zero Token Cost",
+      "tone": "emerald"
+    }
+  ]
 }

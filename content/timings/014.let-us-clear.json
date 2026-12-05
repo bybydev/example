@@ -1,0 +1,976 @@
+{
+  "audio": "014.let-us-clear.mp3",
+  "paragraph": 14,
+  "text": "Let us clear up the most frequent confusion first: MCP versus Agent Skills. Model Context Protocol gives your agent hands. It is a live client server standard that exposes authenticated tools and data sources like Postgres, GitHub, or Slack. A Skill supplies the playbook for how your team uses those tools safely. Connecting a Postgres MCP server lets the model execute queries. Layering a database migration skill on top enforces lock timeouts, tests a staging preview, and writes a clear rollback plan before modifying live tables.",
+  "transcript": "Let us clear up the most frequent confusion first, MCP versus agent skills. Model context protocol gives your agent hands. It is a live client server standard that exposes authenticated tools and data sources like Postgres, GitHub, or Slack. A skill supplies the playbook for how your team uses those tools safely. Connecting a Postgres MCP server lets the model execute queries. Layering a database migration skill on top enforces locked timeouts, tests a staging preview, and writes a clear rollback plan before modifying live tables.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 30.0,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 70,
+      "word": "lock",
+      "match": "approx",
+      "heard": "locked",
+      "start": 24.74
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Let",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 0.28,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 0.42,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 0.62,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.76,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 0.88,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "frequent",
+      "start": 1.0,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "confusion",
+      "start": 1.34,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "first:",
+      "start": 1.7,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 2.42,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "versus",
+      "start": 3.18,
+      "end": 3.58,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 3.58,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "Skills.",
+      "start": 3.94,
+      "end": 4.22,
+      "match": "exact"
+    },
+    {
+      "word": "Model",
+      "start": 5.0,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "Context",
+      "start": 5.56,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "Protocol",
+      "start": 5.98,
+      "end": 6.34,
+      "match": "exact"
+    },
+    {
+      "word": "gives",
+      "start": 6.34,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.88,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 7.04,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "hands.",
+      "start": 7.3,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 7.9,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 8.42,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.54,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 8.62,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 8.92,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 9.16,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 9.48,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 9.9,
+      "end": 10.18,
+      "match": "exact"
+    },
+    {
+      "word": "exposes",
+      "start": 10.18,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "authenticated",
+      "start": 10.58,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 11.1,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.46,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 11.72,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "sources",
+      "start": 11.9,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 12.2,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "Postgres,",
+      "start": 12.56,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "GitHub,",
+      "start": 13.2,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.76,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "Slack.",
+      "start": 13.96,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 14.58,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "Skill",
+      "start": 15.0,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "supplies",
+      "start": 15.26,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.5,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "playbook",
+      "start": 15.7,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 16.06,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 16.22,
+      "end": 16.32,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 16.32,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 16.5,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "uses",
+      "start": 16.72,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 17.0,
+      "end": 17.2,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 17.2,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "safely.",
+      "start": 17.42,
+      "end": 17.78,
+      "match": "exact"
+    },
+    {
+      "word": "Connecting",
+      "start": 18.42,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.98,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "Postgres",
+      "start": 19.04,
+      "end": 19.42,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 19.42,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 19.82,
+      "end": 20.18,
+      "match": "exact"
+    },
+    {
+      "word": "lets",
+      "start": 20.18,
+      "end": 20.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.76,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 20.86,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "execute",
+      "start": 21.06,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "queries.",
+      "start": 21.38,
+      "end": 21.84,
+      "match": "exact"
+    },
+    {
+      "word": "Layering",
+      "start": 22.18,
+      "end": 22.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 22.7,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 22.8,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "migration",
+      "start": 23.08,
+      "end": 23.36,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 23.36,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 23.8,
+      "end": 24.0,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 24.0,
+      "end": 24.22,
+      "match": "exact"
+    },
+    {
+      "word": "enforces",
+      "start": 24.22,
+      "end": 24.74,
+      "match": "exact"
+    },
+    {
+      "word": "lock",
+      "start": 24.74,
+      "end": 24.98,
+      "match": "approx",
+      "heard": "locked"
+    },
+    {
+      "word": "timeouts,",
+      "start": 24.98,
+      "end": 25.46,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 25.64,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 26.04,
+      "end": 26.2,
+      "match": "exact"
+    },
+    {
+      "word": "staging",
+      "start": 26.2,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "preview,",
+      "start": 26.46,
+      "end": 26.72,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.94,
+      "end": 27.08,
+      "match": "exact"
+    },
+    {
+      "word": "writes",
+      "start": 27.08,
+      "end": 27.26,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 27.26,
+      "end": 27.38,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 27.38,
+      "end": 27.56,
+      "match": "exact"
+    },
+    {
+      "word": "rollback",
+      "start": 27.56,
+      "end": 27.92,
+      "match": "exact"
+    },
+    {
+      "word": "plan",
+      "start": 27.92,
+      "end": 28.16,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 28.16,
+      "end": 28.44,
+      "match": "exact"
+    },
+    {
+      "word": "modifying",
+      "start": 28.44,
+      "end": 28.88,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 28.88,
+      "end": 29.12,
+      "match": "exact"
+    },
+    {
+      "word": "tables.",
+      "start": 29.12,
+      "end": 29.52,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Let",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "us",
+      "start": 0.28,
+      "end": 0.42
+    },
+    {
+      "word": "clear",
+      "start": 0.42,
+      "end": 0.62
+    },
+    {
+      "word": "up",
+      "start": 0.62,
+      "end": 0.76
+    },
+    {
+      "word": "the",
+      "start": 0.76,
+      "end": 0.88
+    },
+    {
+      "word": "most",
+      "start": 0.88,
+      "end": 1.0
+    },
+    {
+      "word": "frequent",
+      "start": 1.0,
+      "end": 1.34
+    },
+    {
+      "word": "confusion",
+      "start": 1.34,
+      "end": 1.7
+    },
+    {
+      "word": "first,",
+      "start": 1.7,
+      "end": 2.14
+    },
+    {
+      "word": "MCP",
+      "start": 2.42,
+      "end": 3.18
+    },
+    {
+      "word": "versus",
+      "start": 3.18,
+      "end": 3.58
+    },
+    {
+      "word": "agent",
+      "start": 3.58,
+      "end": 3.94
+    },
+    {
+      "word": "skills.",
+      "start": 3.94,
+      "end": 4.22
+    },
+    {
+      "word": "Model",
+      "start": 5.0,
+      "end": 5.56
+    },
+    {
+      "word": "context",
+      "start": 5.56,
+      "end": 5.98
+    },
+    {
+      "word": "protocol",
+      "start": 5.98,
+      "end": 6.34
+    },
+    {
+      "word": "gives",
+      "start": 6.34,
+      "end": 6.88
+    },
+    {
+      "word": "your",
+      "start": 6.88,
+      "end": 7.04
+    },
+    {
+      "word": "agent",
+      "start": 7.04,
+      "end": 7.3
+    },
+    {
+      "word": "hands.",
+      "start": 7.3,
+      "end": 7.58
+    },
+    {
+      "word": "It",
+      "start": 7.9,
+      "end": 8.42
+    },
+    {
+      "word": "is",
+      "start": 8.42,
+      "end": 8.54
+    },
+    {
+      "word": "a",
+      "start": 8.54,
+      "end": 8.62
+    },
+    {
+      "word": "live",
+      "start": 8.62,
+      "end": 8.92
+    },
+    {
+      "word": "client",
+      "start": 8.92,
+      "end": 9.16
+    },
+    {
+      "word": "server",
+      "start": 9.16,
+      "end": 9.48
+    },
+    {
+      "word": "standard",
+      "start": 9.48,
+      "end": 9.9
+    },
+    {
+      "word": "that",
+      "start": 9.9,
+      "end": 10.18
+    },
+    {
+      "word": "exposes",
+      "start": 10.18,
+      "end": 10.58
+    },
+    {
+      "word": "authenticated",
+      "start": 10.58,
+      "end": 11.1
+    },
+    {
+      "word": "tools",
+      "start": 11.1,
+      "end": 11.46
+    },
+    {
+      "word": "and",
+      "start": 11.46,
+      "end": 11.72
+    },
+    {
+      "word": "data",
+      "start": 11.72,
+      "end": 11.9
+    },
+    {
+      "word": "sources",
+      "start": 11.9,
+      "end": 12.2
+    },
+    {
+      "word": "like",
+      "start": 12.2,
+      "end": 12.56
+    },
+    {
+      "word": "Postgres,",
+      "start": 12.56,
+      "end": 12.98
+    },
+    {
+      "word": "GitHub,",
+      "start": 13.2,
+      "end": 13.64
+    },
+    {
+      "word": "or",
+      "start": 13.76,
+      "end": 13.96
+    },
+    {
+      "word": "Slack.",
+      "start": 13.96,
+      "end": 14.18
+    },
+    {
+      "word": "A",
+      "start": 14.58,
+      "end": 15.0
+    },
+    {
+      "word": "skill",
+      "start": 15.0,
+      "end": 15.26
+    },
+    {
+      "word": "supplies",
+      "start": 15.26,
+      "end": 15.5
+    },
+    {
+      "word": "the",
+      "start": 15.5,
+      "end": 15.7
+    },
+    {
+      "word": "playbook",
+      "start": 15.7,
+      "end": 16.06
+    },
+    {
+      "word": "for",
+      "start": 16.06,
+      "end": 16.22
+    },
+    {
+      "word": "how",
+      "start": 16.22,
+      "end": 16.32
+    },
+    {
+      "word": "your",
+      "start": 16.32,
+      "end": 16.5
+    },
+    {
+      "word": "team",
+      "start": 16.5,
+      "end": 16.72
+    },
+    {
+      "word": "uses",
+      "start": 16.72,
+      "end": 17.0
+    },
+    {
+      "word": "those",
+      "start": 17.0,
+      "end": 17.2
+    },
+    {
+      "word": "tools",
+      "start": 17.2,
+      "end": 17.42
+    },
+    {
+      "word": "safely.",
+      "start": 17.42,
+      "end": 17.78
+    },
+    {
+      "word": "Connecting",
+      "start": 18.42,
+      "end": 18.98
+    },
+    {
+      "word": "a",
+      "start": 18.98,
+      "end": 19.04
+    },
+    {
+      "word": "Postgres",
+      "start": 19.04,
+      "end": 19.42
+    },
+    {
+      "word": "MCP",
+      "start": 19.42,
+      "end": 19.82
+    },
+    {
+      "word": "server",
+      "start": 19.82,
+      "end": 20.18
+    },
+    {
+      "word": "lets",
+      "start": 20.18,
+      "end": 20.76
+    },
+    {
+      "word": "the",
+      "start": 20.76,
+      "end": 20.86
+    },
+    {
+      "word": "model",
+      "start": 20.86,
+      "end": 21.06
+    },
+    {
+      "word": "execute",
+      "start": 21.06,
+      "end": 21.38
+    },
+    {
+      "word": "queries.",
+      "start": 21.38,
+      "end": 21.84
+    },
+    {
+      "word": "Layering",
+      "start": 22.18,
+      "end": 22.7
+    },
+    {
+      "word": "a",
+      "start": 22.7,
+      "end": 22.8
+    },
+    {
+      "word": "database",
+      "start": 22.8,
+      "end": 23.08
+    },
+    {
+      "word": "migration",
+      "start": 23.08,
+      "end": 23.36
+    },
+    {
+      "word": "skill",
+      "start": 23.36,
+      "end": 23.8
+    },
+    {
+      "word": "on",
+      "start": 23.8,
+      "end": 24.0
+    },
+    {
+      "word": "top",
+      "start": 24.0,
+      "end": 24.22
+    },
+    {
+      "word": "enforces",
+      "start": 24.22,
+      "end": 24.74
+    },
+    {
+      "word": "locked",
+      "start": 24.74,
+      "end": 24.98
+    },
+    {
+      "word": "timeouts,",
+      "start": 24.98,
+      "end": 25.46
+    },
+    {
+      "word": "tests",
+      "start": 25.64,
+      "end": 26.04
+    },
+    {
+      "word": "a",
+      "start": 26.04,
+      "end": 26.2
+    },
+    {
+      "word": "staging",
+      "start": 26.2,
+      "end": 26.46
+    },
+    {
+      "word": "preview,",
+      "start": 26.46,
+      "end": 26.72
+    },
+    {
+      "word": "and",
+      "start": 26.94,
+      "end": 27.08
+    },
+    {
+      "word": "writes",
+      "start": 27.08,
+      "end": 27.26
+    },
+    {
+      "word": "a",
+      "start": 27.26,
+      "end": 27.38
+    },
+    {
+      "word": "clear",
+      "start": 27.38,
+      "end": 27.56
+    },
+    {
+      "word": "rollback",
+      "start": 27.56,
+      "end": 27.92
+    },
+    {
+      "word": "plan",
+      "start": 27.92,
+      "end": 28.16
+    },
+    {
+      "word": "before",
+      "start": 28.16,
+      "end": 28.44
+    },
+    {
+      "word": "modifying",
+      "start": 28.44,
+      "end": 28.88
+    },
+    {
+      "word": "live",
+      "start": 28.88,
+      "end": 29.12
+    },
+    {
+      "word": "tables.",
+      "start": 29.12,
+      "end": 29.52
+    }
+  ]
+}

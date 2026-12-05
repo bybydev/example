@@ -1,0 +1,906 @@
+{
+  "audio": "010.open-the-top.mp3",
+  "paragraph": 10,
+  "text": "Open the top of that markdown file and you will see a small YAML frontmatter header wrapped in triple dashes. Only two fields are strictly required: a lowercase identifier name and a concise description. You can also include optional fields like license, compatibility notes, or custom metadata. Treat that description field as the single most critical line in the entire folder, because it acts as the semantic router that determines whether your agent discovers and loads the skill at all.",
+  "transcript": "Open the top of that Markdown file and you will see a small YAML front matter header wrapped in triple dashes. Only two fields are strictly required, a lowercase identifier name and a concise description. You can also include optional fields like license, compatibility notes, or custom metadata. Treat that description field as the single most critical line in the entire folder, because it acts as the semantic router that determines whether your agent discovers and loads the skill at all.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.2,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Open",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.38,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 0.5,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.66,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 0.8,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "markdown",
+      "start": 0.9,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 1.22,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.44,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 1.8,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 1.9,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 2.0,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.18,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 2.38,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "YAML",
+      "start": 2.66,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "frontmatter",
+      "start": 3.14,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "header",
+      "start": 3.56,
+      "end": 3.8,
+      "match": "exact"
+    },
+    {
+      "word": "wrapped",
+      "start": 3.8,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 4.18,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "triple",
+      "start": 4.42,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "dashes.",
+      "start": 4.6,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "Only",
+      "start": 5.3,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 5.78,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "fields",
+      "start": 5.98,
+      "end": 6.34,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 6.34,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "strictly",
+      "start": 6.52,
+      "end": 6.74,
+      "match": "exact"
+    },
+    {
+      "word": "required:",
+      "start": 6.74,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.42,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "lowercase",
+      "start": 7.72,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "identifier",
+      "start": 8.08,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "name",
+      "start": 8.4,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.84,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.16,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "concise",
+      "start": 9.26,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "description.",
+      "start": 9.5,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 10.3,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 10.78,
+      "end": 10.9,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 10.9,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "include",
+      "start": 11.08,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "optional",
+      "start": 11.42,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "fields",
+      "start": 11.88,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 12.26,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "license,",
+      "start": 12.5,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "compatibility",
+      "start": 13.08,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "notes,",
+      "start": 13.46,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 14.08,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "custom",
+      "start": 14.28,
+      "end": 14.58,
+      "match": "exact"
+    },
+    {
+      "word": "metadata.",
+      "start": 14.58,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "Treat",
+      "start": 15.2,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.68,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "description",
+      "start": 15.92,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "field",
+      "start": 16.2,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 16.56,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.82,
+      "end": 16.96,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 16.96,
+      "end": 17.2,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 17.2,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "critical",
+      "start": 17.36,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 17.62,
+      "end": 17.96,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 17.96,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.12,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 18.18,
+      "end": 18.4,
+      "match": "exact"
+    },
+    {
+      "word": "folder,",
+      "start": 18.4,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 18.96,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 19.44,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "acts",
+      "start": 19.56,
+      "end": 19.8,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 19.8,
+      "end": 20.02,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.02,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "semantic",
+      "start": 20.1,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "router",
+      "start": 20.38,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 20.8,
+      "end": 21.16,
+      "match": "exact"
+    },
+    {
+      "word": "determines",
+      "start": 21.16,
+      "end": 21.46,
+      "match": "exact"
+    },
+    {
+      "word": "whether",
+      "start": 21.46,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 21.78,
+      "end": 21.94,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 21.94,
+      "end": 22.18,
+      "match": "exact"
+    },
+    {
+      "word": "discovers",
+      "start": 22.18,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.52,
+      "end": 22.84,
+      "match": "exact"
+    },
+    {
+      "word": "loads",
+      "start": 22.84,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.1,
+      "end": 23.28,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 23.28,
+      "end": 23.44,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 23.44,
+      "end": 23.56,
+      "match": "exact"
+    },
+    {
+      "word": "all.",
+      "start": 23.56,
+      "end": 23.76,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Open",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "the",
+      "start": 0.38,
+      "end": 0.5
+    },
+    {
+      "word": "top",
+      "start": 0.5,
+      "end": 0.66
+    },
+    {
+      "word": "of",
+      "start": 0.66,
+      "end": 0.8
+    },
+    {
+      "word": "that",
+      "start": 0.8,
+      "end": 0.9
+    },
+    {
+      "word": "Markdown",
+      "start": 0.9,
+      "end": 1.22
+    },
+    {
+      "word": "file",
+      "start": 1.22,
+      "end": 1.44
+    },
+    {
+      "word": "and",
+      "start": 1.44,
+      "end": 1.8
+    },
+    {
+      "word": "you",
+      "start": 1.8,
+      "end": 1.9
+    },
+    {
+      "word": "will",
+      "start": 1.9,
+      "end": 2.0
+    },
+    {
+      "word": "see",
+      "start": 2.0,
+      "end": 2.18
+    },
+    {
+      "word": "a",
+      "start": 2.18,
+      "end": 2.38
+    },
+    {
+      "word": "small",
+      "start": 2.38,
+      "end": 2.66
+    },
+    {
+      "word": "YAML",
+      "start": 2.66,
+      "end": 3.14
+    },
+    {
+      "word": "front",
+      "start": 3.14,
+      "end": 3.32
+    },
+    {
+      "word": "matter",
+      "start": 3.32,
+      "end": 3.56
+    },
+    {
+      "word": "header",
+      "start": 3.56,
+      "end": 3.8
+    },
+    {
+      "word": "wrapped",
+      "start": 3.8,
+      "end": 4.18
+    },
+    {
+      "word": "in",
+      "start": 4.18,
+      "end": 4.42
+    },
+    {
+      "word": "triple",
+      "start": 4.42,
+      "end": 4.6
+    },
+    {
+      "word": "dashes.",
+      "start": 4.6,
+      "end": 5.08
+    },
+    {
+      "word": "Only",
+      "start": 5.3,
+      "end": 5.78
+    },
+    {
+      "word": "two",
+      "start": 5.78,
+      "end": 5.98
+    },
+    {
+      "word": "fields",
+      "start": 5.98,
+      "end": 6.34
+    },
+    {
+      "word": "are",
+      "start": 6.34,
+      "end": 6.52
+    },
+    {
+      "word": "strictly",
+      "start": 6.52,
+      "end": 6.74
+    },
+    {
+      "word": "required,",
+      "start": 6.74,
+      "end": 7.16
+    },
+    {
+      "word": "a",
+      "start": 7.42,
+      "end": 7.72
+    },
+    {
+      "word": "lowercase",
+      "start": 7.72,
+      "end": 8.08
+    },
+    {
+      "word": "identifier",
+      "start": 8.08,
+      "end": 8.4
+    },
+    {
+      "word": "name",
+      "start": 8.4,
+      "end": 8.84
+    },
+    {
+      "word": "and",
+      "start": 8.84,
+      "end": 9.16
+    },
+    {
+      "word": "a",
+      "start": 9.16,
+      "end": 9.26
+    },
+    {
+      "word": "concise",
+      "start": 9.26,
+      "end": 9.5
+    },
+    {
+      "word": "description.",
+      "start": 9.5,
+      "end": 9.88
+    },
+    {
+      "word": "You",
+      "start": 10.3,
+      "end": 10.78
+    },
+    {
+      "word": "can",
+      "start": 10.78,
+      "end": 10.9
+    },
+    {
+      "word": "also",
+      "start": 10.9,
+      "end": 11.08
+    },
+    {
+      "word": "include",
+      "start": 11.08,
+      "end": 11.42
+    },
+    {
+      "word": "optional",
+      "start": 11.42,
+      "end": 11.88
+    },
+    {
+      "word": "fields",
+      "start": 11.88,
+      "end": 12.26
+    },
+    {
+      "word": "like",
+      "start": 12.26,
+      "end": 12.5
+    },
+    {
+      "word": "license,",
+      "start": 12.5,
+      "end": 12.86
+    },
+    {
+      "word": "compatibility",
+      "start": 13.08,
+      "end": 13.46
+    },
+    {
+      "word": "notes,",
+      "start": 13.46,
+      "end": 13.96
+    },
+    {
+      "word": "or",
+      "start": 14.08,
+      "end": 14.28
+    },
+    {
+      "word": "custom",
+      "start": 14.28,
+      "end": 14.58
+    },
+    {
+      "word": "metadata.",
+      "start": 14.58,
+      "end": 14.86
+    },
+    {
+      "word": "Treat",
+      "start": 15.2,
+      "end": 15.68
+    },
+    {
+      "word": "that",
+      "start": 15.68,
+      "end": 15.92
+    },
+    {
+      "word": "description",
+      "start": 15.92,
+      "end": 16.2
+    },
+    {
+      "word": "field",
+      "start": 16.2,
+      "end": 16.56
+    },
+    {
+      "word": "as",
+      "start": 16.56,
+      "end": 16.82
+    },
+    {
+      "word": "the",
+      "start": 16.82,
+      "end": 16.96
+    },
+    {
+      "word": "single",
+      "start": 16.96,
+      "end": 17.2
+    },
+    {
+      "word": "most",
+      "start": 17.2,
+      "end": 17.36
+    },
+    {
+      "word": "critical",
+      "start": 17.36,
+      "end": 17.62
+    },
+    {
+      "word": "line",
+      "start": 17.62,
+      "end": 17.96
+    },
+    {
+      "word": "in",
+      "start": 17.96,
+      "end": 18.12
+    },
+    {
+      "word": "the",
+      "start": 18.12,
+      "end": 18.18
+    },
+    {
+      "word": "entire",
+      "start": 18.18,
+      "end": 18.4
+    },
+    {
+      "word": "folder,",
+      "start": 18.4,
+      "end": 18.86
+    },
+    {
+      "word": "because",
+      "start": 18.96,
+      "end": 19.44
+    },
+    {
+      "word": "it",
+      "start": 19.44,
+      "end": 19.56
+    },
+    {
+      "word": "acts",
+      "start": 19.56,
+      "end": 19.8
+    },
+    {
+      "word": "as",
+      "start": 19.8,
+      "end": 20.02
+    },
+    {
+      "word": "the",
+      "start": 20.02,
+      "end": 20.1
+    },
+    {
+      "word": "semantic",
+      "start": 20.1,
+      "end": 20.38
+    },
+    {
+      "word": "router",
+      "start": 20.38,
+      "end": 20.8
+    },
+    {
+      "word": "that",
+      "start": 20.8,
+      "end": 21.16
+    },
+    {
+      "word": "determines",
+      "start": 21.16,
+      "end": 21.46
+    },
+    {
+      "word": "whether",
+      "start": 21.46,
+      "end": 21.78
+    },
+    {
+      "word": "your",
+      "start": 21.78,
+      "end": 21.94
+    },
+    {
+      "word": "agent",
+      "start": 21.94,
+      "end": 22.18
+    },
+    {
+      "word": "discovers",
+      "start": 22.18,
+      "end": 22.52
+    },
+    {
+      "word": "and",
+      "start": 22.52,
+      "end": 22.84
+    },
+    {
+      "word": "loads",
+      "start": 22.84,
+      "end": 23.1
+    },
+    {
+      "word": "the",
+      "start": 23.1,
+      "end": 23.28
+    },
+    {
+      "word": "skill",
+      "start": 23.28,
+      "end": 23.44
+    },
+    {
+      "word": "at",
+      "start": 23.44,
+      "end": 23.56
+    },
+    {
+      "word": "all.",
+      "start": 23.56,
+      "end": 23.76
+    }
+  ]
+}

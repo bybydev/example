@@ -1,0 +1,851 @@
+{
+  "audio": "013.one-of-the.mp3",
+  "paragraph": 13,
+  "text": "One of the biggest sources of confusion in modern AI engineering is how Agent Skills relate to MCP servers, always on rules files, and subagents. They are not competing replacements for each other. Each primitive occupies a distinct slot in your agent stack across two dimensions: whether it loads automatically or on demand, and whether it provides knowledge, external tool access, or isolated execution context. Once you see that map, every architectural choice becomes obvious.",
+  "transcript": "One of the biggest sources of confusion in modern AI engineering is how agent skills relate to MCP servers, always on rules files, and sub-agents. They are not competing replacements for each other. Each primitive occupies a distinct slot in your agent stack across two dimensions, whether it loads automatically or on demand, and whether it provides knowledge, external tool access, or isolated execution context. Once you see that map, every architectural choice becomes obvious.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.72,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "One",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.26,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.38,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "biggest",
+      "start": 0.42,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "sources",
+      "start": 0.66,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.94,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "confusion",
+      "start": 1.16,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 1.46,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "modern",
+      "start": 1.84,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 2.1,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 2.32,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 2.64,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 3.08,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 3.2,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "Skills",
+      "start": 3.5,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "relate",
+      "start": 3.66,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.08,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 4.28,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "servers,",
+      "start": 4.64,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "always",
+      "start": 5.22,
+      "end": 5.6,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 5.6,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 5.78,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "files,",
+      "start": 5.98,
+      "end": 6.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.44,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "subagents.",
+      "start": 6.64,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 7.38,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 7.94,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 8.04,
+      "end": 8.2,
+      "match": "exact"
+    },
+    {
+      "word": "competing",
+      "start": 8.2,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "replacements",
+      "start": 8.5,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.02,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 9.16,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "other.",
+      "start": 9.3,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 9.8,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "primitive",
+      "start": 10.28,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "occupies",
+      "start": 10.6,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.38,
+      "end": 11.44,
+      "match": "exact"
+    },
+    {
+      "word": "distinct",
+      "start": 11.44,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "slot",
+      "start": 11.72,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 12.08,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 12.32,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 12.44,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "stack",
+      "start": 12.68,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 12.88,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 13.24,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "dimensions:",
+      "start": 13.48,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "whether",
+      "start": 14.14,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 14.54,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "loads",
+      "start": 14.7,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "automatically",
+      "start": 14.88,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 15.34,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 15.74,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "demand,",
+      "start": 15.88,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.38,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "whether",
+      "start": 16.72,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 16.92,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "provides",
+      "start": 17.02,
+      "end": 17.32,
+      "match": "exact"
+    },
+    {
+      "word": "knowledge,",
+      "start": 17.32,
+      "end": 17.68,
+      "match": "exact"
+    },
+    {
+      "word": "external",
+      "start": 17.86,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 18.16,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "access,",
+      "start": 18.44,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 19.06,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 19.26,
+      "end": 19.62,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 19.62,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "context.",
+      "start": 19.96,
+      "end": 20.58,
+      "match": "exact"
+    },
+    {
+      "word": "Once",
+      "start": 20.94,
+      "end": 21.42,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 21.42,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 21.54,
+      "end": 21.7,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 21.7,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "map,",
+      "start": 21.86,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 22.32,
+      "end": 22.62,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 22.62,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "choice",
+      "start": 23.0,
+      "end": 23.42,
+      "match": "exact"
+    },
+    {
+      "word": "becomes",
+      "start": 23.42,
+      "end": 23.78,
+      "match": "exact"
+    },
+    {
+      "word": "obvious.",
+      "start": 23.78,
+      "end": 24.14,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "One",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "of",
+      "start": 0.26,
+      "end": 0.38
+    },
+    {
+      "word": "the",
+      "start": 0.38,
+      "end": 0.42
+    },
+    {
+      "word": "biggest",
+      "start": 0.42,
+      "end": 0.66
+    },
+    {
+      "word": "sources",
+      "start": 0.66,
+      "end": 0.94
+    },
+    {
+      "word": "of",
+      "start": 0.94,
+      "end": 1.16
+    },
+    {
+      "word": "confusion",
+      "start": 1.16,
+      "end": 1.46
+    },
+    {
+      "word": "in",
+      "start": 1.46,
+      "end": 1.84
+    },
+    {
+      "word": "modern",
+      "start": 1.84,
+      "end": 2.1
+    },
+    {
+      "word": "AI",
+      "start": 2.1,
+      "end": 2.32
+    },
+    {
+      "word": "engineering",
+      "start": 2.32,
+      "end": 2.64
+    },
+    {
+      "word": "is",
+      "start": 2.64,
+      "end": 3.08
+    },
+    {
+      "word": "how",
+      "start": 3.08,
+      "end": 3.2
+    },
+    {
+      "word": "agent",
+      "start": 3.2,
+      "end": 3.5
+    },
+    {
+      "word": "skills",
+      "start": 3.5,
+      "end": 3.66
+    },
+    {
+      "word": "relate",
+      "start": 3.66,
+      "end": 4.08
+    },
+    {
+      "word": "to",
+      "start": 4.08,
+      "end": 4.28
+    },
+    {
+      "word": "MCP",
+      "start": 4.28,
+      "end": 4.64
+    },
+    {
+      "word": "servers,",
+      "start": 4.64,
+      "end": 4.94
+    },
+    {
+      "word": "always",
+      "start": 5.22,
+      "end": 5.6
+    },
+    {
+      "word": "on",
+      "start": 5.6,
+      "end": 5.78
+    },
+    {
+      "word": "rules",
+      "start": 5.78,
+      "end": 5.98
+    },
+    {
+      "word": "files,",
+      "start": 5.98,
+      "end": 6.2
+    },
+    {
+      "word": "and",
+      "start": 6.44,
+      "end": 6.64
+    },
+    {
+      "word": "sub",
+      "start": 6.64,
+      "end": 6.8
+    },
+    {
+      "word": "-agents.",
+      "start": 6.8,
+      "end": 7.18
+    },
+    {
+      "word": "They",
+      "start": 7.38,
+      "end": 7.94
+    },
+    {
+      "word": "are",
+      "start": 7.94,
+      "end": 8.04
+    },
+    {
+      "word": "not",
+      "start": 8.04,
+      "end": 8.2
+    },
+    {
+      "word": "competing",
+      "start": 8.2,
+      "end": 8.5
+    },
+    {
+      "word": "replacements",
+      "start": 8.5,
+      "end": 9.02
+    },
+    {
+      "word": "for",
+      "start": 9.02,
+      "end": 9.16
+    },
+    {
+      "word": "each",
+      "start": 9.16,
+      "end": 9.3
+    },
+    {
+      "word": "other.",
+      "start": 9.3,
+      "end": 9.5
+    },
+    {
+      "word": "Each",
+      "start": 9.8,
+      "end": 10.28
+    },
+    {
+      "word": "primitive",
+      "start": 10.28,
+      "end": 10.6
+    },
+    {
+      "word": "occupies",
+      "start": 10.6,
+      "end": 11.38
+    },
+    {
+      "word": "a",
+      "start": 11.38,
+      "end": 11.44
+    },
+    {
+      "word": "distinct",
+      "start": 11.44,
+      "end": 11.72
+    },
+    {
+      "word": "slot",
+      "start": 11.72,
+      "end": 12.08
+    },
+    {
+      "word": "in",
+      "start": 12.08,
+      "end": 12.32
+    },
+    {
+      "word": "your",
+      "start": 12.32,
+      "end": 12.44
+    },
+    {
+      "word": "agent",
+      "start": 12.44,
+      "end": 12.68
+    },
+    {
+      "word": "stack",
+      "start": 12.68,
+      "end": 12.88
+    },
+    {
+      "word": "across",
+      "start": 12.88,
+      "end": 13.24
+    },
+    {
+      "word": "two",
+      "start": 13.24,
+      "end": 13.48
+    },
+    {
+      "word": "dimensions,",
+      "start": 13.48,
+      "end": 13.86
+    },
+    {
+      "word": "whether",
+      "start": 14.14,
+      "end": 14.54
+    },
+    {
+      "word": "it",
+      "start": 14.54,
+      "end": 14.7
+    },
+    {
+      "word": "loads",
+      "start": 14.7,
+      "end": 14.88
+    },
+    {
+      "word": "automatically",
+      "start": 14.88,
+      "end": 15.34
+    },
+    {
+      "word": "or",
+      "start": 15.34,
+      "end": 15.74
+    },
+    {
+      "word": "on",
+      "start": 15.74,
+      "end": 15.88
+    },
+    {
+      "word": "demand,",
+      "start": 15.88,
+      "end": 16.1
+    },
+    {
+      "word": "and",
+      "start": 16.38,
+      "end": 16.72
+    },
+    {
+      "word": "whether",
+      "start": 16.72,
+      "end": 16.92
+    },
+    {
+      "word": "it",
+      "start": 16.92,
+      "end": 17.02
+    },
+    {
+      "word": "provides",
+      "start": 17.02,
+      "end": 17.32
+    },
+    {
+      "word": "knowledge,",
+      "start": 17.32,
+      "end": 17.68
+    },
+    {
+      "word": "external",
+      "start": 17.86,
+      "end": 18.16
+    },
+    {
+      "word": "tool",
+      "start": 18.16,
+      "end": 18.44
+    },
+    {
+      "word": "access,",
+      "start": 18.44,
+      "end": 18.78
+    },
+    {
+      "word": "or",
+      "start": 19.06,
+      "end": 19.26
+    },
+    {
+      "word": "isolated",
+      "start": 19.26,
+      "end": 19.62
+    },
+    {
+      "word": "execution",
+      "start": 19.62,
+      "end": 19.96
+    },
+    {
+      "word": "context.",
+      "start": 19.96,
+      "end": 20.58
+    },
+    {
+      "word": "Once",
+      "start": 20.94,
+      "end": 21.42
+    },
+    {
+      "word": "you",
+      "start": 21.42,
+      "end": 21.54
+    },
+    {
+      "word": "see",
+      "start": 21.54,
+      "end": 21.7
+    },
+    {
+      "word": "that",
+      "start": 21.7,
+      "end": 21.86
+    },
+    {
+      "word": "map,",
+      "start": 21.86,
+      "end": 22.12
+    },
+    {
+      "word": "every",
+      "start": 22.32,
+      "end": 22.62
+    },
+    {
+      "word": "architectural",
+      "start": 22.62,
+      "end": 23.0
+    },
+    {
+      "word": "choice",
+      "start": 23.0,
+      "end": 23.42
+    },
+    {
+      "word": "becomes",
+      "start": 23.42,
+      "end": 23.78
+    },
+    {
+      "word": "obvious.",
+      "start": 23.78,
+      "end": 24.14
+    }
+  ]
+}

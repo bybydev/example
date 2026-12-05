@@ -1,0 +1,807 @@
+{
+  "audio": "029.when-you-strip.mp3",
+  "paragraph": 29,
+  "text": "When you strip away the hype, Agent Skills come down to three simple engineering ideas. Progressive disclosure protects your context window by loading knowledge strictly on demand. Plain folders package instructions alongside deterministic scripts and templates right inside Git. And skills compose cleanly with MCP for tools, rules for universal conventions, and subagents for isolated work. Start small by turning one repetitive workflow from your week into a clean, tested skill.",
+  "transcript": "When you strip away the hype, agent skills come down to three simple engineering ideas. Progressive disclosure protects your context window by loading knowledge strictly on demand. Plain folders package instructions alongside deterministic scripts and templates right inside Git. And skills compose cleanly with MCP for tools, rules for universal conventions, and sub-agents for isolated work. Start small by turning one repetitive workflow from your week into a clean, tested skill.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 25.92,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "When",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.26,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "strip",
+      "start": 0.36,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "away",
+      "start": 0.54,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.7,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "hype,",
+      "start": 0.86,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 1.22,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "Skills",
+      "start": 1.48,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "come",
+      "start": 1.7,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 2.04,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.26,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 2.46,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "simple",
+      "start": 2.66,
+      "end": 3.0,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 3.0,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "ideas.",
+      "start": 3.36,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "Progressive",
+      "start": 4.66,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "disclosure",
+      "start": 5.26,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "protects",
+      "start": 5.52,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 5.94,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 6.18,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "window",
+      "start": 6.54,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 6.84,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "loading",
+      "start": 7.14,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "knowledge",
+      "start": 7.36,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "strictly",
+      "start": 7.74,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 8.04,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "demand.",
+      "start": 8.34,
+      "end": 8.58,
+      "match": "exact"
+    },
+    {
+      "word": "Plain",
+      "start": 9.0,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "folders",
+      "start": 9.6,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "package",
+      "start": 9.92,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 10.28,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 10.84,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 11.22,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 12.08,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.38,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "templates",
+      "start": 12.64,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 12.96,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 13.22,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "Git.",
+      "start": 13.48,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "And",
+      "start": 14.02,
+      "end": 14.6,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 14.6,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "compose",
+      "start": 14.84,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "cleanly",
+      "start": 15.18,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 15.78,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 15.9,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 16.34,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "tools,",
+      "start": 16.54,
+      "end": 16.86,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 17.08,
+      "end": 17.48,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 17.48,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "universal",
+      "start": 17.72,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "conventions,",
+      "start": 18.0,
+      "end": 18.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.72,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "subagents",
+      "start": 19.06,
+      "end": 19.58,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 19.58,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 19.72,
+      "end": 20.02,
+      "match": "exact"
+    },
+    {
+      "word": "work.",
+      "start": 20.02,
+      "end": 20.4,
+      "match": "exact"
+    },
+    {
+      "word": "Start",
+      "start": 20.76,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 21.34,
+      "end": 21.62,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 21.62,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "turning",
+      "start": 21.92,
+      "end": 22.18,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 22.18,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "repetitive",
+      "start": 22.4,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 22.8,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 23.16,
+      "end": 23.56,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 23.56,
+      "end": 23.7,
+      "match": "exact"
+    },
+    {
+      "word": "week",
+      "start": 23.7,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 23.92,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 24.18,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "clean,",
+      "start": 24.32,
+      "end": 24.58,
+      "match": "exact"
+    },
+    {
+      "word": "tested",
+      "start": 24.58,
+      "end": 25.0,
+      "match": "exact"
+    },
+    {
+      "word": "skill.",
+      "start": 25.0,
+      "end": 25.28,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "When",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "you",
+      "start": 0.26,
+      "end": 0.36
+    },
+    {
+      "word": "strip",
+      "start": 0.36,
+      "end": 0.54
+    },
+    {
+      "word": "away",
+      "start": 0.54,
+      "end": 0.7
+    },
+    {
+      "word": "the",
+      "start": 0.7,
+      "end": 0.86
+    },
+    {
+      "word": "hype,",
+      "start": 0.86,
+      "end": 1.08
+    },
+    {
+      "word": "agent",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "word": "skills",
+      "start": 1.48,
+      "end": 1.7
+    },
+    {
+      "word": "come",
+      "start": 1.7,
+      "end": 2.04
+    },
+    {
+      "word": "down",
+      "start": 2.04,
+      "end": 2.26
+    },
+    {
+      "word": "to",
+      "start": 2.26,
+      "end": 2.46
+    },
+    {
+      "word": "three",
+      "start": 2.46,
+      "end": 2.66
+    },
+    {
+      "word": "simple",
+      "start": 2.66,
+      "end": 3.0
+    },
+    {
+      "word": "engineering",
+      "start": 3.0,
+      "end": 3.36
+    },
+    {
+      "word": "ideas.",
+      "start": 3.36,
+      "end": 3.82
+    },
+    {
+      "word": "Progressive",
+      "start": 4.66,
+      "end": 5.26
+    },
+    {
+      "word": "disclosure",
+      "start": 5.26,
+      "end": 5.52
+    },
+    {
+      "word": "protects",
+      "start": 5.52,
+      "end": 5.94
+    },
+    {
+      "word": "your",
+      "start": 5.94,
+      "end": 6.18
+    },
+    {
+      "word": "context",
+      "start": 6.18,
+      "end": 6.54
+    },
+    {
+      "word": "window",
+      "start": 6.54,
+      "end": 6.84
+    },
+    {
+      "word": "by",
+      "start": 6.84,
+      "end": 7.14
+    },
+    {
+      "word": "loading",
+      "start": 7.14,
+      "end": 7.36
+    },
+    {
+      "word": "knowledge",
+      "start": 7.36,
+      "end": 7.74
+    },
+    {
+      "word": "strictly",
+      "start": 7.74,
+      "end": 8.04
+    },
+    {
+      "word": "on",
+      "start": 8.04,
+      "end": 8.34
+    },
+    {
+      "word": "demand.",
+      "start": 8.34,
+      "end": 8.58
+    },
+    {
+      "word": "Plain",
+      "start": 9.0,
+      "end": 9.6
+    },
+    {
+      "word": "folders",
+      "start": 9.6,
+      "end": 9.92
+    },
+    {
+      "word": "package",
+      "start": 9.92,
+      "end": 10.28
+    },
+    {
+      "word": "instructions",
+      "start": 10.28,
+      "end": 10.84
+    },
+    {
+      "word": "alongside",
+      "start": 10.84,
+      "end": 11.22
+    },
+    {
+      "word": "deterministic",
+      "start": 11.22,
+      "end": 12.08
+    },
+    {
+      "word": "scripts",
+      "start": 12.08,
+      "end": 12.38
+    },
+    {
+      "word": "and",
+      "start": 12.38,
+      "end": 12.64
+    },
+    {
+      "word": "templates",
+      "start": 12.64,
+      "end": 12.96
+    },
+    {
+      "word": "right",
+      "start": 12.96,
+      "end": 13.22
+    },
+    {
+      "word": "inside",
+      "start": 13.22,
+      "end": 13.48
+    },
+    {
+      "word": "Git.",
+      "start": 13.48,
+      "end": 13.88
+    },
+    {
+      "word": "And",
+      "start": 14.02,
+      "end": 14.6
+    },
+    {
+      "word": "skills",
+      "start": 14.6,
+      "end": 14.84
+    },
+    {
+      "word": "compose",
+      "start": 14.84,
+      "end": 15.18
+    },
+    {
+      "word": "cleanly",
+      "start": 15.18,
+      "end": 15.78
+    },
+    {
+      "word": "with",
+      "start": 15.78,
+      "end": 15.9
+    },
+    {
+      "word": "MCP",
+      "start": 15.9,
+      "end": 16.34
+    },
+    {
+      "word": "for",
+      "start": 16.34,
+      "end": 16.54
+    },
+    {
+      "word": "tools,",
+      "start": 16.54,
+      "end": 16.86
+    },
+    {
+      "word": "rules",
+      "start": 17.08,
+      "end": 17.48
+    },
+    {
+      "word": "for",
+      "start": 17.48,
+      "end": 17.72
+    },
+    {
+      "word": "universal",
+      "start": 17.72,
+      "end": 18.0
+    },
+    {
+      "word": "conventions,",
+      "start": 18.0,
+      "end": 18.38
+    },
+    {
+      "word": "and",
+      "start": 18.72,
+      "end": 19.06
+    },
+    {
+      "word": "sub",
+      "start": 19.06,
+      "end": 19.24
+    },
+    {
+      "word": "-agents",
+      "start": 19.24,
+      "end": 19.58
+    },
+    {
+      "word": "for",
+      "start": 19.58,
+      "end": 19.72
+    },
+    {
+      "word": "isolated",
+      "start": 19.72,
+      "end": 20.02
+    },
+    {
+      "word": "work.",
+      "start": 20.02,
+      "end": 20.4
+    },
+    {
+      "word": "Start",
+      "start": 20.76,
+      "end": 21.34
+    },
+    {
+      "word": "small",
+      "start": 21.34,
+      "end": 21.62
+    },
+    {
+      "word": "by",
+      "start": 21.62,
+      "end": 21.92
+    },
+    {
+      "word": "turning",
+      "start": 21.92,
+      "end": 22.18
+    },
+    {
+      "word": "one",
+      "start": 22.18,
+      "end": 22.4
+    },
+    {
+      "word": "repetitive",
+      "start": 22.4,
+      "end": 22.8
+    },
+    {
+      "word": "workflow",
+      "start": 22.8,
+      "end": 23.16
+    },
+    {
+      "word": "from",
+      "start": 23.16,
+      "end": 23.56
+    },
+    {
+      "word": "your",
+      "start": 23.56,
+      "end": 23.7
+    },
+    {
+      "word": "week",
+      "start": 23.7,
+      "end": 23.92
+    },
+    {
+      "word": "into",
+      "start": 23.92,
+      "end": 24.18
+    },
+    {
+      "word": "a",
+      "start": 24.18,
+      "end": 24.32
+    },
+    {
+      "word": "clean,",
+      "start": 24.32,
+      "end": 24.58
+    },
+    {
+      "word": "tested",
+      "start": 24.58,
+      "end": 25.0
+    },
+    {
+      "word": "skill.",
+      "start": 25.0,
+      "end": 25.28
+    }
+  ]
+}

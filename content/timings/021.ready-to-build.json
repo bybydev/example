@@ -1,0 +1,822 @@
+{
+  "audio": "021.ready-to-build.mp3",
+  "paragraph": 21,
+  "text": "Ready to build your very first skill? Start small by picking one repetitive workflow you already explain to your coding agent every week, such as drafting pull request summaries or auditing migrations. Create a clean folder inside your repository skills directory, add a skill markdown file, and author a tight YAML header with a lowercase slug and a sharp description that states clearly both when to activate and when to stay quiet.",
+  "transcript": "Ready to build your very first skill? Start small by picking one repetitive workflow you already explained to your coding agent every week, such as drafting pull request summaries or auditing migrations. Create a clean folder inside your repository skills directory, add a skill markdown file, and author a tight YAML header with a lowercase slug and a sharp description that states clearly both when to activate and when to stay quiet.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 22.68,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 16,
+      "word": "explain",
+      "match": "approx",
+      "heard": "explained",
+      "start": 4.66
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Ready",
+      "start": 0.0,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 0.54,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 0.7,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 0.86,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "very",
+      "start": 1.02,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 1.18,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "skill?",
+      "start": 1.34,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "Start",
+      "start": 1.84,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 2.34,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 2.64,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "picking",
+      "start": 2.84,
+      "end": 3.06,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 3.06,
+      "end": 3.32,
+      "match": "exact"
+    },
+    {
+      "word": "repetitive",
+      "start": 3.32,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 3.74,
+      "end": 4.1,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 4.1,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 4.42,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "explain",
+      "start": 4.66,
+      "end": 5.18,
+      "match": "approx",
+      "heard": "explained"
+    },
+    {
+      "word": "to",
+      "start": 5.18,
+      "end": 5.3,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 5.3,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 5.42,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 5.64,
+      "end": 5.92,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 5.92,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "week,",
+      "start": 6.16,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "such",
+      "start": 6.52,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 6.86,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "drafting",
+      "start": 7.02,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 7.34,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 7.54,
+      "end": 7.82,
+      "match": "exact"
+    },
+    {
+      "word": "summaries",
+      "start": 7.82,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 8.36,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "auditing",
+      "start": 8.56,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "migrations.",
+      "start": 8.92,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "Create",
+      "start": 10.16,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.66,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 10.84,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 11.02,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 11.4,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 11.76,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 12.06,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 12.28,
+      "end": 12.78,
+      "match": "exact"
+    },
+    {
+      "word": "directory,",
+      "start": 12.78,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "add",
+      "start": 13.54,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.92,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 14.08,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "markdown",
+      "start": 14.28,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "file,",
+      "start": 14.7,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.22,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "author",
+      "start": 15.6,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.84,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "tight",
+      "start": 16.02,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "YAML",
+      "start": 16.24,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "header",
+      "start": 16.6,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 16.8,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 17.04,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "lowercase",
+      "start": 17.12,
+      "end": 17.46,
+      "match": "exact"
+    },
+    {
+      "word": "slug",
+      "start": 17.46,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.98,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.06,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "sharp",
+      "start": 18.14,
+      "end": 18.38,
+      "match": "exact"
+    },
+    {
+      "word": "description",
+      "start": 18.38,
+      "end": 18.74,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 18.74,
+      "end": 19.08,
+      "match": "exact"
+    },
+    {
+      "word": "states",
+      "start": 19.08,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "clearly",
+      "start": 19.28,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 19.7,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 20.24,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 20.42,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "activate",
+      "start": 20.56,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.9,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 21.26,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.48,
+      "end": 21.6,
+      "match": "exact"
+    },
+    {
+      "word": "stay",
+      "start": 21.6,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "quiet.",
+      "start": 21.76,
+      "end": 22.06,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Ready",
+      "start": 0.0,
+      "end": 0.54
+    },
+    {
+      "word": "to",
+      "start": 0.54,
+      "end": 0.7
+    },
+    {
+      "word": "build",
+      "start": 0.7,
+      "end": 0.86
+    },
+    {
+      "word": "your",
+      "start": 0.86,
+      "end": 1.02
+    },
+    {
+      "word": "very",
+      "start": 1.02,
+      "end": 1.18
+    },
+    {
+      "word": "first",
+      "start": 1.18,
+      "end": 1.34
+    },
+    {
+      "word": "skill?",
+      "start": 1.34,
+      "end": 1.6
+    },
+    {
+      "word": "Start",
+      "start": 1.84,
+      "end": 2.34
+    },
+    {
+      "word": "small",
+      "start": 2.34,
+      "end": 2.64
+    },
+    {
+      "word": "by",
+      "start": 2.64,
+      "end": 2.84
+    },
+    {
+      "word": "picking",
+      "start": 2.84,
+      "end": 3.06
+    },
+    {
+      "word": "one",
+      "start": 3.06,
+      "end": 3.32
+    },
+    {
+      "word": "repetitive",
+      "start": 3.32,
+      "end": 3.74
+    },
+    {
+      "word": "workflow",
+      "start": 3.74,
+      "end": 4.1
+    },
+    {
+      "word": "you",
+      "start": 4.1,
+      "end": 4.42
+    },
+    {
+      "word": "already",
+      "start": 4.42,
+      "end": 4.66
+    },
+    {
+      "word": "explained",
+      "start": 4.66,
+      "end": 5.18
+    },
+    {
+      "word": "to",
+      "start": 5.18,
+      "end": 5.3
+    },
+    {
+      "word": "your",
+      "start": 5.3,
+      "end": 5.42
+    },
+    {
+      "word": "coding",
+      "start": 5.42,
+      "end": 5.64
+    },
+    {
+      "word": "agent",
+      "start": 5.64,
+      "end": 5.92
+    },
+    {
+      "word": "every",
+      "start": 5.92,
+      "end": 6.16
+    },
+    {
+      "word": "week,",
+      "start": 6.16,
+      "end": 6.46
+    },
+    {
+      "word": "such",
+      "start": 6.52,
+      "end": 6.86
+    },
+    {
+      "word": "as",
+      "start": 6.86,
+      "end": 7.02
+    },
+    {
+      "word": "drafting",
+      "start": 7.02,
+      "end": 7.34
+    },
+    {
+      "word": "pull",
+      "start": 7.34,
+      "end": 7.54
+    },
+    {
+      "word": "request",
+      "start": 7.54,
+      "end": 7.82
+    },
+    {
+      "word": "summaries",
+      "start": 7.82,
+      "end": 8.36
+    },
+    {
+      "word": "or",
+      "start": 8.36,
+      "end": 8.56
+    },
+    {
+      "word": "auditing",
+      "start": 8.56,
+      "end": 8.92
+    },
+    {
+      "word": "migrations.",
+      "start": 8.92,
+      "end": 9.4
+    },
+    {
+      "word": "Create",
+      "start": 10.16,
+      "end": 10.66
+    },
+    {
+      "word": "a",
+      "start": 10.66,
+      "end": 10.84
+    },
+    {
+      "word": "clean",
+      "start": 10.84,
+      "end": 11.02
+    },
+    {
+      "word": "folder",
+      "start": 11.02,
+      "end": 11.4
+    },
+    {
+      "word": "inside",
+      "start": 11.4,
+      "end": 11.76
+    },
+    {
+      "word": "your",
+      "start": 11.76,
+      "end": 12.06
+    },
+    {
+      "word": "repository",
+      "start": 12.06,
+      "end": 12.28
+    },
+    {
+      "word": "skills",
+      "start": 12.28,
+      "end": 12.78
+    },
+    {
+      "word": "directory,",
+      "start": 12.78,
+      "end": 13.24
+    },
+    {
+      "word": "add",
+      "start": 13.54,
+      "end": 13.92
+    },
+    {
+      "word": "a",
+      "start": 13.92,
+      "end": 14.08
+    },
+    {
+      "word": "skill",
+      "start": 14.08,
+      "end": 14.28
+    },
+    {
+      "word": "markdown",
+      "start": 14.28,
+      "end": 14.7
+    },
+    {
+      "word": "file,",
+      "start": 14.7,
+      "end": 14.98
+    },
+    {
+      "word": "and",
+      "start": 15.22,
+      "end": 15.6
+    },
+    {
+      "word": "author",
+      "start": 15.6,
+      "end": 15.84
+    },
+    {
+      "word": "a",
+      "start": 15.84,
+      "end": 16.02
+    },
+    {
+      "word": "tight",
+      "start": 16.02,
+      "end": 16.24
+    },
+    {
+      "word": "YAML",
+      "start": 16.24,
+      "end": 16.6
+    },
+    {
+      "word": "header",
+      "start": 16.6,
+      "end": 16.8
+    },
+    {
+      "word": "with",
+      "start": 16.8,
+      "end": 17.04
+    },
+    {
+      "word": "a",
+      "start": 17.04,
+      "end": 17.12
+    },
+    {
+      "word": "lowercase",
+      "start": 17.12,
+      "end": 17.46
+    },
+    {
+      "word": "slug",
+      "start": 17.46,
+      "end": 17.98
+    },
+    {
+      "word": "and",
+      "start": 17.98,
+      "end": 18.06
+    },
+    {
+      "word": "a",
+      "start": 18.06,
+      "end": 18.14
+    },
+    {
+      "word": "sharp",
+      "start": 18.14,
+      "end": 18.38
+    },
+    {
+      "word": "description",
+      "start": 18.38,
+      "end": 18.74
+    },
+    {
+      "word": "that",
+      "start": 18.74,
+      "end": 19.08
+    },
+    {
+      "word": "states",
+      "start": 19.08,
+      "end": 19.28
+    },
+    {
+      "word": "clearly",
+      "start": 19.28,
+      "end": 19.7
+    },
+    {
+      "word": "both",
+      "start": 19.7,
+      "end": 20.24
+    },
+    {
+      "word": "when",
+      "start": 20.24,
+      "end": 20.42
+    },
+    {
+      "word": "to",
+      "start": 20.42,
+      "end": 20.56
+    },
+    {
+      "word": "activate",
+      "start": 20.56,
+      "end": 20.9
+    },
+    {
+      "word": "and",
+      "start": 20.9,
+      "end": 21.26
+    },
+    {
+      "word": "when",
+      "start": 21.26,
+      "end": 21.48
+    },
+    {
+      "word": "to",
+      "start": 21.48,
+      "end": 21.6
+    },
+    {
+      "word": "stay",
+      "start": 21.6,
+      "end": 21.76
+    },
+    {
+      "word": "quiet.",
+      "start": 21.76,
+      "end": 22.06
+    }
+  ]
+}

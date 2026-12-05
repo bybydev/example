@@ -1,0 +1,840 @@
+{
+  "audio": "017.most-disappointing-skills.mp3",
+  "paragraph": 17,
+  "text": "Most disappointing skills fail before they ever execute because their frontmatter description is too vague. Writing something like helps with documents gives the model almost zero routing signal. It either misses real tasks or fires falsely on unrelated notes. Instead, write crisp trigger descriptions that specify exact user intents, concrete file types, and clear boundaries. Tell the agent when to activate the skill and explicitly when to skip it so routing stays razor sharp.",
+  "transcript": "Most disappointing skills fail before they ever execute because their front matter description is too vague. Writing something like helps with documents gives the model almost zero routing signal. It either misses real tasks or fires falsely on unrelated notes. Instead, write crisp trigger descriptions that specify exact user intents, concrete file types, and clear boundaries. Tell the agent when to activate the skill and explicitly when to skip it so routing stays razor sharp.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.36,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Most",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "disappointing",
+      "start": 0.38,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 0.78,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "fail",
+      "start": 1.2,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 1.62,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 1.94,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "ever",
+      "start": 2.16,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "execute",
+      "start": 2.34,
+      "end": 2.78,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 2.78,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 3.12,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "frontmatter",
+      "start": 3.38,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "description",
+      "start": 3.78,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 4.12,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "too",
+      "start": 4.42,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "vague.",
+      "start": 4.54,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "Writing",
+      "start": 5.14,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "something",
+      "start": 5.7,
+      "end": 5.92,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 5.92,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "helps",
+      "start": 6.24,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 6.5,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "documents",
+      "start": 6.7,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "gives",
+      "start": 7.04,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.38,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 7.54,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 7.78,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 8.04,
+      "end": 8.3,
+      "match": "exact"
+    },
+    {
+      "word": "routing",
+      "start": 8.3,
+      "end": 8.68,
+      "match": "exact"
+    },
+    {
+      "word": "signal.",
+      "start": 8.68,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 9.24,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "either",
+      "start": 9.72,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "misses",
+      "start": 9.88,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 10.08,
+      "end": 10.32,
+      "match": "exact"
+    },
+    {
+      "word": "tasks",
+      "start": 10.32,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 10.74,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "fires",
+      "start": 11.02,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "falsely",
+      "start": 11.36,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 11.82,
+      "end": 11.96,
+      "match": "exact"
+    },
+    {
+      "word": "unrelated",
+      "start": 11.96,
+      "end": 12.18,
+      "match": "exact"
+    },
+    {
+      "word": "notes.",
+      "start": 12.18,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "Instead,",
+      "start": 13.0,
+      "end": 13.56,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 13.84,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "crisp",
+      "start": 14.06,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "trigger",
+      "start": 14.44,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "descriptions",
+      "start": 14.76,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.26,
+      "end": 15.56,
+      "match": "exact"
+    },
+    {
+      "word": "specify",
+      "start": 15.56,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 15.92,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "user",
+      "start": 16.3,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "intents,",
+      "start": 16.66,
+      "end": 17.2,
+      "match": "exact"
+    },
+    {
+      "word": "concrete",
+      "start": 17.28,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 17.72,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "types,",
+      "start": 18.0,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.48,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 18.6,
+      "end": 18.76,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries.",
+      "start": 18.76,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "Tell",
+      "start": 19.4,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.88,
+      "end": 20.02,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 20.02,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 20.26,
+      "end": 20.46,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 20.46,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "activate",
+      "start": 20.6,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.9,
+      "end": 21.08,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 21.08,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.26,
+      "end": 21.52,
+      "match": "exact"
+    },
+    {
+      "word": "explicitly",
+      "start": 21.52,
+      "end": 21.82,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 21.82,
+      "end": 22.16,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 22.16,
+      "end": 22.26,
+      "match": "exact"
+    },
+    {
+      "word": "skip",
+      "start": 22.26,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 22.46,
+      "end": 22.62,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 22.62,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "routing",
+      "start": 22.8,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 23.08,
+      "end": 23.36,
+      "match": "exact"
+    },
+    {
+      "word": "razor",
+      "start": 23.36,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "sharp.",
+      "start": 23.64,
+      "end": 23.98,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Most",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "disappointing",
+      "start": 0.38,
+      "end": 0.78
+    },
+    {
+      "word": "skills",
+      "start": 0.78,
+      "end": 1.2
+    },
+    {
+      "word": "fail",
+      "start": 1.2,
+      "end": 1.62
+    },
+    {
+      "word": "before",
+      "start": 1.62,
+      "end": 1.94
+    },
+    {
+      "word": "they",
+      "start": 1.94,
+      "end": 2.16
+    },
+    {
+      "word": "ever",
+      "start": 2.16,
+      "end": 2.34
+    },
+    {
+      "word": "execute",
+      "start": 2.34,
+      "end": 2.78
+    },
+    {
+      "word": "because",
+      "start": 2.78,
+      "end": 3.12
+    },
+    {
+      "word": "their",
+      "start": 3.12,
+      "end": 3.38
+    },
+    {
+      "word": "front",
+      "start": 3.38,
+      "end": 3.58
+    },
+    {
+      "word": "matter",
+      "start": 3.58,
+      "end": 3.78
+    },
+    {
+      "word": "description",
+      "start": 3.78,
+      "end": 4.12
+    },
+    {
+      "word": "is",
+      "start": 4.12,
+      "end": 4.42
+    },
+    {
+      "word": "too",
+      "start": 4.42,
+      "end": 4.54
+    },
+    {
+      "word": "vague.",
+      "start": 4.54,
+      "end": 4.86
+    },
+    {
+      "word": "Writing",
+      "start": 5.14,
+      "end": 5.7
+    },
+    {
+      "word": "something",
+      "start": 5.7,
+      "end": 5.92
+    },
+    {
+      "word": "like",
+      "start": 5.92,
+      "end": 6.24
+    },
+    {
+      "word": "helps",
+      "start": 6.24,
+      "end": 6.5
+    },
+    {
+      "word": "with",
+      "start": 6.5,
+      "end": 6.7
+    },
+    {
+      "word": "documents",
+      "start": 6.7,
+      "end": 7.04
+    },
+    {
+      "word": "gives",
+      "start": 7.04,
+      "end": 7.38
+    },
+    {
+      "word": "the",
+      "start": 7.38,
+      "end": 7.54
+    },
+    {
+      "word": "model",
+      "start": 7.54,
+      "end": 7.78
+    },
+    {
+      "word": "almost",
+      "start": 7.78,
+      "end": 8.04
+    },
+    {
+      "word": "zero",
+      "start": 8.04,
+      "end": 8.3
+    },
+    {
+      "word": "routing",
+      "start": 8.3,
+      "end": 8.68
+    },
+    {
+      "word": "signal.",
+      "start": 8.68,
+      "end": 9.02
+    },
+    {
+      "word": "It",
+      "start": 9.24,
+      "end": 9.72
+    },
+    {
+      "word": "either",
+      "start": 9.72,
+      "end": 9.88
+    },
+    {
+      "word": "misses",
+      "start": 9.88,
+      "end": 10.08
+    },
+    {
+      "word": "real",
+      "start": 10.08,
+      "end": 10.32
+    },
+    {
+      "word": "tasks",
+      "start": 10.32,
+      "end": 10.74
+    },
+    {
+      "word": "or",
+      "start": 10.74,
+      "end": 11.02
+    },
+    {
+      "word": "fires",
+      "start": 11.02,
+      "end": 11.36
+    },
+    {
+      "word": "falsely",
+      "start": 11.36,
+      "end": 11.82
+    },
+    {
+      "word": "on",
+      "start": 11.82,
+      "end": 11.96
+    },
+    {
+      "word": "unrelated",
+      "start": 11.96,
+      "end": 12.18
+    },
+    {
+      "word": "notes.",
+      "start": 12.18,
+      "end": 12.64
+    },
+    {
+      "word": "Instead,",
+      "start": 13.0,
+      "end": 13.56
+    },
+    {
+      "word": "write",
+      "start": 13.84,
+      "end": 14.06
+    },
+    {
+      "word": "crisp",
+      "start": 14.06,
+      "end": 14.44
+    },
+    {
+      "word": "trigger",
+      "start": 14.44,
+      "end": 14.76
+    },
+    {
+      "word": "descriptions",
+      "start": 14.76,
+      "end": 15.26
+    },
+    {
+      "word": "that",
+      "start": 15.26,
+      "end": 15.56
+    },
+    {
+      "word": "specify",
+      "start": 15.56,
+      "end": 15.92
+    },
+    {
+      "word": "exact",
+      "start": 15.92,
+      "end": 16.3
+    },
+    {
+      "word": "user",
+      "start": 16.3,
+      "end": 16.66
+    },
+    {
+      "word": "intents,",
+      "start": 16.66,
+      "end": 17.2
+    },
+    {
+      "word": "concrete",
+      "start": 17.28,
+      "end": 17.72
+    },
+    {
+      "word": "file",
+      "start": 17.72,
+      "end": 18.0
+    },
+    {
+      "word": "types,",
+      "start": 18.0,
+      "end": 18.32
+    },
+    {
+      "word": "and",
+      "start": 18.48,
+      "end": 18.6
+    },
+    {
+      "word": "clear",
+      "start": 18.6,
+      "end": 18.76
+    },
+    {
+      "word": "boundaries.",
+      "start": 18.76,
+      "end": 19.12
+    },
+    {
+      "word": "Tell",
+      "start": 19.4,
+      "end": 19.88
+    },
+    {
+      "word": "the",
+      "start": 19.88,
+      "end": 20.02
+    },
+    {
+      "word": "agent",
+      "start": 20.02,
+      "end": 20.26
+    },
+    {
+      "word": "when",
+      "start": 20.26,
+      "end": 20.46
+    },
+    {
+      "word": "to",
+      "start": 20.46,
+      "end": 20.6
+    },
+    {
+      "word": "activate",
+      "start": 20.6,
+      "end": 20.9
+    },
+    {
+      "word": "the",
+      "start": 20.9,
+      "end": 21.08
+    },
+    {
+      "word": "skill",
+      "start": 21.08,
+      "end": 21.26
+    },
+    {
+      "word": "and",
+      "start": 21.26,
+      "end": 21.52
+    },
+    {
+      "word": "explicitly",
+      "start": 21.52,
+      "end": 21.82
+    },
+    {
+      "word": "when",
+      "start": 21.82,
+      "end": 22.16
+    },
+    {
+      "word": "to",
+      "start": 22.16,
+      "end": 22.26
+    },
+    {
+      "word": "skip",
+      "start": 22.26,
+      "end": 22.46
+    },
+    {
+      "word": "it",
+      "start": 22.46,
+      "end": 22.62
+    },
+    {
+      "word": "so",
+      "start": 22.62,
+      "end": 22.8
+    },
+    {
+      "word": "routing",
+      "start": 22.8,
+      "end": 23.08
+    },
+    {
+      "word": "stays",
+      "start": 23.08,
+      "end": 23.36
+    },
+    {
+      "word": "razor",
+      "start": 23.36,
+      "end": 23.64
+    },
+    {
+      "word": "sharp.",
+      "start": 23.64,
+      "end": 23.98
+    }
+  ]
+}

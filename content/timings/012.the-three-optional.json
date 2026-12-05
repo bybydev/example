@@ -1,0 +1,835 @@
+{
+  "audio": "012.the-three-optional.mp3",
+  "paragraph": 12,
+  "text": "The three optional folders each play a distinct architectural role. Put deterministic code inside scripts, such as a Python tool that validates SQL syntax or checks PDF margins without guessing. Put dense lookup material inside references, such as database table catalogs or API error registries, so the agent reads only the relevant chapter. Finally, put static templates, boilerplate files, or brand fonts inside assets, ready to be copied or filled without cluttering the conversation.",
+  "transcript": "The three optional folders each play a distinct architectural role. Put deterministic code inside scripts, such as a Python tool that validates SQL syntax or checks PDF margins without guessing. Put dense lookup material inside references, such as database table catalogs or API error registries, so the agent reads only the relevant chapter. Finally, put static templates, boilerplate files, or brand fonts inside assets ready to be copied or filled without cluttering the conversation.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.2,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 0.26,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "optional",
+      "start": 0.4,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "folders",
+      "start": 0.74,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 1.14,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "play",
+      "start": 1.44,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.7,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "distinct",
+      "start": 1.84,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 2.1,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "role.",
+      "start": 2.52,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "Put",
+      "start": 3.28,
+      "end": 3.8,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 3.8,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 4.3,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 4.58,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "scripts,",
+      "start": 4.9,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "such",
+      "start": 5.48,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 5.72,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.88,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "Python",
+      "start": 5.94,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 6.18,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 6.48,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "validates",
+      "start": 6.68,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "SQL",
+      "start": 7.16,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "syntax",
+      "start": 7.36,
+      "end": 7.82,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 7.82,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 8.12,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "PDF",
+      "start": 8.32,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "margins",
+      "start": 8.54,
+      "end": 8.88,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 8.88,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "guessing.",
+      "start": 9.2,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "Put",
+      "start": 9.74,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "dense",
+      "start": 10.24,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "lookup",
+      "start": 10.52,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "material",
+      "start": 10.8,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 11.04,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "references,",
+      "start": 11.38,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "such",
+      "start": 12.04,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 12.36,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 12.52,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "table",
+      "start": 12.76,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "catalogs",
+      "start": 13.06,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.72,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 13.8,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "error",
+      "start": 14.06,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "registries,",
+      "start": 14.4,
+      "end": 14.94,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 15.02,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.42,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 15.54,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 15.76,
+      "end": 16.0,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 16.0,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.24,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "relevant",
+      "start": 16.42,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "chapter.",
+      "start": 16.62,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "Finally,",
+      "start": 17.46,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "put",
+      "start": 18.06,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "static",
+      "start": 18.32,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "templates,",
+      "start": 18.62,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "boilerplate",
+      "start": 19.22,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "files,",
+      "start": 19.68,
+      "end": 20.0,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 20.18,
+      "end": 20.32,
+      "match": "exact"
+    },
+    {
+      "word": "brand",
+      "start": 20.32,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "fonts",
+      "start": 20.52,
+      "end": 20.78,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 20.78,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "assets,",
+      "start": 21.06,
+      "end": 21.42,
+      "match": "exact"
+    },
+    {
+      "word": "ready",
+      "start": 21.42,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.76,
+      "end": 21.94,
+      "match": "exact"
+    },
+    {
+      "word": "be",
+      "start": 21.94,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "copied",
+      "start": 21.98,
+      "end": 22.32,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 22.32,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "filled",
+      "start": 22.46,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 22.66,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "cluttering",
+      "start": 22.9,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.24,
+      "end": 23.38,
+      "match": "exact"
+    },
+    {
+      "word": "conversation.",
+      "start": 23.38,
+      "end": 23.64,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "three",
+      "start": 0.26,
+      "end": 0.4
+    },
+    {
+      "word": "optional",
+      "start": 0.4,
+      "end": 0.74
+    },
+    {
+      "word": "folders",
+      "start": 0.74,
+      "end": 1.14
+    },
+    {
+      "word": "each",
+      "start": 1.14,
+      "end": 1.44
+    },
+    {
+      "word": "play",
+      "start": 1.44,
+      "end": 1.7
+    },
+    {
+      "word": "a",
+      "start": 1.7,
+      "end": 1.84
+    },
+    {
+      "word": "distinct",
+      "start": 1.84,
+      "end": 2.1
+    },
+    {
+      "word": "architectural",
+      "start": 2.1,
+      "end": 2.52
+    },
+    {
+      "word": "role.",
+      "start": 2.52,
+      "end": 3.02
+    },
+    {
+      "word": "Put",
+      "start": 3.28,
+      "end": 3.8
+    },
+    {
+      "word": "deterministic",
+      "start": 3.8,
+      "end": 4.3
+    },
+    {
+      "word": "code",
+      "start": 4.3,
+      "end": 4.58
+    },
+    {
+      "word": "inside",
+      "start": 4.58,
+      "end": 4.9
+    },
+    {
+      "word": "scripts,",
+      "start": 4.9,
+      "end": 5.28
+    },
+    {
+      "word": "such",
+      "start": 5.48,
+      "end": 5.72
+    },
+    {
+      "word": "as",
+      "start": 5.72,
+      "end": 5.88
+    },
+    {
+      "word": "a",
+      "start": 5.88,
+      "end": 5.94
+    },
+    {
+      "word": "Python",
+      "start": 5.94,
+      "end": 6.18
+    },
+    {
+      "word": "tool",
+      "start": 6.18,
+      "end": 6.48
+    },
+    {
+      "word": "that",
+      "start": 6.48,
+      "end": 6.68
+    },
+    {
+      "word": "validates",
+      "start": 6.68,
+      "end": 7.16
+    },
+    {
+      "word": "SQL",
+      "start": 7.16,
+      "end": 7.36
+    },
+    {
+      "word": "syntax",
+      "start": 7.36,
+      "end": 7.82
+    },
+    {
+      "word": "or",
+      "start": 7.82,
+      "end": 8.12
+    },
+    {
+      "word": "checks",
+      "start": 8.12,
+      "end": 8.32
+    },
+    {
+      "word": "PDF",
+      "start": 8.32,
+      "end": 8.54
+    },
+    {
+      "word": "margins",
+      "start": 8.54,
+      "end": 8.88
+    },
+    {
+      "word": "without",
+      "start": 8.88,
+      "end": 9.2
+    },
+    {
+      "word": "guessing.",
+      "start": 9.2,
+      "end": 9.52
+    },
+    {
+      "word": "Put",
+      "start": 9.74,
+      "end": 10.24
+    },
+    {
+      "word": "dense",
+      "start": 10.24,
+      "end": 10.52
+    },
+    {
+      "word": "lookup",
+      "start": 10.52,
+      "end": 10.8
+    },
+    {
+      "word": "material",
+      "start": 10.8,
+      "end": 11.04
+    },
+    {
+      "word": "inside",
+      "start": 11.04,
+      "end": 11.38
+    },
+    {
+      "word": "references,",
+      "start": 11.38,
+      "end": 11.76
+    },
+    {
+      "word": "such",
+      "start": 12.04,
+      "end": 12.36
+    },
+    {
+      "word": "as",
+      "start": 12.36,
+      "end": 12.52
+    },
+    {
+      "word": "database",
+      "start": 12.52,
+      "end": 12.76
+    },
+    {
+      "word": "table",
+      "start": 12.76,
+      "end": 13.06
+    },
+    {
+      "word": "catalogs",
+      "start": 13.06,
+      "end": 13.72
+    },
+    {
+      "word": "or",
+      "start": 13.72,
+      "end": 13.8
+    },
+    {
+      "word": "API",
+      "start": 13.8,
+      "end": 14.06
+    },
+    {
+      "word": "error",
+      "start": 14.06,
+      "end": 14.4
+    },
+    {
+      "word": "registries,",
+      "start": 14.4,
+      "end": 14.94
+    },
+    {
+      "word": "so",
+      "start": 15.02,
+      "end": 15.42
+    },
+    {
+      "word": "the",
+      "start": 15.42,
+      "end": 15.54
+    },
+    {
+      "word": "agent",
+      "start": 15.54,
+      "end": 15.76
+    },
+    {
+      "word": "reads",
+      "start": 15.76,
+      "end": 16.0
+    },
+    {
+      "word": "only",
+      "start": 16.0,
+      "end": 16.24
+    },
+    {
+      "word": "the",
+      "start": 16.24,
+      "end": 16.42
+    },
+    {
+      "word": "relevant",
+      "start": 16.42,
+      "end": 16.62
+    },
+    {
+      "word": "chapter.",
+      "start": 16.62,
+      "end": 16.98
+    },
+    {
+      "word": "Finally,",
+      "start": 17.46,
+      "end": 17.98
+    },
+    {
+      "word": "put",
+      "start": 18.06,
+      "end": 18.32
+    },
+    {
+      "word": "static",
+      "start": 18.32,
+      "end": 18.62
+    },
+    {
+      "word": "templates,",
+      "start": 18.62,
+      "end": 18.98
+    },
+    {
+      "word": "boilerplate",
+      "start": 19.22,
+      "end": 19.68
+    },
+    {
+      "word": "files,",
+      "start": 19.68,
+      "end": 20.0
+    },
+    {
+      "word": "or",
+      "start": 20.18,
+      "end": 20.32
+    },
+    {
+      "word": "brand",
+      "start": 20.32,
+      "end": 20.52
+    },
+    {
+      "word": "fonts",
+      "start": 20.52,
+      "end": 20.78
+    },
+    {
+      "word": "inside",
+      "start": 20.78,
+      "end": 21.06
+    },
+    {
+      "word": "assets",
+      "start": 21.06,
+      "end": 21.42
+    },
+    {
+      "word": "ready",
+      "start": 21.42,
+      "end": 21.76
+    },
+    {
+      "word": "to",
+      "start": 21.76,
+      "end": 21.94
+    },
+    {
+      "word": "be",
+      "start": 21.94,
+      "end": 21.98
+    },
+    {
+      "word": "copied",
+      "start": 21.98,
+      "end": 22.32
+    },
+    {
+      "word": "or",
+      "start": 22.32,
+      "end": 22.46
+    },
+    {
+      "word": "filled",
+      "start": 22.46,
+      "end": 22.66
+    },
+    {
+      "word": "without",
+      "start": 22.66,
+      "end": 22.9
+    },
+    {
+      "word": "cluttering",
+      "start": 22.9,
+      "end": 23.24
+    },
+    {
+      "word": "the",
+      "start": 23.24,
+      "end": 23.38
+    },
+    {
+      "word": "conversation.",
+      "start": 23.38,
+      "end": 23.64
+    }
+  ]
+}

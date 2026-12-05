@@ -1,0 +1,791 @@
+{
+  "audio": "023.finally-test-your.mp3",
+  "paragraph": 23,
+  "text": "Finally, test your skill before committing it to version control. Run three quick prompts against your agent: two realistic requests that should load the skill automatically, and one decoy prompt that should ignore it. Confirm that the model discovers the playbook on its own, executes your helper script, and returns clean output. Tweak any fuzzy wording in the description, commit the folder to Git, and your whole team inherits it.",
+  "transcript": "Finally, test your skill before committing it to version control. Run three quick prompts against your agent, two realistic requests that should load the skill automatically, and one decoy prompt that should ignore it. Confirm that the model discovers the playbook on its own, executes your helper script, and returns clean output. Tweak any fuzzy wording in the description, commit the folder to Git, and your whole team inherits it.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 20.36,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Finally,",
+      "start": 0.0,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 0.68,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.08,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 1.32,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 1.52,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "committing",
+      "start": 1.8,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 2.18,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.38,
+      "end": 2.5,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 2.5,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "control.",
+      "start": 2.7,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "Run",
+      "start": 3.38,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 3.82,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "quick",
+      "start": 4.04,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "prompts",
+      "start": 4.28,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 4.5,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.78,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "agent:",
+      "start": 4.96,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 5.42,
+      "end": 5.84,
+      "match": "exact"
+    },
+    {
+      "word": "realistic",
+      "start": 5.84,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 6.24,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 6.66,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "should",
+      "start": 6.96,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "load",
+      "start": 7.06,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.28,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 7.4,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "automatically,",
+      "start": 7.58,
+      "end": 8.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.32,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 8.74,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "decoy",
+      "start": 8.9,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 9.3,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 9.48,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "should",
+      "start": 9.66,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "ignore",
+      "start": 9.78,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 10.0,
+      "end": 10.16,
+      "match": "exact"
+    },
+    {
+      "word": "Confirm",
+      "start": 10.56,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.0,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.08,
+      "end": 11.14,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 11.14,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "discovers",
+      "start": 11.38,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.92,
+      "match": "exact"
+    },
+    {
+      "word": "playbook",
+      "start": 11.92,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 12.22,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 12.36,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "own,",
+      "start": 12.48,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "executes",
+      "start": 12.82,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 13.36,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 13.44,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "script,",
+      "start": 13.64,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.12,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "returns",
+      "start": 14.34,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 14.56,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "output.",
+      "start": 14.84,
+      "end": 15.1,
+      "match": "exact"
+    },
+    {
+      "word": "Tweak",
+      "start": 15.68,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 16.12,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "fuzzy",
+      "start": 16.2,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "wording",
+      "start": 16.46,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 16.74,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.92,
+      "end": 16.96,
+      "match": "exact"
+    },
+    {
+      "word": "description,",
+      "start": 16.96,
+      "end": 17.24,
+      "match": "exact"
+    },
+    {
+      "word": "commit",
+      "start": 17.54,
+      "end": 17.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.8,
+      "end": 17.96,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 17.96,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 18.18,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "Git,",
+      "start": 18.34,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.64,
+      "end": 18.82,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 18.82,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "whole",
+      "start": 18.9,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 19.06,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "inherits",
+      "start": 19.28,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 19.66,
+      "end": 19.74,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Finally,",
+      "start": 0.0,
+      "end": 0.56
+    },
+    {
+      "word": "test",
+      "start": 0.68,
+      "end": 1.08
+    },
+    {
+      "word": "your",
+      "start": 1.08,
+      "end": 1.32
+    },
+    {
+      "word": "skill",
+      "start": 1.32,
+      "end": 1.52
+    },
+    {
+      "word": "before",
+      "start": 1.52,
+      "end": 1.8
+    },
+    {
+      "word": "committing",
+      "start": 1.8,
+      "end": 2.18
+    },
+    {
+      "word": "it",
+      "start": 2.18,
+      "end": 2.38
+    },
+    {
+      "word": "to",
+      "start": 2.38,
+      "end": 2.5
+    },
+    {
+      "word": "version",
+      "start": 2.5,
+      "end": 2.7
+    },
+    {
+      "word": "control.",
+      "start": 2.7,
+      "end": 3.04
+    },
+    {
+      "word": "Run",
+      "start": 3.38,
+      "end": 3.82
+    },
+    {
+      "word": "three",
+      "start": 3.82,
+      "end": 4.04
+    },
+    {
+      "word": "quick",
+      "start": 4.04,
+      "end": 4.28
+    },
+    {
+      "word": "prompts",
+      "start": 4.28,
+      "end": 4.5
+    },
+    {
+      "word": "against",
+      "start": 4.5,
+      "end": 4.78
+    },
+    {
+      "word": "your",
+      "start": 4.78,
+      "end": 4.96
+    },
+    {
+      "word": "agent,",
+      "start": 4.96,
+      "end": 5.22
+    },
+    {
+      "word": "two",
+      "start": 5.42,
+      "end": 5.84
+    },
+    {
+      "word": "realistic",
+      "start": 5.84,
+      "end": 6.24
+    },
+    {
+      "word": "requests",
+      "start": 6.24,
+      "end": 6.66
+    },
+    {
+      "word": "that",
+      "start": 6.66,
+      "end": 6.96
+    },
+    {
+      "word": "should",
+      "start": 6.96,
+      "end": 7.06
+    },
+    {
+      "word": "load",
+      "start": 7.06,
+      "end": 7.28
+    },
+    {
+      "word": "the",
+      "start": 7.28,
+      "end": 7.4
+    },
+    {
+      "word": "skill",
+      "start": 7.4,
+      "end": 7.58
+    },
+    {
+      "word": "automatically,",
+      "start": 7.58,
+      "end": 8.0
+    },
+    {
+      "word": "and",
+      "start": 8.32,
+      "end": 8.74
+    },
+    {
+      "word": "one",
+      "start": 8.74,
+      "end": 8.9
+    },
+    {
+      "word": "decoy",
+      "start": 8.9,
+      "end": 9.3
+    },
+    {
+      "word": "prompt",
+      "start": 9.3,
+      "end": 9.48
+    },
+    {
+      "word": "that",
+      "start": 9.48,
+      "end": 9.66
+    },
+    {
+      "word": "should",
+      "start": 9.66,
+      "end": 9.78
+    },
+    {
+      "word": "ignore",
+      "start": 9.78,
+      "end": 10.0
+    },
+    {
+      "word": "it.",
+      "start": 10.0,
+      "end": 10.16
+    },
+    {
+      "word": "Confirm",
+      "start": 10.56,
+      "end": 11.0
+    },
+    {
+      "word": "that",
+      "start": 11.0,
+      "end": 11.08
+    },
+    {
+      "word": "the",
+      "start": 11.08,
+      "end": 11.14
+    },
+    {
+      "word": "model",
+      "start": 11.14,
+      "end": 11.38
+    },
+    {
+      "word": "discovers",
+      "start": 11.38,
+      "end": 11.66
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.92
+    },
+    {
+      "word": "playbook",
+      "start": 11.92,
+      "end": 12.22
+    },
+    {
+      "word": "on",
+      "start": 12.22,
+      "end": 12.36
+    },
+    {
+      "word": "its",
+      "start": 12.36,
+      "end": 12.48
+    },
+    {
+      "word": "own,",
+      "start": 12.48,
+      "end": 12.72
+    },
+    {
+      "word": "executes",
+      "start": 12.82,
+      "end": 13.36
+    },
+    {
+      "word": "your",
+      "start": 13.36,
+      "end": 13.44
+    },
+    {
+      "word": "helper",
+      "start": 13.44,
+      "end": 13.64
+    },
+    {
+      "word": "script,",
+      "start": 13.64,
+      "end": 13.86
+    },
+    {
+      "word": "and",
+      "start": 14.12,
+      "end": 14.34
+    },
+    {
+      "word": "returns",
+      "start": 14.34,
+      "end": 14.56
+    },
+    {
+      "word": "clean",
+      "start": 14.56,
+      "end": 14.84
+    },
+    {
+      "word": "output.",
+      "start": 14.84,
+      "end": 15.1
+    },
+    {
+      "word": "Tweak",
+      "start": 15.68,
+      "end": 16.12
+    },
+    {
+      "word": "any",
+      "start": 16.12,
+      "end": 16.2
+    },
+    {
+      "word": "fuzzy",
+      "start": 16.2,
+      "end": 16.46
+    },
+    {
+      "word": "wording",
+      "start": 16.46,
+      "end": 16.74
+    },
+    {
+      "word": "in",
+      "start": 16.74,
+      "end": 16.92
+    },
+    {
+      "word": "the",
+      "start": 16.92,
+      "end": 16.96
+    },
+    {
+      "word": "description,",
+      "start": 16.96,
+      "end": 17.24
+    },
+    {
+      "word": "commit",
+      "start": 17.54,
+      "end": 17.8
+    },
+    {
+      "word": "the",
+      "start": 17.8,
+      "end": 17.96
+    },
+    {
+      "word": "folder",
+      "start": 17.96,
+      "end": 18.18
+    },
+    {
+      "word": "to",
+      "start": 18.18,
+      "end": 18.34
+    },
+    {
+      "word": "Git,",
+      "start": 18.34,
+      "end": 18.5
+    },
+    {
+      "word": "and",
+      "start": 18.64,
+      "end": 18.82
+    },
+    {
+      "word": "your",
+      "start": 18.82,
+      "end": 18.9
+    },
+    {
+      "word": "whole",
+      "start": 18.9,
+      "end": 19.06
+    },
+    {
+      "word": "team",
+      "start": 19.06,
+      "end": 19.28
+    },
+    {
+      "word": "inherits",
+      "start": 19.28,
+      "end": 19.66
+    },
+    {
+      "word": "it.",
+      "start": 19.66,
+      "end": 19.74
+    }
+  ]
+}

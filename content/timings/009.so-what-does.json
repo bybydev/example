@@ -1,0 +1,943 @@
+{
+  "audio": "009.so-what-does.mp3",
+  "paragraph": 9,
+  "text": "So what does an Agent Skill actually look like on disk? At its core, a skill is just a plain directory containing one required entry point called a skill markdown file, plus three optional folders for scripts, references, and assets. There is no compiler, no build pipeline, and no background server to keep alive. Everything lives as plain text and code inside your repository, which means you can version skills in Git, review changes in pull requests, and share them with teammates immediately.",
+  "transcript": "So what does an agent skill actually look like on disk? At its core, a skill is just a plain directory containing one required entry point called a skill markdown file, plus three optional folders for scripts, references, and assets. There is no compiler, no build pipeline, and no background server to keep alive. Everything lives as plain text and code inside your repository, which means you can version skills in Git, review changes and pull requests, and share them with teammates immediately.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 24.24,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 74,
+      "word": "in",
+      "match": "approx",
+      "heard": "and",
+      "start": 21.44
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 0.28,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 0.38,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 0.5,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 0.62,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "Skill",
+      "start": 0.78,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 0.98,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "look",
+      "start": 1.36,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 1.66,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 1.88,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "disk?",
+      "start": 2.02,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "At",
+      "start": 2.54,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 2.98,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "core,",
+      "start": 3.14,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.5,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 3.6,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 3.82,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 3.96,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.12,
+      "end": 4.22,
+      "match": "exact"
+    },
+    {
+      "word": "plain",
+      "start": 4.22,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "directory",
+      "start": 4.44,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "containing",
+      "start": 4.86,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 5.2,
+      "end": 5.54,
+      "match": "exact"
+    },
+    {
+      "word": "required",
+      "start": 5.54,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "entry",
+      "start": 5.88,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "point",
+      "start": 6.16,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 6.44,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.72,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 6.82,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "markdown",
+      "start": 7.04,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "file,",
+      "start": 7.46,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "plus",
+      "start": 7.92,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 8.26,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "optional",
+      "start": 8.48,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "folders",
+      "start": 8.82,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.2,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "scripts,",
+      "start": 9.38,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "references,",
+      "start": 9.86,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.3,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "assets.",
+      "start": 10.46,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "There",
+      "start": 11.04,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 11.48,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 11.6,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "compiler,",
+      "start": 11.72,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 12.3,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 12.44,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline,",
+      "start": 12.68,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.22,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 13.38,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "background",
+      "start": 13.54,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 13.92,
+      "end": 14.22,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.22,
+      "end": 14.42,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 14.42,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "alive.",
+      "start": 14.54,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "Everything",
+      "start": 15.78,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "lives",
+      "start": 16.22,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 16.56,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "plain",
+      "start": 16.74,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "text",
+      "start": 16.94,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.26,
+      "end": 17.46,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 17.46,
+      "end": 17.68,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 17.68,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 18.04,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "repository,",
+      "start": 18.26,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 18.94,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "means",
+      "start": 19.22,
+      "end": 19.42,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 19.42,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 19.56,
+      "end": 19.62,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 19.62,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 19.86,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 20.12,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "Git,",
+      "start": 20.38,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 20.7,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 21.06,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 21.44,
+      "end": 21.64,
+      "match": "approx",
+      "heard": "and"
+    },
+    {
+      "word": "pull",
+      "start": 21.64,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "requests,",
+      "start": 21.76,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.38,
+      "end": 22.58,
+      "match": "exact"
+    },
+    {
+      "word": "share",
+      "start": 22.58,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 22.8,
+      "end": 22.94,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 22.94,
+      "end": 23.06,
+      "match": "exact"
+    },
+    {
+      "word": "teammates",
+      "start": 23.06,
+      "end": 23.28,
+      "match": "exact"
+    },
+    {
+      "word": "immediately.",
+      "start": 23.28,
+      "end": 23.66,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "what",
+      "start": 0.28,
+      "end": 0.38
+    },
+    {
+      "word": "does",
+      "start": 0.38,
+      "end": 0.5
+    },
+    {
+      "word": "an",
+      "start": 0.5,
+      "end": 0.62
+    },
+    {
+      "word": "agent",
+      "start": 0.62,
+      "end": 0.78
+    },
+    {
+      "word": "skill",
+      "start": 0.78,
+      "end": 0.98
+    },
+    {
+      "word": "actually",
+      "start": 0.98,
+      "end": 1.36
+    },
+    {
+      "word": "look",
+      "start": 1.36,
+      "end": 1.66
+    },
+    {
+      "word": "like",
+      "start": 1.66,
+      "end": 1.88
+    },
+    {
+      "word": "on",
+      "start": 1.88,
+      "end": 2.02
+    },
+    {
+      "word": "disk?",
+      "start": 2.02,
+      "end": 2.22
+    },
+    {
+      "word": "At",
+      "start": 2.54,
+      "end": 2.98
+    },
+    {
+      "word": "its",
+      "start": 2.98,
+      "end": 3.14
+    },
+    {
+      "word": "core,",
+      "start": 3.14,
+      "end": 3.36
+    },
+    {
+      "word": "a",
+      "start": 3.5,
+      "end": 3.6
+    },
+    {
+      "word": "skill",
+      "start": 3.6,
+      "end": 3.82
+    },
+    {
+      "word": "is",
+      "start": 3.82,
+      "end": 3.96
+    },
+    {
+      "word": "just",
+      "start": 3.96,
+      "end": 4.12
+    },
+    {
+      "word": "a",
+      "start": 4.12,
+      "end": 4.22
+    },
+    {
+      "word": "plain",
+      "start": 4.22,
+      "end": 4.44
+    },
+    {
+      "word": "directory",
+      "start": 4.44,
+      "end": 4.86
+    },
+    {
+      "word": "containing",
+      "start": 4.86,
+      "end": 5.2
+    },
+    {
+      "word": "one",
+      "start": 5.2,
+      "end": 5.54
+    },
+    {
+      "word": "required",
+      "start": 5.54,
+      "end": 5.88
+    },
+    {
+      "word": "entry",
+      "start": 5.88,
+      "end": 6.16
+    },
+    {
+      "word": "point",
+      "start": 6.16,
+      "end": 6.44
+    },
+    {
+      "word": "called",
+      "start": 6.44,
+      "end": 6.72
+    },
+    {
+      "word": "a",
+      "start": 6.72,
+      "end": 6.82
+    },
+    {
+      "word": "skill",
+      "start": 6.82,
+      "end": 7.04
+    },
+    {
+      "word": "markdown",
+      "start": 7.04,
+      "end": 7.46
+    },
+    {
+      "word": "file,",
+      "start": 7.46,
+      "end": 7.72
+    },
+    {
+      "word": "plus",
+      "start": 7.92,
+      "end": 8.26
+    },
+    {
+      "word": "three",
+      "start": 8.26,
+      "end": 8.48
+    },
+    {
+      "word": "optional",
+      "start": 8.48,
+      "end": 8.82
+    },
+    {
+      "word": "folders",
+      "start": 8.82,
+      "end": 9.2
+    },
+    {
+      "word": "for",
+      "start": 9.2,
+      "end": 9.38
+    },
+    {
+      "word": "scripts,",
+      "start": 9.38,
+      "end": 9.72
+    },
+    {
+      "word": "references,",
+      "start": 9.86,
+      "end": 10.12
+    },
+    {
+      "word": "and",
+      "start": 10.3,
+      "end": 10.46
+    },
+    {
+      "word": "assets.",
+      "start": 10.46,
+      "end": 10.7
+    },
+    {
+      "word": "There",
+      "start": 11.04,
+      "end": 11.48
+    },
+    {
+      "word": "is",
+      "start": 11.48,
+      "end": 11.6
+    },
+    {
+      "word": "no",
+      "start": 11.6,
+      "end": 11.72
+    },
+    {
+      "word": "compiler,",
+      "start": 11.72,
+      "end": 12.16
+    },
+    {
+      "word": "no",
+      "start": 12.3,
+      "end": 12.44
+    },
+    {
+      "word": "build",
+      "start": 12.44,
+      "end": 12.68
+    },
+    {
+      "word": "pipeline,",
+      "start": 12.68,
+      "end": 12.94
+    },
+    {
+      "word": "and",
+      "start": 13.22,
+      "end": 13.38
+    },
+    {
+      "word": "no",
+      "start": 13.38,
+      "end": 13.54
+    },
+    {
+      "word": "background",
+      "start": 13.54,
+      "end": 13.92
+    },
+    {
+      "word": "server",
+      "start": 13.92,
+      "end": 14.22
+    },
+    {
+      "word": "to",
+      "start": 14.22,
+      "end": 14.42
+    },
+    {
+      "word": "keep",
+      "start": 14.42,
+      "end": 14.54
+    },
+    {
+      "word": "alive.",
+      "start": 14.54,
+      "end": 14.74
+    },
+    {
+      "word": "Everything",
+      "start": 15.78,
+      "end": 16.22
+    },
+    {
+      "word": "lives",
+      "start": 16.22,
+      "end": 16.56
+    },
+    {
+      "word": "as",
+      "start": 16.56,
+      "end": 16.74
+    },
+    {
+      "word": "plain",
+      "start": 16.74,
+      "end": 16.94
+    },
+    {
+      "word": "text",
+      "start": 16.94,
+      "end": 17.26
+    },
+    {
+      "word": "and",
+      "start": 17.26,
+      "end": 17.46
+    },
+    {
+      "word": "code",
+      "start": 17.46,
+      "end": 17.68
+    },
+    {
+      "word": "inside",
+      "start": 17.68,
+      "end": 18.04
+    },
+    {
+      "word": "your",
+      "start": 18.04,
+      "end": 18.26
+    },
+    {
+      "word": "repository,",
+      "start": 18.26,
+      "end": 18.66
+    },
+    {
+      "word": "which",
+      "start": 18.94,
+      "end": 19.22
+    },
+    {
+      "word": "means",
+      "start": 19.22,
+      "end": 19.42
+    },
+    {
+      "word": "you",
+      "start": 19.42,
+      "end": 19.56
+    },
+    {
+      "word": "can",
+      "start": 19.56,
+      "end": 19.62
+    },
+    {
+      "word": "version",
+      "start": 19.62,
+      "end": 19.86
+    },
+    {
+      "word": "skills",
+      "start": 19.86,
+      "end": 20.12
+    },
+    {
+      "word": "in",
+      "start": 20.12,
+      "end": 20.38
+    },
+    {
+      "word": "Git,",
+      "start": 20.38,
+      "end": 20.54
+    },
+    {
+      "word": "review",
+      "start": 20.7,
+      "end": 21.06
+    },
+    {
+      "word": "changes",
+      "start": 21.06,
+      "end": 21.44
+    },
+    {
+      "word": "and",
+      "start": 21.44,
+      "end": 21.64
+    },
+    {
+      "word": "pull",
+      "start": 21.64,
+      "end": 21.76
+    },
+    {
+      "word": "requests,",
+      "start": 21.76,
+      "end": 22.12
+    },
+    {
+      "word": "and",
+      "start": 22.38,
+      "end": 22.58
+    },
+    {
+      "word": "share",
+      "start": 22.58,
+      "end": 22.8
+    },
+    {
+      "word": "them",
+      "start": 22.8,
+      "end": 22.94
+    },
+    {
+      "word": "with",
+      "start": 22.94,
+      "end": 23.06
+    },
+    {
+      "word": "teammates",
+      "start": 23.06,
+      "end": 23.28
+    },
+    {
+      "word": "immediately.",
+      "start": 23.28,
+      "end": 23.66
+    }
+  ]
+}

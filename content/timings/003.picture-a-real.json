@@ -1,0 +1,834 @@
+{
+  "audio": "003.picture-a-real.mp3",
+  "paragraph": 3,
+  "text": "Picture a real engineering repo with fifteen specialized workflows. You have code review checklists, invoice layout templates, database tuning guides, and deployment runbooks. If your agent loads all fifteen playbooks upfront, twenty to forty thousand tokens vanish before you even type a prompt. Those stale instructions sit in active memory across every tool call and every retry, bloating latency and crowding out the actual source files your agent needs to reason about.",
+  "transcript": "Picture a real engineering repo with 15 specialized workflows. You have code review checklists, invoice layout templates, database tuning guides, and deployment runbooks. If your agent loads all 15 playbooks up front, 20,000 to 40,000 tokens vanish before you even type a prompt. Those stale instructions sit in active memory across every tool call and every retry, bloating latency and crowding out the actual source files your agent needs to reason about.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 23.6,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 34,
+      "word": "thousand",
+      "match": "approx",
+      "heard": ",000",
+      "start": 12.66
+    }
+  ],
+  "extra_heard": [
+    ",000"
+  ],
+  "words": [
+    {
+      "word": "Picture",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.38,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 0.6,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 0.86,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "repo",
+      "start": 1.24,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 1.62,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "fifteen",
+      "start": 2.0,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "specialized",
+      "start": 2.32,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "workflows.",
+      "start": 2.9,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 3.78,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "have",
+      "start": 4.3,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 4.42,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 4.64,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "checklists,",
+      "start": 4.84,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "invoice",
+      "start": 5.66,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "layout",
+      "start": 5.94,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "templates,",
+      "start": 6.26,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 6.9,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "tuning",
+      "start": 7.2,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "guides,",
+      "start": 7.48,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.0,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "deployment",
+      "start": 8.18,
+      "end": 8.44,
+      "match": "exact"
+    },
+    {
+      "word": "runbooks.",
+      "start": 8.44,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 9.26,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 9.78,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 9.9,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "loads",
+      "start": 10.14,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 10.38,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "fifteen",
+      "start": 10.62,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "playbooks",
+      "start": 10.92,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "upfront,",
+      "start": 11.4,
+      "end": 11.74,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 11.94,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.5,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 12.52,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "thousand",
+      "start": 12.66,
+      "end": 13.02,
+      "match": "approx",
+      "heard": ",000"
+    },
+    {
+      "word": "tokens",
+      "start": 13.02,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "vanish",
+      "start": 13.22,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 13.68,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 13.94,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 14.12,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "type",
+      "start": 14.34,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 14.56,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "prompt.",
+      "start": 14.66,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "Those",
+      "start": 15.24,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "stale",
+      "start": 15.72,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 16.04,
+      "end": 16.32,
+      "match": "exact"
+    },
+    {
+      "word": "sit",
+      "start": 16.32,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 16.76,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "active",
+      "start": 16.9,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 17.14,
+      "end": 17.44,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 17.44,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 17.76,
+      "end": 18.08,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 18.08,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 18.34,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.58,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 18.78,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "retry,",
+      "start": 18.96,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "bloating",
+      "start": 19.52,
+      "end": 20.02,
+      "match": "exact"
+    },
+    {
+      "word": "latency",
+      "start": 20.02,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.3,
+      "end": 20.68,
+      "match": "exact"
+    },
+    {
+      "word": "crowding",
+      "start": 20.68,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 20.98,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.14,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "actual",
+      "start": 21.26,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 21.5,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "files",
+      "start": 21.78,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 22.06,
+      "end": 22.32,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 22.32,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "needs",
+      "start": 22.52,
+      "end": 22.68,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 22.68,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "reason",
+      "start": 22.86,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "about.",
+      "start": 23.02,
+      "end": 23.22,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Picture",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "a",
+      "start": 0.38,
+      "end": 0.6
+    },
+    {
+      "word": "real",
+      "start": 0.6,
+      "end": 0.86
+    },
+    {
+      "word": "engineering",
+      "start": 0.86,
+      "end": 1.24
+    },
+    {
+      "word": "repo",
+      "start": 1.24,
+      "end": 1.62
+    },
+    {
+      "word": "with",
+      "start": 1.62,
+      "end": 2.0
+    },
+    {
+      "word": "15",
+      "start": 2.0,
+      "end": 2.32
+    },
+    {
+      "word": "specialized",
+      "start": 2.32,
+      "end": 2.9
+    },
+    {
+      "word": "workflows.",
+      "start": 2.9,
+      "end": 3.38
+    },
+    {
+      "word": "You",
+      "start": 3.78,
+      "end": 4.3
+    },
+    {
+      "word": "have",
+      "start": 4.3,
+      "end": 4.42
+    },
+    {
+      "word": "code",
+      "start": 4.42,
+      "end": 4.64
+    },
+    {
+      "word": "review",
+      "start": 4.64,
+      "end": 4.84
+    },
+    {
+      "word": "checklists,",
+      "start": 4.84,
+      "end": 5.4
+    },
+    {
+      "word": "invoice",
+      "start": 5.66,
+      "end": 5.94
+    },
+    {
+      "word": "layout",
+      "start": 5.94,
+      "end": 6.26
+    },
+    {
+      "word": "templates,",
+      "start": 6.26,
+      "end": 6.6
+    },
+    {
+      "word": "database",
+      "start": 6.9,
+      "end": 7.2
+    },
+    {
+      "word": "tuning",
+      "start": 7.2,
+      "end": 7.48
+    },
+    {
+      "word": "guides,",
+      "start": 7.48,
+      "end": 7.8
+    },
+    {
+      "word": "and",
+      "start": 8.0,
+      "end": 8.18
+    },
+    {
+      "word": "deployment",
+      "start": 8.18,
+      "end": 8.44
+    },
+    {
+      "word": "runbooks.",
+      "start": 8.44,
+      "end": 8.86
+    },
+    {
+      "word": "If",
+      "start": 9.26,
+      "end": 9.78
+    },
+    {
+      "word": "your",
+      "start": 9.78,
+      "end": 9.9
+    },
+    {
+      "word": "agent",
+      "start": 9.9,
+      "end": 10.14
+    },
+    {
+      "word": "loads",
+      "start": 10.14,
+      "end": 10.38
+    },
+    {
+      "word": "all",
+      "start": 10.38,
+      "end": 10.62
+    },
+    {
+      "word": "15",
+      "start": 10.62,
+      "end": 10.92
+    },
+    {
+      "word": "playbooks",
+      "start": 10.92,
+      "end": 11.4
+    },
+    {
+      "word": "up",
+      "start": 11.4,
+      "end": 11.56
+    },
+    {
+      "word": "front,",
+      "start": 11.56,
+      "end": 11.74
+    },
+    {
+      "word": "20",
+      "start": 11.94,
+      "end": 12.3
+    },
+    {
+      "word": ",000",
+      "start": 12.3,
+      "end": 12.5
+    },
+    {
+      "word": "to",
+      "start": 12.5,
+      "end": 12.52
+    },
+    {
+      "word": "40",
+      "start": 12.52,
+      "end": 12.66
+    },
+    {
+      "word": ",000",
+      "start": 12.66,
+      "end": 13.02
+    },
+    {
+      "word": "tokens",
+      "start": 13.02,
+      "end": 13.22
+    },
+    {
+      "word": "vanish",
+      "start": 13.22,
+      "end": 13.68
+    },
+    {
+      "word": "before",
+      "start": 13.68,
+      "end": 13.94
+    },
+    {
+      "word": "you",
+      "start": 13.94,
+      "end": 14.12
+    },
+    {
+      "word": "even",
+      "start": 14.12,
+      "end": 14.34
+    },
+    {
+      "word": "type",
+      "start": 14.34,
+      "end": 14.56
+    },
+    {
+      "word": "a",
+      "start": 14.56,
+      "end": 14.66
+    },
+    {
+      "word": "prompt.",
+      "start": 14.66,
+      "end": 14.9
+    },
+    {
+      "word": "Those",
+      "start": 15.24,
+      "end": 15.72
+    },
+    {
+      "word": "stale",
+      "start": 15.72,
+      "end": 16.04
+    },
+    {
+      "word": "instructions",
+      "start": 16.04,
+      "end": 16.32
+    },
+    {
+      "word": "sit",
+      "start": 16.32,
+      "end": 16.76
+    },
+    {
+      "word": "in",
+      "start": 16.76,
+      "end": 16.9
+    },
+    {
+      "word": "active",
+      "start": 16.9,
+      "end": 17.14
+    },
+    {
+      "word": "memory",
+      "start": 17.14,
+      "end": 17.44
+    },
+    {
+      "word": "across",
+      "start": 17.44,
+      "end": 17.76
+    },
+    {
+      "word": "every",
+      "start": 17.76,
+      "end": 18.08
+    },
+    {
+      "word": "tool",
+      "start": 18.08,
+      "end": 18.34
+    },
+    {
+      "word": "call",
+      "start": 18.34,
+      "end": 18.58
+    },
+    {
+      "word": "and",
+      "start": 18.58,
+      "end": 18.78
+    },
+    {
+      "word": "every",
+      "start": 18.78,
+      "end": 18.96
+    },
+    {
+      "word": "retry,",
+      "start": 18.96,
+      "end": 19.44
+    },
+    {
+      "word": "bloating",
+      "start": 19.52,
+      "end": 20.02
+    },
+    {
+      "word": "latency",
+      "start": 20.02,
+      "end": 20.3
+    },
+    {
+      "word": "and",
+      "start": 20.3,
+      "end": 20.68
+    },
+    {
+      "word": "crowding",
+      "start": 20.68,
+      "end": 20.98
+    },
+    {
+      "word": "out",
+      "start": 20.98,
+      "end": 21.14
+    },
+    {
+      "word": "the",
+      "start": 21.14,
+      "end": 21.26
+    },
+    {
+      "word": "actual",
+      "start": 21.26,
+      "end": 21.5
+    },
+    {
+      "word": "source",
+      "start": 21.5,
+      "end": 21.78
+    },
+    {
+      "word": "files",
+      "start": 21.78,
+      "end": 22.06
+    },
+    {
+      "word": "your",
+      "start": 22.06,
+      "end": 22.32
+    },
+    {
+      "word": "agent",
+      "start": 22.32,
+      "end": 22.52
+    },
+    {
+      "word": "needs",
+      "start": 22.52,
+      "end": 22.68
+    },
+    {
+      "word": "to",
+      "start": 22.68,
+      "end": 22.86
+    },
+    {
+      "word": "reason",
+      "start": 22.86,
+      "end": 23.02
+    },
+    {
+      "word": "about.",
+      "start": 23.02,
+      "end": 23.22
+    }
+  ]
+}

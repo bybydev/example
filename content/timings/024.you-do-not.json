@@ -1,0 +1,811 @@
+{
+  "audio": "024.you-do-not.mp3",
+  "paragraph": 24,
+  "text": "You do not have to write every workflow from scratch, because a rich open ecosystem is already thriving on GitHub. Anthropic maintains an official reference repository covering polished document generation for spreadsheets, slides, and PDFs alongside interface design patterns. Vercel publishes framework playbooks tuned for modern web architecture and performance reviews. Meanwhile, community projects like Superpowers package complete software engineering disciplines such as structured brainstorming, planning, and strict test driven loops.",
+  "transcript": "You do not have to write every workflow from scratch, because a rich, open ecosystem is already thriving on GitHub. Anthropic maintains an official reference repository covering polished document generation for spreadsheets, slides, and PDFs alongside interface design patterns. Versal publishes framework playbooks tuned for modern web architecture and performance reviews. Meanwhile, community projects like Superpower's package complete software engineering disciplines such as structured brainstorming, planning, and strict test-driven loops.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 28.16,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 39,
+      "word": "Vercel",
+      "match": "approx",
+      "heard": "Versal",
+      "start": 14.98
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 0.28,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 0.34,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "have",
+      "start": 0.56,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 0.7,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 0.88,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.04,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 1.36,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 1.76,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "scratch,",
+      "start": 1.98,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 2.5,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.98,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "rich",
+      "start": 3.12,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 3.44,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "ecosystem",
+      "start": 3.68,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 4.16,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 4.58,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "thriving",
+      "start": 4.82,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 5.26,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "GitHub.",
+      "start": 5.46,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 6.2,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "maintains",
+      "start": 6.84,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 7.32,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "official",
+      "start": 7.62,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "reference",
+      "start": 7.92,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 8.26,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "covering",
+      "start": 8.76,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "polished",
+      "start": 9.26,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "document",
+      "start": 9.72,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "generation",
+      "start": 10.06,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 10.46,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "spreadsheets,",
+      "start": 10.92,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "slides,",
+      "start": 11.6,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.2,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "PDFs",
+      "start": 12.28,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 12.86,
+      "end": 13.04,
+      "match": "exact"
+    },
+    {
+      "word": "interface",
+      "start": 13.04,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "design",
+      "start": 13.58,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "patterns.",
+      "start": 13.92,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "Vercel",
+      "start": 14.98,
+      "end": 15.62,
+      "match": "approx",
+      "heard": "Versal"
+    },
+    {
+      "word": "publishes",
+      "start": 15.62,
+      "end": 16.18,
+      "match": "exact"
+    },
+    {
+      "word": "framework",
+      "start": 16.18,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "playbooks",
+      "start": 16.44,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "tuned",
+      "start": 17.0,
+      "end": 17.3,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 17.3,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "modern",
+      "start": 17.52,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "web",
+      "start": 17.84,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 18.0,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.42,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "performance",
+      "start": 18.78,
+      "end": 19.02,
+      "match": "exact"
+    },
+    {
+      "word": "reviews.",
+      "start": 19.02,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 19.88,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "community",
+      "start": 20.78,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "projects",
+      "start": 21.06,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 21.54,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "Superpowers",
+      "start": 21.86,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "package",
+      "start": 22.42,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "complete",
+      "start": 22.66,
+      "end": 23.04,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 23.04,
+      "end": 23.48,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 23.48,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "disciplines",
+      "start": 23.8,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "such",
+      "start": 24.32,
+      "end": 24.74,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 24.74,
+      "end": 24.9,
+      "match": "exact"
+    },
+    {
+      "word": "structured",
+      "start": 24.9,
+      "end": 25.2,
+      "match": "exact"
+    },
+    {
+      "word": "brainstorming,",
+      "start": 25.2,
+      "end": 25.92,
+      "match": "exact"
+    },
+    {
+      "word": "planning,",
+      "start": 25.94,
+      "end": 26.3,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.5,
+      "end": 26.88,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 26.88,
+      "end": 27.06,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 27.06,
+      "end": 27.3,
+      "match": "exact"
+    },
+    {
+      "word": "driven",
+      "start": 27.3,
+      "end": 27.54,
+      "match": "exact"
+    },
+    {
+      "word": "loops.",
+      "start": 27.54,
+      "end": 27.86,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "do",
+      "start": 0.28,
+      "end": 0.34
+    },
+    {
+      "word": "not",
+      "start": 0.34,
+      "end": 0.56
+    },
+    {
+      "word": "have",
+      "start": 0.56,
+      "end": 0.7
+    },
+    {
+      "word": "to",
+      "start": 0.7,
+      "end": 0.88
+    },
+    {
+      "word": "write",
+      "start": 0.88,
+      "end": 1.04
+    },
+    {
+      "word": "every",
+      "start": 1.04,
+      "end": 1.36
+    },
+    {
+      "word": "workflow",
+      "start": 1.36,
+      "end": 1.76
+    },
+    {
+      "word": "from",
+      "start": 1.76,
+      "end": 1.98
+    },
+    {
+      "word": "scratch,",
+      "start": 1.98,
+      "end": 2.28
+    },
+    {
+      "word": "because",
+      "start": 2.5,
+      "end": 2.98
+    },
+    {
+      "word": "a",
+      "start": 2.98,
+      "end": 3.12
+    },
+    {
+      "word": "rich,",
+      "start": 3.12,
+      "end": 3.4
+    },
+    {
+      "word": "open",
+      "start": 3.44,
+      "end": 3.68
+    },
+    {
+      "word": "ecosystem",
+      "start": 3.68,
+      "end": 4.16
+    },
+    {
+      "word": "is",
+      "start": 4.16,
+      "end": 4.58
+    },
+    {
+      "word": "already",
+      "start": 4.58,
+      "end": 4.82
+    },
+    {
+      "word": "thriving",
+      "start": 4.82,
+      "end": 5.26
+    },
+    {
+      "word": "on",
+      "start": 5.26,
+      "end": 5.46
+    },
+    {
+      "word": "GitHub.",
+      "start": 5.46,
+      "end": 5.66
+    },
+    {
+      "word": "Anthropic",
+      "start": 6.2,
+      "end": 6.84
+    },
+    {
+      "word": "maintains",
+      "start": 6.84,
+      "end": 7.32
+    },
+    {
+      "word": "an",
+      "start": 7.32,
+      "end": 7.62
+    },
+    {
+      "word": "official",
+      "start": 7.62,
+      "end": 7.92
+    },
+    {
+      "word": "reference",
+      "start": 7.92,
+      "end": 8.26
+    },
+    {
+      "word": "repository",
+      "start": 8.26,
+      "end": 8.76
+    },
+    {
+      "word": "covering",
+      "start": 8.76,
+      "end": 9.26
+    },
+    {
+      "word": "polished",
+      "start": 9.26,
+      "end": 9.72
+    },
+    {
+      "word": "document",
+      "start": 9.72,
+      "end": 10.06
+    },
+    {
+      "word": "generation",
+      "start": 10.06,
+      "end": 10.46
+    },
+    {
+      "word": "for",
+      "start": 10.46,
+      "end": 10.92
+    },
+    {
+      "word": "spreadsheets,",
+      "start": 10.92,
+      "end": 11.58
+    },
+    {
+      "word": "slides,",
+      "start": 11.6,
+      "end": 11.94
+    },
+    {
+      "word": "and",
+      "start": 12.2,
+      "end": 12.28
+    },
+    {
+      "word": "PDFs",
+      "start": 12.28,
+      "end": 12.86
+    },
+    {
+      "word": "alongside",
+      "start": 12.86,
+      "end": 13.04
+    },
+    {
+      "word": "interface",
+      "start": 13.04,
+      "end": 13.58
+    },
+    {
+      "word": "design",
+      "start": 13.58,
+      "end": 13.92
+    },
+    {
+      "word": "patterns.",
+      "start": 13.92,
+      "end": 14.36
+    },
+    {
+      "word": "Versal",
+      "start": 14.98,
+      "end": 15.62
+    },
+    {
+      "word": "publishes",
+      "start": 15.62,
+      "end": 16.18
+    },
+    {
+      "word": "framework",
+      "start": 16.18,
+      "end": 16.44
+    },
+    {
+      "word": "playbooks",
+      "start": 16.44,
+      "end": 17.0
+    },
+    {
+      "word": "tuned",
+      "start": 17.0,
+      "end": 17.3
+    },
+    {
+      "word": "for",
+      "start": 17.3,
+      "end": 17.52
+    },
+    {
+      "word": "modern",
+      "start": 17.52,
+      "end": 17.84
+    },
+    {
+      "word": "web",
+      "start": 17.84,
+      "end": 18.0
+    },
+    {
+      "word": "architecture",
+      "start": 18.0,
+      "end": 18.42
+    },
+    {
+      "word": "and",
+      "start": 18.42,
+      "end": 18.78
+    },
+    {
+      "word": "performance",
+      "start": 18.78,
+      "end": 19.02
+    },
+    {
+      "word": "reviews.",
+      "start": 19.02,
+      "end": 19.4
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 19.88,
+      "end": 20.52
+    },
+    {
+      "word": "community",
+      "start": 20.78,
+      "end": 21.06
+    },
+    {
+      "word": "projects",
+      "start": 21.06,
+      "end": 21.54
+    },
+    {
+      "word": "like",
+      "start": 21.54,
+      "end": 21.86
+    },
+    {
+      "word": "Superpower's",
+      "start": 21.86,
+      "end": 22.42
+    },
+    {
+      "word": "package",
+      "start": 22.42,
+      "end": 22.66
+    },
+    {
+      "word": "complete",
+      "start": 22.66,
+      "end": 23.04
+    },
+    {
+      "word": "software",
+      "start": 23.04,
+      "end": 23.48
+    },
+    {
+      "word": "engineering",
+      "start": 23.48,
+      "end": 23.8
+    },
+    {
+      "word": "disciplines",
+      "start": 23.8,
+      "end": 24.32
+    },
+    {
+      "word": "such",
+      "start": 24.32,
+      "end": 24.74
+    },
+    {
+      "word": "as",
+      "start": 24.74,
+      "end": 24.9
+    },
+    {
+      "word": "structured",
+      "start": 24.9,
+      "end": 25.2
+    },
+    {
+      "word": "brainstorming,",
+      "start": 25.2,
+      "end": 25.92
+    },
+    {
+      "word": "planning,",
+      "start": 25.94,
+      "end": 26.3
+    },
+    {
+      "word": "and",
+      "start": 26.5,
+      "end": 26.88
+    },
+    {
+      "word": "strict",
+      "start": 26.88,
+      "end": 27.06
+    },
+    {
+      "word": "test",
+      "start": 27.06,
+      "end": 27.3
+    },
+    {
+      "word": "-driven",
+      "start": 27.3,
+      "end": 27.54
+    },
+    {
+      "word": "loops.",
+      "start": 27.54,
+      "end": 27.86
+    }
+  ]
+}

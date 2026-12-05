@@ -30,23 +30,92 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The Bloated Prompt Paradox",
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-problem",
+      "title": "Why Mega-Prompts Break Down",
       "paragraphs": [
-        2
+        2,
+        3,
+        4
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "03-progressive-disclosure",
+      "title": "Progressive Disclosure: The 3-Tier Loading Engine",
       "paragraphs": [
-        3
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "04-anatomy",
+      "title": "Anatomy of a Real Skill Folder",
+      "paragraphs": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "05-ecosystem-map",
+      "title": "Skills vs. MCP vs. Rules vs. Subagents",
+      "paragraphs": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "06-authoring-craft",
+      "title": "Designing Great Skills (and Common Pitfalls)",
+      "paragraphs": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "07-build-first-skill",
+      "title": "Build Your First Agent Skill",
+      "paragraphs": [
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "08-popular-github-skills",
+      "title": "Popular Agent Skills on GitHub",
+      "paragraphs": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "09-portability-security",
+      "title": "Open Standard Portability & Security Risks",
+      "paragraphs": [
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "10-outro",
+      "title": "Recap & Outro",
+      "paragraphs": [
+        29,
+        30
       ]
     }
   ]
