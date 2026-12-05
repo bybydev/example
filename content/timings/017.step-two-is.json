@@ -1,0 +1,1019 @@
+{
+  "audio": "017.step-two-is.mp3",
+  "paragraph": 17,
+  "text": "Step two is a tiny runner script that automates isolation. Write a fifty line shell or Python wrapper that takes a ticket filename, spins up a fresh Git worktree on a new branch, and launches a headless coding agent like Claude Code or Codex inside a Docker container. Pass the specification as the prompt, set a hard timeout, and automatically open a draft pull request when the worker finishes. No heavy orchestrator is required. A small loop over two or three queued tickets already gives you genuine overnight parallelism.",
+  "transcript": "Step 2 is a tiny runner script that automates isolation. Write a 50-line shell or Python wrapper that takes a ticket file name, spins up a fresh Git work tree on a new branch, and launches a headless coding agent like Cloud Code or Codex inside a Docker container. Pass the specification as the prompt, set a hard timeout, and automatically open a draft pull request when the worker finishes. No heavy orchestrator is required. A small loop over two or three queued tickets already gives you genuine overnight parallelism.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 27.84,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 40,
+      "word": "Claude",
+      "match": "approx",
+      "heard": "Cloud",
+      "start": 11.26
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Step",
+      "start": 0.0,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 0.54,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.8,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.02,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "tiny",
+      "start": 1.14,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "runner",
+      "start": 1.4,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "script",
+      "start": 1.62,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 1.86,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "automates",
+      "start": 2.18,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "isolation.",
+      "start": 2.62,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "Write",
+      "start": 3.46,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.88,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "fifty",
+      "start": 4.04,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 4.28,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 4.58,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 4.8,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "Python",
+      "start": 5.08,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "wrapper",
+      "start": 5.32,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 5.7,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "takes",
+      "start": 5.94,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.16,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 6.26,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "filename,",
+      "start": 6.44,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "spins",
+      "start": 7.1,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 7.5,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.8,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 7.9,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "Git",
+      "start": 8.12,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "worktree",
+      "start": 8.32,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 8.72,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.86,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 8.94,
+      "end": 9.08,
+      "match": "exact"
+    },
+    {
+      "word": "branch,",
+      "start": 9.08,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.56,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "launches",
+      "start": 9.78,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.08,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "headless",
+      "start": 10.24,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 10.5,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 10.72,
+      "end": 11.06,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 11.06,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "Claude",
+      "start": 11.26,
+      "end": 11.5,
+      "match": "approx",
+      "heard": "Cloud"
+    },
+    {
+      "word": "Code",
+      "start": 11.5,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 11.72,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "Codex",
+      "start": 12.0,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 12.44,
+      "end": 12.74,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.74,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "Docker",
+      "start": 12.98,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "container.",
+      "start": 13.14,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "Pass",
+      "start": 14.28,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.76,
+      "end": 14.94,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 14.94,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 15.36,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.76,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "prompt,",
+      "start": 15.84,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "set",
+      "start": 16.32,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.56,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "hard",
+      "start": 16.72,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "timeout,",
+      "start": 16.92,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.48,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "automatically",
+      "start": 17.76,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 18.12,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.54,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "draft",
+      "start": 18.7,
+      "end": 18.94,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 18.94,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 19.14,
+      "end": 19.42,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 19.42,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.72,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 19.82,
+      "end": 19.98,
+      "match": "exact"
+    },
+    {
+      "word": "finishes.",
+      "start": 19.98,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "No",
+      "start": 21.34,
+      "end": 21.82,
+      "match": "exact"
+    },
+    {
+      "word": "heavy",
+      "start": 21.82,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "orchestrator",
+      "start": 22.06,
+      "end": 22.62,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 22.62,
+      "end": 22.78,
+      "match": "exact"
+    },
+    {
+      "word": "required.",
+      "start": 22.78,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 23.42,
+      "end": 23.68,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 23.68,
+      "end": 23.9,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 23.9,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 24.18,
+      "end": 24.38,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 24.38,
+      "end": 24.56,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 24.56,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 24.7,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "queued",
+      "start": 24.86,
+      "end": 25.16,
+      "match": "exact"
+    },
+    {
+      "word": "tickets",
+      "start": 25.16,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 25.4,
+      "end": 25.72,
+      "match": "exact"
+    },
+    {
+      "word": "gives",
+      "start": 25.72,
+      "end": 25.98,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 25.98,
+      "end": 26.14,
+      "match": "exact"
+    },
+    {
+      "word": "genuine",
+      "start": 26.14,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "overnight",
+      "start": 26.46,
+      "end": 26.78,
+      "match": "exact"
+    },
+    {
+      "word": "parallelism.",
+      "start": 26.78,
+      "end": 27.54,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Step",
+      "start": 0.0,
+      "end": 0.54
+    },
+    {
+      "word": "2",
+      "start": 0.54,
+      "end": 0.8
+    },
+    {
+      "word": "is",
+      "start": 0.8,
+      "end": 1.02
+    },
+    {
+      "word": "a",
+      "start": 1.02,
+      "end": 1.14
+    },
+    {
+      "word": "tiny",
+      "start": 1.14,
+      "end": 1.4
+    },
+    {
+      "word": "runner",
+      "start": 1.4,
+      "end": 1.62
+    },
+    {
+      "word": "script",
+      "start": 1.62,
+      "end": 1.86
+    },
+    {
+      "word": "that",
+      "start": 1.86,
+      "end": 2.18
+    },
+    {
+      "word": "automates",
+      "start": 2.18,
+      "end": 2.62
+    },
+    {
+      "word": "isolation.",
+      "start": 2.62,
+      "end": 2.9
+    },
+    {
+      "word": "Write",
+      "start": 3.46,
+      "end": 3.88
+    },
+    {
+      "word": "a",
+      "start": 3.88,
+      "end": 4.04
+    },
+    {
+      "word": "50",
+      "start": 4.04,
+      "end": 4.28
+    },
+    {
+      "word": "-line",
+      "start": 4.28,
+      "end": 4.58
+    },
+    {
+      "word": "shell",
+      "start": 4.58,
+      "end": 4.8
+    },
+    {
+      "word": "or",
+      "start": 4.8,
+      "end": 5.08
+    },
+    {
+      "word": "Python",
+      "start": 5.08,
+      "end": 5.32
+    },
+    {
+      "word": "wrapper",
+      "start": 5.32,
+      "end": 5.7
+    },
+    {
+      "word": "that",
+      "start": 5.7,
+      "end": 5.94
+    },
+    {
+      "word": "takes",
+      "start": 5.94,
+      "end": 6.16
+    },
+    {
+      "word": "a",
+      "start": 6.16,
+      "end": 6.26
+    },
+    {
+      "word": "ticket",
+      "start": 6.26,
+      "end": 6.44
+    },
+    {
+      "word": "file",
+      "start": 6.44,
+      "end": 6.66
+    },
+    {
+      "word": "name,",
+      "start": 6.66,
+      "end": 6.9
+    },
+    {
+      "word": "spins",
+      "start": 7.1,
+      "end": 7.5
+    },
+    {
+      "word": "up",
+      "start": 7.5,
+      "end": 7.8
+    },
+    {
+      "word": "a",
+      "start": 7.8,
+      "end": 7.9
+    },
+    {
+      "word": "fresh",
+      "start": 7.9,
+      "end": 8.12
+    },
+    {
+      "word": "Git",
+      "start": 8.12,
+      "end": 8.32
+    },
+    {
+      "word": "work",
+      "start": 8.32,
+      "end": 8.54
+    },
+    {
+      "word": "tree",
+      "start": 8.54,
+      "end": 8.72
+    },
+    {
+      "word": "on",
+      "start": 8.72,
+      "end": 8.86
+    },
+    {
+      "word": "a",
+      "start": 8.86,
+      "end": 8.94
+    },
+    {
+      "word": "new",
+      "start": 8.94,
+      "end": 9.08
+    },
+    {
+      "word": "branch,",
+      "start": 9.08,
+      "end": 9.4
+    },
+    {
+      "word": "and",
+      "start": 9.56,
+      "end": 9.78
+    },
+    {
+      "word": "launches",
+      "start": 9.78,
+      "end": 10.08
+    },
+    {
+      "word": "a",
+      "start": 10.08,
+      "end": 10.24
+    },
+    {
+      "word": "headless",
+      "start": 10.24,
+      "end": 10.5
+    },
+    {
+      "word": "coding",
+      "start": 10.5,
+      "end": 10.72
+    },
+    {
+      "word": "agent",
+      "start": 10.72,
+      "end": 11.06
+    },
+    {
+      "word": "like",
+      "start": 11.06,
+      "end": 11.26
+    },
+    {
+      "word": "Cloud",
+      "start": 11.26,
+      "end": 11.5
+    },
+    {
+      "word": "Code",
+      "start": 11.5,
+      "end": 11.72
+    },
+    {
+      "word": "or",
+      "start": 11.72,
+      "end": 12.0
+    },
+    {
+      "word": "Codex",
+      "start": 12.0,
+      "end": 12.44
+    },
+    {
+      "word": "inside",
+      "start": 12.44,
+      "end": 12.74
+    },
+    {
+      "word": "a",
+      "start": 12.74,
+      "end": 12.98
+    },
+    {
+      "word": "Docker",
+      "start": 12.98,
+      "end": 13.14
+    },
+    {
+      "word": "container.",
+      "start": 13.14,
+      "end": 13.48
+    },
+    {
+      "word": "Pass",
+      "start": 14.28,
+      "end": 14.76
+    },
+    {
+      "word": "the",
+      "start": 14.76,
+      "end": 14.94
+    },
+    {
+      "word": "specification",
+      "start": 14.94,
+      "end": 15.36
+    },
+    {
+      "word": "as",
+      "start": 15.36,
+      "end": 15.76
+    },
+    {
+      "word": "the",
+      "start": 15.76,
+      "end": 15.84
+    },
+    {
+      "word": "prompt,",
+      "start": 15.84,
+      "end": 16.14
+    },
+    {
+      "word": "set",
+      "start": 16.32,
+      "end": 16.56
+    },
+    {
+      "word": "a",
+      "start": 16.56,
+      "end": 16.72
+    },
+    {
+      "word": "hard",
+      "start": 16.72,
+      "end": 16.92
+    },
+    {
+      "word": "timeout,",
+      "start": 16.92,
+      "end": 17.34
+    },
+    {
+      "word": "and",
+      "start": 17.48,
+      "end": 17.76
+    },
+    {
+      "word": "automatically",
+      "start": 17.76,
+      "end": 18.12
+    },
+    {
+      "word": "open",
+      "start": 18.12,
+      "end": 18.54
+    },
+    {
+      "word": "a",
+      "start": 18.54,
+      "end": 18.7
+    },
+    {
+      "word": "draft",
+      "start": 18.7,
+      "end": 18.94
+    },
+    {
+      "word": "pull",
+      "start": 18.94,
+      "end": 19.14
+    },
+    {
+      "word": "request",
+      "start": 19.14,
+      "end": 19.42
+    },
+    {
+      "word": "when",
+      "start": 19.42,
+      "end": 19.72
+    },
+    {
+      "word": "the",
+      "start": 19.72,
+      "end": 19.82
+    },
+    {
+      "word": "worker",
+      "start": 19.82,
+      "end": 19.98
+    },
+    {
+      "word": "finishes.",
+      "start": 19.98,
+      "end": 20.3
+    },
+    {
+      "word": "No",
+      "start": 21.34,
+      "end": 21.82
+    },
+    {
+      "word": "heavy",
+      "start": 21.82,
+      "end": 22.06
+    },
+    {
+      "word": "orchestrator",
+      "start": 22.06,
+      "end": 22.62
+    },
+    {
+      "word": "is",
+      "start": 22.62,
+      "end": 22.78
+    },
+    {
+      "word": "required.",
+      "start": 22.78,
+      "end": 23.08
+    },
+    {
+      "word": "A",
+      "start": 23.42,
+      "end": 23.68
+    },
+    {
+      "word": "small",
+      "start": 23.68,
+      "end": 23.9
+    },
+    {
+      "word": "loop",
+      "start": 23.9,
+      "end": 24.18
+    },
+    {
+      "word": "over",
+      "start": 24.18,
+      "end": 24.38
+    },
+    {
+      "word": "two",
+      "start": 24.38,
+      "end": 24.56
+    },
+    {
+      "word": "or",
+      "start": 24.56,
+      "end": 24.7
+    },
+    {
+      "word": "three",
+      "start": 24.7,
+      "end": 24.86
+    },
+    {
+      "word": "queued",
+      "start": 24.86,
+      "end": 25.16
+    },
+    {
+      "word": "tickets",
+      "start": 25.16,
+      "end": 25.4
+    },
+    {
+      "word": "already",
+      "start": 25.4,
+      "end": 25.72
+    },
+    {
+      "word": "gives",
+      "start": 25.72,
+      "end": 25.98
+    },
+    {
+      "word": "you",
+      "start": 25.98,
+      "end": 26.14
+    },
+    {
+      "word": "genuine",
+      "start": 26.14,
+      "end": 26.46
+    },
+    {
+      "word": "overnight",
+      "start": 26.46,
+      "end": 26.78
+    },
+    {
+      "word": "parallelism.",
+      "start": 26.78,
+      "end": 27.54
+    }
+  ]
+}

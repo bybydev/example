@@ -1,0 +1,998 @@
+{
+  "audio": "021.even-a-well.mp3",
+  "paragraph": 21,
+  "text": "Even a well built factory will eventually hit a weird bug that sends an agent spinning in circles. Without hard financial brakes, one stubborn infinite loop can burn through your weekly token budget before sunrise. Protect yourself with two mechanical circuit breakers on every single job. Set a strict dollar cap per ticket and a hard cap on wall clock time or retry iterations. The moment a worker crosses either threshold, kill the container cleanly, save the partial diff as a draft, and log the exact failure reason.",
+  "transcript": "Even a well-built factory will eventually hit a weird bug that sends an agent spinning in circles. Without hard financial breaks, one stubborn infinite loop can burn through your weekly token budget before sunrise. Protect yourself with two mechanical circuit breakers on every single job. Set a strict dollar cap per ticket and a hard cap on wall clock time or retry iterations. The moment a worker crosses either threshold, kill the container cleanly, save the partial diff as a draft, and log the exact failure reason",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 26.92,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 21,
+      "word": "brakes,",
+      "match": "approx",
+      "heard": "breaks,",
+      "start": 5.7
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.3,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 0.42,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 0.62,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 0.78,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 1.12,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "eventually",
+      "start": 1.38,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 1.64,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.96,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "weird",
+      "start": 2.06,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "bug",
+      "start": 2.32,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.66,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "sends",
+      "start": 2.84,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 3.04,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 3.16,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "spinning",
+      "start": 3.4,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 3.68,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "circles.",
+      "start": 3.88,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "Without",
+      "start": 4.56,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "hard",
+      "start": 5.08,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "financial",
+      "start": 5.38,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "brakes,",
+      "start": 5.7,
+      "end": 6.08,
+      "match": "approx",
+      "heard": "breaks,"
+    },
+    {
+      "word": "one",
+      "start": 6.34,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "stubborn",
+      "start": 6.6,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "infinite",
+      "start": 7.06,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 7.36,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 7.72,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "burn",
+      "start": 7.9,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 8.18,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 8.36,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "weekly",
+      "start": 8.5,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 8.76,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "budget",
+      "start": 9.0,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 9.3,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "sunrise.",
+      "start": 9.64,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "Protect",
+      "start": 10.56,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "yourself",
+      "start": 11.08,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 11.42,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 11.72,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "mechanical",
+      "start": 11.86,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "circuit",
+      "start": 12.22,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "breakers",
+      "start": 12.54,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 12.98,
+      "end": 13.08,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 13.08,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 13.28,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "job.",
+      "start": 13.58,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "Set",
+      "start": 14.24,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 14.76,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 14.92,
+      "end": 15.1,
+      "match": "exact"
+    },
+    {
+      "word": "dollar",
+      "start": 15.1,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "cap",
+      "start": 15.36,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "start": 15.58,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 15.76,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.04,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.46,
+      "end": 16.58,
+      "match": "exact"
+    },
+    {
+      "word": "hard",
+      "start": 16.58,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "cap",
+      "start": 16.76,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 16.98,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "wall",
+      "start": 17.18,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "clock",
+      "start": 17.38,
+      "end": 17.56,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 17.56,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 17.9,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "retry",
+      "start": 18.36,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "iterations.",
+      "start": 18.72,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 19.82,
+      "end": 20.34,
+      "match": "exact"
+    },
+    {
+      "word": "moment",
+      "start": 20.34,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.54,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 20.64,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "crosses",
+      "start": 20.8,
+      "end": 21.16,
+      "match": "exact"
+    },
+    {
+      "word": "either",
+      "start": 21.16,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "threshold,",
+      "start": 21.44,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "kill",
+      "start": 22.08,
+      "end": 22.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.44,
+      "end": 22.56,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 22.56,
+      "end": 22.82,
+      "match": "exact"
+    },
+    {
+      "word": "cleanly,",
+      "start": 22.82,
+      "end": 23.3,
+      "match": "exact"
+    },
+    {
+      "word": "save",
+      "start": 23.42,
+      "end": 23.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.82,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "partial",
+      "start": 23.98,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "diff",
+      "start": 24.18,
+      "end": 24.44,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 24.44,
+      "end": 24.6,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 24.6,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "draft,",
+      "start": 24.62,
+      "end": 24.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.08,
+      "end": 25.34,
+      "match": "exact"
+    },
+    {
+      "word": "log",
+      "start": 25.34,
+      "end": 25.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 25.48,
+      "end": 25.64,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 25.64,
+      "end": 25.86,
+      "match": "exact"
+    },
+    {
+      "word": "failure",
+      "start": 25.86,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "reason.",
+      "start": 26.28,
+      "end": 26.54,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "a",
+      "start": 0.3,
+      "end": 0.42
+    },
+    {
+      "word": "well",
+      "start": 0.42,
+      "end": 0.62
+    },
+    {
+      "word": "-built",
+      "start": 0.62,
+      "end": 0.78
+    },
+    {
+      "word": "factory",
+      "start": 0.78,
+      "end": 1.12
+    },
+    {
+      "word": "will",
+      "start": 1.12,
+      "end": 1.38
+    },
+    {
+      "word": "eventually",
+      "start": 1.38,
+      "end": 1.64
+    },
+    {
+      "word": "hit",
+      "start": 1.64,
+      "end": 1.96
+    },
+    {
+      "word": "a",
+      "start": 1.96,
+      "end": 2.06
+    },
+    {
+      "word": "weird",
+      "start": 2.06,
+      "end": 2.32
+    },
+    {
+      "word": "bug",
+      "start": 2.32,
+      "end": 2.66
+    },
+    {
+      "word": "that",
+      "start": 2.66,
+      "end": 2.84
+    },
+    {
+      "word": "sends",
+      "start": 2.84,
+      "end": 3.04
+    },
+    {
+      "word": "an",
+      "start": 3.04,
+      "end": 3.16
+    },
+    {
+      "word": "agent",
+      "start": 3.16,
+      "end": 3.4
+    },
+    {
+      "word": "spinning",
+      "start": 3.4,
+      "end": 3.68
+    },
+    {
+      "word": "in",
+      "start": 3.68,
+      "end": 3.88
+    },
+    {
+      "word": "circles.",
+      "start": 3.88,
+      "end": 4.16
+    },
+    {
+      "word": "Without",
+      "start": 4.56,
+      "end": 5.08
+    },
+    {
+      "word": "hard",
+      "start": 5.08,
+      "end": 5.38
+    },
+    {
+      "word": "financial",
+      "start": 5.38,
+      "end": 5.7
+    },
+    {
+      "word": "breaks,",
+      "start": 5.7,
+      "end": 6.08
+    },
+    {
+      "word": "one",
+      "start": 6.34,
+      "end": 6.6
+    },
+    {
+      "word": "stubborn",
+      "start": 6.6,
+      "end": 7.06
+    },
+    {
+      "word": "infinite",
+      "start": 7.06,
+      "end": 7.36
+    },
+    {
+      "word": "loop",
+      "start": 7.36,
+      "end": 7.72
+    },
+    {
+      "word": "can",
+      "start": 7.72,
+      "end": 7.9
+    },
+    {
+      "word": "burn",
+      "start": 7.9,
+      "end": 8.18
+    },
+    {
+      "word": "through",
+      "start": 8.18,
+      "end": 8.36
+    },
+    {
+      "word": "your",
+      "start": 8.36,
+      "end": 8.5
+    },
+    {
+      "word": "weekly",
+      "start": 8.5,
+      "end": 8.76
+    },
+    {
+      "word": "token",
+      "start": 8.76,
+      "end": 9.0
+    },
+    {
+      "word": "budget",
+      "start": 9.0,
+      "end": 9.3
+    },
+    {
+      "word": "before",
+      "start": 9.3,
+      "end": 9.64
+    },
+    {
+      "word": "sunrise.",
+      "start": 9.64,
+      "end": 10.04
+    },
+    {
+      "word": "Protect",
+      "start": 10.56,
+      "end": 11.08
+    },
+    {
+      "word": "yourself",
+      "start": 11.08,
+      "end": 11.42
+    },
+    {
+      "word": "with",
+      "start": 11.42,
+      "end": 11.72
+    },
+    {
+      "word": "two",
+      "start": 11.72,
+      "end": 11.86
+    },
+    {
+      "word": "mechanical",
+      "start": 11.86,
+      "end": 12.22
+    },
+    {
+      "word": "circuit",
+      "start": 12.22,
+      "end": 12.54
+    },
+    {
+      "word": "breakers",
+      "start": 12.54,
+      "end": 12.98
+    },
+    {
+      "word": "on",
+      "start": 12.98,
+      "end": 13.08
+    },
+    {
+      "word": "every",
+      "start": 13.08,
+      "end": 13.28
+    },
+    {
+      "word": "single",
+      "start": 13.28,
+      "end": 13.58
+    },
+    {
+      "word": "job.",
+      "start": 13.58,
+      "end": 13.96
+    },
+    {
+      "word": "Set",
+      "start": 14.24,
+      "end": 14.76
+    },
+    {
+      "word": "a",
+      "start": 14.76,
+      "end": 14.92
+    },
+    {
+      "word": "strict",
+      "start": 14.92,
+      "end": 15.1
+    },
+    {
+      "word": "dollar",
+      "start": 15.1,
+      "end": 15.36
+    },
+    {
+      "word": "cap",
+      "start": 15.36,
+      "end": 15.58
+    },
+    {
+      "word": "per",
+      "start": 15.58,
+      "end": 15.76
+    },
+    {
+      "word": "ticket",
+      "start": 15.76,
+      "end": 16.04
+    },
+    {
+      "word": "and",
+      "start": 16.04,
+      "end": 16.46
+    },
+    {
+      "word": "a",
+      "start": 16.46,
+      "end": 16.58
+    },
+    {
+      "word": "hard",
+      "start": 16.58,
+      "end": 16.76
+    },
+    {
+      "word": "cap",
+      "start": 16.76,
+      "end": 16.98
+    },
+    {
+      "word": "on",
+      "start": 16.98,
+      "end": 17.18
+    },
+    {
+      "word": "wall",
+      "start": 17.18,
+      "end": 17.38
+    },
+    {
+      "word": "clock",
+      "start": 17.38,
+      "end": 17.56
+    },
+    {
+      "word": "time",
+      "start": 17.56,
+      "end": 17.9
+    },
+    {
+      "word": "or",
+      "start": 17.9,
+      "end": 18.36
+    },
+    {
+      "word": "retry",
+      "start": 18.36,
+      "end": 18.72
+    },
+    {
+      "word": "iterations.",
+      "start": 18.72,
+      "end": 18.96
+    },
+    {
+      "word": "The",
+      "start": 19.82,
+      "end": 20.34
+    },
+    {
+      "word": "moment",
+      "start": 20.34,
+      "end": 20.54
+    },
+    {
+      "word": "a",
+      "start": 20.54,
+      "end": 20.64
+    },
+    {
+      "word": "worker",
+      "start": 20.64,
+      "end": 20.8
+    },
+    {
+      "word": "crosses",
+      "start": 20.8,
+      "end": 21.16
+    },
+    {
+      "word": "either",
+      "start": 21.16,
+      "end": 21.44
+    },
+    {
+      "word": "threshold,",
+      "start": 21.44,
+      "end": 21.72
+    },
+    {
+      "word": "kill",
+      "start": 22.08,
+      "end": 22.44
+    },
+    {
+      "word": "the",
+      "start": 22.44,
+      "end": 22.56
+    },
+    {
+      "word": "container",
+      "start": 22.56,
+      "end": 22.82
+    },
+    {
+      "word": "cleanly,",
+      "start": 22.82,
+      "end": 23.3
+    },
+    {
+      "word": "save",
+      "start": 23.42,
+      "end": 23.82
+    },
+    {
+      "word": "the",
+      "start": 23.82,
+      "end": 23.98
+    },
+    {
+      "word": "partial",
+      "start": 23.98,
+      "end": 24.18
+    },
+    {
+      "word": "diff",
+      "start": 24.18,
+      "end": 24.44
+    },
+    {
+      "word": "as",
+      "start": 24.44,
+      "end": 24.6
+    },
+    {
+      "word": "a",
+      "start": 24.6,
+      "end": 24.62
+    },
+    {
+      "word": "draft,",
+      "start": 24.62,
+      "end": 24.9
+    },
+    {
+      "word": "and",
+      "start": 25.08,
+      "end": 25.34
+    },
+    {
+      "word": "log",
+      "start": 25.34,
+      "end": 25.48
+    },
+    {
+      "word": "the",
+      "start": 25.48,
+      "end": 25.64
+    },
+    {
+      "word": "exact",
+      "start": 25.64,
+      "end": 25.86
+    },
+    {
+      "word": "failure",
+      "start": 25.86,
+      "end": 26.28
+    },
+    {
+      "word": "reason",
+      "start": 26.28,
+      "end": 26.54
+    }
+  ]
+}

@@ -1,5 +1,77 @@
 {
   "schemaVersion": 1,
-  "stills": [],
-  "shorts": []
+  "stills": [
+    {
+      "id": "SocialStill01SwarmVsFactory",
+      "slug": "01-swarm-vs-factory",
+      "chapterId": "01-hook",
+      "paragraph": 1,
+      "progressInClip": 0.92,
+      "caption": "Naive multi-agent swarm ($47.80 burn, broken main) vs. engineered solo AI software factory."
+    },
+    {
+      "id": "SocialStill02FourStations",
+      "slug": "02-four-station-loop",
+      "chapterId": "02-blueprint",
+      "paragraph": 3,
+      "progressInClip": 0.9,
+      "caption": "The 4-station closed-loop solo software factory: Spec Intake, Isolated Workers, Verify Harness, Calm Merge Queue."
+    },
+    {
+      "id": "SocialStill03Worktrees",
+      "slug": "03-git-worktrees",
+      "chapterId": "04-execution",
+      "paragraph": 9,
+      "progressInClip": 0.9,
+      "caption": "Run 3 parallel coding agents on one laptop without file collisions using Git worktrees."
+    },
+    {
+      "id": "SocialStill04HoldoutVault",
+      "slug": "04-holdout-digital-twins",
+      "chapterId": "05-verification",
+      "paragraph": 14,
+      "progressInClip": 0.9,
+      "caption": "Hidden holdout scenarios + local digital twins prevent coding agents from gaming their own unit tests."
+    },
+    {
+      "id": "SocialStill05EscalationMatrix",
+      "slug": "05-escalation-matrix",
+      "chapterId": "07-ecosystem-guardrails",
+      "paragraph": 23,
+      "progressInClip": 0.9,
+      "caption": "Green, Amber, and Red escalation zones: automate 80% with strict gates, lock 20% behind human approval."
+    }
+  ],
+  "shorts": [
+    {
+      "id": "Short01SwarmVsFactory",
+      "slug": "01-swarm-vs-factory",
+      "chapterId": "01-hook",
+      "paragraphs": [1],
+      "eyebrow": "SOLO AI FACTORY",
+      "hookLine1": "4 Agents Overnight",
+      "hookLine2": "$47 Burn vs. Green PRs",
+      "tone": "rose"
+    },
+    {
+      "id": "Short02GradeOwnHomework",
+      "slug": "02-grade-own-homework",
+      "chapterId": "05-verification",
+      "paragraphs": [12],
+      "eyebrow": "VERIFICATION RULE #1",
+      "hookLine1": "Never Let Agents",
+      "hookLine2": "Grade Own Homework",
+      "tone": "amber"
+    },
+    {
+      "id": "Short03WorktreesIsolation",
+      "slug": "03-worktrees-isolation",
+      "chapterId": "04-execution",
+      "paragraphs": [9],
+      "eyebrow": "PARALLEL AGENTS",
+      "hookLine1": "Run 3 Coding Agents",
+      "hookLine2": "Zero Merge Chaos",
+      "tone": "cyan"
+    }
+  ]
 }

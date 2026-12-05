@@ -1,0 +1,921 @@
+{
+  "audio": "015.before-anything-reaches.mp3",
+  "paragraph": 15,
+  "text": "Before anything reaches your eyes, add one final automated checkpoint: a reviewer agent launched with a brand new context window. Because this fresh session never saw the messy coding struggle, it reads only the original specification and the final git diff. Its job is narrow and skeptical. Does the patch match every acceptance criterion, avoid sneaky security holes, and respect repository conventions? Any flagged issue bounces back to the worker automatically, leaving you to review only clean, pre vetted pull requests.",
+  "transcript": "Before anything reaches your eyes, add one final automated checkpoint. A reviewer agent launch with a brand new context window. Because this fresh session never saw the messy coding struggle, it reads only the original specification and the final git diff. Its job is narrow and skeptical. Does the patch match every acceptance criterion, avoid sneaky security holes, and respect repository conventions? Any flagged issue bounces back to the worker automatically, leaving you to review only clean, pre-vetted pull requests.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 25.88,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 13,
+      "word": "launched",
+      "match": "approx",
+      "heard": "launch",
+      "start": 4.08
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "anything",
+      "start": 0.28,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "reaches",
+      "start": 0.54,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 0.88,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "eyes,",
+      "start": 1.08,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "add",
+      "start": 1.42,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 1.58,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "final",
+      "start": 1.78,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 2.16,
+      "end": 2.48,
+      "match": "exact"
+    },
+    {
+      "word": "checkpoint:",
+      "start": 2.48,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.22,
+      "end": 3.58,
+      "match": "exact"
+    },
+    {
+      "word": "reviewer",
+      "start": 3.58,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 3.94,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "launched",
+      "start": 4.08,
+      "end": 4.44,
+      "match": "approx",
+      "heard": "launch"
+    },
+    {
+      "word": "with",
+      "start": 4.44,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.6,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "brand",
+      "start": 4.66,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 4.84,
+      "end": 5.06,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 5.06,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "window.",
+      "start": 5.38,
+      "end": 5.68,
+      "match": "exact"
+    },
+    {
+      "word": "Because",
+      "start": 6.26,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 6.78,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 7.0,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "session",
+      "start": 7.18,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 7.44,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "saw",
+      "start": 7.66,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.9,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "messy",
+      "start": 8.04,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 8.22,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "struggle,",
+      "start": 8.46,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 9.02,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 9.32,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 9.54,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.72,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "original",
+      "start": 9.92,
+      "end": 10.16,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 10.16,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.64,
+      "end": 11.14,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.14,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "final",
+      "start": 11.24,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "git",
+      "start": 11.5,
+      "end": 11.7,
+      "match": "exact"
+    },
+    {
+      "word": "diff.",
+      "start": 11.7,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "Its",
+      "start": 12.14,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "job",
+      "start": 12.66,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 12.88,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "narrow",
+      "start": 13.1,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.36,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "skeptical.",
+      "start": 13.6,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "Does",
+      "start": 14.5,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.02,
+      "end": 15.14,
+      "match": "exact"
+    },
+    {
+      "word": "patch",
+      "start": 15.14,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "match",
+      "start": 15.32,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 15.5,
+      "end": 15.82,
+      "match": "exact"
+    },
+    {
+      "word": "acceptance",
+      "start": 15.82,
+      "end": 16.18,
+      "match": "exact"
+    },
+    {
+      "word": "criterion,",
+      "start": 16.18,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "avoid",
+      "start": 16.86,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "sneaky",
+      "start": 17.12,
+      "end": 17.4,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 17.4,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "holes,",
+      "start": 17.76,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.32,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "respect",
+      "start": 18.44,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 18.66,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "conventions?",
+      "start": 19.06,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "Any",
+      "start": 20.04,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "flagged",
+      "start": 20.56,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "issue",
+      "start": 20.9,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "bounces",
+      "start": 21.0,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 21.32,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.56,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.68,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 21.78,
+      "end": 21.94,
+      "match": "exact"
+    },
+    {
+      "word": "automatically,",
+      "start": 21.94,
+      "end": 22.3,
+      "match": "exact"
+    },
+    {
+      "word": "leaving",
+      "start": 22.66,
+      "end": 22.94,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 22.94,
+      "end": 23.12,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.12,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 23.24,
+      "end": 23.46,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 23.46,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "clean,",
+      "start": 23.74,
+      "end": 24.1,
+      "match": "exact"
+    },
+    {
+      "word": "pre",
+      "start": 24.24,
+      "end": 24.42,
+      "match": "exact"
+    },
+    {
+      "word": "vetted",
+      "start": 24.42,
+      "end": 24.74,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 24.74,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "requests.",
+      "start": 24.88,
+      "end": 25.28,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "anything",
+      "start": 0.28,
+      "end": 0.54
+    },
+    {
+      "word": "reaches",
+      "start": 0.54,
+      "end": 0.88
+    },
+    {
+      "word": "your",
+      "start": 0.88,
+      "end": 1.08
+    },
+    {
+      "word": "eyes,",
+      "start": 1.08,
+      "end": 1.32
+    },
+    {
+      "word": "add",
+      "start": 1.42,
+      "end": 1.58
+    },
+    {
+      "word": "one",
+      "start": 1.58,
+      "end": 1.78
+    },
+    {
+      "word": "final",
+      "start": 1.78,
+      "end": 2.16
+    },
+    {
+      "word": "automated",
+      "start": 2.16,
+      "end": 2.48
+    },
+    {
+      "word": "checkpoint.",
+      "start": 2.48,
+      "end": 2.88
+    },
+    {
+      "word": "A",
+      "start": 3.22,
+      "end": 3.58
+    },
+    {
+      "word": "reviewer",
+      "start": 3.58,
+      "end": 3.94
+    },
+    {
+      "word": "agent",
+      "start": 3.94,
+      "end": 4.08
+    },
+    {
+      "word": "launch",
+      "start": 4.08,
+      "end": 4.44
+    },
+    {
+      "word": "with",
+      "start": 4.44,
+      "end": 4.6
+    },
+    {
+      "word": "a",
+      "start": 4.6,
+      "end": 4.66
+    },
+    {
+      "word": "brand",
+      "start": 4.66,
+      "end": 4.84
+    },
+    {
+      "word": "new",
+      "start": 4.84,
+      "end": 5.06
+    },
+    {
+      "word": "context",
+      "start": 5.06,
+      "end": 5.38
+    },
+    {
+      "word": "window.",
+      "start": 5.38,
+      "end": 5.68
+    },
+    {
+      "word": "Because",
+      "start": 6.26,
+      "end": 6.78
+    },
+    {
+      "word": "this",
+      "start": 6.78,
+      "end": 7.0
+    },
+    {
+      "word": "fresh",
+      "start": 7.0,
+      "end": 7.18
+    },
+    {
+      "word": "session",
+      "start": 7.18,
+      "end": 7.44
+    },
+    {
+      "word": "never",
+      "start": 7.44,
+      "end": 7.66
+    },
+    {
+      "word": "saw",
+      "start": 7.66,
+      "end": 7.9
+    },
+    {
+      "word": "the",
+      "start": 7.9,
+      "end": 8.04
+    },
+    {
+      "word": "messy",
+      "start": 8.04,
+      "end": 8.22
+    },
+    {
+      "word": "coding",
+      "start": 8.22,
+      "end": 8.46
+    },
+    {
+      "word": "struggle,",
+      "start": 8.46,
+      "end": 8.76
+    },
+    {
+      "word": "it",
+      "start": 9.02,
+      "end": 9.32
+    },
+    {
+      "word": "reads",
+      "start": 9.32,
+      "end": 9.54
+    },
+    {
+      "word": "only",
+      "start": 9.54,
+      "end": 9.72
+    },
+    {
+      "word": "the",
+      "start": 9.72,
+      "end": 9.92
+    },
+    {
+      "word": "original",
+      "start": 9.92,
+      "end": 10.16
+    },
+    {
+      "word": "specification",
+      "start": 10.16,
+      "end": 10.64
+    },
+    {
+      "word": "and",
+      "start": 10.64,
+      "end": 11.14
+    },
+    {
+      "word": "the",
+      "start": 11.14,
+      "end": 11.24
+    },
+    {
+      "word": "final",
+      "start": 11.24,
+      "end": 11.5
+    },
+    {
+      "word": "git",
+      "start": 11.5,
+      "end": 11.7
+    },
+    {
+      "word": "diff.",
+      "start": 11.7,
+      "end": 11.94
+    },
+    {
+      "word": "Its",
+      "start": 12.14,
+      "end": 12.66
+    },
+    {
+      "word": "job",
+      "start": 12.66,
+      "end": 12.88
+    },
+    {
+      "word": "is",
+      "start": 12.88,
+      "end": 13.1
+    },
+    {
+      "word": "narrow",
+      "start": 13.1,
+      "end": 13.36
+    },
+    {
+      "word": "and",
+      "start": 13.36,
+      "end": 13.6
+    },
+    {
+      "word": "skeptical.",
+      "start": 13.6,
+      "end": 13.9
+    },
+    {
+      "word": "Does",
+      "start": 14.5,
+      "end": 15.02
+    },
+    {
+      "word": "the",
+      "start": 15.02,
+      "end": 15.14
+    },
+    {
+      "word": "patch",
+      "start": 15.14,
+      "end": 15.32
+    },
+    {
+      "word": "match",
+      "start": 15.32,
+      "end": 15.5
+    },
+    {
+      "word": "every",
+      "start": 15.5,
+      "end": 15.82
+    },
+    {
+      "word": "acceptance",
+      "start": 15.82,
+      "end": 16.18
+    },
+    {
+      "word": "criterion,",
+      "start": 16.18,
+      "end": 16.5
+    },
+    {
+      "word": "avoid",
+      "start": 16.86,
+      "end": 17.12
+    },
+    {
+      "word": "sneaky",
+      "start": 17.12,
+      "end": 17.4
+    },
+    {
+      "word": "security",
+      "start": 17.4,
+      "end": 17.76
+    },
+    {
+      "word": "holes,",
+      "start": 17.76,
+      "end": 18.16
+    },
+    {
+      "word": "and",
+      "start": 18.32,
+      "end": 18.44
+    },
+    {
+      "word": "respect",
+      "start": 18.44,
+      "end": 18.66
+    },
+    {
+      "word": "repository",
+      "start": 18.66,
+      "end": 19.06
+    },
+    {
+      "word": "conventions?",
+      "start": 19.06,
+      "end": 19.48
+    },
+    {
+      "word": "Any",
+      "start": 20.04,
+      "end": 20.56
+    },
+    {
+      "word": "flagged",
+      "start": 20.56,
+      "end": 20.9
+    },
+    {
+      "word": "issue",
+      "start": 20.9,
+      "end": 21.0
+    },
+    {
+      "word": "bounces",
+      "start": 21.0,
+      "end": 21.32
+    },
+    {
+      "word": "back",
+      "start": 21.32,
+      "end": 21.56
+    },
+    {
+      "word": "to",
+      "start": 21.56,
+      "end": 21.68
+    },
+    {
+      "word": "the",
+      "start": 21.68,
+      "end": 21.78
+    },
+    {
+      "word": "worker",
+      "start": 21.78,
+      "end": 21.94
+    },
+    {
+      "word": "automatically,",
+      "start": 21.94,
+      "end": 22.3
+    },
+    {
+      "word": "leaving",
+      "start": 22.66,
+      "end": 22.94
+    },
+    {
+      "word": "you",
+      "start": 22.94,
+      "end": 23.12
+    },
+    {
+      "word": "to",
+      "start": 23.12,
+      "end": 23.24
+    },
+    {
+      "word": "review",
+      "start": 23.24,
+      "end": 23.46
+    },
+    {
+      "word": "only",
+      "start": 23.46,
+      "end": 23.74
+    },
+    {
+      "word": "clean,",
+      "start": 23.74,
+      "end": 24.1
+    },
+    {
+      "word": "pre",
+      "start": 24.24,
+      "end": 24.42
+    },
+    {
+      "word": "-vetted",
+      "start": 24.42,
+      "end": 24.74
+    },
+    {
+      "word": "pull",
+      "start": 24.74,
+      "end": 24.88
+    },
+    {
+      "word": "requests.",
+      "start": 24.88,
+      "end": 25.28
+    }
+  ]
+}

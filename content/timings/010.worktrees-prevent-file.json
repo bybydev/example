@@ -1,0 +1,977 @@
+{
+  "audio": "010.worktrees-prevent-file.mp3",
+  "paragraph": 10,
+  "text": "Worktrees prevent file collisions, yet an autonomous agent running directly on your host machine still carries real risk. One confused shell command can delete home directory files, leak local environment secrets, or ping a live database by accident. Wrapping each worker inside a lightweight container solves that in minutes. Mount only the single worktree folder, strip out production keys, restrict outbound network calls, and run tests against disposable local services. Inside the box the agent has full freedom to iterate, while your laptop stays completely safe.",
+  "transcript": "Work trees prevent file collisions, yet an autonomous agent running directly on your host machine still carries real risk. One confused shell command can delete home directory files, leak local environment secrets, or ping a live database by accident. Wrapping each worker inside a lightweight container solves that in minutes. Mount only the single work tree folder, strip out production keys, restrict outbound network calls, and run tests against disposable local services. Inside the box, the agent has full freedom to iterate, while your laptop stays completely safe.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Worktrees",
+      "start": 0.0,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "prevent",
+      "start": 0.52,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 0.8,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "collisions,",
+      "start": 1.16,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "yet",
+      "start": 1.84,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 2.1,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 2.24,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 2.64,
+      "end": 3.0,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 3.0,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 3.24,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 3.64,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 3.86,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "host",
+      "start": 3.96,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 4.14,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 4.42,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "carries",
+      "start": 4.84,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 5.2,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "risk.",
+      "start": 5.44,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 6.14,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "confused",
+      "start": 6.52,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 6.84,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "command",
+      "start": 7.2,
+      "end": 7.52,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 7.52,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "delete",
+      "start": 7.78,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "home",
+      "start": 8.02,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "directory",
+      "start": 8.24,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "files,",
+      "start": 8.46,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "leak",
+      "start": 9.24,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 9.62,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "environment",
+      "start": 9.9,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "secrets,",
+      "start": 10.2,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 10.92,
+      "end": 11.12,
+      "match": "exact"
+    },
+    {
+      "word": "ping",
+      "start": 11.12,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.28,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 11.4,
+      "end": 11.56,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 11.56,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 11.9,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "accident.",
+      "start": 12.16,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "Wrapping",
+      "start": 12.98,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 13.34,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 13.58,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 13.9,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 14.16,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "lightweight",
+      "start": 14.4,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 14.62,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "solves",
+      "start": 14.98,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.32,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 15.68,
+      "end": 15.86,
+      "match": "exact"
+    },
+    {
+      "word": "minutes.",
+      "start": 15.86,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "Mount",
+      "start": 16.7,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 16.92,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.26,
+      "end": 17.4,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 17.4,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "worktree",
+      "start": 17.62,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "folder,",
+      "start": 18.02,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "strip",
+      "start": 18.56,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 18.92,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 19.1,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "keys,",
+      "start": 19.34,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "restrict",
+      "start": 19.94,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "outbound",
+      "start": 20.3,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "network",
+      "start": 20.82,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "calls,",
+      "start": 21.02,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.6,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 21.72,
+      "end": 21.88,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 21.88,
+      "end": 22.18,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 22.18,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "disposable",
+      "start": 22.5,
+      "end": 22.92,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 22.92,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "services.",
+      "start": 23.24,
+      "end": 23.7,
+      "match": "exact"
+    },
+    {
+      "word": "Inside",
+      "start": 24.1,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.62,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "box",
+      "start": 24.88,
+      "end": 25.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 25.28,
+      "end": 25.36,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 25.36,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 25.6,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 25.78,
+      "end": 25.98,
+      "match": "exact"
+    },
+    {
+      "word": "freedom",
+      "start": 25.98,
+      "end": 26.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 26.3,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "iterate,",
+      "start": 26.46,
+      "end": 26.68,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 26.86,
+      "end": 27.04,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 27.04,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "laptop",
+      "start": 27.2,
+      "end": 27.46,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 27.46,
+      "end": 27.78,
+      "match": "exact"
+    },
+    {
+      "word": "completely",
+      "start": 27.78,
+      "end": 28.06,
+      "match": "exact"
+    },
+    {
+      "word": "safe.",
+      "start": 28.06,
+      "end": 28.46,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Work",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "trees",
+      "start": 0.32,
+      "end": 0.52
+    },
+    {
+      "word": "prevent",
+      "start": 0.52,
+      "end": 0.8
+    },
+    {
+      "word": "file",
+      "start": 0.8,
+      "end": 1.16
+    },
+    {
+      "word": "collisions,",
+      "start": 1.16,
+      "end": 1.54
+    },
+    {
+      "word": "yet",
+      "start": 1.84,
+      "end": 2.1
+    },
+    {
+      "word": "an",
+      "start": 2.1,
+      "end": 2.24
+    },
+    {
+      "word": "autonomous",
+      "start": 2.24,
+      "end": 2.64
+    },
+    {
+      "word": "agent",
+      "start": 2.64,
+      "end": 3.0
+    },
+    {
+      "word": "running",
+      "start": 3.0,
+      "end": 3.24
+    },
+    {
+      "word": "directly",
+      "start": 3.24,
+      "end": 3.64
+    },
+    {
+      "word": "on",
+      "start": 3.64,
+      "end": 3.86
+    },
+    {
+      "word": "your",
+      "start": 3.86,
+      "end": 3.96
+    },
+    {
+      "word": "host",
+      "start": 3.96,
+      "end": 4.14
+    },
+    {
+      "word": "machine",
+      "start": 4.14,
+      "end": 4.42
+    },
+    {
+      "word": "still",
+      "start": 4.42,
+      "end": 4.84
+    },
+    {
+      "word": "carries",
+      "start": 4.84,
+      "end": 5.2
+    },
+    {
+      "word": "real",
+      "start": 5.2,
+      "end": 5.44
+    },
+    {
+      "word": "risk.",
+      "start": 5.44,
+      "end": 5.78
+    },
+    {
+      "word": "One",
+      "start": 6.14,
+      "end": 6.52
+    },
+    {
+      "word": "confused",
+      "start": 6.52,
+      "end": 6.84
+    },
+    {
+      "word": "shell",
+      "start": 6.84,
+      "end": 7.2
+    },
+    {
+      "word": "command",
+      "start": 7.2,
+      "end": 7.52
+    },
+    {
+      "word": "can",
+      "start": 7.52,
+      "end": 7.78
+    },
+    {
+      "word": "delete",
+      "start": 7.78,
+      "end": 8.02
+    },
+    {
+      "word": "home",
+      "start": 8.02,
+      "end": 8.24
+    },
+    {
+      "word": "directory",
+      "start": 8.24,
+      "end": 8.46
+    },
+    {
+      "word": "files,",
+      "start": 8.46,
+      "end": 8.9
+    },
+    {
+      "word": "leak",
+      "start": 9.24,
+      "end": 9.62
+    },
+    {
+      "word": "local",
+      "start": 9.62,
+      "end": 9.9
+    },
+    {
+      "word": "environment",
+      "start": 9.9,
+      "end": 10.2
+    },
+    {
+      "word": "secrets,",
+      "start": 10.2,
+      "end": 10.72
+    },
+    {
+      "word": "or",
+      "start": 10.92,
+      "end": 11.12
+    },
+    {
+      "word": "ping",
+      "start": 11.12,
+      "end": 11.28
+    },
+    {
+      "word": "a",
+      "start": 11.28,
+      "end": 11.4
+    },
+    {
+      "word": "live",
+      "start": 11.4,
+      "end": 11.56
+    },
+    {
+      "word": "database",
+      "start": 11.56,
+      "end": 11.9
+    },
+    {
+      "word": "by",
+      "start": 11.9,
+      "end": 12.16
+    },
+    {
+      "word": "accident.",
+      "start": 12.16,
+      "end": 12.5
+    },
+    {
+      "word": "Wrapping",
+      "start": 12.98,
+      "end": 13.34
+    },
+    {
+      "word": "each",
+      "start": 13.34,
+      "end": 13.58
+    },
+    {
+      "word": "worker",
+      "start": 13.58,
+      "end": 13.9
+    },
+    {
+      "word": "inside",
+      "start": 13.9,
+      "end": 14.16
+    },
+    {
+      "word": "a",
+      "start": 14.16,
+      "end": 14.4
+    },
+    {
+      "word": "lightweight",
+      "start": 14.4,
+      "end": 14.62
+    },
+    {
+      "word": "container",
+      "start": 14.62,
+      "end": 14.98
+    },
+    {
+      "word": "solves",
+      "start": 14.98,
+      "end": 15.32
+    },
+    {
+      "word": "that",
+      "start": 15.32,
+      "end": 15.68
+    },
+    {
+      "word": "in",
+      "start": 15.68,
+      "end": 15.86
+    },
+    {
+      "word": "minutes.",
+      "start": 15.86,
+      "end": 16.12
+    },
+    {
+      "word": "Mount",
+      "start": 16.7,
+      "end": 16.92
+    },
+    {
+      "word": "only",
+      "start": 16.92,
+      "end": 17.26
+    },
+    {
+      "word": "the",
+      "start": 17.26,
+      "end": 17.4
+    },
+    {
+      "word": "single",
+      "start": 17.4,
+      "end": 17.62
+    },
+    {
+      "word": "work",
+      "start": 17.62,
+      "end": 17.86
+    },
+    {
+      "word": "tree",
+      "start": 17.86,
+      "end": 18.02
+    },
+    {
+      "word": "folder,",
+      "start": 18.02,
+      "end": 18.32
+    },
+    {
+      "word": "strip",
+      "start": 18.56,
+      "end": 18.92
+    },
+    {
+      "word": "out",
+      "start": 18.92,
+      "end": 19.1
+    },
+    {
+      "word": "production",
+      "start": 19.1,
+      "end": 19.34
+    },
+    {
+      "word": "keys,",
+      "start": 19.34,
+      "end": 19.7
+    },
+    {
+      "word": "restrict",
+      "start": 19.94,
+      "end": 20.3
+    },
+    {
+      "word": "outbound",
+      "start": 20.3,
+      "end": 20.82
+    },
+    {
+      "word": "network",
+      "start": 20.82,
+      "end": 21.02
+    },
+    {
+      "word": "calls,",
+      "start": 21.02,
+      "end": 21.44
+    },
+    {
+      "word": "and",
+      "start": 21.6,
+      "end": 21.72
+    },
+    {
+      "word": "run",
+      "start": 21.72,
+      "end": 21.88
+    },
+    {
+      "word": "tests",
+      "start": 21.88,
+      "end": 22.18
+    },
+    {
+      "word": "against",
+      "start": 22.18,
+      "end": 22.5
+    },
+    {
+      "word": "disposable",
+      "start": 22.5,
+      "end": 22.92
+    },
+    {
+      "word": "local",
+      "start": 22.92,
+      "end": 23.24
+    },
+    {
+      "word": "services.",
+      "start": 23.24,
+      "end": 23.7
+    },
+    {
+      "word": "Inside",
+      "start": 24.1,
+      "end": 24.62
+    },
+    {
+      "word": "the",
+      "start": 24.62,
+      "end": 24.88
+    },
+    {
+      "word": "box,",
+      "start": 24.88,
+      "end": 25.12
+    },
+    {
+      "word": "the",
+      "start": 25.28,
+      "end": 25.36
+    },
+    {
+      "word": "agent",
+      "start": 25.36,
+      "end": 25.6
+    },
+    {
+      "word": "has",
+      "start": 25.6,
+      "end": 25.78
+    },
+    {
+      "word": "full",
+      "start": 25.78,
+      "end": 25.98
+    },
+    {
+      "word": "freedom",
+      "start": 25.98,
+      "end": 26.3
+    },
+    {
+      "word": "to",
+      "start": 26.3,
+      "end": 26.46
+    },
+    {
+      "word": "iterate,",
+      "start": 26.46,
+      "end": 26.68
+    },
+    {
+      "word": "while",
+      "start": 26.86,
+      "end": 27.04
+    },
+    {
+      "word": "your",
+      "start": 27.04,
+      "end": 27.2
+    },
+    {
+      "word": "laptop",
+      "start": 27.2,
+      "end": 27.46
+    },
+    {
+      "word": "stays",
+      "start": 27.46,
+      "end": 27.78
+    },
+    {
+      "word": "completely",
+      "start": 27.78,
+      "end": 28.06
+    },
+    {
+      "word": "safe.",
+      "start": 28.06,
+      "end": 28.46
+    }
+  ]
+}

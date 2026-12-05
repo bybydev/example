@@ -1,0 +1,959 @@
+{
+  "audio": "018.step-three-wires.mp3",
+  "paragraph": 18,
+  "text": "Step three wires your verification loop into continuous integration. Configure GitHub Actions to run your type checks, unit suite, and a small private holdout check on every draft pull request. When a job fails, your runner pulls the failing logs, feeds them back to the worker in the same isolated worktree, and lets the agent write a targeted fix. Crucially, cap retries at three attempts. If the agent cannot fix the failure in those passes, stop automatically and tag the ticket for human inspection.",
+  "transcript": "Step 3 wires your verification loop into continuous integration. Configure GitHub Actions to run you type checks, unit suite, and a small private holdout check on every draft pull request. When a job fails, your runner pulls the failing logs, feeds them back to the worker in the same isolated work tree, and lets the agent write a targeted fix. Crucially, Cap retries at three attempts. If the agent cannot fix the failure in those passes, stop automatically and tag the ticket for human inspection.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 26.08,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 14,
+      "word": "your",
+      "match": "approx",
+      "heard": "you",
+      "start": 5.5
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Step",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 0.28,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "wires",
+      "start": 0.54,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.0,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 1.22,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 1.52,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 1.98,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "continuous",
+      "start": 2.24,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "integration.",
+      "start": 2.72,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "Configure",
+      "start": 3.88,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "GitHub",
+      "start": 4.36,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "Actions",
+      "start": 4.58,
+      "end": 5.12,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.12,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 5.32,
+      "end": 5.5,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 5.5,
+      "end": 5.6,
+      "match": "approx",
+      "heard": "you"
+    },
+    {
+      "word": "type",
+      "start": 5.6,
+      "end": 5.8,
+      "match": "exact"
+    },
+    {
+      "word": "checks,",
+      "start": 5.8,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "unit",
+      "start": 6.3,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "suite,",
+      "start": 6.56,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.98,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.12,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 7.22,
+      "end": 7.42,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 7.42,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "holdout",
+      "start": 7.78,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 8.22,
+      "end": 8.44,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 8.44,
+      "end": 8.68,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 8.68,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "draft",
+      "start": 8.92,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 9.26,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "request.",
+      "start": 9.5,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 10.14,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.58,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "job",
+      "start": 10.68,
+      "end": 10.86,
+      "match": "exact"
+    },
+    {
+      "word": "fails,",
+      "start": 10.86,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 11.42,
+      "end": 11.7,
+      "match": "exact"
+    },
+    {
+      "word": "runner",
+      "start": 11.7,
+      "end": 11.92,
+      "match": "exact"
+    },
+    {
+      "word": "pulls",
+      "start": 11.92,
+      "end": 12.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.18,
+      "end": 12.34,
+      "match": "exact"
+    },
+    {
+      "word": "failing",
+      "start": 12.34,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "logs,",
+      "start": 12.6,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "feeds",
+      "start": 13.16,
+      "end": 13.5,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 13.5,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 13.68,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.88,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.0,
+      "end": 14.1,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 14.1,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 14.36,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.54,
+      "end": 14.58,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 14.58,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 14.84,
+      "end": 15.28,
+      "match": "exact"
+    },
+    {
+      "word": "worktree,",
+      "start": 15.28,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.9,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "lets",
+      "start": 16.2,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.38,
+      "end": 16.48,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 16.48,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 16.76,
+      "end": 16.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.96,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "targeted",
+      "start": 17.08,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "fix.",
+      "start": 17.38,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "Crucially,",
+      "start": 18.22,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "cap",
+      "start": 18.84,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "retries",
+      "start": 19.18,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 19.66,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 19.82,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "attempts.",
+      "start": 19.96,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 20.54,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.92,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 21.02,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 21.3,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "fix",
+      "start": 21.5,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.86,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "failure",
+      "start": 21.98,
+      "end": 22.28,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 22.28,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 22.42,
+      "end": 22.56,
+      "match": "exact"
+    },
+    {
+      "word": "passes,",
+      "start": 22.56,
+      "end": 22.92,
+      "match": "exact"
+    },
+    {
+      "word": "stop",
+      "start": 23.16,
+      "end": 23.48,
+      "match": "exact"
+    },
+    {
+      "word": "automatically",
+      "start": 23.48,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.96,
+      "end": 24.36,
+      "match": "exact"
+    },
+    {
+      "word": "tag",
+      "start": 24.36,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.54,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 24.7,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 24.88,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 25.06,
+      "end": 25.26,
+      "match": "exact"
+    },
+    {
+      "word": "inspection.",
+      "start": 25.26,
+      "end": 25.58,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Step",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "3",
+      "start": 0.28,
+      "end": 0.54
+    },
+    {
+      "word": "wires",
+      "start": 0.54,
+      "end": 1.0
+    },
+    {
+      "word": "your",
+      "start": 1.0,
+      "end": 1.22
+    },
+    {
+      "word": "verification",
+      "start": 1.22,
+      "end": 1.52
+    },
+    {
+      "word": "loop",
+      "start": 1.52,
+      "end": 1.98
+    },
+    {
+      "word": "into",
+      "start": 1.98,
+      "end": 2.24
+    },
+    {
+      "word": "continuous",
+      "start": 2.24,
+      "end": 2.72
+    },
+    {
+      "word": "integration.",
+      "start": 2.72,
+      "end": 3.2
+    },
+    {
+      "word": "Configure",
+      "start": 3.88,
+      "end": 4.36
+    },
+    {
+      "word": "GitHub",
+      "start": 4.36,
+      "end": 4.58
+    },
+    {
+      "word": "Actions",
+      "start": 4.58,
+      "end": 5.12
+    },
+    {
+      "word": "to",
+      "start": 5.12,
+      "end": 5.32
+    },
+    {
+      "word": "run",
+      "start": 5.32,
+      "end": 5.5
+    },
+    {
+      "word": "you",
+      "start": 5.5,
+      "end": 5.6
+    },
+    {
+      "word": "type",
+      "start": 5.6,
+      "end": 5.8
+    },
+    {
+      "word": "checks,",
+      "start": 5.8,
+      "end": 6.04
+    },
+    {
+      "word": "unit",
+      "start": 6.3,
+      "end": 6.56
+    },
+    {
+      "word": "suite,",
+      "start": 6.56,
+      "end": 6.8
+    },
+    {
+      "word": "and",
+      "start": 6.98,
+      "end": 7.12
+    },
+    {
+      "word": "a",
+      "start": 7.12,
+      "end": 7.22
+    },
+    {
+      "word": "small",
+      "start": 7.22,
+      "end": 7.42
+    },
+    {
+      "word": "private",
+      "start": 7.42,
+      "end": 7.78
+    },
+    {
+      "word": "holdout",
+      "start": 7.78,
+      "end": 8.22
+    },
+    {
+      "word": "check",
+      "start": 8.22,
+      "end": 8.44
+    },
+    {
+      "word": "on",
+      "start": 8.44,
+      "end": 8.68
+    },
+    {
+      "word": "every",
+      "start": 8.68,
+      "end": 8.92
+    },
+    {
+      "word": "draft",
+      "start": 8.92,
+      "end": 9.26
+    },
+    {
+      "word": "pull",
+      "start": 9.26,
+      "end": 9.5
+    },
+    {
+      "word": "request.",
+      "start": 9.5,
+      "end": 9.82
+    },
+    {
+      "word": "When",
+      "start": 10.14,
+      "end": 10.58
+    },
+    {
+      "word": "a",
+      "start": 10.58,
+      "end": 10.68
+    },
+    {
+      "word": "job",
+      "start": 10.68,
+      "end": 10.86
+    },
+    {
+      "word": "fails,",
+      "start": 10.86,
+      "end": 11.2
+    },
+    {
+      "word": "your",
+      "start": 11.42,
+      "end": 11.7
+    },
+    {
+      "word": "runner",
+      "start": 11.7,
+      "end": 11.92
+    },
+    {
+      "word": "pulls",
+      "start": 11.92,
+      "end": 12.18
+    },
+    {
+      "word": "the",
+      "start": 12.18,
+      "end": 12.34
+    },
+    {
+      "word": "failing",
+      "start": 12.34,
+      "end": 12.6
+    },
+    {
+      "word": "logs,",
+      "start": 12.6,
+      "end": 12.94
+    },
+    {
+      "word": "feeds",
+      "start": 13.16,
+      "end": 13.5
+    },
+    {
+      "word": "them",
+      "start": 13.5,
+      "end": 13.68
+    },
+    {
+      "word": "back",
+      "start": 13.68,
+      "end": 13.88
+    },
+    {
+      "word": "to",
+      "start": 13.88,
+      "end": 14.0
+    },
+    {
+      "word": "the",
+      "start": 14.0,
+      "end": 14.1
+    },
+    {
+      "word": "worker",
+      "start": 14.1,
+      "end": 14.36
+    },
+    {
+      "word": "in",
+      "start": 14.36,
+      "end": 14.54
+    },
+    {
+      "word": "the",
+      "start": 14.54,
+      "end": 14.58
+    },
+    {
+      "word": "same",
+      "start": 14.58,
+      "end": 14.84
+    },
+    {
+      "word": "isolated",
+      "start": 14.84,
+      "end": 15.28
+    },
+    {
+      "word": "work",
+      "start": 15.28,
+      "end": 15.52
+    },
+    {
+      "word": "tree,",
+      "start": 15.52,
+      "end": 15.76
+    },
+    {
+      "word": "and",
+      "start": 15.9,
+      "end": 16.2
+    },
+    {
+      "word": "lets",
+      "start": 16.2,
+      "end": 16.38
+    },
+    {
+      "word": "the",
+      "start": 16.38,
+      "end": 16.48
+    },
+    {
+      "word": "agent",
+      "start": 16.48,
+      "end": 16.76
+    },
+    {
+      "word": "write",
+      "start": 16.76,
+      "end": 16.96
+    },
+    {
+      "word": "a",
+      "start": 16.96,
+      "end": 17.08
+    },
+    {
+      "word": "targeted",
+      "start": 17.08,
+      "end": 17.38
+    },
+    {
+      "word": "fix.",
+      "start": 17.38,
+      "end": 17.62
+    },
+    {
+      "word": "Crucially,",
+      "start": 18.22,
+      "end": 18.7
+    },
+    {
+      "word": "Cap",
+      "start": 18.84,
+      "end": 19.18
+    },
+    {
+      "word": "retries",
+      "start": 19.18,
+      "end": 19.66
+    },
+    {
+      "word": "at",
+      "start": 19.66,
+      "end": 19.82
+    },
+    {
+      "word": "three",
+      "start": 19.82,
+      "end": 19.96
+    },
+    {
+      "word": "attempts.",
+      "start": 19.96,
+      "end": 20.24
+    },
+    {
+      "word": "If",
+      "start": 20.54,
+      "end": 20.92
+    },
+    {
+      "word": "the",
+      "start": 20.92,
+      "end": 21.02
+    },
+    {
+      "word": "agent",
+      "start": 21.02,
+      "end": 21.3
+    },
+    {
+      "word": "cannot",
+      "start": 21.3,
+      "end": 21.5
+    },
+    {
+      "word": "fix",
+      "start": 21.5,
+      "end": 21.86
+    },
+    {
+      "word": "the",
+      "start": 21.86,
+      "end": 21.98
+    },
+    {
+      "word": "failure",
+      "start": 21.98,
+      "end": 22.28
+    },
+    {
+      "word": "in",
+      "start": 22.28,
+      "end": 22.42
+    },
+    {
+      "word": "those",
+      "start": 22.42,
+      "end": 22.56
+    },
+    {
+      "word": "passes,",
+      "start": 22.56,
+      "end": 22.92
+    },
+    {
+      "word": "stop",
+      "start": 23.16,
+      "end": 23.48
+    },
+    {
+      "word": "automatically",
+      "start": 23.48,
+      "end": 23.96
+    },
+    {
+      "word": "and",
+      "start": 23.96,
+      "end": 24.36
+    },
+    {
+      "word": "tag",
+      "start": 24.36,
+      "end": 24.54
+    },
+    {
+      "word": "the",
+      "start": 24.54,
+      "end": 24.7
+    },
+    {
+      "word": "ticket",
+      "start": 24.7,
+      "end": 24.88
+    },
+    {
+      "word": "for",
+      "start": 24.88,
+      "end": 25.06
+    },
+    {
+      "word": "human",
+      "start": 25.06,
+      "end": 25.26
+    },
+    {
+      "word": "inspection.",
+      "start": 25.26,
+      "end": 25.58
+    }
+  ]
+}

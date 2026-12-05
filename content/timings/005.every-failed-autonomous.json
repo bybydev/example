@@ -1,0 +1,917 @@
+{
+  "audio": "005.every-failed-autonomous.mp3",
+  "paragraph": 5,
+  "text": "Every failed autonomous run starts long before an agent touches your codebase. Drop a vague sentence like make checkout faster into a queue, and the model will guess your intent, invent new dependencies, and quietly refactor unrelated files. A healthy factory treats the specification as executable input. Each ticket states the user outcome, lists exact files or modules in scope, names clear acceptance criteria, and explicitly marks what stays untouched. Five minutes writing that blueprint saves two hours of cleanup later.",
+  "transcript": "Every failed autonomous run starts long before an agent touches your code base. Drop a vague sentence like, make checkout faster into a queue, and the model will guess your intent, invent new dependencies, and quietly refactor unrelated files. A healthy factory treats the specification as executable input. Each ticket states the user outcome, lists exact files or modules in scope, names clear acceptance criteria, and explicitly marks what stays untouched. Five minutes writing that blueprint saves two hours of cleanup later.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.8,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Every",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "failed",
+      "start": 0.34,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 0.78,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 1.06,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "starts",
+      "start": 1.42,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "long",
+      "start": 1.7,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 2.04,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 2.34,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 2.52,
+      "end": 2.76,
+      "match": "exact"
+    },
+    {
+      "word": "touches",
+      "start": 2.76,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 3.02,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "codebase.",
+      "start": 3.24,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "Drop",
+      "start": 3.92,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.38,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "vague",
+      "start": 4.52,
+      "end": 4.72,
+      "match": "exact"
+    },
+    {
+      "word": "sentence",
+      "start": 4.72,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 5.04,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "make",
+      "start": 5.42,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "checkout",
+      "start": 5.58,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 5.86,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 6.14,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.5,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "queue,",
+      "start": 6.66,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.98,
+      "end": 7.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.26,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 7.36,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 7.54,
+      "end": 7.68,
+      "match": "exact"
+    },
+    {
+      "word": "guess",
+      "start": 7.68,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 7.88,
+      "end": 8.0,
+      "match": "exact"
+    },
+    {
+      "word": "intent,",
+      "start": 8.0,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "invent",
+      "start": 8.48,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 8.8,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "dependencies,",
+      "start": 9.06,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.84,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 10.06,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "refactor",
+      "start": 10.44,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "unrelated",
+      "start": 10.96,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "files.",
+      "start": 11.2,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 12.14,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "healthy",
+      "start": 12.6,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 12.82,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "treats",
+      "start": 13.2,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.52,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 13.72,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 14.12,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "executable",
+      "start": 14.54,
+      "end": 15.08,
+      "match": "exact"
+    },
+    {
+      "word": "input.",
+      "start": 15.08,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 15.7,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 16.2,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "states",
+      "start": 16.46,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.74,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "user",
+      "start": 16.94,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "outcome,",
+      "start": 17.08,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "lists",
+      "start": 17.7,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 18.0,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "files",
+      "start": 18.32,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 18.72,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "modules",
+      "start": 18.9,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 19.22,
+      "end": 19.38,
+      "match": "exact"
+    },
+    {
+      "word": "scope,",
+      "start": 19.38,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "names",
+      "start": 19.9,
+      "end": 20.28,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 20.28,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "acceptance",
+      "start": 20.52,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "criteria,",
+      "start": 20.8,
+      "end": 21.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.58,
+      "end": 21.88,
+      "match": "exact"
+    },
+    {
+      "word": "explicitly",
+      "start": 21.88,
+      "end": 22.18,
+      "match": "exact"
+    },
+    {
+      "word": "marks",
+      "start": 22.18,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 22.6,
+      "end": 22.78,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 22.78,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "untouched.",
+      "start": 22.98,
+      "end": 23.5,
+      "match": "exact"
+    },
+    {
+      "word": "Five",
+      "start": 23.94,
+      "end": 24.5,
+      "match": "exact"
+    },
+    {
+      "word": "minutes",
+      "start": 24.5,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "writing",
+      "start": 24.8,
+      "end": 25.04,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 25.04,
+      "end": 25.28,
+      "match": "exact"
+    },
+    {
+      "word": "blueprint",
+      "start": 25.28,
+      "end": 25.56,
+      "match": "exact"
+    },
+    {
+      "word": "saves",
+      "start": 25.56,
+      "end": 25.84,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 25.84,
+      "end": 26.14,
+      "match": "exact"
+    },
+    {
+      "word": "hours",
+      "start": 26.14,
+      "end": 26.4,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 26.4,
+      "end": 26.56,
+      "match": "exact"
+    },
+    {
+      "word": "cleanup",
+      "start": 26.56,
+      "end": 26.8,
+      "match": "exact"
+    },
+    {
+      "word": "later.",
+      "start": 26.8,
+      "end": 27.1,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Every",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "failed",
+      "start": 0.34,
+      "end": 0.78
+    },
+    {
+      "word": "autonomous",
+      "start": 0.78,
+      "end": 1.06
+    },
+    {
+      "word": "run",
+      "start": 1.06,
+      "end": 1.42
+    },
+    {
+      "word": "starts",
+      "start": 1.42,
+      "end": 1.7
+    },
+    {
+      "word": "long",
+      "start": 1.7,
+      "end": 2.04
+    },
+    {
+      "word": "before",
+      "start": 2.04,
+      "end": 2.34
+    },
+    {
+      "word": "an",
+      "start": 2.34,
+      "end": 2.52
+    },
+    {
+      "word": "agent",
+      "start": 2.52,
+      "end": 2.76
+    },
+    {
+      "word": "touches",
+      "start": 2.76,
+      "end": 3.02
+    },
+    {
+      "word": "your",
+      "start": 3.02,
+      "end": 3.24
+    },
+    {
+      "word": "code",
+      "start": 3.24,
+      "end": 3.44
+    },
+    {
+      "word": "base.",
+      "start": 3.44,
+      "end": 3.64
+    },
+    {
+      "word": "Drop",
+      "start": 3.92,
+      "end": 4.38
+    },
+    {
+      "word": "a",
+      "start": 4.38,
+      "end": 4.52
+    },
+    {
+      "word": "vague",
+      "start": 4.52,
+      "end": 4.72
+    },
+    {
+      "word": "sentence",
+      "start": 4.72,
+      "end": 5.04
+    },
+    {
+      "word": "like,",
+      "start": 5.04,
+      "end": 5.36
+    },
+    {
+      "word": "make",
+      "start": 5.42,
+      "end": 5.58
+    },
+    {
+      "word": "checkout",
+      "start": 5.58,
+      "end": 5.86
+    },
+    {
+      "word": "faster",
+      "start": 5.86,
+      "end": 6.14
+    },
+    {
+      "word": "into",
+      "start": 6.14,
+      "end": 6.5
+    },
+    {
+      "word": "a",
+      "start": 6.5,
+      "end": 6.66
+    },
+    {
+      "word": "queue,",
+      "start": 6.66,
+      "end": 6.82
+    },
+    {
+      "word": "and",
+      "start": 6.98,
+      "end": 7.26
+    },
+    {
+      "word": "the",
+      "start": 7.26,
+      "end": 7.36
+    },
+    {
+      "word": "model",
+      "start": 7.36,
+      "end": 7.54
+    },
+    {
+      "word": "will",
+      "start": 7.54,
+      "end": 7.68
+    },
+    {
+      "word": "guess",
+      "start": 7.68,
+      "end": 7.88
+    },
+    {
+      "word": "your",
+      "start": 7.88,
+      "end": 8.0
+    },
+    {
+      "word": "intent,",
+      "start": 8.0,
+      "end": 8.24
+    },
+    {
+      "word": "invent",
+      "start": 8.48,
+      "end": 8.8
+    },
+    {
+      "word": "new",
+      "start": 8.8,
+      "end": 9.06
+    },
+    {
+      "word": "dependencies,",
+      "start": 9.06,
+      "end": 9.46
+    },
+    {
+      "word": "and",
+      "start": 9.84,
+      "end": 10.06
+    },
+    {
+      "word": "quietly",
+      "start": 10.06,
+      "end": 10.44
+    },
+    {
+      "word": "refactor",
+      "start": 10.44,
+      "end": 10.96
+    },
+    {
+      "word": "unrelated",
+      "start": 10.96,
+      "end": 11.2
+    },
+    {
+      "word": "files.",
+      "start": 11.2,
+      "end": 11.64
+    },
+    {
+      "word": "A",
+      "start": 12.14,
+      "end": 12.6
+    },
+    {
+      "word": "healthy",
+      "start": 12.6,
+      "end": 12.82
+    },
+    {
+      "word": "factory",
+      "start": 12.82,
+      "end": 13.2
+    },
+    {
+      "word": "treats",
+      "start": 13.2,
+      "end": 13.52
+    },
+    {
+      "word": "the",
+      "start": 13.52,
+      "end": 13.72
+    },
+    {
+      "word": "specification",
+      "start": 13.72,
+      "end": 14.12
+    },
+    {
+      "word": "as",
+      "start": 14.12,
+      "end": 14.54
+    },
+    {
+      "word": "executable",
+      "start": 14.54,
+      "end": 15.08
+    },
+    {
+      "word": "input.",
+      "start": 15.08,
+      "end": 15.36
+    },
+    {
+      "word": "Each",
+      "start": 15.7,
+      "end": 16.2
+    },
+    {
+      "word": "ticket",
+      "start": 16.2,
+      "end": 16.46
+    },
+    {
+      "word": "states",
+      "start": 16.46,
+      "end": 16.74
+    },
+    {
+      "word": "the",
+      "start": 16.74,
+      "end": 16.94
+    },
+    {
+      "word": "user",
+      "start": 16.94,
+      "end": 17.08
+    },
+    {
+      "word": "outcome,",
+      "start": 17.08,
+      "end": 17.42
+    },
+    {
+      "word": "lists",
+      "start": 17.7,
+      "end": 18.0
+    },
+    {
+      "word": "exact",
+      "start": 18.0,
+      "end": 18.32
+    },
+    {
+      "word": "files",
+      "start": 18.32,
+      "end": 18.72
+    },
+    {
+      "word": "or",
+      "start": 18.72,
+      "end": 18.9
+    },
+    {
+      "word": "modules",
+      "start": 18.9,
+      "end": 19.22
+    },
+    {
+      "word": "in",
+      "start": 19.22,
+      "end": 19.38
+    },
+    {
+      "word": "scope,",
+      "start": 19.38,
+      "end": 19.6
+    },
+    {
+      "word": "names",
+      "start": 19.9,
+      "end": 20.28
+    },
+    {
+      "word": "clear",
+      "start": 20.28,
+      "end": 20.52
+    },
+    {
+      "word": "acceptance",
+      "start": 20.52,
+      "end": 20.8
+    },
+    {
+      "word": "criteria,",
+      "start": 20.8,
+      "end": 21.24
+    },
+    {
+      "word": "and",
+      "start": 21.58,
+      "end": 21.88
+    },
+    {
+      "word": "explicitly",
+      "start": 21.88,
+      "end": 22.18
+    },
+    {
+      "word": "marks",
+      "start": 22.18,
+      "end": 22.6
+    },
+    {
+      "word": "what",
+      "start": 22.6,
+      "end": 22.78
+    },
+    {
+      "word": "stays",
+      "start": 22.78,
+      "end": 22.98
+    },
+    {
+      "word": "untouched.",
+      "start": 22.98,
+      "end": 23.5
+    },
+    {
+      "word": "Five",
+      "start": 23.94,
+      "end": 24.5
+    },
+    {
+      "word": "minutes",
+      "start": 24.5,
+      "end": 24.8
+    },
+    {
+      "word": "writing",
+      "start": 24.8,
+      "end": 25.04
+    },
+    {
+      "word": "that",
+      "start": 25.04,
+      "end": 25.28
+    },
+    {
+      "word": "blueprint",
+      "start": 25.28,
+      "end": 25.56
+    },
+    {
+      "word": "saves",
+      "start": 25.56,
+      "end": 25.84
+    },
+    {
+      "word": "two",
+      "start": 25.84,
+      "end": 26.14
+    },
+    {
+      "word": "hours",
+      "start": 26.14,
+      "end": 26.4
+    },
+    {
+      "word": "of",
+      "start": 26.4,
+      "end": 26.56
+    },
+    {
+      "word": "cleanup",
+      "start": 26.56,
+      "end": 26.8
+    },
+    {
+      "word": "later.",
+      "start": 26.8,
+      "end": 27.1
+    }
+  ]
+}

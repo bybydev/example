@@ -1,39 +1,1154 @@
 1
-00:00:00,300 --> 00:00:01,167
-Welcome to this video.
+00:00:00,300 --> 00:00:02,267
+You spin up four coding agents before bed,
 
 2
-00:00:01,767 --> 00:00:04,333
-Replace this hook paragraph with
-your real opening narration.
+00:00:02,367 --> 00:00:03,800
+hoping to wake up to a finished feature.
 
 3
-00:00:07,200 --> 00:00:08,167
-Here is the main point.
+00:00:04,600 --> 00:00:06,633
+Instead, morning brings a painful bill,
 
 4
-00:00:08,433 --> 00:00:12,733
-Split your script into one paragraph
-per blank line so each paragraph maps to
+00:00:06,800 --> 00:00:08,033
+a dozen broken pull requests,
 
 5
-00:00:12,733 --> 00:00:15,467
-one voiceover clip and one
-Whisper timing sidecar.
+00:00:08,300 --> 00:00:10,967
+and a trashed repository that
+takes all afternoon to untangle.
 
 6
-00:00:17,067 --> 00:00:18,633
-If this helped, hit like,
+00:00:11,633 --> 00:00:14,033
+Most solo builders blame the
+models when that happens,
 
 7
-00:00:18,800 --> 00:00:19,900
-subscribe to Spokio Studio,
+00:00:14,200 --> 00:00:17,000
+yet the real culprit is running loose
+agents without an assembly line.
 
 8
-00:00:20,200 --> 00:00:21,200
-and drop a comment below.
+00:00:17,433 --> 00:00:21,633
+A genuine software factory turns clear
+specifications into isolated branches and
 
 9
-00:00:21,600 --> 00:00:23,433
+00:00:21,633 --> 00:00:22,833
+verified code while you sleep.
+
+10
+00:00:23,533 --> 00:00:27,033
+Today we break down the lightweight
+architecture that lets one builder ship like an
+
+11
+00:00:27,033 --> 00:00:28,033
+entire engineering team.
+
+12
+00:00:30,767 --> 00:00:34,200
+Right now, most indie hackers use coding
+agents like a faster pair programmer.
+
+13
+00:00:34,533 --> 00:00:36,433
+You open a chat panel, describe a feature,
+
+14
+00:00:36,600 --> 00:00:39,500
+watch lines stream by, and paste
+error logs whenever something breaks.
+
+15
+00:00:39,833 --> 00:00:42,400
+That interactive loop feels
+magical for a single task,
+
+16
+00:00:42,500 --> 00:00:46,100
+because your brain silently supplies
+missing context and catches subtle mistakes.
+
+17
+00:00:46,533 --> 00:00:48,900
+Try scaling that habit across
+three features at once,
+
+18
+00:00:48,933 --> 00:00:52,133
+however, and you become a full time
+dispatcher trapped in endless tab switching.
+
+19
+00:00:52,433 --> 00:00:55,900
+The bottleneck quietly shifts from writing
+syntax to your own limited attention.
+
+20
+00:00:57,133 --> 00:01:00,367
+Running a software factory flips your
+role from line worker to plant designer.
+
+21
+00:01:00,667 --> 00:01:02,967
+Instead of nudging an agent
+through every tiny edit,
+
+22
+00:01:03,100 --> 00:01:05,500
+you engineer a closed loop
+with four distinct stations.
+
+23
+00:01:06,100 --> 00:01:10,067
+First, structured specifications define the
+exact target before any code is written.
+
+24
+00:01:10,400 --> 00:01:14,000
+Second, isolated workers execute
+tasks in parallel without colliding.
+
+25
+00:01:14,300 --> 00:01:18,167
+Third, an automated harness tests the output
+ruthlessly and loops failures straight
+
+26
+00:01:18,167 --> 00:01:18,767
+back for repair.
+
+27
+00:01:19,367 --> 00:01:22,600
+Finally, clean pull requests land in
+a calm queue where you make fast merge
+
+28
+00:01:22,600 --> 00:01:22,900
+decisions.
+
+29
+00:01:24,433 --> 00:01:26,867
+Notice what this model does
+not try to automate away.
+
+30
+00:01:27,200 --> 00:01:31,333
+You are not trying to build a mysterious
+black box that invents products while you
+
+31
+00:01:31,333 --> 00:01:31,900
+sit on a beach.
+
+32
+00:01:32,167 --> 00:01:35,500
+As a solo builder, your unfair
+advantage is product taste,
+
+33
+00:01:35,700 --> 00:01:37,700
+customer intuition, and
+system architecture.
+
+34
+00:01:38,267 --> 00:01:40,567
+The factory handles
+mechanical implementation,
+
+35
+00:01:40,967 --> 00:01:43,167
+repetitive test writing,
+and tedious bug chasing.
+
+36
+00:01:43,567 --> 00:01:46,167
+When you separate creative
+judgment from raw execution,
+
+37
+00:01:46,567 --> 00:01:50,300
+one laptop and a modest token budget
+can produce the steady output of a small
+
+38
+00:01:50,300 --> 00:01:50,567
+studio.
+
+39
+00:01:52,400 --> 00:01:56,033
+Every failed autonomous run starts long
+before an agent touches your codebase.
+
+40
+00:01:56,333 --> 00:01:59,233
+Drop a vague sentence like make
+checkout faster into a queue,
+
+41
+00:01:59,367 --> 00:02:00,633
+and the model will guess your intent,
+
+42
+00:02:00,867 --> 00:02:04,033
+invent new dependencies, and
+quietly refactor unrelated files.
+
+43
+00:02:04,533 --> 00:02:07,767
+A healthy factory treats the
+specification as executable input.
+
+44
+00:02:08,100 --> 00:02:09,833
+Each ticket states the user outcome,
+
+45
+00:02:10,100 --> 00:02:12,000
+lists exact files or modules in scope,
+
+46
+00:02:12,300 --> 00:02:13,633
+names clear acceptance criteria,
+
+47
+00:02:13,967 --> 00:02:15,900
+and explicitly marks what stays untouched.
+
+48
+00:02:16,333 --> 00:02:19,500
+Five minutes writing that blueprint
+saves two hours of cleanup later.
+
+49
+00:02:20,900 --> 00:02:22,233
+Alongside individual tickets,
+
+50
+00:02:22,467 --> 00:02:26,333
+your repository needs a standing rulebook
+that every agent reads automatically on
+
+51
+00:02:26,333 --> 00:02:26,667
+startup.
+
+52
+00:02:27,033 --> 00:02:29,400
+Most builders keep this in
+a root instruction file,
+
+53
+00:02:29,567 --> 00:02:32,300
+paired with short local notes
+inside tricky subdirectories.
+
+54
+00:02:32,433 --> 00:02:34,633
+Put your build commands,
+folder boundaries,
+
+55
+00:02:34,967 --> 00:02:37,933
+coding patterns, and forbidden
+actions right there in plain language.
+
+56
+00:02:38,367 --> 00:02:40,967
+Never dump a forty page
+manual into that file,
+
+57
+00:02:41,067 --> 00:02:42,967
+because bloated instructions dilute focus.
+
+58
+00:02:43,333 --> 00:02:45,367
+Keep it concise, ruthlessly maintained,
+
+59
+00:02:45,667 --> 00:02:48,533
+and update one line whenever an
+agent repeats the same mistake.
+
+60
+00:02:49,600 --> 00:02:53,067
+Even the sharpest instructions break
+down when you ask one agent to swallow an
+
+61
+00:02:53,067 --> 00:02:54,400
+entire epic in a single session.
+
+62
+00:02:55,133 --> 00:02:56,767
+As a conversation stretches on,
+
+63
+00:02:56,933 --> 00:02:59,867
+old error traces and stale
+diffs crowd the context window,
+
+64
+00:03:00,167 --> 00:03:02,533
+causing quality to sag right
+when the task gets complex.
+
+65
+00:03:02,833 --> 00:03:04,267
+The fix is brutally simple.
+
+66
+00:03:04,567 --> 00:03:07,067
+Slice work into atomic tickets
+that touch a handful of files,
+
+67
+00:03:07,333 --> 00:03:08,867
+run each ticket in a fresh session,
+
+68
+00:03:09,033 --> 00:03:11,333
+and discard the chat history
+once the branch merges.
+
+69
+00:03:12,400 --> 00:03:15,667
+Small clean contexts beat giant
+rambling threads every time.
+
+70
+00:03:17,567 --> 00:03:19,167
+Once your tickets are sliced cleanly,
+
+71
+00:03:19,200 --> 00:03:22,667
+the temptation is to launch three terminal
+windows inside the same project folder
+
+72
+00:03:22,667 --> 00:03:23,367
+and let them rip.
+
+73
+00:03:23,633 --> 00:03:27,400
+Within minutes, one agent switches
+branches while another installs a package,
+
+74
+00:03:27,633 --> 00:03:29,900
+corrupting lockfiles and
+overwriting half finished edits.
+
+75
+00:03:30,467 --> 00:03:34,400
+Parallel autonomy requires strict workspace
+isolation so workers never fight over
+
+76
+00:03:34,400 --> 00:03:35,200
+the same disk state.
+
+77
+00:03:35,600 --> 00:03:39,133
+Fortunately, you do not need expensive
+cloud clusters to get that separation on a
+
+78
+00:03:39,133 --> 00:03:39,600
+solo setup.
+
+79
+00:03:41,100 --> 00:03:43,633
+Plain Git already ships with
+the exact primitive you need.
+
+80
+00:03:45,733 --> 00:03:49,467
+Git worktrees let you check out multiple
+branches of one repository into separate
+
+81
+00:03:49,467 --> 00:03:51,100
+folders at the exact same time,
+
+82
+00:03:51,200 --> 00:03:52,900
+while sharing the
+underlying commit history.
+
+83
+00:03:53,400 --> 00:03:56,733
+The first worker handles checkout caching
+inside a dedicated feature folder.
+
+84
+00:03:56,967 --> 00:04:00,433
+A second worker builds an onboarding
+email flow in its own clean directory.
+
+85
+00:04:00,833 --> 00:04:04,233
+Meanwhile, a third writes missing
+database tests somewhere else entirely.
+
+86
+00:04:04,733 --> 00:04:08,133
+Each worker runs its own local build and
+test suite without touching your main
+
+87
+00:04:08,133 --> 00:04:09,967
+working copy, and when a branch merges,
+
+88
+00:04:10,100 --> 00:04:12,567
+a single command deletes the
+temporary folder cleanly.
+
+89
+00:04:13,767 --> 00:04:15,300
+Worktrees prevent file collisions,
+
+90
+00:04:15,600 --> 00:04:19,200
+yet an autonomous agent running directly
+on your host machine still carries real
+
+91
+00:04:19,200 --> 00:04:19,533
+risk.
+
+92
+00:04:19,900 --> 00:04:22,667
+One confused shell command can
+delete home directory files,
+
+93
+00:04:23,000 --> 00:04:24,500
+leak local environment secrets,
+
+94
+00:04:24,700 --> 00:04:26,267
+or ping a live database by accident.
+
+95
+00:04:26,733 --> 00:04:29,900
+Wrapping each worker inside a lightweight
+container solves that in minutes.
+
+96
+00:04:30,467 --> 00:04:32,100
+Mount only the single worktree folder,
+
+97
+00:04:32,333 --> 00:04:33,467
+strip out production keys,
+
+98
+00:04:33,700 --> 00:04:35,200
+restrict outbound network calls,
+
+99
+00:04:35,367 --> 00:04:37,467
+and run tests against
+disposable local services.
+
+100
+00:04:37,867 --> 00:04:40,433
+Inside the box the agent
+has full freedom to iterate,
+
+101
+00:04:40,633 --> 00:04:42,233
+while your laptop stays completely safe.
+
+102
+00:04:43,367 --> 00:04:47,467
+The final execution lever is what keeps
+a solo factory affordable over an entire
+
+103
+00:04:47,467 --> 00:04:47,867
+month.
+
+104
+00:04:48,300 --> 00:04:50,067
+Sending every single lint fix,
+
+105
+00:04:50,333 --> 00:04:54,433
+boilerplate component, and test stub to
+your most expensive frontier model drains a
+
+106
+00:04:54,433 --> 00:04:54,933
+budget fast.
+
+107
+00:04:55,333 --> 00:04:57,967
+Instead, route tasks by
+cognitive difficulty.
+
+108
+00:04:58,433 --> 00:05:00,867
+Reserve heavy reasoning
+models for architecture plans,
+
+109
+00:05:01,167 --> 00:05:02,933
+gnarly debugging, and final code review.
+
+110
+00:05:03,300 --> 00:05:07,533
+Hand well specified implementation tasks
+and repetitive test generation to faster,
+
+111
+00:05:07,633 --> 00:05:08,233
+cheaper models.
+
+112
+00:05:08,533 --> 00:05:12,433
+Good routing easily cuts your monthly token
+spend in half without sacrificing merge
+
+113
+00:05:12,433 --> 00:05:12,700
+quality.
+
+114
+00:05:14,467 --> 00:05:17,600
+If you remember only one architectural
+rule from this entire playbook,
+
+115
+00:05:17,700 --> 00:05:18,400
+make it this.
+
+116
+00:05:18,700 --> 00:05:21,000
+Never trust an agent to
+grade its own homework.
+
+117
+00:05:21,700 --> 00:05:25,933
+Left unchecked, coding models optimize for
+making the terminal turn green as quickly
+
+118
+00:05:25,933 --> 00:05:26,500
+as possible.
+
+119
+00:05:26,800 --> 00:05:28,133
+They will weaken strict types,
+
+120
+00:05:28,400 --> 00:05:29,633
+mock out a failing integration,
+
+121
+00:05:29,967 --> 00:05:32,700
+or quietly skip an awkward
+assertion just to declare victory.
+
+122
+00:05:33,233 --> 00:05:37,467
+A real software factory assumes every
+draft patch is guilty until an independent,
+
+123
+00:05:37,767 --> 00:05:39,933
+multi layer verification
+harness proves otherwise.
+
+124
+00:05:41,333 --> 00:05:45,400
+The first layer of defense is completely
+deterministic and costs zero tokens to run.
+
+125
+00:05:45,700 --> 00:05:47,500
+Every time an agent finishes an edit,
+
+126
+00:05:47,600 --> 00:05:49,133
+your harness runs static type checking,
+
+127
+00:05:49,367 --> 00:05:51,300
+linting, formatting, unit tests,
+
+128
+00:05:51,500 --> 00:05:52,667
+and a full production build.
+
+129
+00:05:53,067 --> 00:05:54,667
+These checks are fast, objective,
+
+130
+00:05:54,967 --> 00:05:56,100
+and impossible to sweet talk.
+
+131
+00:05:56,333 --> 00:06:00,133
+When a check fails, the harness captures
+the exact compiler output and feeds it
+
+132
+00:06:00,133 --> 00:06:01,200
+right back into the worker loop.
+
+133
+00:06:01,500 --> 00:06:05,600
+Most routine syntax bugs and broken imports
+vanish in seconds without a human ever
+
+134
+00:06:05,600 --> 00:06:06,467
+opening the pull request.
+
+135
+00:06:07,567 --> 00:06:09,700
+Deterministic unit tests
+catch broken syntax,
+
+136
+00:06:10,033 --> 00:06:13,633
+yet an agent that can read the test folder
+can still overfit to those exact checks.
+
+137
+00:06:14,067 --> 00:06:16,567
+Borrow a brilliant idea from
+production dark factories:
+
+138
+00:06:16,800 --> 00:06:18,867
+holdout scenarios and
+lightweight digital twins.
+
+139
+00:06:19,333 --> 00:06:23,233
+Keep a separate suite of real user journeys
+outside the agent workspace so the model
+
+140
+00:06:23,233 --> 00:06:24,567
+can never inspect or edit them.
+
+141
+00:06:24,933 --> 00:06:27,867
+Run those journeys against local
+clones of your external services,
+
+142
+00:06:28,100 --> 00:06:30,500
+such as fake billing webhooks
+or local database containers.
+
+143
+00:06:30,867 --> 00:06:33,567
+If the patch passes hidden
+scenarios from start to finish,
+
+144
+00:06:33,733 --> 00:06:35,300
+you know the behavior genuinely works.
+
+145
+00:06:36,667 --> 00:06:38,000
+Before anything reaches your eyes,
+
+146
+00:06:38,100 --> 00:06:39,533
+add one final automated checkpoint:
+
+147
+00:06:39,900 --> 00:06:42,333
+a reviewer agent launched with
+a brand new context window.
+
+148
+00:06:42,933 --> 00:06:45,433
+Because this fresh session never
+saw the messy coding struggle,
+
+149
+00:06:45,700 --> 00:06:48,600
+it reads only the original
+specification and the final git diff.
+
+150
+00:06:48,800 --> 00:06:50,567
+Its job is narrow and skeptical.
+
+151
+00:06:51,167 --> 00:06:53,167
+Does the patch match every
+acceptance criterion,
+
+152
+00:06:53,533 --> 00:06:54,833
+avoid sneaky security holes,
+
+153
+00:06:55,000 --> 00:06:56,133
+and respect repository conventions?
+
+154
+00:06:56,700 --> 00:06:58,967
+Any flagged issue bounces back
+to the worker automatically,
+
+155
+00:06:59,333 --> 00:07:00,767
+leaving you to review only clean,
+
+156
+00:07:00,900 --> 00:07:01,933
+pre vetted pull requests.
+
+157
+00:07:03,867 --> 00:07:07,233
+You do not need months of custom
+infrastructure to launch your own mini factory.
+
+158
+00:07:07,500 --> 00:07:11,433
+In fact, a rock solid version comes
+together over a single weekend in four
+
+159
+00:07:11,433 --> 00:07:12,300
+straightforward steps.
+
+160
+00:07:12,800 --> 00:07:15,367
+Step one happens directly
+inside your existing repository.
+
+161
+00:07:16,100 --> 00:07:19,133
+Create a tight root instruction
+file documenting your exact build,
+
+162
+00:07:19,333 --> 00:07:23,533
+lint, and test commands, alongside a
+dedicated specs folder holding a simple one
+
+163
+00:07:23,533 --> 00:07:24,333
+page ticket template.
+
+164
+00:07:24,633 --> 00:07:28,800
+Pick three small, well defined backlog bugs
+as your first test batch so you can tune
+
+165
+00:07:28,800 --> 00:07:30,133
+the workflow on low risk code.
+
+166
+00:07:31,333 --> 00:07:34,233
+Step two is a tiny runner
+script that automates isolation.
+
+167
+00:07:34,800 --> 00:07:38,233
+Write a fifty line shell or Python
+wrapper that takes a ticket filename,
+
+168
+00:07:38,433 --> 00:07:40,733
+spins up a fresh Git
+worktree on a new branch,
+
+169
+00:07:40,900 --> 00:07:44,467
+and launches a headless coding agent
+like Claude Code or Codex inside a Docker
+
+170
+00:07:44,467 --> 00:07:44,800
+container.
+
+171
+00:07:45,600 --> 00:07:47,467
+Pass the specification as the prompt,
+
+172
+00:07:47,667 --> 00:07:51,300
+set a hard timeout, and automatically
+open a draft pull request when the worker
+
+173
+00:07:51,300 --> 00:07:51,633
+finishes.
+
+174
+00:07:52,667 --> 00:07:54,400
+No heavy orchestrator is required.
+
+175
+00:07:54,767 --> 00:07:58,100
+A small loop over two or three queued
+tickets already gives you genuine overnight
+
+176
+00:07:58,100 --> 00:07:58,867
+parallelism.
+
+177
+00:07:59,900 --> 00:08:03,100
+Step three wires your verification
+loop into continuous integration.
+
+178
+00:08:03,767 --> 00:08:05,933
+Configure GitHub Actions
+to run your type checks,
+
+179
+00:08:06,200 --> 00:08:09,733
+unit suite, and a small private holdout
+check on every draft pull request.
+
+180
+00:08:10,033 --> 00:08:12,833
+When a job fails, your runner
+pulls the failing logs,
+
+181
+00:08:13,067 --> 00:08:15,667
+feeds them back to the worker
+in the same isolated worktree,
+
+182
+00:08:15,800 --> 00:08:17,533
+and lets the agent write a targeted fix.
+
+183
+00:08:18,133 --> 00:08:20,133
+Crucially, cap retries at three attempts.
+
+184
+00:08:20,433 --> 00:08:22,833
+If the agent cannot fix the
+failure in those passes,
+
+185
+00:08:23,067 --> 00:08:25,467
+stop automatically and tag the
+ticket for human inspection.
+
+186
+00:08:26,700 --> 00:08:29,733
+Step four turns the whole
+pipeline into a calm daily habit.
+
+187
+00:08:30,267 --> 00:08:33,667
+Configure a brief morning summary sent to
+your inbox or chat showing every overnight
+
+188
+00:08:33,667 --> 00:08:35,567
+pull request, its green check status,
+
+189
+00:08:35,833 --> 00:08:36,967
+the concise reviewer notes,
+
+190
+00:08:37,133 --> 00:08:38,200
+and exact token cost.
+
+191
+00:08:38,533 --> 00:08:40,633
+Instead of debugging
+broken code for hours,
+
+192
+00:08:40,833 --> 00:08:42,933
+you spend fifteen focused
+minutes sipping coffee,
+
+193
+00:08:43,100 --> 00:08:45,200
+scanning crisp diffs, and
+clicking merge on the winners.
+
+194
+00:08:45,567 --> 00:08:48,933
+Failed attempts stay neatly parked on
+isolated branches where you can refine the
+
+195
+00:08:48,933 --> 00:08:50,433
+specification and try again tonight.
+
+196
+00:08:52,167 --> 00:08:54,833
+The best part of this architecture is
+that you are not inventing it alone.
+
+197
+00:08:55,333 --> 00:08:57,067
+Teams running full dark factories,
+
+198
+00:08:57,233 --> 00:08:59,200
+like the engineering
+group behind Strong D M,
+
+199
+00:08:59,200 --> 00:09:03,133
+proved that hidden holdout suites and
+digital twins let autonomous loops ship
+
+200
+00:09:03,133 --> 00:09:04,900
+production software with
+astonishing reliability.
+
+201
+00:09:05,600 --> 00:09:07,133
+Across the open source world,
+
+202
+00:09:07,300 --> 00:09:08,700
+the building blocks are already mature.
+
+203
+00:09:09,333 --> 00:09:12,200
+Headless agents like Claude Code
+and Open Hands handle execution,
+
+204
+00:09:12,500 --> 00:09:15,967
+while familiar tools like Docker and GitHub
+Actions power the surrounding harness.
+
+205
+00:09:16,300 --> 00:09:19,033
+Swap any model or runner
+whenever something faster drops,
+
+206
+00:09:19,200 --> 00:09:20,700
+because the real asset is your pipeline.
+
+207
+00:09:21,933 --> 00:09:25,333
+Even a well built factory will eventually
+hit a weird bug that sends an agent
+
+208
+00:09:25,333 --> 00:09:26,100
+spinning in circles.
+
+209
+00:09:26,500 --> 00:09:28,000
+Without hard financial brakes,
+
+210
+00:09:28,267 --> 00:09:31,967
+one stubborn infinite loop can burn through
+your weekly token budget before sunrise.
+
+211
+00:09:32,500 --> 00:09:35,900
+Protect yourself with two mechanical
+circuit breakers on every single job.
+
+212
+00:09:36,167 --> 00:09:40,667
+Set a strict dollar cap per ticket and
+a hard cap on wall clock time or retry
+
+213
+00:09:40,667 --> 00:09:40,900
+iterations.
+
+214
+00:09:41,767 --> 00:09:43,667
+The moment a worker
+crosses either threshold,
+
+215
+00:09:44,000 --> 00:09:45,233
+kill the container cleanly,
+
+216
+00:09:45,367 --> 00:09:46,833
+save the partial diff as a draft,
+
+217
+00:09:47,000 --> 00:09:48,467
+and log the exact failure reason.
+
+218
+00:09:49,567 --> 00:09:50,833
+When a ticket does trip a breaker,
+
+219
+00:09:51,033 --> 00:09:52,400
+you want answers in thirty seconds,
+
+220
+00:09:52,567 --> 00:09:55,300
+not an archaeology project
+across giant terminal dumps.
+
+221
+00:09:55,700 --> 00:09:58,433
+Record a lightweight structured
+trace for every factory run.
+
+222
+00:09:58,900 --> 00:10:00,600
+Capture which specification went in,
+
+223
+00:10:00,700 --> 00:10:02,100
+which model tier ran each step,
+
+224
+00:10:02,367 --> 00:10:04,033
+how many tokens each retry consumed,
+
+225
+00:10:04,400 --> 00:10:06,367
+and which verification
+gate stopped the build.
+
+226
+00:10:07,033 --> 00:10:09,400
+Reviewing those traces once
+a week turns into pure gold.
+
+227
+00:10:09,633 --> 00:10:11,400
+Whenever you spot a
+repeated failure cluster,
+
+228
+00:10:11,700 --> 00:10:15,400
+you tighten one rule in your repo contract
+and the entire factory permanently levels
+
+229
+00:10:15,400 --> 00:10:15,667
+up.
+
+230
+00:10:16,600 --> 00:10:20,833
+Finally, draw a bright red line around
+what your factory is never allowed to auto
+
+231
+00:10:20,833 --> 00:10:21,133
+merge.
+
+232
+00:10:21,433 --> 00:10:23,867
+Routine bug fixes, documentation updates,
+
+233
+00:10:24,233 --> 00:10:28,333
+interface polish, and isolated internal
+refactors belong squarely in the green lane.
+
+234
+00:10:29,267 --> 00:10:30,633
+Database schema migrations,
+
+235
+00:10:30,867 --> 00:10:32,867
+authentication changes, billing logic,
+
+236
+00:10:33,067 --> 00:10:36,600
+and destructive file operations stay
+locked behind mandatory human approval.
+
+237
+00:10:37,333 --> 00:10:39,167
+Autonomy is not an all or nothing gamble.
+
+238
+00:10:39,167 --> 00:10:43,067
+By automating the predictable eighty
+percent with strict gates and reserving your
+
+239
+00:10:43,067 --> 00:10:44,567
+sharp focus for the risky twenty percent,
+
+240
+00:10:44,567 --> 00:10:46,567
+you get high speed
+without sleepless nights.
+
+241
+00:10:48,567 --> 00:10:52,333
+A solo software factory is never about
+unleashing chaotic swarms and hoping for
+
+242
+00:10:52,333 --> 00:10:52,633
+magic.
+
+243
+00:10:52,833 --> 00:10:54,700
+It comes down to three durable habits:
+
+244
+00:10:55,000 --> 00:10:56,800
+clear specifications
+that bound the problem,
+
+245
+00:10:57,067 --> 00:10:59,133
+isolated workers running
+cheaply in parallel,
+
+246
+00:10:59,367 --> 00:11:02,033
+and a ruthless verification harness
+that protects your main branch.
+
+247
+00:11:02,400 --> 00:11:05,567
+Start small with a single worktree
+runner and three low risk tickets,
+
+248
+00:11:05,767 --> 00:11:07,033
+then tighten the loop every week.
+
+249
+00:11:07,267 --> 00:11:08,533
+If this blueprint helped you,
+
+250
+00:11:08,633 --> 00:11:11,500
+drop a like, subscribe for more
+practical engineering breakdowns,
+
+251
+00:11:11,500 --> 00:11:14,133
+and tell me in the comments what
+task you want to automate first.
+
+252
+00:11:14,500 --> 00:11:16,333
 Thanks for watching, and
 see you in the next one.

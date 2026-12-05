@@ -1,0 +1,989 @@
+{
+  "audio": "009.git-worktrees-let.mp3",
+  "paragraph": 9,
+  "text": "Git worktrees let you check out multiple branches of one repository into separate folders at the exact same time, while sharing the underlying commit history. The first worker handles checkout caching inside a dedicated feature folder. A second worker builds an onboarding email flow in its own clean directory. Meanwhile, a third writes missing database tests somewhere else entirely. Each worker runs its own local build and test suite without touching your main working copy, and when a branch merges, a single command deletes the temporary folder cleanly.",
+  "transcript": "Git WorkTrees let you check out multiple branches of one repository into separate folders at the exact same time, while sharing the underlying commit history. The first worker handles checkout caching inside a dedicated feature folder. A second worker builds an onboarding email flow in its own clean directory. Meanwhile, a third writes missing database tests somewhere else entirely. Each worker runs its own local build and test suite without touching your main working copy, and when a branch merges, a single command deletes the temporary folder cleanly.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.32,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Git",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "worktrees",
+      "start": 0.28,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 0.78,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.94,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 1.08,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 1.24,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "multiple",
+      "start": 1.4,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "branches",
+      "start": 1.62,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 2.08,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 2.38,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 2.54,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 3.02,
+      "end": 3.46,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 3.46,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "folders",
+      "start": 3.74,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 4.14,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.38,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 4.48,
+      "end": 4.74,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 4.74,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "time,",
+      "start": 5.0,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 5.46,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "sharing",
+      "start": 5.82,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.08,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "underlying",
+      "start": 6.22,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "commit",
+      "start": 6.52,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "history.",
+      "start": 6.8,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 7.66,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 7.94,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 8.16,
+      "end": 8.44,
+      "match": "exact"
+    },
+    {
+      "word": "handles",
+      "start": 8.44,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "checkout",
+      "start": 8.76,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "caching",
+      "start": 9.06,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 9.52,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.8,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "dedicated",
+      "start": 9.96,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "feature",
+      "start": 10.26,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "folder.",
+      "start": 10.6,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 11.22,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "second",
+      "start": 11.68,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 11.9,
+      "end": 12.18,
+      "match": "exact"
+    },
+    {
+      "word": "builds",
+      "start": 12.18,
+      "end": 12.46,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 12.46,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "onboarding",
+      "start": 12.64,
+      "end": 13.08,
+      "match": "exact"
+    },
+    {
+      "word": "email",
+      "start": 13.08,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "flow",
+      "start": 13.22,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 13.52,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 13.8,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 13.9,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 14.08,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "directory.",
+      "start": 14.3,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 15.1,
+      "end": 15.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.9,
+      "end": 16.0,
+      "match": "exact"
+    },
+    {
+      "word": "third",
+      "start": 16.0,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "writes",
+      "start": 16.14,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 16.44,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 16.74,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 17.08,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "somewhere",
+      "start": 17.5,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "else",
+      "start": 18.02,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "entirely.",
+      "start": 18.26,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 19.0,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 19.56,
+      "end": 19.8,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 19.8,
+      "end": 20.04,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 20.04,
+      "end": 20.2,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 20.2,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 20.36,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 20.62,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.92,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 21.1,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "suite",
+      "start": 21.26,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 21.48,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "touching",
+      "start": 21.76,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 22.04,
+      "end": 22.24,
+      "match": "exact"
+    },
+    {
+      "word": "main",
+      "start": 22.24,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "working",
+      "start": 22.4,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "copy,",
+      "start": 22.6,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.12,
+      "end": 23.46,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 23.46,
+      "end": 23.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.54,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "branch",
+      "start": 23.64,
+      "end": 23.84,
+      "match": "exact"
+    },
+    {
+      "word": "merges,",
+      "start": 23.84,
+      "end": 24.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 24.36,
+      "end": 24.52,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 24.52,
+      "end": 24.78,
+      "match": "exact"
+    },
+    {
+      "word": "command",
+      "start": 24.78,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "deletes",
+      "start": 25.06,
+      "end": 25.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 25.54,
+      "end": 25.64,
+      "match": "exact"
+    },
+    {
+      "word": "temporary",
+      "start": 25.64,
+      "end": 25.9,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 25.9,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "cleanly.",
+      "start": 26.28,
+      "end": 26.82,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Git",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "WorkTrees",
+      "start": 0.28,
+      "end": 0.78
+    },
+    {
+      "word": "let",
+      "start": 0.78,
+      "end": 0.94
+    },
+    {
+      "word": "you",
+      "start": 0.94,
+      "end": 1.08
+    },
+    {
+      "word": "check",
+      "start": 1.08,
+      "end": 1.24
+    },
+    {
+      "word": "out",
+      "start": 1.24,
+      "end": 1.4
+    },
+    {
+      "word": "multiple",
+      "start": 1.4,
+      "end": 1.62
+    },
+    {
+      "word": "branches",
+      "start": 1.62,
+      "end": 2.08
+    },
+    {
+      "word": "of",
+      "start": 2.08,
+      "end": 2.38
+    },
+    {
+      "word": "one",
+      "start": 2.38,
+      "end": 2.54
+    },
+    {
+      "word": "repository",
+      "start": 2.54,
+      "end": 3.02
+    },
+    {
+      "word": "into",
+      "start": 3.02,
+      "end": 3.46
+    },
+    {
+      "word": "separate",
+      "start": 3.46,
+      "end": 3.74
+    },
+    {
+      "word": "folders",
+      "start": 3.74,
+      "end": 4.14
+    },
+    {
+      "word": "at",
+      "start": 4.14,
+      "end": 4.38
+    },
+    {
+      "word": "the",
+      "start": 4.38,
+      "end": 4.48
+    },
+    {
+      "word": "exact",
+      "start": 4.48,
+      "end": 4.74
+    },
+    {
+      "word": "same",
+      "start": 4.74,
+      "end": 5.0
+    },
+    {
+      "word": "time,",
+      "start": 5.0,
+      "end": 5.38
+    },
+    {
+      "word": "while",
+      "start": 5.46,
+      "end": 5.82
+    },
+    {
+      "word": "sharing",
+      "start": 5.82,
+      "end": 6.08
+    },
+    {
+      "word": "the",
+      "start": 6.08,
+      "end": 6.22
+    },
+    {
+      "word": "underlying",
+      "start": 6.22,
+      "end": 6.52
+    },
+    {
+      "word": "commit",
+      "start": 6.52,
+      "end": 6.8
+    },
+    {
+      "word": "history.",
+      "start": 6.8,
+      "end": 7.18
+    },
+    {
+      "word": "The",
+      "start": 7.66,
+      "end": 7.94
+    },
+    {
+      "word": "first",
+      "start": 7.94,
+      "end": 8.16
+    },
+    {
+      "word": "worker",
+      "start": 8.16,
+      "end": 8.44
+    },
+    {
+      "word": "handles",
+      "start": 8.44,
+      "end": 8.76
+    },
+    {
+      "word": "checkout",
+      "start": 8.76,
+      "end": 9.06
+    },
+    {
+      "word": "caching",
+      "start": 9.06,
+      "end": 9.52
+    },
+    {
+      "word": "inside",
+      "start": 9.52,
+      "end": 9.8
+    },
+    {
+      "word": "a",
+      "start": 9.8,
+      "end": 9.96
+    },
+    {
+      "word": "dedicated",
+      "start": 9.96,
+      "end": 10.26
+    },
+    {
+      "word": "feature",
+      "start": 10.26,
+      "end": 10.6
+    },
+    {
+      "word": "folder.",
+      "start": 10.6,
+      "end": 11.0
+    },
+    {
+      "word": "A",
+      "start": 11.22,
+      "end": 11.68
+    },
+    {
+      "word": "second",
+      "start": 11.68,
+      "end": 11.9
+    },
+    {
+      "word": "worker",
+      "start": 11.9,
+      "end": 12.18
+    },
+    {
+      "word": "builds",
+      "start": 12.18,
+      "end": 12.46
+    },
+    {
+      "word": "an",
+      "start": 12.46,
+      "end": 12.64
+    },
+    {
+      "word": "onboarding",
+      "start": 12.64,
+      "end": 13.08
+    },
+    {
+      "word": "email",
+      "start": 13.08,
+      "end": 13.22
+    },
+    {
+      "word": "flow",
+      "start": 13.22,
+      "end": 13.52
+    },
+    {
+      "word": "in",
+      "start": 13.52,
+      "end": 13.8
+    },
+    {
+      "word": "its",
+      "start": 13.8,
+      "end": 13.9
+    },
+    {
+      "word": "own",
+      "start": 13.9,
+      "end": 14.08
+    },
+    {
+      "word": "clean",
+      "start": 14.08,
+      "end": 14.3
+    },
+    {
+      "word": "directory.",
+      "start": 14.3,
+      "end": 14.7
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 15.1,
+      "end": 15.66
+    },
+    {
+      "word": "a",
+      "start": 15.9,
+      "end": 16.0
+    },
+    {
+      "word": "third",
+      "start": 16.0,
+      "end": 16.14
+    },
+    {
+      "word": "writes",
+      "start": 16.14,
+      "end": 16.44
+    },
+    {
+      "word": "missing",
+      "start": 16.44,
+      "end": 16.74
+    },
+    {
+      "word": "database",
+      "start": 16.74,
+      "end": 17.08
+    },
+    {
+      "word": "tests",
+      "start": 17.08,
+      "end": 17.5
+    },
+    {
+      "word": "somewhere",
+      "start": 17.5,
+      "end": 18.02
+    },
+    {
+      "word": "else",
+      "start": 18.02,
+      "end": 18.26
+    },
+    {
+      "word": "entirely.",
+      "start": 18.26,
+      "end": 18.5
+    },
+    {
+      "word": "Each",
+      "start": 19.0,
+      "end": 19.56
+    },
+    {
+      "word": "worker",
+      "start": 19.56,
+      "end": 19.8
+    },
+    {
+      "word": "runs",
+      "start": 19.8,
+      "end": 20.04
+    },
+    {
+      "word": "its",
+      "start": 20.04,
+      "end": 20.2
+    },
+    {
+      "word": "own",
+      "start": 20.2,
+      "end": 20.36
+    },
+    {
+      "word": "local",
+      "start": 20.36,
+      "end": 20.62
+    },
+    {
+      "word": "build",
+      "start": 20.62,
+      "end": 20.92
+    },
+    {
+      "word": "and",
+      "start": 20.92,
+      "end": 21.1
+    },
+    {
+      "word": "test",
+      "start": 21.1,
+      "end": 21.26
+    },
+    {
+      "word": "suite",
+      "start": 21.26,
+      "end": 21.48
+    },
+    {
+      "word": "without",
+      "start": 21.48,
+      "end": 21.76
+    },
+    {
+      "word": "touching",
+      "start": 21.76,
+      "end": 22.04
+    },
+    {
+      "word": "your",
+      "start": 22.04,
+      "end": 22.24
+    },
+    {
+      "word": "main",
+      "start": 22.24,
+      "end": 22.4
+    },
+    {
+      "word": "working",
+      "start": 22.4,
+      "end": 22.6
+    },
+    {
+      "word": "copy,",
+      "start": 22.6,
+      "end": 22.96
+    },
+    {
+      "word": "and",
+      "start": 23.12,
+      "end": 23.46
+    },
+    {
+      "word": "when",
+      "start": 23.46,
+      "end": 23.54
+    },
+    {
+      "word": "a",
+      "start": 23.54,
+      "end": 23.64
+    },
+    {
+      "word": "branch",
+      "start": 23.64,
+      "end": 23.84
+    },
+    {
+      "word": "merges,",
+      "start": 23.84,
+      "end": 24.22
+    },
+    {
+      "word": "a",
+      "start": 24.36,
+      "end": 24.52
+    },
+    {
+      "word": "single",
+      "start": 24.52,
+      "end": 24.78
+    },
+    {
+      "word": "command",
+      "start": 24.78,
+      "end": 25.06
+    },
+    {
+      "word": "deletes",
+      "start": 25.06,
+      "end": 25.54
+    },
+    {
+      "word": "the",
+      "start": 25.54,
+      "end": 25.64
+    },
+    {
+      "word": "temporary",
+      "start": 25.64,
+      "end": 25.9
+    },
+    {
+      "word": "folder",
+      "start": 25.9,
+      "end": 26.28
+    },
+    {
+      "word": "cleanly.",
+      "start": 26.28,
+      "end": 26.82
+    }
+  ]
+}

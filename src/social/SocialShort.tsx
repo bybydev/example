@@ -3,6 +3,9 @@ import type { ClipInfo } from "../lib/timeline";
 import { ShortFrame } from "./ShortFrame";
 import { resolveShortRange } from "./config";
 import type { SocialShortSpec } from "./config";
+import { GradeOwnHomeworkShort } from "./shorts/GradeOwnHomeworkShort";
+import { SwarmVsFactoryShort } from "./shorts/SwarmVsFactoryShort";
+import { WorktreesShort } from "./shorts/WorktreesShort";
 
 export type SocialShortProps = {
   spec: SocialShortSpec;
@@ -18,7 +21,11 @@ export type PortraitShortSceneProps = {
  * keyed by their `id` from `content/social-assets.json`.
  * Always keep `| undefined` in the map value type to avoid TS2774.
  */
-const SHORT_SCENES: Record<string, React.FC<PortraitShortSceneProps> | undefined> = {};
+const SHORT_SCENES: Record<string, React.FC<PortraitShortSceneProps> | undefined> = {
+  Short01SwarmVsFactory: SwarmVsFactoryShort,
+  Short02GradeOwnHomework: GradeOwnHomeworkShort,
+  Short03WorktreesIsolation: WorktreesShort,
+};
 
 /**
  * Native 1080x1920 vertical Short renderer.

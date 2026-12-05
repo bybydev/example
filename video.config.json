@@ -36,17 +36,68 @@
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-blueprint",
+      "title": "The Solo Factory Shift",
       "paragraphs": [
-        2
+        2,
+        3,
+        4
       ]
     },
     {
-      "id": "03-outro",
+      "id": "03-specs-context",
+      "title": "Specs & Context Engineering",
+      "paragraphs": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "04-execution",
+      "title": "Isolation & Model Routing",
+      "paragraphs": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "05-verification",
+      "title": "The Verification Harness",
+      "paragraphs": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "06-build-mini-factory",
+      "title": "Build Your First Mini-Factory",
+      "paragraphs": [
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "07-ecosystem-guardrails",
+      "title": "Ecosystem & Guardrails",
+      "paragraphs": [
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "08-outro",
       "title": "Outro",
       "paragraphs": [
-        3
+        24
       ]
     }
   ]

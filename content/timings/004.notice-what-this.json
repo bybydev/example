@@ -1,0 +1,910 @@
+{
+  "audio": "004.notice-what-this.mp3",
+  "paragraph": 4,
+  "text": "Notice what this model does not try to automate away. You are not trying to build a mysterious black box that invents products while you sit on a beach. As a solo builder, your unfair advantage is product taste, customer intuition, and system architecture. The factory handles mechanical implementation, repetitive test writing, and tedious bug chasing. When you separate creative judgment from raw execution, one laptop and a modest token budget can produce the steady output of a small studio.",
+  "transcript": "Notice what this model does not try to automate away. You are not trying to build a mysterious black box that invents products while you sit on a beach. As a solo builder, your unfair advantage is product taste, customer intuition, and system architecture. The factory handles mechanical implementation, repetitive test writing, and tedious boat chasing. When you separate creative judgment from raw execution, one laptop and a modest token budget can produce the steady output of a small studio.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 26.64,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 54,
+      "word": "bug",
+      "match": "approx",
+      "heard": "boat",
+      "start": 18.22
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Notice",
+      "start": 0.0,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 0.46,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.64,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 0.82,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 1.12,
+      "end": 1.28,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 1.28,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "try",
+      "start": 1.56,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.8,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "automate",
+      "start": 1.96,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "away.",
+      "start": 2.22,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 2.76,
+      "end": 3.32,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 3.32,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 3.42,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "trying",
+      "start": 3.64,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.96,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 4.16,
+      "end": 4.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.4,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "mysterious",
+      "start": 4.5,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "black",
+      "start": 4.82,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "box",
+      "start": 5.24,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 5.58,
+      "end": 5.84,
+      "match": "exact"
+    },
+    {
+      "word": "invents",
+      "start": 5.84,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "products",
+      "start": 6.24,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 6.52,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 6.78,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "sit",
+      "start": 6.9,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 7.06,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.2,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "beach.",
+      "start": 7.28,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "As",
+      "start": 7.72,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.24,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "solo",
+      "start": 8.36,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "builder,",
+      "start": 8.6,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 9.14,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "unfair",
+      "start": 9.34,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "advantage",
+      "start": 9.66,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 10.06,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "product",
+      "start": 10.46,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "taste,",
+      "start": 10.74,
+      "end": 11.06,
+      "match": "exact"
+    },
+    {
+      "word": "customer",
+      "start": 11.28,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "intuition,",
+      "start": 11.72,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.4,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 12.68,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "architecture.",
+      "start": 12.92,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 13.84,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 14.4,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "handles",
+      "start": 14.7,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "mechanical",
+      "start": 15.16,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "implementation,",
+      "start": 15.44,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "repetitive",
+      "start": 16.52,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 16.9,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "writing,",
+      "start": 17.22,
+      "end": 17.54,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.72,
+      "end": 17.96,
+      "match": "exact"
+    },
+    {
+      "word": "tedious",
+      "start": 17.96,
+      "end": 18.22,
+      "match": "exact"
+    },
+    {
+      "word": "bug",
+      "start": 18.22,
+      "end": 18.44,
+      "match": "approx",
+      "heard": "boat"
+    },
+    {
+      "word": "chasing.",
+      "start": 18.44,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 19.12,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 19.68,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 19.78,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "creative",
+      "start": 20.12,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "judgment",
+      "start": 20.52,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 20.86,
+      "end": 21.16,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 21.16,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "execution,",
+      "start": 21.34,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 22.12,
+      "end": 22.38,
+      "match": "exact"
+    },
+    {
+      "word": "laptop",
+      "start": 22.38,
+      "end": 22.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.76,
+      "end": 23.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.06,
+      "end": 23.14,
+      "match": "exact"
+    },
+    {
+      "word": "modest",
+      "start": 23.14,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 23.4,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "budget",
+      "start": 23.64,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 23.92,
+      "end": 24.28,
+      "match": "exact"
+    },
+    {
+      "word": "produce",
+      "start": 24.28,
+      "end": 24.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.58,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "steady",
+      "start": 24.8,
+      "end": 25.0,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 25.0,
+      "end": 25.32,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 25.32,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 25.6,
+      "end": 25.66,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 25.66,
+      "end": 25.86,
+      "match": "exact"
+    },
+    {
+      "word": "studio.",
+      "start": 25.86,
+      "end": 26.12,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Notice",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "what",
+      "start": 0.46,
+      "end": 0.64
+    },
+    {
+      "word": "this",
+      "start": 0.64,
+      "end": 0.82
+    },
+    {
+      "word": "model",
+      "start": 0.82,
+      "end": 1.12
+    },
+    {
+      "word": "does",
+      "start": 1.12,
+      "end": 1.28
+    },
+    {
+      "word": "not",
+      "start": 1.28,
+      "end": 1.56
+    },
+    {
+      "word": "try",
+      "start": 1.56,
+      "end": 1.8
+    },
+    {
+      "word": "to",
+      "start": 1.8,
+      "end": 1.96
+    },
+    {
+      "word": "automate",
+      "start": 1.96,
+      "end": 2.22
+    },
+    {
+      "word": "away.",
+      "start": 2.22,
+      "end": 2.44
+    },
+    {
+      "word": "You",
+      "start": 2.76,
+      "end": 3.32
+    },
+    {
+      "word": "are",
+      "start": 3.32,
+      "end": 3.42
+    },
+    {
+      "word": "not",
+      "start": 3.42,
+      "end": 3.64
+    },
+    {
+      "word": "trying",
+      "start": 3.64,
+      "end": 3.96
+    },
+    {
+      "word": "to",
+      "start": 3.96,
+      "end": 4.16
+    },
+    {
+      "word": "build",
+      "start": 4.16,
+      "end": 4.4
+    },
+    {
+      "word": "a",
+      "start": 4.4,
+      "end": 4.5
+    },
+    {
+      "word": "mysterious",
+      "start": 4.5,
+      "end": 4.82
+    },
+    {
+      "word": "black",
+      "start": 4.82,
+      "end": 5.24
+    },
+    {
+      "word": "box",
+      "start": 5.24,
+      "end": 5.58
+    },
+    {
+      "word": "that",
+      "start": 5.58,
+      "end": 5.84
+    },
+    {
+      "word": "invents",
+      "start": 5.84,
+      "end": 6.24
+    },
+    {
+      "word": "products",
+      "start": 6.24,
+      "end": 6.52
+    },
+    {
+      "word": "while",
+      "start": 6.52,
+      "end": 6.78
+    },
+    {
+      "word": "you",
+      "start": 6.78,
+      "end": 6.9
+    },
+    {
+      "word": "sit",
+      "start": 6.9,
+      "end": 7.06
+    },
+    {
+      "word": "on",
+      "start": 7.06,
+      "end": 7.2
+    },
+    {
+      "word": "a",
+      "start": 7.2,
+      "end": 7.28
+    },
+    {
+      "word": "beach.",
+      "start": 7.28,
+      "end": 7.46
+    },
+    {
+      "word": "As",
+      "start": 7.72,
+      "end": 8.24
+    },
+    {
+      "word": "a",
+      "start": 8.24,
+      "end": 8.36
+    },
+    {
+      "word": "solo",
+      "start": 8.36,
+      "end": 8.6
+    },
+    {
+      "word": "builder,",
+      "start": 8.6,
+      "end": 8.92
+    },
+    {
+      "word": "your",
+      "start": 9.14,
+      "end": 9.34
+    },
+    {
+      "word": "unfair",
+      "start": 9.34,
+      "end": 9.66
+    },
+    {
+      "word": "advantage",
+      "start": 9.66,
+      "end": 10.06
+    },
+    {
+      "word": "is",
+      "start": 10.06,
+      "end": 10.46
+    },
+    {
+      "word": "product",
+      "start": 10.46,
+      "end": 10.74
+    },
+    {
+      "word": "taste,",
+      "start": 10.74,
+      "end": 11.06
+    },
+    {
+      "word": "customer",
+      "start": 11.28,
+      "end": 11.72
+    },
+    {
+      "word": "intuition,",
+      "start": 11.72,
+      "end": 12.04
+    },
+    {
+      "word": "and",
+      "start": 12.4,
+      "end": 12.68
+    },
+    {
+      "word": "system",
+      "start": 12.68,
+      "end": 12.92
+    },
+    {
+      "word": "architecture.",
+      "start": 12.92,
+      "end": 13.28
+    },
+    {
+      "word": "The",
+      "start": 13.84,
+      "end": 14.4
+    },
+    {
+      "word": "factory",
+      "start": 14.4,
+      "end": 14.7
+    },
+    {
+      "word": "handles",
+      "start": 14.7,
+      "end": 15.16
+    },
+    {
+      "word": "mechanical",
+      "start": 15.16,
+      "end": 15.44
+    },
+    {
+      "word": "implementation,",
+      "start": 15.44,
+      "end": 16.12
+    },
+    {
+      "word": "repetitive",
+      "start": 16.52,
+      "end": 16.9
+    },
+    {
+      "word": "test",
+      "start": 16.9,
+      "end": 17.22
+    },
+    {
+      "word": "writing,",
+      "start": 17.22,
+      "end": 17.54
+    },
+    {
+      "word": "and",
+      "start": 17.72,
+      "end": 17.96
+    },
+    {
+      "word": "tedious",
+      "start": 17.96,
+      "end": 18.22
+    },
+    {
+      "word": "boat",
+      "start": 18.22,
+      "end": 18.44
+    },
+    {
+      "word": "chasing.",
+      "start": 18.44,
+      "end": 18.72
+    },
+    {
+      "word": "When",
+      "start": 19.12,
+      "end": 19.68
+    },
+    {
+      "word": "you",
+      "start": 19.68,
+      "end": 19.78
+    },
+    {
+      "word": "separate",
+      "start": 19.78,
+      "end": 20.12
+    },
+    {
+      "word": "creative",
+      "start": 20.12,
+      "end": 20.52
+    },
+    {
+      "word": "judgment",
+      "start": 20.52,
+      "end": 20.86
+    },
+    {
+      "word": "from",
+      "start": 20.86,
+      "end": 21.16
+    },
+    {
+      "word": "raw",
+      "start": 21.16,
+      "end": 21.34
+    },
+    {
+      "word": "execution,",
+      "start": 21.34,
+      "end": 21.72
+    },
+    {
+      "word": "one",
+      "start": 22.12,
+      "end": 22.38
+    },
+    {
+      "word": "laptop",
+      "start": 22.38,
+      "end": 22.76
+    },
+    {
+      "word": "and",
+      "start": 22.76,
+      "end": 23.06
+    },
+    {
+      "word": "a",
+      "start": 23.06,
+      "end": 23.14
+    },
+    {
+      "word": "modest",
+      "start": 23.14,
+      "end": 23.4
+    },
+    {
+      "word": "token",
+      "start": 23.4,
+      "end": 23.64
+    },
+    {
+      "word": "budget",
+      "start": 23.64,
+      "end": 23.92
+    },
+    {
+      "word": "can",
+      "start": 23.92,
+      "end": 24.28
+    },
+    {
+      "word": "produce",
+      "start": 24.28,
+      "end": 24.58
+    },
+    {
+      "word": "the",
+      "start": 24.58,
+      "end": 24.8
+    },
+    {
+      "word": "steady",
+      "start": 24.8,
+      "end": 25.0
+    },
+    {
+      "word": "output",
+      "start": 25.0,
+      "end": 25.32
+    },
+    {
+      "word": "of",
+      "start": 25.32,
+      "end": 25.6
+    },
+    {
+      "word": "a",
+      "start": 25.6,
+      "end": 25.66
+    },
+    {
+      "word": "small",
+      "start": 25.66,
+      "end": 25.86
+    },
+    {
+      "word": "studio.",
+      "start": 25.86,
+      "end": 26.12
+    }
+  ]
+}

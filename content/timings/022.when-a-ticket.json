@@ -1,0 +1,967 @@
+{
+  "audio": "022.when-a-ticket.mp3",
+  "paragraph": 22,
+  "text": "When a ticket does trip a breaker, you want answers in thirty seconds, not an archaeology project across giant terminal dumps. Record a lightweight structured trace for every factory run. Capture which specification went in, which model tier ran each step, how many tokens each retry consumed, and which verification gate stopped the build. Reviewing those traces once a week turns into pure gold. Whenever you spot a repeated failure cluster, you tighten one rule in your repo contract and the entire factory permanently levels up.",
+  "transcript": "When a ticket does trip a breaker, you want answers in 30 seconds, not an archaeology project across giant terminal dumps. Record a lightweight structured trace for every factory run. Capture which specification went in, which model tier ran each step, how many tokens each retry consumed, and which verification gate stopped the build. Reviewing those traces once a week turns into pure gold. Whenever you spot a repeated failure cluster, you tighten one rule in your repo contract and the entire factory permanently levels up.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 26.32,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "When",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.26,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 0.32,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 0.5,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "trip",
+      "start": 0.74,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.98,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "breaker,",
+      "start": 1.08,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 1.46,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "want",
+      "start": 1.66,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "answers",
+      "start": 1.8,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.1,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 2.28,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "seconds,",
+      "start": 2.44,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 3.0,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 3.3,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "archaeology",
+      "start": 3.48,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "project",
+      "start": 3.96,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 4.3,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 4.54,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "terminal",
+      "start": 4.9,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "dumps.",
+      "start": 5.2,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "Record",
+      "start": 6.12,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.6,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "lightweight",
+      "start": 6.8,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "structured",
+      "start": 7.06,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "trace",
+      "start": 7.4,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 7.88,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 8.06,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 8.26,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "run.",
+      "start": 8.6,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "Capture",
+      "start": 9.34,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 9.82,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 9.98,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "went",
+      "start": 10.34,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "in,",
+      "start": 10.82,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 11.12,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 11.34,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "tier",
+      "start": 11.64,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "ran",
+      "start": 11.84,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 12.04,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "step,",
+      "start": 12.26,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 12.8,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "many",
+      "start": 13.02,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 13.18,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 13.52,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "retry",
+      "start": 13.76,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "consumed,",
+      "start": 14.16,
+      "end": 14.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.84,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 15.2,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 15.34,
+      "end": 15.62,
+      "match": "exact"
+    },
+    {
+      "word": "gate",
+      "start": 15.62,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "stopped",
+      "start": 16.12,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.34,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "build.",
+      "start": 16.6,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "Reviewing",
+      "start": 17.46,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 17.94,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "traces",
+      "start": 18.04,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "once",
+      "start": 18.34,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.58,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "week",
+      "start": 18.72,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 18.9,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 19.14,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "pure",
+      "start": 19.34,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "gold.",
+      "start": 19.56,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "Whenever",
+      "start": 20.08,
+      "end": 20.44,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 20.44,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "spot",
+      "start": 20.62,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.8,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 20.98,
+      "end": 21.22,
+      "match": "exact"
+    },
+    {
+      "word": "failure",
+      "start": 21.22,
+      "end": 21.52,
+      "match": "exact"
+    },
+    {
+      "word": "cluster,",
+      "start": 21.52,
+      "end": 21.84,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 22.14,
+      "end": 22.32,
+      "match": "exact"
+    },
+    {
+      "word": "tighten",
+      "start": 22.32,
+      "end": 22.58,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 22.58,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 22.8,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 23.02,
+      "end": 23.14,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 23.14,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "repo",
+      "start": 23.24,
+      "end": 23.42,
+      "match": "exact"
+    },
+    {
+      "word": "contract",
+      "start": 23.42,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.16,
+      "end": 24.26,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 24.26,
+      "end": 24.46,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 24.46,
+      "end": 24.98,
+      "match": "exact"
+    },
+    {
+      "word": "permanently",
+      "start": 24.98,
+      "end": 25.42,
+      "match": "exact"
+    },
+    {
+      "word": "levels",
+      "start": 25.42,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "up.",
+      "start": 25.82,
+      "end": 26.1,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "When",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "a",
+      "start": 0.26,
+      "end": 0.32
+    },
+    {
+      "word": "ticket",
+      "start": 0.32,
+      "end": 0.5
+    },
+    {
+      "word": "does",
+      "start": 0.5,
+      "end": 0.74
+    },
+    {
+      "word": "trip",
+      "start": 0.74,
+      "end": 0.98
+    },
+    {
+      "word": "a",
+      "start": 0.98,
+      "end": 1.08
+    },
+    {
+      "word": "breaker,",
+      "start": 1.08,
+      "end": 1.26
+    },
+    {
+      "word": "you",
+      "start": 1.46,
+      "end": 1.66
+    },
+    {
+      "word": "want",
+      "start": 1.66,
+      "end": 1.8
+    },
+    {
+      "word": "answers",
+      "start": 1.8,
+      "end": 2.1
+    },
+    {
+      "word": "in",
+      "start": 2.1,
+      "end": 2.28
+    },
+    {
+      "word": "30",
+      "start": 2.28,
+      "end": 2.44
+    },
+    {
+      "word": "seconds,",
+      "start": 2.44,
+      "end": 2.82
+    },
+    {
+      "word": "not",
+      "start": 3.0,
+      "end": 3.3
+    },
+    {
+      "word": "an",
+      "start": 3.3,
+      "end": 3.48
+    },
+    {
+      "word": "archaeology",
+      "start": 3.48,
+      "end": 3.96
+    },
+    {
+      "word": "project",
+      "start": 3.96,
+      "end": 4.3
+    },
+    {
+      "word": "across",
+      "start": 4.3,
+      "end": 4.54
+    },
+    {
+      "word": "giant",
+      "start": 4.54,
+      "end": 4.9
+    },
+    {
+      "word": "terminal",
+      "start": 4.9,
+      "end": 5.2
+    },
+    {
+      "word": "dumps.",
+      "start": 5.2,
+      "end": 5.72
+    },
+    {
+      "word": "Record",
+      "start": 6.12,
+      "end": 6.6
+    },
+    {
+      "word": "a",
+      "start": 6.6,
+      "end": 6.8
+    },
+    {
+      "word": "lightweight",
+      "start": 6.8,
+      "end": 7.06
+    },
+    {
+      "word": "structured",
+      "start": 7.06,
+      "end": 7.4
+    },
+    {
+      "word": "trace",
+      "start": 7.4,
+      "end": 7.88
+    },
+    {
+      "word": "for",
+      "start": 7.88,
+      "end": 8.06
+    },
+    {
+      "word": "every",
+      "start": 8.06,
+      "end": 8.26
+    },
+    {
+      "word": "factory",
+      "start": 8.26,
+      "end": 8.6
+    },
+    {
+      "word": "run.",
+      "start": 8.6,
+      "end": 8.86
+    },
+    {
+      "word": "Capture",
+      "start": 9.34,
+      "end": 9.82
+    },
+    {
+      "word": "which",
+      "start": 9.82,
+      "end": 9.98
+    },
+    {
+      "word": "specification",
+      "start": 9.98,
+      "end": 10.34
+    },
+    {
+      "word": "went",
+      "start": 10.34,
+      "end": 10.82
+    },
+    {
+      "word": "in,",
+      "start": 10.82,
+      "end": 11.02
+    },
+    {
+      "word": "which",
+      "start": 11.12,
+      "end": 11.34
+    },
+    {
+      "word": "model",
+      "start": 11.34,
+      "end": 11.64
+    },
+    {
+      "word": "tier",
+      "start": 11.64,
+      "end": 11.84
+    },
+    {
+      "word": "ran",
+      "start": 11.84,
+      "end": 12.04
+    },
+    {
+      "word": "each",
+      "start": 12.04,
+      "end": 12.26
+    },
+    {
+      "word": "step,",
+      "start": 12.26,
+      "end": 12.52
+    },
+    {
+      "word": "how",
+      "start": 12.8,
+      "end": 13.02
+    },
+    {
+      "word": "many",
+      "start": 13.02,
+      "end": 13.18
+    },
+    {
+      "word": "tokens",
+      "start": 13.18,
+      "end": 13.52
+    },
+    {
+      "word": "each",
+      "start": 13.52,
+      "end": 13.76
+    },
+    {
+      "word": "retry",
+      "start": 13.76,
+      "end": 14.16
+    },
+    {
+      "word": "consumed,",
+      "start": 14.16,
+      "end": 14.46
+    },
+    {
+      "word": "and",
+      "start": 14.84,
+      "end": 15.2
+    },
+    {
+      "word": "which",
+      "start": 15.2,
+      "end": 15.34
+    },
+    {
+      "word": "verification",
+      "start": 15.34,
+      "end": 15.62
+    },
+    {
+      "word": "gate",
+      "start": 15.62,
+      "end": 16.12
+    },
+    {
+      "word": "stopped",
+      "start": 16.12,
+      "end": 16.34
+    },
+    {
+      "word": "the",
+      "start": 16.34,
+      "end": 16.6
+    },
+    {
+      "word": "build.",
+      "start": 16.6,
+      "end": 16.8
+    },
+    {
+      "word": "Reviewing",
+      "start": 17.46,
+      "end": 17.94
+    },
+    {
+      "word": "those",
+      "start": 17.94,
+      "end": 18.04
+    },
+    {
+      "word": "traces",
+      "start": 18.04,
+      "end": 18.34
+    },
+    {
+      "word": "once",
+      "start": 18.34,
+      "end": 18.58
+    },
+    {
+      "word": "a",
+      "start": 18.58,
+      "end": 18.72
+    },
+    {
+      "word": "week",
+      "start": 18.72,
+      "end": 18.9
+    },
+    {
+      "word": "turns",
+      "start": 18.9,
+      "end": 19.14
+    },
+    {
+      "word": "into",
+      "start": 19.14,
+      "end": 19.34
+    },
+    {
+      "word": "pure",
+      "start": 19.34,
+      "end": 19.56
+    },
+    {
+      "word": "gold.",
+      "start": 19.56,
+      "end": 19.84
+    },
+    {
+      "word": "Whenever",
+      "start": 20.08,
+      "end": 20.44
+    },
+    {
+      "word": "you",
+      "start": 20.44,
+      "end": 20.62
+    },
+    {
+      "word": "spot",
+      "start": 20.62,
+      "end": 20.8
+    },
+    {
+      "word": "a",
+      "start": 20.8,
+      "end": 20.98
+    },
+    {
+      "word": "repeated",
+      "start": 20.98,
+      "end": 21.22
+    },
+    {
+      "word": "failure",
+      "start": 21.22,
+      "end": 21.52
+    },
+    {
+      "word": "cluster,",
+      "start": 21.52,
+      "end": 21.84
+    },
+    {
+      "word": "you",
+      "start": 22.14,
+      "end": 22.32
+    },
+    {
+      "word": "tighten",
+      "start": 22.32,
+      "end": 22.58
+    },
+    {
+      "word": "one",
+      "start": 22.58,
+      "end": 22.8
+    },
+    {
+      "word": "rule",
+      "start": 22.8,
+      "end": 23.02
+    },
+    {
+      "word": "in",
+      "start": 23.02,
+      "end": 23.14
+    },
+    {
+      "word": "your",
+      "start": 23.14,
+      "end": 23.24
+    },
+    {
+      "word": "repo",
+      "start": 23.24,
+      "end": 23.42
+    },
+    {
+      "word": "contract",
+      "start": 23.42,
+      "end": 23.8
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.16
+    },
+    {
+      "word": "the",
+      "start": 24.16,
+      "end": 24.26
+    },
+    {
+      "word": "entire",
+      "start": 24.26,
+      "end": 24.46
+    },
+    {
+      "word": "factory",
+      "start": 24.46,
+      "end": 24.98
+    },
+    {
+      "word": "permanently",
+      "start": 24.98,
+      "end": 25.42
+    },
+    {
+      "word": "levels",
+      "start": 25.42,
+      "end": 25.82
+    },
+    {
+      "word": "up.",
+      "start": 25.82,
+      "end": 26.1
+    }
+  ]
+}

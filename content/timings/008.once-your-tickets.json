@@ -1,0 +1,928 @@
+{
+  "audio": "008.once-your-tickets.mp3",
+  "paragraph": 8,
+  "text": "Once your tickets are sliced cleanly, the temptation is to launch three terminal windows inside the same project folder and let them rip. Within minutes, one agent switches branches while another installs a package, corrupting lockfiles and overwriting half finished edits. Parallel autonomy requires strict workspace isolation so workers never fight over the same disk state. Fortunately, you do not need expensive cloud clusters to get that separation on a solo setup. Plain Git already ships with the exact primitive you need.",
+  "transcript": "Once your tickets are sliced cleanly, the temptation is to launch three terminal windows inside the same project folder and let them rip. Within minutes, one agent switches branches while another installs a package, corrupting lock files and overwriting half-finished edits. Parallel autonomy requires strict workspace isolation so workers never fight over the same disk state. Fortunately, you do not need expensive cloud clusters to get that separation on a solo setup. Plain Git already ships with the exact primitive you need.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.44,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Once",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 0.34,
+      "end": 0.44,
+      "match": "exact"
+    },
+    {
+      "word": "tickets",
+      "start": 0.44,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 0.68,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "sliced",
+      "start": 0.86,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "cleanly,",
+      "start": 1.04,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.64,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "temptation",
+      "start": 1.84,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 2.08,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.42,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "launch",
+      "start": 2.56,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 2.74,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "terminal",
+      "start": 2.98,
+      "end": 3.32,
+      "match": "exact"
+    },
+    {
+      "word": "windows",
+      "start": 3.32,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 3.6,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.04,
+      "end": 4.32,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 4.32,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "project",
+      "start": 4.5,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 4.8,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.1,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 5.32,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 5.44,
+      "end": 5.6,
+      "match": "exact"
+    },
+    {
+      "word": "rip.",
+      "start": 5.6,
+      "end": 5.8,
+      "match": "exact"
+    },
+    {
+      "word": "Within",
+      "start": 6.06,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "minutes,",
+      "start": 6.54,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 7.1,
+      "end": 7.42,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 7.42,
+      "end": 7.68,
+      "match": "exact"
+    },
+    {
+      "word": "switches",
+      "start": 7.68,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "branches",
+      "start": 7.94,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 8.38,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "another",
+      "start": 8.74,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "installs",
+      "start": 8.96,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.54,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "package,",
+      "start": 9.56,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "corrupting",
+      "start": 10.06,
+      "end": 10.56,
+      "match": "exact"
+    },
+    {
+      "word": "lockfiles",
+      "start": 10.56,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.92,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "overwriting",
+      "start": 11.18,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 11.62,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "finished",
+      "start": 11.82,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "edits.",
+      "start": 12.14,
+      "end": 12.34,
+      "match": "exact"
+    },
+    {
+      "word": "Parallel",
+      "start": 12.9,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "autonomy",
+      "start": 13.42,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "requires",
+      "start": 13.68,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 14.14,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "workspace",
+      "start": 14.54,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "isolation",
+      "start": 14.92,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 15.42,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "workers",
+      "start": 15.88,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 16.14,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "fight",
+      "start": 16.36,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 16.62,
+      "end": 16.84,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.84,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 16.98,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "disk",
+      "start": 17.16,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "state.",
+      "start": 17.36,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "Fortunately,",
+      "start": 18.02,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 18.78,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 18.96,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 19.04,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 19.2,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "expensive",
+      "start": 19.34,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "cloud",
+      "start": 19.7,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "clusters",
+      "start": 19.96,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 20.36,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 20.56,
+      "end": 20.68,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 20.68,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "separation",
+      "start": 20.82,
+      "end": 21.16,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 21.16,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.48,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "solo",
+      "start": 21.56,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "setup.",
+      "start": 21.72,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "Plain",
+      "start": 23.52,
+      "end": 24.04,
+      "match": "exact"
+    },
+    {
+      "word": "Git",
+      "start": 24.04,
+      "end": 24.16,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 24.16,
+      "end": 24.42,
+      "match": "exact"
+    },
+    {
+      "word": "ships",
+      "start": 24.42,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 24.76,
+      "end": 24.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.94,
+      "end": 25.02,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 25.02,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "primitive",
+      "start": 25.24,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 25.6,
+      "end": 25.88,
+      "match": "exact"
+    },
+    {
+      "word": "need.",
+      "start": 25.88,
+      "end": 26.08,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Once",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "your",
+      "start": 0.34,
+      "end": 0.44
+    },
+    {
+      "word": "tickets",
+      "start": 0.44,
+      "end": 0.68
+    },
+    {
+      "word": "are",
+      "start": 0.68,
+      "end": 0.86
+    },
+    {
+      "word": "sliced",
+      "start": 0.86,
+      "end": 1.04
+    },
+    {
+      "word": "cleanly,",
+      "start": 1.04,
+      "end": 1.6
+    },
+    {
+      "word": "the",
+      "start": 1.64,
+      "end": 1.84
+    },
+    {
+      "word": "temptation",
+      "start": 1.84,
+      "end": 2.08
+    },
+    {
+      "word": "is",
+      "start": 2.08,
+      "end": 2.42
+    },
+    {
+      "word": "to",
+      "start": 2.42,
+      "end": 2.56
+    },
+    {
+      "word": "launch",
+      "start": 2.56,
+      "end": 2.74
+    },
+    {
+      "word": "three",
+      "start": 2.74,
+      "end": 2.98
+    },
+    {
+      "word": "terminal",
+      "start": 2.98,
+      "end": 3.32
+    },
+    {
+      "word": "windows",
+      "start": 3.32,
+      "end": 3.6
+    },
+    {
+      "word": "inside",
+      "start": 3.6,
+      "end": 4.04
+    },
+    {
+      "word": "the",
+      "start": 4.04,
+      "end": 4.32
+    },
+    {
+      "word": "same",
+      "start": 4.32,
+      "end": 4.5
+    },
+    {
+      "word": "project",
+      "start": 4.5,
+      "end": 4.8
+    },
+    {
+      "word": "folder",
+      "start": 4.8,
+      "end": 5.1
+    },
+    {
+      "word": "and",
+      "start": 5.1,
+      "end": 5.32
+    },
+    {
+      "word": "let",
+      "start": 5.32,
+      "end": 5.44
+    },
+    {
+      "word": "them",
+      "start": 5.44,
+      "end": 5.6
+    },
+    {
+      "word": "rip.",
+      "start": 5.6,
+      "end": 5.8
+    },
+    {
+      "word": "Within",
+      "start": 6.06,
+      "end": 6.54
+    },
+    {
+      "word": "minutes,",
+      "start": 6.54,
+      "end": 6.9
+    },
+    {
+      "word": "one",
+      "start": 7.1,
+      "end": 7.42
+    },
+    {
+      "word": "agent",
+      "start": 7.42,
+      "end": 7.68
+    },
+    {
+      "word": "switches",
+      "start": 7.68,
+      "end": 7.94
+    },
+    {
+      "word": "branches",
+      "start": 7.94,
+      "end": 8.38
+    },
+    {
+      "word": "while",
+      "start": 8.38,
+      "end": 8.74
+    },
+    {
+      "word": "another",
+      "start": 8.74,
+      "end": 8.96
+    },
+    {
+      "word": "installs",
+      "start": 8.96,
+      "end": 9.54
+    },
+    {
+      "word": "a",
+      "start": 9.54,
+      "end": 9.56
+    },
+    {
+      "word": "package,",
+      "start": 9.56,
+      "end": 9.84
+    },
+    {
+      "word": "corrupting",
+      "start": 10.06,
+      "end": 10.56
+    },
+    {
+      "word": "lock",
+      "start": 10.56,
+      "end": 10.68
+    },
+    {
+      "word": "files",
+      "start": 10.68,
+      "end": 10.92
+    },
+    {
+      "word": "and",
+      "start": 10.92,
+      "end": 11.18
+    },
+    {
+      "word": "overwriting",
+      "start": 11.18,
+      "end": 11.62
+    },
+    {
+      "word": "half",
+      "start": 11.62,
+      "end": 11.82
+    },
+    {
+      "word": "-finished",
+      "start": 11.82,
+      "end": 12.14
+    },
+    {
+      "word": "edits.",
+      "start": 12.14,
+      "end": 12.34
+    },
+    {
+      "word": "Parallel",
+      "start": 12.9,
+      "end": 13.42
+    },
+    {
+      "word": "autonomy",
+      "start": 13.42,
+      "end": 13.68
+    },
+    {
+      "word": "requires",
+      "start": 13.68,
+      "end": 14.14
+    },
+    {
+      "word": "strict",
+      "start": 14.14,
+      "end": 14.54
+    },
+    {
+      "word": "workspace",
+      "start": 14.54,
+      "end": 14.92
+    },
+    {
+      "word": "isolation",
+      "start": 14.92,
+      "end": 15.42
+    },
+    {
+      "word": "so",
+      "start": 15.42,
+      "end": 15.88
+    },
+    {
+      "word": "workers",
+      "start": 15.88,
+      "end": 16.14
+    },
+    {
+      "word": "never",
+      "start": 16.14,
+      "end": 16.36
+    },
+    {
+      "word": "fight",
+      "start": 16.36,
+      "end": 16.62
+    },
+    {
+      "word": "over",
+      "start": 16.62,
+      "end": 16.84
+    },
+    {
+      "word": "the",
+      "start": 16.84,
+      "end": 16.98
+    },
+    {
+      "word": "same",
+      "start": 16.98,
+      "end": 17.16
+    },
+    {
+      "word": "disk",
+      "start": 17.16,
+      "end": 17.36
+    },
+    {
+      "word": "state.",
+      "start": 17.36,
+      "end": 17.64
+    },
+    {
+      "word": "Fortunately,",
+      "start": 18.02,
+      "end": 18.54
+    },
+    {
+      "word": "you",
+      "start": 18.78,
+      "end": 18.96
+    },
+    {
+      "word": "do",
+      "start": 18.96,
+      "end": 19.04
+    },
+    {
+      "word": "not",
+      "start": 19.04,
+      "end": 19.2
+    },
+    {
+      "word": "need",
+      "start": 19.2,
+      "end": 19.34
+    },
+    {
+      "word": "expensive",
+      "start": 19.34,
+      "end": 19.7
+    },
+    {
+      "word": "cloud",
+      "start": 19.7,
+      "end": 19.96
+    },
+    {
+      "word": "clusters",
+      "start": 19.96,
+      "end": 20.36
+    },
+    {
+      "word": "to",
+      "start": 20.36,
+      "end": 20.56
+    },
+    {
+      "word": "get",
+      "start": 20.56,
+      "end": 20.68
+    },
+    {
+      "word": "that",
+      "start": 20.68,
+      "end": 20.82
+    },
+    {
+      "word": "separation",
+      "start": 20.82,
+      "end": 21.16
+    },
+    {
+      "word": "on",
+      "start": 21.16,
+      "end": 21.48
+    },
+    {
+      "word": "a",
+      "start": 21.48,
+      "end": 21.56
+    },
+    {
+      "word": "solo",
+      "start": 21.56,
+      "end": 21.72
+    },
+    {
+      "word": "setup.",
+      "start": 21.72,
+      "end": 22.04
+    },
+    {
+      "word": "Plain",
+      "start": 23.52,
+      "end": 24.04
+    },
+    {
+      "word": "Git",
+      "start": 24.04,
+      "end": 24.16
+    },
+    {
+      "word": "already",
+      "start": 24.16,
+      "end": 24.42
+    },
+    {
+      "word": "ships",
+      "start": 24.42,
+      "end": 24.76
+    },
+    {
+      "word": "with",
+      "start": 24.76,
+      "end": 24.94
+    },
+    {
+      "word": "the",
+      "start": 24.94,
+      "end": 25.02
+    },
+    {
+      "word": "exact",
+      "start": 25.02,
+      "end": 25.24
+    },
+    {
+      "word": "primitive",
+      "start": 25.24,
+      "end": 25.6
+    },
+    {
+      "word": "you",
+      "start": 25.6,
+      "end": 25.88
+    },
+    {
+      "word": "need.",
+      "start": 25.88,
+      "end": 26.08
+    }
+  ]
+}

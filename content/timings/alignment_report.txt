@@ -1,7 +1,37 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 2044   Failed: 14 (0.68%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.you-spin-up.mp3: 1/91 failed   [large-v3 (1 failed)]
+    word #29 "trashed" @ 8.18s: heard "trash"
+002.right-now-most.mp3: 2/86 failed   [large-v3 (2 failed)]
+    words #10-11 (2) "faster pair" @ 2.62s: heard "fast repair"
+003.running-a-software.mp3: 0/82 failed   [large-v3 (0 failed)]
+004.notice-what-this.mp3: 1/80 failed   [large-v3 (1 failed)]
+    word #54 "bug" @ 18.22s: heard "boat"
+005.every-failed-autonomous.mp3: 0/81 failed   [large-v3 (0 failed)]
+006.alongside-individual-tickets.mp3: 0/79 failed   [large-v3 (0 failed)]
+007.even-the-sharpest.mp3: 1/86 failed   [large-v3 (1 failed)]
+    word #21 "a" @ 6.04s: heard "the"
+008.once-your-tickets.mp3: 0/82 failed   [large-v3 (0 failed)]
+009.git-worktrees-let.mp3: 0/88 failed   [large-v3 (0 failed)]
+010.worktrees-prevent-file.mp3: 0/86 failed   [large-v3 (0 failed)]
+011.the-final-execution.mp3: 0/81 failed   [large-v3 (0 failed)]
+012.if-you-remember.mp3: 0/77 failed   [large-v3 (0 failed)]
+013.the-first-layer.mp3: 0/84 failed   [large-v3 (0 failed)]
+014.deterministic-unit-tests.mp3: 0/92 failed   [large-v3 (0 failed)]
+015.before-anything-reaches.mp3: 1/81 failed   [large-v3 (1 failed)]
+    word #13 "launched" @ 4.08s: heard "launch"
+016.you-do-not.mp3: 0/86 failed   [large-v3 (0 failed)]
+017.step-two-is.mp3: 1/89 failed   [large-v3 (1 failed)]
+    word #40 "Claude" @ 11.26s: heard "Cloud"
+018.step-three-wires.mp3: 1/84 failed   [large-v3 (1 failed)]
+    word #14 "your" @ 5.50s: heard "you"
+019.step-four-turns.mp3: 0/80 failed   [large-v3 (0 failed)]
+020.the-best-part.mp3: 5/93 failed   [large-v3 (5 failed)]
+    words #24-27 (4) "Strong D M, proved" @ 6.30s: heard "StrongDM, prove"
+    word #58 "Claude" @ 18.14s: heard "Cloud"
+021.even-a-well.mp3: 1/88 failed   [large-v3 (1 failed)]
+    word #21 "brakes," @ 5.70s: heard "breaks,"
+022.when-a-ticket.mp3: 0/86 failed   [large-v3 (0 failed)]
+023.finally-draw-a.mp3: 0/84 failed   [large-v3 (0 failed)]
+024.a-solo-software.mp3: 0/98 failed   [large-v3 (0 failed)]

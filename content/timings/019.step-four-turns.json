@@ -1,0 +1,901 @@
+{
+  "audio": "019.step-four-turns.mp3",
+  "paragraph": 19,
+  "text": "Step four turns the whole pipeline into a calm daily habit. Configure a brief morning summary sent to your inbox or chat showing every overnight pull request, its green check status, the concise reviewer notes, and exact token cost. Instead of debugging broken code for hours, you spend fifteen focused minutes sipping coffee, scanning crisp diffs, and clicking merge on the winners. Failed attempts stay neatly parked on isolated branches where you can refine the specification and try again tonight.",
+  "transcript": "Step 4 turns the whole pipeline into a calm daily habit. Configure a brief morning summary sent to your inbox or chat showing every overnight pull request, its green check status, the concise reviewer notes, and exact token cost. Instead of debugging broken code for hours, you spend 15 focused minutes sipping coffee, scanning crisp diffs, and clicking merge on the winners. Failed attempts stay neatly parked on isolated branches where you can refine the specification and try again tonight.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.16,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Step",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 0.3,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 0.56,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.88,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "whole",
+      "start": 1.1,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline",
+      "start": 1.24,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 1.6,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.96,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "calm",
+      "start": 2.1,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "daily",
+      "start": 2.42,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "habit.",
+      "start": 2.66,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "Configure",
+      "start": 3.56,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.08,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "brief",
+      "start": 4.18,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "morning",
+      "start": 4.38,
+      "end": 4.62,
+      "match": "exact"
+    },
+    {
+      "word": "summary",
+      "start": 4.62,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "sent",
+      "start": 4.98,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.18,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 5.34,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "inbox",
+      "start": 5.44,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 5.66,
+      "end": 5.92,
+      "match": "exact"
+    },
+    {
+      "word": "chat",
+      "start": 5.92,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "showing",
+      "start": 6.12,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 6.36,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "overnight",
+      "start": 6.62,
+      "end": 6.98,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 6.98,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "request,",
+      "start": 7.16,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 7.76,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "green",
+      "start": 8.1,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 8.28,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "status,",
+      "start": 8.5,
+      "end": 8.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.14,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "concise",
+      "start": 9.34,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "reviewer",
+      "start": 9.64,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "notes,",
+      "start": 10.06,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.42,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 10.58,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 10.82,
+      "end": 11.12,
+      "match": "exact"
+    },
+    {
+      "word": "cost.",
+      "start": 11.12,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "Instead",
+      "start": 11.84,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 12.36,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "debugging",
+      "start": 12.56,
+      "end": 12.9,
+      "match": "exact"
+    },
+    {
+      "word": "broken",
+      "start": 12.9,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 13.16,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 13.46,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "hours,",
+      "start": 13.62,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 14.12,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "spend",
+      "start": 14.36,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "fifteen",
+      "start": 14.56,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "focused",
+      "start": 14.86,
+      "end": 15.24,
+      "match": "exact"
+    },
+    {
+      "word": "minutes",
+      "start": 15.24,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "sipping",
+      "start": 15.54,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "coffee,",
+      "start": 15.84,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "scanning",
+      "start": 16.4,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "crisp",
+      "start": 16.64,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "diffs,",
+      "start": 16.98,
+      "end": 17.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.46,
+      "end": 17.54,
+      "match": "exact"
+    },
+    {
+      "word": "clicking",
+      "start": 17.54,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "merge",
+      "start": 17.76,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 18.06,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.24,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "winners.",
+      "start": 18.3,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "Failed",
+      "start": 18.88,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "attempts",
+      "start": 19.4,
+      "end": 19.62,
+      "match": "exact"
+    },
+    {
+      "word": "stay",
+      "start": 19.62,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "neatly",
+      "start": 19.88,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "parked",
+      "start": 20.12,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 20.5,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 20.64,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "branches",
+      "start": 20.94,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 21.38,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 21.66,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 21.76,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "refine",
+      "start": 21.86,
+      "end": 22.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.08,
+      "end": 22.24,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 22.24,
+      "end": 22.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.62,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "try",
+      "start": 23.08,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "again",
+      "start": 23.24,
+      "end": 23.42,
+      "match": "exact"
+    },
+    {
+      "word": "tonight.",
+      "start": 23.42,
+      "end": 23.72,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Step",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "4",
+      "start": 0.3,
+      "end": 0.56
+    },
+    {
+      "word": "turns",
+      "start": 0.56,
+      "end": 0.88
+    },
+    {
+      "word": "the",
+      "start": 0.88,
+      "end": 1.1
+    },
+    {
+      "word": "whole",
+      "start": 1.1,
+      "end": 1.24
+    },
+    {
+      "word": "pipeline",
+      "start": 1.24,
+      "end": 1.6
+    },
+    {
+      "word": "into",
+      "start": 1.6,
+      "end": 1.96
+    },
+    {
+      "word": "a",
+      "start": 1.96,
+      "end": 2.1
+    },
+    {
+      "word": "calm",
+      "start": 2.1,
+      "end": 2.42
+    },
+    {
+      "word": "daily",
+      "start": 2.42,
+      "end": 2.66
+    },
+    {
+      "word": "habit.",
+      "start": 2.66,
+      "end": 3.04
+    },
+    {
+      "word": "Configure",
+      "start": 3.56,
+      "end": 4.08
+    },
+    {
+      "word": "a",
+      "start": 4.08,
+      "end": 4.18
+    },
+    {
+      "word": "brief",
+      "start": 4.18,
+      "end": 4.38
+    },
+    {
+      "word": "morning",
+      "start": 4.38,
+      "end": 4.62
+    },
+    {
+      "word": "summary",
+      "start": 4.62,
+      "end": 4.98
+    },
+    {
+      "word": "sent",
+      "start": 4.98,
+      "end": 5.18
+    },
+    {
+      "word": "to",
+      "start": 5.18,
+      "end": 5.34
+    },
+    {
+      "word": "your",
+      "start": 5.34,
+      "end": 5.44
+    },
+    {
+      "word": "inbox",
+      "start": 5.44,
+      "end": 5.66
+    },
+    {
+      "word": "or",
+      "start": 5.66,
+      "end": 5.92
+    },
+    {
+      "word": "chat",
+      "start": 5.92,
+      "end": 6.12
+    },
+    {
+      "word": "showing",
+      "start": 6.12,
+      "end": 6.36
+    },
+    {
+      "word": "every",
+      "start": 6.36,
+      "end": 6.62
+    },
+    {
+      "word": "overnight",
+      "start": 6.62,
+      "end": 6.98
+    },
+    {
+      "word": "pull",
+      "start": 6.98,
+      "end": 7.16
+    },
+    {
+      "word": "request,",
+      "start": 7.16,
+      "end": 7.5
+    },
+    {
+      "word": "its",
+      "start": 7.76,
+      "end": 8.1
+    },
+    {
+      "word": "green",
+      "start": 8.1,
+      "end": 8.28
+    },
+    {
+      "word": "check",
+      "start": 8.28,
+      "end": 8.5
+    },
+    {
+      "word": "status,",
+      "start": 8.5,
+      "end": 8.88
+    },
+    {
+      "word": "the",
+      "start": 9.14,
+      "end": 9.34
+    },
+    {
+      "word": "concise",
+      "start": 9.34,
+      "end": 9.64
+    },
+    {
+      "word": "reviewer",
+      "start": 9.64,
+      "end": 10.06
+    },
+    {
+      "word": "notes,",
+      "start": 10.06,
+      "end": 10.26
+    },
+    {
+      "word": "and",
+      "start": 10.42,
+      "end": 10.58
+    },
+    {
+      "word": "exact",
+      "start": 10.58,
+      "end": 10.82
+    },
+    {
+      "word": "token",
+      "start": 10.82,
+      "end": 11.12
+    },
+    {
+      "word": "cost.",
+      "start": 11.12,
+      "end": 11.5
+    },
+    {
+      "word": "Instead",
+      "start": 11.84,
+      "end": 12.36
+    },
+    {
+      "word": "of",
+      "start": 12.36,
+      "end": 12.56
+    },
+    {
+      "word": "debugging",
+      "start": 12.56,
+      "end": 12.9
+    },
+    {
+      "word": "broken",
+      "start": 12.9,
+      "end": 13.16
+    },
+    {
+      "word": "code",
+      "start": 13.16,
+      "end": 13.46
+    },
+    {
+      "word": "for",
+      "start": 13.46,
+      "end": 13.62
+    },
+    {
+      "word": "hours,",
+      "start": 13.62,
+      "end": 13.92
+    },
+    {
+      "word": "you",
+      "start": 14.12,
+      "end": 14.36
+    },
+    {
+      "word": "spend",
+      "start": 14.36,
+      "end": 14.56
+    },
+    {
+      "word": "15",
+      "start": 14.56,
+      "end": 14.86
+    },
+    {
+      "word": "focused",
+      "start": 14.86,
+      "end": 15.24
+    },
+    {
+      "word": "minutes",
+      "start": 15.24,
+      "end": 15.54
+    },
+    {
+      "word": "sipping",
+      "start": 15.54,
+      "end": 15.84
+    },
+    {
+      "word": "coffee,",
+      "start": 15.84,
+      "end": 16.22
+    },
+    {
+      "word": "scanning",
+      "start": 16.4,
+      "end": 16.64
+    },
+    {
+      "word": "crisp",
+      "start": 16.64,
+      "end": 16.98
+    },
+    {
+      "word": "diffs,",
+      "start": 16.98,
+      "end": 17.46
+    },
+    {
+      "word": "and",
+      "start": 17.46,
+      "end": 17.54
+    },
+    {
+      "word": "clicking",
+      "start": 17.54,
+      "end": 17.76
+    },
+    {
+      "word": "merge",
+      "start": 17.76,
+      "end": 18.06
+    },
+    {
+      "word": "on",
+      "start": 18.06,
+      "end": 18.24
+    },
+    {
+      "word": "the",
+      "start": 18.24,
+      "end": 18.3
+    },
+    {
+      "word": "winners.",
+      "start": 18.3,
+      "end": 18.5
+    },
+    {
+      "word": "Failed",
+      "start": 18.88,
+      "end": 19.4
+    },
+    {
+      "word": "attempts",
+      "start": 19.4,
+      "end": 19.62
+    },
+    {
+      "word": "stay",
+      "start": 19.62,
+      "end": 19.88
+    },
+    {
+      "word": "neatly",
+      "start": 19.88,
+      "end": 20.12
+    },
+    {
+      "word": "parked",
+      "start": 20.12,
+      "end": 20.5
+    },
+    {
+      "word": "on",
+      "start": 20.5,
+      "end": 20.64
+    },
+    {
+      "word": "isolated",
+      "start": 20.64,
+      "end": 20.94
+    },
+    {
+      "word": "branches",
+      "start": 20.94,
+      "end": 21.38
+    },
+    {
+      "word": "where",
+      "start": 21.38,
+      "end": 21.66
+    },
+    {
+      "word": "you",
+      "start": 21.66,
+      "end": 21.76
+    },
+    {
+      "word": "can",
+      "start": 21.76,
+      "end": 21.86
+    },
+    {
+      "word": "refine",
+      "start": 21.86,
+      "end": 22.08
+    },
+    {
+      "word": "the",
+      "start": 22.08,
+      "end": 22.24
+    },
+    {
+      "word": "specification",
+      "start": 22.24,
+      "end": 22.62
+    },
+    {
+      "word": "and",
+      "start": 22.62,
+      "end": 23.08
+    },
+    {
+      "word": "try",
+      "start": 23.08,
+      "end": 23.24
+    },
+    {
+      "word": "again",
+      "start": 23.24,
+      "end": 23.42
+    },
+    {
+      "word": "tonight.",
+      "start": 23.42,
+      "end": 23.72
+    }
+  ]
+}

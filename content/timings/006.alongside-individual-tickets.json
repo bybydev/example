@@ -1,0 +1,890 @@
+{
+  "audio": "006.alongside-individual-tickets.mp3",
+  "paragraph": 6,
+  "text": "Alongside individual tickets, your repository needs a standing rulebook that every agent reads automatically on startup. Most builders keep this in a root instruction file, paired with short local notes inside tricky subdirectories. Put your build commands, folder boundaries, coding patterns, and forbidden actions right there in plain language. Never dump a forty page manual into that file, because bloated instructions dilute focus. Keep it concise, ruthlessly maintained, and update one line whenever an agent repeats the same mistake.",
+  "transcript": "Alongside individual tickets, your repository needs a standing rulebook that every agent reads automatically on startup. Most builders keep this in a root instruction file, paired with short local notes inside tricky subdirectories. Put your build commands, folder boundaries, coding patterns, and forbidden actions right there in plain language. Never dump a 40-page manual into that file, because bloated instructions dilute focus. Keep it concise, ruthlessly maintained, and update one line whenever an agent repeats the same mistake.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.0,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Alongside",
+      "start": 0.0,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "individual",
+      "start": 0.56,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "tickets,",
+      "start": 0.92,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.58,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 1.7,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "needs",
+      "start": 2.02,
+      "end": 2.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.5,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "standing",
+      "start": 2.66,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "rulebook",
+      "start": 2.94,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 3.38,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 3.62,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 3.88,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 4.18,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "automatically",
+      "start": 4.42,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 4.96,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "startup.",
+      "start": 5.44,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "Most",
+      "start": 6.12,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "builders",
+      "start": 6.68,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 7.0,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 7.28,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 7.44,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.58,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "root",
+      "start": 7.64,
+      "end": 7.82,
+      "match": "exact"
+    },
+    {
+      "word": "instruction",
+      "start": 7.82,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "file,",
+      "start": 8.06,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "paired",
+      "start": 8.66,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 9.06,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "short",
+      "start": 9.24,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 9.42,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "notes",
+      "start": 9.68,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 10.0,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "tricky",
+      "start": 10.26,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "subdirectories.",
+      "start": 10.6,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "Put",
+      "start": 11.54,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 12.1,
+      "end": 12.24,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 12.24,
+      "end": 12.46,
+      "match": "exact"
+    },
+    {
+      "word": "commands,",
+      "start": 12.46,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 13.06,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries,",
+      "start": 13.34,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 14.06,
+      "end": 14.24,
+      "match": "exact"
+    },
+    {
+      "word": "patterns,",
+      "start": 14.24,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.86,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "forbidden",
+      "start": 15.12,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "actions",
+      "start": 15.38,
+      "end": 15.82,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 15.82,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "there",
+      "start": 16.14,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 16.36,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "plain",
+      "start": 16.52,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "language.",
+      "start": 16.68,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "Never",
+      "start": 17.46,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "dump",
+      "start": 18.02,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.3,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 18.46,
+      "end": 18.64,
+      "match": "exact"
+    },
+    {
+      "word": "page",
+      "start": 18.64,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "manual",
+      "start": 18.9,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 19.18,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 19.54,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "file,",
+      "start": 19.68,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 20.16,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "bloated",
+      "start": 20.56,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 20.94,
+      "end": 21.24,
+      "match": "exact"
+    },
+    {
+      "word": "dilute",
+      "start": 21.24,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "focus.",
+      "start": 21.86,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "Keep",
+      "start": 22.42,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 22.98,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "concise,",
+      "start": 23.1,
+      "end": 23.38,
+      "match": "exact"
+    },
+    {
+      "word": "ruthlessly",
+      "start": 23.7,
+      "end": 24.08,
+      "match": "exact"
+    },
+    {
+      "word": "maintained,",
+      "start": 24.08,
+      "end": 24.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 24.76,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "update",
+      "start": 25.1,
+      "end": 25.36,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 25.36,
+      "end": 25.56,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 25.56,
+      "end": 25.84,
+      "match": "exact"
+    },
+    {
+      "word": "whenever",
+      "start": 25.84,
+      "end": 26.18,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 26.18,
+      "end": 26.38,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 26.38,
+      "end": 26.66,
+      "match": "exact"
+    },
+    {
+      "word": "repeats",
+      "start": 26.66,
+      "end": 26.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 26.94,
+      "end": 27.14,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 27.14,
+      "end": 27.34,
+      "match": "exact"
+    },
+    {
+      "word": "mistake.",
+      "start": 27.34,
+      "end": 27.62,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Alongside",
+      "start": 0.0,
+      "end": 0.56
+    },
+    {
+      "word": "individual",
+      "start": 0.56,
+      "end": 0.92
+    },
+    {
+      "word": "tickets,",
+      "start": 0.92,
+      "end": 1.34
+    },
+    {
+      "word": "your",
+      "start": 1.58,
+      "end": 1.7
+    },
+    {
+      "word": "repository",
+      "start": 1.7,
+      "end": 2.02
+    },
+    {
+      "word": "needs",
+      "start": 2.02,
+      "end": 2.5
+    },
+    {
+      "word": "a",
+      "start": 2.5,
+      "end": 2.66
+    },
+    {
+      "word": "standing",
+      "start": 2.66,
+      "end": 2.94
+    },
+    {
+      "word": "rulebook",
+      "start": 2.94,
+      "end": 3.38
+    },
+    {
+      "word": "that",
+      "start": 3.38,
+      "end": 3.62
+    },
+    {
+      "word": "every",
+      "start": 3.62,
+      "end": 3.88
+    },
+    {
+      "word": "agent",
+      "start": 3.88,
+      "end": 4.18
+    },
+    {
+      "word": "reads",
+      "start": 4.18,
+      "end": 4.42
+    },
+    {
+      "word": "automatically",
+      "start": 4.42,
+      "end": 4.96
+    },
+    {
+      "word": "on",
+      "start": 4.96,
+      "end": 5.44
+    },
+    {
+      "word": "startup.",
+      "start": 5.44,
+      "end": 5.76
+    },
+    {
+      "word": "Most",
+      "start": 6.12,
+      "end": 6.68
+    },
+    {
+      "word": "builders",
+      "start": 6.68,
+      "end": 7.0
+    },
+    {
+      "word": "keep",
+      "start": 7.0,
+      "end": 7.28
+    },
+    {
+      "word": "this",
+      "start": 7.28,
+      "end": 7.44
+    },
+    {
+      "word": "in",
+      "start": 7.44,
+      "end": 7.58
+    },
+    {
+      "word": "a",
+      "start": 7.58,
+      "end": 7.64
+    },
+    {
+      "word": "root",
+      "start": 7.64,
+      "end": 7.82
+    },
+    {
+      "word": "instruction",
+      "start": 7.82,
+      "end": 8.06
+    },
+    {
+      "word": "file,",
+      "start": 8.06,
+      "end": 8.5
+    },
+    {
+      "word": "paired",
+      "start": 8.66,
+      "end": 9.06
+    },
+    {
+      "word": "with",
+      "start": 9.06,
+      "end": 9.24
+    },
+    {
+      "word": "short",
+      "start": 9.24,
+      "end": 9.42
+    },
+    {
+      "word": "local",
+      "start": 9.42,
+      "end": 9.68
+    },
+    {
+      "word": "notes",
+      "start": 9.68,
+      "end": 10.0
+    },
+    {
+      "word": "inside",
+      "start": 10.0,
+      "end": 10.26
+    },
+    {
+      "word": "tricky",
+      "start": 10.26,
+      "end": 10.6
+    },
+    {
+      "word": "subdirectories.",
+      "start": 10.6,
+      "end": 11.4
+    },
+    {
+      "word": "Put",
+      "start": 11.54,
+      "end": 12.1
+    },
+    {
+      "word": "your",
+      "start": 12.1,
+      "end": 12.24
+    },
+    {
+      "word": "build",
+      "start": 12.24,
+      "end": 12.46
+    },
+    {
+      "word": "commands,",
+      "start": 12.46,
+      "end": 12.68
+    },
+    {
+      "word": "folder",
+      "start": 13.06,
+      "end": 13.34
+    },
+    {
+      "word": "boundaries,",
+      "start": 13.34,
+      "end": 13.72
+    },
+    {
+      "word": "coding",
+      "start": 14.06,
+      "end": 14.24
+    },
+    {
+      "word": "patterns,",
+      "start": 14.24,
+      "end": 14.62
+    },
+    {
+      "word": "and",
+      "start": 14.86,
+      "end": 15.12
+    },
+    {
+      "word": "forbidden",
+      "start": 15.12,
+      "end": 15.38
+    },
+    {
+      "word": "actions",
+      "start": 15.38,
+      "end": 15.82
+    },
+    {
+      "word": "right",
+      "start": 15.82,
+      "end": 16.14
+    },
+    {
+      "word": "there",
+      "start": 16.14,
+      "end": 16.36
+    },
+    {
+      "word": "in",
+      "start": 16.36,
+      "end": 16.52
+    },
+    {
+      "word": "plain",
+      "start": 16.52,
+      "end": 16.68
+    },
+    {
+      "word": "language.",
+      "start": 16.68,
+      "end": 17.02
+    },
+    {
+      "word": "Never",
+      "start": 17.46,
+      "end": 18.02
+    },
+    {
+      "word": "dump",
+      "start": 18.02,
+      "end": 18.3
+    },
+    {
+      "word": "a",
+      "start": 18.3,
+      "end": 18.46
+    },
+    {
+      "word": "40",
+      "start": 18.46,
+      "end": 18.64
+    },
+    {
+      "word": "-page",
+      "start": 18.64,
+      "end": 18.9
+    },
+    {
+      "word": "manual",
+      "start": 18.9,
+      "end": 19.18
+    },
+    {
+      "word": "into",
+      "start": 19.18,
+      "end": 19.54
+    },
+    {
+      "word": "that",
+      "start": 19.54,
+      "end": 19.68
+    },
+    {
+      "word": "file,",
+      "start": 19.68,
+      "end": 20.06
+    },
+    {
+      "word": "because",
+      "start": 20.16,
+      "end": 20.56
+    },
+    {
+      "word": "bloated",
+      "start": 20.56,
+      "end": 20.94
+    },
+    {
+      "word": "instructions",
+      "start": 20.94,
+      "end": 21.24
+    },
+    {
+      "word": "dilute",
+      "start": 21.24,
+      "end": 21.86
+    },
+    {
+      "word": "focus.",
+      "start": 21.86,
+      "end": 22.06
+    },
+    {
+      "word": "Keep",
+      "start": 22.42,
+      "end": 22.98
+    },
+    {
+      "word": "it",
+      "start": 22.98,
+      "end": 23.1
+    },
+    {
+      "word": "concise,",
+      "start": 23.1,
+      "end": 23.38
+    },
+    {
+      "word": "ruthlessly",
+      "start": 23.7,
+      "end": 24.08
+    },
+    {
+      "word": "maintained,",
+      "start": 24.08,
+      "end": 24.46
+    },
+    {
+      "word": "and",
+      "start": 24.76,
+      "end": 25.1
+    },
+    {
+      "word": "update",
+      "start": 25.1,
+      "end": 25.36
+    },
+    {
+      "word": "one",
+      "start": 25.36,
+      "end": 25.56
+    },
+    {
+      "word": "line",
+      "start": 25.56,
+      "end": 25.84
+    },
+    {
+      "word": "whenever",
+      "start": 25.84,
+      "end": 26.18
+    },
+    {
+      "word": "an",
+      "start": 26.18,
+      "end": 26.38
+    },
+    {
+      "word": "agent",
+      "start": 26.38,
+      "end": 26.66
+    },
+    {
+      "word": "repeats",
+      "start": 26.66,
+      "end": 26.94
+    },
+    {
+      "word": "the",
+      "start": 26.94,
+      "end": 27.14
+    },
+    {
+      "word": "same",
+      "start": 27.14,
+      "end": 27.34
+    },
+    {
+      "word": "mistake.",
+      "start": 27.34,
+      "end": 27.62
+    }
+  ]
+}

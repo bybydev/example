@@ -1,6 +1,6 @@
 import React from "react";
+import { ArrowDown, CheckCircle2, Flame, ShieldCheck, XCircle } from "lucide-react";
 import { AbsoluteFill } from "remotion";
-import { timeline } from "./lib/timeline";
 import { TOKENS, TONE_STYLES } from "./theme/tokens";
 
 export const Thumbnail: React.FC = () => {
@@ -13,32 +13,32 @@ export const Thumbnail: React.FC = () => {
         overflow: "hidden",
       }}
     >
-      {/* Dual-tone radial lighting + subtle technical grid */}
+      {/* Dual-tone lighting + subtle engineering grid */}
       <AbsoluteFill
         style={{
           backgroundImage: `
-            radial-gradient(circle at 14% 20%, rgba(56, 189, 248, 0.30), transparent 46%),
-            radial-gradient(circle at 86% 74%, rgba(245, 158, 11, 0.32), transparent 50%),
-            radial-gradient(circle at 74% 22%, rgba(251, 113, 133, 0.20), transparent 42%),
-            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            radial-gradient(circle at 16% 24%, rgba(56, 189, 248, 0.34), transparent 46%),
+            radial-gradient(circle at 80% 22%, rgba(251, 113, 133, 0.28), transparent 42%),
+            radial-gradient(circle at 74% 66%, rgba(52, 211, 153, 0.26), transparent 46%),
+            linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
             ${TOKENS.colors.backgroundGradient}
           `,
           backgroundSize: "100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%",
         }}
       />
 
-      {/* Safe-padded 1280x720 layout (keeps bottom-right clear for YouTube duration badge) */}
+      {/* Safe-padded 1280x720 layout — bottom-right timestamp corner kept clear */}
       <AbsoluteFill
         style={{
-          padding: "54px 62px 62px 62px",
+          padding: "50px 58px 72px 58px",
           display: "grid",
-          gridTemplateColumns: "1.12fr 0.88fr",
+          gridTemplateColumns: "1.06fr 0.94fr",
           gap: 44,
           alignItems: "center",
         }}
       >
-        {/* Left: High-contrast headline (keep to 3–5 large words for mobile readability) */}
+        {/* Left: Bold 3-4 word mobile-readable display headline */}
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <div
             style={{
@@ -46,10 +46,10 @@ export const Thumbnail: React.FC = () => {
               alignSelf: "flex-start",
               alignItems: "center",
               gap: 10,
-              padding: "9px 20px",
+              padding: "9px 22px",
               borderRadius: 999,
               backgroundColor: TONE_STYLES.cyan.bg,
-              border: `2px solid ${TONE_STYLES.cyan.border}`,
+              border: `2px solid ${TOKENS.colors.accent}`,
               color: TOKENS.colors.accent,
               fontFamily: TOKENS.fonts.mono,
               fontSize: 22,
@@ -58,20 +58,22 @@ export const Thumbnail: React.FC = () => {
               marginBottom: 24,
             }}
           >
-            DEEP DIVE
+            SOLO BUILDER BLUEPRINT
           </div>
 
           <div
             style={{
               fontFamily: TOKENS.fonts.display,
-              fontSize: 84,
-              fontWeight: 700,
-              lineHeight: 1.02,
+              fontSize: 104,
+              fontWeight: 800,
+              lineHeight: 0.96,
               letterSpacing: "-0.04em",
-              textShadow: "0 12px 36px rgba(0, 0, 0, 0.55)",
+              textShadow: "0 14px 38px rgba(0, 0, 0, 0.6)",
             }}
           >
-            {timeline.title}
+            <div style={{ color: TOKENS.colors.textPrimary }}>AI</div>
+            <div style={{ color: TOKENS.colors.textPrimary }}>SOFTWARE</div>
+            <div style={{ color: TOKENS.colors.accent }}>FACTORY</div>
           </div>
 
           <div
@@ -79,157 +81,182 @@ export const Thumbnail: React.FC = () => {
               marginTop: 28,
               display: "flex",
               alignItems: "center",
-              gap: 16,
+              gap: 14,
               fontFamily: TOKENS.fonts.mono,
               fontSize: 24,
-              fontWeight: 700,
-              color: TOKENS.colors.textSecondary,
+              fontWeight: 800,
             }}
           >
-            <span style={{ color: TOKENS.colors.accent }}>CONCEPT A</span>
-            <span>vs.</span>
-            <span style={{ color: TOKENS.colors.accentWarm }}>CONCEPT B</span>
+            <span style={{ color: TOKENS.colors.accentRose }}>ZERO BROKEN MAIN</span>
+            <span style={{ color: TOKENS.colors.textMuted }}>·</span>
+            <span style={{ color: TOKENS.colors.accentEmerald }}>SHIP ASLEEP</span>
           </div>
         </div>
 
-        {/* Right: Focal comparison cards (marginBottom reserves YouTube's bottom-right timestamp zone) */}
+        {/* Right: Swarm Burn vs. Solo Factory focal visual (marginBottom keeps y > 600 clear) */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 22,
-            marginBottom: 32,
+            alignItems: "stretch",
+            gap: 14,
+            marginBottom: 56,
           }}
         >
+          {/* Top Card: Naive Swarm Failure */}
           <div
             style={{
-              backgroundColor: TOKENS.colors.surface,
-              border: `2.5px solid ${TOKENS.colors.accent}`,
-              borderRadius: 24,
-              padding: "26px 28px",
-              boxShadow: `0 0 36px ${TOKENS.colors.accentGlow}, 0 20px 40px rgba(0,0,0,0.45)`,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-                marginBottom: 14,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: TOKENS.fonts.mono,
-                  fontSize: 24,
-                  fontWeight: 800,
-                  color: TOKENS.colors.accent,
-                }}
-              >
-                METRIC A
-              </span>
-              <span
-                style={{
-                  fontFamily: TOKENS.fonts.mono,
-                  fontSize: 48,
-                  fontWeight: 900,
-                  color: TOKENS.colors.textPrimary,
-                }}
-              >
-                1×
-              </span>
-            </div>
-            <div
-              style={{
-                height: 22,
-                borderRadius: 999,
-                backgroundColor: "rgba(255,255,255,0.08)",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  width: "82%",
-                  height: "100%",
-                  borderRadius: 999,
-                  backgroundColor: TOKENS.colors.accent,
-                  boxShadow: `0 0 18px ${TOKENS.colors.accentGlow}`,
-                }}
-              />
-            </div>
-          </div>
-
-          <div
-            style={{
-              backgroundColor: TOKENS.colors.surface,
+              backgroundColor: "rgba(28, 40, 66, 0.92)",
               border: `3px solid ${TOKENS.colors.accentRose}`,
               borderRadius: 24,
-              padding: "26px 28px",
-              boxShadow: `0 0 44px ${TOKENS.colors.accentRoseGlow}, 0 24px 44px rgba(0,0,0,0.5)`,
+              padding: "22px 26px",
+              boxShadow: `0 0 42px ${TOKENS.colors.accentRoseGlow}, 0 20px 42px rgba(0,0,0,0.5)`,
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-                marginBottom: 14,
-              }}
-            >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
               <span
                 style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
                   fontFamily: TOKENS.fonts.mono,
-                  fontSize: 24,
-                  fontWeight: 800,
-                  color: TOKENS.colors.accentWarm,
+                  fontSize: 22,
+                  fontWeight: 900,
+                  color: TOKENS.colors.accentRose,
                 }}
               >
-                METRIC B
+                <Flame size={24} />
+                NAIVE SWARM
               </span>
               <span
                 style={{
                   fontFamily: TOKENS.fonts.mono,
-                  fontSize: 52,
+                  fontSize: 44,
                   fontWeight: 900,
                   color: TOKENS.colors.accentWarm,
                 }}
               >
-                5×
+                $47.80
               </span>
             </div>
             <div
               style={{
-                height: 22,
-                borderRadius: 999,
-                backgroundColor: "rgba(255,255,255,0.08)",
-                overflow: "hidden",
-                marginBottom: 18,
-              }}
-            >
-              <div
-                style={{
-                  width: "18%",
-                  height: "100%",
-                  borderRadius: 999,
-                  backgroundColor: TOKENS.colors.accentWarm,
-                }}
-              />
-            </div>
-            <div
-              style={{
-                padding: "10px 16px",
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                padding: "9px 14px",
                 borderRadius: 12,
                 backgroundColor: TONE_STYLES.rose.bg,
-                border: `2px solid ${TOKENS.colors.accentRose}`,
-                textAlign: "center",
                 fontFamily: TOKENS.fonts.mono,
-                fontSize: 22,
-                fontWeight: 900,
-                letterSpacing: "0.06em",
+                fontSize: 20,
+                fontWeight: 800,
                 color: TOKENS.colors.accentRose,
               }}
             >
-              KEY BOTTLENECK
+              <XCircle size={22} />
+              12 BROKEN PRs · TRASHED MAIN
+            </div>
+          </div>
+
+          {/* Center Pivot Arrow */}
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: "50%",
+                backgroundColor: TONE_STYLES.cyan.bg,
+                border: `2px solid ${TOKENS.colors.accent}`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <ArrowDown size={26} strokeWidth={3} color={TOKENS.colors.accent} />
+            </div>
+          </div>
+
+          {/* Bottom Card: Verified Solo Factory (clear of bottom-right duration badge) */}
+          <div
+            style={{
+              backgroundColor: "rgba(28, 40, 66, 0.94)",
+              border: `3px solid ${TOKENS.colors.accentEmerald}`,
+              borderRadius: 24,
+              padding: "22px 26px",
+              boxShadow: `0 0 46px ${TOKENS.colors.accentEmeraldGlow}, 0 22px 44px rgba(0,0,0,0.5)`,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  fontFamily: TOKENS.fonts.mono,
+                  fontSize: 22,
+                  fontWeight: 900,
+                  color: TOKENS.colors.accentEmerald,
+                }}
+              >
+                <ShieldCheck size={24} />
+                SOLO FACTORY
+              </span>
+              <span
+                style={{
+                  fontFamily: TOKENS.fonts.mono,
+                  fontSize: 44,
+                  fontWeight: 900,
+                  color: TOKENS.colors.accentEmerald,
+                }}
+              >
+                $1.15
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 10,
+                marginBottom: 14,
+              }}
+            >
+              {["SPECS", "WORKTREE", "CI + TWIN"].map((step) => (
+                <div
+                  key={step}
+                  style={{
+                    padding: "8px 6px",
+                    borderRadius: 10,
+                    backgroundColor: TONE_STYLES.cyan.bg,
+                    border: `1.5px solid ${TONE_STYLES.cyan.border}`,
+                    textAlign: "center",
+                    fontFamily: TOKENS.fonts.mono,
+                    fontSize: 16,
+                    fontWeight: 800,
+                    color: TOKENS.colors.accent,
+                  }}
+                >
+                  {step}
+                </div>
+              ))}
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                padding: "9px 14px",
+                borderRadius: 12,
+                backgroundColor: TONE_STYLES.emerald.bg,
+                fontFamily: TOKENS.fonts.mono,
+                fontSize: 20,
+                fontWeight: 800,
+                color: TOKENS.colors.accentEmerald,
+              }}
+            >
+              <CheckCircle2 size={22} />
+              GREEN PRs · MAIN 100% SAFE
             </div>
           </div>
         </div>

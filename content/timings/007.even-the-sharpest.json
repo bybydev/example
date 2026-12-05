@@ -1,0 +1,976 @@
+{
+  "audio": "007.even-the-sharpest.mp3",
+  "paragraph": 7,
+  "text": "Even the sharpest instructions break down when you ask one agent to swallow an entire epic in a single session. As a conversation stretches on, old error traces and stale diffs crowd the context window, causing quality to sag right when the task gets complex. The fix is brutally simple. Slice work into atomic tickets that touch a handful of files, run each ticket in a fresh session, and discard the chat history once the branch merges. Small clean contexts beat giant rambling threads every time.",
+  "transcript": "Even the sharpest instructions break down when you ask one agent to swallow an entire epic in a single session. As the conversation stretches on, old error traces and stale diffs crowd the context window, causing quality to sag right when the task gets complex. The fix is brutally simple. Slice work into atomic tickets that touch a handful of files, run each ticket in a fresh session, and discard the chat history once the branch merges. Small, clean contexts beat giant, rambling threads every time.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 26.64,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 21,
+      "word": "a",
+      "match": "approx",
+      "heard": "the",
+      "start": 6.04
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.32,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "sharpest",
+      "start": 0.42,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 0.8,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "break",
+      "start": 1.18,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 1.46,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 1.76,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 2.02,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "ask",
+      "start": 2.12,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 2.36,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 2.54,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.88,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "swallow",
+      "start": 3.04,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 3.3,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 3.48,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "epic",
+      "start": 3.72,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 4.02,
+      "end": 4.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.22,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 4.28,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "session.",
+      "start": 4.5,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "As",
+      "start": 5.52,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.04,
+      "end": 6.14,
+      "match": "approx",
+      "heard": "the"
+    },
+    {
+      "word": "conversation",
+      "start": 6.14,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "stretches",
+      "start": 6.42,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "on,",
+      "start": 6.82,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "old",
+      "start": 7.32,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "error",
+      "start": 7.72,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "traces",
+      "start": 7.94,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.26,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "stale",
+      "start": 8.6,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "diffs",
+      "start": 8.92,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "crowd",
+      "start": 9.3,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.46,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 9.7,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "window,",
+      "start": 9.98,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "causing",
+      "start": 10.58,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 10.98,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.26,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "sag",
+      "start": 11.46,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 11.68,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 11.94,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.08,
+      "end": 12.18,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 12.18,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 12.42,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "complex.",
+      "start": 12.6,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 13.24,
+      "end": 13.56,
+      "match": "exact"
+    },
+    {
+      "word": "fix",
+      "start": 13.56,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 13.76,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "brutally",
+      "start": 13.98,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "simple.",
+      "start": 14.28,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "Slice",
+      "start": 14.96,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 15.38,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 15.5,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "atomic",
+      "start": 15.7,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "tickets",
+      "start": 15.96,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 16.34,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "touch",
+      "start": 16.52,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.7,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "handful",
+      "start": 16.82,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 17.02,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "files,",
+      "start": 17.22,
+      "end": 17.48,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 17.74,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 18.0,
+      "end": 18.22,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 18.22,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 18.52,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.66,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 18.72,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "session,",
+      "start": 18.9,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.42,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "discard",
+      "start": 19.72,
+      "end": 19.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.94,
+      "end": 20.18,
+      "match": "exact"
+    },
+    {
+      "word": "chat",
+      "start": 20.18,
+      "end": 20.32,
+      "match": "exact"
+    },
+    {
+      "word": "history",
+      "start": 20.32,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "once",
+      "start": 20.6,
+      "end": 20.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.96,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "branch",
+      "start": 21.1,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "merges.",
+      "start": 21.32,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "Small",
+      "start": 22.8,
+      "end": 23.32,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 23.38,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "contexts",
+      "start": 23.62,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "beat",
+      "start": 24.06,
+      "end": 24.44,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 24.44,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "rambling",
+      "start": 24.86,
+      "end": 25.18,
+      "match": "exact"
+    },
+    {
+      "word": "threads",
+      "start": 25.18,
+      "end": 25.46,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 25.46,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "time.",
+      "start": 25.78,
+      "end": 26.06,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "the",
+      "start": 0.32,
+      "end": 0.42
+    },
+    {
+      "word": "sharpest",
+      "start": 0.42,
+      "end": 0.8
+    },
+    {
+      "word": "instructions",
+      "start": 0.8,
+      "end": 1.18
+    },
+    {
+      "word": "break",
+      "start": 1.18,
+      "end": 1.46
+    },
+    {
+      "word": "down",
+      "start": 1.46,
+      "end": 1.76
+    },
+    {
+      "word": "when",
+      "start": 1.76,
+      "end": 2.02
+    },
+    {
+      "word": "you",
+      "start": 2.02,
+      "end": 2.12
+    },
+    {
+      "word": "ask",
+      "start": 2.12,
+      "end": 2.36
+    },
+    {
+      "word": "one",
+      "start": 2.36,
+      "end": 2.54
+    },
+    {
+      "word": "agent",
+      "start": 2.54,
+      "end": 2.88
+    },
+    {
+      "word": "to",
+      "start": 2.88,
+      "end": 3.04
+    },
+    {
+      "word": "swallow",
+      "start": 3.04,
+      "end": 3.3
+    },
+    {
+      "word": "an",
+      "start": 3.3,
+      "end": 3.48
+    },
+    {
+      "word": "entire",
+      "start": 3.48,
+      "end": 3.72
+    },
+    {
+      "word": "epic",
+      "start": 3.72,
+      "end": 4.02
+    },
+    {
+      "word": "in",
+      "start": 4.02,
+      "end": 4.22
+    },
+    {
+      "word": "a",
+      "start": 4.22,
+      "end": 4.28
+    },
+    {
+      "word": "single",
+      "start": 4.28,
+      "end": 4.5
+    },
+    {
+      "word": "session.",
+      "start": 4.5,
+      "end": 4.8
+    },
+    {
+      "word": "As",
+      "start": 5.52,
+      "end": 6.04
+    },
+    {
+      "word": "the",
+      "start": 6.04,
+      "end": 6.14
+    },
+    {
+      "word": "conversation",
+      "start": 6.14,
+      "end": 6.42
+    },
+    {
+      "word": "stretches",
+      "start": 6.42,
+      "end": 6.82
+    },
+    {
+      "word": "on,",
+      "start": 6.82,
+      "end": 7.16
+    },
+    {
+      "word": "old",
+      "start": 7.32,
+      "end": 7.72
+    },
+    {
+      "word": "error",
+      "start": 7.72,
+      "end": 7.94
+    },
+    {
+      "word": "traces",
+      "start": 7.94,
+      "end": 8.26
+    },
+    {
+      "word": "and",
+      "start": 8.26,
+      "end": 8.6
+    },
+    {
+      "word": "stale",
+      "start": 8.6,
+      "end": 8.92
+    },
+    {
+      "word": "diffs",
+      "start": 8.92,
+      "end": 9.3
+    },
+    {
+      "word": "crowd",
+      "start": 9.3,
+      "end": 9.46
+    },
+    {
+      "word": "the",
+      "start": 9.46,
+      "end": 9.7
+    },
+    {
+      "word": "context",
+      "start": 9.7,
+      "end": 9.98
+    },
+    {
+      "word": "window,",
+      "start": 9.98,
+      "end": 10.26
+    },
+    {
+      "word": "causing",
+      "start": 10.58,
+      "end": 10.98
+    },
+    {
+      "word": "quality",
+      "start": 10.98,
+      "end": 11.26
+    },
+    {
+      "word": "to",
+      "start": 11.26,
+      "end": 11.46
+    },
+    {
+      "word": "sag",
+      "start": 11.46,
+      "end": 11.68
+    },
+    {
+      "word": "right",
+      "start": 11.68,
+      "end": 11.94
+    },
+    {
+      "word": "when",
+      "start": 11.94,
+      "end": 12.08
+    },
+    {
+      "word": "the",
+      "start": 12.08,
+      "end": 12.18
+    },
+    {
+      "word": "task",
+      "start": 12.18,
+      "end": 12.42
+    },
+    {
+      "word": "gets",
+      "start": 12.42,
+      "end": 12.6
+    },
+    {
+      "word": "complex.",
+      "start": 12.6,
+      "end": 12.92
+    },
+    {
+      "word": "The",
+      "start": 13.24,
+      "end": 13.56
+    },
+    {
+      "word": "fix",
+      "start": 13.56,
+      "end": 13.76
+    },
+    {
+      "word": "is",
+      "start": 13.76,
+      "end": 13.98
+    },
+    {
+      "word": "brutally",
+      "start": 13.98,
+      "end": 14.28
+    },
+    {
+      "word": "simple.",
+      "start": 14.28,
+      "end": 14.66
+    },
+    {
+      "word": "Slice",
+      "start": 14.96,
+      "end": 15.38
+    },
+    {
+      "word": "work",
+      "start": 15.38,
+      "end": 15.5
+    },
+    {
+      "word": "into",
+      "start": 15.5,
+      "end": 15.7
+    },
+    {
+      "word": "atomic",
+      "start": 15.7,
+      "end": 15.96
+    },
+    {
+      "word": "tickets",
+      "start": 15.96,
+      "end": 16.34
+    },
+    {
+      "word": "that",
+      "start": 16.34,
+      "end": 16.52
+    },
+    {
+      "word": "touch",
+      "start": 16.52,
+      "end": 16.7
+    },
+    {
+      "word": "a",
+      "start": 16.7,
+      "end": 16.82
+    },
+    {
+      "word": "handful",
+      "start": 16.82,
+      "end": 17.02
+    },
+    {
+      "word": "of",
+      "start": 17.02,
+      "end": 17.22
+    },
+    {
+      "word": "files,",
+      "start": 17.22,
+      "end": 17.48
+    },
+    {
+      "word": "run",
+      "start": 17.74,
+      "end": 18.0
+    },
+    {
+      "word": "each",
+      "start": 18.0,
+      "end": 18.22
+    },
+    {
+      "word": "ticket",
+      "start": 18.22,
+      "end": 18.52
+    },
+    {
+      "word": "in",
+      "start": 18.52,
+      "end": 18.66
+    },
+    {
+      "word": "a",
+      "start": 18.66,
+      "end": 18.72
+    },
+    {
+      "word": "fresh",
+      "start": 18.72,
+      "end": 18.9
+    },
+    {
+      "word": "session,",
+      "start": 18.9,
+      "end": 19.26
+    },
+    {
+      "word": "and",
+      "start": 19.42,
+      "end": 19.72
+    },
+    {
+      "word": "discard",
+      "start": 19.72,
+      "end": 19.94
+    },
+    {
+      "word": "the",
+      "start": 19.94,
+      "end": 20.18
+    },
+    {
+      "word": "chat",
+      "start": 20.18,
+      "end": 20.32
+    },
+    {
+      "word": "history",
+      "start": 20.32,
+      "end": 20.6
+    },
+    {
+      "word": "once",
+      "start": 20.6,
+      "end": 20.96
+    },
+    {
+      "word": "the",
+      "start": 20.96,
+      "end": 21.1
+    },
+    {
+      "word": "branch",
+      "start": 21.1,
+      "end": 21.32
+    },
+    {
+      "word": "merges.",
+      "start": 21.32,
+      "end": 21.74
+    },
+    {
+      "word": "Small,",
+      "start": 22.8,
+      "end": 23.32
+    },
+    {
+      "word": "clean",
+      "start": 23.38,
+      "end": 23.62
+    },
+    {
+      "word": "contexts",
+      "start": 23.62,
+      "end": 24.06
+    },
+    {
+      "word": "beat",
+      "start": 24.06,
+      "end": 24.44
+    },
+    {
+      "word": "giant,",
+      "start": 24.44,
+      "end": 24.76
+    },
+    {
+      "word": "rambling",
+      "start": 24.86,
+      "end": 25.18
+    },
+    {
+      "word": "threads",
+      "start": 25.18,
+      "end": 25.46
+    },
+    {
+      "word": "every",
+      "start": 25.46,
+      "end": 25.78
+    },
+    {
+      "word": "time.",
+      "start": 25.78,
+      "end": 26.06
+    }
+  ]
+}

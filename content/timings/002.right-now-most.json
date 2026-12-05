@@ -1,0 +1,984 @@
+{
+  "audio": "002.right-now-most.mp3",
+  "paragraph": 2,
+  "text": "Right now, most indie hackers use coding agents like a faster pair programmer. You open a chat panel, describe a feature, watch lines stream by, and paste error logs whenever something breaks. That interactive loop feels magical for a single task, because your brain silently supplies missing context and catches subtle mistakes. Try scaling that habit across three features at once, however, and you become a full time dispatcher trapped in endless tab switching. The bottleneck quietly shifts from writing syntax to your own limited attention.",
+  "transcript": "Right now, most indie hackers use coding agents like a fast repair programmer. You open a chat panel, describe a feature, watch lines stream by, and paste error logs whenever something breaks. That interactive loop feels magical for a single task, because your brain silently supplies missing context and catches subtle mistakes. Try scaling that habit across three features at once, however, and you become a full-time dispatcher trapped in endless tab switching. The bottleneck quietly shifts from writing syntax to your own limited attention.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 25.64,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 10,
+      "word": "faster",
+      "match": "approx",
+      "heard": "fast repair",
+      "start": 2.62
+    },
+    {
+      "index": 11,
+      "word": "pair",
+      "match": "approx",
+      "heard": "fast repair",
+      "start": 2.848
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Right",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "now,",
+      "start": 0.3,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 0.62,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "indie",
+      "start": 0.82,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "hackers",
+      "start": 1.08,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 1.36,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 1.66,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 1.94,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 2.24,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.54,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 2.62,
+      "end": 2.848,
+      "match": "approx",
+      "heard": "fast repair"
+    },
+    {
+      "word": "pair",
+      "start": 2.848,
+      "end": 3.0,
+      "match": "approx",
+      "heard": "fast repair"
+    },
+    {
+      "word": "programmer.",
+      "start": 3.0,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 3.76,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 4.14,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.3,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "chat",
+      "start": 4.42,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "panel,",
+      "start": 4.58,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "describe",
+      "start": 4.98,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.22,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "feature,",
+      "start": 5.42,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "watch",
+      "start": 5.82,
+      "end": 6.06,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 6.06,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "stream",
+      "start": 6.38,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "by,",
+      "start": 6.6,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.0,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "paste",
+      "start": 7.14,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "error",
+      "start": 7.32,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "logs",
+      "start": 7.58,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "whenever",
+      "start": 7.86,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "something",
+      "start": 8.08,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "breaks.",
+      "start": 8.32,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 9.06,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "interactive",
+      "start": 9.46,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 9.8,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "feels",
+      "start": 10.12,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "magical",
+      "start": 10.34,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 10.74,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.96,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 11.04,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "task,",
+      "start": 11.22,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 11.74,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 12.12,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "brain",
+      "start": 12.26,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "silently",
+      "start": 12.52,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "supplies",
+      "start": 12.94,
+      "end": 13.3,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 13.3,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 13.62,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.12,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "catches",
+      "start": 14.44,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "subtle",
+      "start": 14.76,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "mistakes.",
+      "start": 15.02,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "Try",
+      "start": 15.78,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "scaling",
+      "start": 16.26,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 16.6,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "habit",
+      "start": 16.74,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 16.98,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 17.18,
+      "end": 17.4,
+      "match": "exact"
+    },
+    {
+      "word": "features",
+      "start": 17.4,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 17.74,
+      "end": 17.92,
+      "match": "exact"
+    },
+    {
+      "word": "once,",
+      "start": 17.92,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "however,",
+      "start": 18.16,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.52,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 18.86,
+      "end": 18.94,
+      "match": "exact"
+    },
+    {
+      "word": "become",
+      "start": 18.94,
+      "end": 19.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.08,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 19.26,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 19.44,
+      "end": 19.62,
+      "match": "exact"
+    },
+    {
+      "word": "dispatcher",
+      "start": 19.62,
+      "end": 20.2,
+      "match": "exact"
+    },
+    {
+      "word": "trapped",
+      "start": 20.2,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 20.42,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "endless",
+      "start": 20.6,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "tab",
+      "start": 20.84,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "switching.",
+      "start": 21.1,
+      "end": 21.36,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 21.66,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "bottleneck",
+      "start": 22.14,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 22.54,
+      "end": 22.78,
+      "match": "exact"
+    },
+    {
+      "word": "shifts",
+      "start": 22.78,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 23.16,
+      "end": 23.36,
+      "match": "exact"
+    },
+    {
+      "word": "writing",
+      "start": 23.36,
+      "end": 23.58,
+      "match": "exact"
+    },
+    {
+      "word": "syntax",
+      "start": 23.58,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.96,
+      "end": 24.38,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 24.38,
+      "end": 24.5,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 24.5,
+      "end": 24.64,
+      "match": "exact"
+    },
+    {
+      "word": "limited",
+      "start": 24.64,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "attention.",
+      "start": 24.88,
+      "end": 25.14,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Right",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "now,",
+      "start": 0.3,
+      "end": 0.5
+    },
+    {
+      "word": "most",
+      "start": 0.62,
+      "end": 0.82
+    },
+    {
+      "word": "indie",
+      "start": 0.82,
+      "end": 1.08
+    },
+    {
+      "word": "hackers",
+      "start": 1.08,
+      "end": 1.36
+    },
+    {
+      "word": "use",
+      "start": 1.36,
+      "end": 1.66
+    },
+    {
+      "word": "coding",
+      "start": 1.66,
+      "end": 1.94
+    },
+    {
+      "word": "agents",
+      "start": 1.94,
+      "end": 2.24
+    },
+    {
+      "word": "like",
+      "start": 2.24,
+      "end": 2.54
+    },
+    {
+      "word": "a",
+      "start": 2.54,
+      "end": 2.62
+    },
+    {
+      "word": "fast",
+      "start": 2.62,
+      "end": 2.8
+    },
+    {
+      "word": "repair",
+      "start": 2.8,
+      "end": 3.0
+    },
+    {
+      "word": "programmer.",
+      "start": 3.0,
+      "end": 3.42
+    },
+    {
+      "word": "You",
+      "start": 3.76,
+      "end": 4.14
+    },
+    {
+      "word": "open",
+      "start": 4.14,
+      "end": 4.3
+    },
+    {
+      "word": "a",
+      "start": 4.3,
+      "end": 4.42
+    },
+    {
+      "word": "chat",
+      "start": 4.42,
+      "end": 4.58
+    },
+    {
+      "word": "panel,",
+      "start": 4.58,
+      "end": 4.82
+    },
+    {
+      "word": "describe",
+      "start": 4.98,
+      "end": 5.22
+    },
+    {
+      "word": "a",
+      "start": 5.22,
+      "end": 5.42
+    },
+    {
+      "word": "feature,",
+      "start": 5.42,
+      "end": 5.66
+    },
+    {
+      "word": "watch",
+      "start": 5.82,
+      "end": 6.06
+    },
+    {
+      "word": "lines",
+      "start": 6.06,
+      "end": 6.38
+    },
+    {
+      "word": "stream",
+      "start": 6.38,
+      "end": 6.6
+    },
+    {
+      "word": "by,",
+      "start": 6.6,
+      "end": 6.82
+    },
+    {
+      "word": "and",
+      "start": 7.0,
+      "end": 7.14
+    },
+    {
+      "word": "paste",
+      "start": 7.14,
+      "end": 7.32
+    },
+    {
+      "word": "error",
+      "start": 7.32,
+      "end": 7.58
+    },
+    {
+      "word": "logs",
+      "start": 7.58,
+      "end": 7.86
+    },
+    {
+      "word": "whenever",
+      "start": 7.86,
+      "end": 8.08
+    },
+    {
+      "word": "something",
+      "start": 8.08,
+      "end": 8.32
+    },
+    {
+      "word": "breaks.",
+      "start": 8.32,
+      "end": 8.72
+    },
+    {
+      "word": "That",
+      "start": 9.06,
+      "end": 9.46
+    },
+    {
+      "word": "interactive",
+      "start": 9.46,
+      "end": 9.8
+    },
+    {
+      "word": "loop",
+      "start": 9.8,
+      "end": 10.12
+    },
+    {
+      "word": "feels",
+      "start": 10.12,
+      "end": 10.34
+    },
+    {
+      "word": "magical",
+      "start": 10.34,
+      "end": 10.74
+    },
+    {
+      "word": "for",
+      "start": 10.74,
+      "end": 10.96
+    },
+    {
+      "word": "a",
+      "start": 10.96,
+      "end": 11.04
+    },
+    {
+      "word": "single",
+      "start": 11.04,
+      "end": 11.22
+    },
+    {
+      "word": "task,",
+      "start": 11.22,
+      "end": 11.64
+    },
+    {
+      "word": "because",
+      "start": 11.74,
+      "end": 12.12
+    },
+    {
+      "word": "your",
+      "start": 12.12,
+      "end": 12.26
+    },
+    {
+      "word": "brain",
+      "start": 12.26,
+      "end": 12.52
+    },
+    {
+      "word": "silently",
+      "start": 12.52,
+      "end": 12.94
+    },
+    {
+      "word": "supplies",
+      "start": 12.94,
+      "end": 13.3
+    },
+    {
+      "word": "missing",
+      "start": 13.3,
+      "end": 13.62
+    },
+    {
+      "word": "context",
+      "start": 13.62,
+      "end": 14.12
+    },
+    {
+      "word": "and",
+      "start": 14.12,
+      "end": 14.44
+    },
+    {
+      "word": "catches",
+      "start": 14.44,
+      "end": 14.76
+    },
+    {
+      "word": "subtle",
+      "start": 14.76,
+      "end": 15.02
+    },
+    {
+      "word": "mistakes.",
+      "start": 15.02,
+      "end": 15.34
+    },
+    {
+      "word": "Try",
+      "start": 15.78,
+      "end": 16.26
+    },
+    {
+      "word": "scaling",
+      "start": 16.26,
+      "end": 16.6
+    },
+    {
+      "word": "that",
+      "start": 16.6,
+      "end": 16.74
+    },
+    {
+      "word": "habit",
+      "start": 16.74,
+      "end": 16.98
+    },
+    {
+      "word": "across",
+      "start": 16.98,
+      "end": 17.18
+    },
+    {
+      "word": "three",
+      "start": 17.18,
+      "end": 17.4
+    },
+    {
+      "word": "features",
+      "start": 17.4,
+      "end": 17.74
+    },
+    {
+      "word": "at",
+      "start": 17.74,
+      "end": 17.92
+    },
+    {
+      "word": "once,",
+      "start": 17.92,
+      "end": 18.12
+    },
+    {
+      "word": "however,",
+      "start": 18.16,
+      "end": 18.32
+    },
+    {
+      "word": "and",
+      "start": 18.52,
+      "end": 18.86
+    },
+    {
+      "word": "you",
+      "start": 18.86,
+      "end": 18.94
+    },
+    {
+      "word": "become",
+      "start": 18.94,
+      "end": 19.08
+    },
+    {
+      "word": "a",
+      "start": 19.08,
+      "end": 19.26
+    },
+    {
+      "word": "full",
+      "start": 19.26,
+      "end": 19.44
+    },
+    {
+      "word": "-time",
+      "start": 19.44,
+      "end": 19.62
+    },
+    {
+      "word": "dispatcher",
+      "start": 19.62,
+      "end": 20.2
+    },
+    {
+      "word": "trapped",
+      "start": 20.2,
+      "end": 20.42
+    },
+    {
+      "word": "in",
+      "start": 20.42,
+      "end": 20.6
+    },
+    {
+      "word": "endless",
+      "start": 20.6,
+      "end": 20.84
+    },
+    {
+      "word": "tab",
+      "start": 20.84,
+      "end": 21.1
+    },
+    {
+      "word": "switching.",
+      "start": 21.1,
+      "end": 21.36
+    },
+    {
+      "word": "The",
+      "start": 21.66,
+      "end": 22.14
+    },
+    {
+      "word": "bottleneck",
+      "start": 22.14,
+      "end": 22.54
+    },
+    {
+      "word": "quietly",
+      "start": 22.54,
+      "end": 22.78
+    },
+    {
+      "word": "shifts",
+      "start": 22.78,
+      "end": 23.16
+    },
+    {
+      "word": "from",
+      "start": 23.16,
+      "end": 23.36
+    },
+    {
+      "word": "writing",
+      "start": 23.36,
+      "end": 23.58
+    },
+    {
+      "word": "syntax",
+      "start": 23.58,
+      "end": 23.96
+    },
+    {
+      "word": "to",
+      "start": 23.96,
+      "end": 24.38
+    },
+    {
+      "word": "your",
+      "start": 24.38,
+      "end": 24.5
+    },
+    {
+      "word": "own",
+      "start": 24.5,
+      "end": 24.64
+    },
+    {
+      "word": "limited",
+      "start": 24.64,
+      "end": 24.88
+    },
+    {
+      "word": "attention.",
+      "start": 24.88,
+      "end": 25.14
+    }
+  ]
+}

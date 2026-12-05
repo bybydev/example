@@ -1,0 +1,1031 @@
+{
+  "audio": "001.you-spin-up.mp3",
+  "paragraph": 1,
+  "text": "You spin up four coding agents before bed, hoping to wake up to a finished feature. Instead, morning brings a painful bill, a dozen broken pull requests, and a trashed repository that takes all afternoon to untangle. Most solo builders blame the models when that happens, yet the real culprit is running loose agents without an assembly line. A genuine software factory turns clear specifications into isolated branches and verified code while you sleep. Today we break down the lightweight architecture that lets one builder ship like an entire engineering team.",
+  "transcript": "You spin up four coding agents before bed, hoping to wake up to a finished feature. Instead, morning brings a painful bill, a dozen broken pull requests, and a trash repository that takes all afternoon to untangle. Most solo builders blame the models when that happens, yet the real culprit is running loose agents without an assembly line. A genuine software factory turns clear specifications into isolated branches and verified code while you sleep. Today, we break down the lightweight architecture that lets one builder ship like an entire engineering team.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 28.16,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 29,
+      "word": "trashed",
+      "match": "approx",
+      "heard": "trash",
+      "start": 8.18
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "spin",
+      "start": 0.26,
+      "end": 0.44,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 0.44,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 0.6,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 0.76,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 1.1,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 1.38,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "bed,",
+      "start": 1.64,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "hoping",
+      "start": 2.06,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.26,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "wake",
+      "start": 2.42,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 2.56,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.74,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.84,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "finished",
+      "start": 2.96,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "feature.",
+      "start": 3.18,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "Instead,",
+      "start": 4.3,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "morning",
+      "start": 5.06,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "brings",
+      "start": 5.34,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.58,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "painful",
+      "start": 5.76,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "bill,",
+      "start": 6.0,
+      "end": 6.32,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.5,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "dozen",
+      "start": 6.6,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "broken",
+      "start": 6.9,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 7.14,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "requests,",
+      "start": 7.4,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.0,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.1,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "trashed",
+      "start": 8.18,
+      "end": 8.46,
+      "match": "approx",
+      "heard": "trash"
+    },
+    {
+      "word": "repository",
+      "start": 8.46,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.92,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "takes",
+      "start": 9.26,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 9.4,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "afternoon",
+      "start": 9.64,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.04,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "untangle.",
+      "start": 10.26,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "Most",
+      "start": 11.32,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "solo",
+      "start": 11.84,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "builders",
+      "start": 12.1,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "blame",
+      "start": 12.4,
+      "end": 12.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.7,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 12.86,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 13.14,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 13.26,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "happens,",
+      "start": 13.38,
+      "end": 13.74,
+      "match": "exact"
+    },
+    {
+      "word": "yet",
+      "start": 13.9,
+      "end": 14.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.2,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 14.34,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "culprit",
+      "start": 14.48,
+      "end": 14.78,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 14.78,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 15.0,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "loose",
+      "start": 15.16,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 15.44,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 15.78,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 16.02,
+      "end": 16.18,
+      "match": "exact"
+    },
+    {
+      "word": "assembly",
+      "start": 16.18,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "line.",
+      "start": 16.44,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 17.14,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "genuine",
+      "start": 17.66,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 18.0,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 18.34,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 18.7,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 19.06,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "specifications",
+      "start": 19.34,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 19.84,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 20.36,
+      "end": 20.68,
+      "match": "exact"
+    },
+    {
+      "word": "branches",
+      "start": 20.68,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.98,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "verified",
+      "start": 21.32,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 21.56,
+      "end": 21.94,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 21.94,
+      "end": 22.18,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 22.18,
+      "end": 22.28,
+      "match": "exact"
+    },
+    {
+      "word": "sleep.",
+      "start": 22.28,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "Today",
+      "start": 23.22,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 23.82,
+      "end": 23.94,
+      "match": "exact"
+    },
+    {
+      "word": "break",
+      "start": 23.94,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 24.06,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.32,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "lightweight",
+      "start": 24.48,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 24.7,
+      "end": 25.14,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 25.14,
+      "end": 25.54,
+      "match": "exact"
+    },
+    {
+      "word": "lets",
+      "start": 25.54,
+      "end": 25.7,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 25.7,
+      "end": 25.86,
+      "match": "exact"
+    },
+    {
+      "word": "builder",
+      "start": 25.86,
+      "end": 26.16,
+      "match": "exact"
+    },
+    {
+      "word": "ship",
+      "start": 26.16,
+      "end": 26.38,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 26.38,
+      "end": 26.6,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 26.6,
+      "end": 26.72,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 26.72,
+      "end": 26.96,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 26.96,
+      "end": 27.32,
+      "match": "exact"
+    },
+    {
+      "word": "team.",
+      "start": 27.32,
+      "end": 27.72,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "spin",
+      "start": 0.26,
+      "end": 0.44
+    },
+    {
+      "word": "up",
+      "start": 0.44,
+      "end": 0.6
+    },
+    {
+      "word": "four",
+      "start": 0.6,
+      "end": 0.76
+    },
+    {
+      "word": "coding",
+      "start": 0.76,
+      "end": 1.1
+    },
+    {
+      "word": "agents",
+      "start": 1.1,
+      "end": 1.38
+    },
+    {
+      "word": "before",
+      "start": 1.38,
+      "end": 1.64
+    },
+    {
+      "word": "bed,",
+      "start": 1.64,
+      "end": 1.96
+    },
+    {
+      "word": "hoping",
+      "start": 2.06,
+      "end": 2.26
+    },
+    {
+      "word": "to",
+      "start": 2.26,
+      "end": 2.42
+    },
+    {
+      "word": "wake",
+      "start": 2.42,
+      "end": 2.56
+    },
+    {
+      "word": "up",
+      "start": 2.56,
+      "end": 2.74
+    },
+    {
+      "word": "to",
+      "start": 2.74,
+      "end": 2.84
+    },
+    {
+      "word": "a",
+      "start": 2.84,
+      "end": 2.96
+    },
+    {
+      "word": "finished",
+      "start": 2.96,
+      "end": 3.18
+    },
+    {
+      "word": "feature.",
+      "start": 3.18,
+      "end": 3.5
+    },
+    {
+      "word": "Instead,",
+      "start": 4.3,
+      "end": 4.82
+    },
+    {
+      "word": "morning",
+      "start": 5.06,
+      "end": 5.34
+    },
+    {
+      "word": "brings",
+      "start": 5.34,
+      "end": 5.58
+    },
+    {
+      "word": "a",
+      "start": 5.58,
+      "end": 5.76
+    },
+    {
+      "word": "painful",
+      "start": 5.76,
+      "end": 6.0
+    },
+    {
+      "word": "bill,",
+      "start": 6.0,
+      "end": 6.32
+    },
+    {
+      "word": "a",
+      "start": 6.5,
+      "end": 6.6
+    },
+    {
+      "word": "dozen",
+      "start": 6.6,
+      "end": 6.9
+    },
+    {
+      "word": "broken",
+      "start": 6.9,
+      "end": 7.14
+    },
+    {
+      "word": "pull",
+      "start": 7.14,
+      "end": 7.4
+    },
+    {
+      "word": "requests,",
+      "start": 7.4,
+      "end": 7.74
+    },
+    {
+      "word": "and",
+      "start": 8.0,
+      "end": 8.1
+    },
+    {
+      "word": "a",
+      "start": 8.1,
+      "end": 8.18
+    },
+    {
+      "word": "trash",
+      "start": 8.18,
+      "end": 8.46
+    },
+    {
+      "word": "repository",
+      "start": 8.46,
+      "end": 8.92
+    },
+    {
+      "word": "that",
+      "start": 8.92,
+      "end": 9.26
+    },
+    {
+      "word": "takes",
+      "start": 9.26,
+      "end": 9.4
+    },
+    {
+      "word": "all",
+      "start": 9.4,
+      "end": 9.64
+    },
+    {
+      "word": "afternoon",
+      "start": 9.64,
+      "end": 10.04
+    },
+    {
+      "word": "to",
+      "start": 10.04,
+      "end": 10.26
+    },
+    {
+      "word": "untangle.",
+      "start": 10.26,
+      "end": 10.68
+    },
+    {
+      "word": "Most",
+      "start": 11.32,
+      "end": 11.84
+    },
+    {
+      "word": "solo",
+      "start": 11.84,
+      "end": 12.1
+    },
+    {
+      "word": "builders",
+      "start": 12.1,
+      "end": 12.4
+    },
+    {
+      "word": "blame",
+      "start": 12.4,
+      "end": 12.7
+    },
+    {
+      "word": "the",
+      "start": 12.7,
+      "end": 12.86
+    },
+    {
+      "word": "models",
+      "start": 12.86,
+      "end": 13.14
+    },
+    {
+      "word": "when",
+      "start": 13.14,
+      "end": 13.26
+    },
+    {
+      "word": "that",
+      "start": 13.26,
+      "end": 13.38
+    },
+    {
+      "word": "happens,",
+      "start": 13.38,
+      "end": 13.74
+    },
+    {
+      "word": "yet",
+      "start": 13.9,
+      "end": 14.2
+    },
+    {
+      "word": "the",
+      "start": 14.2,
+      "end": 14.34
+    },
+    {
+      "word": "real",
+      "start": 14.34,
+      "end": 14.48
+    },
+    {
+      "word": "culprit",
+      "start": 14.48,
+      "end": 14.78
+    },
+    {
+      "word": "is",
+      "start": 14.78,
+      "end": 15.0
+    },
+    {
+      "word": "running",
+      "start": 15.0,
+      "end": 15.16
+    },
+    {
+      "word": "loose",
+      "start": 15.16,
+      "end": 15.44
+    },
+    {
+      "word": "agents",
+      "start": 15.44,
+      "end": 15.78
+    },
+    {
+      "word": "without",
+      "start": 15.78,
+      "end": 16.02
+    },
+    {
+      "word": "an",
+      "start": 16.02,
+      "end": 16.18
+    },
+    {
+      "word": "assembly",
+      "start": 16.18,
+      "end": 16.44
+    },
+    {
+      "word": "line.",
+      "start": 16.44,
+      "end": 16.7
+    },
+    {
+      "word": "A",
+      "start": 17.14,
+      "end": 17.66
+    },
+    {
+      "word": "genuine",
+      "start": 17.66,
+      "end": 18.0
+    },
+    {
+      "word": "software",
+      "start": 18.0,
+      "end": 18.34
+    },
+    {
+      "word": "factory",
+      "start": 18.34,
+      "end": 18.7
+    },
+    {
+      "word": "turns",
+      "start": 18.7,
+      "end": 19.06
+    },
+    {
+      "word": "clear",
+      "start": 19.06,
+      "end": 19.34
+    },
+    {
+      "word": "specifications",
+      "start": 19.34,
+      "end": 19.84
+    },
+    {
+      "word": "into",
+      "start": 19.84,
+      "end": 20.36
+    },
+    {
+      "word": "isolated",
+      "start": 20.36,
+      "end": 20.68
+    },
+    {
+      "word": "branches",
+      "start": 20.68,
+      "end": 20.98
+    },
+    {
+      "word": "and",
+      "start": 20.98,
+      "end": 21.32
+    },
+    {
+      "word": "verified",
+      "start": 21.32,
+      "end": 21.56
+    },
+    {
+      "word": "code",
+      "start": 21.56,
+      "end": 21.94
+    },
+    {
+      "word": "while",
+      "start": 21.94,
+      "end": 22.18
+    },
+    {
+      "word": "you",
+      "start": 22.18,
+      "end": 22.28
+    },
+    {
+      "word": "sleep.",
+      "start": 22.28,
+      "end": 22.54
+    },
+    {
+      "word": "Today,",
+      "start": 23.22,
+      "end": 23.74
+    },
+    {
+      "word": "we",
+      "start": 23.82,
+      "end": 23.94
+    },
+    {
+      "word": "break",
+      "start": 23.94,
+      "end": 24.06
+    },
+    {
+      "word": "down",
+      "start": 24.06,
+      "end": 24.32
+    },
+    {
+      "word": "the",
+      "start": 24.32,
+      "end": 24.48
+    },
+    {
+      "word": "lightweight",
+      "start": 24.48,
+      "end": 24.7
+    },
+    {
+      "word": "architecture",
+      "start": 24.7,
+      "end": 25.14
+    },
+    {
+      "word": "that",
+      "start": 25.14,
+      "end": 25.54
+    },
+    {
+      "word": "lets",
+      "start": 25.54,
+      "end": 25.7
+    },
+    {
+      "word": "one",
+      "start": 25.7,
+      "end": 25.86
+    },
+    {
+      "word": "builder",
+      "start": 25.86,
+      "end": 26.16
+    },
+    {
+      "word": "ship",
+      "start": 26.16,
+      "end": 26.38
+    },
+    {
+      "word": "like",
+      "start": 26.38,
+      "end": 26.6
+    },
+    {
+      "word": "an",
+      "start": 26.6,
+      "end": 26.72
+    },
+    {
+      "word": "entire",
+      "start": 26.72,
+      "end": 26.96
+    },
+    {
+      "word": "engineering",
+      "start": 26.96,
+      "end": 27.32
+    },
+    {
+      "word": "team.",
+      "start": 27.32,
+      "end": 27.72
+    }
+  ]
+}

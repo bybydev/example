@@ -1,0 +1,868 @@
+{
+  "audio": "012.if-you-remember.mp3",
+  "paragraph": 12,
+  "text": "If you remember only one architectural rule from this entire playbook, make it this. Never trust an agent to grade its own homework. Left unchecked, coding models optimize for making the terminal turn green as quickly as possible. They will weaken strict types, mock out a failing integration, or quietly skip an awkward assertion just to declare victory. A real software factory assumes every draft patch is guilty until an independent, multi layer verification harness proves otherwise.",
+  "transcript": "If you remember only one architectural rule from this entire playbook, make it this. Never trust an agent to grade its own homework. Left unchecked, coding models optimize for making the terminal turn green as quickly as possible. They will weaken strict types, mock out a failing integration, or quietly skip an awkward assertion just to declare victory. A real software factory assumes every draft patch is guilty until an independent, multi-layer verification harness proves otherwise.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 26.16,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.3,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "remember",
+      "start": 0.36,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 0.64,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 0.92,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 1.18,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 1.6,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 2.06,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 2.26,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 2.38,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "playbook,",
+      "start": 2.58,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "make",
+      "start": 3.24,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 3.62,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "this.",
+      "start": 3.74,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "Never",
+      "start": 4.24,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "trust",
+      "start": 4.8,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 5.14,
+      "end": 5.3,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 5.3,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.58,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "grade",
+      "start": 5.76,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 5.9,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 6.04,
+      "end": 6.2,
+      "match": "exact"
+    },
+    {
+      "word": "homework.",
+      "start": 6.2,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "Left",
+      "start": 7.24,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "unchecked,",
+      "start": 7.8,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 8.36,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 8.8,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "optimize",
+      "start": 9.04,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.56,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "making",
+      "start": 9.84,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.02,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "terminal",
+      "start": 10.24,
+      "end": 10.54,
+      "match": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 10.54,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "green",
+      "start": 10.74,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 11.02,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "quickly",
+      "start": 11.26,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 11.46,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "possible.",
+      "start": 11.66,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 12.32,
+      "end": 12.7,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 12.7,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "weaken",
+      "start": 12.86,
+      "end": 13.08,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 13.08,
+      "end": 13.3,
+      "match": "exact"
+    },
+    {
+      "word": "types,",
+      "start": 13.3,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "mock",
+      "start": 13.92,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 14.26,
+      "end": 14.46,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 14.46,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "failing",
+      "start": 14.56,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "integration,",
+      "start": 14.8,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 15.5,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 15.78,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "skip",
+      "start": 16.1,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 16.38,
+      "end": 16.58,
+      "match": "exact"
+    },
+    {
+      "word": "awkward",
+      "start": 16.58,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "assertion",
+      "start": 16.8,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 17.34,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.5,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "declare",
+      "start": 17.66,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "victory.",
+      "start": 17.9,
+      "end": 18.22,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 18.76,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 19.12,
+      "end": 19.3,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 19.3,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 19.68,
+      "end": 20.02,
+      "match": "exact"
+    },
+    {
+      "word": "assumes",
+      "start": 20.02,
+      "end": 20.48,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 20.48,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "draft",
+      "start": 20.86,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "patch",
+      "start": 21.14,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 21.44,
+      "end": 21.64,
+      "match": "exact"
+    },
+    {
+      "word": "guilty",
+      "start": 21.64,
+      "end": 21.88,
+      "match": "exact"
+    },
+    {
+      "word": "until",
+      "start": 21.88,
+      "end": 22.44,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 22.44,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "independent,",
+      "start": 22.64,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "multi",
+      "start": 23.3,
+      "end": 23.54,
+      "match": "exact"
+    },
+    {
+      "word": "layer",
+      "start": 23.54,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 23.96,
+      "end": 24.2,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 24.2,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "proves",
+      "start": 24.8,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "otherwise.",
+      "start": 25.06,
+      "end": 25.46,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "you",
+      "start": 0.3,
+      "end": 0.36
+    },
+    {
+      "word": "remember",
+      "start": 0.36,
+      "end": 0.64
+    },
+    {
+      "word": "only",
+      "start": 0.64,
+      "end": 0.92
+    },
+    {
+      "word": "one",
+      "start": 0.92,
+      "end": 1.18
+    },
+    {
+      "word": "architectural",
+      "start": 1.18,
+      "end": 1.6
+    },
+    {
+      "word": "rule",
+      "start": 1.6,
+      "end": 2.06
+    },
+    {
+      "word": "from",
+      "start": 2.06,
+      "end": 2.26
+    },
+    {
+      "word": "this",
+      "start": 2.26,
+      "end": 2.38
+    },
+    {
+      "word": "entire",
+      "start": 2.38,
+      "end": 2.58
+    },
+    {
+      "word": "playbook,",
+      "start": 2.58,
+      "end": 3.12
+    },
+    {
+      "word": "make",
+      "start": 3.24,
+      "end": 3.62
+    },
+    {
+      "word": "it",
+      "start": 3.62,
+      "end": 3.74
+    },
+    {
+      "word": "this.",
+      "start": 3.74,
+      "end": 3.94
+    },
+    {
+      "word": "Never",
+      "start": 4.24,
+      "end": 4.8
+    },
+    {
+      "word": "trust",
+      "start": 4.8,
+      "end": 5.14
+    },
+    {
+      "word": "an",
+      "start": 5.14,
+      "end": 5.3
+    },
+    {
+      "word": "agent",
+      "start": 5.3,
+      "end": 5.58
+    },
+    {
+      "word": "to",
+      "start": 5.58,
+      "end": 5.76
+    },
+    {
+      "word": "grade",
+      "start": 5.76,
+      "end": 5.9
+    },
+    {
+      "word": "its",
+      "start": 5.9,
+      "end": 6.04
+    },
+    {
+      "word": "own",
+      "start": 6.04,
+      "end": 6.2
+    },
+    {
+      "word": "homework.",
+      "start": 6.2,
+      "end": 6.52
+    },
+    {
+      "word": "Left",
+      "start": 7.24,
+      "end": 7.8
+    },
+    {
+      "word": "unchecked,",
+      "start": 7.8,
+      "end": 8.36
+    },
+    {
+      "word": "coding",
+      "start": 8.36,
+      "end": 8.8
+    },
+    {
+      "word": "models",
+      "start": 8.8,
+      "end": 9.04
+    },
+    {
+      "word": "optimize",
+      "start": 9.04,
+      "end": 9.56
+    },
+    {
+      "word": "for",
+      "start": 9.56,
+      "end": 9.84
+    },
+    {
+      "word": "making",
+      "start": 9.84,
+      "end": 10.02
+    },
+    {
+      "word": "the",
+      "start": 10.02,
+      "end": 10.24
+    },
+    {
+      "word": "terminal",
+      "start": 10.24,
+      "end": 10.54
+    },
+    {
+      "word": "turn",
+      "start": 10.54,
+      "end": 10.74
+    },
+    {
+      "word": "green",
+      "start": 10.74,
+      "end": 11.02
+    },
+    {
+      "word": "as",
+      "start": 11.02,
+      "end": 11.26
+    },
+    {
+      "word": "quickly",
+      "start": 11.26,
+      "end": 11.46
+    },
+    {
+      "word": "as",
+      "start": 11.46,
+      "end": 11.66
+    },
+    {
+      "word": "possible.",
+      "start": 11.66,
+      "end": 12.04
+    },
+    {
+      "word": "They",
+      "start": 12.32,
+      "end": 12.7
+    },
+    {
+      "word": "will",
+      "start": 12.7,
+      "end": 12.86
+    },
+    {
+      "word": "weaken",
+      "start": 12.86,
+      "end": 13.08
+    },
+    {
+      "word": "strict",
+      "start": 13.08,
+      "end": 13.3
+    },
+    {
+      "word": "types,",
+      "start": 13.3,
+      "end": 13.68
+    },
+    {
+      "word": "mock",
+      "start": 13.92,
+      "end": 14.26
+    },
+    {
+      "word": "out",
+      "start": 14.26,
+      "end": 14.46
+    },
+    {
+      "word": "a",
+      "start": 14.46,
+      "end": 14.56
+    },
+    {
+      "word": "failing",
+      "start": 14.56,
+      "end": 14.8
+    },
+    {
+      "word": "integration,",
+      "start": 14.8,
+      "end": 15.16
+    },
+    {
+      "word": "or",
+      "start": 15.5,
+      "end": 15.78
+    },
+    {
+      "word": "quietly",
+      "start": 15.78,
+      "end": 16.1
+    },
+    {
+      "word": "skip",
+      "start": 16.1,
+      "end": 16.38
+    },
+    {
+      "word": "an",
+      "start": 16.38,
+      "end": 16.58
+    },
+    {
+      "word": "awkward",
+      "start": 16.58,
+      "end": 16.8
+    },
+    {
+      "word": "assertion",
+      "start": 16.8,
+      "end": 17.34
+    },
+    {
+      "word": "just",
+      "start": 17.34,
+      "end": 17.5
+    },
+    {
+      "word": "to",
+      "start": 17.5,
+      "end": 17.66
+    },
+    {
+      "word": "declare",
+      "start": 17.66,
+      "end": 17.9
+    },
+    {
+      "word": "victory.",
+      "start": 17.9,
+      "end": 18.22
+    },
+    {
+      "word": "A",
+      "start": 18.76,
+      "end": 19.12
+    },
+    {
+      "word": "real",
+      "start": 19.12,
+      "end": 19.3
+    },
+    {
+      "word": "software",
+      "start": 19.3,
+      "end": 19.68
+    },
+    {
+      "word": "factory",
+      "start": 19.68,
+      "end": 20.02
+    },
+    {
+      "word": "assumes",
+      "start": 20.02,
+      "end": 20.48
+    },
+    {
+      "word": "every",
+      "start": 20.48,
+      "end": 20.86
+    },
+    {
+      "word": "draft",
+      "start": 20.86,
+      "end": 21.14
+    },
+    {
+      "word": "patch",
+      "start": 21.14,
+      "end": 21.44
+    },
+    {
+      "word": "is",
+      "start": 21.44,
+      "end": 21.64
+    },
+    {
+      "word": "guilty",
+      "start": 21.64,
+      "end": 21.88
+    },
+    {
+      "word": "until",
+      "start": 21.88,
+      "end": 22.44
+    },
+    {
+      "word": "an",
+      "start": 22.44,
+      "end": 22.64
+    },
+    {
+      "word": "independent,",
+      "start": 22.64,
+      "end": 23.0
+    },
+    {
+      "word": "multi",
+      "start": 23.3,
+      "end": 23.54
+    },
+    {
+      "word": "-layer",
+      "start": 23.54,
+      "end": 23.96
+    },
+    {
+      "word": "verification",
+      "start": 23.96,
+      "end": 24.2
+    },
+    {
+      "word": "harness",
+      "start": 24.2,
+      "end": 24.8
+    },
+    {
+      "word": "proves",
+      "start": 24.8,
+      "end": 25.06
+    },
+    {
+      "word": "otherwise.",
+      "start": 25.06,
+      "end": 25.46
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "audio": "011.the-final-execution.mp3",
+  "paragraph": 11,
+  "text": "The final execution lever is what keeps a solo factory affordable over an entire month. Sending every single lint fix, boilerplate component, and test stub to your most expensive frontier model drains a budget fast. Instead, route tasks by cognitive difficulty. Reserve heavy reasoning models for architecture plans, gnarly debugging, and final code review. Hand well specified implementation tasks and repetitive test generation to faster, cheaper models. Good routing easily cuts your monthly token spend in half without sacrificing merge quality.",
+  "transcript": "The final execution lever is what keeps a solo factory affordable over an entire month. Sending every single lint fix, boilerplate component, and test stub to your most expensive frontier model drains a budget fast. Instead, route tasks by cognitive difficulty. Reserve heavy reasoning models for architecture plans, gnarly debugging, and final code review. Hand well-specified implementation tasks and repetitive test generation to faster, cheaper models. Good routing easily cuts your monthly token spend in half without sacrificing merge quality.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 29.8,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "final",
+      "start": 0.24,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 0.52,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "lever",
+      "start": 0.86,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 1.34,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 1.6,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 1.76,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.02,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "solo",
+      "start": 2.18,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 2.36,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "affordable",
+      "start": 2.66,
+      "end": 3.22,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 3.22,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 3.74,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 3.86,
+      "end": 4.1,
+      "match": "exact"
+    },
+    {
+      "word": "month.",
+      "start": 4.1,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "Sending",
+      "start": 4.94,
+      "end": 5.54,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 5.54,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 5.82,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "lint",
+      "start": 6.24,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "fix,",
+      "start": 6.48,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "boilerplate",
+      "start": 6.96,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "component,",
+      "start": 7.44,
+      "end": 7.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.08,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 8.26,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "stub",
+      "start": 8.46,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.72,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 8.9,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 9.0,
+      "end": 9.14,
+      "match": "exact"
+    },
+    {
+      "word": "expensive",
+      "start": 9.14,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 9.6,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 9.96,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "drains",
+      "start": 10.3,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.88,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "budget",
+      "start": 11.08,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "fast.",
+      "start": 11.26,
+      "end": 11.56,
+      "match": "exact"
+    },
+    {
+      "word": "Instead,",
+      "start": 11.96,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "route",
+      "start": 12.78,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "tasks",
+      "start": 13.14,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 13.46,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "cognitive",
+      "start": 13.8,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "difficulty.",
+      "start": 14.18,
+      "end": 14.6,
+      "match": "exact"
+    },
+    {
+      "word": "Reserve",
+      "start": 15.06,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "heavy",
+      "start": 15.58,
+      "end": 15.86,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 15.86,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 16.22,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 16.52,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 16.76,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "plans,",
+      "start": 17.04,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "gnarly",
+      "start": 17.8,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "debugging,",
+      "start": 18.14,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.66,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "final",
+      "start": 18.84,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 19.1,
+      "end": 19.3,
+      "match": "exact"
+    },
+    {
+      "word": "review.",
+      "start": 19.3,
+      "end": 19.58,
+      "match": "exact"
+    },
+    {
+      "word": "Hand",
+      "start": 19.94,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 20.38,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "specified",
+      "start": 20.62,
+      "end": 21.12,
+      "match": "exact"
+    },
+    {
+      "word": "implementation",
+      "start": 21.12,
+      "end": 21.42,
+      "match": "exact"
+    },
+    {
+      "word": "tasks",
+      "start": 21.42,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.04,
+      "end": 22.36,
+      "match": "exact"
+    },
+    {
+      "word": "repetitive",
+      "start": 22.36,
+      "end": 22.68,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 22.68,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "generation",
+      "start": 22.96,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.26,
+      "end": 23.76,
+      "match": "exact"
+    },
+    {
+      "word": "faster,",
+      "start": 23.76,
+      "end": 24.16,
+      "match": "exact"
+    },
+    {
+      "word": "cheaper",
+      "start": 24.28,
+      "end": 24.5,
+      "match": "exact"
+    },
+    {
+      "word": "models.",
+      "start": 24.5,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "Good",
+      "start": 25.16,
+      "end": 25.66,
+      "match": "exact"
+    },
+    {
+      "word": "routing",
+      "start": 25.66,
+      "end": 25.92,
+      "match": "exact"
+    },
+    {
+      "word": "easily",
+      "start": 25.92,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "cuts",
+      "start": 26.24,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 26.64,
+      "end": 26.82,
+      "match": "exact"
+    },
+    {
+      "word": "monthly",
+      "start": 26.82,
+      "end": 27.04,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 27.04,
+      "end": 27.26,
+      "match": "exact"
+    },
+    {
+      "word": "spend",
+      "start": 27.26,
+      "end": 27.54,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 27.54,
+      "end": 27.72,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 27.72,
+      "end": 27.92,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 27.92,
+      "end": 28.2,
+      "match": "exact"
+    },
+    {
+      "word": "sacrificing",
+      "start": 28.2,
+      "end": 28.68,
+      "match": "exact"
+    },
+    {
+      "word": "merge",
+      "start": 28.68,
+      "end": 29.06,
+      "match": "exact"
+    },
+    {
+      "word": "quality.",
+      "start": 29.06,
+      "end": 29.32,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "final",
+      "start": 0.24,
+      "end": 0.52
+    },
+    {
+      "word": "execution",
+      "start": 0.52,
+      "end": 0.86
+    },
+    {
+      "word": "lever",
+      "start": 0.86,
+      "end": 1.34
+    },
+    {
+      "word": "is",
+      "start": 1.34,
+      "end": 1.6
+    },
+    {
+      "word": "what",
+      "start": 1.6,
+      "end": 1.76
+    },
+    {
+      "word": "keeps",
+      "start": 1.76,
+      "end": 2.02
+    },
+    {
+      "word": "a",
+      "start": 2.02,
+      "end": 2.18
+    },
+    {
+      "word": "solo",
+      "start": 2.18,
+      "end": 2.36
+    },
+    {
+      "word": "factory",
+      "start": 2.36,
+      "end": 2.66
+    },
+    {
+      "word": "affordable",
+      "start": 2.66,
+      "end": 3.22
+    },
+    {
+      "word": "over",
+      "start": 3.22,
+      "end": 3.74
+    },
+    {
+      "word": "an",
+      "start": 3.74,
+      "end": 3.86
+    },
+    {
+      "word": "entire",
+      "start": 3.86,
+      "end": 4.1
+    },
+    {
+      "word": "month.",
+      "start": 4.1,
+      "end": 4.5
+    },
+    {
+      "word": "Sending",
+      "start": 4.94,
+      "end": 5.54
+    },
+    {
+      "word": "every",
+      "start": 5.54,
+      "end": 5.82
+    },
+    {
+      "word": "single",
+      "start": 5.82,
+      "end": 6.24
+    },
+    {
+      "word": "lint",
+      "start": 6.24,
+      "end": 6.48
+    },
+    {
+      "word": "fix,",
+      "start": 6.48,
+      "end": 6.7
+    },
+    {
+      "word": "boilerplate",
+      "start": 6.96,
+      "end": 7.44
+    },
+    {
+      "word": "component,",
+      "start": 7.44,
+      "end": 7.82
+    },
+    {
+      "word": "and",
+      "start": 8.08,
+      "end": 8.26
+    },
+    {
+      "word": "test",
+      "start": 8.26,
+      "end": 8.46
+    },
+    {
+      "word": "stub",
+      "start": 8.46,
+      "end": 8.72
+    },
+    {
+      "word": "to",
+      "start": 8.72,
+      "end": 8.9
+    },
+    {
+      "word": "your",
+      "start": 8.9,
+      "end": 9.0
+    },
+    {
+      "word": "most",
+      "start": 9.0,
+      "end": 9.14
+    },
+    {
+      "word": "expensive",
+      "start": 9.14,
+      "end": 9.6
+    },
+    {
+      "word": "frontier",
+      "start": 9.6,
+      "end": 9.96
+    },
+    {
+      "word": "model",
+      "start": 9.96,
+      "end": 10.3
+    },
+    {
+      "word": "drains",
+      "start": 10.3,
+      "end": 10.88
+    },
+    {
+      "word": "a",
+      "start": 10.88,
+      "end": 11.08
+    },
+    {
+      "word": "budget",
+      "start": 11.08,
+      "end": 11.26
+    },
+    {
+      "word": "fast.",
+      "start": 11.26,
+      "end": 11.56
+    },
+    {
+      "word": "Instead,",
+      "start": 11.96,
+      "end": 12.5
+    },
+    {
+      "word": "route",
+      "start": 12.78,
+      "end": 13.14
+    },
+    {
+      "word": "tasks",
+      "start": 13.14,
+      "end": 13.46
+    },
+    {
+      "word": "by",
+      "start": 13.46,
+      "end": 13.8
+    },
+    {
+      "word": "cognitive",
+      "start": 13.8,
+      "end": 14.18
+    },
+    {
+      "word": "difficulty.",
+      "start": 14.18,
+      "end": 14.6
+    },
+    {
+      "word": "Reserve",
+      "start": 15.06,
+      "end": 15.58
+    },
+    {
+      "word": "heavy",
+      "start": 15.58,
+      "end": 15.86
+    },
+    {
+      "word": "reasoning",
+      "start": 15.86,
+      "end": 16.22
+    },
+    {
+      "word": "models",
+      "start": 16.22,
+      "end": 16.52
+    },
+    {
+      "word": "for",
+      "start": 16.52,
+      "end": 16.76
+    },
+    {
+      "word": "architecture",
+      "start": 16.76,
+      "end": 17.04
+    },
+    {
+      "word": "plans,",
+      "start": 17.04,
+      "end": 17.5
+    },
+    {
+      "word": "gnarly",
+      "start": 17.8,
+      "end": 18.14
+    },
+    {
+      "word": "debugging,",
+      "start": 18.14,
+      "end": 18.44
+    },
+    {
+      "word": "and",
+      "start": 18.66,
+      "end": 18.84
+    },
+    {
+      "word": "final",
+      "start": 18.84,
+      "end": 19.1
+    },
+    {
+      "word": "code",
+      "start": 19.1,
+      "end": 19.3
+    },
+    {
+      "word": "review.",
+      "start": 19.3,
+      "end": 19.58
+    },
+    {
+      "word": "Hand",
+      "start": 19.94,
+      "end": 20.38
+    },
+    {
+      "word": "well",
+      "start": 20.38,
+      "end": 20.62
+    },
+    {
+      "word": "-specified",
+      "start": 20.62,
+      "end": 21.12
+    },
+    {
+      "word": "implementation",
+      "start": 21.12,
+      "end": 21.42
+    },
+    {
+      "word": "tasks",
+      "start": 21.42,
+      "end": 22.04
+    },
+    {
+      "word": "and",
+      "start": 22.04,
+      "end": 22.36
+    },
+    {
+      "word": "repetitive",
+      "start": 22.36,
+      "end": 22.68
+    },
+    {
+      "word": "test",
+      "start": 22.68,
+      "end": 22.96
+    },
+    {
+      "word": "generation",
+      "start": 22.96,
+      "end": 23.26
+    },
+    {
+      "word": "to",
+      "start": 23.26,
+      "end": 23.76
+    },
+    {
+      "word": "faster,",
+      "start": 23.76,
+      "end": 24.16
+    },
+    {
+      "word": "cheaper",
+      "start": 24.28,
+      "end": 24.5
+    },
+    {
+      "word": "models.",
+      "start": 24.5,
+      "end": 24.86
+    },
+    {
+      "word": "Good",
+      "start": 25.16,
+      "end": 25.66
+    },
+    {
+      "word": "routing",
+      "start": 25.66,
+      "end": 25.92
+    },
+    {
+      "word": "easily",
+      "start": 25.92,
+      "end": 26.24
+    },
+    {
+      "word": "cuts",
+      "start": 26.24,
+      "end": 26.64
+    },
+    {
+      "word": "your",
+      "start": 26.64,
+      "end": 26.82
+    },
+    {
+      "word": "monthly",
+      "start": 26.82,
+      "end": 27.04
+    },
+    {
+      "word": "token",
+      "start": 27.04,
+      "end": 27.26
+    },
+    {
+      "word": "spend",
+      "start": 27.26,
+      "end": 27.54
+    },
+    {
+      "word": "in",
+      "start": 27.54,
+      "end": 27.72
+    },
+    {
+      "word": "half",
+      "start": 27.72,
+      "end": 27.92
+    },
+    {
+      "word": "without",
+      "start": 27.92,
+      "end": 28.2
+    },
+    {
+      "word": "sacrificing",
+      "start": 28.2,
+      "end": 28.68
+    },
+    {
+      "word": "merge",
+      "start": 28.68,
+      "end": 29.06
+    },
+    {
+      "word": "quality.",
+      "start": 29.06,
+      "end": 29.32
+    }
+  ]
+}

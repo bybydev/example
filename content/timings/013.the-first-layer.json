@@ -1,0 +1,945 @@
+{
+  "audio": "013.the-first-layer.mp3",
+  "paragraph": 13,
+  "text": "The first layer of defense is completely deterministic and costs zero tokens to run. Every time an agent finishes an edit, your harness runs static type checking, linting, formatting, unit tests, and a full production build. These checks are fast, objective, and impossible to sweet talk. When a check fails, the harness captures the exact compiler output and feeds it right back into the worker loop. Most routine syntax bugs and broken imports vanish in seconds without a human ever opening the pull request.",
+  "transcript": "The first layer of defense is completely deterministic and costs zero tokens to run. Every time an agent finishes an edit, your harness runs static type checking, linting, formatting, unit tests, and a full production build. These checks are fast, objective, and impossible to sweet talk. When a check fails, the harness captures the exact compiler output and feeds it right back into the worker loop. Most routine syntax bugs and broken imports vanish in seconds without a human ever opening the pull request.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 25.52,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 0.24,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "layer",
+      "start": 0.42,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.68,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "defense",
+      "start": 0.84,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 1.08,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "completely",
+      "start": 1.4,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 1.72,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.52,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "costs",
+      "start": 2.72,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 2.96,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 3.24,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.6,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "run.",
+      "start": 3.86,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 4.36,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 4.84,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 5.02,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 5.18,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "finishes",
+      "start": 5.38,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 5.7,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "edit,",
+      "start": 5.96,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.28,
+      "end": 6.4,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 6.4,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 6.68,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "static",
+      "start": 6.9,
+      "end": 7.26,
+      "match": "exact"
+    },
+    {
+      "word": "type",
+      "start": 7.26,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "checking,",
+      "start": 7.5,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "linting,",
+      "start": 8.02,
+      "end": 8.68,
+      "match": "exact"
+    },
+    {
+      "word": "formatting,",
+      "start": 8.7,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "unit",
+      "start": 9.4,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "tests,",
+      "start": 9.64,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.18,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.42,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 10.5,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 10.66,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "build.",
+      "start": 11.0,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "These",
+      "start": 11.74,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 12.22,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 12.44,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "fast,",
+      "start": 12.58,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "objective,",
+      "start": 13.06,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.62,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "impossible",
+      "start": 13.72,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.96,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "sweet",
+      "start": 14.36,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "talk.",
+      "start": 14.56,
+      "end": 14.78,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 15.0,
+      "end": 15.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.48,
+      "end": 15.56,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 15.56,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "fails,",
+      "start": 15.72,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.24,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 16.3,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "captures",
+      "start": 16.54,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.0,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 17.16,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "compiler",
+      "start": 17.38,
+      "end": 17.8,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 17.8,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.14,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "feeds",
+      "start": 18.46,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 18.66,
+      "end": 18.8,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 18.8,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 18.98,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 19.14,
+      "end": 19.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.36,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "worker",
+      "start": 19.48,
+      "end": 19.64,
+      "match": "exact"
+    },
+    {
+      "word": "loop.",
+      "start": 19.64,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "Most",
+      "start": 20.18,
+      "end": 20.66,
+      "match": "exact"
+    },
+    {
+      "word": "routine",
+      "start": 20.66,
+      "end": 20.96,
+      "match": "exact"
+    },
+    {
+      "word": "syntax",
+      "start": 20.96,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "bugs",
+      "start": 21.26,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.66,
+      "end": 21.9,
+      "match": "exact"
+    },
+    {
+      "word": "broken",
+      "start": 21.9,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "imports",
+      "start": 22.12,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "vanish",
+      "start": 22.5,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 22.86,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "seconds",
+      "start": 23.1,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 23.4,
+      "end": 23.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.68,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 23.8,
+      "end": 24.0,
+      "match": "exact"
+    },
+    {
+      "word": "ever",
+      "start": 24.0,
+      "end": 24.26,
+      "match": "exact"
+    },
+    {
+      "word": "opening",
+      "start": 24.26,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.62,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 24.76,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "request.",
+      "start": 24.86,
+      "end": 25.12,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "first",
+      "start": 0.24,
+      "end": 0.42
+    },
+    {
+      "word": "layer",
+      "start": 0.42,
+      "end": 0.68
+    },
+    {
+      "word": "of",
+      "start": 0.68,
+      "end": 0.84
+    },
+    {
+      "word": "defense",
+      "start": 0.84,
+      "end": 1.08
+    },
+    {
+      "word": "is",
+      "start": 1.08,
+      "end": 1.4
+    },
+    {
+      "word": "completely",
+      "start": 1.4,
+      "end": 1.72
+    },
+    {
+      "word": "deterministic",
+      "start": 1.72,
+      "end": 2.52
+    },
+    {
+      "word": "and",
+      "start": 2.52,
+      "end": 2.72
+    },
+    {
+      "word": "costs",
+      "start": 2.72,
+      "end": 2.96
+    },
+    {
+      "word": "zero",
+      "start": 2.96,
+      "end": 3.24
+    },
+    {
+      "word": "tokens",
+      "start": 3.24,
+      "end": 3.6
+    },
+    {
+      "word": "to",
+      "start": 3.6,
+      "end": 3.86
+    },
+    {
+      "word": "run.",
+      "start": 3.86,
+      "end": 4.06
+    },
+    {
+      "word": "Every",
+      "start": 4.36,
+      "end": 4.84
+    },
+    {
+      "word": "time",
+      "start": 4.84,
+      "end": 5.02
+    },
+    {
+      "word": "an",
+      "start": 5.02,
+      "end": 5.18
+    },
+    {
+      "word": "agent",
+      "start": 5.18,
+      "end": 5.38
+    },
+    {
+      "word": "finishes",
+      "start": 5.38,
+      "end": 5.7
+    },
+    {
+      "word": "an",
+      "start": 5.7,
+      "end": 5.96
+    },
+    {
+      "word": "edit,",
+      "start": 5.96,
+      "end": 6.16
+    },
+    {
+      "word": "your",
+      "start": 6.28,
+      "end": 6.4
+    },
+    {
+      "word": "harness",
+      "start": 6.4,
+      "end": 6.68
+    },
+    {
+      "word": "runs",
+      "start": 6.68,
+      "end": 6.9
+    },
+    {
+      "word": "static",
+      "start": 6.9,
+      "end": 7.26
+    },
+    {
+      "word": "type",
+      "start": 7.26,
+      "end": 7.5
+    },
+    {
+      "word": "checking,",
+      "start": 7.5,
+      "end": 7.8
+    },
+    {
+      "word": "linting,",
+      "start": 8.02,
+      "end": 8.68
+    },
+    {
+      "word": "formatting,",
+      "start": 8.7,
+      "end": 9.1
+    },
+    {
+      "word": "unit",
+      "start": 9.4,
+      "end": 9.64
+    },
+    {
+      "word": "tests,",
+      "start": 9.64,
+      "end": 9.98
+    },
+    {
+      "word": "and",
+      "start": 10.18,
+      "end": 10.42
+    },
+    {
+      "word": "a",
+      "start": 10.42,
+      "end": 10.5
+    },
+    {
+      "word": "full",
+      "start": 10.5,
+      "end": 10.66
+    },
+    {
+      "word": "production",
+      "start": 10.66,
+      "end": 11.0
+    },
+    {
+      "word": "build.",
+      "start": 11.0,
+      "end": 11.32
+    },
+    {
+      "word": "These",
+      "start": 11.74,
+      "end": 12.22
+    },
+    {
+      "word": "checks",
+      "start": 12.22,
+      "end": 12.44
+    },
+    {
+      "word": "are",
+      "start": 12.44,
+      "end": 12.58
+    },
+    {
+      "word": "fast,",
+      "start": 12.58,
+      "end": 12.96
+    },
+    {
+      "word": "objective,",
+      "start": 13.06,
+      "end": 13.34
+    },
+    {
+      "word": "and",
+      "start": 13.62,
+      "end": 13.72
+    },
+    {
+      "word": "impossible",
+      "start": 13.72,
+      "end": 13.96
+    },
+    {
+      "word": "to",
+      "start": 13.96,
+      "end": 14.36
+    },
+    {
+      "word": "sweet",
+      "start": 14.36,
+      "end": 14.56
+    },
+    {
+      "word": "talk.",
+      "start": 14.56,
+      "end": 14.78
+    },
+    {
+      "word": "When",
+      "start": 15.0,
+      "end": 15.48
+    },
+    {
+      "word": "a",
+      "start": 15.48,
+      "end": 15.56
+    },
+    {
+      "word": "check",
+      "start": 15.56,
+      "end": 15.72
+    },
+    {
+      "word": "fails,",
+      "start": 15.72,
+      "end": 16.06
+    },
+    {
+      "word": "the",
+      "start": 16.24,
+      "end": 16.3
+    },
+    {
+      "word": "harness",
+      "start": 16.3,
+      "end": 16.54
+    },
+    {
+      "word": "captures",
+      "start": 16.54,
+      "end": 17.0
+    },
+    {
+      "word": "the",
+      "start": 17.0,
+      "end": 17.16
+    },
+    {
+      "word": "exact",
+      "start": 17.16,
+      "end": 17.38
+    },
+    {
+      "word": "compiler",
+      "start": 17.38,
+      "end": 17.8
+    },
+    {
+      "word": "output",
+      "start": 17.8,
+      "end": 18.14
+    },
+    {
+      "word": "and",
+      "start": 18.14,
+      "end": 18.46
+    },
+    {
+      "word": "feeds",
+      "start": 18.46,
+      "end": 18.66
+    },
+    {
+      "word": "it",
+      "start": 18.66,
+      "end": 18.8
+    },
+    {
+      "word": "right",
+      "start": 18.8,
+      "end": 18.98
+    },
+    {
+      "word": "back",
+      "start": 18.98,
+      "end": 19.14
+    },
+    {
+      "word": "into",
+      "start": 19.14,
+      "end": 19.36
+    },
+    {
+      "word": "the",
+      "start": 19.36,
+      "end": 19.48
+    },
+    {
+      "word": "worker",
+      "start": 19.48,
+      "end": 19.64
+    },
+    {
+      "word": "loop.",
+      "start": 19.64,
+      "end": 19.88
+    },
+    {
+      "word": "Most",
+      "start": 20.18,
+      "end": 20.66
+    },
+    {
+      "word": "routine",
+      "start": 20.66,
+      "end": 20.96
+    },
+    {
+      "word": "syntax",
+      "start": 20.96,
+      "end": 21.26
+    },
+    {
+      "word": "bugs",
+      "start": 21.26,
+      "end": 21.66
+    },
+    {
+      "word": "and",
+      "start": 21.66,
+      "end": 21.9
+    },
+    {
+      "word": "broken",
+      "start": 21.9,
+      "end": 22.12
+    },
+    {
+      "word": "imports",
+      "start": 22.12,
+      "end": 22.5
+    },
+    {
+      "word": "vanish",
+      "start": 22.5,
+      "end": 22.86
+    },
+    {
+      "word": "in",
+      "start": 22.86,
+      "end": 23.1
+    },
+    {
+      "word": "seconds",
+      "start": 23.1,
+      "end": 23.4
+    },
+    {
+      "word": "without",
+      "start": 23.4,
+      "end": 23.68
+    },
+    {
+      "word": "a",
+      "start": 23.68,
+      "end": 23.8
+    },
+    {
+      "word": "human",
+      "start": 23.8,
+      "end": 24.0
+    },
+    {
+      "word": "ever",
+      "start": 24.0,
+      "end": 24.26
+    },
+    {
+      "word": "opening",
+      "start": 24.26,
+      "end": 24.62
+    },
+    {
+      "word": "the",
+      "start": 24.62,
+      "end": 24.76
+    },
+    {
+      "word": "pull",
+      "start": 24.76,
+      "end": 24.86
+    },
+    {
+      "word": "request.",
+      "start": 24.86,
+      "end": 25.12
+    }
+  ]
+}
