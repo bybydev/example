@@ -1,0 +1,13 @@
+schemaVersion: 1
+template:
+  name: remotion-youtube-template
+  repository: https://github.com/hoangbkit/remotion-youtube-template.git
+  source: /Users/hoangbkit/Developer/remotion/remotion-youtube-template
+  ref: master
+  version: 0.3.0
+project:
+  slug: a2a-explained
+  title: 'A2A Explained: How Independent AI Agents Collaborate'
+  fps: 30
+  width: 1920
+  height: 1080

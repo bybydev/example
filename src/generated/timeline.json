@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "slug": "a2a-explained",
+  "title": "A2A Explained: How Independent AI Agents Collaborate",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 725,
+  "totalSeconds": 24.167,
+  "chapters": [
+    {
+      "id": "01-hook",
+      "compositionId": "Chapter01Hook",
+      "title": "Hook",
+      "startFrame": 0,
+      "durationInFrames": 207,
+      "startSeconds": 0.0,
+      "durationSeconds": 6.9,
+      "paragraphs": [
+        1
+      ]
+    },
+    {
+      "id": "02-main-point",
+      "compositionId": "Chapter02MainPoint",
+      "title": "Main Point",
+      "startFrame": 207,
+      "durationInFrames": 296,
+      "startSeconds": 6.9,
+      "durationSeconds": 9.867,
+      "paragraphs": [
+        2
+      ]
+    },
+    {
+      "id": "03-outro",
+      "compositionId": "Chapter03Outro",
+      "title": "Outro",
+      "startFrame": 503,
+      "durationInFrames": 222,
+      "startSeconds": 16.767,
+      "durationSeconds": 7.4,
+      "paragraphs": [
+        3
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "paragraph": 1,
+      "chapterId": "01-hook",
+      "startFrame": 0,
+      "durationInFrames": 159,
+      "leadFrames": 9,
+      "voiceFrames": 138,
+      "audioFile": "voiceover/001.welcome-to-this.mp3",
+      "timingSource": "whisper",
+      "text": "Welcome to this video. Replace this hook paragraph with your real opening narration.",
+      "words": [
+        {
+          "w": "Welcome",
+          "s": 9,
+          "e": 20
+        },
+        {
+          "w": "to",
+          "s": 20,
+          "e": 25
+        },
+        {
+          "w": "this",
+          "s": 25,
+          "e": 28
+        },
+        {
+          "w": "video.",
+          "s": 28,
+          "e": 35
+        },
+        {
+          "w": "Replace",
+          "s": 53,
+          "e": 67
+        },
+        {
+          "w": "this",
+          "s": 67,
+          "e": 71
+        },
+        {
+          "w": "hook",
+          "s": 71,
+          "e": 76
+        },
+        {
+          "w": "paragraph",
+          "s": 76,
+          "e": 86
+        },
+        {
+          "w": "with",
+          "s": 86,
+          "e": 98
+        },
+        {
+          "w": "your",
+          "s": 98,
+          "e": 103
+        },
+        {
+          "w": "real",
+          "s": 103,
+          "e": 110
+        },
+        {
+          "w": "opening",
+          "s": 110,
+          "e": 120
+        },
+        {
+          "w": "narration.",
+          "s": 120,
+          "e": 130
+        }
+      ]
+    },
+    {
+      "paragraph": 2,
+      "chapterId": "02-main-point",
+      "startFrame": 207,
+      "durationInFrames": 278,
+      "leadFrames": 9,
+      "voiceFrames": 257,
+      "audioFile": "voiceover/002.here-is-the.mp3",
+      "timingSource": "whisper",
+      "text": "Here is the main point. Split your script into one paragraph per blank line so each paragraph maps to one voiceover clip and one Whisper timing sidecar.",
+      "words": [
+        {
+          "w": "Here",
+          "s": 9,
+          "e": 19
+        },
+        {
+          "w": "is",
+          "s": 19,
+          "e": 23
+        },
+        {
+          "w": "the",
+          "s": 23,
+          "e": 26
+        },
+        {
+          "w": "main",
+          "s": 26,
+          "e": 31
+        },
+        {
+          "w": "point.",
+          "s": 31,
+          "e": 38
+        },
+        {
+          "w": "Split",
+          "s": 46,
+          "e": 60
+        },
+        {
+          "w": "your",
+          "s": 60,
+          "e": 66
+        },
+        {
+          "w": "script",
+          "s": 66,
+          "e": 76
+        },
+        {
+          "w": "into",
+          "s": 76,
+          "e": 82
+        },
+        {
+          "w": "one",
+          "s": 82,
+          "e": 89
+        },
+        {
+          "w": "paragraph",
+          "s": 89,
+          "e": 103
+        },
+        {
+          "w": "per",
+          "s": 103,
+          "e": 112
+        },
+        {
+          "w": "blank",
+          "s": 112,
+          "e": 119
+        },
+        {
+          "w": "line",
+          "s": 119,
+          "e": 128
+        },
+        {
+          "w": "so",
+          "s": 132,
+          "e": 137
+        },
+        {
+          "w": "each",
+          "s": 137,
+          "e": 143
+        },
+        {
+          "w": "paragraph",
+          "s": 143,
+          "e": 156
+        },
+        {
+          "w": "maps",
+          "s": 156,
+          "e": 167
+        },
+        {
+          "w": "to",
+          "s": 167,
+          "e": 175
+        },
+        {
+          "w": "one",
+          "s": 175,
+          "e": 182
+        },
+        {
+          "w": "voiceover",
+          "s": 182,
+          "e": 196
+        },
+        {
+          "w": "clip",
+          "s": 196,
+          "e": 203
+        },
+        {
+          "w": "and",
+          "s": 203,
+          "e": 216
+        },
+        {
+          "w": "one",
+          "s": 216,
+          "e": 223
+        },
+        {
+          "w": "Whisper",
+          "s": 223,
+          "e": 232
+        },
+        {
+          "w": "timing",
+          "s": 232,
+          "e": 242
+        },
+        {
+          "w": "sidecar.",
+          "s": 242,
+          "e": 257
+        }
+      ]
+    },
+    {
+      "paragraph": 3,
+      "chapterId": "03-outro",
+      "startFrame": 503,
+      "durationInFrames": 222,
+      "leadFrames": 9,
+      "voiceFrames": 201,
+      "audioFile": "voiceover/003.if-this-helped.mp3",
+      "timingSource": "whisper",
+      "text": "If this helped, hit like, subscribe to Spokio Studio, and drop a comment below. Thanks for watching, and see you in the next one.",
+      "words": [
+        {
+          "w": "If",
+          "s": 9,
+          "e": 17
+        },
+        {
+          "w": "this",
+          "s": 17,
+          "e": 22
+        },
+        {
+          "w": "helped,",
+          "s": 22,
+          "e": 31
+        },
+        {
+          "w": "hit",
+          "s": 35,
+          "e": 49
+        },
+        {
+          "w": "like,",
+          "s": 49,
+          "e": 56
+        },
+        {
+          "w": "subscribe",
+          "s": 61,
+          "e": 72
+        },
+        {
+          "w": "to",
+          "s": 72,
+          "e": 79
+        },
+        {
+          "w": "Spokio",
+          "s": 79,
+          "e": 89
+        },
+        {
+          "w": "Studio,",
+          "s": 89,
+          "e": 94
+        },
+        {
+          "w": "and",
+          "s": 103,
+          "e": 112
+        },
+        {
+          "w": "drop",
+          "s": 112,
+          "e": 117
+        },
+        {
+          "w": "a",
+          "s": 117,
+          "e": 120
+        },
+        {
+          "w": "comment",
+          "s": 120,
+          "e": 126
+        },
+        {
+          "w": "below.",
+          "s": 126,
+          "e": 133
+        },
+        {
+          "w": "Thanks",
+          "s": 145,
+          "e": 155
+        },
+        {
+          "w": "for",
+          "s": 155,
+          "e": 158
+        },
+        {
+          "w": "watching,",
+          "s": 158,
+          "e": 167
+        },
+        {
+          "w": "and",
+          "s": 171,
+          "e": 180
+        },
+        {
+          "w": "see",
+          "s": 180,
+          "e": 183
+        },
+        {
+          "w": "you",
+          "s": 183,
+          "e": 187
+        },
+        {
+          "w": "in",
+          "s": 187,
+          "e": 190
+        },
+        {
+          "w": "the",
+          "s": 190,
+          "e": 192
+        },
+        {
+          "w": "next",
+          "s": 191,
+          "e": 195
+        },
+        {
+          "w": "one.",
+          "s": 195,
+          "e": 200
+        }
+      ]
+    }
+  ],
+  "brandSting": {
+    "afterChapterId": "01-hook",
+    "beforeChapterId": "02-main-point",
+    "startFrame": 159,
+    "durationInFrames": 60,
+    "exitOverlapFrames": 12,
+    "startSeconds": 5.3,
+    "durationSeconds": 2.0,
+    "sound": "bass",
+    "volume": 0.32
+  }
+}
