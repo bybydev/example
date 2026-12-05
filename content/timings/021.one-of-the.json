@@ -1,0 +1,805 @@
+{
+  "audio": "021.one-of-the.mp3",
+  "paragraph": 21,
+  "text": "One of the smartest architectural choices in this specification is opacity. Remote agents behave like sealed black boxes. A caller cannot see the specialist system prompt, inspect its private scratchpad, or touch its internal database credentials. Collaboration happens exclusively through declared skills, structured messages, and returned artifacts. That strict separation lets two competing enterprises or regulated internal departments cooperate safely without leaking proprietary workflows or raw secrets across the wire.",
+  "transcript": "One of the smartest architectural choices in this specification is opacity. Remote agents behave like sealed black boxes. A caller cannot see the specialist's system prompt, inspect its private scratch pad, or touch its internal database credentials. Collaboration happens exclusively through declared skills, structured messages, and returned artifacts. That strict separation lets two competing enterprises or regulated internal departments cooperate safely without leaking proprietary workflows or raw secrets across the wire.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 29.32,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 23,
+      "word": "specialist",
+      "match": "approx",
+      "heard": "specialist's",
+      "start": 8.46
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "One",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.32,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.42,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "smartest",
+      "start": 0.5,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 0.9,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "choices",
+      "start": 1.32,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 1.92,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 2.24,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 2.44,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 2.86,
+      "end": 3.44,
+      "match": "exact"
+    },
+    {
+      "word": "opacity.",
+      "start": 3.44,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "Remote",
+      "start": 4.08,
+      "end": 4.62,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 4.62,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "behave",
+      "start": 4.98,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 5.36,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "sealed",
+      "start": 5.64,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "black",
+      "start": 5.98,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "boxes.",
+      "start": 6.24,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 6.94,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "caller",
+      "start": 7.32,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 7.62,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 7.88,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.22,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "specialist",
+      "start": 8.46,
+      "end": 9.02,
+      "match": "approx",
+      "heard": "specialist's"
+    },
+    {
+      "word": "system",
+      "start": 9.02,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "prompt,",
+      "start": 9.28,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 9.82,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 10.2,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 10.48,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "scratchpad,",
+      "start": 10.76,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 11.56,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "touch",
+      "start": 11.82,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 12.04,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 12.22,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 12.54,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "credentials.",
+      "start": 12.88,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "Collaboration",
+      "start": 14.12,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "happens",
+      "start": 14.8,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "exclusively",
+      "start": 15.04,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 15.64,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "declared",
+      "start": 16.06,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "skills,",
+      "start": 16.34,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "structured",
+      "start": 16.98,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "messages,",
+      "start": 17.34,
+      "end": 17.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.06,
+      "end": 18.28,
+      "match": "exact"
+    },
+    {
+      "word": "returned",
+      "start": 18.28,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "artifacts.",
+      "start": 18.5,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 19.46,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 20.14,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "separation",
+      "start": 20.42,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "lets",
+      "start": 20.9,
+      "end": 21.4,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 21.4,
+      "end": 21.62,
+      "match": "exact"
+    },
+    {
+      "word": "competing",
+      "start": 21.62,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "enterprises",
+      "start": 22.06,
+      "end": 22.56,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 22.56,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "regulated",
+      "start": 23.0,
+      "end": 23.38,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 23.38,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "departments",
+      "start": 23.8,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "cooperate",
+      "start": 24.34,
+      "end": 24.76,
+      "match": "exact"
+    },
+    {
+      "word": "safely",
+      "start": 24.76,
+      "end": 25.34,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 25.34,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "leaking",
+      "start": 25.82,
+      "end": 26.1,
+      "match": "exact"
+    },
+    {
+      "word": "proprietary",
+      "start": 26.1,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "workflows",
+      "start": 26.46,
+      "end": 27.08,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 27.08,
+      "end": 27.54,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 27.54,
+      "end": 27.74,
+      "match": "exact"
+    },
+    {
+      "word": "secrets",
+      "start": 27.74,
+      "end": 28.08,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 28.08,
+      "end": 28.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 28.38,
+      "end": 28.66,
+      "match": "exact"
+    },
+    {
+      "word": "wire.",
+      "start": 28.66,
+      "end": 28.82,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "One",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "of",
+      "start": 0.32,
+      "end": 0.42
+    },
+    {
+      "word": "the",
+      "start": 0.42,
+      "end": 0.5
+    },
+    {
+      "word": "smartest",
+      "start": 0.5,
+      "end": 0.9
+    },
+    {
+      "word": "architectural",
+      "start": 0.9,
+      "end": 1.32
+    },
+    {
+      "word": "choices",
+      "start": 1.32,
+      "end": 1.92
+    },
+    {
+      "word": "in",
+      "start": 1.92,
+      "end": 2.24
+    },
+    {
+      "word": "this",
+      "start": 2.24,
+      "end": 2.44
+    },
+    {
+      "word": "specification",
+      "start": 2.44,
+      "end": 2.86
+    },
+    {
+      "word": "is",
+      "start": 2.86,
+      "end": 3.44
+    },
+    {
+      "word": "opacity.",
+      "start": 3.44,
+      "end": 3.74
+    },
+    {
+      "word": "Remote",
+      "start": 4.08,
+      "end": 4.62
+    },
+    {
+      "word": "agents",
+      "start": 4.62,
+      "end": 4.98
+    },
+    {
+      "word": "behave",
+      "start": 4.98,
+      "end": 5.36
+    },
+    {
+      "word": "like",
+      "start": 5.36,
+      "end": 5.64
+    },
+    {
+      "word": "sealed",
+      "start": 5.64,
+      "end": 5.98
+    },
+    {
+      "word": "black",
+      "start": 5.98,
+      "end": 6.24
+    },
+    {
+      "word": "boxes.",
+      "start": 6.24,
+      "end": 6.7
+    },
+    {
+      "word": "A",
+      "start": 6.94,
+      "end": 7.32
+    },
+    {
+      "word": "caller",
+      "start": 7.32,
+      "end": 7.62
+    },
+    {
+      "word": "cannot",
+      "start": 7.62,
+      "end": 7.88
+    },
+    {
+      "word": "see",
+      "start": 7.88,
+      "end": 8.22
+    },
+    {
+      "word": "the",
+      "start": 8.22,
+      "end": 8.46
+    },
+    {
+      "word": "specialist's",
+      "start": 8.46,
+      "end": 9.02
+    },
+    {
+      "word": "system",
+      "start": 9.02,
+      "end": 9.28
+    },
+    {
+      "word": "prompt,",
+      "start": 9.28,
+      "end": 9.66
+    },
+    {
+      "word": "inspect",
+      "start": 9.82,
+      "end": 10.2
+    },
+    {
+      "word": "its",
+      "start": 10.2,
+      "end": 10.48
+    },
+    {
+      "word": "private",
+      "start": 10.48,
+      "end": 10.76
+    },
+    {
+      "word": "scratch",
+      "start": 10.76,
+      "end": 11.06
+    },
+    {
+      "word": "pad,",
+      "start": 11.06,
+      "end": 11.38
+    },
+    {
+      "word": "or",
+      "start": 11.56,
+      "end": 11.82
+    },
+    {
+      "word": "touch",
+      "start": 11.82,
+      "end": 12.04
+    },
+    {
+      "word": "its",
+      "start": 12.04,
+      "end": 12.22
+    },
+    {
+      "word": "internal",
+      "start": 12.22,
+      "end": 12.54
+    },
+    {
+      "word": "database",
+      "start": 12.54,
+      "end": 12.88
+    },
+    {
+      "word": "credentials.",
+      "start": 12.88,
+      "end": 13.22
+    },
+    {
+      "word": "Collaboration",
+      "start": 14.12,
+      "end": 14.8
+    },
+    {
+      "word": "happens",
+      "start": 14.8,
+      "end": 15.04
+    },
+    {
+      "word": "exclusively",
+      "start": 15.04,
+      "end": 15.64
+    },
+    {
+      "word": "through",
+      "start": 15.64,
+      "end": 16.06
+    },
+    {
+      "word": "declared",
+      "start": 16.06,
+      "end": 16.34
+    },
+    {
+      "word": "skills,",
+      "start": 16.34,
+      "end": 16.68
+    },
+    {
+      "word": "structured",
+      "start": 16.98,
+      "end": 17.34
+    },
+    {
+      "word": "messages,",
+      "start": 17.34,
+      "end": 17.8
+    },
+    {
+      "word": "and",
+      "start": 18.06,
+      "end": 18.28
+    },
+    {
+      "word": "returned",
+      "start": 18.28,
+      "end": 18.5
+    },
+    {
+      "word": "artifacts.",
+      "start": 18.5,
+      "end": 18.96
+    },
+    {
+      "word": "That",
+      "start": 19.46,
+      "end": 20.14
+    },
+    {
+      "word": "strict",
+      "start": 20.14,
+      "end": 20.42
+    },
+    {
+      "word": "separation",
+      "start": 20.42,
+      "end": 20.9
+    },
+    {
+      "word": "lets",
+      "start": 20.9,
+      "end": 21.4
+    },
+    {
+      "word": "two",
+      "start": 21.4,
+      "end": 21.62
+    },
+    {
+      "word": "competing",
+      "start": 21.62,
+      "end": 22.06
+    },
+    {
+      "word": "enterprises",
+      "start": 22.06,
+      "end": 22.56
+    },
+    {
+      "word": "or",
+      "start": 22.56,
+      "end": 23.0
+    },
+    {
+      "word": "regulated",
+      "start": 23.0,
+      "end": 23.38
+    },
+    {
+      "word": "internal",
+      "start": 23.38,
+      "end": 23.8
+    },
+    {
+      "word": "departments",
+      "start": 23.8,
+      "end": 24.34
+    },
+    {
+      "word": "cooperate",
+      "start": 24.34,
+      "end": 24.76
+    },
+    {
+      "word": "safely",
+      "start": 24.76,
+      "end": 25.34
+    },
+    {
+      "word": "without",
+      "start": 25.34,
+      "end": 25.82
+    },
+    {
+      "word": "leaking",
+      "start": 25.82,
+      "end": 26.1
+    },
+    {
+      "word": "proprietary",
+      "start": 26.1,
+      "end": 26.46
+    },
+    {
+      "word": "workflows",
+      "start": 26.46,
+      "end": 27.08
+    },
+    {
+      "word": "or",
+      "start": 27.08,
+      "end": 27.54
+    },
+    {
+      "word": "raw",
+      "start": 27.54,
+      "end": 27.74
+    },
+    {
+      "word": "secrets",
+      "start": 27.74,
+      "end": 28.08
+    },
+    {
+      "word": "across",
+      "start": 28.08,
+      "end": 28.38
+    },
+    {
+      "word": "the",
+      "start": 28.38,
+      "end": 28.66
+    },
+    {
+      "word": "wire.",
+      "start": 28.66,
+      "end": 28.82
+    }
+  ]
+}

@@ -3,6 +3,9 @@ import type { ClipInfo } from "../lib/timeline";
 import { ShortFrame } from "./ShortFrame";
 import { resolveShortRange } from "./config";
 import type { SocialShortSpec } from "./config";
+import { McpVsA2aShort } from "./shorts/McpVsA2aShort";
+import { ProductionGotchasShort } from "./shorts/ProductionGotchasShort";
+import { TaskLifecycleShort } from "./shorts/TaskLifecycleShort";
 
 export type SocialShortProps = {
   spec: SocialShortSpec;
@@ -18,7 +21,11 @@ export type PortraitShortSceneProps = {
  * keyed by their `id` from `content/social-assets.json`.
  * Always keep `| undefined` in the map value type to avoid TS2774.
  */
-const SHORT_SCENES: Record<string, React.FC<PortraitShortSceneProps> | undefined> = {};
+const SHORT_SCENES: Record<string, React.FC<PortraitShortSceneProps> | undefined> = {
+  Short01McpVsA2a: McpVsA2aShort,
+  Short02TaskLifecycle: TaskLifecycleShort,
+  Short03ProductionGotchas: ProductionGotchasShort,
+};
 
 /**
  * Native 1080x1920 vertical Short renderer.

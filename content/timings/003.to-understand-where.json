@@ -1,0 +1,863 @@
+{
+  "audio": "003.to-understand-where.mp3",
+  "paragraph": 3,
+  "text": "To understand where this open protocol fits, separate vertical and horizontal connections. The Model Context Protocol works vertically. It gives a single agent a clean standard for calling deterministic functions, querying databases, and reading local files. By contrast, Agent to Agent works horizontally. It connects autonomous peers that each keep their own memory, reasoning loops, and private toolkits. Instead of micro managing every function call, you hand a peer a high level goal and let it work.",
+  "transcript": "To understand where this open protocol fits, separate vertical and horizontal connections. The model context protocol works vertically. It gives a single agent a clean standard for calling deterministic functions, querying databases, and reading local files. By contrast, agent-to-agent works horizontally. It connects autonomous peers that each keep their own memory, reasoning loops, and private toolkits. Instead of micromanaging every function call, you hand a peer a high-level goal and let it work.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.92,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "understand",
+      "start": 0.28,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 0.64,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 1.02,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 1.22,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "protocol",
+      "start": 1.48,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "fits,",
+      "start": 1.78,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 2.46,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "vertical",
+      "start": 2.96,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.38,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "horizontal",
+      "start": 3.66,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "connections.",
+      "start": 3.98,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 5.12,
+      "end": 5.68,
+      "match": "exact"
+    },
+    {
+      "word": "Model",
+      "start": 5.68,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "Context",
+      "start": 5.9,
+      "end": 6.2,
+      "match": "exact"
+    },
+    {
+      "word": "Protocol",
+      "start": 6.2,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "works",
+      "start": 6.56,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "vertically.",
+      "start": 7.06,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 7.74,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "gives",
+      "start": 8.22,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.4,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 8.52,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.76,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.12,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 9.34,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 9.54,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.96,
+      "end": 10.22,
+      "match": "exact"
+    },
+    {
+      "word": "calling",
+      "start": 10.22,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 10.42,
+      "end": 11.06,
+      "match": "exact"
+    },
+    {
+      "word": "functions,",
+      "start": 11.06,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "querying",
+      "start": 11.82,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "databases,",
+      "start": 12.32,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.12,
+      "end": 13.4,
+      "match": "exact"
+    },
+    {
+      "word": "reading",
+      "start": 13.4,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 13.64,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "files.",
+      "start": 13.86,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "By",
+      "start": 14.62,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "contrast,",
+      "start": 15.06,
+      "end": 15.48,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 15.82,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 16.04,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 16.24,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "works",
+      "start": 16.5,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "horizontally.",
+      "start": 16.66,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 17.62,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "connects",
+      "start": 18.18,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 18.42,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "peers",
+      "start": 18.84,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 19.2,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 19.5,
+      "end": 19.62,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 19.62,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 19.86,
+      "end": 20.0,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 20.0,
+      "end": 20.2,
+      "match": "exact"
+    },
+    {
+      "word": "memory,",
+      "start": 20.2,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 20.74,
+      "end": 21.18,
+      "match": "exact"
+    },
+    {
+      "word": "loops,",
+      "start": 21.18,
+      "end": 21.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.62,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 21.72,
+      "end": 21.94,
+      "match": "exact"
+    },
+    {
+      "word": "toolkits.",
+      "start": 21.94,
+      "end": 22.48,
+      "match": "exact"
+    },
+    {
+      "word": "Instead",
+      "start": 22.84,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 23.4,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "micro",
+      "start": 23.62,
+      "end": 23.874,
+      "match": "exact"
+    },
+    {
+      "word": "managing",
+      "start": 23.874,
+      "end": 24.28,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 24.28,
+      "end": 24.52,
+      "match": "exact"
+    },
+    {
+      "word": "function",
+      "start": 24.52,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "call,",
+      "start": 24.84,
+      "end": 25.12,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 25.32,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "hand",
+      "start": 25.6,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 25.78,
+      "end": 25.92,
+      "match": "exact"
+    },
+    {
+      "word": "peer",
+      "start": 25.92,
+      "end": 26.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 26.06,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 26.28,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "level",
+      "start": 26.46,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "goal",
+      "start": 26.64,
+      "end": 26.88,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.88,
+      "end": 27.1,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 27.1,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 27.2,
+      "end": 27.3,
+      "match": "exact"
+    },
+    {
+      "word": "work.",
+      "start": 27.3,
+      "end": 27.48,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "understand",
+      "start": 0.28,
+      "end": 0.64
+    },
+    {
+      "word": "where",
+      "start": 0.64,
+      "end": 1.02
+    },
+    {
+      "word": "this",
+      "start": 1.02,
+      "end": 1.22
+    },
+    {
+      "word": "open",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "word": "protocol",
+      "start": 1.48,
+      "end": 1.78
+    },
+    {
+      "word": "fits,",
+      "start": 1.78,
+      "end": 2.18
+    },
+    {
+      "word": "separate",
+      "start": 2.46,
+      "end": 2.96
+    },
+    {
+      "word": "vertical",
+      "start": 2.96,
+      "end": 3.38
+    },
+    {
+      "word": "and",
+      "start": 3.38,
+      "end": 3.66
+    },
+    {
+      "word": "horizontal",
+      "start": 3.66,
+      "end": 3.98
+    },
+    {
+      "word": "connections.",
+      "start": 3.98,
+      "end": 4.44
+    },
+    {
+      "word": "The",
+      "start": 5.12,
+      "end": 5.68
+    },
+    {
+      "word": "model",
+      "start": 5.68,
+      "end": 5.9
+    },
+    {
+      "word": "context",
+      "start": 5.9,
+      "end": 6.2
+    },
+    {
+      "word": "protocol",
+      "start": 6.2,
+      "end": 6.56
+    },
+    {
+      "word": "works",
+      "start": 6.56,
+      "end": 7.06
+    },
+    {
+      "word": "vertically.",
+      "start": 7.06,
+      "end": 7.5
+    },
+    {
+      "word": "It",
+      "start": 7.74,
+      "end": 8.22
+    },
+    {
+      "word": "gives",
+      "start": 8.22,
+      "end": 8.4
+    },
+    {
+      "word": "a",
+      "start": 8.4,
+      "end": 8.52
+    },
+    {
+      "word": "single",
+      "start": 8.52,
+      "end": 8.76
+    },
+    {
+      "word": "agent",
+      "start": 8.76,
+      "end": 9.12
+    },
+    {
+      "word": "a",
+      "start": 9.12,
+      "end": 9.34
+    },
+    {
+      "word": "clean",
+      "start": 9.34,
+      "end": 9.54
+    },
+    {
+      "word": "standard",
+      "start": 9.54,
+      "end": 9.96
+    },
+    {
+      "word": "for",
+      "start": 9.96,
+      "end": 10.22
+    },
+    {
+      "word": "calling",
+      "start": 10.22,
+      "end": 10.42
+    },
+    {
+      "word": "deterministic",
+      "start": 10.42,
+      "end": 11.06
+    },
+    {
+      "word": "functions,",
+      "start": 11.06,
+      "end": 11.4
+    },
+    {
+      "word": "querying",
+      "start": 11.82,
+      "end": 12.32
+    },
+    {
+      "word": "databases,",
+      "start": 12.32,
+      "end": 12.64
+    },
+    {
+      "word": "and",
+      "start": 13.12,
+      "end": 13.4
+    },
+    {
+      "word": "reading",
+      "start": 13.4,
+      "end": 13.64
+    },
+    {
+      "word": "local",
+      "start": 13.64,
+      "end": 13.86
+    },
+    {
+      "word": "files.",
+      "start": 13.86,
+      "end": 14.28
+    },
+    {
+      "word": "By",
+      "start": 14.62,
+      "end": 15.06
+    },
+    {
+      "word": "contrast,",
+      "start": 15.06,
+      "end": 15.48
+    },
+    {
+      "word": "agent",
+      "start": 15.82,
+      "end": 16.04
+    },
+    {
+      "word": "-to",
+      "start": 16.04,
+      "end": 16.24
+    },
+    {
+      "word": "-agent",
+      "start": 16.24,
+      "end": 16.5
+    },
+    {
+      "word": "works",
+      "start": 16.5,
+      "end": 16.66
+    },
+    {
+      "word": "horizontally.",
+      "start": 16.66,
+      "end": 17.16
+    },
+    {
+      "word": "It",
+      "start": 17.62,
+      "end": 18.18
+    },
+    {
+      "word": "connects",
+      "start": 18.18,
+      "end": 18.42
+    },
+    {
+      "word": "autonomous",
+      "start": 18.42,
+      "end": 18.84
+    },
+    {
+      "word": "peers",
+      "start": 18.84,
+      "end": 19.2
+    },
+    {
+      "word": "that",
+      "start": 19.2,
+      "end": 19.5
+    },
+    {
+      "word": "each",
+      "start": 19.5,
+      "end": 19.62
+    },
+    {
+      "word": "keep",
+      "start": 19.62,
+      "end": 19.86
+    },
+    {
+      "word": "their",
+      "start": 19.86,
+      "end": 20.0
+    },
+    {
+      "word": "own",
+      "start": 20.0,
+      "end": 20.2
+    },
+    {
+      "word": "memory,",
+      "start": 20.2,
+      "end": 20.52
+    },
+    {
+      "word": "reasoning",
+      "start": 20.74,
+      "end": 21.18
+    },
+    {
+      "word": "loops,",
+      "start": 21.18,
+      "end": 21.46
+    },
+    {
+      "word": "and",
+      "start": 21.62,
+      "end": 21.72
+    },
+    {
+      "word": "private",
+      "start": 21.72,
+      "end": 21.94
+    },
+    {
+      "word": "toolkits.",
+      "start": 21.94,
+      "end": 22.48
+    },
+    {
+      "word": "Instead",
+      "start": 22.84,
+      "end": 23.4
+    },
+    {
+      "word": "of",
+      "start": 23.4,
+      "end": 23.62
+    },
+    {
+      "word": "micromanaging",
+      "start": 23.62,
+      "end": 24.28
+    },
+    {
+      "word": "every",
+      "start": 24.28,
+      "end": 24.52
+    },
+    {
+      "word": "function",
+      "start": 24.52,
+      "end": 24.84
+    },
+    {
+      "word": "call,",
+      "start": 24.84,
+      "end": 25.12
+    },
+    {
+      "word": "you",
+      "start": 25.32,
+      "end": 25.6
+    },
+    {
+      "word": "hand",
+      "start": 25.6,
+      "end": 25.78
+    },
+    {
+      "word": "a",
+      "start": 25.78,
+      "end": 25.92
+    },
+    {
+      "word": "peer",
+      "start": 25.92,
+      "end": 26.06
+    },
+    {
+      "word": "a",
+      "start": 26.06,
+      "end": 26.28
+    },
+    {
+      "word": "high",
+      "start": 26.28,
+      "end": 26.46
+    },
+    {
+      "word": "-level",
+      "start": 26.46,
+      "end": 26.64
+    },
+    {
+      "word": "goal",
+      "start": 26.64,
+      "end": 26.88
+    },
+    {
+      "word": "and",
+      "start": 26.88,
+      "end": 27.1
+    },
+    {
+      "word": "let",
+      "start": 27.1,
+      "end": 27.2
+    },
+    {
+      "word": "it",
+      "start": 27.2,
+      "end": 27.3
+    },
+    {
+      "word": "work.",
+      "start": 27.3,
+      "end": 27.48
+    }
+  ]
+}

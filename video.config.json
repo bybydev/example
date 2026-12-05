@@ -30,23 +30,82 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The Missing Half of the Agent Stack",
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-a2a-vs-mcp",
+      "title": "A2A vs. MCP: Vertical vs. Horizontal",
       "paragraphs": [
-        2
+        2,
+        3,
+        4
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "03-agent-card",
+      "title": "Discovery: The Agent Card",
       "paragraphs": [
-        3
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "04-core-primitives",
+      "title": "Core Primitives: Tasks, Parts & Artifacts",
+      "paragraphs": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "05-communication",
+      "title": "Async Communication: JSON-RPC, SSE & Push",
+      "paragraphs": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "06-build-your-first",
+      "title": "Build Your First A2A Agent in 4 Steps",
+      "paragraphs": [
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "07-ecosystem",
+      "title": "Ecosystem & Open Governance",
+      "paragraphs": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "08-security-limits",
+      "title": "Security, Opacity & Production Gotchas",
+      "paragraphs": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "09-outro",
+      "title": "Recap & Next Steps",
+      "paragraphs": [
+        25,
+        26
       ]
     }
   ]

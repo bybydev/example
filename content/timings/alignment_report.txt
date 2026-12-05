@@ -1,7 +1,41 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 2022   Failed: 11 (0.54%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.the-model-context.mp3: 0/86 failed   [large-v3 (0 failed)]
+002.picture-a-realistic.mp3: 2/83 failed   [large-v3 (2 failed)]
+    words #13-14 (2) "Lang Graph," @ 5.04s: heard "Langroff,"
+003.to-understand-where.mp3: 0/77 failed   [large-v3 (0 failed)]
+004.these-two-standards.mp3: 0/80 failed   [large-v3 (0 failed)]
+005.before-two-strangers.mp3: 0/83 failed   [large-v3 (0 failed)]
+006.open-that-file.mp3: 0/81 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: to the client.
+007.teams-discover-these.mp3: 0/79 failed   [large-v3 (0 failed)]
+008.once-your-client.mp3: 1/85 failed   [large-v3 (1 failed)]
+    word #60 "stateful" @ 18.98s: heard "staple"
+009.every-task-moves.mp3: 1/81 failed   [large-v3 (1 failed)]
+    word #58 "then" @ 17.06s: heard "and"
+010.inside-a-task.mp3: 0/85 failed   [large-v3 (0 failed)]
+011.under-the-hood.mp3: 0/82 failed   [large-v3 (0 failed)]
+012.polling-works-fine.mp3: 0/76 failed   [large-v3 (0 failed)]
+013.what-about-deep.mp3: 0/78 failed   [large-v3 (0 failed)]
+014.let-us-wire.mp3: 1/71 failed   [large-v3 (1 failed)]
+    word #22 "in" @ 6.90s: heard "and"
+015.second-implement-an.mp3: 0/77 failed   [large-v3 (0 failed)]
+016.third-plug-your.mp3: 3/74 failed   [large-v3 (3 failed)]
+    word #30 "Starlette" @ 9.18s: heard "Starlet"
+    word #68 "in" @ 21.10s: heard "and"
+    word #71 "a" @ 21.76s: not heard (timing estimated)
+017.fourth-call-your.mp3: 0/68 failed   [large-v3 (0 failed)]
+018.standards-only-succeed.mp3: 0/81 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: Thank you.
+019.because-the-protocol.mp3: 2/78 failed   [large-v3 (2 failed)]
+    words #35-36 (2) "Lang Graph" @ 11.46s: heard "LandGraph"
+020.that-said-good.mp3: 0/77 failed   [large-v3 (0 failed)]
+021.one-of-the.mp3: 1/70 failed   [large-v3 (1 failed)]
+    word #23 "specialist" @ 8.46s: heard "specialist's"
+022.for-enterprise-security.mp3: 0/82 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: Thank you.
+023.before-shipping-multi.mp3: 0/85 failed   [large-v3 (0 failed)]
+024.thankfully-seasoned-backend.mp3: 0/82 failed   [large-v3 (0 failed)]
+025.let-us-pull.mp3: 0/68 failed   [large-v3 (0 failed)]
+026.if-this-breakdown.mp3: 0/53 failed   [large-v3 (0 failed)]

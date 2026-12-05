@@ -1,0 +1,965 @@
+{
+  "audio": "008.once-your-client.mp3",
+  "paragraph": 8,
+  "text": "Once your client discovers a specialist, how do they actually exchange work? Classic web services assume every call finishes in milliseconds. Real autonomous agents break that assumption constantly. Researching a vendor, auditing fifty spreadsheets, or waiting on a human manager for approval can take minutes or even hours. That is why the central primitive in Agent to Agent is a stateful Task. Every job gets a durable task identifier alongside a shared conversation context key so work can pause, resume, and survive network drops cleanly.",
+  "transcript": "Once your client discovers a specialist, how do they actually exchange work? Classic web services assume every call finishes in milliseconds. Real autonomous agents break that assumption constantly. Researching a vendor, auditing 50 spreadsheets, or waiting on a human manager for approval can take minutes or even hours. That is why the central primitive in agent-to-agent is a staple task. Every job gets a durable task identifier alongside a shared conversation context key, so work can pause, resume, and survive network drops cleanly.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 28.24,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 60,
+      "word": "stateful",
+      "match": "approx",
+      "heard": "staple",
+      "start": 18.98
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Once",
+      "start": 0.0,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 0.5,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 0.64,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "discovers",
+      "start": 0.96,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.2,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "specialist,",
+      "start": 1.46,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 2.1,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 2.46,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 2.56,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 2.7,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "exchange",
+      "start": 2.96,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "work?",
+      "start": 3.2,
+      "end": 3.58,
+      "match": "exact"
+    },
+    {
+      "word": "Classic",
+      "start": 3.98,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "web",
+      "start": 4.52,
+      "end": 4.72,
+      "match": "exact"
+    },
+    {
+      "word": "services",
+      "start": 4.72,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "assume",
+      "start": 5.1,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 5.48,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 5.86,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "finishes",
+      "start": 6.12,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 6.48,
+      "end": 6.74,
+      "match": "exact"
+    },
+    {
+      "word": "milliseconds.",
+      "start": 6.74,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "Real",
+      "start": 7.46,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 7.84,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 8.18,
+      "end": 8.58,
+      "match": "exact"
+    },
+    {
+      "word": "break",
+      "start": 8.58,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.86,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "assumption",
+      "start": 9.06,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "constantly.",
+      "start": 9.32,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "Researching",
+      "start": 10.42,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.96,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "vendor,",
+      "start": 11.02,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "auditing",
+      "start": 11.46,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "fifty",
+      "start": 11.84,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "spreadsheets,",
+      "start": 12.0,
+      "end": 12.78,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 12.78,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "waiting",
+      "start": 13.06,
+      "end": 13.3,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 13.3,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.48,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 13.54,
+      "end": 13.74,
+      "match": "exact"
+    },
+    {
+      "word": "manager",
+      "start": 13.74,
+      "end": 14.1,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 14.1,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "approval",
+      "start": 14.34,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 14.68,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "take",
+      "start": 14.96,
+      "end": 15.14,
+      "match": "exact"
+    },
+    {
+      "word": "minutes",
+      "start": 15.14,
+      "end": 15.48,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 15.48,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 15.7,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "hours.",
+      "start": 15.88,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 16.46,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 16.92,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "why",
+      "start": 17.04,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.18,
+      "end": 17.3,
+      "match": "exact"
+    },
+    {
+      "word": "central",
+      "start": 17.3,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "primitive",
+      "start": 17.5,
+      "end": 17.86,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 17.86,
+      "end": 18.08,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 18.08,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 18.32,
+      "end": 18.48,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 18.48,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 18.72,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.86,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "stateful",
+      "start": 18.98,
+      "end": 19.18,
+      "match": "approx",
+      "heard": "staple"
+    },
+    {
+      "word": "Task.",
+      "start": 19.18,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 19.88,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "job",
+      "start": 20.42,
+      "end": 20.66,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 20.66,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.9,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "durable",
+      "start": 21.02,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 21.3,
+      "end": 21.6,
+      "match": "exact"
+    },
+    {
+      "word": "identifier",
+      "start": 21.6,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 22.04,
+      "end": 22.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 22.56,
+      "end": 22.88,
+      "match": "exact"
+    },
+    {
+      "word": "shared",
+      "start": 22.88,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "conversation",
+      "start": 23.1,
+      "end": 23.48,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 23.48,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "key",
+      "start": 23.92,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 24.48,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 24.88,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 25.1,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "pause,",
+      "start": 25.24,
+      "end": 25.56,
+      "match": "exact"
+    },
+    {
+      "word": "resume,",
+      "start": 25.8,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.3,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "survive",
+      "start": 26.46,
+      "end": 26.7,
+      "match": "exact"
+    },
+    {
+      "word": "network",
+      "start": 26.7,
+      "end": 27.1,
+      "match": "exact"
+    },
+    {
+      "word": "drops",
+      "start": 27.1,
+      "end": 27.4,
+      "match": "exact"
+    },
+    {
+      "word": "cleanly.",
+      "start": 27.4,
+      "end": 27.9,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Once",
+      "start": 0.0,
+      "end": 0.5
+    },
+    {
+      "word": "your",
+      "start": 0.5,
+      "end": 0.64
+    },
+    {
+      "word": "client",
+      "start": 0.64,
+      "end": 0.96
+    },
+    {
+      "word": "discovers",
+      "start": 0.96,
+      "end": 1.2
+    },
+    {
+      "word": "a",
+      "start": 1.2,
+      "end": 1.46
+    },
+    {
+      "word": "specialist,",
+      "start": 1.46,
+      "end": 1.82
+    },
+    {
+      "word": "how",
+      "start": 2.1,
+      "end": 2.46
+    },
+    {
+      "word": "do",
+      "start": 2.46,
+      "end": 2.56
+    },
+    {
+      "word": "they",
+      "start": 2.56,
+      "end": 2.7
+    },
+    {
+      "word": "actually",
+      "start": 2.7,
+      "end": 2.96
+    },
+    {
+      "word": "exchange",
+      "start": 2.96,
+      "end": 3.2
+    },
+    {
+      "word": "work?",
+      "start": 3.2,
+      "end": 3.58
+    },
+    {
+      "word": "Classic",
+      "start": 3.98,
+      "end": 4.52
+    },
+    {
+      "word": "web",
+      "start": 4.52,
+      "end": 4.72
+    },
+    {
+      "word": "services",
+      "start": 4.72,
+      "end": 5.1
+    },
+    {
+      "word": "assume",
+      "start": 5.1,
+      "end": 5.48
+    },
+    {
+      "word": "every",
+      "start": 5.48,
+      "end": 5.86
+    },
+    {
+      "word": "call",
+      "start": 5.86,
+      "end": 6.12
+    },
+    {
+      "word": "finishes",
+      "start": 6.12,
+      "end": 6.48
+    },
+    {
+      "word": "in",
+      "start": 6.48,
+      "end": 6.74
+    },
+    {
+      "word": "milliseconds.",
+      "start": 6.74,
+      "end": 7.02
+    },
+    {
+      "word": "Real",
+      "start": 7.46,
+      "end": 7.84
+    },
+    {
+      "word": "autonomous",
+      "start": 7.84,
+      "end": 8.18
+    },
+    {
+      "word": "agents",
+      "start": 8.18,
+      "end": 8.58
+    },
+    {
+      "word": "break",
+      "start": 8.58,
+      "end": 8.86
+    },
+    {
+      "word": "that",
+      "start": 8.86,
+      "end": 9.06
+    },
+    {
+      "word": "assumption",
+      "start": 9.06,
+      "end": 9.32
+    },
+    {
+      "word": "constantly.",
+      "start": 9.32,
+      "end": 9.86
+    },
+    {
+      "word": "Researching",
+      "start": 10.42,
+      "end": 10.96
+    },
+    {
+      "word": "a",
+      "start": 10.96,
+      "end": 11.02
+    },
+    {
+      "word": "vendor,",
+      "start": 11.02,
+      "end": 11.32
+    },
+    {
+      "word": "auditing",
+      "start": 11.46,
+      "end": 11.84
+    },
+    {
+      "word": "50",
+      "start": 11.84,
+      "end": 12.0
+    },
+    {
+      "word": "spreadsheets,",
+      "start": 12.0,
+      "end": 12.78
+    },
+    {
+      "word": "or",
+      "start": 12.78,
+      "end": 13.06
+    },
+    {
+      "word": "waiting",
+      "start": 13.06,
+      "end": 13.3
+    },
+    {
+      "word": "on",
+      "start": 13.3,
+      "end": 13.48
+    },
+    {
+      "word": "a",
+      "start": 13.48,
+      "end": 13.54
+    },
+    {
+      "word": "human",
+      "start": 13.54,
+      "end": 13.74
+    },
+    {
+      "word": "manager",
+      "start": 13.74,
+      "end": 14.1
+    },
+    {
+      "word": "for",
+      "start": 14.1,
+      "end": 14.34
+    },
+    {
+      "word": "approval",
+      "start": 14.34,
+      "end": 14.68
+    },
+    {
+      "word": "can",
+      "start": 14.68,
+      "end": 14.96
+    },
+    {
+      "word": "take",
+      "start": 14.96,
+      "end": 15.14
+    },
+    {
+      "word": "minutes",
+      "start": 15.14,
+      "end": 15.48
+    },
+    {
+      "word": "or",
+      "start": 15.48,
+      "end": 15.7
+    },
+    {
+      "word": "even",
+      "start": 15.7,
+      "end": 15.88
+    },
+    {
+      "word": "hours.",
+      "start": 15.88,
+      "end": 16.2
+    },
+    {
+      "word": "That",
+      "start": 16.46,
+      "end": 16.92
+    },
+    {
+      "word": "is",
+      "start": 16.92,
+      "end": 17.04
+    },
+    {
+      "word": "why",
+      "start": 17.04,
+      "end": 17.18
+    },
+    {
+      "word": "the",
+      "start": 17.18,
+      "end": 17.3
+    },
+    {
+      "word": "central",
+      "start": 17.3,
+      "end": 17.5
+    },
+    {
+      "word": "primitive",
+      "start": 17.5,
+      "end": 17.86
+    },
+    {
+      "word": "in",
+      "start": 17.86,
+      "end": 18.08
+    },
+    {
+      "word": "agent",
+      "start": 18.08,
+      "end": 18.32
+    },
+    {
+      "word": "-to",
+      "start": 18.32,
+      "end": 18.48
+    },
+    {
+      "word": "-agent",
+      "start": 18.48,
+      "end": 18.72
+    },
+    {
+      "word": "is",
+      "start": 18.72,
+      "end": 18.86
+    },
+    {
+      "word": "a",
+      "start": 18.86,
+      "end": 18.98
+    },
+    {
+      "word": "staple",
+      "start": 18.98,
+      "end": 19.18
+    },
+    {
+      "word": "task.",
+      "start": 19.18,
+      "end": 19.46
+    },
+    {
+      "word": "Every",
+      "start": 19.88,
+      "end": 20.42
+    },
+    {
+      "word": "job",
+      "start": 20.42,
+      "end": 20.66
+    },
+    {
+      "word": "gets",
+      "start": 20.66,
+      "end": 20.9
+    },
+    {
+      "word": "a",
+      "start": 20.9,
+      "end": 21.02
+    },
+    {
+      "word": "durable",
+      "start": 21.02,
+      "end": 21.3
+    },
+    {
+      "word": "task",
+      "start": 21.3,
+      "end": 21.6
+    },
+    {
+      "word": "identifier",
+      "start": 21.6,
+      "end": 22.04
+    },
+    {
+      "word": "alongside",
+      "start": 22.04,
+      "end": 22.56
+    },
+    {
+      "word": "a",
+      "start": 22.56,
+      "end": 22.88
+    },
+    {
+      "word": "shared",
+      "start": 22.88,
+      "end": 23.1
+    },
+    {
+      "word": "conversation",
+      "start": 23.1,
+      "end": 23.48
+    },
+    {
+      "word": "context",
+      "start": 23.48,
+      "end": 23.92
+    },
+    {
+      "word": "key,",
+      "start": 23.92,
+      "end": 24.34
+    },
+    {
+      "word": "so",
+      "start": 24.48,
+      "end": 24.88
+    },
+    {
+      "word": "work",
+      "start": 24.88,
+      "end": 25.1
+    },
+    {
+      "word": "can",
+      "start": 25.1,
+      "end": 25.24
+    },
+    {
+      "word": "pause,",
+      "start": 25.24,
+      "end": 25.56
+    },
+    {
+      "word": "resume,",
+      "start": 25.8,
+      "end": 26.04
+    },
+    {
+      "word": "and",
+      "start": 26.3,
+      "end": 26.46
+    },
+    {
+      "word": "survive",
+      "start": 26.46,
+      "end": 26.7
+    },
+    {
+      "word": "network",
+      "start": 26.7,
+      "end": 27.1
+    },
+    {
+      "word": "drops",
+      "start": 27.1,
+      "end": 27.4
+    },
+    {
+      "word": "cleanly.",
+      "start": 27.4,
+      "end": 27.9
+    }
+  ]
+}

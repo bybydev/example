@@ -1,39 +1,1171 @@
 1
-00:00:00,300 --> 00:00:01,167
-Welcome to this video.
+00:00:00,300 --> 00:00:04,067
+The Model Context Protocol gave language
+models a universal plug for databases,
 
 2
-00:00:01,767 --> 00:00:04,333
-Replace this hook paragraph with
-your real opening narration.
+00:00:04,500 --> 00:00:05,833
+files, and developer tools.
 
 3
-00:00:07,200 --> 00:00:08,167
-Here is the main point.
+00:00:06,167 --> 00:00:09,900
+Yet the moment you try connecting two
+autonomous agents built by different teams,
 
 4
-00:00:08,433 --> 00:00:12,733
-Split your script into one paragraph
-per blank line so each paragraph maps to
+00:00:10,067 --> 00:00:11,033
+everything falls apart.
 
 5
-00:00:12,733 --> 00:00:15,467
-one voiceover clip and one
-Whisper timing sidecar.
+00:00:11,500 --> 00:00:14,233
+Your planning agent cannot
+discover what a billing agent does,
 
 6
-00:00:17,067 --> 00:00:18,633
-If this helped, hit like,
+00:00:14,400 --> 00:00:18,200
+delegate a long job, or ask a clarifying
+question without brittle custom glue.
 
 7
-00:00:18,800 --> 00:00:19,900
-subscribe to Spokio Studio,
+00:00:18,533 --> 00:00:21,867
+That missing horizontal layer is why
+the Agent to Agent protocol exists.
 
 8
-00:00:20,200 --> 00:00:21,200
-and drop a comment below.
+00:00:22,233 --> 00:00:26,100
+It turns isolated assistants into an open
+network of independent collaborators that
 
 9
-00:00:21,600 --> 00:00:23,433
-Thanks for watching, and
-see you in the next one.
+00:00:26,100 --> 00:00:27,300
+work together across frameworks,
+
+10
+00:00:27,567 --> 00:00:28,367
+vendors, and clouds.
+
+11
+00:00:31,133 --> 00:00:33,200
+Picture a realistic
+enterprise hiring workflow.
+
+12
+00:00:33,800 --> 00:00:36,633
+One team maintains a recruiting
+planner in Lang Graph,
+
+13
+00:00:36,833 --> 00:00:39,033
+another runs a background
+screening agent in Crew,
+
+14
+00:00:39,233 --> 00:00:42,367
+and a third manages calendar
+scheduling behind an internal service.
+
+15
+00:00:43,067 --> 00:00:45,367
+Every time you wire these
+systems together by hand,
+
+16
+00:00:45,567 --> 00:00:47,367
+you invent ad hoc webhook formats,
+
+17
+00:00:47,700 --> 00:00:50,167
+fragile retry logic, and
+bespoke polling endpoints.
+
+18
+00:00:50,700 --> 00:00:54,733
+Adding just a few more specialists turns
+clean architecture into a tangled web of
+
+19
+00:00:54,733 --> 00:00:55,300
+custom connectors.
+
+20
+00:00:55,833 --> 00:00:58,067
+Whenever one team updates
+a prompt or schema,
+
+21
+00:00:58,467 --> 00:01:00,500
+downstream integrations silently shatter.
+
+22
+00:01:01,600 --> 00:01:03,767
+To understand where
+this open protocol fits,
+
+23
+00:01:04,067 --> 00:01:06,033
+separate vertical and
+horizontal connections.
+
+24
+00:01:06,733 --> 00:01:09,100
+The Model Context
+Protocol works vertically.
+
+25
+00:01:09,333 --> 00:01:13,000
+It gives a single agent a clean standard
+for calling deterministic functions,
+
+26
+00:01:13,433 --> 00:01:15,867
+querying databases, and
+reading local files.
+
+27
+00:01:16,233 --> 00:01:18,767
+By contrast, Agent to
+Agent works horizontally.
+
+28
+00:01:19,233 --> 00:01:22,133
+It connects autonomous peers
+that each keep their own memory,
+
+29
+00:01:22,333 --> 00:01:24,067
+reasoning loops, and private toolkits.
+
+30
+00:01:24,433 --> 00:01:26,733
+Instead of micro managing
+every function call,
+
+31
+00:01:26,933 --> 00:01:29,067
+you hand a peer a high
+level goal and let it work.
+
+32
+00:01:30,233 --> 00:01:31,833
+These two standards never compete.
+
+33
+00:01:32,067 --> 00:01:33,267
+In a real production system,
+
+34
+00:01:33,533 --> 00:01:34,867
+they reinforce each other seamlessly.
+
+35
+00:01:35,500 --> 00:01:38,400
+Imagine a customer request arriving
+at your front desk orchestrator.
+
+36
+00:01:38,567 --> 00:01:42,667
+It speaks Agent to Agent horizontally to
+delegate invoice verification to a finance
+
+37
+00:01:42,667 --> 00:01:43,067
+specialist.
+
+38
+00:01:43,400 --> 00:01:44,800
+Inside its own private boundary,
+
+39
+00:01:45,100 --> 00:01:48,567
+that specialist speaks the Model Context
+Protocol vertically to query your billing
+
+40
+00:01:48,567 --> 00:01:50,000
+database and pull a signed receipt.
+
+41
+00:01:50,267 --> 00:01:53,867
+Once finished, it hands a clean verified
+summary back across the wire without
+
+42
+00:01:53,867 --> 00:01:55,200
+exposing a single internal tool.
+
+43
+00:01:57,133 --> 00:01:58,700
+Before two strangers can collaborate,
+
+44
+00:01:58,967 --> 00:01:59,967
+they need an introduction.
+
+45
+00:02:01,000 --> 00:02:02,467
+In the Agent to Agent protocol,
+
+46
+00:02:02,933 --> 00:02:06,267
+every server publishes a small
+metadata document called an Agent Card.
+
+47
+00:02:06,667 --> 00:02:10,533
+By convention, you host this file at a
+predictable well known address on your
+
+48
+00:02:10,533 --> 00:02:10,767
+domain.
+
+49
+00:02:11,367 --> 00:02:15,267
+Any client agent can fetch that location
+with a plain web request and immediately
+
+50
+00:02:15,267 --> 00:02:16,900
+learn who the remote agent is,
+
+51
+00:02:17,067 --> 00:02:18,133
+where its endpoints live,
+
+52
+00:02:18,367 --> 00:02:19,367
+and what work it handles.
+
+53
+00:02:20,033 --> 00:02:23,600
+Think of it like a machine readable passport
+built for automated software discovery.
+
+54
+00:02:25,200 --> 00:02:28,833
+Open that file and the structure feels
+refreshingly familiar to any backend
+
+55
+00:02:28,833 --> 00:02:29,233
+engineer.
+
+56
+00:02:29,500 --> 00:02:31,667
+At the top you declare
+human readable identity,
+
+57
+00:02:31,967 --> 00:02:33,567
+service address, and protocol version.
+
+58
+00:02:33,867 --> 00:02:37,967
+Next come capabilities flags that announce
+whether the agent supports live streaming
+
+59
+00:02:37,967 --> 00:02:39,467
+or asynchronous push notifications.
+
+60
+00:02:40,000 --> 00:02:41,633
+Below that sits the skills array,
+
+61
+00:02:41,767 --> 00:02:45,467
+describing concrete jobs alongside sample
+prompts and accepted input formats like
+
+62
+00:02:45,467 --> 00:02:46,800
+plain text, binary files,
+
+63
+00:02:47,000 --> 00:02:47,767
+or structured forms.
+
+64
+00:02:48,167 --> 00:02:52,067
+Finally, security declarations specify
+which authentication tokens a caller must
+
+65
+00:02:52,067 --> 00:02:53,400
+attach before sending real work.
+
+66
+00:02:54,267 --> 00:02:57,933
+Teams discover these cards in three
+practical ways depending on their deployment
+
+67
+00:02:57,933 --> 00:02:58,367
+footprint.
+
+68
+00:02:59,233 --> 00:03:02,800
+Public web agents expose cards directly
+at their well known domain path.
+
+69
+00:03:03,567 --> 00:03:07,967
+Large enterprises usually index internal
+cards inside a curated private registry
+
+70
+00:03:07,967 --> 00:03:11,133
+so orchestrators can search
+approved specialists by skill tag.
+
+71
+00:03:11,833 --> 00:03:12,900
+For high trust environments,
+
+72
+00:03:13,300 --> 00:03:16,300
+the specification also supports
+cryptographically signed cards.
+
+73
+00:03:16,300 --> 00:03:20,500
+A caller verifies the digital signature
+against a trusted key before routing
+
+74
+00:03:20,500 --> 00:03:24,400
+sensitive tasks, preventing a spoofed
+endpoint from silently hijacking your
+
+75
+00:03:24,400 --> 00:03:24,633
+workflow.
+
+76
+00:03:26,700 --> 00:03:28,533
+Once your client discovers a specialist,
+
+77
+00:03:28,800 --> 00:03:30,267
+how do they actually exchange work?
+
+78
+00:03:30,667 --> 00:03:33,733
+Classic web services assume every
+call finishes in milliseconds.
+
+79
+00:03:34,167 --> 00:03:36,567
+Real autonomous agents break
+that assumption constantly.
+
+80
+00:03:37,133 --> 00:03:39,467
+Researching a vendor,
+auditing fifty spreadsheets,
+
+81
+00:03:39,467 --> 00:03:42,900
+or waiting on a human manager for
+approval can take minutes or even hours.
+
+82
+00:03:43,167 --> 00:03:46,167
+That is why the central primitive in
+Agent to Agent is a stateful Task.
+
+83
+00:03:46,567 --> 00:03:51,033
+Every job gets a durable task identifier
+alongside a shared conversation context key
+
+84
+00:03:51,167 --> 00:03:52,733
+so work can pause, resume,
+
+85
+00:03:53,000 --> 00:03:54,600
+and survive network drops cleanly.
+
+86
+00:03:55,667 --> 00:03:59,733
+Every task moves through an explicit
+lifecycle state machine so both sides stay
+
+87
+00:03:59,733 --> 00:04:00,333
+synchronized.
+
+88
+00:04:00,433 --> 00:04:02,033
+A new request starts as submitted,
+
+89
+00:04:02,233 --> 00:04:05,333
+then transitions to working while the
+remote agent reasons and runs its tools.
+
+90
+00:04:05,600 --> 00:04:06,633
+If something is ambiguous,
+
+91
+00:04:06,967 --> 00:04:08,100
+the agent does not guess blindly.
+
+92
+00:04:08,600 --> 00:04:12,300
+Instead, it pauses in an input required
+state and asks the caller for missing
+
+93
+00:04:12,300 --> 00:04:15,000
+details, then resumes active
+execution once answered.
+
+94
+00:04:15,333 --> 00:04:18,333
+Finally, every task settles
+into a clean terminal state,
+
+95
+00:04:18,500 --> 00:04:19,700
+either completed, failed,
+
+96
+00:04:19,833 --> 00:04:20,800
+or canceled by the client.
+
+97
+00:04:22,067 --> 00:04:25,000
+Inside a task, data flows through
+three clean building blocks:
+
+98
+00:04:25,300 --> 00:04:26,767
+messages, parts, and artifacts.
+
+99
+00:04:28,167 --> 00:04:31,167
+Messages capture the ongoing dialogue
+between user and agent roles,
+
+100
+00:04:31,400 --> 00:04:32,633
+carrying instructions, questions,
+
+101
+00:04:32,967 --> 00:04:33,533
+and status replies.
+
+102
+00:04:34,133 --> 00:04:36,400
+Each message is made of
+one or more typed parts,
+
+103
+00:04:36,500 --> 00:04:38,167
+such as plain text, attached files,
+
+104
+00:04:38,333 --> 00:04:40,400
+or structured data objects
+for rich forms and tables.
+
+105
+00:04:40,933 --> 00:04:43,900
+When the specialist finishes producing
+a real deliverable like a report,
+
+106
+00:04:44,067 --> 00:04:45,067
+chart, or compiled patch,
+
+107
+00:04:45,333 --> 00:04:49,100
+it emits an immutable artifact so
+downstream systems can archive and reuse the
+
+108
+00:04:49,100 --> 00:04:49,767
+result directly.
+
+109
+00:04:51,567 --> 00:04:55,400
+Under the hood, the protocol avoids
+exotic networking and builds directly on
+
+110
+00:04:55,400 --> 00:04:56,200
+familiar web plumbing.
+
+111
+00:04:56,667 --> 00:04:58,800
+For quick jobs that finish
+in a couple of seconds,
+
+112
+00:04:59,067 --> 00:05:03,000
+a client posts a standard message send
+payload over secure web requests and receives
+
+113
+00:05:03,000 --> 00:05:05,533
+the completed task or direct
+reply in one round trip.
+
+114
+00:05:06,033 --> 00:05:07,867
+If the remote agent needs extra time,
+
+115
+00:05:08,033 --> 00:05:09,733
+it immediately returns
+a working task handle.
+
+116
+00:05:10,200 --> 00:05:13,833
+The client can later invoke a task lookup
+call using that identifier to inspect
+
+117
+00:05:13,833 --> 00:05:15,300
+progress and collect finished artifacts.
+
+118
+00:05:16,867 --> 00:05:18,567
+Polling works fine for background scripts,
+
+119
+00:05:18,833 --> 00:05:22,433
+yet human facing apps feel sluggish
+when users stare at a frozen spinner.
+
+120
+00:05:22,767 --> 00:05:25,133
+When an Agent Card
+advertises streaming support,
+
+121
+00:05:25,467 --> 00:05:28,967
+the client calls the streaming message
+method and keeps an open Server Sent Events
+
+122
+00:05:28,967 --> 00:05:29,300
+channel.
+
+123
+00:05:29,633 --> 00:05:31,033
+As the specialist progresses,
+
+124
+00:05:31,433 --> 00:05:35,067
+it pushes incremental status updates and
+partial artifact chunks down the wire in
+
+125
+00:05:35,067 --> 00:05:35,500
+real time.
+
+126
+00:05:35,733 --> 00:05:39,400
+Your interface can render live reasoning
+milestones and stream output tokens
+
+127
+00:05:39,400 --> 00:05:40,900
+smoothly while the task runs.
+
+128
+00:05:42,033 --> 00:05:46,067
+What about deep research or compliance
+reviews that run for hours after the user
+
+129
+00:05:46,067 --> 00:05:46,867
+closes their laptop?
+
+130
+00:05:47,367 --> 00:05:49,933
+Keeping an open stream
+alive that long is fragile.
+
+131
+00:05:50,133 --> 00:05:54,033
+Instead, the client registers a push
+notification webhook address on the task.
+
+132
+00:05:54,300 --> 00:05:57,000
+Whenever the remote agent
+finishes or needs human input,
+
+133
+00:05:57,200 --> 00:05:59,533
+it sends a signed callback
+straight to your server.
+
+134
+00:05:59,733 --> 00:06:01,633
+And as the specification has matured,
+
+135
+00:06:01,667 --> 00:06:05,533
+it also added high performance binary
+transport options alongside clean protocol
+
+136
+00:06:05,533 --> 00:06:07,467
+extensions for custom domain workflows.
+
+137
+00:06:09,533 --> 00:06:13,567
+Let us wire up a real specialist agent in
+four tight steps using the official Python
+
+138
+00:06:13,567 --> 00:06:14,000
+toolkit.
+
+139
+00:06:14,533 --> 00:06:16,833
+First, declare your Agent Card in code.
+
+140
+00:06:17,067 --> 00:06:18,733
+You give the service a clear name,
+
+141
+00:06:18,867 --> 00:06:19,900
+point to its host address,
+
+142
+00:06:20,167 --> 00:06:21,800
+turn on the streaming capability flag,
+
+143
+00:06:21,967 --> 00:06:24,867
+and register at least one skill
+describing what problems it solves.
+
+144
+00:06:25,467 --> 00:06:28,900
+Think of this object as the public contract
+that downstream orchestrators inspect
+
+145
+00:06:28,900 --> 00:06:30,100
+before they ever send a prompt.
+
+146
+00:06:31,333 --> 00:06:35,700
+Second, implement an Agent Executor class
+that bridges incoming protocol requests
+
+147
+00:06:35,700 --> 00:06:37,400
+to your own model or framework logic.
+
+148
+00:06:38,200 --> 00:06:39,267
+Inside the execute method,
+
+149
+00:06:39,567 --> 00:06:41,767
+you read the user message
+from the request context,
+
+150
+00:06:42,100 --> 00:06:45,033
+run whatever reasoning pipeline
+or model calls you already prefer,
+
+151
+00:06:45,300 --> 00:06:48,667
+and push status updates or completed
+messages onto the event queue.
+
+152
+00:06:49,000 --> 00:06:52,067
+Notice how cleanly the protocol stays
+decoupled from your implementation.
+
+153
+00:06:52,567 --> 00:06:56,300
+You can swap underlying language models
+or replace frameworks underneath without
+
+154
+00:06:56,300 --> 00:06:57,567
+changing the external contract.
+
+155
+00:06:58,733 --> 00:07:02,100
+Third, plug your card and executor
+into the built in server wrapper.
+
+156
+00:07:02,367 --> 00:07:06,233
+You pass your executor alongside a task
+store into a default request handler,
+
+157
+00:07:06,467 --> 00:07:09,000
+hand both objects to the
+Starlette application builder,
+
+158
+00:07:09,200 --> 00:07:11,233
+and launch it with a
+standard Python web server.
+
+159
+00:07:11,467 --> 00:07:12,900
+With just a few lines of wiring,
+
+160
+00:07:13,133 --> 00:07:15,567
+your service automatically
+exposes the discovery card route,
+
+161
+00:07:15,700 --> 00:07:17,100
+handles incoming task creation,
+
+162
+00:07:17,433 --> 00:07:18,500
+manages streaming connections,
+
+163
+00:07:18,833 --> 00:07:21,300
+and tracks task state in memory
+or a persistent database.
+
+164
+00:07:22,533 --> 00:07:25,267
+Fourth, call your new specialist
+from any client agent.
+
+165
+00:07:25,500 --> 00:07:29,100
+The client first fetches the remote card
+to verify endpoints and capabilities,
+
+166
+00:07:29,800 --> 00:07:31,133
+constructs a typed user message,
+
+167
+00:07:31,367 --> 00:07:32,567
+and opens a streaming request.
+
+168
+00:07:32,933 --> 00:07:36,167
+Live status updates and final text
+chunks stream back immediately.
+
+169
+00:07:36,633 --> 00:07:39,667
+Best of all, the calling agent
+never imports your framework,
+
+170
+00:07:39,867 --> 00:07:40,900
+inspects your source code,
+
+171
+00:07:41,100 --> 00:07:42,400
+or cares which model answered.
+
+172
+00:07:42,633 --> 00:07:44,867
+It only speaks the
+shared open wire format.
+
+173
+00:07:46,733 --> 00:07:50,400
+Standards only succeed when developers
+trust that no single vendor holds the
+
+174
+00:07:50,400 --> 00:07:50,867
+steering wheel.
+
+175
+00:07:51,233 --> 00:07:55,167
+Google originally introduced the Agent
+to Agent protocol alongside dozens of
+
+176
+00:07:55,167 --> 00:07:56,333
+enterprise technology partners,
+
+177
+00:07:56,567 --> 00:07:59,167
+then contributed the entire
+project to the Linux Foundation.
+
+178
+00:08:00,033 --> 00:08:02,500
+Moving governance into a neutral
+home means the specification,
+
+179
+00:08:02,967 --> 00:08:04,467
+official toolkits across Python,
+
+180
+00:08:04,767 --> 00:08:05,833
+TypeScript, and other languages,
+
+181
+00:08:06,100 --> 00:08:08,167
+and conformance tests evolve in the open.
+
+182
+00:08:08,467 --> 00:08:11,400
+Just like container standards
+unlocked portable cloud workloads,
+
+183
+00:08:11,767 --> 00:08:15,667
+shared stewardship lets teams adopt agent
+interoperability without fearing platform
+
+184
+00:08:15,667 --> 00:08:16,167
+lock in.
+
+185
+00:08:17,533 --> 00:08:20,500
+Because the protocol defines the
+wire format rather than a runtime,
+
+186
+00:08:20,867 --> 00:08:23,767
+your favorite agent frameworks
+stop being walled gardens.
+
+187
+00:08:24,100 --> 00:08:27,867
+An orchestrator built with the Google
+Agent Development Kit can smoothly delegate
+
+188
+00:08:27,867 --> 00:08:29,667
+deep research to a Lang Graph service,
+
+189
+00:08:29,900 --> 00:08:33,367
+while that researcher asks a Crew
+specialist to draft a structured brief.
+
+190
+00:08:33,867 --> 00:08:36,167
+On screen you can see how cloud platforms,
+
+191
+00:08:36,500 --> 00:08:39,867
+workflow engines, and custom
+microservices all plug into the same bus.
+
+192
+00:08:40,267 --> 00:08:42,700
+Each team keeps the stack
+they already know best.
+
+193
+00:08:43,933 --> 00:08:47,467
+That said, good engineering means knowing
+when not to add another network boundary.
+
+194
+00:08:47,867 --> 00:08:51,967
+If three prompts share one memory buffer
+inside a single process owned by one small
+
+195
+00:08:51,967 --> 00:08:55,767
+team, plain function calls or a local
+state graph remain dramatically faster and
+
+196
+00:08:55,767 --> 00:08:56,467
+simpler to debug.
+
+197
+00:08:56,867 --> 00:08:59,967
+Reach for Agent to Agent when you
+cross real organizational lines,
+
+198
+00:09:00,267 --> 00:09:02,200
+separate deployments, mixed
+programming languages,
+
+199
+00:09:02,500 --> 00:09:03,600
+or external vendor boundaries.
+
+200
+00:09:04,000 --> 00:09:06,133
+Use local orchestration inside a team,
+
+201
+00:09:06,233 --> 00:09:08,000
+and use the open protocol between teams.
+
+202
+00:09:09,700 --> 00:09:13,433
+One of the smartest architectural
+choices in this specification is opacity.
+
+203
+00:09:13,767 --> 00:09:16,400
+Remote agents behave
+like sealed black boxes.
+
+204
+00:09:16,633 --> 00:09:19,367
+A caller cannot see the
+specialist system prompt,
+
+205
+00:09:19,533 --> 00:09:21,067
+inspect its private scratchpad,
+
+206
+00:09:21,267 --> 00:09:22,933
+or touch its internal
+database credentials.
+
+207
+00:09:23,833 --> 00:09:26,367
+Collaboration happens exclusively
+through declared skills,
+
+208
+00:09:26,667 --> 00:09:28,667
+structured messages,
+and returned artifacts.
+
+209
+00:09:29,167 --> 00:09:33,500
+That strict separation lets two competing
+enterprises or regulated internal
+
+210
+00:09:33,500 --> 00:09:37,767
+departments cooperate safely without
+leaking proprietary workflows or raw secrets
+
+211
+00:09:37,767 --> 00:09:38,533
+across the wire.
+
+212
+00:09:39,733 --> 00:09:43,900
+For enterprise security, the protocol
+avoids inventing fragile custom cryptography
+
+213
+00:09:43,900 --> 00:09:46,500
+and reuses battle tested web
+authentication standards.
+
+214
+00:09:47,067 --> 00:09:51,033
+Every Agent Card declares familiar
+security schemes like O Auth bearer tokens,
+
+215
+00:09:51,333 --> 00:09:54,067
+mutual certificates, or scoped
+keys directly in its metadata.
+
+216
+00:09:54,567 --> 00:09:57,400
+Callers exchange credentials with
+their identity provider first,
+
+217
+00:09:57,567 --> 00:10:00,233
+then attach short lived tokens
+in regular request headers.
+
+218
+00:10:00,567 --> 00:10:03,567
+Need to hide sensitive internal
+skills from unauthenticated visitors?
+
+219
+00:10:03,967 --> 00:10:07,633
+Servers can publish a minimal public card
+and return an extended authenticated card
+
+220
+00:10:07,633 --> 00:10:09,433
+only after verifying caller identity.
+
+221
+00:10:10,600 --> 00:10:12,800
+Before shipping multi agent
+networks into production,
+
+222
+00:10:13,000 --> 00:10:15,533
+watch closely for three
+very real failure modes.
+
+223
+00:10:15,833 --> 00:10:18,633
+First is indirect prompt injection
+crossing trust boundaries,
+
+224
+00:10:18,767 --> 00:10:22,100
+where malicious text buried inside a
+remote artifact tries to hijack your
+
+225
+00:10:22,100 --> 00:10:22,533
+orchestrator.
+
+226
+00:10:22,767 --> 00:10:24,867
+Second is runaway delegation loops,
+
+227
+00:10:25,067 --> 00:10:28,367
+where two polite agents keep handing work
+back and forth until they burn through
+
+228
+00:10:28,367 --> 00:10:28,967
+your token budget.
+
+229
+00:10:29,333 --> 00:10:31,167
+Third is distributed debugging blindness.
+
+230
+00:10:31,467 --> 00:10:34,633
+When a single user question hops
+across four autonomous services,
+
+231
+00:10:34,933 --> 00:10:38,200
+figuring out which hop stalled or hallucinated
+becomes painful without disciplined
+
+232
+00:10:38,200 --> 00:10:38,867
+telemetry.
+
+233
+00:10:39,800 --> 00:10:43,633
+Thankfully, seasoned backend engineering
+habits tame all three risks effectively.
+
+234
+00:10:44,000 --> 00:10:48,233
+Treat every returned artifact as untrusted
+data and validate structured schemas
+
+235
+00:10:48,233 --> 00:10:50,733
+strictly before feeding results
+back into an orchestrator prompt.
+
+236
+00:10:51,067 --> 00:10:53,367
+Enforce hard hop limits, task timeouts,
+
+237
+00:10:53,500 --> 00:10:57,000
+and strict spend caps on every delegated
+context so loops terminate automatically.
+
+238
+00:10:57,567 --> 00:11:01,400
+Pin trusted agent registries instead of
+blindly calling random internet cards.
+
+239
+00:11:01,800 --> 00:11:06,133
+Finally, propagate Open Telemetry trace
+headers across every task hop so you can
+
+240
+00:11:06,133 --> 00:11:07,500
+inspect latency, token usage,
+
+241
+00:11:07,800 --> 00:11:09,233
+and failures in one unified timeline.
+
+242
+00:11:11,000 --> 00:11:13,667
+Let us pull the whole picture
+together into four simple rules.
+
+243
+00:11:13,867 --> 00:11:17,133
+The Model Context Protocol connects
+an agent vertically to tools,
+
+244
+00:11:17,233 --> 00:11:19,767
+while Agent to Agent connects
+independent peers horizontally.
+
+245
+00:11:20,600 --> 00:11:23,633
+Discovery starts with an Agent Card
+advertising skills and auth rules.
+
+246
+00:11:24,267 --> 00:11:26,067
+Collaboration runs through stateful tasks,
+
+247
+00:11:26,300 --> 00:11:29,933
+typed parts, and immutable artifacts
+over standard streaming or push channels.
+
+248
+00:11:30,267 --> 00:11:34,233
+And opacity keeps internal prompts and
+credentials safely locked inside each
+
+249
+00:11:34,233 --> 00:11:34,500
+service.
+
+250
+00:11:35,600 --> 00:11:38,867
+If this breakdown helped clarify how
+independent agents work together,
+
+251
+00:11:39,067 --> 00:11:42,567
+hit the like button and subscribe for
+more practical engineering explainers.
+
+252
+00:11:42,733 --> 00:11:46,033
+Drop a comment below telling me which two
+agents or frameworks you would connect
+
+253
+00:11:46,033 --> 00:11:46,967
+first with this protocol.
+
+254
+00:11:47,433 --> 00:11:48,567
+Thanks so much for watching,
+
+255
+00:11:48,667 --> 00:11:49,833
+and I will see you in the next one.

@@ -1,0 +1,868 @@
+{
+  "audio": "020.that-said-good.mp3",
+  "paragraph": 20,
+  "text": "That said, good engineering means knowing when not to add another network boundary. If three prompts share one memory buffer inside a single process owned by one small team, plain function calls or a local state graph remain dramatically faster and simpler to debug. Reach for Agent to Agent when you cross real organizational lines, separate deployments, mixed programming languages, or external vendor boundaries. Use local orchestration inside a team, and use the open protocol between teams.",
+  "transcript": "That said, good engineering means knowing when not to add another network boundary. If three prompts share one memory buffer inside a single process owned by one small team, plain function calls or a local state graph remain dramatically faster and simpler to debug. Reach for agent-to-agent when you cross real organizational lines, separate deployments, mixed programming languages, or external vendor boundaries. Use local orchestration inside a team, and use the open protocol between teams.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.44,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "said,",
+      "start": 0.3,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "good",
+      "start": 0.7,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 0.88,
+      "end": 1.28,
+      "match": "exact"
+    },
+    {
+      "word": "means",
+      "start": 1.28,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "knowing",
+      "start": 1.58,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 1.92,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 2.12,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.32,
+      "end": 2.5,
+      "match": "exact"
+    },
+    {
+      "word": "add",
+      "start": 2.5,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "another",
+      "start": 2.64,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "network",
+      "start": 2.86,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "boundary.",
+      "start": 3.2,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 3.94,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 4.42,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "prompts",
+      "start": 4.56,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "share",
+      "start": 4.92,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 5.14,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 5.36,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "buffer",
+      "start": 5.66,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 5.88,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.26,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 6.48,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "process",
+      "start": 6.7,
+      "end": 7.08,
+      "match": "exact"
+    },
+    {
+      "word": "owned",
+      "start": 7.08,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 7.4,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 7.6,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 7.78,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "team,",
+      "start": 8.02,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "plain",
+      "start": 8.54,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "function",
+      "start": 8.8,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 9.02,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 9.38,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.68,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 9.84,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "state",
+      "start": 10.04,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "graph",
+      "start": 10.2,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "remain",
+      "start": 10.48,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "dramatically",
+      "start": 10.72,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 11.1,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.62,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "simpler",
+      "start": 11.84,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.14,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "debug.",
+      "start": 12.32,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "Reach",
+      "start": 12.94,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 13.42,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 13.6,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.88,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 14.06,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 14.32,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 14.44,
+      "end": 14.52,
+      "match": "exact"
+    },
+    {
+      "word": "cross",
+      "start": 14.52,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 14.72,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "organizational",
+      "start": 15.0,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "lines,",
+      "start": 15.46,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 16.32,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "deployments,",
+      "start": 16.56,
+      "end": 17.2,
+      "match": "exact"
+    },
+    {
+      "word": "mixed",
+      "start": 17.3,
+      "end": 17.46,
+      "match": "exact"
+    },
+    {
+      "word": "programming",
+      "start": 17.46,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "languages,",
+      "start": 17.84,
+      "end": 18.28,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 18.56,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "external",
+      "start": 18.7,
+      "end": 19.02,
+      "match": "exact"
+    },
+    {
+      "word": "vendor",
+      "start": 19.02,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries.",
+      "start": 19.26,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "Use",
+      "start": 20.06,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 20.54,
+      "end": 20.88,
+      "match": "exact"
+    },
+    {
+      "word": "orchestration",
+      "start": 20.88,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 21.44,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.74,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "team,",
+      "start": 21.96,
+      "end": 22.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.3,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 22.54,
+      "end": 22.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.7,
+      "end": 22.82,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 22.82,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "protocol",
+      "start": 23.02,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "between",
+      "start": 23.4,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "teams.",
+      "start": 23.66,
+      "end": 24.08,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "said,",
+      "start": 0.3,
+      "end": 0.54
+    },
+    {
+      "word": "good",
+      "start": 0.7,
+      "end": 0.88
+    },
+    {
+      "word": "engineering",
+      "start": 0.88,
+      "end": 1.28
+    },
+    {
+      "word": "means",
+      "start": 1.28,
+      "end": 1.58
+    },
+    {
+      "word": "knowing",
+      "start": 1.58,
+      "end": 1.92
+    },
+    {
+      "word": "when",
+      "start": 1.92,
+      "end": 2.12
+    },
+    {
+      "word": "not",
+      "start": 2.12,
+      "end": 2.32
+    },
+    {
+      "word": "to",
+      "start": 2.32,
+      "end": 2.5
+    },
+    {
+      "word": "add",
+      "start": 2.5,
+      "end": 2.64
+    },
+    {
+      "word": "another",
+      "start": 2.64,
+      "end": 2.86
+    },
+    {
+      "word": "network",
+      "start": 2.86,
+      "end": 3.2
+    },
+    {
+      "word": "boundary.",
+      "start": 3.2,
+      "end": 3.52
+    },
+    {
+      "word": "If",
+      "start": 3.94,
+      "end": 4.42
+    },
+    {
+      "word": "three",
+      "start": 4.42,
+      "end": 4.56
+    },
+    {
+      "word": "prompts",
+      "start": 4.56,
+      "end": 4.92
+    },
+    {
+      "word": "share",
+      "start": 4.92,
+      "end": 5.14
+    },
+    {
+      "word": "one",
+      "start": 5.14,
+      "end": 5.36
+    },
+    {
+      "word": "memory",
+      "start": 5.36,
+      "end": 5.66
+    },
+    {
+      "word": "buffer",
+      "start": 5.66,
+      "end": 5.88
+    },
+    {
+      "word": "inside",
+      "start": 5.88,
+      "end": 6.26
+    },
+    {
+      "word": "a",
+      "start": 6.26,
+      "end": 6.48
+    },
+    {
+      "word": "single",
+      "start": 6.48,
+      "end": 6.7
+    },
+    {
+      "word": "process",
+      "start": 6.7,
+      "end": 7.08
+    },
+    {
+      "word": "owned",
+      "start": 7.08,
+      "end": 7.4
+    },
+    {
+      "word": "by",
+      "start": 7.4,
+      "end": 7.6
+    },
+    {
+      "word": "one",
+      "start": 7.6,
+      "end": 7.78
+    },
+    {
+      "word": "small",
+      "start": 7.78,
+      "end": 8.02
+    },
+    {
+      "word": "team,",
+      "start": 8.02,
+      "end": 8.34
+    },
+    {
+      "word": "plain",
+      "start": 8.54,
+      "end": 8.8
+    },
+    {
+      "word": "function",
+      "start": 8.8,
+      "end": 9.02
+    },
+    {
+      "word": "calls",
+      "start": 9.02,
+      "end": 9.38
+    },
+    {
+      "word": "or",
+      "start": 9.38,
+      "end": 9.68
+    },
+    {
+      "word": "a",
+      "start": 9.68,
+      "end": 9.84
+    },
+    {
+      "word": "local",
+      "start": 9.84,
+      "end": 10.04
+    },
+    {
+      "word": "state",
+      "start": 10.04,
+      "end": 10.2
+    },
+    {
+      "word": "graph",
+      "start": 10.2,
+      "end": 10.48
+    },
+    {
+      "word": "remain",
+      "start": 10.48,
+      "end": 10.72
+    },
+    {
+      "word": "dramatically",
+      "start": 10.72,
+      "end": 11.1
+    },
+    {
+      "word": "faster",
+      "start": 11.1,
+      "end": 11.62
+    },
+    {
+      "word": "and",
+      "start": 11.62,
+      "end": 11.84
+    },
+    {
+      "word": "simpler",
+      "start": 11.84,
+      "end": 12.14
+    },
+    {
+      "word": "to",
+      "start": 12.14,
+      "end": 12.32
+    },
+    {
+      "word": "debug.",
+      "start": 12.32,
+      "end": 12.54
+    },
+    {
+      "word": "Reach",
+      "start": 12.94,
+      "end": 13.42
+    },
+    {
+      "word": "for",
+      "start": 13.42,
+      "end": 13.6
+    },
+    {
+      "word": "agent",
+      "start": 13.6,
+      "end": 13.88
+    },
+    {
+      "word": "-to",
+      "start": 13.88,
+      "end": 14.06
+    },
+    {
+      "word": "-agent",
+      "start": 14.06,
+      "end": 14.32
+    },
+    {
+      "word": "when",
+      "start": 14.32,
+      "end": 14.44
+    },
+    {
+      "word": "you",
+      "start": 14.44,
+      "end": 14.52
+    },
+    {
+      "word": "cross",
+      "start": 14.52,
+      "end": 14.72
+    },
+    {
+      "word": "real",
+      "start": 14.72,
+      "end": 15.0
+    },
+    {
+      "word": "organizational",
+      "start": 15.0,
+      "end": 15.46
+    },
+    {
+      "word": "lines,",
+      "start": 15.46,
+      "end": 16.02
+    },
+    {
+      "word": "separate",
+      "start": 16.32,
+      "end": 16.56
+    },
+    {
+      "word": "deployments,",
+      "start": 16.56,
+      "end": 17.2
+    },
+    {
+      "word": "mixed",
+      "start": 17.3,
+      "end": 17.46
+    },
+    {
+      "word": "programming",
+      "start": 17.46,
+      "end": 17.84
+    },
+    {
+      "word": "languages,",
+      "start": 17.84,
+      "end": 18.28
+    },
+    {
+      "word": "or",
+      "start": 18.56,
+      "end": 18.7
+    },
+    {
+      "word": "external",
+      "start": 18.7,
+      "end": 19.02
+    },
+    {
+      "word": "vendor",
+      "start": 19.02,
+      "end": 19.26
+    },
+    {
+      "word": "boundaries.",
+      "start": 19.26,
+      "end": 19.66
+    },
+    {
+      "word": "Use",
+      "start": 20.06,
+      "end": 20.54
+    },
+    {
+      "word": "local",
+      "start": 20.54,
+      "end": 20.88
+    },
+    {
+      "word": "orchestration",
+      "start": 20.88,
+      "end": 21.44
+    },
+    {
+      "word": "inside",
+      "start": 21.44,
+      "end": 21.74
+    },
+    {
+      "word": "a",
+      "start": 21.74,
+      "end": 21.96
+    },
+    {
+      "word": "team,",
+      "start": 21.96,
+      "end": 22.2
+    },
+    {
+      "word": "and",
+      "start": 22.3,
+      "end": 22.54
+    },
+    {
+      "word": "use",
+      "start": 22.54,
+      "end": 22.7
+    },
+    {
+      "word": "the",
+      "start": 22.7,
+      "end": 22.82
+    },
+    {
+      "word": "open",
+      "start": 22.82,
+      "end": 23.02
+    },
+    {
+      "word": "protocol",
+      "start": 23.02,
+      "end": 23.4
+    },
+    {
+      "word": "between",
+      "start": 23.4,
+      "end": 23.66
+    },
+    {
+      "word": "teams.",
+      "start": 23.66,
+      "end": 24.08
+    }
+  ]
+}

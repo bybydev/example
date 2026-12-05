@@ -1,0 +1,891 @@
+{
+  "audio": "019.because-the-protocol.mp3",
+  "paragraph": 19,
+  "text": "Because the protocol defines the wire format rather than a runtime, your favorite agent frameworks stop being walled gardens. An orchestrator built with the Google Agent Development Kit can smoothly delegate deep research to a Lang Graph service, while that researcher asks a Crew specialist to draft a structured brief. On screen you can see how cloud platforms, workflow engines, and custom microservices all plug into the same bus. Each team keeps the stack they already know best.",
+  "transcript": "Because the protocol defines the wire format rather than a runtime, your favorite agent frameworks stop being walled gardens. An orchestrator built with the Google Agent Development Kit can smoothly delegate deep research to a LandGraph service, while that researcher asks a crew specialist to draft a structured brief. On screen, you can see how cloud platforms, workflow engines, and custom microservices all plug into the same bus. Each team keeps the stack they already know best.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 25.68,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 35,
+      "word": "Lang",
+      "match": "approx",
+      "heard": "LandGraph",
+      "start": 11.46
+    },
+    {
+      "index": 36,
+      "word": "Graph",
+      "match": "approx",
+      "heard": "LandGraph",
+      "start": 11.638
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Because",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.32,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "protocol",
+      "start": 0.46,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "defines",
+      "start": 0.78,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.18,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "wire",
+      "start": 1.52,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "format",
+      "start": 1.7,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "rather",
+      "start": 2.06,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 2.36,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.64,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "runtime,",
+      "start": 2.72,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 3.34,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "favorite",
+      "start": 3.68,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 3.98,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "frameworks",
+      "start": 4.2,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "stop",
+      "start": 4.66,
+      "end": 5.16,
+      "match": "exact"
+    },
+    {
+      "word": "being",
+      "start": 5.16,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "walled",
+      "start": 5.48,
+      "end": 5.92,
+      "match": "exact"
+    },
+    {
+      "word": "gardens.",
+      "start": 5.92,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "An",
+      "start": 6.58,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "orchestrator",
+      "start": 7.14,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 7.64,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 7.88,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.12,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "Google",
+      "start": 8.22,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 8.36,
+      "end": 8.66,
+      "match": "exact"
+    },
+    {
+      "word": "Development",
+      "start": 8.66,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "Kit",
+      "start": 8.94,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 9.34,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "smoothly",
+      "start": 9.62,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "delegate",
+      "start": 9.94,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "deep",
+      "start": 10.34,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "research",
+      "start": 10.7,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.1,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.34,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "Lang",
+      "start": 11.46,
+      "end": 11.638,
+      "match": "approx",
+      "heard": "LandGraph"
+    },
+    {
+      "word": "Graph",
+      "start": 11.638,
+      "end": 11.86,
+      "match": "approx",
+      "heard": "LandGraph"
+    },
+    {
+      "word": "service,",
+      "start": 11.86,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 12.36,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 12.72,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "researcher",
+      "start": 12.86,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "asks",
+      "start": 13.26,
+      "end": 13.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.66,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "Crew",
+      "start": 13.92,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "specialist",
+      "start": 14.08,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.48,
+      "end": 14.82,
+      "match": "exact"
+    },
+    {
+      "word": "draft",
+      "start": 14.82,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.06,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "structured",
+      "start": 15.22,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "brief.",
+      "start": 15.52,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "On",
+      "start": 16.32,
+      "end": 16.88,
+      "match": "exact"
+    },
+    {
+      "word": "screen",
+      "start": 16.88,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 17.3,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 17.42,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 17.52,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 17.74,
+      "end": 17.88,
+      "match": "exact"
+    },
+    {
+      "word": "cloud",
+      "start": 17.88,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "platforms,",
+      "start": 18.18,
+      "end": 18.64,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 18.98,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "engines,",
+      "start": 19.24,
+      "end": 19.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.92,
+      "end": 20.08,
+      "match": "exact"
+    },
+    {
+      "word": "custom",
+      "start": 20.08,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "microservices",
+      "start": 20.36,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 21.02,
+      "end": 21.4,
+      "match": "exact"
+    },
+    {
+      "word": "plug",
+      "start": 21.4,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 21.66,
+      "end": 21.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.82,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 21.96,
+      "end": 22.16,
+      "match": "exact"
+    },
+    {
+      "word": "bus.",
+      "start": 22.16,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 22.74,
+      "end": 23.3,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 23.3,
+      "end": 23.54,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 23.54,
+      "end": 23.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.88,
+      "end": 24.04,
+      "match": "exact"
+    },
+    {
+      "word": "stack",
+      "start": 24.04,
+      "end": 24.28,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 24.28,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 24.48,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "know",
+      "start": 24.72,
+      "end": 24.94,
+      "match": "exact"
+    },
+    {
+      "word": "best.",
+      "start": 24.94,
+      "end": 25.16,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Because",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "the",
+      "start": 0.32,
+      "end": 0.46
+    },
+    {
+      "word": "protocol",
+      "start": 0.46,
+      "end": 0.78
+    },
+    {
+      "word": "defines",
+      "start": 0.78,
+      "end": 1.18
+    },
+    {
+      "word": "the",
+      "start": 1.18,
+      "end": 1.52
+    },
+    {
+      "word": "wire",
+      "start": 1.52,
+      "end": 1.7
+    },
+    {
+      "word": "format",
+      "start": 1.7,
+      "end": 2.06
+    },
+    {
+      "word": "rather",
+      "start": 2.06,
+      "end": 2.36
+    },
+    {
+      "word": "than",
+      "start": 2.36,
+      "end": 2.64
+    },
+    {
+      "word": "a",
+      "start": 2.64,
+      "end": 2.72
+    },
+    {
+      "word": "runtime,",
+      "start": 2.72,
+      "end": 2.96
+    },
+    {
+      "word": "your",
+      "start": 3.34,
+      "end": 3.68
+    },
+    {
+      "word": "favorite",
+      "start": 3.68,
+      "end": 3.98
+    },
+    {
+      "word": "agent",
+      "start": 3.98,
+      "end": 4.2
+    },
+    {
+      "word": "frameworks",
+      "start": 4.2,
+      "end": 4.66
+    },
+    {
+      "word": "stop",
+      "start": 4.66,
+      "end": 5.16
+    },
+    {
+      "word": "being",
+      "start": 5.16,
+      "end": 5.48
+    },
+    {
+      "word": "walled",
+      "start": 5.48,
+      "end": 5.92
+    },
+    {
+      "word": "gardens.",
+      "start": 5.92,
+      "end": 6.22
+    },
+    {
+      "word": "An",
+      "start": 6.58,
+      "end": 7.14
+    },
+    {
+      "word": "orchestrator",
+      "start": 7.14,
+      "end": 7.64
+    },
+    {
+      "word": "built",
+      "start": 7.64,
+      "end": 7.88
+    },
+    {
+      "word": "with",
+      "start": 7.88,
+      "end": 8.12
+    },
+    {
+      "word": "the",
+      "start": 8.12,
+      "end": 8.22
+    },
+    {
+      "word": "Google",
+      "start": 8.22,
+      "end": 8.36
+    },
+    {
+      "word": "Agent",
+      "start": 8.36,
+      "end": 8.66
+    },
+    {
+      "word": "Development",
+      "start": 8.66,
+      "end": 8.94
+    },
+    {
+      "word": "Kit",
+      "start": 8.94,
+      "end": 9.34
+    },
+    {
+      "word": "can",
+      "start": 9.34,
+      "end": 9.62
+    },
+    {
+      "word": "smoothly",
+      "start": 9.62,
+      "end": 9.94
+    },
+    {
+      "word": "delegate",
+      "start": 9.94,
+      "end": 10.34
+    },
+    {
+      "word": "deep",
+      "start": 10.34,
+      "end": 10.7
+    },
+    {
+      "word": "research",
+      "start": 10.7,
+      "end": 11.1
+    },
+    {
+      "word": "to",
+      "start": 11.1,
+      "end": 11.34
+    },
+    {
+      "word": "a",
+      "start": 11.34,
+      "end": 11.46
+    },
+    {
+      "word": "LandGraph",
+      "start": 11.46,
+      "end": 11.86
+    },
+    {
+      "word": "service,",
+      "start": 11.86,
+      "end": 12.12
+    },
+    {
+      "word": "while",
+      "start": 12.36,
+      "end": 12.72
+    },
+    {
+      "word": "that",
+      "start": 12.72,
+      "end": 12.86
+    },
+    {
+      "word": "researcher",
+      "start": 12.86,
+      "end": 13.26
+    },
+    {
+      "word": "asks",
+      "start": 13.26,
+      "end": 13.66
+    },
+    {
+      "word": "a",
+      "start": 13.66,
+      "end": 13.92
+    },
+    {
+      "word": "crew",
+      "start": 13.92,
+      "end": 14.08
+    },
+    {
+      "word": "specialist",
+      "start": 14.08,
+      "end": 14.48
+    },
+    {
+      "word": "to",
+      "start": 14.48,
+      "end": 14.82
+    },
+    {
+      "word": "draft",
+      "start": 14.82,
+      "end": 15.06
+    },
+    {
+      "word": "a",
+      "start": 15.06,
+      "end": 15.22
+    },
+    {
+      "word": "structured",
+      "start": 15.22,
+      "end": 15.52
+    },
+    {
+      "word": "brief.",
+      "start": 15.52,
+      "end": 15.84
+    },
+    {
+      "word": "On",
+      "start": 16.32,
+      "end": 16.88
+    },
+    {
+      "word": "screen,",
+      "start": 16.88,
+      "end": 17.16
+    },
+    {
+      "word": "you",
+      "start": 17.3,
+      "end": 17.42
+    },
+    {
+      "word": "can",
+      "start": 17.42,
+      "end": 17.52
+    },
+    {
+      "word": "see",
+      "start": 17.52,
+      "end": 17.74
+    },
+    {
+      "word": "how",
+      "start": 17.74,
+      "end": 17.88
+    },
+    {
+      "word": "cloud",
+      "start": 17.88,
+      "end": 18.18
+    },
+    {
+      "word": "platforms,",
+      "start": 18.18,
+      "end": 18.64
+    },
+    {
+      "word": "workflow",
+      "start": 18.98,
+      "end": 19.24
+    },
+    {
+      "word": "engines,",
+      "start": 19.24,
+      "end": 19.64
+    },
+    {
+      "word": "and",
+      "start": 19.92,
+      "end": 20.08
+    },
+    {
+      "word": "custom",
+      "start": 20.08,
+      "end": 20.36
+    },
+    {
+      "word": "microservices",
+      "start": 20.36,
+      "end": 21.02
+    },
+    {
+      "word": "all",
+      "start": 21.02,
+      "end": 21.4
+    },
+    {
+      "word": "plug",
+      "start": 21.4,
+      "end": 21.66
+    },
+    {
+      "word": "into",
+      "start": 21.66,
+      "end": 21.82
+    },
+    {
+      "word": "the",
+      "start": 21.82,
+      "end": 21.96
+    },
+    {
+      "word": "same",
+      "start": 21.96,
+      "end": 22.16
+    },
+    {
+      "word": "bus.",
+      "start": 22.16,
+      "end": 22.34
+    },
+    {
+      "word": "Each",
+      "start": 22.74,
+      "end": 23.3
+    },
+    {
+      "word": "team",
+      "start": 23.3,
+      "end": 23.54
+    },
+    {
+      "word": "keeps",
+      "start": 23.54,
+      "end": 23.88
+    },
+    {
+      "word": "the",
+      "start": 23.88,
+      "end": 24.04
+    },
+    {
+      "word": "stack",
+      "start": 24.04,
+      "end": 24.28
+    },
+    {
+      "word": "they",
+      "start": 24.28,
+      "end": 24.48
+    },
+    {
+      "word": "already",
+      "start": 24.48,
+      "end": 24.72
+    },
+    {
+      "word": "know",
+      "start": 24.72,
+      "end": 24.94
+    },
+    {
+      "word": "best.",
+      "start": 24.94,
+      "end": 25.16
+    }
+  ]
+}

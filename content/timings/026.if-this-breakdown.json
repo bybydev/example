@@ -1,0 +1,604 @@
+{
+  "audio": "026.if-this-breakdown.mp3",
+  "paragraph": 26,
+  "text": "If this breakdown helped clarify how independent agents work together, hit the like button and subscribe for more practical engineering explainers. Drop a comment below telling me which two agents or frameworks you would connect first with this protocol. Thanks so much for watching, and I will see you in the next one.",
+  "transcript": "If this breakdown helped clarify how independent agents work together, hit the like button and subscribe for more practical engineering explainers. Drop a comment below telling me which two agents or frameworks you would connect first with this protocol. Thanks so much for watching, and I will see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 14.76,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "breakdown",
+      "start": 0.4,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 0.78,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "clarify",
+      "start": 1.06,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 1.5,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "independent",
+      "start": 1.88,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 2.18,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 2.64,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "together,",
+      "start": 2.92,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 3.48,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.84,
+      "end": 4.0,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 4.0,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "button",
+      "start": 4.16,
+      "end": 4.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.4,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 4.7,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 4.98,
+      "end": 5.3,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 5.3,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "practical",
+      "start": 5.44,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 5.82,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "explainers.",
+      "start": 6.18,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "Drop",
+      "start": 7.14,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.6,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 7.74,
+      "end": 8.0,
+      "match": "exact"
+    },
+    {
+      "word": "below",
+      "start": 8.0,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "telling",
+      "start": 8.22,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "me",
+      "start": 8.54,
+      "end": 8.68,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 8.68,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 8.84,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 9.0,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 9.36,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "frameworks",
+      "start": 9.5,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 9.88,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "would",
+      "start": 10.12,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "connect",
+      "start": 10.2,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 10.42,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 10.7,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 10.92,
+      "end": 11.06,
+      "match": "exact"
+    },
+    {
+      "word": "protocol.",
+      "start": 11.06,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 11.84,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 12.3,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 12.4,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 12.56,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 12.66,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.08,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "I",
+      "start": 13.34,
+      "end": 13.4,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 13.4,
+      "end": 13.5,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 13.5,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 13.64,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 13.72,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.82,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 13.86,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 14.04,
+      "end": 14.22,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4
+    },
+    {
+      "word": "breakdown",
+      "start": 0.4,
+      "end": 0.78
+    },
+    {
+      "word": "helped",
+      "start": 0.78,
+      "end": 1.06
+    },
+    {
+      "word": "clarify",
+      "start": 1.06,
+      "end": 1.5
+    },
+    {
+      "word": "how",
+      "start": 1.5,
+      "end": 1.88
+    },
+    {
+      "word": "independent",
+      "start": 1.88,
+      "end": 2.18
+    },
+    {
+      "word": "agents",
+      "start": 2.18,
+      "end": 2.64
+    },
+    {
+      "word": "work",
+      "start": 2.64,
+      "end": 2.92
+    },
+    {
+      "word": "together,",
+      "start": 2.92,
+      "end": 3.28
+    },
+    {
+      "word": "hit",
+      "start": 3.48,
+      "end": 3.84
+    },
+    {
+      "word": "the",
+      "start": 3.84,
+      "end": 4.0
+    },
+    {
+      "word": "like",
+      "start": 4.0,
+      "end": 4.16
+    },
+    {
+      "word": "button",
+      "start": 4.16,
+      "end": 4.4
+    },
+    {
+      "word": "and",
+      "start": 4.4,
+      "end": 4.7
+    },
+    {
+      "word": "subscribe",
+      "start": 4.7,
+      "end": 4.98
+    },
+    {
+      "word": "for",
+      "start": 4.98,
+      "end": 5.3
+    },
+    {
+      "word": "more",
+      "start": 5.3,
+      "end": 5.44
+    },
+    {
+      "word": "practical",
+      "start": 5.44,
+      "end": 5.82
+    },
+    {
+      "word": "engineering",
+      "start": 5.82,
+      "end": 6.18
+    },
+    {
+      "word": "explainers.",
+      "start": 6.18,
+      "end": 6.96
+    },
+    {
+      "word": "Drop",
+      "start": 7.14,
+      "end": 7.6
+    },
+    {
+      "word": "a",
+      "start": 7.6,
+      "end": 7.74
+    },
+    {
+      "word": "comment",
+      "start": 7.74,
+      "end": 8.0
+    },
+    {
+      "word": "below",
+      "start": 8.0,
+      "end": 8.22
+    },
+    {
+      "word": "telling",
+      "start": 8.22,
+      "end": 8.54
+    },
+    {
+      "word": "me",
+      "start": 8.54,
+      "end": 8.68
+    },
+    {
+      "word": "which",
+      "start": 8.68,
+      "end": 8.84
+    },
+    {
+      "word": "two",
+      "start": 8.84,
+      "end": 9.0
+    },
+    {
+      "word": "agents",
+      "start": 9.0,
+      "end": 9.36
+    },
+    {
+      "word": "or",
+      "start": 9.36,
+      "end": 9.5
+    },
+    {
+      "word": "frameworks",
+      "start": 9.5,
+      "end": 9.88
+    },
+    {
+      "word": "you",
+      "start": 9.88,
+      "end": 10.12
+    },
+    {
+      "word": "would",
+      "start": 10.12,
+      "end": 10.2
+    },
+    {
+      "word": "connect",
+      "start": 10.2,
+      "end": 10.42
+    },
+    {
+      "word": "first",
+      "start": 10.42,
+      "end": 10.7
+    },
+    {
+      "word": "with",
+      "start": 10.7,
+      "end": 10.92
+    },
+    {
+      "word": "this",
+      "start": 10.92,
+      "end": 11.06
+    },
+    {
+      "word": "protocol.",
+      "start": 11.06,
+      "end": 11.38
+    },
+    {
+      "word": "Thanks",
+      "start": 11.84,
+      "end": 12.3
+    },
+    {
+      "word": "so",
+      "start": 12.3,
+      "end": 12.4
+    },
+    {
+      "word": "much",
+      "start": 12.4,
+      "end": 12.56
+    },
+    {
+      "word": "for",
+      "start": 12.56,
+      "end": 12.66
+    },
+    {
+      "word": "watching,",
+      "start": 12.66,
+      "end": 12.98
+    },
+    {
+      "word": "and",
+      "start": 13.08,
+      "end": 13.34
+    },
+    {
+      "word": "I",
+      "start": 13.34,
+      "end": 13.4
+    },
+    {
+      "word": "will",
+      "start": 13.4,
+      "end": 13.5
+    },
+    {
+      "word": "see",
+      "start": 13.5,
+      "end": 13.64
+    },
+    {
+      "word": "you",
+      "start": 13.64,
+      "end": 13.72
+    },
+    {
+      "word": "in",
+      "start": 13.72,
+      "end": 13.82
+    },
+    {
+      "word": "the",
+      "start": 13.82,
+      "end": 13.86
+    },
+    {
+      "word": "next",
+      "start": 13.86,
+      "end": 14.04
+    },
+    {
+      "word": "one.",
+      "start": 14.04,
+      "end": 14.22
+    }
+  ]
+}

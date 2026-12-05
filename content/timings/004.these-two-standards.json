@@ -1,0 +1,901 @@
+{
+  "audio": "004.these-two-standards.mp3",
+  "paragraph": 4,
+  "text": "These two standards never compete. In a real production system, they reinforce each other seamlessly. Imagine a customer request arriving at your front desk orchestrator. It speaks Agent to Agent horizontally to delegate invoice verification to a finance specialist. Inside its own private boundary, that specialist speaks the Model Context Protocol vertically to query your billing database and pull a signed receipt. Once finished, it hands a clean verified summary back across the wire without exposing a single internal tool.",
+  "transcript": "These two standards never compete. In a real production system, they reinforce each other seamlessly. Imagine a customer request arriving at your front desk orchestrator. It speaks agent to agent horizontally to delegate invoice verification to a finance specialist. Inside its own private boundary, that specialist speaks the model context protocol vertically to query your billing database and pull a signed receipt. Once finished, it hands a clean verified summary back across the wire without exposing a single internal tool.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 25.6,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "These",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 0.28,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "standards",
+      "start": 0.48,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 0.82,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "compete.",
+      "start": 1.22,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 1.82,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.24,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 2.32,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 2.46,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "system,",
+      "start": 2.72,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 3.3,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "reinforce",
+      "start": 3.42,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 3.76,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "other",
+      "start": 4.04,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "seamlessly.",
+      "start": 4.26,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "Imagine",
+      "start": 5.26,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.78,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "customer",
+      "start": 5.96,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 6.24,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "arriving",
+      "start": 6.5,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 6.88,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 7.18,
+      "end": 7.24,
+      "match": "exact"
+    },
+    {
+      "word": "front",
+      "start": 7.24,
+      "end": 7.42,
+      "match": "exact"
+    },
+    {
+      "word": "desk",
+      "start": 7.42,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "orchestrator.",
+      "start": 7.62,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 8.32,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "speaks",
+      "start": 8.7,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 8.86,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.28,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 9.42,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "horizontally",
+      "start": 9.6,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.98,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "delegate",
+      "start": 10.6,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "invoice",
+      "start": 10.88,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 11.26,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.62,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.08,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "finance",
+      "start": 12.16,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "specialist.",
+      "start": 12.42,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "Inside",
+      "start": 13.18,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 13.68,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 13.9,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 14.0,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "boundary,",
+      "start": 14.26,
+      "end": 14.58,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.86,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "specialist",
+      "start": 15.04,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "speaks",
+      "start": 15.44,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.72,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "Model",
+      "start": 15.96,
+      "end": 16.16,
+      "match": "exact"
+    },
+    {
+      "word": "Context",
+      "start": 16.16,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "Protocol",
+      "start": 16.5,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "vertically",
+      "start": 16.82,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.34,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "query",
+      "start": 17.74,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 17.94,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "billing",
+      "start": 18.12,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 18.32,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.62,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 19.04,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.18,
+      "end": 19.32,
+      "match": "exact"
+    },
+    {
+      "word": "signed",
+      "start": 19.32,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "receipt.",
+      "start": 19.52,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "Once",
+      "start": 20.04,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "finished,",
+      "start": 20.54,
+      "end": 20.88,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 21.02,
+      "end": 21.28,
+      "match": "exact"
+    },
+    {
+      "word": "hands",
+      "start": 21.28,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.44,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 21.54,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "verified",
+      "start": 21.72,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "summary",
+      "start": 21.96,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 22.4,
+      "end": 22.68,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 22.68,
+      "end": 22.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.94,
+      "end": 23.14,
+      "match": "exact"
+    },
+    {
+      "word": "wire",
+      "start": 23.14,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 23.34,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "exposing",
+      "start": 23.62,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.98,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 24.18,
+      "end": 24.38,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 24.38,
+      "end": 24.64,
+      "match": "exact"
+    },
+    {
+      "word": "tool.",
+      "start": 24.64,
+      "end": 24.98,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "These",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "two",
+      "start": 0.28,
+      "end": 0.48
+    },
+    {
+      "word": "standards",
+      "start": 0.48,
+      "end": 0.82
+    },
+    {
+      "word": "never",
+      "start": 0.82,
+      "end": 1.22
+    },
+    {
+      "word": "compete.",
+      "start": 1.22,
+      "end": 1.6
+    },
+    {
+      "word": "In",
+      "start": 1.82,
+      "end": 2.24
+    },
+    {
+      "word": "a",
+      "start": 2.24,
+      "end": 2.32
+    },
+    {
+      "word": "real",
+      "start": 2.32,
+      "end": 2.46
+    },
+    {
+      "word": "production",
+      "start": 2.46,
+      "end": 2.72
+    },
+    {
+      "word": "system,",
+      "start": 2.72,
+      "end": 3.04
+    },
+    {
+      "word": "they",
+      "start": 3.3,
+      "end": 3.42
+    },
+    {
+      "word": "reinforce",
+      "start": 3.42,
+      "end": 3.76
+    },
+    {
+      "word": "each",
+      "start": 3.76,
+      "end": 4.04
+    },
+    {
+      "word": "other",
+      "start": 4.04,
+      "end": 4.26
+    },
+    {
+      "word": "seamlessly.",
+      "start": 4.26,
+      "end": 4.64
+    },
+    {
+      "word": "Imagine",
+      "start": 5.26,
+      "end": 5.78
+    },
+    {
+      "word": "a",
+      "start": 5.78,
+      "end": 5.96
+    },
+    {
+      "word": "customer",
+      "start": 5.96,
+      "end": 6.24
+    },
+    {
+      "word": "request",
+      "start": 6.24,
+      "end": 6.5
+    },
+    {
+      "word": "arriving",
+      "start": 6.5,
+      "end": 6.88
+    },
+    {
+      "word": "at",
+      "start": 6.88,
+      "end": 7.18
+    },
+    {
+      "word": "your",
+      "start": 7.18,
+      "end": 7.24
+    },
+    {
+      "word": "front",
+      "start": 7.24,
+      "end": 7.42
+    },
+    {
+      "word": "desk",
+      "start": 7.42,
+      "end": 7.62
+    },
+    {
+      "word": "orchestrator.",
+      "start": 7.62,
+      "end": 8.16
+    },
+    {
+      "word": "It",
+      "start": 8.32,
+      "end": 8.7
+    },
+    {
+      "word": "speaks",
+      "start": 8.7,
+      "end": 8.86
+    },
+    {
+      "word": "agent",
+      "start": 8.86,
+      "end": 9.28
+    },
+    {
+      "word": "to",
+      "start": 9.28,
+      "end": 9.42
+    },
+    {
+      "word": "agent",
+      "start": 9.42,
+      "end": 9.6
+    },
+    {
+      "word": "horizontally",
+      "start": 9.6,
+      "end": 9.98
+    },
+    {
+      "word": "to",
+      "start": 9.98,
+      "end": 10.6
+    },
+    {
+      "word": "delegate",
+      "start": 10.6,
+      "end": 10.88
+    },
+    {
+      "word": "invoice",
+      "start": 10.88,
+      "end": 11.26
+    },
+    {
+      "word": "verification",
+      "start": 11.26,
+      "end": 11.62
+    },
+    {
+      "word": "to",
+      "start": 11.62,
+      "end": 12.08
+    },
+    {
+      "word": "a",
+      "start": 12.08,
+      "end": 12.16
+    },
+    {
+      "word": "finance",
+      "start": 12.16,
+      "end": 12.42
+    },
+    {
+      "word": "specialist.",
+      "start": 12.42,
+      "end": 12.82
+    },
+    {
+      "word": "Inside",
+      "start": 13.18,
+      "end": 13.68
+    },
+    {
+      "word": "its",
+      "start": 13.68,
+      "end": 13.9
+    },
+    {
+      "word": "own",
+      "start": 13.9,
+      "end": 14.0
+    },
+    {
+      "word": "private",
+      "start": 14.0,
+      "end": 14.26
+    },
+    {
+      "word": "boundary,",
+      "start": 14.26,
+      "end": 14.58
+    },
+    {
+      "word": "that",
+      "start": 14.86,
+      "end": 15.04
+    },
+    {
+      "word": "specialist",
+      "start": 15.04,
+      "end": 15.44
+    },
+    {
+      "word": "speaks",
+      "start": 15.44,
+      "end": 15.72
+    },
+    {
+      "word": "the",
+      "start": 15.72,
+      "end": 15.96
+    },
+    {
+      "word": "model",
+      "start": 15.96,
+      "end": 16.16
+    },
+    {
+      "word": "context",
+      "start": 16.16,
+      "end": 16.5
+    },
+    {
+      "word": "protocol",
+      "start": 16.5,
+      "end": 16.82
+    },
+    {
+      "word": "vertically",
+      "start": 16.82,
+      "end": 17.34
+    },
+    {
+      "word": "to",
+      "start": 17.34,
+      "end": 17.74
+    },
+    {
+      "word": "query",
+      "start": 17.74,
+      "end": 17.94
+    },
+    {
+      "word": "your",
+      "start": 17.94,
+      "end": 18.12
+    },
+    {
+      "word": "billing",
+      "start": 18.12,
+      "end": 18.32
+    },
+    {
+      "word": "database",
+      "start": 18.32,
+      "end": 18.62
+    },
+    {
+      "word": "and",
+      "start": 18.62,
+      "end": 19.04
+    },
+    {
+      "word": "pull",
+      "start": 19.04,
+      "end": 19.18
+    },
+    {
+      "word": "a",
+      "start": 19.18,
+      "end": 19.32
+    },
+    {
+      "word": "signed",
+      "start": 19.32,
+      "end": 19.52
+    },
+    {
+      "word": "receipt.",
+      "start": 19.52,
+      "end": 19.78
+    },
+    {
+      "word": "Once",
+      "start": 20.04,
+      "end": 20.54
+    },
+    {
+      "word": "finished,",
+      "start": 20.54,
+      "end": 20.88
+    },
+    {
+      "word": "it",
+      "start": 21.02,
+      "end": 21.28
+    },
+    {
+      "word": "hands",
+      "start": 21.28,
+      "end": 21.44
+    },
+    {
+      "word": "a",
+      "start": 21.44,
+      "end": 21.54
+    },
+    {
+      "word": "clean",
+      "start": 21.54,
+      "end": 21.72
+    },
+    {
+      "word": "verified",
+      "start": 21.72,
+      "end": 21.96
+    },
+    {
+      "word": "summary",
+      "start": 21.96,
+      "end": 22.4
+    },
+    {
+      "word": "back",
+      "start": 22.4,
+      "end": 22.68
+    },
+    {
+      "word": "across",
+      "start": 22.68,
+      "end": 22.94
+    },
+    {
+      "word": "the",
+      "start": 22.94,
+      "end": 23.14
+    },
+    {
+      "word": "wire",
+      "start": 23.14,
+      "end": 23.34
+    },
+    {
+      "word": "without",
+      "start": 23.34,
+      "end": 23.62
+    },
+    {
+      "word": "exposing",
+      "start": 23.62,
+      "end": 23.98
+    },
+    {
+      "word": "a",
+      "start": 23.98,
+      "end": 24.18
+    },
+    {
+      "word": "single",
+      "start": 24.18,
+      "end": 24.38
+    },
+    {
+      "word": "internal",
+      "start": 24.38,
+      "end": 24.64
+    },
+    {
+      "word": "tool.",
+      "start": 24.64,
+      "end": 24.98
+    }
+  ]
+}

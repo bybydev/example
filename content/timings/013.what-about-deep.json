@@ -1,0 +1,879 @@
+{
+  "audio": "013.what-about-deep.mp3",
+  "paragraph": 13,
+  "text": "What about deep research or compliance reviews that run for hours after the user closes their laptop? Keeping an open stream alive that long is fragile. Instead, the client registers a push notification webhook address on the task. Whenever the remote agent finishes or needs human input, it sends a signed callback straight to your server. And as the specification has matured, it also added high performance binary transport options alongside clean protocol extensions for custom domain workflows.",
+  "transcript": "What about deep research or compliance reviews that run for hours after the user closes their laptop? Keeping an open stream alive that long is fragile. Instead, the client registers a push notification webhook address on the task. Whenever the remote agent finishes or needs human input, it sends a signed callback straight to your server. And as the specification has matured, it also added high-performance binary transport options alongside clean protocol extensions for custom domain workflows.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 26.2,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "What",
+      "start": 0.0,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 0.48,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "deep",
+      "start": 0.66,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "research",
+      "start": 0.94,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 1.4,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "compliance",
+      "start": 1.62,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "reviews",
+      "start": 1.94,
+      "end": 2.3,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.3,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 2.66,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 2.82,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "hours",
+      "start": 2.98,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 3.38,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.72,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "user",
+      "start": 3.86,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "closes",
+      "start": 4.04,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 4.36,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "laptop?",
+      "start": 4.56,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "Keeping",
+      "start": 5.32,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 5.88,
+      "end": 6.02,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 6.02,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "stream",
+      "start": 6.24,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "alive",
+      "start": 6.48,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 6.72,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "long",
+      "start": 7.04,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 7.28,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "fragile.",
+      "start": 7.54,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "Instead,",
+      "start": 8.1,
+      "end": 8.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.84,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 9.16,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "registers",
+      "start": 9.42,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.88,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "push",
+      "start": 10.06,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "notification",
+      "start": 10.28,
+      "end": 10.54,
+      "match": "exact"
+    },
+    {
+      "word": "webhook",
+      "start": 10.54,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "address",
+      "start": 11.28,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 11.46,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.68,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "task.",
+      "start": 11.78,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "Whenever",
+      "start": 12.28,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.82,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "remote",
+      "start": 13.02,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 13.18,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "finishes",
+      "start": 13.46,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.88,
+      "end": 14.2,
+      "match": "exact"
+    },
+    {
+      "word": "needs",
+      "start": 14.2,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 14.4,
+      "end": 14.64,
+      "match": "exact"
+    },
+    {
+      "word": "input,",
+      "start": 14.64,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 15.18,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "sends",
+      "start": 15.5,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.76,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "signed",
+      "start": 15.88,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "callback",
+      "start": 16.14,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "straight",
+      "start": 16.6,
+      "end": 16.88,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 16.88,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 17.1,
+      "end": 17.2,
+      "match": "exact"
+    },
+    {
+      "word": "server.",
+      "start": 17.2,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "And",
+      "start": 17.7,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 18.1,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.24,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 18.36,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 18.72,
+      "end": 19.08,
+      "match": "exact"
+    },
+    {
+      "word": "matured,",
+      "start": 19.08,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 19.62,
+      "end": 19.92,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 19.92,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "added",
+      "start": 20.14,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 20.38,
+      "end": 20.66,
+      "match": "exact"
+    },
+    {
+      "word": "performance",
+      "start": 20.66,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "binary",
+      "start": 21.02,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "transport",
+      "start": 21.34,
+      "end": 21.7,
+      "match": "exact"
+    },
+    {
+      "word": "options",
+      "start": 21.7,
+      "end": 22.28,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 22.28,
+      "end": 22.72,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 22.72,
+      "end": 23.2,
+      "match": "exact"
+    },
+    {
+      "word": "protocol",
+      "start": 23.2,
+      "end": 23.5,
+      "match": "exact"
+    },
+    {
+      "word": "extensions",
+      "start": 23.5,
+      "end": 24.02,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 24.02,
+      "end": 24.46,
+      "match": "exact"
+    },
+    {
+      "word": "custom",
+      "start": 24.46,
+      "end": 24.78,
+      "match": "exact"
+    },
+    {
+      "word": "domain",
+      "start": 24.78,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "workflows.",
+      "start": 25.06,
+      "end": 25.42,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "What",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": "about",
+      "start": 0.48,
+      "end": 0.66
+    },
+    {
+      "word": "deep",
+      "start": 0.66,
+      "end": 0.94
+    },
+    {
+      "word": "research",
+      "start": 0.94,
+      "end": 1.4
+    },
+    {
+      "word": "or",
+      "start": 1.4,
+      "end": 1.62
+    },
+    {
+      "word": "compliance",
+      "start": 1.62,
+      "end": 1.94
+    },
+    {
+      "word": "reviews",
+      "start": 1.94,
+      "end": 2.3
+    },
+    {
+      "word": "that",
+      "start": 2.3,
+      "end": 2.66
+    },
+    {
+      "word": "run",
+      "start": 2.66,
+      "end": 2.82
+    },
+    {
+      "word": "for",
+      "start": 2.82,
+      "end": 2.98
+    },
+    {
+      "word": "hours",
+      "start": 2.98,
+      "end": 3.38
+    },
+    {
+      "word": "after",
+      "start": 3.38,
+      "end": 3.72
+    },
+    {
+      "word": "the",
+      "start": 3.72,
+      "end": 3.86
+    },
+    {
+      "word": "user",
+      "start": 3.86,
+      "end": 4.04
+    },
+    {
+      "word": "closes",
+      "start": 4.04,
+      "end": 4.36
+    },
+    {
+      "word": "their",
+      "start": 4.36,
+      "end": 4.56
+    },
+    {
+      "word": "laptop?",
+      "start": 4.56,
+      "end": 4.84
+    },
+    {
+      "word": "Keeping",
+      "start": 5.32,
+      "end": 5.88
+    },
+    {
+      "word": "an",
+      "start": 5.88,
+      "end": 6.02
+    },
+    {
+      "word": "open",
+      "start": 6.02,
+      "end": 6.24
+    },
+    {
+      "word": "stream",
+      "start": 6.24,
+      "end": 6.48
+    },
+    {
+      "word": "alive",
+      "start": 6.48,
+      "end": 6.72
+    },
+    {
+      "word": "that",
+      "start": 6.72,
+      "end": 7.04
+    },
+    {
+      "word": "long",
+      "start": 7.04,
+      "end": 7.28
+    },
+    {
+      "word": "is",
+      "start": 7.28,
+      "end": 7.54
+    },
+    {
+      "word": "fragile.",
+      "start": 7.54,
+      "end": 7.9
+    },
+    {
+      "word": "Instead,",
+      "start": 8.1,
+      "end": 8.58
+    },
+    {
+      "word": "the",
+      "start": 8.84,
+      "end": 9.16
+    },
+    {
+      "word": "client",
+      "start": 9.16,
+      "end": 9.42
+    },
+    {
+      "word": "registers",
+      "start": 9.42,
+      "end": 9.88
+    },
+    {
+      "word": "a",
+      "start": 9.88,
+      "end": 10.06
+    },
+    {
+      "word": "push",
+      "start": 10.06,
+      "end": 10.28
+    },
+    {
+      "word": "notification",
+      "start": 10.28,
+      "end": 10.54
+    },
+    {
+      "word": "webhook",
+      "start": 10.54,
+      "end": 11.28
+    },
+    {
+      "word": "address",
+      "start": 11.28,
+      "end": 11.46
+    },
+    {
+      "word": "on",
+      "start": 11.46,
+      "end": 11.68
+    },
+    {
+      "word": "the",
+      "start": 11.68,
+      "end": 11.78
+    },
+    {
+      "word": "task.",
+      "start": 11.78,
+      "end": 12.0
+    },
+    {
+      "word": "Whenever",
+      "start": 12.28,
+      "end": 12.82
+    },
+    {
+      "word": "the",
+      "start": 12.82,
+      "end": 13.02
+    },
+    {
+      "word": "remote",
+      "start": 13.02,
+      "end": 13.18
+    },
+    {
+      "word": "agent",
+      "start": 13.18,
+      "end": 13.46
+    },
+    {
+      "word": "finishes",
+      "start": 13.46,
+      "end": 13.88
+    },
+    {
+      "word": "or",
+      "start": 13.88,
+      "end": 14.2
+    },
+    {
+      "word": "needs",
+      "start": 14.2,
+      "end": 14.4
+    },
+    {
+      "word": "human",
+      "start": 14.4,
+      "end": 14.64
+    },
+    {
+      "word": "input,",
+      "start": 14.64,
+      "end": 14.96
+    },
+    {
+      "word": "it",
+      "start": 15.18,
+      "end": 15.5
+    },
+    {
+      "word": "sends",
+      "start": 15.5,
+      "end": 15.76
+    },
+    {
+      "word": "a",
+      "start": 15.76,
+      "end": 15.88
+    },
+    {
+      "word": "signed",
+      "start": 15.88,
+      "end": 16.14
+    },
+    {
+      "word": "callback",
+      "start": 16.14,
+      "end": 16.6
+    },
+    {
+      "word": "straight",
+      "start": 16.6,
+      "end": 16.88
+    },
+    {
+      "word": "to",
+      "start": 16.88,
+      "end": 17.1
+    },
+    {
+      "word": "your",
+      "start": 17.1,
+      "end": 17.2
+    },
+    {
+      "word": "server.",
+      "start": 17.2,
+      "end": 17.5
+    },
+    {
+      "word": "And",
+      "start": 17.7,
+      "end": 18.1
+    },
+    {
+      "word": "as",
+      "start": 18.1,
+      "end": 18.24
+    },
+    {
+      "word": "the",
+      "start": 18.24,
+      "end": 18.36
+    },
+    {
+      "word": "specification",
+      "start": 18.36,
+      "end": 18.72
+    },
+    {
+      "word": "has",
+      "start": 18.72,
+      "end": 19.08
+    },
+    {
+      "word": "matured,",
+      "start": 19.08,
+      "end": 19.6
+    },
+    {
+      "word": "it",
+      "start": 19.62,
+      "end": 19.92
+    },
+    {
+      "word": "also",
+      "start": 19.92,
+      "end": 20.14
+    },
+    {
+      "word": "added",
+      "start": 20.14,
+      "end": 20.38
+    },
+    {
+      "word": "high",
+      "start": 20.38,
+      "end": 20.66
+    },
+    {
+      "word": "-performance",
+      "start": 20.66,
+      "end": 21.02
+    },
+    {
+      "word": "binary",
+      "start": 21.02,
+      "end": 21.34
+    },
+    {
+      "word": "transport",
+      "start": 21.34,
+      "end": 21.7
+    },
+    {
+      "word": "options",
+      "start": 21.7,
+      "end": 22.28
+    },
+    {
+      "word": "alongside",
+      "start": 22.28,
+      "end": 22.72
+    },
+    {
+      "word": "clean",
+      "start": 22.72,
+      "end": 23.2
+    },
+    {
+      "word": "protocol",
+      "start": 23.2,
+      "end": 23.5
+    },
+    {
+      "word": "extensions",
+      "start": 23.5,
+      "end": 24.02
+    },
+    {
+      "word": "for",
+      "start": 24.02,
+      "end": 24.46
+    },
+    {
+      "word": "custom",
+      "start": 24.46,
+      "end": 24.78
+    },
+    {
+      "word": "domain",
+      "start": 24.78,
+      "end": 25.06
+    },
+    {
+      "word": "workflows.",
+      "start": 25.06,
+      "end": 25.42
+    }
+  ]
+}

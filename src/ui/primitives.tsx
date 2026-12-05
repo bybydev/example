@@ -262,62 +262,6 @@ export const MeterBar: React.FC<{
   );
 };
 
-export type StepperItem = {
-  label: string;
-};
-
-/** Compact horizontal progress stepper for multi-step tutorials, builds, or pipeline walkthroughs. */
-export const StepperBar: React.FC<{
-  steps: StepperItem[];
-  activeStep: number;
-  activeTone?: SemanticTone;
-  doneTone?: SemanticTone;
-  style?: React.CSSProperties;
-}> = ({ steps, activeStep, activeTone = "cyan", doneTone = "emerald", style }) => {
-  return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: `repeat(${Math.max(1, steps.length)}, 1fr)`,
-        gap: 16,
-        marginBottom: 32,
-        ...style,
-      }}
-    >
-      {steps.map((step, idx) => {
-        const stepNum = idx + 1;
-        const done = stepNum < activeStep;
-        const active = stepNum === activeStep;
-        const toneKey = done ? doneTone : active ? activeTone : "neutral";
-        const t = TONE_STYLES[toneKey];
-
-        return (
-          <div
-            key={`${stepNum}-${step.label}`}
-            style={{
-              padding: "14px 18px",
-              borderRadius: 16,
-              backgroundColor: active || done ? t.bg : "rgba(255, 255, 255, 0.03)",
-              border: `2px solid ${active || done ? t.main : TOKENS.colors.border}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 10,
-              fontFamily: TOKENS.fonts.mono,
-              fontSize: 19,
-              fontWeight: 800,
-              color: active || done ? t.main : TOKENS.colors.textMuted,
-            }}
-          >
-            {done ? <CheckCircle2 size={20} color={TONE_STYLES[doneTone].main} /> : null}
-            <span>{step.label}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-
 export const AnimatedNumber: React.FC<{
   to: number;
   from?: number;

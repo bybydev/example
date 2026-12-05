@@ -1,3 +1,9 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The Missing Half of the Agent Stack
+00:31 A2A vs. MCP: Vertical vs. Horizontal
+01:57 Discovery: The Agent Card
+03:26 Core Primitives: Tasks, Parts & Artifacts
+04:51 Async Communication: JSON-RPC, SSE & Push
+06:09 Build Your First A2A Agent in 4 Steps
+07:46 Ecosystem & Open Governance
+09:09 Security, Opacity & Production Gotchas
+11:11 Recap & Next Steps

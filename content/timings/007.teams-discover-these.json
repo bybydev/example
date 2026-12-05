@@ -1,0 +1,890 @@
+{
+  "audio": "007.teams-discover-these.mp3",
+  "paragraph": 7,
+  "text": "Teams discover these cards in three practical ways depending on their deployment footprint. Public web agents expose cards directly at their well known domain path. Large enterprises usually index internal cards inside a curated private registry so orchestrators can search approved specialists by skill tag. For high trust environments, the specification also supports cryptographically signed cards. A caller verifies the digital signature against a trusted key before routing sensitive tasks, preventing a spoofed endpoint from silently hijacking your workflow.",
+  "transcript": "Teams discover these cards in three practical ways depending on their deployment footprint. Public web agents expose cards directly at their well-known domain path. Large enterprises usually index internal cards inside a curated private registry so orchestrators can search approved specialists by skill tag. For high-trust environments, the specification also supports cryptographically signed cards. A caller verifies the digital signature against a trusted key before routing sensitive tasks, preventing a spoofed endpoint from silently hijacking your workflow.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 31.12,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Teams",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "discover",
+      "start": 0.36,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "these",
+      "start": 0.68,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "cards",
+      "start": 0.96,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 1.26,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 1.5,
+      "end": 1.74,
+      "match": "exact"
+    },
+    {
+      "word": "practical",
+      "start": 1.74,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "ways",
+      "start": 2.22,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "depending",
+      "start": 2.54,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 2.88,
+      "end": 3.22,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 3.22,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "deployment",
+      "start": 3.38,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "footprint.",
+      "start": 3.68,
+      "end": 4.1,
+      "match": "exact"
+    },
+    {
+      "word": "Public",
+      "start": 4.98,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "web",
+      "start": 5.32,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 5.52,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "expose",
+      "start": 5.86,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "cards",
+      "start": 6.24,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 6.6,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 7.02,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 7.38,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 7.5,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "known",
+      "start": 7.72,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "domain",
+      "start": 7.92,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "path.",
+      "start": 8.18,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "Large",
+      "start": 9.3,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "enterprises",
+      "start": 9.64,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "usually",
+      "start": 10.12,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "index",
+      "start": 10.6,
+      "end": 11.06,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 11.06,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "cards",
+      "start": 11.34,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 11.82,
+      "end": 12.24,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.24,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "curated",
+      "start": 12.54,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 12.88,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "registry",
+      "start": 13.26,
+      "end": 13.7,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 13.7,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "orchestrators",
+      "start": 14.12,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 14.68,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "search",
+      "start": 14.92,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "approved",
+      "start": 15.18,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "specialists",
+      "start": 15.5,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 16.04,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 16.4,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "tag.",
+      "start": 16.64,
+      "end": 16.86,
+      "match": "exact"
+    },
+    {
+      "word": "For",
+      "start": 17.56,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 17.9,
+      "end": 18.08,
+      "match": "exact"
+    },
+    {
+      "word": "trust",
+      "start": 18.08,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "environments,",
+      "start": 18.36,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.02,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "specification",
+      "start": 19.24,
+      "end": 19.58,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 19.58,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "supports",
+      "start": 20.14,
+      "end": 20.58,
+      "match": "exact"
+    },
+    {
+      "word": "cryptographically",
+      "start": 20.58,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "signed",
+      "start": 21.38,
+      "end": 21.62,
+      "match": "exact"
+    },
+    {
+      "word": "cards.",
+      "start": 21.62,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 22.04,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "caller",
+      "start": 22.8,
+      "end": 23.06,
+      "match": "exact"
+    },
+    {
+      "word": "verifies",
+      "start": 23.06,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.62,
+      "end": 23.78,
+      "match": "exact"
+    },
+    {
+      "word": "digital",
+      "start": 23.78,
+      "end": 24.0,
+      "match": "exact"
+    },
+    {
+      "word": "signature",
+      "start": 24.0,
+      "end": 24.44,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 24.44,
+      "end": 24.82,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 24.82,
+      "end": 25.02,
+      "match": "exact"
+    },
+    {
+      "word": "trusted",
+      "start": 25.02,
+      "end": 25.28,
+      "match": "exact"
+    },
+    {
+      "word": "key",
+      "start": 25.28,
+      "end": 25.56,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 25.56,
+      "end": 25.9,
+      "match": "exact"
+    },
+    {
+      "word": "routing",
+      "start": 25.9,
+      "end": 26.22,
+      "match": "exact"
+    },
+    {
+      "word": "sensitive",
+      "start": 26.22,
+      "end": 26.6,
+      "match": "exact"
+    },
+    {
+      "word": "tasks,",
+      "start": 26.6,
+      "end": 27.04,
+      "match": "exact"
+    },
+    {
+      "word": "preventing",
+      "start": 27.3,
+      "end": 27.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 27.7,
+      "end": 27.98,
+      "match": "exact"
+    },
+    {
+      "word": "spoofed",
+      "start": 27.98,
+      "end": 28.34,
+      "match": "exact"
+    },
+    {
+      "word": "endpoint",
+      "start": 28.34,
+      "end": 28.56,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 28.56,
+      "end": 28.96,
+      "match": "exact"
+    },
+    {
+      "word": "silently",
+      "start": 28.96,
+      "end": 29.32,
+      "match": "exact"
+    },
+    {
+      "word": "hijacking",
+      "start": 29.32,
+      "end": 29.94,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 29.94,
+      "end": 30.12,
+      "match": "exact"
+    },
+    {
+      "word": "workflow.",
+      "start": 30.12,
+      "end": 30.38,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Teams",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "discover",
+      "start": 0.36,
+      "end": 0.68
+    },
+    {
+      "word": "these",
+      "start": 0.68,
+      "end": 0.96
+    },
+    {
+      "word": "cards",
+      "start": 0.96,
+      "end": 1.26
+    },
+    {
+      "word": "in",
+      "start": 1.26,
+      "end": 1.5
+    },
+    {
+      "word": "three",
+      "start": 1.5,
+      "end": 1.74
+    },
+    {
+      "word": "practical",
+      "start": 1.74,
+      "end": 2.22
+    },
+    {
+      "word": "ways",
+      "start": 2.22,
+      "end": 2.54
+    },
+    {
+      "word": "depending",
+      "start": 2.54,
+      "end": 2.88
+    },
+    {
+      "word": "on",
+      "start": 2.88,
+      "end": 3.22
+    },
+    {
+      "word": "their",
+      "start": 3.22,
+      "end": 3.38
+    },
+    {
+      "word": "deployment",
+      "start": 3.38,
+      "end": 3.68
+    },
+    {
+      "word": "footprint.",
+      "start": 3.68,
+      "end": 4.1
+    },
+    {
+      "word": "Public",
+      "start": 4.98,
+      "end": 5.32
+    },
+    {
+      "word": "web",
+      "start": 5.32,
+      "end": 5.52
+    },
+    {
+      "word": "agents",
+      "start": 5.52,
+      "end": 5.86
+    },
+    {
+      "word": "expose",
+      "start": 5.86,
+      "end": 6.24
+    },
+    {
+      "word": "cards",
+      "start": 6.24,
+      "end": 6.6
+    },
+    {
+      "word": "directly",
+      "start": 6.6,
+      "end": 7.02
+    },
+    {
+      "word": "at",
+      "start": 7.02,
+      "end": 7.38
+    },
+    {
+      "word": "their",
+      "start": 7.38,
+      "end": 7.5
+    },
+    {
+      "word": "well",
+      "start": 7.5,
+      "end": 7.72
+    },
+    {
+      "word": "-known",
+      "start": 7.72,
+      "end": 7.92
+    },
+    {
+      "word": "domain",
+      "start": 7.92,
+      "end": 8.18
+    },
+    {
+      "word": "path.",
+      "start": 8.18,
+      "end": 8.54
+    },
+    {
+      "word": "Large",
+      "start": 9.3,
+      "end": 9.64
+    },
+    {
+      "word": "enterprises",
+      "start": 9.64,
+      "end": 10.12
+    },
+    {
+      "word": "usually",
+      "start": 10.12,
+      "end": 10.6
+    },
+    {
+      "word": "index",
+      "start": 10.6,
+      "end": 11.06
+    },
+    {
+      "word": "internal",
+      "start": 11.06,
+      "end": 11.34
+    },
+    {
+      "word": "cards",
+      "start": 11.34,
+      "end": 11.82
+    },
+    {
+      "word": "inside",
+      "start": 11.82,
+      "end": 12.24
+    },
+    {
+      "word": "a",
+      "start": 12.24,
+      "end": 12.54
+    },
+    {
+      "word": "curated",
+      "start": 12.54,
+      "end": 12.88
+    },
+    {
+      "word": "private",
+      "start": 12.88,
+      "end": 13.26
+    },
+    {
+      "word": "registry",
+      "start": 13.26,
+      "end": 13.7
+    },
+    {
+      "word": "so",
+      "start": 13.7,
+      "end": 14.12
+    },
+    {
+      "word": "orchestrators",
+      "start": 14.12,
+      "end": 14.68
+    },
+    {
+      "word": "can",
+      "start": 14.68,
+      "end": 14.92
+    },
+    {
+      "word": "search",
+      "start": 14.92,
+      "end": 15.18
+    },
+    {
+      "word": "approved",
+      "start": 15.18,
+      "end": 15.5
+    },
+    {
+      "word": "specialists",
+      "start": 15.5,
+      "end": 16.04
+    },
+    {
+      "word": "by",
+      "start": 16.04,
+      "end": 16.4
+    },
+    {
+      "word": "skill",
+      "start": 16.4,
+      "end": 16.64
+    },
+    {
+      "word": "tag.",
+      "start": 16.64,
+      "end": 16.86
+    },
+    {
+      "word": "For",
+      "start": 17.56,
+      "end": 17.9
+    },
+    {
+      "word": "high",
+      "start": 17.9,
+      "end": 18.08
+    },
+    {
+      "word": "-trust",
+      "start": 18.08,
+      "end": 18.36
+    },
+    {
+      "word": "environments,",
+      "start": 18.36,
+      "end": 18.62
+    },
+    {
+      "word": "the",
+      "start": 19.02,
+      "end": 19.24
+    },
+    {
+      "word": "specification",
+      "start": 19.24,
+      "end": 19.58
+    },
+    {
+      "word": "also",
+      "start": 19.58,
+      "end": 20.14
+    },
+    {
+      "word": "supports",
+      "start": 20.14,
+      "end": 20.58
+    },
+    {
+      "word": "cryptographically",
+      "start": 20.58,
+      "end": 21.38
+    },
+    {
+      "word": "signed",
+      "start": 21.38,
+      "end": 21.62
+    },
+    {
+      "word": "cards.",
+      "start": 21.62,
+      "end": 22.04
+    },
+    {
+      "word": "A",
+      "start": 22.04,
+      "end": 22.8
+    },
+    {
+      "word": "caller",
+      "start": 22.8,
+      "end": 23.06
+    },
+    {
+      "word": "verifies",
+      "start": 23.06,
+      "end": 23.62
+    },
+    {
+      "word": "the",
+      "start": 23.62,
+      "end": 23.78
+    },
+    {
+      "word": "digital",
+      "start": 23.78,
+      "end": 24.0
+    },
+    {
+      "word": "signature",
+      "start": 24.0,
+      "end": 24.44
+    },
+    {
+      "word": "against",
+      "start": 24.44,
+      "end": 24.82
+    },
+    {
+      "word": "a",
+      "start": 24.82,
+      "end": 25.02
+    },
+    {
+      "word": "trusted",
+      "start": 25.02,
+      "end": 25.28
+    },
+    {
+      "word": "key",
+      "start": 25.28,
+      "end": 25.56
+    },
+    {
+      "word": "before",
+      "start": 25.56,
+      "end": 25.9
+    },
+    {
+      "word": "routing",
+      "start": 25.9,
+      "end": 26.22
+    },
+    {
+      "word": "sensitive",
+      "start": 26.22,
+      "end": 26.6
+    },
+    {
+      "word": "tasks,",
+      "start": 26.6,
+      "end": 27.04
+    },
+    {
+      "word": "preventing",
+      "start": 27.3,
+      "end": 27.7
+    },
+    {
+      "word": "a",
+      "start": 27.7,
+      "end": 27.98
+    },
+    {
+      "word": "spoofed",
+      "start": 27.98,
+      "end": 28.34
+    },
+    {
+      "word": "endpoint",
+      "start": 28.34,
+      "end": 28.56
+    },
+    {
+      "word": "from",
+      "start": 28.56,
+      "end": 28.96
+    },
+    {
+      "word": "silently",
+      "start": 28.96,
+      "end": 29.32
+    },
+    {
+      "word": "hijacking",
+      "start": 29.32,
+      "end": 29.94
+    },
+    {
+      "word": "your",
+      "start": 29.94,
+      "end": 30.12
+    },
+    {
+      "word": "workflow.",
+      "start": 30.12,
+      "end": 30.38
+    }
+  ]
+}

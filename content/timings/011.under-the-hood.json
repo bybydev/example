@@ -1,0 +1,923 @@
+{
+  "audio": "011.under-the-hood.mp3",
+  "paragraph": 11,
+  "text": "Under the hood, the protocol avoids exotic networking and builds directly on familiar web plumbing. For quick jobs that finish in a couple of seconds, a client posts a standard message send payload over secure web requests and receives the completed task or direct reply in one round trip. If the remote agent needs extra time, it immediately returns a working task handle. The client can later invoke a task lookup call using that identifier to inspect progress and collect finished artifacts.",
+  "transcript": "Under the hood, the protocol avoids exotic networking and builds directly on familiar web plumbing. For quick jobs that finish in a couple of seconds, a client posts a standard message, send payload over secure web requests, and receives the completed task or direct reply in one round trip. If the remote agent needs extra time, it immediately returns a working task handle. The client can later invoke a task lookup call using that identifier to inspect progress and collect finished artifacts.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.6,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Under",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "hood,",
+      "start": 0.48,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.8,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "protocol",
+      "start": 1.04,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "avoids",
+      "start": 1.34,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "exotic",
+      "start": 2.0,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "networking",
+      "start": 2.22,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.68,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "builds",
+      "start": 3.08,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 3.28,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 3.56,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "familiar",
+      "start": 3.84,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "web",
+      "start": 4.08,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "plumbing.",
+      "start": 4.38,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "For",
+      "start": 5.1,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "quick",
+      "start": 5.62,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "jobs",
+      "start": 5.78,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 6.16,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "finish",
+      "start": 6.26,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 6.5,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.66,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "couple",
+      "start": 6.7,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 6.88,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "seconds,",
+      "start": 6.96,
+      "end": 7.24,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.5,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 7.78,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "posts",
+      "start": 8.04,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.26,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 8.38,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "message",
+      "start": 8.62,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "send",
+      "start": 9.14,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "payload",
+      "start": 9.28,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 9.66,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "secure",
+      "start": 9.86,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "web",
+      "start": 10.12,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 10.36,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.92,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "receives",
+      "start": 11.18,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.42,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "completed",
+      "start": 11.64,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 11.94,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 12.3,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "direct",
+      "start": 12.58,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "reply",
+      "start": 12.82,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 13.12,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 13.42,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "round",
+      "start": 13.52,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "trip.",
+      "start": 13.76,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 14.46,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.98,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "remote",
+      "start": 15.06,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 15.2,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "needs",
+      "start": 15.46,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "extra",
+      "start": 15.7,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "time,",
+      "start": 15.96,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 16.46,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "immediately",
+      "start": 16.64,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "returns",
+      "start": 16.9,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 17.26,
+      "end": 17.46,
+      "match": "exact"
+    },
+    {
+      "word": "working",
+      "start": 17.46,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 17.64,
+      "end": 17.86,
+      "match": "exact"
+    },
+    {
+      "word": "handle.",
+      "start": 17.86,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 18.64,
+      "end": 19.16,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 19.16,
+      "end": 19.38,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 19.38,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "later",
+      "start": 19.52,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "invoke",
+      "start": 19.7,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.96,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 20.14,
+      "end": 20.32,
+      "match": "exact"
+    },
+    {
+      "word": "lookup",
+      "start": 20.32,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 20.64,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "using",
+      "start": 20.84,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 21.1,
+      "end": 21.36,
+      "match": "exact"
+    },
+    {
+      "word": "identifier",
+      "start": 21.36,
+      "end": 21.7,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.7,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 22.04,
+      "end": 22.26,
+      "match": "exact"
+    },
+    {
+      "word": "progress",
+      "start": 22.26,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.6,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "collect",
+      "start": 22.96,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "finished",
+      "start": 23.16,
+      "end": 23.44,
+      "match": "exact"
+    },
+    {
+      "word": "artifacts.",
+      "start": 23.44,
+      "end": 23.74,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Under",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.48
+    },
+    {
+      "word": "hood,",
+      "start": 0.48,
+      "end": 0.68
+    },
+    {
+      "word": "the",
+      "start": 0.8,
+      "end": 1.04
+    },
+    {
+      "word": "protocol",
+      "start": 1.04,
+      "end": 1.34
+    },
+    {
+      "word": "avoids",
+      "start": 1.34,
+      "end": 2.0
+    },
+    {
+      "word": "exotic",
+      "start": 2.0,
+      "end": 2.22
+    },
+    {
+      "word": "networking",
+      "start": 2.22,
+      "end": 2.68
+    },
+    {
+      "word": "and",
+      "start": 2.68,
+      "end": 3.08
+    },
+    {
+      "word": "builds",
+      "start": 3.08,
+      "end": 3.28
+    },
+    {
+      "word": "directly",
+      "start": 3.28,
+      "end": 3.56
+    },
+    {
+      "word": "on",
+      "start": 3.56,
+      "end": 3.84
+    },
+    {
+      "word": "familiar",
+      "start": 3.84,
+      "end": 4.08
+    },
+    {
+      "word": "web",
+      "start": 4.08,
+      "end": 4.38
+    },
+    {
+      "word": "plumbing.",
+      "start": 4.38,
+      "end": 4.64
+    },
+    {
+      "word": "For",
+      "start": 5.1,
+      "end": 5.62
+    },
+    {
+      "word": "quick",
+      "start": 5.62,
+      "end": 5.78
+    },
+    {
+      "word": "jobs",
+      "start": 5.78,
+      "end": 6.16
+    },
+    {
+      "word": "that",
+      "start": 6.16,
+      "end": 6.26
+    },
+    {
+      "word": "finish",
+      "start": 6.26,
+      "end": 6.5
+    },
+    {
+      "word": "in",
+      "start": 6.5,
+      "end": 6.66
+    },
+    {
+      "word": "a",
+      "start": 6.66,
+      "end": 6.7
+    },
+    {
+      "word": "couple",
+      "start": 6.7,
+      "end": 6.88
+    },
+    {
+      "word": "of",
+      "start": 6.88,
+      "end": 6.96
+    },
+    {
+      "word": "seconds,",
+      "start": 6.96,
+      "end": 7.24
+    },
+    {
+      "word": "a",
+      "start": 7.5,
+      "end": 7.78
+    },
+    {
+      "word": "client",
+      "start": 7.78,
+      "end": 8.04
+    },
+    {
+      "word": "posts",
+      "start": 8.04,
+      "end": 8.26
+    },
+    {
+      "word": "a",
+      "start": 8.26,
+      "end": 8.38
+    },
+    {
+      "word": "standard",
+      "start": 8.38,
+      "end": 8.62
+    },
+    {
+      "word": "message,",
+      "start": 8.62,
+      "end": 8.98
+    },
+    {
+      "word": "send",
+      "start": 9.14,
+      "end": 9.28
+    },
+    {
+      "word": "payload",
+      "start": 9.28,
+      "end": 9.66
+    },
+    {
+      "word": "over",
+      "start": 9.66,
+      "end": 9.86
+    },
+    {
+      "word": "secure",
+      "start": 9.86,
+      "end": 10.12
+    },
+    {
+      "word": "web",
+      "start": 10.12,
+      "end": 10.36
+    },
+    {
+      "word": "requests,",
+      "start": 10.36,
+      "end": 10.74
+    },
+    {
+      "word": "and",
+      "start": 10.92,
+      "end": 11.18
+    },
+    {
+      "word": "receives",
+      "start": 11.18,
+      "end": 11.42
+    },
+    {
+      "word": "the",
+      "start": 11.42,
+      "end": 11.64
+    },
+    {
+      "word": "completed",
+      "start": 11.64,
+      "end": 11.94
+    },
+    {
+      "word": "task",
+      "start": 11.94,
+      "end": 12.3
+    },
+    {
+      "word": "or",
+      "start": 12.3,
+      "end": 12.58
+    },
+    {
+      "word": "direct",
+      "start": 12.58,
+      "end": 12.82
+    },
+    {
+      "word": "reply",
+      "start": 12.82,
+      "end": 13.12
+    },
+    {
+      "word": "in",
+      "start": 13.12,
+      "end": 13.42
+    },
+    {
+      "word": "one",
+      "start": 13.42,
+      "end": 13.52
+    },
+    {
+      "word": "round",
+      "start": 13.52,
+      "end": 13.76
+    },
+    {
+      "word": "trip.",
+      "start": 13.76,
+      "end": 13.98
+    },
+    {
+      "word": "If",
+      "start": 14.46,
+      "end": 14.98
+    },
+    {
+      "word": "the",
+      "start": 14.98,
+      "end": 15.06
+    },
+    {
+      "word": "remote",
+      "start": 15.06,
+      "end": 15.2
+    },
+    {
+      "word": "agent",
+      "start": 15.2,
+      "end": 15.46
+    },
+    {
+      "word": "needs",
+      "start": 15.46,
+      "end": 15.7
+    },
+    {
+      "word": "extra",
+      "start": 15.7,
+      "end": 15.96
+    },
+    {
+      "word": "time,",
+      "start": 15.96,
+      "end": 16.3
+    },
+    {
+      "word": "it",
+      "start": 16.46,
+      "end": 16.64
+    },
+    {
+      "word": "immediately",
+      "start": 16.64,
+      "end": 16.9
+    },
+    {
+      "word": "returns",
+      "start": 16.9,
+      "end": 17.26
+    },
+    {
+      "word": "a",
+      "start": 17.26,
+      "end": 17.46
+    },
+    {
+      "word": "working",
+      "start": 17.46,
+      "end": 17.64
+    },
+    {
+      "word": "task",
+      "start": 17.64,
+      "end": 17.86
+    },
+    {
+      "word": "handle.",
+      "start": 17.86,
+      "end": 18.16
+    },
+    {
+      "word": "The",
+      "start": 18.64,
+      "end": 19.16
+    },
+    {
+      "word": "client",
+      "start": 19.16,
+      "end": 19.38
+    },
+    {
+      "word": "can",
+      "start": 19.38,
+      "end": 19.52
+    },
+    {
+      "word": "later",
+      "start": 19.52,
+      "end": 19.7
+    },
+    {
+      "word": "invoke",
+      "start": 19.7,
+      "end": 19.96
+    },
+    {
+      "word": "a",
+      "start": 19.96,
+      "end": 20.14
+    },
+    {
+      "word": "task",
+      "start": 20.14,
+      "end": 20.32
+    },
+    {
+      "word": "lookup",
+      "start": 20.32,
+      "end": 20.64
+    },
+    {
+      "word": "call",
+      "start": 20.64,
+      "end": 20.84
+    },
+    {
+      "word": "using",
+      "start": 20.84,
+      "end": 21.1
+    },
+    {
+      "word": "that",
+      "start": 21.1,
+      "end": 21.36
+    },
+    {
+      "word": "identifier",
+      "start": 21.36,
+      "end": 21.7
+    },
+    {
+      "word": "to",
+      "start": 21.7,
+      "end": 22.04
+    },
+    {
+      "word": "inspect",
+      "start": 22.04,
+      "end": 22.26
+    },
+    {
+      "word": "progress",
+      "start": 22.26,
+      "end": 22.6
+    },
+    {
+      "word": "and",
+      "start": 22.6,
+      "end": 22.96
+    },
+    {
+      "word": "collect",
+      "start": 22.96,
+      "end": 23.16
+    },
+    {
+      "word": "finished",
+      "start": 23.16,
+      "end": 23.44
+    },
+    {
+      "word": "artifacts.",
+      "start": 23.44,
+      "end": 23.74
+    }
+  ]
+}

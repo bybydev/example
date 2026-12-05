@@ -1,0 +1,855 @@
+{
+  "audio": "016.third-plug-your.mp3",
+  "paragraph": 16,
+  "text": "Third, plug your card and executor into the built in server wrapper. You pass your executor alongside a task store into a default request handler, hand both objects to the Starlette application builder, and launch it with a standard Python web server. With just a few lines of wiring, your service automatically exposes the discovery card route, handles incoming task creation, manages streaming connections, and tracks task state in memory or a persistent database.",
+  "transcript": "Third, plug your card and executor into the built-in server wrapper. You pass your executor alongside a task store into a default request handler, hand both objects to the Starlet application builder, and launch it with a standard Python web server. With just a few lines of wiring, your service automatically exposes the discovery card route, handles incoming task creation, manages streaming connections, and tracks task state and memory or persistent database.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 3
+    }
+  ],
+  "duration": 23.08,
+  "failed_words": 3,
+  "failures": [
+    {
+      "index": 30,
+      "word": "Starlette",
+      "match": "approx",
+      "heard": "Starlet",
+      "start": 9.18
+    },
+    {
+      "index": 68,
+      "word": "in",
+      "match": "approx",
+      "heard": "and",
+      "start": 21.1
+    },
+    {
+      "index": 71,
+      "word": "a",
+      "match": "interpolated",
+      "heard": "",
+      "start": 21.76
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Third,",
+      "start": 0.0,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "plug",
+      "start": 0.72,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.14,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "card",
+      "start": 1.32,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.56,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "executor",
+      "start": 1.68,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 2.22,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.4,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 2.54,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.7,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 2.84,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "wrapper.",
+      "start": 3.08,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 3.62,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "pass",
+      "start": 4.02,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.26,
+      "end": 4.4,
+      "match": "exact"
+    },
+    {
+      "word": "executor",
+      "start": 4.4,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 4.94,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.2,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 5.52,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "store",
+      "start": 5.72,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 6.0,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.38,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "default",
+      "start": 6.52,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 6.72,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "handler,",
+      "start": 7.04,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "hand",
+      "start": 7.74,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 8.1,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "objects",
+      "start": 8.4,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.84,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.06,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "Starlette",
+      "start": 9.18,
+      "end": 9.5,
+      "match": "approx",
+      "heard": "Starlet"
+    },
+    {
+      "word": "application",
+      "start": 9.5,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "builder,",
+      "start": 9.84,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.46,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "launch",
+      "start": 10.82,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 11.08,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 11.2,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.32,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 11.38,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "Python",
+      "start": 11.66,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "web",
+      "start": 11.88,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "server.",
+      "start": 12.22,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "With",
+      "start": 12.72,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 13.16,
+      "end": 13.32,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.32,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "few",
+      "start": 13.44,
+      "end": 13.56,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 13.56,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.78,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "wiring,",
+      "start": 13.92,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 14.4,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "service",
+      "start": 14.54,
+      "end": 14.78,
+      "match": "exact"
+    },
+    {
+      "word": "automatically",
+      "start": 14.78,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "exposes",
+      "start": 15.06,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.78,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "discovery",
+      "start": 15.92,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "card",
+      "start": 16.24,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "route,",
+      "start": 16.56,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "handles",
+      "start": 16.98,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "incoming",
+      "start": 17.38,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 17.64,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "creation,",
+      "start": 18.02,
+      "end": 18.38,
+      "match": "exact"
+    },
+    {
+      "word": "manages",
+      "start": 18.7,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "streaming",
+      "start": 19.06,
+      "end": 19.38,
+      "match": "exact"
+    },
+    {
+      "word": "connections,",
+      "start": 19.38,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.1,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "tracks",
+      "start": 20.26,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 20.54,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "state",
+      "start": 20.8,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 21.1,
+      "end": 21.26,
+      "match": "approx",
+      "heard": "and"
+    },
+    {
+      "word": "memory",
+      "start": 21.26,
+      "end": 21.52,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 21.52,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.76,
+      "end": 21.76,
+      "match": "interpolated",
+      "heard": ""
+    },
+    {
+      "word": "persistent",
+      "start": 21.76,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "database.",
+      "start": 22.06,
+      "end": 22.56,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Third,",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "word": "plug",
+      "start": 0.72,
+      "end": 1.14
+    },
+    {
+      "word": "your",
+      "start": 1.14,
+      "end": 1.32
+    },
+    {
+      "word": "card",
+      "start": 1.32,
+      "end": 1.56
+    },
+    {
+      "word": "and",
+      "start": 1.56,
+      "end": 1.68
+    },
+    {
+      "word": "executor",
+      "start": 1.68,
+      "end": 2.22
+    },
+    {
+      "word": "into",
+      "start": 2.22,
+      "end": 2.4
+    },
+    {
+      "word": "the",
+      "start": 2.4,
+      "end": 2.54
+    },
+    {
+      "word": "built",
+      "start": 2.54,
+      "end": 2.7
+    },
+    {
+      "word": "-in",
+      "start": 2.7,
+      "end": 2.84
+    },
+    {
+      "word": "server",
+      "start": 2.84,
+      "end": 3.08
+    },
+    {
+      "word": "wrapper.",
+      "start": 3.08,
+      "end": 3.38
+    },
+    {
+      "word": "You",
+      "start": 3.62,
+      "end": 4.02
+    },
+    {
+      "word": "pass",
+      "start": 4.02,
+      "end": 4.26
+    },
+    {
+      "word": "your",
+      "start": 4.26,
+      "end": 4.4
+    },
+    {
+      "word": "executor",
+      "start": 4.4,
+      "end": 4.94
+    },
+    {
+      "word": "alongside",
+      "start": 4.94,
+      "end": 5.2
+    },
+    {
+      "word": "a",
+      "start": 5.2,
+      "end": 5.52
+    },
+    {
+      "word": "task",
+      "start": 5.52,
+      "end": 5.72
+    },
+    {
+      "word": "store",
+      "start": 5.72,
+      "end": 6.0
+    },
+    {
+      "word": "into",
+      "start": 6.0,
+      "end": 6.38
+    },
+    {
+      "word": "a",
+      "start": 6.38,
+      "end": 6.52
+    },
+    {
+      "word": "default",
+      "start": 6.52,
+      "end": 6.72
+    },
+    {
+      "word": "request",
+      "start": 6.72,
+      "end": 7.04
+    },
+    {
+      "word": "handler,",
+      "start": 7.04,
+      "end": 7.5
+    },
+    {
+      "word": "hand",
+      "start": 7.74,
+      "end": 8.1
+    },
+    {
+      "word": "both",
+      "start": 8.1,
+      "end": 8.4
+    },
+    {
+      "word": "objects",
+      "start": 8.4,
+      "end": 8.84
+    },
+    {
+      "word": "to",
+      "start": 8.84,
+      "end": 9.06
+    },
+    {
+      "word": "the",
+      "start": 9.06,
+      "end": 9.18
+    },
+    {
+      "word": "Starlet",
+      "start": 9.18,
+      "end": 9.5
+    },
+    {
+      "word": "application",
+      "start": 9.5,
+      "end": 9.84
+    },
+    {
+      "word": "builder,",
+      "start": 9.84,
+      "end": 10.26
+    },
+    {
+      "word": "and",
+      "start": 10.46,
+      "end": 10.82
+    },
+    {
+      "word": "launch",
+      "start": 10.82,
+      "end": 11.08
+    },
+    {
+      "word": "it",
+      "start": 11.08,
+      "end": 11.2
+    },
+    {
+      "word": "with",
+      "start": 11.2,
+      "end": 11.32
+    },
+    {
+      "word": "a",
+      "start": 11.32,
+      "end": 11.38
+    },
+    {
+      "word": "standard",
+      "start": 11.38,
+      "end": 11.66
+    },
+    {
+      "word": "Python",
+      "start": 11.66,
+      "end": 11.88
+    },
+    {
+      "word": "web",
+      "start": 11.88,
+      "end": 12.22
+    },
+    {
+      "word": "server.",
+      "start": 12.22,
+      "end": 12.5
+    },
+    {
+      "word": "With",
+      "start": 12.72,
+      "end": 13.16
+    },
+    {
+      "word": "just",
+      "start": 13.16,
+      "end": 13.32
+    },
+    {
+      "word": "a",
+      "start": 13.32,
+      "end": 13.44
+    },
+    {
+      "word": "few",
+      "start": 13.44,
+      "end": 13.56
+    },
+    {
+      "word": "lines",
+      "start": 13.56,
+      "end": 13.78
+    },
+    {
+      "word": "of",
+      "start": 13.78,
+      "end": 13.92
+    },
+    {
+      "word": "wiring,",
+      "start": 13.92,
+      "end": 14.18
+    },
+    {
+      "word": "your",
+      "start": 14.4,
+      "end": 14.54
+    },
+    {
+      "word": "service",
+      "start": 14.54,
+      "end": 14.78
+    },
+    {
+      "word": "automatically",
+      "start": 14.78,
+      "end": 15.06
+    },
+    {
+      "word": "exposes",
+      "start": 15.06,
+      "end": 15.78
+    },
+    {
+      "word": "the",
+      "start": 15.78,
+      "end": 15.92
+    },
+    {
+      "word": "discovery",
+      "start": 15.92,
+      "end": 16.24
+    },
+    {
+      "word": "card",
+      "start": 16.24,
+      "end": 16.56
+    },
+    {
+      "word": "route,",
+      "start": 16.56,
+      "end": 16.82
+    },
+    {
+      "word": "handles",
+      "start": 16.98,
+      "end": 17.38
+    },
+    {
+      "word": "incoming",
+      "start": 17.38,
+      "end": 17.64
+    },
+    {
+      "word": "task",
+      "start": 17.64,
+      "end": 18.02
+    },
+    {
+      "word": "creation,",
+      "start": 18.02,
+      "end": 18.38
+    },
+    {
+      "word": "manages",
+      "start": 18.7,
+      "end": 19.06
+    },
+    {
+      "word": "streaming",
+      "start": 19.06,
+      "end": 19.38
+    },
+    {
+      "word": "connections,",
+      "start": 19.38,
+      "end": 19.78
+    },
+    {
+      "word": "and",
+      "start": 20.1,
+      "end": 20.26
+    },
+    {
+      "word": "tracks",
+      "start": 20.26,
+      "end": 20.54
+    },
+    {
+      "word": "task",
+      "start": 20.54,
+      "end": 20.8
+    },
+    {
+      "word": "state",
+      "start": 20.8,
+      "end": 21.1
+    },
+    {
+      "word": "and",
+      "start": 21.1,
+      "end": 21.26
+    },
+    {
+      "word": "memory",
+      "start": 21.26,
+      "end": 21.52
+    },
+    {
+      "word": "or",
+      "start": 21.52,
+      "end": 21.76
+    },
+    {
+      "word": "persistent",
+      "start": 21.76,
+      "end": 22.06
+    },
+    {
+      "word": "database.",
+      "start": 22.06,
+      "end": 22.56
+    }
+  ]
+}

@@ -1,0 +1,956 @@
+{
+  "audio": "010.inside-a-task.mp3",
+  "paragraph": 10,
+  "text": "Inside a task, data flows through three clean building blocks: messages, parts, and artifacts. Messages capture the ongoing dialogue between user and agent roles, carrying instructions, questions, and status replies. Each message is made of one or more typed parts, such as plain text, attached files, or structured data objects for rich forms and tables. When the specialist finishes producing a real deliverable like a report, chart, or compiled patch, it emits an immutable artifact so downstream systems can archive and reuse the result directly.",
+  "transcript": "Inside a task, data flows through three clean building blocks, messages, parts, and artifacts. Messages capture the ongoing dialogue between user and agent roles, carrying instructions, questions, and status replies. Each message is made of one or more typed parts, such as plain text, attached files, or structured data objects for rich forms and tables. When the specialist finishes producing a real deliverable like a report, chart, or compiled patch, it emits an immutable artifact so downstream systems can archive and reuse the result directly,",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.2,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Inside",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.36,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "task,",
+      "start": 0.54,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 1.0,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "flows",
+      "start": 1.22,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 1.48,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 1.78,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 2.04,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "building",
+      "start": 2.38,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "blocks:",
+      "start": 2.64,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "messages,",
+      "start": 3.24,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "parts,",
+      "start": 3.96,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.38,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "artifacts.",
+      "start": 4.52,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "Messages",
+      "start": 6.1,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "capture",
+      "start": 6.6,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.88,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "ongoing",
+      "start": 7.14,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "dialogue",
+      "start": 7.36,
+      "end": 7.82,
+      "match": "exact"
+    },
+    {
+      "word": "between",
+      "start": 7.82,
+      "end": 8.14,
+      "match": "exact"
+    },
+    {
+      "word": "user",
+      "start": 8.14,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.5,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.64,
+      "end": 8.88,
+      "match": "exact"
+    },
+    {
+      "word": "roles,",
+      "start": 8.88,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "carrying",
+      "start": 9.34,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "instructions,",
+      "start": 9.62,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "questions,",
+      "start": 10.36,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.9,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "status",
+      "start": 11.02,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "replies.",
+      "start": 11.24,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 12.08,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "message",
+      "start": 12.58,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 12.92,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "made",
+      "start": 13.06,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.24,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 13.38,
+      "end": 13.5,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.5,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 13.62,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "typed",
+      "start": 13.76,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "parts,",
+      "start": 14.0,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "such",
+      "start": 14.44,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 14.62,
+      "end": 14.78,
+      "match": "exact"
+    },
+    {
+      "word": "plain",
+      "start": 14.78,
+      "end": 14.94,
+      "match": "exact"
+    },
+    {
+      "word": "text,",
+      "start": 14.94,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "attached",
+      "start": 15.48,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "files,",
+      "start": 15.68,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 16.26,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "structured",
+      "start": 16.4,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 16.64,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "objects",
+      "start": 16.92,
+      "end": 17.24,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 17.24,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "rich",
+      "start": 17.5,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "forms",
+      "start": 17.66,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.9,
+      "end": 18.08,
+      "match": "exact"
+    },
+    {
+      "word": "tables.",
+      "start": 18.08,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 18.86,
+      "end": 19.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.36,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "specialist",
+      "start": 19.44,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "finishes",
+      "start": 19.72,
+      "end": 20.04,
+      "match": "exact"
+    },
+    {
+      "word": "producing",
+      "start": 20.04,
+      "end": 20.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.44,
+      "end": 20.7,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 20.7,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "deliverable",
+      "start": 20.84,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 21.32,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.5,
+      "end": 21.58,
+      "match": "exact"
+    },
+    {
+      "word": "report,",
+      "start": 21.58,
+      "end": 21.84,
+      "match": "exact"
+    },
+    {
+      "word": "chart,",
+      "start": 22.0,
+      "end": 22.18,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 22.36,
+      "end": 22.44,
+      "match": "exact"
+    },
+    {
+      "word": "compiled",
+      "start": 22.44,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "patch,",
+      "start": 22.66,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 23.28,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "emits",
+      "start": 23.62,
+      "end": 23.88,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 23.88,
+      "end": 24.0,
+      "match": "exact"
+    },
+    {
+      "word": "immutable",
+      "start": 24.0,
+      "end": 24.24,
+      "match": "exact"
+    },
+    {
+      "word": "artifact",
+      "start": 24.24,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 24.54,
+      "end": 24.94,
+      "match": "exact"
+    },
+    {
+      "word": "downstream",
+      "start": 24.94,
+      "end": 25.26,
+      "match": "exact"
+    },
+    {
+      "word": "systems",
+      "start": 25.26,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 25.78,
+      "end": 26.0,
+      "match": "exact"
+    },
+    {
+      "word": "archive",
+      "start": 26.0,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.28,
+      "end": 26.58,
+      "match": "exact"
+    },
+    {
+      "word": "reuse",
+      "start": 26.58,
+      "end": 26.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 26.8,
+      "end": 27.02,
+      "match": "exact"
+    },
+    {
+      "word": "result",
+      "start": 27.02,
+      "end": 27.26,
+      "match": "exact"
+    },
+    {
+      "word": "directly.",
+      "start": 27.26,
+      "end": 27.7,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Inside",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "a",
+      "start": 0.36,
+      "end": 0.54
+    },
+    {
+      "word": "task,",
+      "start": 0.54,
+      "end": 0.84
+    },
+    {
+      "word": "data",
+      "start": 1.0,
+      "end": 1.22
+    },
+    {
+      "word": "flows",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "word": "through",
+      "start": 1.48,
+      "end": 1.78
+    },
+    {
+      "word": "three",
+      "start": 1.78,
+      "end": 2.04
+    },
+    {
+      "word": "clean",
+      "start": 2.04,
+      "end": 2.38
+    },
+    {
+      "word": "building",
+      "start": 2.38,
+      "end": 2.64
+    },
+    {
+      "word": "blocks,",
+      "start": 2.64,
+      "end": 2.94
+    },
+    {
+      "word": "messages,",
+      "start": 3.24,
+      "end": 3.7
+    },
+    {
+      "word": "parts,",
+      "start": 3.96,
+      "end": 4.18
+    },
+    {
+      "word": "and",
+      "start": 4.38,
+      "end": 4.52
+    },
+    {
+      "word": "artifacts.",
+      "start": 4.52,
+      "end": 4.7
+    },
+    {
+      "word": "Messages",
+      "start": 6.1,
+      "end": 6.6
+    },
+    {
+      "word": "capture",
+      "start": 6.6,
+      "end": 6.88
+    },
+    {
+      "word": "the",
+      "start": 6.88,
+      "end": 7.14
+    },
+    {
+      "word": "ongoing",
+      "start": 7.14,
+      "end": 7.36
+    },
+    {
+      "word": "dialogue",
+      "start": 7.36,
+      "end": 7.82
+    },
+    {
+      "word": "between",
+      "start": 7.82,
+      "end": 8.14
+    },
+    {
+      "word": "user",
+      "start": 8.14,
+      "end": 8.5
+    },
+    {
+      "word": "and",
+      "start": 8.5,
+      "end": 8.64
+    },
+    {
+      "word": "agent",
+      "start": 8.64,
+      "end": 8.88
+    },
+    {
+      "word": "roles,",
+      "start": 8.88,
+      "end": 9.1
+    },
+    {
+      "word": "carrying",
+      "start": 9.34,
+      "end": 9.62
+    },
+    {
+      "word": "instructions,",
+      "start": 9.62,
+      "end": 10.1
+    },
+    {
+      "word": "questions,",
+      "start": 10.36,
+      "end": 10.58
+    },
+    {
+      "word": "and",
+      "start": 10.9,
+      "end": 11.02
+    },
+    {
+      "word": "status",
+      "start": 11.02,
+      "end": 11.24
+    },
+    {
+      "word": "replies.",
+      "start": 11.24,
+      "end": 11.48
+    },
+    {
+      "word": "Each",
+      "start": 12.08,
+      "end": 12.58
+    },
+    {
+      "word": "message",
+      "start": 12.58,
+      "end": 12.92
+    },
+    {
+      "word": "is",
+      "start": 12.92,
+      "end": 13.06
+    },
+    {
+      "word": "made",
+      "start": 13.06,
+      "end": 13.24
+    },
+    {
+      "word": "of",
+      "start": 13.24,
+      "end": 13.38
+    },
+    {
+      "word": "one",
+      "start": 13.38,
+      "end": 13.5
+    },
+    {
+      "word": "or",
+      "start": 13.5,
+      "end": 13.62
+    },
+    {
+      "word": "more",
+      "start": 13.62,
+      "end": 13.76
+    },
+    {
+      "word": "typed",
+      "start": 13.76,
+      "end": 14.0
+    },
+    {
+      "word": "parts,",
+      "start": 14.0,
+      "end": 14.34
+    },
+    {
+      "word": "such",
+      "start": 14.44,
+      "end": 14.62
+    },
+    {
+      "word": "as",
+      "start": 14.62,
+      "end": 14.78
+    },
+    {
+      "word": "plain",
+      "start": 14.78,
+      "end": 14.94
+    },
+    {
+      "word": "text,",
+      "start": 14.94,
+      "end": 15.26
+    },
+    {
+      "word": "attached",
+      "start": 15.48,
+      "end": 15.68
+    },
+    {
+      "word": "files,",
+      "start": 15.68,
+      "end": 16.1
+    },
+    {
+      "word": "or",
+      "start": 16.26,
+      "end": 16.4
+    },
+    {
+      "word": "structured",
+      "start": 16.4,
+      "end": 16.64
+    },
+    {
+      "word": "data",
+      "start": 16.64,
+      "end": 16.92
+    },
+    {
+      "word": "objects",
+      "start": 16.92,
+      "end": 17.24
+    },
+    {
+      "word": "for",
+      "start": 17.24,
+      "end": 17.5
+    },
+    {
+      "word": "rich",
+      "start": 17.5,
+      "end": 17.66
+    },
+    {
+      "word": "forms",
+      "start": 17.66,
+      "end": 17.9
+    },
+    {
+      "word": "and",
+      "start": 17.9,
+      "end": 18.08
+    },
+    {
+      "word": "tables.",
+      "start": 18.08,
+      "end": 18.34
+    },
+    {
+      "word": "When",
+      "start": 18.86,
+      "end": 19.36
+    },
+    {
+      "word": "the",
+      "start": 19.36,
+      "end": 19.44
+    },
+    {
+      "word": "specialist",
+      "start": 19.44,
+      "end": 19.72
+    },
+    {
+      "word": "finishes",
+      "start": 19.72,
+      "end": 20.04
+    },
+    {
+      "word": "producing",
+      "start": 20.04,
+      "end": 20.44
+    },
+    {
+      "word": "a",
+      "start": 20.44,
+      "end": 20.7
+    },
+    {
+      "word": "real",
+      "start": 20.7,
+      "end": 20.84
+    },
+    {
+      "word": "deliverable",
+      "start": 20.84,
+      "end": 21.32
+    },
+    {
+      "word": "like",
+      "start": 21.32,
+      "end": 21.5
+    },
+    {
+      "word": "a",
+      "start": 21.5,
+      "end": 21.58
+    },
+    {
+      "word": "report,",
+      "start": 21.58,
+      "end": 21.84
+    },
+    {
+      "word": "chart,",
+      "start": 22.0,
+      "end": 22.18
+    },
+    {
+      "word": "or",
+      "start": 22.36,
+      "end": 22.44
+    },
+    {
+      "word": "compiled",
+      "start": 22.44,
+      "end": 22.66
+    },
+    {
+      "word": "patch,",
+      "start": 22.66,
+      "end": 23.0
+    },
+    {
+      "word": "it",
+      "start": 23.28,
+      "end": 23.62
+    },
+    {
+      "word": "emits",
+      "start": 23.62,
+      "end": 23.88
+    },
+    {
+      "word": "an",
+      "start": 23.88,
+      "end": 24.0
+    },
+    {
+      "word": "immutable",
+      "start": 24.0,
+      "end": 24.24
+    },
+    {
+      "word": "artifact",
+      "start": 24.24,
+      "end": 24.54
+    },
+    {
+      "word": "so",
+      "start": 24.54,
+      "end": 24.94
+    },
+    {
+      "word": "downstream",
+      "start": 24.94,
+      "end": 25.26
+    },
+    {
+      "word": "systems",
+      "start": 25.26,
+      "end": 25.78
+    },
+    {
+      "word": "can",
+      "start": 25.78,
+      "end": 26.0
+    },
+    {
+      "word": "archive",
+      "start": 26.0,
+      "end": 26.28
+    },
+    {
+      "word": "and",
+      "start": 26.28,
+      "end": 26.58
+    },
+    {
+      "word": "reuse",
+      "start": 26.58,
+      "end": 26.8
+    },
+    {
+      "word": "the",
+      "start": 26.8,
+      "end": 27.02
+    },
+    {
+      "word": "result",
+      "start": 27.02,
+      "end": 27.26
+    },
+    {
+      "word": "directly,",
+      "start": 27.26,
+      "end": 27.7
+    }
+  ]
+}

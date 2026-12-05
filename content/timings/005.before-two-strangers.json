@@ -1,0 +1,934 @@
+{
+  "audio": "005.before-two-strangers.mp3",
+  "paragraph": 5,
+  "text": "Before two strangers can collaborate, they need an introduction. In the Agent to Agent protocol, every server publishes a small metadata document called an Agent Card. By convention, you host this file at a predictable well known address on your domain. Any client agent can fetch that location with a plain web request and immediately learn who the remote agent is, where its endpoints live, and what work it handles. Think of it like a machine readable passport built for automated software discovery.",
+  "transcript": "Before two strangers can collaborate, they need an introduction. In the Agent-to-Agent protocol, every server publishes a small metadata document called an agent card. By convention, you host this file at a predictable well-known address on your domain. Any client agent can fetch that location with a plain web request and immediately learn who the remote agent is, where its endpoints live, and what work it handles. Think of it like a machine-readable passport built for automated software discovery.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.36,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 0.32,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "strangers",
+      "start": 0.56,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 0.92,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "collaborate,",
+      "start": 1.16,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 1.82,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 2.16,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 2.38,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "introduction.",
+      "start": 2.54,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 3.88,
+      "end": 4.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.4,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 4.5,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.76,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 4.9,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "protocol,",
+      "start": 5.02,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 5.8,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 6.14,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "publishes",
+      "start": 6.46,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.06,
+      "end": 7.1,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 7.1,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "metadata",
+      "start": 7.34,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "document",
+      "start": 7.7,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 8.06,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 8.46,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 8.64,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "Card.",
+      "start": 8.86,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "By",
+      "start": 9.54,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "convention,",
+      "start": 9.78,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 10.4,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "host",
+      "start": 10.74,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 10.98,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 11.16,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 11.48,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.68,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "predictable",
+      "start": 11.76,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 12.1,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "known",
+      "start": 12.42,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "address",
+      "start": 12.64,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 13.02,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 13.28,
+      "end": 13.4,
+      "match": "exact"
+    },
+    {
+      "word": "domain.",
+      "start": 13.4,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "Any",
+      "start": 14.22,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 14.74,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 14.96,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 15.26,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "fetch",
+      "start": 15.46,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.68,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "location",
+      "start": 15.84,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 16.22,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.54,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "plain",
+      "start": 16.62,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "web",
+      "start": 16.8,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 17.02,
+      "end": 17.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.4,
+      "end": 17.88,
+      "match": "exact"
+    },
+    {
+      "word": "immediately",
+      "start": 17.88,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "learn",
+      "start": 18.14,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "who",
+      "start": 18.6,
+      "end": 18.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.82,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "remote",
+      "start": 18.96,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 19.14,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "is,",
+      "start": 19.4,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 19.94,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 20.22,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "endpoints",
+      "start": 20.42,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "live,",
+      "start": 20.8,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.24,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 21.5,
+      "end": 21.62,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 21.62,
+      "end": 21.8,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 21.8,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "handles.",
+      "start": 21.92,
+      "end": 22.22,
+      "match": "exact"
+    },
+    {
+      "word": "Think",
+      "start": 22.9,
+      "end": 23.42,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 23.42,
+      "end": 23.52,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 23.52,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 23.62,
+      "end": 23.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.76,
+      "end": 23.9,
+      "match": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 23.9,
+      "end": 24.12,
+      "match": "exact"
+    },
+    {
+      "word": "readable",
+      "start": 24.12,
+      "end": 24.56,
+      "match": "exact"
+    },
+    {
+      "word": "passport",
+      "start": 24.56,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 24.86,
+      "end": 25.22,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 25.22,
+      "end": 25.38,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 25.38,
+      "end": 25.7,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 25.7,
+      "end": 26.06,
+      "match": "exact"
+    },
+    {
+      "word": "discovery.",
+      "start": 26.06,
+      "end": 26.48,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "two",
+      "start": 0.32,
+      "end": 0.56
+    },
+    {
+      "word": "strangers",
+      "start": 0.56,
+      "end": 0.92
+    },
+    {
+      "word": "can",
+      "start": 0.92,
+      "end": 1.16
+    },
+    {
+      "word": "collaborate,",
+      "start": 1.16,
+      "end": 1.56
+    },
+    {
+      "word": "they",
+      "start": 1.82,
+      "end": 2.16
+    },
+    {
+      "word": "need",
+      "start": 2.16,
+      "end": 2.38
+    },
+    {
+      "word": "an",
+      "start": 2.38,
+      "end": 2.54
+    },
+    {
+      "word": "introduction.",
+      "start": 2.54,
+      "end": 2.84
+    },
+    {
+      "word": "In",
+      "start": 3.88,
+      "end": 4.4
+    },
+    {
+      "word": "the",
+      "start": 4.4,
+      "end": 4.5
+    },
+    {
+      "word": "Agent",
+      "start": 4.5,
+      "end": 4.76
+    },
+    {
+      "word": "-to",
+      "start": 4.76,
+      "end": 4.9
+    },
+    {
+      "word": "-Agent",
+      "start": 4.9,
+      "end": 5.02
+    },
+    {
+      "word": "protocol,",
+      "start": 5.02,
+      "end": 5.32
+    },
+    {
+      "word": "every",
+      "start": 5.8,
+      "end": 6.14
+    },
+    {
+      "word": "server",
+      "start": 6.14,
+      "end": 6.46
+    },
+    {
+      "word": "publishes",
+      "start": 6.46,
+      "end": 7.06
+    },
+    {
+      "word": "a",
+      "start": 7.06,
+      "end": 7.1
+    },
+    {
+      "word": "small",
+      "start": 7.1,
+      "end": 7.34
+    },
+    {
+      "word": "metadata",
+      "start": 7.34,
+      "end": 7.7
+    },
+    {
+      "word": "document",
+      "start": 7.7,
+      "end": 8.06
+    },
+    {
+      "word": "called",
+      "start": 8.06,
+      "end": 8.46
+    },
+    {
+      "word": "an",
+      "start": 8.46,
+      "end": 8.64
+    },
+    {
+      "word": "agent",
+      "start": 8.64,
+      "end": 8.86
+    },
+    {
+      "word": "card.",
+      "start": 8.86,
+      "end": 9.12
+    },
+    {
+      "word": "By",
+      "start": 9.54,
+      "end": 9.78
+    },
+    {
+      "word": "convention,",
+      "start": 9.78,
+      "end": 10.2
+    },
+    {
+      "word": "you",
+      "start": 10.4,
+      "end": 10.74
+    },
+    {
+      "word": "host",
+      "start": 10.74,
+      "end": 10.98
+    },
+    {
+      "word": "this",
+      "start": 10.98,
+      "end": 11.16
+    },
+    {
+      "word": "file",
+      "start": 11.16,
+      "end": 11.48
+    },
+    {
+      "word": "at",
+      "start": 11.48,
+      "end": 11.68
+    },
+    {
+      "word": "a",
+      "start": 11.68,
+      "end": 11.76
+    },
+    {
+      "word": "predictable",
+      "start": 11.76,
+      "end": 12.1
+    },
+    {
+      "word": "well",
+      "start": 12.1,
+      "end": 12.42
+    },
+    {
+      "word": "-known",
+      "start": 12.42,
+      "end": 12.64
+    },
+    {
+      "word": "address",
+      "start": 12.64,
+      "end": 13.02
+    },
+    {
+      "word": "on",
+      "start": 13.02,
+      "end": 13.28
+    },
+    {
+      "word": "your",
+      "start": 13.28,
+      "end": 13.4
+    },
+    {
+      "word": "domain.",
+      "start": 13.4,
+      "end": 13.64
+    },
+    {
+      "word": "Any",
+      "start": 14.22,
+      "end": 14.74
+    },
+    {
+      "word": "client",
+      "start": 14.74,
+      "end": 14.96
+    },
+    {
+      "word": "agent",
+      "start": 14.96,
+      "end": 15.26
+    },
+    {
+      "word": "can",
+      "start": 15.26,
+      "end": 15.46
+    },
+    {
+      "word": "fetch",
+      "start": 15.46,
+      "end": 15.68
+    },
+    {
+      "word": "that",
+      "start": 15.68,
+      "end": 15.84
+    },
+    {
+      "word": "location",
+      "start": 15.84,
+      "end": 16.22
+    },
+    {
+      "word": "with",
+      "start": 16.22,
+      "end": 16.54
+    },
+    {
+      "word": "a",
+      "start": 16.54,
+      "end": 16.62
+    },
+    {
+      "word": "plain",
+      "start": 16.62,
+      "end": 16.8
+    },
+    {
+      "word": "web",
+      "start": 16.8,
+      "end": 17.02
+    },
+    {
+      "word": "request",
+      "start": 17.02,
+      "end": 17.4
+    },
+    {
+      "word": "and",
+      "start": 17.4,
+      "end": 17.88
+    },
+    {
+      "word": "immediately",
+      "start": 17.88,
+      "end": 18.14
+    },
+    {
+      "word": "learn",
+      "start": 18.14,
+      "end": 18.6
+    },
+    {
+      "word": "who",
+      "start": 18.6,
+      "end": 18.82
+    },
+    {
+      "word": "the",
+      "start": 18.82,
+      "end": 18.96
+    },
+    {
+      "word": "remote",
+      "start": 18.96,
+      "end": 19.14
+    },
+    {
+      "word": "agent",
+      "start": 19.14,
+      "end": 19.4
+    },
+    {
+      "word": "is,",
+      "start": 19.4,
+      "end": 19.78
+    },
+    {
+      "word": "where",
+      "start": 19.94,
+      "end": 20.22
+    },
+    {
+      "word": "its",
+      "start": 20.22,
+      "end": 20.42
+    },
+    {
+      "word": "endpoints",
+      "start": 20.42,
+      "end": 20.8
+    },
+    {
+      "word": "live,",
+      "start": 20.8,
+      "end": 21.0
+    },
+    {
+      "word": "and",
+      "start": 21.24,
+      "end": 21.5
+    },
+    {
+      "word": "what",
+      "start": 21.5,
+      "end": 21.62
+    },
+    {
+      "word": "work",
+      "start": 21.62,
+      "end": 21.8
+    },
+    {
+      "word": "it",
+      "start": 21.8,
+      "end": 21.92
+    },
+    {
+      "word": "handles.",
+      "start": 21.92,
+      "end": 22.22
+    },
+    {
+      "word": "Think",
+      "start": 22.9,
+      "end": 23.42
+    },
+    {
+      "word": "of",
+      "start": 23.42,
+      "end": 23.52
+    },
+    {
+      "word": "it",
+      "start": 23.52,
+      "end": 23.62
+    },
+    {
+      "word": "like",
+      "start": 23.62,
+      "end": 23.76
+    },
+    {
+      "word": "a",
+      "start": 23.76,
+      "end": 23.9
+    },
+    {
+      "word": "machine",
+      "start": 23.9,
+      "end": 24.12
+    },
+    {
+      "word": "-readable",
+      "start": 24.12,
+      "end": 24.56
+    },
+    {
+      "word": "passport",
+      "start": 24.56,
+      "end": 24.86
+    },
+    {
+      "word": "built",
+      "start": 24.86,
+      "end": 25.22
+    },
+    {
+      "word": "for",
+      "start": 25.22,
+      "end": 25.38
+    },
+    {
+      "word": "automated",
+      "start": 25.38,
+      "end": 25.7
+    },
+    {
+      "word": "software",
+      "start": 25.7,
+      "end": 26.06
+    },
+    {
+      "word": "discovery.",
+      "start": 26.06,
+      "end": 26.48
+    }
+  ]
+}

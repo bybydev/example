@@ -1,5 +1,69 @@
 {
   "schemaVersion": 1,
-  "stills": [],
-  "shorts": []
+  "stills": [
+    {
+      "id": "SocialStill01A2aVsMcp",
+      "slug": "a2a-vs-mcp",
+      "chapterId": "02-a2a-vs-mcp",
+      "paragraph": 3,
+      "progressInClip": 0.88,
+      "caption": "MCP connects an agent vertically to tools; A2A connects independent agents horizontally as opaque peers."
+    },
+    {
+      "id": "SocialStill02AgentCard",
+      "slug": "agent-card-contract",
+      "chapterId": "03-agent-card",
+      "paragraph": 6,
+      "progressInClip": 0.9,
+      "caption": "Inside /.well-known/agent-card.json: identity, streaming/push capabilities, skills, modalities, and OAuth security schemes."
+    },
+    {
+      "id": "SocialStill03TaskStateMachine",
+      "slug": "task-state-machine",
+      "chapterId": "04-core-primitives",
+      "paragraph": 9,
+      "progressInClip": 0.9,
+      "caption": "The A2A Task lifecycle: submitted → working ⇄ input-required → completed, failed, or canceled."
+    },
+    {
+      "id": "SocialStill04MentalModel",
+      "slug": "a2a-four-rules",
+      "chapterId": "09-outro",
+      "paragraph": 25,
+      "progressInClip": 0.9,
+      "caption": "The A2A Protocol mental model in 4 rules: horizontal peers, Agent Cards, stateful async tasks, and opaque security."
+    }
+  ],
+  "shorts": [
+    {
+      "id": "Short01McpVsA2a",
+      "slug": "mcp-vs-a2a",
+      "chapterId": "02-a2a-vs-mcp",
+      "paragraphs": [3],
+      "eyebrow": "A2A VS MCP",
+      "hookLine1": "MCP Connects Tools.",
+      "hookLine2": "A2A Connects Agents.",
+      "tone": "cyan"
+    },
+    {
+      "id": "Short02TaskLifecycle",
+      "slug": "task-state-machine",
+      "chapterId": "04-core-primitives",
+      "paragraphs": [9],
+      "eyebrow": "A2A STATE MACHINE",
+      "hookLine1": "Why A2A Agents",
+      "hookLine2": "Don't Guess Blindly",
+      "tone": "amber"
+    },
+    {
+      "id": "Short03ProductionGotchas",
+      "slug": "agent-gotchas",
+      "chapterId": "08-security-limits",
+      "paragraphs": [23],
+      "eyebrow": "MULTI-AGENT RISKS",
+      "hookLine1": "3 Ways Multi-Agent",
+      "hookLine2": "Networks Break",
+      "tone": "rose"
+    }
+  ]
 }

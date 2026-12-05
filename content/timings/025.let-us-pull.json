@@ -1,0 +1,769 @@
+{
+  "audio": "025.let-us-pull.mp3",
+  "paragraph": 25,
+  "text": "Let us pull the whole picture together into four simple rules. The Model Context Protocol connects an agent vertically to tools, while Agent to Agent connects independent peers horizontally. Discovery starts with an Agent Card advertising skills and auth rules. Collaboration runs through stateful tasks, typed parts, and immutable artifacts over standard streaming or push channels. And opacity keeps internal prompts and credentials safely locked inside each service.",
+  "transcript": "Let us pull the whole picture together into four simple rules. The Model Context Protocol connects an agent vertically to tools, while Agent-to-Agent connects independent peers horizontally. Discovery starts with an agent card advertising skills and auth rules. Collaboration runs through stateful tasks, typed parts, and immutable artifacts over standard streaming or push channels. And Opacity keeps internal prompts and credentials safely locked inside each service.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 23.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Let",
+      "start": 0.0,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 0.52,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 0.62,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.76,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "whole",
+      "start": 0.86,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "picture",
+      "start": 0.98,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "together",
+      "start": 1.26,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 1.52,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 1.8,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "simple",
+      "start": 2.04,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "rules.",
+      "start": 2.34,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 2.86,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "Model",
+      "start": 3.34,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "Context",
+      "start": 3.56,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "Protocol",
+      "start": 4.02,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "connects",
+      "start": 4.18,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 4.76,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 4.98,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "vertically",
+      "start": 5.2,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.48,
+      "end": 5.8,
+      "match": "exact"
+    },
+    {
+      "word": "tools,",
+      "start": 5.8,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 6.24,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 6.72,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 7.02,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 7.18,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "connects",
+      "start": 7.38,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "independent",
+      "start": 7.66,
+      "end": 8.0,
+      "match": "exact"
+    },
+    {
+      "word": "peers",
+      "start": 8.0,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "horizontally.",
+      "start": 8.36,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "Discovery",
+      "start": 9.6,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "starts",
+      "start": 10.08,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 10.4,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 10.68,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 10.76,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "Card",
+      "start": 11.0,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "advertising",
+      "start": 11.18,
+      "end": 11.56,
+      "match": "exact"
+    },
+    {
+      "word": "skills",
+      "start": 11.56,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.98,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "auth",
+      "start": 12.28,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "rules.",
+      "start": 12.4,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "Collaboration",
+      "start": 13.26,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 13.86,
+      "end": 14.1,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 14.1,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "stateful",
+      "start": 14.34,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "tasks,",
+      "start": 14.7,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "typed",
+      "start": 15.3,
+      "end": 15.62,
+      "match": "exact"
+    },
+    {
+      "word": "parts,",
+      "start": 15.62,
+      "end": 15.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.18,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "immutable",
+      "start": 16.46,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "artifacts",
+      "start": 16.76,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 17.08,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 17.5,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "streaming",
+      "start": 17.82,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 18.18,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "push",
+      "start": 18.46,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "channels.",
+      "start": 18.62,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "And",
+      "start": 19.28,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "opacity",
+      "start": 19.88,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 20.3,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 20.62,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "prompts",
+      "start": 20.9,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.32,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "credentials",
+      "start": 21.5,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "safely",
+      "start": 21.78,
+      "end": 22.22,
+      "match": "exact"
+    },
+    {
+      "word": "locked",
+      "start": 22.22,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 22.54,
+      "end": 22.84,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 22.84,
+      "end": 23.22,
+      "match": "exact"
+    },
+    {
+      "word": "service.",
+      "start": 23.22,
+      "end": 23.5,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Let",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "word": "us",
+      "start": 0.52,
+      "end": 0.62
+    },
+    {
+      "word": "pull",
+      "start": 0.62,
+      "end": 0.76
+    },
+    {
+      "word": "the",
+      "start": 0.76,
+      "end": 0.86
+    },
+    {
+      "word": "whole",
+      "start": 0.86,
+      "end": 0.98
+    },
+    {
+      "word": "picture",
+      "start": 0.98,
+      "end": 1.26
+    },
+    {
+      "word": "together",
+      "start": 1.26,
+      "end": 1.52
+    },
+    {
+      "word": "into",
+      "start": 1.52,
+      "end": 1.8
+    },
+    {
+      "word": "four",
+      "start": 1.8,
+      "end": 2.04
+    },
+    {
+      "word": "simple",
+      "start": 2.04,
+      "end": 2.34
+    },
+    {
+      "word": "rules.",
+      "start": 2.34,
+      "end": 2.66
+    },
+    {
+      "word": "The",
+      "start": 2.86,
+      "end": 3.34
+    },
+    {
+      "word": "Model",
+      "start": 3.34,
+      "end": 3.56
+    },
+    {
+      "word": "Context",
+      "start": 3.56,
+      "end": 4.02
+    },
+    {
+      "word": "Protocol",
+      "start": 4.02,
+      "end": 4.18
+    },
+    {
+      "word": "connects",
+      "start": 4.18,
+      "end": 4.76
+    },
+    {
+      "word": "an",
+      "start": 4.76,
+      "end": 4.98
+    },
+    {
+      "word": "agent",
+      "start": 4.98,
+      "end": 5.2
+    },
+    {
+      "word": "vertically",
+      "start": 5.2,
+      "end": 5.48
+    },
+    {
+      "word": "to",
+      "start": 5.48,
+      "end": 5.8
+    },
+    {
+      "word": "tools,",
+      "start": 5.8,
+      "end": 6.12
+    },
+    {
+      "word": "while",
+      "start": 6.24,
+      "end": 6.72
+    },
+    {
+      "word": "Agent",
+      "start": 6.72,
+      "end": 7.02
+    },
+    {
+      "word": "-to",
+      "start": 7.02,
+      "end": 7.18
+    },
+    {
+      "word": "-Agent",
+      "start": 7.18,
+      "end": 7.38
+    },
+    {
+      "word": "connects",
+      "start": 7.38,
+      "end": 7.66
+    },
+    {
+      "word": "independent",
+      "start": 7.66,
+      "end": 8.0
+    },
+    {
+      "word": "peers",
+      "start": 8.0,
+      "end": 8.36
+    },
+    {
+      "word": "horizontally.",
+      "start": 8.36,
+      "end": 8.76
+    },
+    {
+      "word": "Discovery",
+      "start": 9.6,
+      "end": 10.08
+    },
+    {
+      "word": "starts",
+      "start": 10.08,
+      "end": 10.4
+    },
+    {
+      "word": "with",
+      "start": 10.4,
+      "end": 10.68
+    },
+    {
+      "word": "an",
+      "start": 10.68,
+      "end": 10.76
+    },
+    {
+      "word": "agent",
+      "start": 10.76,
+      "end": 11.0
+    },
+    {
+      "word": "card",
+      "start": 11.0,
+      "end": 11.18
+    },
+    {
+      "word": "advertising",
+      "start": 11.18,
+      "end": 11.56
+    },
+    {
+      "word": "skills",
+      "start": 11.56,
+      "end": 11.98
+    },
+    {
+      "word": "and",
+      "start": 11.98,
+      "end": 12.28
+    },
+    {
+      "word": "auth",
+      "start": 12.28,
+      "end": 12.4
+    },
+    {
+      "word": "rules.",
+      "start": 12.4,
+      "end": 12.64
+    },
+    {
+      "word": "Collaboration",
+      "start": 13.26,
+      "end": 13.86
+    },
+    {
+      "word": "runs",
+      "start": 13.86,
+      "end": 14.1
+    },
+    {
+      "word": "through",
+      "start": 14.1,
+      "end": 14.34
+    },
+    {
+      "word": "stateful",
+      "start": 14.34,
+      "end": 14.7
+    },
+    {
+      "word": "tasks,",
+      "start": 14.7,
+      "end": 15.06
+    },
+    {
+      "word": "typed",
+      "start": 15.3,
+      "end": 15.62
+    },
+    {
+      "word": "parts,",
+      "start": 15.62,
+      "end": 15.98
+    },
+    {
+      "word": "and",
+      "start": 16.18,
+      "end": 16.46
+    },
+    {
+      "word": "immutable",
+      "start": 16.46,
+      "end": 16.76
+    },
+    {
+      "word": "artifacts",
+      "start": 16.76,
+      "end": 17.08
+    },
+    {
+      "word": "over",
+      "start": 17.08,
+      "end": 17.5
+    },
+    {
+      "word": "standard",
+      "start": 17.5,
+      "end": 17.82
+    },
+    {
+      "word": "streaming",
+      "start": 17.82,
+      "end": 18.18
+    },
+    {
+      "word": "or",
+      "start": 18.18,
+      "end": 18.46
+    },
+    {
+      "word": "push",
+      "start": 18.46,
+      "end": 18.62
+    },
+    {
+      "word": "channels.",
+      "start": 18.62,
+      "end": 18.92
+    },
+    {
+      "word": "And",
+      "start": 19.28,
+      "end": 19.88
+    },
+    {
+      "word": "Opacity",
+      "start": 19.88,
+      "end": 20.3
+    },
+    {
+      "word": "keeps",
+      "start": 20.3,
+      "end": 20.62
+    },
+    {
+      "word": "internal",
+      "start": 20.62,
+      "end": 20.9
+    },
+    {
+      "word": "prompts",
+      "start": 20.9,
+      "end": 21.32
+    },
+    {
+      "word": "and",
+      "start": 21.32,
+      "end": 21.5
+    },
+    {
+      "word": "credentials",
+      "start": 21.5,
+      "end": 21.78
+    },
+    {
+      "word": "safely",
+      "start": 21.78,
+      "end": 22.22
+    },
+    {
+      "word": "locked",
+      "start": 22.22,
+      "end": 22.54
+    },
+    {
+      "word": "inside",
+      "start": 22.54,
+      "end": 22.84
+    },
+    {
+      "word": "each",
+      "start": 22.84,
+      "end": 23.22
+    },
+    {
+      "word": "service.",
+      "start": 23.22,
+      "end": 23.5
+    }
+  ]
+}

@@ -1,0 +1,863 @@
+{
+  "audio": "015.second-implement-an.mp3",
+  "paragraph": 15,
+  "text": "Second, implement an Agent Executor class that bridges incoming protocol requests to your own model or framework logic. Inside the execute method, you read the user message from the request context, run whatever reasoning pipeline or model calls you already prefer, and push status updates or completed messages onto the event queue. Notice how cleanly the protocol stays decoupled from your implementation. You can swap underlying language models or replace frameworks underneath without changing the external contract.",
+  "transcript": "Second, implement an AgentExecutor class that bridges incoming protocol requests to your own model or framework logic. Inside the execute method, you read the user message from the request context, run whatever reasoning pipeline or model calls you already prefer, and push status updates or completed messages onto the event queue. Notice how cleanly the protocol stays decoupled from your implementation. You can swap underlying language models or replace frameworks underneath without changing the external contract.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 26.68,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Second,",
+      "start": 0.0,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "implement",
+      "start": 0.68,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 1.24,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 1.48,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "Executor",
+      "start": 1.78,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "class",
+      "start": 2.26,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.52,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "bridges",
+      "start": 2.86,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "incoming",
+      "start": 3.14,
+      "end": 3.46,
+      "match": "exact"
+    },
+    {
+      "word": "protocol",
+      "start": 3.46,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 3.86,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.38,
+      "end": 4.62,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.62,
+      "end": 4.72,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 4.72,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 4.92,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 5.24,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "framework",
+      "start": 5.4,
+      "end": 5.68,
+      "match": "exact"
+    },
+    {
+      "word": "logic.",
+      "start": 5.68,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "Inside",
+      "start": 6.86,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.16,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "execute",
+      "start": 7.36,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "method,",
+      "start": 7.62,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 8.22,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 8.48,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.74,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "user",
+      "start": 8.86,
+      "end": 9.08,
+      "match": "exact"
+    },
+    {
+      "word": "message",
+      "start": 9.08,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 9.38,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.68,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 9.78,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "context,",
+      "start": 9.98,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 10.78,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "whatever",
+      "start": 11.1,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 11.38,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline",
+      "start": 11.84,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 12.12,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 12.48,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 12.72,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 12.98,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 13.16,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "prefer,",
+      "start": 13.34,
+      "end": 13.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.98,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "push",
+      "start": 14.38,
+      "end": 14.6,
+      "match": "exact"
+    },
+    {
+      "word": "status",
+      "start": 14.6,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "updates",
+      "start": 14.98,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 15.36,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "completed",
+      "start": 15.68,
+      "end": 15.98,
+      "match": "exact"
+    },
+    {
+      "word": "messages",
+      "start": 15.98,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "onto",
+      "start": 16.4,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.76,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "event",
+      "start": 16.92,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "queue.",
+      "start": 17.12,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "Notice",
+      "start": 17.68,
+      "end": 18.22,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 18.22,
+      "end": 18.4,
+      "match": "exact"
+    },
+    {
+      "word": "cleanly",
+      "start": 18.4,
+      "end": 18.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.8,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "protocol",
+      "start": 18.9,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 19.18,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "decoupled",
+      "start": 19.54,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 20.12,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 20.24,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "implementation.",
+      "start": 20.36,
+      "end": 20.74,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 21.24,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 21.72,
+      "end": 21.82,
+      "match": "exact"
+    },
+    {
+      "word": "swap",
+      "start": 21.82,
+      "end": 22.08,
+      "match": "exact"
+    },
+    {
+      "word": "underlying",
+      "start": 22.08,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "language",
+      "start": 22.46,
+      "end": 22.84,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 22.84,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 23.24,
+      "end": 23.52,
+      "match": "exact"
+    },
+    {
+      "word": "replace",
+      "start": 23.52,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "frameworks",
+      "start": 23.74,
+      "end": 24.24,
+      "match": "exact"
+    },
+    {
+      "word": "underneath",
+      "start": 24.24,
+      "end": 24.56,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 24.56,
+      "end": 24.96,
+      "match": "exact"
+    },
+    {
+      "word": "changing",
+      "start": 24.96,
+      "end": 25.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 25.32,
+      "end": 25.48,
+      "match": "exact"
+    },
+    {
+      "word": "external",
+      "start": 25.48,
+      "end": 25.74,
+      "match": "exact"
+    },
+    {
+      "word": "contract.",
+      "start": 25.74,
+      "end": 26.22,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Second,",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "implement",
+      "start": 0.68,
+      "end": 1.24
+    },
+    {
+      "word": "an",
+      "start": 1.24,
+      "end": 1.48
+    },
+    {
+      "word": "AgentExecutor",
+      "start": 1.48,
+      "end": 2.26
+    },
+    {
+      "word": "class",
+      "start": 2.26,
+      "end": 2.52
+    },
+    {
+      "word": "that",
+      "start": 2.52,
+      "end": 2.86
+    },
+    {
+      "word": "bridges",
+      "start": 2.86,
+      "end": 3.14
+    },
+    {
+      "word": "incoming",
+      "start": 3.14,
+      "end": 3.46
+    },
+    {
+      "word": "protocol",
+      "start": 3.46,
+      "end": 3.86
+    },
+    {
+      "word": "requests",
+      "start": 3.86,
+      "end": 4.38
+    },
+    {
+      "word": "to",
+      "start": 4.38,
+      "end": 4.62
+    },
+    {
+      "word": "your",
+      "start": 4.62,
+      "end": 4.72
+    },
+    {
+      "word": "own",
+      "start": 4.72,
+      "end": 4.92
+    },
+    {
+      "word": "model",
+      "start": 4.92,
+      "end": 5.24
+    },
+    {
+      "word": "or",
+      "start": 5.24,
+      "end": 5.4
+    },
+    {
+      "word": "framework",
+      "start": 5.4,
+      "end": 5.68
+    },
+    {
+      "word": "logic.",
+      "start": 5.68,
+      "end": 6.08
+    },
+    {
+      "word": "Inside",
+      "start": 6.86,
+      "end": 7.16
+    },
+    {
+      "word": "the",
+      "start": 7.16,
+      "end": 7.36
+    },
+    {
+      "word": "execute",
+      "start": 7.36,
+      "end": 7.62
+    },
+    {
+      "word": "method,",
+      "start": 7.62,
+      "end": 7.94
+    },
+    {
+      "word": "you",
+      "start": 8.22,
+      "end": 8.48
+    },
+    {
+      "word": "read",
+      "start": 8.48,
+      "end": 8.74
+    },
+    {
+      "word": "the",
+      "start": 8.74,
+      "end": 8.86
+    },
+    {
+      "word": "user",
+      "start": 8.86,
+      "end": 9.08
+    },
+    {
+      "word": "message",
+      "start": 9.08,
+      "end": 9.38
+    },
+    {
+      "word": "from",
+      "start": 9.38,
+      "end": 9.68
+    },
+    {
+      "word": "the",
+      "start": 9.68,
+      "end": 9.78
+    },
+    {
+      "word": "request",
+      "start": 9.78,
+      "end": 9.98
+    },
+    {
+      "word": "context,",
+      "start": 9.98,
+      "end": 10.44
+    },
+    {
+      "word": "run",
+      "start": 10.78,
+      "end": 11.1
+    },
+    {
+      "word": "whatever",
+      "start": 11.1,
+      "end": 11.38
+    },
+    {
+      "word": "reasoning",
+      "start": 11.38,
+      "end": 11.84
+    },
+    {
+      "word": "pipeline",
+      "start": 11.84,
+      "end": 12.12
+    },
+    {
+      "word": "or",
+      "start": 12.12,
+      "end": 12.48
+    },
+    {
+      "word": "model",
+      "start": 12.48,
+      "end": 12.72
+    },
+    {
+      "word": "calls",
+      "start": 12.72,
+      "end": 12.98
+    },
+    {
+      "word": "you",
+      "start": 12.98,
+      "end": 13.16
+    },
+    {
+      "word": "already",
+      "start": 13.16,
+      "end": 13.34
+    },
+    {
+      "word": "prefer,",
+      "start": 13.34,
+      "end": 13.7
+    },
+    {
+      "word": "and",
+      "start": 13.98,
+      "end": 14.38
+    },
+    {
+      "word": "push",
+      "start": 14.38,
+      "end": 14.6
+    },
+    {
+      "word": "status",
+      "start": 14.6,
+      "end": 14.98
+    },
+    {
+      "word": "updates",
+      "start": 14.98,
+      "end": 15.36
+    },
+    {
+      "word": "or",
+      "start": 15.36,
+      "end": 15.68
+    },
+    {
+      "word": "completed",
+      "start": 15.68,
+      "end": 15.98
+    },
+    {
+      "word": "messages",
+      "start": 15.98,
+      "end": 16.4
+    },
+    {
+      "word": "onto",
+      "start": 16.4,
+      "end": 16.76
+    },
+    {
+      "word": "the",
+      "start": 16.76,
+      "end": 16.92
+    },
+    {
+      "word": "event",
+      "start": 16.92,
+      "end": 17.12
+    },
+    {
+      "word": "queue.",
+      "start": 17.12,
+      "end": 17.34
+    },
+    {
+      "word": "Notice",
+      "start": 17.68,
+      "end": 18.22
+    },
+    {
+      "word": "how",
+      "start": 18.22,
+      "end": 18.4
+    },
+    {
+      "word": "cleanly",
+      "start": 18.4,
+      "end": 18.8
+    },
+    {
+      "word": "the",
+      "start": 18.8,
+      "end": 18.9
+    },
+    {
+      "word": "protocol",
+      "start": 18.9,
+      "end": 19.18
+    },
+    {
+      "word": "stays",
+      "start": 19.18,
+      "end": 19.54
+    },
+    {
+      "word": "decoupled",
+      "start": 19.54,
+      "end": 20.12
+    },
+    {
+      "word": "from",
+      "start": 20.12,
+      "end": 20.24
+    },
+    {
+      "word": "your",
+      "start": 20.24,
+      "end": 20.36
+    },
+    {
+      "word": "implementation.",
+      "start": 20.36,
+      "end": 20.74
+    },
+    {
+      "word": "You",
+      "start": 21.24,
+      "end": 21.72
+    },
+    {
+      "word": "can",
+      "start": 21.72,
+      "end": 21.82
+    },
+    {
+      "word": "swap",
+      "start": 21.82,
+      "end": 22.08
+    },
+    {
+      "word": "underlying",
+      "start": 22.08,
+      "end": 22.46
+    },
+    {
+      "word": "language",
+      "start": 22.46,
+      "end": 22.84
+    },
+    {
+      "word": "models",
+      "start": 22.84,
+      "end": 23.24
+    },
+    {
+      "word": "or",
+      "start": 23.24,
+      "end": 23.52
+    },
+    {
+      "word": "replace",
+      "start": 23.52,
+      "end": 23.74
+    },
+    {
+      "word": "frameworks",
+      "start": 23.74,
+      "end": 24.24
+    },
+    {
+      "word": "underneath",
+      "start": 24.24,
+      "end": 24.56
+    },
+    {
+      "word": "without",
+      "start": 24.56,
+      "end": 24.96
+    },
+    {
+      "word": "changing",
+      "start": 24.96,
+      "end": 25.32
+    },
+    {
+      "word": "the",
+      "start": 25.32,
+      "end": 25.48
+    },
+    {
+      "word": "external",
+      "start": 25.48,
+      "end": 25.74
+    },
+    {
+      "word": "contract.",
+      "start": 25.74,
+      "end": 26.22
+    }
+  ]
+}

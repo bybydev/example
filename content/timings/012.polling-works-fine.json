@@ -1,0 +1,857 @@
+{
+  "audio": "012.polling-works-fine.mp3",
+  "paragraph": 12,
+  "text": "Polling works fine for background scripts, yet human facing apps feel sluggish when users stare at a frozen spinner. When an Agent Card advertises streaming support, the client calls the streaming message method and keeps an open Server Sent Events channel. As the specialist progresses, it pushes incremental status updates and partial artifact chunks down the wire in real time. Your interface can render live reasoning milestones and stream output tokens smoothly while the task runs.",
+  "transcript": "Polling works fine for background scripts, yet human-facing apps feel sluggish when users stare at a frozen spinner. When an agent card advertises streaming support, the client calls the streaming message method and keeps an open server-sent events channel. As the specialist progresses, it pushes incremental status updates and partial artifact chunks down the wire in real-time. Your interface can render live reasoning milestones and stream output tokens smoothly while the task runs.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 24.44,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Polling",
+      "start": 0.0,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "works",
+      "start": 0.46,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "fine",
+      "start": 0.58,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 0.9,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "background",
+      "start": 1.08,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "scripts,",
+      "start": 1.38,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "yet",
+      "start": 1.96,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 2.42,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "facing",
+      "start": 2.7,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "apps",
+      "start": 2.96,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "feel",
+      "start": 3.24,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "sluggish",
+      "start": 3.52,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 4.04,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "users",
+      "start": 4.18,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "stare",
+      "start": 4.42,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 4.76,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.94,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "frozen",
+      "start": 5.0,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "spinner.",
+      "start": 5.2,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 5.9,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 6.46,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "Agent",
+      "start": 6.6,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "Card",
+      "start": 6.82,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "advertises",
+      "start": 7.06,
+      "end": 7.68,
+      "match": "exact"
+    },
+    {
+      "word": "streaming",
+      "start": 7.68,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "support,",
+      "start": 7.98,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.6,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 8.84,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 9.12,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.36,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "streaming",
+      "start": 9.54,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "message",
+      "start": 9.84,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "method",
+      "start": 10.1,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.46,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 10.78,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 10.96,
+      "end": 11.14,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 11.14,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "Server",
+      "start": 11.34,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "Sent",
+      "start": 11.68,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "Events",
+      "start": 11.86,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "channel.",
+      "start": 12.1,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "As",
+      "start": 12.78,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.34,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "specialist",
+      "start": 13.48,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "progresses,",
+      "start": 13.8,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 14.56,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "pushes",
+      "start": 14.68,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "incremental",
+      "start": 15.0,
+      "end": 15.3,
+      "match": "exact"
+    },
+    {
+      "word": "status",
+      "start": 15.3,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "updates",
+      "start": 15.68,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.12,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "partial",
+      "start": 16.42,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "artifact",
+      "start": 16.72,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "chunks",
+      "start": 16.98,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 17.36,
+      "end": 17.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.7,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "wire",
+      "start": 17.82,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 18.02,
+      "end": 18.2,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 18.2,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "time.",
+      "start": 18.36,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "Your",
+      "start": 18.88,
+      "end": 19.36,
+      "match": "exact"
+    },
+    {
+      "word": "interface",
+      "start": 19.36,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 19.68,
+      "end": 19.92,
+      "match": "exact"
+    },
+    {
+      "word": "render",
+      "start": 19.92,
+      "end": 20.16,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 20.16,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 20.38,
+      "end": 20.74,
+      "match": "exact"
+    },
+    {
+      "word": "milestones",
+      "start": 20.74,
+      "end": 21.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.12,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "stream",
+      "start": 21.66,
+      "end": 21.88,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 21.88,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 22.14,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "smoothly",
+      "start": 22.52,
+      "end": 22.92,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 22.92,
+      "end": 23.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.44,
+      "end": 23.56,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 23.56,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "runs.",
+      "start": 23.74,
+      "end": 24.04,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Polling",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "works",
+      "start": 0.46,
+      "end": 0.58
+    },
+    {
+      "word": "fine",
+      "start": 0.58,
+      "end": 0.9
+    },
+    {
+      "word": "for",
+      "start": 0.9,
+      "end": 1.08
+    },
+    {
+      "word": "background",
+      "start": 1.08,
+      "end": 1.38
+    },
+    {
+      "word": "scripts,",
+      "start": 1.38,
+      "end": 1.7
+    },
+    {
+      "word": "yet",
+      "start": 1.96,
+      "end": 2.42
+    },
+    {
+      "word": "human",
+      "start": 2.42,
+      "end": 2.7
+    },
+    {
+      "word": "-facing",
+      "start": 2.7,
+      "end": 2.96
+    },
+    {
+      "word": "apps",
+      "start": 2.96,
+      "end": 3.24
+    },
+    {
+      "word": "feel",
+      "start": 3.24,
+      "end": 3.52
+    },
+    {
+      "word": "sluggish",
+      "start": 3.52,
+      "end": 4.04
+    },
+    {
+      "word": "when",
+      "start": 4.04,
+      "end": 4.18
+    },
+    {
+      "word": "users",
+      "start": 4.18,
+      "end": 4.42
+    },
+    {
+      "word": "stare",
+      "start": 4.42,
+      "end": 4.76
+    },
+    {
+      "word": "at",
+      "start": 4.76,
+      "end": 4.94
+    },
+    {
+      "word": "a",
+      "start": 4.94,
+      "end": 5.0
+    },
+    {
+      "word": "frozen",
+      "start": 5.0,
+      "end": 5.2
+    },
+    {
+      "word": "spinner.",
+      "start": 5.2,
+      "end": 5.56
+    },
+    {
+      "word": "When",
+      "start": 5.9,
+      "end": 6.46
+    },
+    {
+      "word": "an",
+      "start": 6.46,
+      "end": 6.6
+    },
+    {
+      "word": "agent",
+      "start": 6.6,
+      "end": 6.82
+    },
+    {
+      "word": "card",
+      "start": 6.82,
+      "end": 7.06
+    },
+    {
+      "word": "advertises",
+      "start": 7.06,
+      "end": 7.68
+    },
+    {
+      "word": "streaming",
+      "start": 7.68,
+      "end": 7.98
+    },
+    {
+      "word": "support,",
+      "start": 7.98,
+      "end": 8.28
+    },
+    {
+      "word": "the",
+      "start": 8.6,
+      "end": 8.84
+    },
+    {
+      "word": "client",
+      "start": 8.84,
+      "end": 9.12
+    },
+    {
+      "word": "calls",
+      "start": 9.12,
+      "end": 9.36
+    },
+    {
+      "word": "the",
+      "start": 9.36,
+      "end": 9.54
+    },
+    {
+      "word": "streaming",
+      "start": 9.54,
+      "end": 9.84
+    },
+    {
+      "word": "message",
+      "start": 9.84,
+      "end": 10.1
+    },
+    {
+      "word": "method",
+      "start": 10.1,
+      "end": 10.46
+    },
+    {
+      "word": "and",
+      "start": 10.46,
+      "end": 10.78
+    },
+    {
+      "word": "keeps",
+      "start": 10.78,
+      "end": 10.96
+    },
+    {
+      "word": "an",
+      "start": 10.96,
+      "end": 11.14
+    },
+    {
+      "word": "open",
+      "start": 11.14,
+      "end": 11.34
+    },
+    {
+      "word": "server",
+      "start": 11.34,
+      "end": 11.68
+    },
+    {
+      "word": "-sent",
+      "start": 11.68,
+      "end": 11.86
+    },
+    {
+      "word": "events",
+      "start": 11.86,
+      "end": 12.1
+    },
+    {
+      "word": "channel.",
+      "start": 12.1,
+      "end": 12.42
+    },
+    {
+      "word": "As",
+      "start": 12.78,
+      "end": 13.34
+    },
+    {
+      "word": "the",
+      "start": 13.34,
+      "end": 13.48
+    },
+    {
+      "word": "specialist",
+      "start": 13.48,
+      "end": 13.8
+    },
+    {
+      "word": "progresses,",
+      "start": 13.8,
+      "end": 14.18
+    },
+    {
+      "word": "it",
+      "start": 14.56,
+      "end": 14.68
+    },
+    {
+      "word": "pushes",
+      "start": 14.68,
+      "end": 15.0
+    },
+    {
+      "word": "incremental",
+      "start": 15.0,
+      "end": 15.3
+    },
+    {
+      "word": "status",
+      "start": 15.3,
+      "end": 15.68
+    },
+    {
+      "word": "updates",
+      "start": 15.68,
+      "end": 16.12
+    },
+    {
+      "word": "and",
+      "start": 16.12,
+      "end": 16.42
+    },
+    {
+      "word": "partial",
+      "start": 16.42,
+      "end": 16.72
+    },
+    {
+      "word": "artifact",
+      "start": 16.72,
+      "end": 16.98
+    },
+    {
+      "word": "chunks",
+      "start": 16.98,
+      "end": 17.36
+    },
+    {
+      "word": "down",
+      "start": 17.36,
+      "end": 17.7
+    },
+    {
+      "word": "the",
+      "start": 17.7,
+      "end": 17.82
+    },
+    {
+      "word": "wire",
+      "start": 17.82,
+      "end": 18.02
+    },
+    {
+      "word": "in",
+      "start": 18.02,
+      "end": 18.2
+    },
+    {
+      "word": "real",
+      "start": 18.2,
+      "end": 18.36
+    },
+    {
+      "word": "-time.",
+      "start": 18.36,
+      "end": 18.62
+    },
+    {
+      "word": "Your",
+      "start": 18.88,
+      "end": 19.36
+    },
+    {
+      "word": "interface",
+      "start": 19.36,
+      "end": 19.68
+    },
+    {
+      "word": "can",
+      "start": 19.68,
+      "end": 19.92
+    },
+    {
+      "word": "render",
+      "start": 19.92,
+      "end": 20.16
+    },
+    {
+      "word": "live",
+      "start": 20.16,
+      "end": 20.38
+    },
+    {
+      "word": "reasoning",
+      "start": 20.38,
+      "end": 20.74
+    },
+    {
+      "word": "milestones",
+      "start": 20.74,
+      "end": 21.12
+    },
+    {
+      "word": "and",
+      "start": 21.12,
+      "end": 21.66
+    },
+    {
+      "word": "stream",
+      "start": 21.66,
+      "end": 21.88
+    },
+    {
+      "word": "output",
+      "start": 21.88,
+      "end": 22.14
+    },
+    {
+      "word": "tokens",
+      "start": 22.14,
+      "end": 22.52
+    },
+    {
+      "word": "smoothly",
+      "start": 22.52,
+      "end": 22.92
+    },
+    {
+      "word": "while",
+      "start": 22.92,
+      "end": 23.44
+    },
+    {
+      "word": "the",
+      "start": 23.44,
+      "end": 23.56
+    },
+    {
+      "word": "task",
+      "start": 23.56,
+      "end": 23.74
+    },
+    {
+      "word": "runs.",
+      "start": 23.74,
+      "end": 24.04
+    }
+  ]
+}
