@@ -320,6 +320,11 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     if let maxOutputTokens = request.options.maxOutputTokens {
       body["max_output_tokens"] = .number(Double(maxOutputTokens))
     }
+    if let cacheKey = request.promptCacheKey?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !cacheKey.isEmpty
+    {
+      body["prompt_cache_key"] = .string(String(cacheKey.prefix(64)))
+    }
 
     let reasoning = reasoningValue(request.options.reasoning, control: request.capabilities?.reasoning
       ?? ModelCapabilityResolver.reasoningControl(kind: .openai, modelID: request.model))

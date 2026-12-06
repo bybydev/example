@@ -13,9 +13,9 @@ This plan breaks the findings from the review into **5 independent phases**, ord
 
 | Phase | Plain-English Goal | Scope | Risk | Status |
 |---|---|---|---|---|
-| **Phase 1** | Fix context-budget & role-alternation bugs | Core only | Low | **Approved (Implementing)** |
-| **Phase 2** | Fix token-mix math & billing accuracy bugs | Core + iOS + macOS | Low | **Approved (Implementing)** |
-| **Phase 3** | Turn on real prompt caching (Anthropic, OpenRouter, OpenAI) | Core only | Low–Med | **Approved (Implementing)** |
+| **Phase 1** | Fix context-budget & role-alternation bugs | Core only | Low | **Completed** (`06b970d`) |
+| **Phase 2** | Fix token-mix math & billing accuracy bugs | Core + iOS + macOS | Low | **Completed** (`5dba999`) |
+| **Phase 3** | Turn on real prompt caching (Anthropic, OpenRouter, OpenAI) | Core only | Low–Med | **Completed** |
 | **Phase 4** | Deduplicate chat settings & align iOS/macOS Message Info | Core + iOS + macOS | Low | **Skipped** |
 | **Phase 5** | Add Conversation Compaction (rolling summary) | Core + iOS + macOS | Medium–High | **Skipped** |
 

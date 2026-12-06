@@ -145,18 +145,22 @@ public struct ProviderRequest: Sendable, Equatable {
   public var tools: [ChatToolDefinition]
   /// A turn-scoped snapshot shared by context preparation and serialization.
   public var capabilities: ResolvedModelCapabilities?
+  /// Optional stable, opaque cache affinity key (for example derived from conversation ID).
+  public var promptCacheKey: String?
   public init(
     model: ModelID,
     messages: [ProviderMessage],
     options: ProviderRequestOptions = .init(),
     tools: [ChatToolDefinition] = [],
-    capabilities: ResolvedModelCapabilities? = nil
+    capabilities: ResolvedModelCapabilities? = nil,
+    promptCacheKey: String? = nil
   ) {
     self.model = model
     self.messages = messages
     self.options = options
     self.tools = tools
     self.capabilities = capabilities
+    self.promptCacheKey = promptCacheKey
   }
 }
 

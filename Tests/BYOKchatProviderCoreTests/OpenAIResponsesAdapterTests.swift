@@ -520,3 +520,48 @@ private func openAIResponsesAccount() -> ResolvedProviderAccount {
   }
   #expect(deltas == ["Part 1", "\n\n", "Part 2"])
 }
+
+@Test func openAIResponsesForwardsPromptCacheKeyWhenProvided() async throws {
+  let okResponse = Data(
+    #"{"id":"resp_cache","model":"gpt-6.2-sol","status":"completed","output":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"OK"}]}],"usage":{"input_tokens":10,"output_tokens":2}}"#
+      .utf8
+  )
+  let transport = OpenAIResponsesMockTransport(dataResponses: [okResponse, okResponse])
+  let adapter = OpenAIResponsesAdapter(
+    definition: BuiltInProviders.openAI,
+    transport: transport
+  )
+  let account = openAIResponsesAccount()
+
+  _ = try await adapter.generate(
+    request: ProviderRequest(
+      model: "gpt-6.2-sol",
+      messages: [.init(role: .user, content: "Hi")],
+      promptCacheKey: "byokchat:conv-123"
+    ),
+    account: account
+  )
+  _ = try await adapter.generate(
+    request: ProviderRequest(
+      model: "gpt-6.2-sol",
+      messages: [.init(role: .user, content: "Hi")]
+    ),
+    account: account
+  )
+
+  let firstBody = try #require(await transport.request(at: 0)?.httpBody)
+  let firstJSON = try JSONDecoder.provider.decode(JSONValue.self, from: firstBody)
+  guard case .object(let firstRoot) = firstJSON else {
+    Issue.record("Expected JSON object body")
+    return
+  }
+  #expect(firstRoot["prompt_cache_key"] == .string("byokchat:conv-123"))
+
+  let secondBody = try #require(await transport.request(at: 1)?.httpBody)
+  let secondJSON = try JSONDecoder.provider.decode(JSONValue.self, from: secondBody)
+  guard case .object(let secondRoot) = secondJSON else {
+    Issue.record("Expected JSON object body")
+    return
+  }
+  #expect(secondRoot["prompt_cache_key"] == nil)
+}

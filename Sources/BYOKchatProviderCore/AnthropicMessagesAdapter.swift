@@ -459,6 +459,8 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     }
   }
 
+  private static let ephemeralCacheControl: JSONValue = .object(["type": .string("ephemeral")])
+
   func requestBody(_ request: ProviderRequest, streaming: Bool) throws -> [String: JSONValue] {
     let maxTokens =
       request.options.maxOutputTokens
@@ -466,20 +468,28 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         reasoning: request.options.reasoning,
         capabilities: request.capabilities
       )
+    var messageValues = try request.messages.filter { $0.role != .system }.map(messageValue)
+    Self.applyCacheBreakpoint(to: &messageValues)
+
     var body: [String: JSONValue] = [
       "model": .string(request.model.rawValue),
       "max_tokens": .number(Double(maxTokens)),
-      "messages": .array(try request.messages.filter { $0.role != .system }.map(messageValue)),
+      "messages": .array(messageValues),
       "stream": .bool(streaming),
     ]
 
     if !request.tools.isEmpty {
-      body["tools"] = .array(request.tools.map { tool in
-        .object([
+      let lastToolIndex = request.tools.count - 1
+      body["tools"] = .array(request.tools.enumerated().map { index, tool in
+        var object: [String: JSONValue] = [
           "name": .string(tool.name),
           "description": .string(tool.description),
           "input_schema": tool.inputSchema,
-        ])
+        ]
+        if index == lastToolIndex {
+          object["cache_control"] = Self.ephemeralCacheControl
+        }
+        return .object(object)
       })
     }
 
@@ -488,7 +498,15 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       .map(\.content)
       .filter { !$0.isEmpty }
       .joined(separator: "\n\n")
-    if !system.isEmpty { body["system"] = .string(system) }
+    if !system.isEmpty {
+      body["system"] = .array([
+        .object([
+          "type": .string("text"),
+          "text": .string(system),
+          "cache_control": Self.ephemeralCacheControl,
+        ])
+      ])
+    }
 
     if let reasoning = request.options.reasoning {
       if reasoning.enabled == false {
@@ -511,6 +529,44 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       }
     }
     return body
+  }
+
+  /// Places one ephemeral cache breakpoint on the last cacheable content block
+  /// in `messages` (skipping `thinking`/`redacted_thinking` and empty text blocks,
+  /// which Anthropic rejects for `cache_control`). Combined with optional `system`
+  /// and last `tools` breakpoints, total markers stay at <= 3 (limit is 4).
+  private static func applyCacheBreakpoint(to messages: inout [JSONValue]) {
+    for messageIndex in messages.indices.reversed() {
+      guard case .object(var message) = messages[messageIndex] else { continue }
+      switch message["content"] {
+      case .string(let text)? where !text.isEmpty:
+        message["content"] = .array([
+          .object([
+            "type": .string("text"),
+            "text": .string(text),
+            "cache_control": ephemeralCacheControl,
+          ])
+        ])
+        messages[messageIndex] = .object(message)
+        return
+      case .array(var blocks)?:
+        for blockIndex in blocks.indices.reversed() {
+          guard case .object(var block) = blocks[blockIndex] else { continue }
+          guard case .string(let type)? = block["type"] else { continue }
+          if type == "thinking" || type == "redacted_thinking" { continue }
+          if type == "text" {
+            guard case .string(let text)? = block["text"], !text.isEmpty else { continue }
+          }
+          block["cache_control"] = ephemeralCacheControl
+          blocks[blockIndex] = .object(block)
+          message["content"] = .array(blocks)
+          messages[messageIndex] = .object(message)
+          return
+        }
+      default:
+        continue
+      }
+    }
   }
 
   private func messageValue(_ message: ProviderMessage) throws -> JSONValue {

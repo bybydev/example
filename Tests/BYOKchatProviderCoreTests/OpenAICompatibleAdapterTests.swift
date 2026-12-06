@@ -2159,3 +2159,51 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
   let req = try #require(await transport.lastRequest())
   #expect(req.url?.absoluteString == "https://api.fireworks.ai/inference/v1/models")
 }
+
+@Test func openRouterAppliesCacheControlOnlyForAnthropicAndGeminiModels() throws {
+  let adapter = OpenAICompatibleAdapter(definition: BuiltInProviders.openRouter)
+  let expectedCacheControl: JSONValue = .object(["type": .string("ephemeral")])
+  let messages: [ProviderMessage] = [
+    .init(role: .system, content: "System instructions"),
+    .init(role: .user, content: "First question"),
+    .init(role: .assistant, content: "First reply"),
+    .init(role: .user, content: "Follow-up"),
+  ]
+
+  for cachedModel in [ModelID("anthropic/claude-sonnet-4.6"), ModelID("google/gemini-2.5-pro")] {
+    let body = adapter.requestBody(
+      ProviderRequest(model: cachedModel, messages: messages),
+      streaming: false
+    )
+    guard case .array(let wireMessages)? = body["messages"], wireMessages.count == 4,
+      case .object(let sysMsg) = wireMessages[0],
+      case .array(let sysParts)? = sysMsg["content"],
+      case .object(let sysPart) = sysParts.first,
+      case .object(let firstUser) = wireMessages[1],
+      case .object(let lastUser) = wireMessages[3],
+      case .array(let lastParts)? = lastUser["content"],
+      case .object(let lastPart) = lastParts.last
+    else {
+      Issue.record("Expected block-level cache_control on OpenRouter \(cachedModel.rawValue)")
+      return
+    }
+    #expect(sysPart["cache_control"] == expectedCacheControl)
+    #expect(firstUser["content"] == .string("First question"))
+    #expect(lastPart["text"] == .string("Follow-up"))
+    #expect(lastPart["cache_control"] == expectedCacheControl)
+  }
+
+  let openAIBody = adapter.requestBody(
+    ProviderRequest(model: "openai/gpt-5", messages: messages),
+    streaming: false
+  )
+  guard case .array(let openAIMessages)? = openAIBody["messages"],
+    case .object(let openAISys) = openAIMessages[0],
+    case .object(let openAILast) = openAIMessages[3]
+  else {
+    Issue.record("Missing OpenRouter OpenAI messages")
+    return
+  }
+  #expect(openAISys["content"] == .string("System instructions"))
+  #expect(openAILast["content"] == .string("Follow-up"))
+}

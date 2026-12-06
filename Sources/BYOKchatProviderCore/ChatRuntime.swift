@@ -314,7 +314,8 @@ public actor ChatRuntime {
           messages: requestMessages,
           options: effectiveOptions,
           tools: tools,
-          capabilities: capabilities
+          capabilities: capabilities,
+          promptCacheKey: Self.promptCacheKey(for: conversationID)
         )
         telemetry.providerRequestStarted(
           conversation: conversation,
@@ -722,5 +723,19 @@ public actor ChatRuntime {
   private func adding(_ lhs: Int?, _ rhs: Int?) -> Int? {
     guard lhs != nil || rhs != nil else { return nil }
     return (lhs ?? 0) + (rhs ?? 0)
+  }
+
+  static func promptCacheKey(for conversationID: ConversationID) -> String {
+    let raw = conversationID.rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
+    let prefixed = "byokchat:\(raw)"
+    if prefixed.count <= 64, prefixed.unicodeScalars.allSatisfy({ $0.value < 0x80 }) {
+      return prefixed
+    }
+    var hash: UInt64 = 14_695_981_039_346_656_037
+    for byte in raw.utf8 {
+      hash ^= UInt64(byte)
+      hash &*= 1_099_511_628_211
+    }
+    return "byokchat:\(String(hash, radix: 16, uppercase: false))"
   }
 }

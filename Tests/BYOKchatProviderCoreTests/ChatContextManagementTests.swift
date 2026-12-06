@@ -444,6 +444,21 @@ import Testing
   #expect(stored.lastContextOmittedMessageCount == 2)
   #expect(stored.messages.last?.status == .complete)
   #expect(stored.messages.last?.content == "done")
+  #expect(requests[0].promptCacheKey == ChatRuntime.promptCacheKey(for: conversation.id))
+  #expect(requests[1].promptCacheKey == requests[0].promptCacheKey)
+}
+
+@Test func promptCacheKeyStaysBoundedAndASCIISafe() {
+  let uuidKey = ChatRuntime.promptCacheKey(for: ConversationID(rawValue: "550e8400-e29b-41d4-a716-446655440000"))
+  #expect(uuidKey == "byokchat:550e8400-e29b-41d4-a716-446655440000")
+  #expect(uuidKey.count <= 64)
+
+  let oversized = ConversationID(rawValue: String(repeating: "a", count: 120))
+  let hashed = ChatRuntime.promptCacheKey(for: oversized)
+  #expect(hashed.hasPrefix("byokchat:"))
+  #expect(hashed.count <= 64)
+  #expect(hashed == ChatRuntime.promptCacheKey(for: oversized))
+  #expect(hashed.unicodeScalars.allSatisfy { $0.value < 0x80 })
 }
 
 @Test func oversizedToolSchemaFailsBeforeAnyProviderRequest() async throws {

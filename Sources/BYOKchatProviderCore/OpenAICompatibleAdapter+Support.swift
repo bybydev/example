@@ -112,13 +112,15 @@ extension OpenAICompatibleAdapter {
   func requestBody(_ request: ProviderRequest, streaming: Bool) -> [String: JSONValue] {
     let hasTools = !request.tools.isEmpty
     let thinkingEnabled = request.options.reasoning?.enabled != false
+    var messageValues = request.messages.flatMap {
+      requestMessageValues($0, hasTools: hasTools, thinkingEnabled: thinkingEnabled)
+    }
+    if shouldApplyOpenRouterCacheControl(modelID: request.model.rawValue) {
+      Self.applyOpenRouterCacheControl(to: &messageValues)
+    }
     var body: [String: JSONValue] = [
       "model": .string(request.model.rawValue),
-      "messages": .array(
-        request.messages.flatMap {
-          requestMessageValues($0, hasTools: hasTools, thinkingEnabled: thinkingEnabled)
-        }
-      ),
+      "messages": .array(messageValues),
       "stream": .bool(streaming),
     ]
 
@@ -422,6 +424,70 @@ extension OpenAICompatibleAdapter {
     }
 
     return [.object(object)]
+  }
+
+  private func shouldApplyOpenRouterCacheControl(modelID: String) -> Bool {
+    guard definition.behavior == .openRouter else { return false }
+    let normalized = modelID.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    return normalized.hasPrefix("anthropic/") || normalized.hasPrefix("google/gemini")
+  }
+
+  /// OpenRouter requires explicit block-level `cache_control` breakpoints on text
+  /// parts for Anthropic and Gemini routed models. Marks at most two breakpoints:
+  /// the last system message and the last cacheable user/assistant text message.
+  private static func applyOpenRouterCacheControl(to messages: inout [JSONValue]) {
+    let cacheControl: JSONValue = .object(["type": .string("ephemeral")])
+
+    @discardableResult
+    func markTextContent(in message: inout [String: JSONValue]) -> Bool {
+      switch message["content"] {
+      case .string(let text)? where !text.isEmpty:
+        message["content"] = .array([
+          .object([
+            "type": .string("text"),
+            "text": .string(text),
+            "cache_control": cacheControl,
+          ])
+        ])
+        return true
+      case .array(var parts)?:
+        for index in parts.indices.reversed() {
+          guard case .object(var part) = parts[index],
+            case .string("text")? = part["type"],
+            case .string(let text)? = part["text"],
+            !text.isEmpty
+          else { continue }
+          part["cache_control"] = cacheControl
+          parts[index] = .object(part)
+          message["content"] = .array(parts)
+          return true
+        }
+        return false
+      default:
+        return false
+      }
+    }
+
+    for index in messages.indices.reversed() {
+      guard case .object(var message) = messages[index],
+        case .string("system")? = message["role"]
+      else { continue }
+      if markTextContent(in: &message) {
+        messages[index] = .object(message)
+        break
+      }
+    }
+
+    for index in messages.indices.reversed() {
+      guard case .object(var message) = messages[index],
+        case .string(let role)? = message["role"],
+        role == "user" || role == "assistant"
+      else { continue }
+      if markTextContent(in: &message) {
+        messages[index] = .object(message)
+        break
+      }
+    }
   }
 
   func validate(_ response: ProviderHTTPResponse) throws {

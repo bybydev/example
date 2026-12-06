@@ -155,7 +155,15 @@ private func nativeAccount(_ providerID: ProviderID) -> ResolvedProviderAccount 
     Issue.record("Expected Anthropic object body")
     return
   }
-  #expect(root["system"] == .string("Be concise."))
+  #expect(
+    root["system"] == .array([
+      .object([
+        "type": .string("text"),
+        "text": .string("Be concise."),
+        "cache_control": .object(["type": .string("ephemeral")]),
+      ])
+    ])
+  )
   #expect(root["temperature"] == nil)
   guard case .object(let thinking)? = root["thinking"] else {
     Issue.record("Missing Anthropic thinking config")
@@ -361,6 +369,69 @@ private func nativeAccount(_ providerID: ProviderID) -> ResolvedProviderAccount 
   let missingAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: NativeMockTransport(data: missing))
   let partial = try await missingAdapter.generate(request: .init(model: "claude-sonnet-5", messages: [.init(role: .user, content: "Hi")]), account: nativeAccount("anthropic"))
   #expect(partial.usage?.inputTokens == nil)
+}
+
+@Test func anthropicRequestBodyPlacesEphemeralCacheBreakpointsOnSystemLastToolAndLastMessage() throws {
+  let adapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic)
+  let toolA = ChatToolDefinition(
+    name: "first_tool",
+    description: "First",
+    inputSchema: .object(["type": .string("object")])
+  )
+  let toolB = ChatToolDefinition(
+    name: "second_tool",
+    description: "Second",
+    inputSchema: .object(["type": .string("object")])
+  )
+  let request = ProviderRequest(
+    model: "claude-sonnet-5",
+    messages: [
+      .init(role: .system, content: "You are a helpful coding assistant."),
+      .init(role: .user, content: "First question"),
+      .init(role: .assistant, content: "First answer"),
+      .init(role: .user, content: "Follow-up question"),
+    ],
+    tools: [toolA, toolB]
+  )
+
+  let body = try adapter.requestBody(request, streaming: false)
+  let expectedCacheControl: JSONValue = .object(["type": .string("ephemeral")])
+
+  // Breakpoint 1: system block
+  guard case .array(let systemBlocks)? = body["system"],
+    systemBlocks.count == 1,
+    case .object(let systemBlock) = systemBlocks[0]
+  else {
+    Issue.record("Expected Anthropic system block array with cache_control")
+    return
+  }
+  #expect(systemBlock["text"] == .string("You are a helpful coding assistant."))
+  #expect(systemBlock["cache_control"] == expectedCacheControl)
+
+  // Breakpoint 2: last tool only
+  guard case .array(let tools)? = body["tools"], tools.count == 2,
+    case .object(let firstTool) = tools[0],
+    case .object(let secondTool) = tools[1]
+  else {
+    Issue.record("Expected two Anthropic tools")
+    return
+  }
+  #expect(firstTool["cache_control"] == nil)
+  #expect(secondTool["cache_control"] == expectedCacheControl)
+
+  // Breakpoint 3: last cacheable message only
+  guard case .array(let messages)? = body["messages"], messages.count == 3,
+    case .object(let firstUser) = messages[0],
+    case .object(let lastUser) = messages[2],
+    case .array(let lastBlocks)? = lastUser["content"],
+    case .object(let lastBlock) = lastBlocks.last
+  else {
+    Issue.record("Expected cache breakpoint on last Anthropic message")
+    return
+  }
+  #expect(firstUser["content"] == .string("First question"))
+  #expect(lastBlock["text"] == .string("Follow-up question"))
+  #expect(lastBlock["cache_control"] == expectedCacheControl)
 }
 
 @Test func geminiBillsThinkingAsOutputAndAllowsImplicitCacheHitsWithoutUnpricedFlag() async throws {
