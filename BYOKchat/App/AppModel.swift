@@ -23,6 +23,8 @@ final class AppModel {
   /// reference files; startup cleanup garbage-collects unused bytes.
   let fileBlobStore: FileAttachmentBlobStore
   private let coreServices: BYOKCoreServices
+  var conversationStore: ConversationStore { coreServices.conversationStore }
+  var providerWorkspace: ProviderWorkspaceStore { coreServices.providerWorkspace }
   @ObservationIgnored private var orphanSweepTask: Task<Void, Never>?
   @ObservationIgnored private var isSweepingOrphans = false
 
