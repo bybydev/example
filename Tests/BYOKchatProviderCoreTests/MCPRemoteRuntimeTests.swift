@@ -677,3 +677,218 @@ private actor OpenEndedSSEMCPTransport: ProviderHTTPTransport {
     return Int(exactly: id)
   }
 }
+
+@Test func legacyFallbackSucceedsWhenModernDiscoverReturnsNullIDErrorOrHTTP422() async throws {
+  let nullIDTransport = LegacyNullIDAndSessionRecoveryTransport(
+    discoverResponse: jsonResponse(
+      """
+      {"jsonrpc":"2.0","error":{"code":-32000,"message":"Bad Request: No valid session ID provided"},"id":null}
+      """,
+      status: 400
+    )
+  )
+  let workspace1 = MCPWorkspaceStore(persistence: InMemoryMCPWorkspacePersistence())
+  let runtime1 = MCPRemoteRuntime(
+    workspace: workspace1,
+    vault: InMemoryMCPCredentialVault(),
+    transport: nullIDTransport
+  )
+  try await runtime1.load()
+  let server1 = MCPRemoteServer(
+    id: "null-id-legacy",
+    name: "Null ID Legacy",
+    endpoint: URL(string: "https://null-id.example.com/mcp")!
+  )
+  try await runtime1.saveServer(server1, credential: nil)
+
+  let snapshot1 = try await runtime1.refreshServer(server1.id, force: true)
+  #expect(snapshot1.era == .legacy)
+  #expect(snapshot1.protocolVersion == "2025-11-25")
+  #expect(snapshot1.tools.map(\.remoteName) == ["page_one_tool", "page_two_tool"])
+
+  let http422Transport = LegacyNullIDAndSessionRecoveryTransport(
+    discoverResponse: jsonResponse(#"{"detail":"Unsupported method"}"#, status: 422)
+  )
+  let workspace2 = MCPWorkspaceStore(persistence: InMemoryMCPWorkspacePersistence())
+  let runtime2 = MCPRemoteRuntime(
+    workspace: workspace2,
+    vault: InMemoryMCPCredentialVault(),
+    transport: http422Transport
+  )
+  try await runtime2.load()
+  let server2 = MCPRemoteServer(
+    id: "http422-legacy",
+    name: "HTTP 422 Legacy",
+    endpoint: URL(string: "https://http422.example.com/mcp")!
+  )
+  try await runtime2.saveServer(server2, credential: nil)
+
+  let snapshot2 = try await runtime2.refreshServer(server2.id, force: true)
+  #expect(snapshot2.era == .legacy)
+  #expect(snapshot2.tools.count == 2)
+}
+
+@Test func legacySessionRecoversOnHTTP400AcrossPaginatedListAndToolCalls() async throws {
+  let transport = LegacyNullIDAndSessionRecoveryTransport(
+    discoverResponse: jsonResponse(
+      """
+      {"jsonrpc":"2.0","error":{"code":-32000,"message":"Bad Request: No valid session ID provided"},"id":null}
+      """,
+      status: 400
+    ),
+    expireFirstSessionOnNextToolsList: true
+  )
+  let workspace = MCPWorkspaceStore(persistence: InMemoryMCPWorkspacePersistence())
+  let runtime = MCPRemoteRuntime(
+    workspace: workspace,
+    vault: InMemoryMCPCredentialVault(),
+    transport: transport
+  )
+  try await runtime.load()
+  let server = MCPRemoteServer(
+    id: "session-recover",
+    name: "Session Recover",
+    endpoint: URL(string: "https://session.example.com/mcp")!
+  )
+  try await runtime.saveServer(server, credential: nil)
+
+  // Page 1 hits HTTP 400 expired session (with id: null), re-initializes to session-2,
+  // retries page 1 with session-2, and sends session-2 (not session-1) on page 2.
+  let snapshot = try await runtime.refreshServer(server.id, force: true)
+  #expect(snapshot.tools.map(\.remoteName) == ["page_one_tool", "page_two_tool"])
+
+  // Now expire session-2 before calling a tool and verify HTTP 400 recovery + null structuredContent.
+  await transport.expireCurrentSession()
+  let output = try await runtime.callTool(
+    serverID: server.id,
+    remoteName: "page_one_tool",
+    arguments: .object([:])
+  )
+  #expect(output == MCPToolCallOutput(content: .string("clean-text"), isError: false))
+
+  let pageTwoSession = await transport.lastPageTwoSessionID
+  #expect(pageTwoSession == "session-2")
+}
+
+private actor LegacyNullIDAndSessionRecoveryTransport: ProviderHTTPTransport {
+  private let discoverResponse: ProviderHTTPResponse
+  private var sessionCounter = 0
+  private var activeSessionID = ""
+  private var expireOnNextToolsList: Bool
+  private(set) var lastPageTwoSessionID: String?
+
+  init(
+    discoverResponse: ProviderHTTPResponse,
+    expireFirstSessionOnNextToolsList: Bool = false
+  ) {
+    self.discoverResponse = discoverResponse
+    self.expireOnNextToolsList = expireFirstSessionOnNextToolsList
+  }
+
+  func expireCurrentSession() {
+    activeSessionID = "expired-\(sessionCounter)"
+  }
+
+  func data(for request: URLRequest) async throws -> ProviderHTTPResponse {
+    let method = requestMethod(request)
+    let id = requestID(request) ?? 1
+    let sentSession = request.value(forHTTPHeaderField: "Mcp-Session-Id")
+
+    switch method {
+    case "server/discover":
+      return discoverResponse
+    case "initialize":
+      sessionCounter += 1
+      activeSessionID = "session-\(sessionCounter)"
+      return ProviderHTTPResponse(
+        statusCode: 200,
+        headers: ["Content-Type": "application/json", "Mcp-Session-Id": activeSessionID],
+        data: Data(
+          """
+          {"jsonrpc":"2.0","id":\(id),"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"Legacy SDK","version":"1.0"}}}
+          """.utf8
+        )
+      )
+    case "notifications/initialized":
+      return ProviderHTTPResponse(statusCode: 202, headers: [:], data: Data())
+    case "tools/list":
+      if expireOnNextToolsList {
+        expireOnNextToolsList = false
+        return jsonResponse(
+          """
+          {"jsonrpc":"2.0","error":{"code":-32000,"message":"Bad Request: No valid session ID provided"},"id":null}
+          """,
+          status: 400
+        )
+      }
+      guard sentSession == activeSessionID else {
+        return jsonResponse(
+          """
+          {"jsonrpc":"2.0","error":{"code":-32000,"message":"Bad Request: No valid session ID provided"},"id":null}
+          """,
+          status: 400
+        )
+      }
+      if cursor(in: request) == "page-2" {
+        lastPageTwoSessionID = sentSession
+        return jsonResponse(
+          """
+          {"jsonrpc":"2.0","id":\(id),"result":{"tools":[{"name":"page_two_tool","description":"Page 2","inputSchema":{"type":"object"}}]}}
+          """
+        )
+      }
+      return jsonResponse(
+        """
+        {"jsonrpc":"2.0","id":\(id),"result":{"tools":[{"name":"page_one_tool","description":"Page 1","inputSchema":{"type":"object"}}],"nextCursor":"page-2"}}
+        """
+      )
+    case "tools/call":
+      guard sentSession == activeSessionID else {
+        return jsonResponse(
+          """
+          {"jsonrpc":"2.0","error":{"code":-32000,"message":"Bad Request: Server not initialized"},"id":null}
+          """,
+          status: 400
+        )
+      }
+      return jsonResponse(
+        """
+        {"jsonrpc":"2.0","id":\(id),"result":{"content":[{"type":"text","text":"clean-text"}],"structuredContent":null,"isError":false}}
+        """
+      )
+    default:
+      return jsonResponse("{}", status: 404)
+    }
+  }
+
+  func stream(for request: URLRequest) async throws -> ProviderHTTPByteStream {
+    let response = try await data(for: request)
+    return ProviderHTTPByteStream(
+      statusCode: response.statusCode,
+      headers: response.headers,
+      chunks: AsyncThrowingStream { continuation in
+        if !response.data.isEmpty { continuation.yield(response.data) }
+        continuation.finish()
+      }
+    )
+  }
+
+  private func requestID(_ request: URLRequest) -> Int? {
+    guard let body = request.httpBody,
+      let value = try? JSONDecoder.provider.decode(JSONValue.self, from: body),
+      case .object(let root) = value,
+      case .number(let id)? = root["id"]
+    else { return nil }
+    return Int(exactly: id)
+  }
+
+  private func cursor(in request: URLRequest) -> String? {
+    guard let body = request.httpBody,
+      let value = try? JSONDecoder.provider.decode(JSONValue.self, from: body),
+      case .object(let root) = value,
+      case .object(let params)? = root["params"],
+      case .string(let cursor)? = params["cursor"]
+    else { return nil }
+    return cursor
+  }
+}

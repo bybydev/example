@@ -491,6 +491,39 @@ struct MacMCPModelTests {
     #expect(MacMCPElicitationFormSupport.fieldError(for: enumArray, storedValue: "alpha, gamma") != nil)
     #expect(MacMCPElicitationFormSupport.fieldError(for: enumArray, storedValue: "alpha, beta") == nil)
   }
+
+  @Test("Saving a macOS MCP server trims credentials and rejects embedded line breaks")
+  func saveServerTrimsCredentialsAndRejectsLineBreaks() async throws {
+    let fixture = try await MacMCPFixture.make()
+
+    let saved = await fixture.model.saveServer(
+      existing: nil,
+      name: "Trimmed MCP",
+      endpoint: "https://trimmed.example.com/mcp",
+      authenticationKind: .bearer,
+      authenticationHeader: "",
+      credential: "  pasted-secret\n",
+      additionalHeaders: [:],
+      isEnabled: false
+    )
+    #expect(saved)
+    let created = try #require(fixture.model.servers.first)
+    #expect(try await fixture.vault.credential(serverID: created.id) == "pasted-secret")
+
+    let invalid = await fixture.model.saveServer(
+      existing: created,
+      name: "Trimmed MCP",
+      endpoint: "https://trimmed.example.com/mcp",
+      authenticationKind: .bearer,
+      authenticationHeader: "",
+      credential: "line1\nline2",
+      additionalHeaders: [:],
+      isEnabled: false
+    )
+    #expect(invalid == false)
+    #expect(fixture.model.errorMessage?.contains("line breaks") == true)
+    #expect(try await fixture.vault.credential(serverID: created.id) == "pasted-secret")
+  }
 }
 
 @MainActor

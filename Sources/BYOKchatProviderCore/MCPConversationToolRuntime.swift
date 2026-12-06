@@ -56,8 +56,13 @@ public actor MCPConversationToolRuntime: ChatConversationToolExecuting {
       return sorted(definitions)
     }
 
-    for serverID in selectedServerIDs {
-      _ = try? await mcpRuntime.refreshServer(serverID)
+    let runtime = self.mcpRuntime
+    await withTaskGroup(of: Void.self) { group in
+      for serverID in selectedServerIDs {
+        group.addTask {
+          _ = try? await runtime.refreshServer(serverID)
+        }
+      }
     }
 
     let localNames = Set(definitions.map(\.name))

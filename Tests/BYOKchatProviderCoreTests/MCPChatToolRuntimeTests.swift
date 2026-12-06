@@ -204,6 +204,151 @@ import Testing
   #expect(value.chatConfigurations == nil)
 }
 
+@Test func availableToolsRefreshesMultipleServersConcurrently() async throws {
+  let transport = ConcurrentDiscoveryBarrierTransport(expectedConcurrent: 2)
+  let workspace = MCPWorkspaceStore(persistence: InMemoryMCPWorkspacePersistence())
+  let remote = MCPRemoteRuntime(
+    workspace: workspace,
+    vault: InMemoryMCPCredentialVault(),
+    transport: transport
+  )
+  try await remote.load()
+
+  let serverA = MCPRemoteServer(
+    id: "concurrent-a",
+    name: "Server A",
+    endpoint: URL(string: "https://a.example.com/mcp")!
+  )
+  let serverB = MCPRemoteServer(
+    id: "concurrent-b",
+    name: "Server B",
+    endpoint: URL(string: "https://b.example.com/mcp")!
+  )
+  try await remote.saveServer(serverA, credential: nil)
+  try await remote.saveServer(serverB, credential: nil)
+
+  let conversationID: ConversationID = "chat-concurrent"
+  try await workspace.setChatServerEnabled(true, serverID: serverA.id, conversationID: conversationID)
+  try await workspace.setChatServerEnabled(true, serverID: serverB.id, conversationID: conversationID)
+
+  let coordinator = MCPConversationToolRuntime(
+    mcpRuntime: remote,
+    workspace: workspace,
+    approvals: MCPToolApprovalCenter(),
+    elicitations: MCPElicitationCenter()
+  )
+  let tools = await coordinator.availableTools(conversationID: conversationID)
+  #expect(tools.count == 2)
+  #expect(await transport.peakConcurrentDiscovers >= 2)
+}
+
+@Test func preCancelledTaskDoesNotHangApprovalOrElicitationCenter() async {
+  let approvals = MCPToolApprovalCenter()
+  let elicitations = MCPElicitationCenter()
+
+  let approvalTask = Task {
+    await approvals.requestApproval(
+      MCPToolApprovalRequest(
+        conversationID: "chat-cancel",
+        callID: "call-1",
+        serverID: "srv",
+        serverName: "Srv",
+        exposedToolName: "mcp_srv_tool",
+        remoteToolName: "tool",
+        toolDescription: "Tool",
+        arguments: .object([:])
+      )
+    )
+  }
+  approvalTask.cancel()
+  let approvalDecision = await approvalTask.value
+  #expect(approvalDecision == .deny)
+  #expect(await approvals.currentRequests().isEmpty)
+
+  let elicitationTask = Task {
+    await elicitations.requestInput(
+      MCPElicitationRequest(
+        interactionKey: "key-1",
+        conversationID: "chat-cancel",
+        serverID: "srv",
+        serverName: "Srv",
+        exposedToolName: "mcp_srv_tool",
+        remoteToolName: "tool",
+        message: "Provide input",
+        mode: .form
+      )
+    )
+  }
+  elicitationTask.cancel()
+  let elicitationDecision = await elicitationTask.value
+  #expect(elicitationDecision == .cancel)
+  #expect(await elicitations.currentRequests().isEmpty)
+}
+
+private actor ConcurrentDiscoveryBarrierTransport: ProviderHTTPTransport {
+  private let expectedConcurrent: Int
+  private var activeDiscovers = 0
+  private(set) var peakConcurrentDiscovers = 0
+  private var waiters: [CheckedContinuation<Void, Never>] = []
+
+  init(expectedConcurrent: Int) {
+    self.expectedConcurrent = expectedConcurrent
+  }
+
+  func data(for request: URLRequest) async throws -> ProviderHTTPResponse {
+    let stream = try await stream(for: request)
+    var data = Data()
+    for try await chunk in stream.chunks { data.append(chunk) }
+    return ProviderHTTPResponse(statusCode: stream.statusCode, headers: stream.headers, data: data)
+  }
+
+  func stream(for request: URLRequest) async throws -> ProviderHTTPByteStream {
+    let method = requestMethod(request)
+    let id = requestID(request) ?? 1
+    let host = request.url?.host ?? "unknown"
+
+    if method == "server/discover" {
+      activeDiscovers += 1
+      if activeDiscovers > peakConcurrentDiscovers {
+        peakConcurrentDiscovers = activeDiscovers
+      }
+      if activeDiscovers >= expectedConcurrent {
+        let pending = waiters
+        waiters.removeAll()
+        for waiter in pending { waiter.resume() }
+      } else {
+        await withCheckedContinuation { continuation in
+          waiters.append(continuation)
+        }
+      }
+      activeDiscovers -= 1
+    }
+
+    let json: String
+    switch method {
+    case "server/discover":
+      json = """
+        {"jsonrpc":"2.0","id":\(id),"result":{"resultType":"complete","supportedVersions":["2026-07-28"],"capabilities":{"tools":{}},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"\(host)","version":"1.0"}}}}
+        """
+    case "tools/list":
+      json = """
+        {"jsonrpc":"2.0","id":\(id),"result":{"resultType":"complete","tools":[{"name":"tool_\(host)","description":"Tool","inputSchema":{"type":"object"}}],"ttlMs":60000,"cacheScope":"private"}}
+        """
+    default:
+      json = #"{"jsonrpc":"2.0","id":1,"error":{"code":-32601,"message":"Method not found"}}"#
+    }
+
+    return ProviderHTTPByteStream(
+      statusCode: 200,
+      headers: ["Content-Type": "application/json"],
+      chunks: AsyncThrowingStream { continuation in
+        continuation.yield(Data(json.utf8))
+        continuation.finish()
+      }
+    )
+  }
+}
+
 private struct MCPChatFixture: Sendable {
   let workspace: MCPWorkspaceStore
   let remote: MCPRemoteRuntime

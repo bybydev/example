@@ -149,6 +149,10 @@ public actor MCPRemoteRuntime {
     connections.removeValue(forKey: id)
   }
 
+  public func invalidateConnection(serverID: MCPServerID) {
+    connections.removeValue(forKey: serverID)
+  }
+
   @discardableResult
   public func refreshServer(
     _ serverID: MCPServerID,
@@ -357,7 +361,7 @@ public actor MCPRemoteRuntime {
           return .failure(.protocolError(code: error.code, message: error.message))
         }
       }
-      if [400, 404, 405, 501].contains(reply.statusCode) {
+      if [400, 404, 405, 422, 501].contains(reply.statusCode) {
         return .failure(.transport("Legacy MCP probe required."))
       }
       return .failure(httpError(status: reply.statusCode, payload: reply.payload))
@@ -375,8 +379,9 @@ public actor MCPRemoteRuntime {
     case .protocolError(let code, _):
       // Pre-2026 MCP SDK servers often reply to server/discover before
       // initialize with Method Not Found (-32601), Invalid Request (-32600),
-      // or Server Not Initialized (-32000).
-      return code == -32_601 || code == -32_600 || code == -32_000
+      // Invalid Params (-32602), or Server Not Initialized (-32000 / -32002).
+      return code == -32_601 || code == -32_600 || code == -32_602 || code == -32_000
+        || code == -32_002
     default:
       return false
     }
@@ -457,11 +462,12 @@ public actor MCPRemoteRuntime {
       return ToolListing(tools: [], ttlMilliseconds: 0, cacheScope: nil, warnings: [])
     }
 
+    var activeConnection = connection
     var tools: [MCPRemoteTool] = []
     var warnings: [String] = []
     var cursor: String?
     var seenCursors: Set<String> = []
-    var ttlMilliseconds: Int? = connection.era == .modern ? nil : 300_000
+    var ttlMilliseconds: Int? = activeConnection.era == .modern ? nil : 300_000
     var cacheScope: String?
 
     for _ in 0..<100 {
@@ -470,7 +476,7 @@ public actor MCPRemoteRuntime {
 
       let reply = try await postWithLegacyRecovery(
         server: server,
-        connection: connection,
+        connection: &activeConnection,
         method: "tools/list",
         params: params,
         name: nil,
@@ -553,9 +559,10 @@ public actor MCPRemoteRuntime {
       params["requestState"] = .string(requestState)
     }
 
+    var activeConnection = connection
     let reply = try await postWithLegacyRecovery(
       server: server,
-      connection: connection,
+      connection: &activeConnection,
       method: "tools/call",
       params: params,
       name: tool.remoteName,
@@ -596,7 +603,7 @@ public actor MCPRemoteRuntime {
 
   private func postWithLegacyRecovery(
     server: MCPRemoteServer,
-    connection: ConnectionState,
+    connection: inout ConnectionState,
     method: String,
     params: [String: JSONValue],
     name: String?,
@@ -614,11 +621,12 @@ public actor MCPRemoteRuntime {
     )
     if connection.era == .legacy,
       connection.sessionID != nil,
-      reply.statusCode == 404
+      isLegacySessionExpiredReply(reply)
     {
       connections.removeValue(forKey: server.id)
       let refreshed = try await initializeLegacy(server: server)
       connections[server.id] = refreshed
+      connection = refreshed
       reply = try await post(
         server: server,
         method: method,
@@ -631,6 +639,19 @@ public actor MCPRemoteRuntime {
       )
     }
     return reply
+  }
+
+  private func isLegacySessionExpiredReply(_ reply: HTTPReply) -> Bool {
+    if reply.statusCode == 404 { return true }
+    guard reply.statusCode == 400 else { return false }
+    if let payload = reply.payload, let error = rpcError(payload) {
+      let lowered = error.message.lowercased()
+      if lowered.contains("session") || lowered.contains("not initialized") {
+        return true
+      }
+      return error.code == -32_000 || error.code == -32_002
+    }
+    return false
   }
 
   private func post(
@@ -863,8 +884,8 @@ public actor MCPRemoteRuntime {
   }
 
   private func normalizedToolContent(_ object: [String: JSONValue]) -> JSONValue {
-    if let structured = object["structuredContent"] {
-      if let content = object["content"] {
+    if let structured = object["structuredContent"], structured != .null {
+      if let content = object["content"], content != .null {
         return .object([
           "structuredContent": structured,
           "content": content,
@@ -931,8 +952,18 @@ public actor MCPRemoteRuntime {
   private func matchesExpectedResponse(_ value: JSONValue, expectedID: UInt64?) -> Bool {
     guard let expectedID else { return false }
     guard case .object(let object) = value,
-      object["result"] != nil || object["error"] != nil,
-      case .number(let rawID)? = object["id"],
+      object["result"] != nil || object["error"] != nil
+    else {
+      return false
+    }
+    if object["error"] != nil, object["result"] == nil,
+      object["id"] == nil || object["id"] == .null
+    {
+      // JSON-RPC 2.0 §5 allows `"id": null` on error responses when a server
+      // rejects a request before binding it to an ID (common in pre-2026 MCP SDKs).
+      return true
+    }
+    guard case .number(let rawID)? = object["id"],
       let parsedID = UInt64(exactly: rawID)
     else {
       return false

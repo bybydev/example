@@ -321,7 +321,7 @@ final class MacMCPModel {
         throw MCPError.missingCredential
       }
 
-      try await commitServerConfiguration(server, credential: credential)
+      try await runtime.saveServer(server, credential: credential)
       if existing == nil {
         MacAppAnalytics.track(.mcpServerCreated)
       }
@@ -372,6 +372,7 @@ final class MacMCPModel {
       try await projectWorkspace.removeMCPServerReferences(serverID, knownServerIDs: serverIDs)
       await onProjectStateChanged?()
       try await workspace.deleteServer(serverID)
+      await runtime.invalidateConnection(serverID: serverID)
 
       var cleanupWarning: String?
       do {
@@ -544,45 +545,6 @@ final class MacMCPModel {
 
   func resolveElicitation(_ requestID: String, decision: MCPElicitationDecision) async {
     await elicitations.resolve(requestID, decision: decision)
-  }
-
-  private func commitServerConfiguration(
-    _ server: MCPRemoteServer,
-    credential: String?
-  ) async throws {
-    let previousCredential: String?
-    if credential != nil {
-      previousCredential = try await credentialVault.credential(serverID: server.id)
-    } else {
-      previousCredential = nil
-    }
-
-    if let credential {
-      let normalized = credential.trimmingCharacters(in: .whitespacesAndNewlines)
-      try await credentialVault.setCredential(
-        normalized.isEmpty ? nil : credential,
-        serverID: server.id
-      )
-    }
-
-    do {
-      try await workspace.upsertServer(
-        server,
-        invalidateSnapshot: credential != nil
-      )
-    } catch {
-      let configurationError = error
-      if credential != nil {
-        do {
-          try await credentialVault.setCredential(previousCredential, serverID: server.id)
-        } catch {
-          throw MCPError.transport(
-            "MCP configuration was not saved and the previous Keychain credential could not be restored: \(error.localizedDescription)"
-          )
-        }
-      }
-      throw configurationError
-    }
   }
 
   private func persistChatServerEnabled(

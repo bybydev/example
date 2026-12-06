@@ -231,6 +231,10 @@ public actor MCPToolApprovalCenter {
     if Task.isCancelled { return .deny }
     return await withTaskCancellationHandler {
       await withCheckedContinuation { continuation in
+        if Task.isCancelled {
+          continuation.resume(returning: .deny)
+          return
+        }
         pending[request.id] = Pending(request: request, continuation: continuation)
         publish()
       }
@@ -294,6 +298,10 @@ public actor MCPElicitationCenter {
     if Task.isCancelled { return .cancel }
     return await withTaskCancellationHandler {
       await withCheckedContinuation { continuation in
+        if Task.isCancelled {
+          continuation.resume(returning: .cancel)
+          return
+        }
         pending[request.id] = Pending(request: request, continuation: continuation)
         publish()
       }
