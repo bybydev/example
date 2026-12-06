@@ -186,6 +186,18 @@ struct MacDataAndSettingsTests {
     reloadedPrefs.shareUsageData = true
     #expect(MacAppAnalytics.shareUsageDataPreference(in: defaults))
     #expect(MacAppAnalytics.isCollectionAllowed(in: defaults, ignoreTestSuppression: true))
+
+    #expect(
+      MacAppAnalytics.providerComponent(prefix: "chat", providerKind: .anthropic)
+        == "chat_anthropic"
+    )
+    #expect(
+      MacAppAnalytics.providerComponent(prefix: "provider", providerID: BuiltInProviders.openRouterID)
+        == "provider_openrouter"
+    )
+    #expect(
+      MacAppAnalytics.providerComponent(prefix: "chat", providerID: nil) == "chat_custom"
+    )
   }
 
   @Test("Paywall URLs and simulated product prices match iOS parity")

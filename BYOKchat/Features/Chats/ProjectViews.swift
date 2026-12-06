@@ -826,7 +826,11 @@ struct ProjectEditorView: View {
   private func importProjectFiles(_ result: Result<[URL], Error>) {
     switch result {
     case .failure(let error):
-      BYOKAppAnalytics.reportError("project_file_picker_failed", component: "projects")
+      BYOKAppAnalytics.reportError(
+        operation: "proj_file_picker",
+        component: "projects",
+        error: error
+      )
       projects.errorMessage = error.localizedDescription
     case .success(let urls):
       guard !urls.isEmpty else { return }
@@ -845,7 +849,11 @@ struct ProjectEditorView: View {
           }.value
           projectFiles.append(contentsOf: additions)
         } catch {
-          BYOKAppAnalytics.reportError("project_file_import_failed", component: "projects")
+          BYOKAppAnalytics.reportError(
+            operation: "proj_file_import",
+            component: "projects",
+            error: error
+          )
           projects.errorMessage = error.localizedDescription
         }
       }

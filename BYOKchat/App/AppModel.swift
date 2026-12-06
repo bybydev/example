@@ -38,7 +38,12 @@ final class AppModel {
       coreServices = try BYOKCoreServices.secure(environment: storageEnvironment)
       startupCompositionFailure = nil
     } catch {
-      BYOKAppAnalytics.reportError("credential_store_failed", component: "storage")
+      BYOKAppAnalytics.reportError(
+        operation: "cred_store_init",
+        component: "storage",
+        error: error,
+        severity: .fatal
+      )
       // AppModel exists before AppBootstrapController, so composition must not
       // trap here. Build a recovery-only empty-provider graph and let startup
       // present the normal failure/recovery UI without touching user stores.
@@ -448,7 +453,11 @@ final class MCPManagementModel {
       }
       return server
     } catch {
-      BYOKAppAnalytics.reportError("mcp_operation_failed", component: "mcp")
+      BYOKAppAnalytics.reportError(
+        operation: "mcp_save",
+        component: "mcp",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return nil
     }
@@ -473,6 +482,11 @@ final class MCPManagementModel {
       statusMessage = "MCP server saved and tools discovered"
     } catch {
       BYOKAppAnalytics.track(.mcpDiscoveryFailed)
+      BYOKAppAnalytics.reportError(
+        operation: "mcp_discover",
+        component: "mcp",
+        error: error
+      )
       appendSaveWarning("Server saved, but tool discovery failed: \(error.localizedDescription)")
     }
     do {

@@ -268,7 +268,11 @@ final class ChatManagementModel {
       try await conversationStore.load()
       try await reloadSnapshot()
     } catch {
-      BYOKAppAnalytics.reportError("conversation_store_failed", component: "chat_storage")
+      BYOKAppAnalytics.reportError(
+        operation: "conv_load",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
     }
   }
@@ -360,7 +364,11 @@ final class ChatManagementModel {
           try await self.reloadSnapshot()
         }
       } catch {
-        BYOKAppAnalytics.reportError("conversation_store_failed", component: "chat_storage")
+        BYOKAppAnalytics.reportError(
+          operation: "conv_open",
+          component: "chat_storage",
+          error: error
+        )
         self.conversationLoadFailures.insert(id)
         self.errorMessage = error.localizedDescription
       }
@@ -695,7 +703,11 @@ final class ChatManagementModel {
       try await reloadSnapshot()
       return conversation.id
     } catch {
-      BYOKAppAnalytics.reportError("conversation_store_failed", component: "chat_storage")
+      BYOKAppAnalytics.reportError(
+        operation: "conv_create",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
       if managedNewChat, let createdID {
         abandonedNewChatIDs.insert(createdID)
@@ -730,7 +742,11 @@ final class ChatManagementModel {
       if activeNewChatID == id { activeNewChatID = nil }
       try await reloadSnapshot()
     } catch {
-      BYOKAppAnalytics.reportError("conversation_store_failed", component: "chat_storage")
+      BYOKAppAnalytics.reportError(
+        operation: "conv_delete",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
     }
   }
@@ -744,7 +760,11 @@ final class ChatManagementModel {
       try await reloadSnapshot()
       succeeded = true
     } catch {
-      BYOKAppAnalytics.reportError("conversation_store_failed", component: "chat_storage")
+      BYOKAppAnalytics.reportError(
+        operation: "conv_rename",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
     }
   }
@@ -777,7 +797,11 @@ final class ChatManagementModel {
       succeeded = true
       return true
     } catch {
-      BYOKAppAnalytics.reportError("conversation_store_failed", component: "chat_storage")
+      BYOKAppAnalytics.reportError(
+        operation: "conv_target",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
@@ -992,6 +1016,7 @@ final class ChatManagementModel {
     generationTasks[conversationID] = Task { @MainActor [weak self] in
       guard let self else { return }
       var didReceiveInlineFailure = false
+      var inlineFailedMessage: ChatMessage?
       var reportedPersistence = false
       var didRecordAnalyticsOutcome = false
       let isRegenerate: Bool = {
@@ -1080,22 +1105,10 @@ final class ChatManagementModel {
               )
             }
           case .failed(let message):
-            if !didRecordAnalyticsOutcome {
-              didRecordAnalyticsOutcome = true
-              onTurnOutcome?(conversationID, false, isRegenerate)
-              BYOKAppAnalytics.reportError("chat_generation_failed", component: "chat")
-              BYOKAppAnalytics.track(
-                .chatTurnFailed,
-                detail: await analyticsDimension(
-                  conversationID: conversationID, providerID: message.providerID
-                )
-              )
-            }
+            inlineFailedMessage = message
+            didReceiveInlineFailure = true
           default:
             break
-          }
-          if case .failed = event {
-            didReceiveInlineFailure = true
           }
           await handle(event, conversationID: conversationID)
         }
@@ -1112,15 +1125,28 @@ final class ChatManagementModel {
         if !didRecordAnalyticsOutcome {
           didRecordAnalyticsOutcome = true
           onTurnOutcome?(conversationID, false, isRegenerate)
-          BYOKAppAnalytics.reportError("chat_generation_failed", component: "chat")
-          if !reportedPersistence {
+          let providerID = inlineFailedMessage?.providerID
+            ?? hydratedConversations[conversationID]?.providerID
+            ?? summary(conversationID)?.providerID
+          if reportedPersistence {
             BYOKAppAnalytics.reportError(
-              "conversation_prepare_failed", component: "chat_storage"
+              operation: "chat",
+              component: BYOKAppAnalytics.providerComponent(prefix: "chat", providerID: providerID),
+              error: error
+            )
+          } else {
+            BYOKAppAnalytics.reportError(
+              operation: "chat_prepare",
+              component: "chat_storage",
+              error: error
             )
           }
           BYOKAppAnalytics.track(
             reportedPersistence ? .chatTurnFailed : .chatPreparationFailed,
-            detail: await analyticsDimension(conversationID: conversationID)
+            detail: await analyticsDimension(
+              conversationID: conversationID,
+              providerID: providerID
+            )
           )
         }
         if !didReceiveInlineFailure {
@@ -1128,11 +1154,35 @@ final class ChatManagementModel {
         }
         try? await reloadSnapshot()
       }
+      if let failedMessage = inlineFailedMessage, !didRecordAnalyticsOutcome {
+        didRecordAnalyticsOutcome = true
+        onTurnOutcome?(conversationID, false, isRegenerate)
+        let providerID = failedMessage.providerID
+          ?? hydratedConversations[conversationID]?.providerID
+          ?? summary(conversationID)?.providerID
+        BYOKAppAnalytics.reportError(
+          operation: "chat",
+          component: BYOKAppAnalytics.providerComponent(prefix: "chat", providerID: providerID),
+          persistedChatErrorCode: failedMessage.errorCode
+        )
+        BYOKAppAnalytics.track(
+          .chatTurnFailed,
+          detail: await analyticsDimension(
+            conversationID: conversationID,
+            providerID: providerID
+          )
+        )
+      }
       // A cancelled AsyncThrowingStream may end without throwing or draining
       // its terminal event; still record one outcome for an accepted turn.
       if reportedPersistence, !didRecordAnalyticsOutcome {
+        let providerID = hydratedConversations[conversationID]?.providerID
+          ?? summary(conversationID)?.providerID
         if !Task.isCancelled {
-          BYOKAppAnalytics.reportError("chat_generation_failed", component: "chat")
+          BYOKAppAnalytics.reportError(
+            "chat_stream_incomplete",
+            component: BYOKAppAnalytics.providerComponent(prefix: "chat", providerID: providerID)
+          )
         }
         BYOKAppAnalytics.track(
           Task.isCancelled ? .chatTurnCancelled : .chatTurnFailed,

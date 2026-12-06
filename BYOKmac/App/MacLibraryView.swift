@@ -503,7 +503,11 @@ struct MacLibraryView: View {
     ) { result in
       switch result {
       case .failure(let error):
-        MacAppAnalytics.reportError("library_picker_failed", component: "library")
+        MacAppAnalytics.reportError(
+          operation: "lib_file_picker",
+          component: "library",
+          error: error
+        )
         workspace.errorMessage = error.localizedDescription
       case .success(let urls):
         importFiles(urls)
@@ -1384,7 +1388,7 @@ struct MacLibraryView: View {
     }
 
     if !result.skippedMessages.isEmpty {
-      MacAppAnalytics.reportError("library_import_failed", component: "library")
+      MacAppAnalytics.reportError("lib_import_skipped", component: "library")
       let summary = result.skippedMessages.prefix(5).joined(separator: "\n")
       let remaining = result.skippedMessages.count - 5
       let suffix = remaining > 0 ? "\n…and \(remaining) more." : ""
@@ -1468,7 +1472,11 @@ struct MacLibraryView: View {
       } catch {
         if previewLoadingID == requestedID {
           previewLoadingID = nil
-          MacAppAnalytics.reportError("library_preview_failed", component: "library")
+          MacAppAnalytics.reportError(
+            operation: "lib_preview_write",
+            component: "library",
+            error: error
+          )
           previewError = error.localizedDescription
         }
       }
@@ -1571,11 +1579,15 @@ struct MacLibraryView: View {
           )
         }
         if !missing.isEmpty {
-          MacAppAnalytics.reportError("library_export_failed", component: "library")
+          MacAppAnalytics.reportError("lib_export_blob_missing", component: "library")
           workspace.errorMessage = "Saved bytes were unavailable for: \(missing.joined(separator: ", "))."
         }
       } catch {
-        MacAppAnalytics.reportError("library_export_failed", component: "library")
+        MacAppAnalytics.reportError(
+          operation: "lib_export_write",
+          component: "library",
+          error: error
+        )
         workspace.errorMessage = error.localizedDescription
       }
     }
@@ -1586,6 +1598,7 @@ struct MacLibraryView: View {
     defer { isWorking = false }
 
     guard let data = await workspace.libraryData(entry), !data.isEmpty else {
+      MacAppAnalytics.reportError("lib_export_blob_missing", component: "library")
       workspace.errorMessage = "The saved bytes for \(entry.filename) are unavailable."
       return
     }
@@ -1596,7 +1609,11 @@ struct MacLibraryView: View {
       }.value
       toastCenter?.success("Exported \"\(destination.lastPathComponent)\"")
     } catch {
-      MacAppAnalytics.reportError("library_export_failed", component: "library")
+      MacAppAnalytics.reportError(
+        operation: "lib_export_write",
+        component: "library",
+        error: error
+      )
       workspace.errorMessage = error.localizedDescription
     }
   }
@@ -1614,7 +1631,7 @@ struct MacLibraryView: View {
       var payloads: [(filename: String, data: Data)] = []
       for entry in entries {
         guard let data = await workspace.libraryData(entry), !data.isEmpty else {
-          MacAppAnalytics.reportError("library_share_failed", component: "library")
+          MacAppAnalytics.reportError("lib_share_blob_missing", component: "library")
           workspace.errorMessage = "The saved bytes for \(entry.filename) are unavailable."
           return
         }
@@ -1670,7 +1687,11 @@ struct MacLibraryView: View {
         if let createdFolder {
           try? FileManager.default.removeItem(at: createdFolder)
         }
-        MacAppAnalytics.reportError("library_share_failed", component: "library")
+        MacAppAnalytics.reportError(
+          operation: "lib_share_prep",
+          component: "library",
+          error: error
+        )
         workspace.errorMessage = error.localizedDescription
       }
     }

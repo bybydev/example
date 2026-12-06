@@ -43,9 +43,6 @@ final class AppBootstrapController {
 
       state = .loading(.loadingProviders)
       await model.providers.load()
-      if model.providers.errorMessage != nil {
-        BYOKAppAnalytics.reportError("provider_load_failed", component: "provider")
-      }
       try Self.throwIfModelFailed(model.providers.errorMessage, stage: .loadingProviders)
 
       state = .loading(.loadingProjects)
@@ -99,13 +96,19 @@ final class AppBootstrapController {
         await model.providers.refreshModelCatalogIfNeeded()
       }
     } catch {
-      if case .preparingStorage = currentStage {
+      let component = currentStage == .preparingStorage ? "storage" : "startup"
+      if error is AppBootstrapError {
         BYOKAppAnalytics.reportError(
-          "local_store_open_failed", component: "storage", severity: .fatal
+          "\(currentStage.analyticsOperation)_model_load",
+          component: component,
+          severity: .fatal
         )
       } else {
         BYOKAppAnalytics.reportError(
-          "workspace_recovery_failed", component: "startup", severity: .fatal
+          operation: currentStage.analyticsOperation,
+          component: component,
+          error: error,
+          severity: .fatal
         )
       }
       state = .failed(AppBootstrapFailure(stage: currentStage, error: error))
@@ -131,6 +134,18 @@ enum AppBootstrapStage: String, Sendable {
   case loadingChats = "Loading chats"
   case reconciling = "Checking references"
   case preparingChat = "Preparing chat"
+
+  var analyticsOperation: String {
+    switch self {
+    case .preparingStorage: "startup_storage"
+    case .loadingProviders: "startup_providers"
+    case .loadingProjects: "startup_projects"
+    case .loadingTools: "startup_tools"
+    case .loadingChats: "startup_chats"
+    case .reconciling: "startup_reconcile"
+    case .preparingChat: "startup_chat"
+    }
+  }
 }
 
 enum AppBootstrapState: Sendable {

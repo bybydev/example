@@ -489,7 +489,11 @@ struct MacRichMessageView: View {
         try content.write(to: url, atomically: true, encoding: .utf8)
         toastCenter?.success("Exported \"\(url.lastPathComponent)\"")
       } catch {
-        MacAppAnalytics.reportError("message_export_failed", component: "chat")
+        MacAppAnalytics.reportError(
+          operation: "msg_export",
+          component: "chat",
+          error: error
+        )
         chats.errorMessage = error.localizedDescription
       }
     }

@@ -314,7 +314,11 @@ final class MacChatSessionModel {
     } catch is CancellationError {
       // Deletion cancels in-flight hydration.
     } catch {
-      MacAppAnalytics.reportError("conversation_load_failed", component: "chat_storage")
+      MacAppAnalytics.reportError(
+        operation: "conv_load",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
     }
   }
@@ -418,7 +422,11 @@ final class MacChatSessionModel {
       } catch is CancellationError {
       } catch {
         if draftRevisions[conversationID] == revision {
-          MacAppAnalytics.reportError("draft_save_failed", component: "chat_storage")
+          MacAppAnalytics.reportError(
+            operation: "draft_save",
+            component: "chat_storage",
+            error: error
+          )
           errorMessage = error.localizedDescription
         }
       }
@@ -460,7 +468,11 @@ final class MacChatSessionModel {
       } catch is CancellationError {
       } catch {
         isSearching = false
-        MacAppAnalytics.reportError("conversation_search_failed", component: "chat_storage")
+        MacAppAnalytics.reportError(
+          operation: "conv_search",
+          component: "chat_storage",
+          error: error
+        )
         errorMessage = error.localizedDescription
       }
     }
@@ -587,7 +599,11 @@ final class MacChatSessionModel {
       try await reloadSummaries()
       return true
     } catch {
-      MacAppAnalytics.reportError("conversation_rename_failed", component: "chat_storage")
+      MacAppAnalytics.reportError(
+        operation: "conv_rename",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
@@ -626,7 +642,11 @@ final class MacChatSessionModel {
     } catch {
       setDraft(draftBeforeDelete, conversationID: id)
       try? await reloadSummaries()
-      MacAppAnalytics.reportError("conversation_delete_failed", component: "chat_storage")
+      MacAppAnalytics.reportError(
+        operation: "conv_delete",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
@@ -909,7 +929,11 @@ final class MacChatSessionModel {
         effectiveID = conversation.id
         try await reloadSummaries()
       } catch {
-        MacAppAnalytics.reportError("conversation_create_failed", component: "chat_storage")
+        MacAppAnalytics.reportError(
+          operation: "conv_create",
+          component: "chat_storage",
+          error: error
+        )
         errorMessage = error.localizedDescription
         newChatDraft = trimmed
         return nil
@@ -992,6 +1016,7 @@ final class MacChatSessionModel {
       guard let self else { return }
       var didStartTurn = false
       var didRecordAnalyticsOutcome = false
+      var inlineFailedMessage: ChatMessage?
 
       do {
         let stream: AsyncThrowingStream<ChatRuntimeEvent, Error>
@@ -1040,13 +1065,7 @@ final class MacChatSessionModel {
               )
               await MacAppAnalytics.track(.chatTurnCancelled, detail: detail)
             case .failed(let message):
-              didRecordAnalyticsOutcome = true
-              await MacAppAnalytics.reportError("chat_generation_failed", component: "chat")
-              let detail = await self.analyticsDimension(
-                conversationID: conversationID,
-                providerID: message.providerID
-              )
-              await MacAppAnalytics.track(.chatTurnFailed, detail: detail)
+              inlineFailedMessage = message
             default:
               break
             }
@@ -1083,14 +1102,30 @@ final class MacChatSessionModel {
       } catch {
         if !didRecordAnalyticsOutcome {
           didRecordAnalyticsOutcome = true
-          await MacAppAnalytics.reportError("chat_generation_failed", component: "chat")
-          if !didStartTurn {
+          let resolvedProviderID = await self.analyticsProviderID(
+            conversationID: conversationID,
+            providerID: inlineFailedMessage?.providerID
+          )
+          if didStartTurn {
             await MacAppAnalytics.reportError(
-              "conversation_prepare_failed",
-              component: "chat_storage"
+              operation: "chat",
+              component: MacAppAnalytics.providerComponent(
+                prefix: "chat",
+                providerID: resolvedProviderID
+              ),
+              error: error
+            )
+          } else {
+            await MacAppAnalytics.reportError(
+              operation: "chat_prepare",
+              component: "chat_storage",
+              error: error
             )
           }
-          let detail = await self.analyticsDimension(conversationID: conversationID)
+          let detail = await self.analyticsDimension(
+            conversationID: conversationID,
+            providerID: resolvedProviderID
+          )
           await MacAppAnalytics.track(
             didStartTurn ? .chatTurnFailed : .chatPreparationFailed,
             detail: detail
@@ -1104,10 +1139,38 @@ final class MacChatSessionModel {
         )
       }
 
+      if let failedMessage = inlineFailedMessage, !didRecordAnalyticsOutcome {
+        didRecordAnalyticsOutcome = true
+        let resolvedProviderID = await self.analyticsProviderID(
+          conversationID: conversationID,
+          providerID: failedMessage.providerID
+        )
+        await MacAppAnalytics.reportError(
+          operation: "chat",
+          component: MacAppAnalytics.providerComponent(
+            prefix: "chat",
+            providerID: resolvedProviderID
+          ),
+          persistedChatErrorCode: failedMessage.errorCode
+        )
+        let detail = await self.analyticsDimension(
+          conversationID: conversationID,
+          providerID: resolvedProviderID
+        )
+        await MacAppAnalytics.track(.chatTurnFailed, detail: detail)
+      }
+
       // Cancellation may end the stream without delivering its terminal event.
       if didStartTurn, !didRecordAnalyticsOutcome {
+        let resolvedProviderID = await self.analyticsProviderID(conversationID: conversationID)
         if !Task.isCancelled {
-          await MacAppAnalytics.reportError("chat_generation_failed", component: "chat")
+          await MacAppAnalytics.reportError(
+            "chat_stream_incomplete",
+            component: MacAppAnalytics.providerComponent(
+              prefix: "chat",
+              providerID: resolvedProviderID
+            )
+          )
         }
         let detail = await self.analyticsDimension(conversationID: conversationID)
         await MacAppAnalytics.track(
@@ -1117,6 +1180,14 @@ final class MacChatSessionModel {
       }
       await self.finishGeneration(conversationID)
     }
+  }
+
+  private func analyticsProviderID(
+    conversationID: ConversationID,
+    providerID: ProviderID? = nil
+  ) -> ProviderID? {
+    if let providerID { return providerID }
+    return (hydratedConversations[conversationID] ?? summary(conversationID))?.providerID
   }
 
   /// Composer-style provider · model · effort label, sanitized for analytics.

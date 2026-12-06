@@ -516,7 +516,11 @@ final class MacWorkspaceModel {
       statusMessage = successMessage
       return true
     } catch {
-      MacAppAnalytics.reportError("workspace_operation_failed", component: "workspace")
+      MacAppAnalytics.reportError(
+        operation: "workspace_save",
+        component: "workspace",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
@@ -543,7 +547,11 @@ final class MacWorkspaceModel {
       statusMessage = successMessage
       return value
     } catch {
-      MacAppAnalytics.reportError("workspace_operation_failed", component: "workspace")
+      MacAppAnalytics.reportError(
+        operation: "workspace_save",
+        component: "workspace",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return nil
     }

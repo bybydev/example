@@ -2739,7 +2739,11 @@ private struct MacProjectSourcesWorkspaceView: View {
       } catch {
         if previewRequestID == requestID {
           previewLoadingID = nil
-          MacAppAnalytics.reportError("project_file_preview_failed", component: "projects")
+          MacAppAnalytics.reportError(
+            operation: "proj_file_preview",
+            component: "projects",
+            error: error
+          )
           workspace.errorMessage = error.localizedDescription
         }
       }
@@ -2800,7 +2804,11 @@ private struct MacProjectSourcesWorkspaceView: View {
           toastCenter?.success("Exported \"\(destination.lastPathComponent)\"")
         }
       } catch {
-        MacAppAnalytics.reportError("project_file_export_failed", component: "projects")
+        MacAppAnalytics.reportError(
+          operation: "proj_file_export",
+          component: "projects",
+          error: error
+        )
         if fromPreview {
           previewErrorMessage = error.localizedDescription
         } else {
@@ -2848,7 +2856,11 @@ private struct MacProjectSourcesWorkspaceView: View {
   private func importFiles(_ result: Result<[URL], Error>) {
     switch result {
     case .failure(let error):
-      MacAppAnalytics.reportError("project_file_picker_failed", component: "projects")
+      MacAppAnalytics.reportError(
+        operation: "proj_file_picker",
+        component: "projects",
+        error: error
+      )
       workspace.errorMessage = error.localizedDescription
     case .success(let urls):
       importURLs(urls)
@@ -2877,7 +2889,11 @@ private struct MacProjectSourcesWorkspaceView: View {
           searchText = ""
         }
       } catch {
-        MacAppAnalytics.reportError("project_file_import_failed", component: "projects")
+        MacAppAnalytics.reportError(
+          operation: "proj_file_import",
+          component: "projects",
+          error: error
+        )
         workspace.errorMessage = error.localizedDescription
       }
     }
@@ -2905,7 +2921,11 @@ private struct MacProjectSourcesWorkspaceView: View {
           searchText = ""
         }
       } catch {
-        MacAppAnalytics.reportError("project_file_import_failed", component: "projects")
+        MacAppAnalytics.reportError(
+          operation: "proj_file_import",
+          component: "projects",
+          error: error
+        )
         workspace.errorMessage = error.localizedDescription
       }
     }

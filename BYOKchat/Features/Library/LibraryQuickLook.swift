@@ -135,7 +135,11 @@ struct LibraryQuickLookView: UIViewControllerRepresentable {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
       } catch {
         Task { @MainActor in
-          BYOKAppAnalytics.reportError("library_preview_failed", component: "library")
+          BYOKAppAnalytics.reportError(
+            operation: "lib_preview_dir",
+            component: "library",
+            error: error
+          )
         }
         urls = []
         renderedKeys = keys
@@ -155,7 +159,11 @@ struct LibraryQuickLookView: UIViewControllerRepresentable {
           return url
         } catch {
           Task { @MainActor in
-            BYOKAppAnalytics.reportError("library_preview_failed", component: "library")
+            BYOKAppAnalytics.reportError(
+              operation: "lib_preview_write",
+              component: "library",
+              error: error
+            )
           }
           return nil
         }

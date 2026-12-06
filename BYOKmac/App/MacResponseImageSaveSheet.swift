@@ -388,7 +388,7 @@ struct MacResponseImageSaveSheet: View {
     }
 
     if !failures.isEmpty {
-      MacAppAnalytics.reportError("library_save_failed", component: "library")
+      MacAppAnalytics.reportError("lib_resp_img_save_failed", component: "library")
       errorMessage = failures.joined(separator: "\n")
     } else {
       dismiss()

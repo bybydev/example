@@ -52,7 +52,7 @@ final class MacDataManagementModel {
   }
 
   func clearThumbnailCache() async {
-    await perform("Cached thumbnails cleared.", errorCode: "clear_thumbnail_cache_failed") {
+    await perform("Cached thumbnails cleared.", errorCode: "clear_thumbnails") {
       _ = await fileBlobStore.clearDerivedCache()
       MacAttachmentThumbnailCache.shared.clear()
       await refreshStorageUsage()
@@ -62,7 +62,7 @@ final class MacDataManagementModel {
   func clearSearchIndex() async {
     await perform(
       "Search index cleared. It will rebuild automatically on your next search.",
-      errorCode: "clear_search_index_failed"
+      errorCode: "clear_search_idx"
     ) {
       try await conversations.clearSearchIndex()
       await refreshStorageUsage()
@@ -72,7 +72,7 @@ final class MacDataManagementModel {
   func purgeQuarantinedConversations() async {
     await perform(
       "Unreadable chat files removed.",
-      errorCode: "purge_quarantined_shards_failed"
+      errorCode: "purge_quarantine"
     ) {
       _ = try await conversations.purgeQuarantinedShards()
       try await app.reloadAfterDataMutation()
@@ -81,13 +81,13 @@ final class MacDataManagementModel {
   }
 
   func makeBackupData() async -> Data? {
-    await performResult(errorCode: "backup_export_failed") {
+    await performResult(errorCode: "backup_export") {
       try await service.exportBackup(defaultSystemPrompt: app.preferences.defaultSystemPrompt)
     }
   }
 
   func makeProviderConfigurationData() async -> Data? {
-    await performResult(errorCode: "provider_config_export_failed") {
+    await performResult(errorCode: "provider_export") {
       try await providerWorkspace.exportConfiguration()
     }
   }
@@ -95,7 +95,7 @@ final class MacDataManagementModel {
   func importBackup(from url: URL, strategy: ProviderImportStrategy) async {
     await perform(
       "Backup imported. Re-enter credentials for imported connections and MCP servers.",
-      errorCode: "backup_import_failed"
+      errorCode: "backup_import"
     ) {
       let data = try await Self.readSecurityScopedData(from: url)
       let existingDefaultPrompt = app.preferences.defaultSystemPrompt
@@ -124,7 +124,11 @@ final class MacDataManagementModel {
       do {
         try await app.reloadAfterDataMutation()
       } catch {
-        MacAppAnalytics.reportError("post_import_refresh_failed", component: "data")
+        MacAppAnalytics.reportError(
+          operation: "post_import_refresh",
+          component: "data",
+          error: error
+        )
         // Persistent restore is authoritative. A presentation refresh failure must not tell
         // the user the backup failed and invite a dangerous retry of an already-committed import.
         statusMessage =
@@ -184,7 +188,11 @@ final class MacDataManagementModel {
         do {
           try await app.reloadAfterDataMutation()
         } catch {
-          MacAppAnalytics.reportError("post_import_refresh_failed", component: "data")
+          MacAppAnalytics.reportError(
+            operation: "post_import_refresh",
+            component: "data",
+            error: error
+          )
           statusMessage =
             "Connection configuration imported, but the app could not refresh its views: \(error.localizedDescription)"
         }
@@ -193,7 +201,11 @@ final class MacDataManagementModel {
           errorMessage = ProviderError.credentialCleanupFailed(cleanupFailures).localizedDescription
         }
       } catch {
-        MacAppAnalytics.reportError("provider_config_import_failed", component: "data")
+        MacAppAnalytics.reportError(
+          operation: "provider_import",
+          component: "data",
+          error: error
+        )
         try? await app.reloadAfterDataMutation()
         await refreshStorageUsage()
         throw error
@@ -202,7 +214,7 @@ final class MacDataManagementModel {
   }
 
   func deleteAllConversations() async {
-    await perform("All conversations deleted.", errorCode: "delete_conversations_failed") {
+    await perform("All conversations deleted.", errorCode: "delete_convs") {
       await app.stopAllGenerations()
 
       // Commit the primary destructive operation first. Chat-specific MCP and
@@ -230,7 +242,7 @@ final class MacDataManagementModel {
   func deleteAllCredentials() async {
     await perform(
       "All provider and MCP credentials removed",
-      errorCode: "delete_credentials_failed"
+      errorCode: "delete_creds"
     ) {
       await app.stopAllGenerations()
       var cleanupWarnings: [String] = []
@@ -288,7 +300,12 @@ final class MacDataManagementModel {
           + result.cleanupWarnings.joined(separator: "\n\n")
       }
     } catch {
-      MacAppAnalytics.reportError("reset_application_failed", component: "data")
+      MacAppAnalytics.reportError(
+        operation: "app_reset",
+        component: "data",
+        error: error,
+        severity: .fatal
+      )
       errorMessage = error.localizedDescription
     }
   }
@@ -324,7 +341,7 @@ final class MacDataManagementModel {
       if errorMessage == nil, statusMessage == nil { statusMessage = success }
     } catch {
       if let errorCode {
-        MacAppAnalytics.reportError(errorCode, component: "data")
+        MacAppAnalytics.reportError(operation: errorCode, component: "data", error: error)
       }
       errorMessage = error.localizedDescription
     }
@@ -342,7 +359,7 @@ final class MacDataManagementModel {
     do {
       return try await operation()
     } catch {
-      MacAppAnalytics.reportError(errorCode, component: "data")
+      MacAppAnalytics.reportError(operation: errorCode, component: "data", error: error)
       errorMessage = error.localizedDescription
       return nil
     }

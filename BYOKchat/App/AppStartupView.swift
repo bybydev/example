@@ -187,7 +187,11 @@ struct AppStartupFailureView: View {
         )
         showRecoveryExporter = true
       } catch {
-        BYOKAppAnalytics.reportError("data_export_failed", component: "data")
+        BYOKAppAnalytics.reportError(
+          operation: "recovery_export",
+          component: "data",
+          error: error
+        )
         recoveryError = error.localizedDescription
       }
     }
@@ -206,7 +210,10 @@ struct AppStartupFailureView: View {
         restartApp()
       } catch {
         BYOKAppAnalytics.reportError(
-          "reset_application_failed", component: "data", severity: .fatal
+          operation: "app_reset",
+          component: "data",
+          error: error,
+          severity: .fatal
         )
         isWorking = false
         recoveryError = error.localizedDescription

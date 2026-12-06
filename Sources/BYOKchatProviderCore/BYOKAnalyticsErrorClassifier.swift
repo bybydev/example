@@ -40,7 +40,19 @@ public struct BYOKAnalyticsErrorReport: Sendable, Equatable {
 /// into low-cardinality snake_case error codes, components, and bug-vs-noise severities
 /// for both iOS and macOS analytics.
 public enum BYOKAnalyticsErrorClassifier: Sendable {
-  public static let maximumSlugLength = 64
+  /// Matches `AppAnalyticsClient.Limits.maxErrorTokenLength` in AppFoundation / MacAppFoundation.
+  public static let maximumSlugLength = 48
+
+  private static let suppressedProductAnalyticsReasons: Set<String> = [
+    "cancelled",
+    "validation_limit",
+    "capacity_limit",
+    "invalid_header",
+    "conversation_busy",
+    "uncertain_completion",
+    "attachment_limit",
+    "file_limit",
+  ]
 
   public static func providerComponent(prefix: String, providerKind: ProviderKind) -> String {
     let dim = BYOKProductAnalyticsDimension(providerKind: providerKind).rawValue
@@ -50,6 +62,40 @@ public enum BYOKAnalyticsErrorClassifier: Sendable {
   public static func providerComponent(prefix: String, providerID: ProviderID?) -> String {
     let dim = BYOKProductAnalyticsDimension.provider(providerID).rawValue
     return composeSlug(prefix, dim)
+  }
+
+  public static func productAnalyticsReport(
+    operation: String,
+    component: String,
+    error: Error,
+    severityOverride: BYOKAnalyticsErrorSeverity? = nil
+  ) -> BYOKAnalyticsErrorReport? {
+    let classified = classify(error)
+    guard severityOverride == .fatal || !suppressedProductAnalyticsReasons.contains(classified.reason) else {
+      return nil
+    }
+    return BYOKAnalyticsErrorReport(
+      code: composeSlug(operation, classified.reason),
+      component: sanitizeSlug(component),
+      severity: severityOverride ?? classified.severity
+    )
+  }
+
+  public static func productAnalyticsReport(
+    operation: String,
+    component: String,
+    persistedChatErrorCode: String?,
+    severityOverride: BYOKAnalyticsErrorSeverity? = nil
+  ) -> BYOKAnalyticsErrorReport? {
+    let classified = classify(persistedChatErrorCode: persistedChatErrorCode)
+    guard severityOverride == .fatal || !suppressedProductAnalyticsReasons.contains(classified.reason) else {
+      return nil
+    }
+    return BYOKAnalyticsErrorReport(
+      code: composeSlug(operation, classified.reason),
+      component: sanitizeSlug(component),
+      severity: severityOverride ?? classified.severity
+    )
   }
 
   public static func report(
@@ -256,19 +302,24 @@ public enum BYOKAnalyticsErrorClassifier: Sendable {
   }
 
   public static func sanitizeSlug(_ raw: String, maximumLength: Int = maximumSlugLength) -> String {
+    let limit = max(1, maximumLength)
     var result = ""
-    result.reserveCapacity(min(raw.count, maximumLength))
+    result.reserveCapacity(min(raw.count, limit))
     var lastWasUnderscore = true
 
     for scalar in raw.lowercased().unicodeScalars {
       if (scalar >= "a" && scalar <= "z") || (scalar >= "0" && scalar <= "9") {
+        if result.isEmpty, scalar >= "0", scalar <= "9" {
+          result.append("e_")
+          if result.count >= limit { break }
+        }
         result.unicodeScalars.append(scalar)
         lastWasUnderscore = false
       } else if !lastWasUnderscore {
         result.append("_")
         lastWasUnderscore = true
       }
-      if result.count >= maximumLength {
+      if result.count >= limit {
         break
       }
     }
@@ -280,15 +331,25 @@ public enum BYOKAnalyticsErrorClassifier: Sendable {
   }
 
   private static func composeSlug(_ prefix: String, _ suffix: String) -> String {
-    let cleanPrefix = sanitizeSlug(prefix, maximumLength: maximumSlugLength)
     let cleanSuffix = sanitizeSlug(suffix, maximumLength: maximumSlugLength)
+    let cleanPrefix = sanitizeSlug(prefix, maximumLength: maximumSlugLength)
     guard cleanPrefix != "unknown" else { return cleanSuffix }
-    guard cleanSuffix != "unknown" else { return "\(cleanPrefix)_unknown" }
-    let combined = "\(cleanPrefix)_\(cleanSuffix)"
-    if combined.count <= maximumSlugLength {
-      return combined
+    guard cleanSuffix != "unknown" else {
+      return sanitizeSlug("\(cleanPrefix)_unknown", maximumLength: maximumSlugLength)
     }
-    return sanitizeSlug(combined, maximumLength: maximumSlugLength)
+    if cleanPrefix.count + 1 + cleanSuffix.count <= maximumSlugLength {
+      return "\(cleanPrefix)_\(cleanSuffix)"
+    }
+    // Preserve the diagnostic suffix when trimming to the 48-character token limit.
+    let availablePrefixLength = maximumSlugLength - 1 - cleanSuffix.count
+    guard availablePrefixLength >= 3 else {
+      return cleanSuffix
+    }
+    let trimmedPrefix = sanitizeSlug(
+      String(cleanPrefix.prefix(availablePrefixLength)),
+      maximumLength: availablePrefixLength
+    )
+    return "\(trimmedPrefix)_\(cleanSuffix)"
   }
 
   // MARK: - Typed Error Classifiers

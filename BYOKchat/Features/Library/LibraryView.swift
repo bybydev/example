@@ -185,7 +185,13 @@ struct LibraryView: View {
             do {
               try await LibraryPhotoWriter.save(presentation.image)
             } catch {
-              BYOKAppAnalytics.reportError("library_export_failed", component: "library")
+              if !(error is LibraryPhotoWriteError) {
+                BYOKAppAnalytics.reportError(
+                  operation: "lib_save_photo",
+                  component: "library",
+                  error: error
+                )
+              }
               throw error
             }
           }
@@ -759,7 +765,13 @@ struct LibraryView: View {
         try await LibraryPhotoWriter.save(decodedImage)
         toastCenter.success("Saved to Photos")
       } catch {
-        BYOKAppAnalytics.reportError("library_export_failed", component: "library")
+        if !(error is LibraryPhotoWriteError) {
+          BYOKAppAnalytics.reportError(
+            operation: "lib_save_photo",
+            component: "library",
+            error: error
+          )
+        }
         toastCenter.dismiss()
         library.errorMessage = error.localizedDescription
       }
@@ -784,7 +796,11 @@ struct LibraryView: View {
       activeShareTempDirectory = materialized.directory
       sharePayload = LibrarySharePayload(entryID: entry.id, fileURL: materialized.fileURL)
     } catch {
-      BYOKAppAnalytics.reportError("library_share_failed", component: "library")
+      BYOKAppAnalytics.reportError(
+        operation: "lib_share_prep",
+        component: "library",
+        error: error
+      )
       library.errorMessage = "This file could not be prepared for sharing."
     }
   }
@@ -815,10 +831,15 @@ struct LibraryView: View {
       var batchIndex = 0
       var addedEntries: [LibraryEntry] = []
       var failures: [String] = []
+      var reportedAnalyticsFailure = false
 
       for item in items {
         do {
           guard let rawData = try await item.loadTransferable(type: Data.self), !rawData.isEmpty else {
+            if !reportedAnalyticsFailure {
+              reportedAnalyticsFailure = true
+              BYOKAppAnalytics.reportError("lib_photo_empty", component: "library")
+            }
             failures.append("One of the selected photos could not be read.")
             continue
           }
@@ -826,6 +847,10 @@ struct LibraryView: View {
             LibraryImportSupport.preparedPhotoPayload(from: rawData)
           }.value
           guard let prepared else {
+            if !reportedAnalyticsFailure {
+              reportedAnalyticsFailure = true
+              BYOKAppAnalytics.reportError("lib_photo_decode_failed", component: "library")
+            }
             failures.append("One of the selected photos could not be decoded.")
             continue
           }
@@ -840,12 +865,28 @@ struct LibraryView: View {
             mimeType: prepared.mimeType,
             data: prepared.data,
             onError: { error in
+              if !reportedAnalyticsFailure {
+                reportedAnalyticsFailure = true
+                BYOKAppAnalytics.reportError(
+                  operation: "lib_photo_save",
+                  component: "library",
+                  error: error
+                )
+              }
               failures.append(error.localizedDescription)
             }
           ) {
             addedEntries.append(entry)
           }
         } catch {
+          if !reportedAnalyticsFailure {
+            reportedAnalyticsFailure = true
+            BYOKAppAnalytics.reportError(
+              operation: "lib_photo_import",
+              component: "library",
+              error: error
+            )
+          }
           failures.append(error.localizedDescription)
         }
       }
@@ -857,7 +898,11 @@ struct LibraryView: View {
   private func handleFileImport(_ result: Result<[URL], Error>) {
     switch result {
     case .failure(let error):
-      BYOKAppAnalytics.reportError("library_import_failed", component: "library")
+      BYOKAppAnalytics.reportError(
+        operation: "lib_file_picker",
+        component: "library",
+        error: error
+      )
       library.errorMessage = error.localizedDescription
     case .success(let urls):
       guard !urls.isEmpty else { return }
@@ -867,6 +912,7 @@ struct LibraryView: View {
 
         var addedEntries: [LibraryEntry] = []
         var failures: [String] = []
+        var reportedAnalyticsFailure = false
 
         for url in urls {
           do {
@@ -878,12 +924,28 @@ struct LibraryView: View {
               mimeType: prepared.mimeType,
               data: prepared.data,
               onError: { error in
+                if !reportedAnalyticsFailure {
+                  reportedAnalyticsFailure = true
+                  BYOKAppAnalytics.reportError(
+                    operation: "lib_file_save",
+                    component: "library",
+                    error: error
+                  )
+                }
                 failures.append("\(prepared.filename): \(error.localizedDescription)")
               }
             ) {
               addedEntries.append(entry)
             }
           } catch {
+            if !reportedAnalyticsFailure {
+              reportedAnalyticsFailure = true
+              BYOKAppAnalytics.reportError(
+                operation: "lib_file_read",
+                component: "library",
+                error: error
+              )
+            }
             failures.append(error.localizedDescription)
           }
         }
@@ -899,7 +961,6 @@ struct LibraryView: View {
     itemLabel: String
   ) {
     if !failures.isEmpty {
-      BYOKAppAnalytics.reportError("library_import_failed", component: "library")
       library.errorMessage = LibraryImportSupport.formattedBatchErrors(failures)
     }
     guard !addedEntries.isEmpty else { return }

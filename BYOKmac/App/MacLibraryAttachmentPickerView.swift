@@ -506,7 +506,7 @@ struct MacLibraryAttachmentPickerView: View {
 
       for entry in selectedEntries {
         guard let data = await workspace.libraryData(entry), !data.isEmpty else {
-          MacAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+          MacAppAnalytics.reportError("attach_library_blob_missing", component: "attachments")
           errorMessage = "The file '\(entry.filename)' could not be loaded."
           return
         }
@@ -523,7 +523,7 @@ struct MacLibraryAttachmentPickerView: View {
 
       for item in selectedItems {
         guard let data = await chats.attachmentData(item.id), !data.isEmpty else {
-          MacAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+          MacAppAnalytics.reportError("attach_chat_blob_missing", component: "attachments")
           errorMessage = "The file '\(item.attachment.filename)' could not be loaded."
           return
         }

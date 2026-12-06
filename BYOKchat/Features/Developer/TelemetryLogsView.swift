@@ -136,7 +136,11 @@ struct TelemetryLogsView: View {
       exportDocument = JSONExportDocument(data: data)
       showExporter = true
     } catch {
-      BYOKAppAnalytics.reportError("diagnostics_export_failed", component: "diagnostics")
+      BYOKAppAnalytics.reportError(
+        operation: "diag_export",
+        component: "diagnostics",
+        error: error
+      )
       exportError = error.localizedDescription
     }
   }

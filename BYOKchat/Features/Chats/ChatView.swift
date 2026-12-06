@@ -896,11 +896,16 @@ struct ChatView: View {
       var batchIndex = 0
       var imported: [ChatAttachment] = []
       var failures: [String] = []
+      var reportedAnalyticsFailure = false
 
       for item in items {
         guard attachmentImportGeneration == generation else { return }
         do {
           guard let rawData = try await item.loadTransferable(type: Data.self), !rawData.isEmpty else {
+            if !reportedAnalyticsFailure {
+              reportedAnalyticsFailure = true
+              BYOKAppAnalytics.reportError("attach_photo_empty", component: "attachments")
+            }
             failures.append("One of the selected photos could not be read.")
             continue
           }
@@ -909,6 +914,10 @@ struct ChatView: View {
           }.value
           guard attachmentImportGeneration == generation else { return }
           guard let prepared else {
+            if !reportedAnalyticsFailure {
+              reportedAnalyticsFailure = true
+              BYOKAppAnalytics.reportError("attach_photo_decode_failed", component: "attachments")
+            }
             failures.append("One of the selected photos could not be decoded.")
             continue
           }
@@ -931,6 +940,14 @@ struct ChatView: View {
             )
           )
         } catch {
+          if !reportedAnalyticsFailure {
+            reportedAnalyticsFailure = true
+            BYOKAppAnalytics.reportError(
+              operation: "attach_photo",
+              component: "attachments",
+              error: error
+            )
+          }
           failures.append(error.localizedDescription)
         }
       }
@@ -940,7 +957,6 @@ struct ChatView: View {
         failures.append(validationError)
       }
       if !failures.isEmpty {
-        BYOKAppAnalytics.reportError("attachment_import_failed", component: "attachments")
         chats.errorMessage = LibraryImportSupport.formattedBatchErrors(failures)
       }
     }
@@ -949,12 +965,15 @@ struct ChatView: View {
   private func importFiles(_ result: Result<[URL], Error>) {
     switch result {
     case .failure(let error):
-      BYOKAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+      BYOKAppAnalytics.reportError(
+        operation: "attach_file_picker",
+        component: "attachments",
+        error: error
+      )
       chats.errorMessage = error.localizedDescription
     case .success(let urls):
       guard !urls.isEmpty else { return }
       if pendingAttachments.count + urls.count > ChatComposerLayoutPolicy.maxAttachmentCount {
-        BYOKAppAnalytics.reportError("attachment_import_failed", component: "attachments")
         chats.errorMessage =
           "A message can include at most \(ChatComposerLayoutPolicy.maxAttachmentCount) attachments."
         return
@@ -971,6 +990,7 @@ struct ChatView: View {
 
         var imported: [ChatAttachment] = []
         var failures: [String] = []
+        var reportedAnalyticsFailure = false
 
         for url in urls {
           guard attachmentImportGeneration == generation else { return }
@@ -992,6 +1012,14 @@ struct ChatView: View {
               )
             )
           } catch {
+            if !reportedAnalyticsFailure {
+              reportedAnalyticsFailure = true
+              BYOKAppAnalytics.reportError(
+                operation: "attach_file_read",
+                component: "attachments",
+                error: error
+              )
+            }
             failures.append(error.localizedDescription)
           }
         }
@@ -1001,7 +1029,6 @@ struct ChatView: View {
           failures.append(validationError)
         }
         if !failures.isEmpty {
-          BYOKAppAnalytics.reportError("attachment_import_failed", component: "attachments")
           chats.errorMessage = LibraryImportSupport.formattedBatchErrors(failures)
         }
       }
@@ -1045,7 +1072,7 @@ struct ChatView: View {
     }
     guard let data = await projects.fileData(file.id), !data.isEmpty else {
       guard attachmentImportGeneration == generation else { return }
-      BYOKAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+      BYOKAppAnalytics.reportError("attach_project_blob_missing", component: "attachments")
       chats.errorMessage = "The file '\(file.filename)' could not be loaded."
       return
     }

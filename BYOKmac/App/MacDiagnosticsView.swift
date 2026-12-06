@@ -447,7 +447,11 @@ private struct MacTelemetryLogsView: View {
     do {
       try bytes.write(to: url, options: .atomic)
     } catch {
-      MacAppAnalytics.reportError("diagnostics_write_failed", component: "diagnostics")
+      MacAppAnalytics.reportError(
+        operation: "diag_write",
+        component: "diagnostics",
+        error: error
+      )
       diagnostics.errorMessage = error.localizedDescription
     }
   }

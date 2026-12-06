@@ -334,6 +334,11 @@ final class MacMCPModel {
           _ = try await runtime.refreshServer(server.id, force: true)
         } catch {
           MacAppAnalytics.track(.mcpDiscoveryFailed)
+          MacAppAnalytics.reportError(
+            operation: "mcp_discover",
+            component: "mcp",
+            error: error
+          )
           warnings.append("Tool discovery failed: \(error.localizedDescription)")
         }
       }
@@ -348,7 +353,7 @@ final class MacMCPModel {
       }
       return true
     } catch {
-      MacAppAnalytics.reportError("mcp_operation_failed", component: "mcp")
+      MacAppAnalytics.reportError(operation: "mcp_save", component: "mcp", error: error)
       errorMessage = error.localizedDescription
       return false
     }
@@ -381,7 +386,7 @@ final class MacMCPModel {
     } catch {
       await onProjectStateChanged?()
       try? await reloadSnapshot()
-      MacAppAnalytics.reportError("mcp_operation_failed", component: "mcp")
+      MacAppAnalytics.reportError(operation: "mcp_delete", component: "mcp", error: error)
       errorMessage = error.localizedDescription
       return false
     }
@@ -402,6 +407,7 @@ final class MacMCPModel {
         do {
           _ = try await runtime.refreshServer(serverID, force: true)
         } catch {
+          MacAppAnalytics.reportError(operation: "mcp_discover", component: "mcp", error: error)
           discoveryWarning = "Tool discovery failed: \(error.localizedDescription)"
         }
       }
@@ -409,14 +415,14 @@ final class MacMCPModel {
       statusMessage = discoveryWarning
       return true
     } catch {
-      MacAppAnalytics.reportError("mcp_operation_failed", component: "mcp")
+      MacAppAnalytics.reportError(operation: "mcp_toggle", component: "mcp", error: error)
       errorMessage = error.localizedDescription
       return false
     }
   }
 
   func refresh(_ serverID: MCPServerID) async -> Bool {
-    return await performResult("MCP tools refreshed") {
+    return await performResult("MCP tools refreshed", analyticsOperation: "mcp_refresh") {
       refreshingServerIDs.insert(serverID)
       defer { refreshingServerIDs.remove(serverID) }
       _ = try await runtime.refreshServer(serverID, force: true)
@@ -523,7 +529,11 @@ final class MacMCPModel {
         try await reloadSnapshot()
         await approvals.resolve(requestID, decision: .allowOnce)
       } catch {
-        MacAppAnalytics.reportError("mcp_operation_failed", component: "mcp")
+        MacAppAnalytics.reportError(
+          operation: "mcp_approval",
+          component: "mcp",
+          error: error
+        )
         errorMessage = error.localizedDescription
         await approvals.resolve(requestID, decision: .deny)
       }
@@ -732,6 +742,7 @@ final class MacMCPModel {
 
   private func performResult(
     _ successMessage: String?,
+    analyticsOperation: String = "mcp_config",
     operation: () async throws -> Void
   ) async -> Bool {
     beginBusy()
@@ -743,7 +754,11 @@ final class MacMCPModel {
       statusMessage = successMessage
       return true
     } catch {
-      MacAppAnalytics.reportError("mcp_operation_failed", component: "mcp")
+      MacAppAnalytics.reportError(
+        operation: analyticsOperation,
+        component: "mcp",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }

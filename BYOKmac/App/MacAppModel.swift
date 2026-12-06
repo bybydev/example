@@ -72,32 +72,32 @@ enum MacStartupState: Sendable, Equatable {
 }
 
 private extension MacStartupStage {
-  var analyticsErrorCode: String {
+  var analyticsOperation: String {
     switch self {
     case .preparingStorage:
-      "startup_storage_failed"
+      "startup_storage"
     case .composingServices:
-      "startup_services_failed"
+      "startup_services"
     case .preparingFiles:
-      "startup_files_failed"
+      "startup_files"
     case .loadingWorkspace:
-      "startup_workspace_failed"
+      "startup_workspace"
     case .loadingProviders:
-      "startup_providers_failed"
+      "startup_providers"
     case .loadingProjects:
-      "startup_projects_failed"
+      "startup_projects"
     case .loadingTools:
-      "startup_tools_failed"
+      "startup_tools"
     case .loadingChats:
-      "startup_chats_failed"
+      "startup_chats"
     case .loadingLibrary:
-      "startup_library_failed"
+      "startup_library"
     case .reconciling:
-      "startup_reconcile_failed"
+      "startup_reconcile"
     case .maintenance:
-      "startup_maintenance_failed"
+      "startup_maintenance"
     case .recovering:
-      "workspace_recovery_failed"
+      "workspace_recovery"
     }
   }
 }
@@ -230,7 +230,12 @@ final class MacAppModel {
       clearRuntimeModels()
       await performStart()
     } catch {
-      MacAppAnalytics.reportError("workspace_recovery_failed", component: "startup")
+      MacAppAnalytics.reportError(
+        operation: "workspace_recovery",
+        component: "startup",
+        error: error,
+        severity: .fatal
+      )
       startupState = .failed(
         MacStartupFailure(
           stage: .recovering,
@@ -567,7 +572,12 @@ final class MacAppModel {
       startupState = .ready
       schedulePostStartupMaintenance(services: services, providerModel: providerModel)
     } catch let staged as StagedStartupError {
-      MacAppAnalytics.reportError(staged.stage.analyticsErrorCode, component: "startup")
+      MacAppAnalytics.reportError(
+        operation: staged.stage.analyticsOperation,
+        component: staged.stage == .preparingStorage ? "storage" : "startup",
+        error: staged.underlying,
+        severity: .fatal
+      )
       if lastRecoveryBackupURL == nil {
         lastRecoveryBackupURL = await MacStorageRecovery.latestRecoveryBackup(
           environment: storageEnvironment
@@ -582,7 +592,12 @@ final class MacAppModel {
         )
       )
     } catch {
-      MacAppAnalytics.reportError(currentStage.analyticsErrorCode, component: "startup")
+      MacAppAnalytics.reportError(
+        operation: currentStage.analyticsOperation,
+        component: currentStage == .preparingStorage ? "storage" : "startup",
+        error: error,
+        severity: .fatal
+      )
       if lastRecoveryBackupURL == nil {
         lastRecoveryBackupURL = await MacStorageRecovery.latestRecoveryBackup(
           environment: storageEnvironment

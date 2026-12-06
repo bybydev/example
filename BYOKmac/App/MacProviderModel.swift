@@ -279,7 +279,11 @@ final class MacProviderModel {
         defaultModelID: trimmedDefaultModel.isEmpty ? nil : ModelID(rawValue: trimmedDefaultModel)
       )
     } catch {
-      MacAppAnalytics.reportError("provider_save_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_save",
+        component: MacAppAnalytics.providerComponent(prefix: "provider", providerKind: kind),
+        error: error
+      )
       errorMessage = error.localizedDescription
       return nil
     }
@@ -291,7 +295,11 @@ final class MacProviderModel {
         manualModelIDs: manualModelIDs
       )
     } catch {
-      MacAppAnalytics.reportError("provider_model_setup_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_model_setup",
+        component: MacAppAnalytics.providerComponent(prefix: "provider", providerKind: kind),
+        error: error
+      )
       let setupError = error
       let rollbackWarning = await rollbackCreatedAccount(account.id)
       try? await reloadSnapshot()
@@ -305,7 +313,11 @@ final class MacProviderModel {
     do {
       try await reloadSnapshot()
     } catch {
-      MacAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_reload",
+        component: MacAppAnalytics.providerComponent(prefix: "provider", providerKind: kind),
+        error: error
+      )
       errorMessage = "Connection was saved, but the provider list could not refresh: \(error.localizedDescription)"
     }
     MacAppAnalytics.track(.connectionCreated, dimension: .init(providerKind: kind))
@@ -338,7 +350,11 @@ final class MacProviderModel {
     do {
       original = try await workspace.account(id: accountID)
     } catch {
-      MacAppAnalytics.reportError("provider_load_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_load",
+        component: providerComponent(for: accountID),
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
@@ -396,18 +412,27 @@ final class MacProviderModel {
       }
       try await accountManager.updateAccount(updated)
     } catch {
-      MacAppAnalytics.reportError("provider_update_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_update",
+        component: MacAppAnalytics.providerComponent(prefix: "provider", providerKind: updated.kind),
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
 
     let shouldClearCredential =
       clearCredential || (updated.kind == .openAICompatible && updated.authChoice == ProviderAuthentication.none)
+    let updatedComponent = MacAppAnalytics.providerComponent(prefix: "provider", providerKind: updated.kind)
     if shouldClearCredential {
       do {
         try await accountManager.setCredential(nil, accountID: accountID)
       } catch {
-        MacAppAnalytics.reportError("provider_credential_save_failed", component: "provider")
+        MacAppAnalytics.reportError(
+          operation: "provider_cred_clear",
+          component: updatedComponent,
+          error: error
+        )
         let credentialError = error
         let rollbackWarning = await rollbackUpdatedAccount(original)
         try? await reloadSnapshot()
@@ -423,7 +448,11 @@ final class MacProviderModel {
         do {
           try await accountManager.setCredential(trimmedCredential, accountID: accountID)
         } catch {
-          MacAppAnalytics.reportError("provider_credential_save_failed", component: "provider")
+          MacAppAnalytics.reportError(
+            operation: "provider_cred_save",
+            component: updatedComponent,
+            error: error
+          )
           let credentialError = error
           let rollbackWarning = await rollbackUpdatedAccount(original)
           try? await reloadSnapshot()
@@ -447,14 +476,22 @@ final class MacProviderModel {
           markRefreshed: discoveredModels != nil
         )
       } catch {
-        MacAppAnalytics.reportError("provider_model_sync_failed", component: "provider")
+        MacAppAnalytics.reportError(
+          operation: "provider_model_sync",
+          component: updatedComponent,
+          error: error
+        )
         warnings.append("Connection changes were saved, but models could not be updated: \(error.localizedDescription)")
       }
     }
     do {
       try await installConfiguredSeedModels(for: updated)
     } catch {
-      MacAppAnalytics.reportError("provider_model_sync_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_seed_sync",
+        component: updatedComponent,
+        error: error
+      )
       warnings.append("Connection changes were saved, but seed models could not be synchronized: \(error.localizedDescription)")
     }
     if !effectiveRemoved.isEmpty {
@@ -468,20 +505,32 @@ final class MacProviderModel {
           try await workspace.removeManualModels(removableManualIDs, for: accountID)
         }
       } catch {
-        MacAppAnalytics.reportError("provider_model_sync_failed", component: "provider")
+        MacAppAnalytics.reportError(
+          operation: "provider_model_remove",
+          component: updatedComponent,
+          error: error
+        )
         warnings.append("Connection changes were saved, but manual models could not be removed: \(error.localizedDescription)")
       }
     }
     do {
       try await accountManager.synchronizeCustomProviders()
     } catch {
-      MacAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_sync",
+        component: updatedComponent,
+        error: error
+      )
       warnings.append("Connection changes were saved, but provider registration could not refresh: \(error.localizedDescription)")
     }
     do {
       try await reloadSnapshot()
     } catch {
-      MacAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_reload",
+        component: updatedComponent,
+        error: error
+      )
       warnings.append("Connection changes were saved, but the provider list could not refresh: \(error.localizedDescription)")
     }
 
@@ -491,7 +540,9 @@ final class MacProviderModel {
 
   func setAccountEnabled(_ enabled: Bool, accountID: ProviderAccountID) async -> Bool {
     return await performCommittedResult(
-      warningPrefix: "Connection state was saved, but the provider list could not refresh:"
+      warningPrefix: "Connection state was saved, but the provider list could not refresh:",
+      analyticsOperation: "provider_toggle",
+      component: providerComponent(for: accountID)
     ) {
       var account = try await workspace.account(id: accountID)
       account.isEnabled = enabled
@@ -564,7 +615,11 @@ final class MacProviderModel {
       catalogRefreshFailures[accountID] = nil
       return .refreshed
     } catch {
-      MacAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_refresh",
+        component: providerComponent(for: accountID),
+        error: error
+      )
       catalogRefreshFailures[accountID] = now
       throw error
     }
@@ -625,7 +680,11 @@ final class MacProviderModel {
       catalogRefreshFailures[accountID] = nil
       return true
     } catch {
-      MacAppAnalytics.reportError("provider_operation_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_refresh",
+        component: providerComponent(for: accountID),
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
@@ -700,7 +759,9 @@ final class MacProviderModel {
   @discardableResult
   func removeManualModel(_ modelID: ModelID, accountID: ProviderAccountID) async -> Bool {
     return await performCommittedResult(
-      warningPrefix: "The custom model was removed, but the provider list could not refresh:"
+      warningPrefix: "The custom model was removed, but the provider list could not refresh:",
+      analyticsOperation: "provider_remove_model",
+      component: providerComponent(for: accountID)
     ) {
       try await workspace.removeManualModels([modelID], for: accountID)
     }
@@ -708,7 +769,9 @@ final class MacProviderModel {
 
   func addManualModel(_ value: String, accountID: ProviderAccountID) async -> Bool {
     return await performCommittedResult(
-      warningPrefix: "The model was added, but the provider list could not refresh:"
+      warningPrefix: "The model was added, but the provider list could not refresh:",
+      analyticsOperation: "provider_add_model",
+      component: providerComponent(for: accountID)
     ) {
       let account = try await workspace.account(id: accountID)
       let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -722,7 +785,9 @@ final class MacProviderModel {
 
   func setFavorite(_ favorite: Bool, modelID: ModelID, accountID: ProviderAccountID) async {
     await performCommitted(
-      warningPrefix: "Favorite state was saved, but the provider list could not refresh:"
+      warningPrefix: "Favorite state was saved, but the provider list could not refresh:",
+      analyticsOperation: "provider_model_pref",
+      component: providerComponent(for: accountID)
     ) {
       try await workspace.setFavorite(favorite, modelID: modelID, accountID: accountID)
     }
@@ -730,14 +795,17 @@ final class MacProviderModel {
 
   func setHidden(_ hidden: Bool, modelID: ModelID, accountID: ProviderAccountID) async {
     await performCommitted(
-      warningPrefix: "Model visibility was saved, but the provider list could not refresh:"
+      warningPrefix: "Model visibility was saved, but the provider list could not refresh:",
+      analyticsOperation: "provider_model_pref",
+      component: providerComponent(for: accountID)
     ) {
       try await workspace.setHidden(hidden, modelID: modelID, accountID: accountID)
     }
   }
 
   func testConnection(accountID: ProviderAccountID, modelID: ModelID?) async -> Bool {
-    let succeeded = await performResult {
+    let component = providerComponent(for: accountID)
+    let succeeded = await performResult(analyticsOperation: "provider_test", component: component) {
       let selectedModelID: ModelID
       if let modelID {
         guard models(for: accountID).contains(where: { $0.model.id == modelID && $0.isAvailable }) else {
@@ -765,6 +833,7 @@ final class MacProviderModel {
   }
 
   func deleteConnection(_ accountID: ProviderAccountID) async {
+    let component = providerComponent(for: accountID)
     isBusy = true
     errorMessage = nil
     defer { isBusy = false }
@@ -779,12 +848,20 @@ final class MacProviderModel {
       do {
         try await reloadSnapshot()
       } catch {
-        MacAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+        MacAppAnalytics.reportError(
+          operation: "provider_reload",
+          component: component,
+          error: error
+        )
         warnings.append("Connection was deleted, but the provider list could not refresh: \(error.localizedDescription)")
       }
       errorMessage = warnings.isEmpty ? nil : warnings.joined(separator: "\n")
     } catch {
-      MacAppAnalytics.reportError("provider_delete_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_delete",
+        component: component,
+        error: error
+      )
       errorMessage = error.localizedDescription
     }
   }
@@ -1135,7 +1212,18 @@ final class MacProviderModel {
     }
   }
 
-  private func performResult(_ operation: () async throws -> Void) async -> Bool {
+  private func providerComponent(for accountID: ProviderAccountID) -> String {
+    guard let kind = account(accountID)?.kind else {
+      return "provider"
+    }
+    return MacAppAnalytics.providerComponent(prefix: "provider", providerKind: kind)
+  }
+
+  private func performResult(
+    analyticsOperation: String? = nil,
+    component: String = "provider",
+    _ operation: () async throws -> Void
+  ) async -> Bool {
     isBusy = true
     errorMessage = nil
     defer { isBusy = false }
@@ -1143,6 +1231,13 @@ final class MacProviderModel {
       try await operation()
       return true
     } catch {
+      if let analyticsOperation {
+        MacAppAnalytics.reportError(
+          operation: analyticsOperation,
+          component: component,
+          error: error
+        )
+      }
       errorMessage = error.localizedDescription
       return false
     }
@@ -1150,6 +1245,8 @@ final class MacProviderModel {
 
   private func performCommitted(
     warningPrefix: String,
+    analyticsOperation: String = "provider_update",
+    component: String = "provider",
     _ mutation: () async throws -> Void
   ) async {
     isBusy = true
@@ -1158,20 +1255,30 @@ final class MacProviderModel {
     do {
       try await mutation()
     } catch {
-      MacAppAnalytics.reportError("provider_operation_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: analyticsOperation,
+        component: component,
+        error: error
+      )
       errorMessage = error.localizedDescription
       return
     }
     do {
       try await reloadSnapshot()
     } catch {
-      MacAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_reload",
+        component: component,
+        error: error
+      )
       errorMessage = "\(warningPrefix) \(error.localizedDescription)"
     }
   }
 
   private func performCommittedResult(
     warningPrefix: String,
+    analyticsOperation: String = "provider_update",
+    component: String = "provider",
     _ mutation: () async throws -> Void
   ) async -> Bool {
     isBusy = true
@@ -1180,14 +1287,22 @@ final class MacProviderModel {
     do {
       try await mutation()
     } catch {
-      MacAppAnalytics.reportError("provider_operation_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: analyticsOperation,
+        component: component,
+        error: error
+      )
       errorMessage = error.localizedDescription
       return false
     }
     do {
       try await reloadSnapshot()
     } catch {
-      MacAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+      MacAppAnalytics.reportError(
+        operation: "provider_reload",
+        component: component,
+        error: error
+      )
       errorMessage = "\(warningPrefix) \(error.localizedDescription)"
     }
     return true

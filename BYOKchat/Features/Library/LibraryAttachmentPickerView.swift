@@ -348,7 +348,7 @@ struct LibraryAttachmentPickerView: View {
     var result: [ChatAttachment] = []
     for entry in selectedEntries {
       guard let data = await library.data(for: entry), !data.isEmpty else {
-        BYOKAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+        BYOKAppAnalytics.reportError("attach_library_blob_missing", component: "attachments")
         errorMessage = "The file '\(entry.filename)' could not be loaded."
         return
       }
@@ -367,7 +367,7 @@ struct LibraryAttachmentPickerView: View {
       // Rows hold metadata only; fetch the original now that it is
       // actually being attached.
       guard let data = await chats.attachmentData(item.id), !data.isEmpty else {
-        BYOKAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+        BYOKAppAnalytics.reportError("attach_chat_blob_missing", component: "attachments")
         errorMessage = "The file '\(item.attachment.filename)' could not be loaded."
         return
       }

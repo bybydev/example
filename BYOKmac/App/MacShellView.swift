@@ -355,7 +355,11 @@ struct MacShellView: View {
           do {
             try await store.clear(freshKey)
           } catch {
-            MacAppAnalytics.reportError("pending_attachment_store_failed", component: "attachments")
+            MacAppAnalytics.reportError(
+              operation: "pend_attach_reset",
+              component: "attachments",
+              error: error
+            )
             chats.errorMessage = "New chat was reset, but pending attachment cleanup failed: \(error.localizedDescription)"
           }
         }
@@ -442,7 +446,11 @@ struct MacShellView: View {
         )
       }
     } catch {
-      MacAppAnalytics.reportError("pending_attachment_store_failed", component: "attachments")
+      MacAppAnalytics.reportError(
+        operation: "pend_attach_add",
+        component: "attachments",
+        error: error
+      )
       chats.errorMessage = error.localizedDescription
     }
   }
@@ -467,7 +475,11 @@ struct MacShellView: View {
         pendingAttachmentsByKey[key] = replacements
       }
     } catch {
-      MacAppAnalytics.reportError("pending_attachment_store_failed", component: "attachments")
+      MacAppAnalytics.reportError(
+        operation: "pend_attach_replace",
+        component: "attachments",
+        error: error
+      )
       chats.errorMessage = "Attachments were prepared, but pending-state update failed: \(error.localizedDescription)"
     }
   }
@@ -497,7 +509,11 @@ struct MacShellView: View {
           }
         }
       } catch {
-        MacAppAnalytics.reportError("pending_attachment_store_failed", component: "attachments")
+        MacAppAnalytics.reportError(
+          operation: "pend_attach_remove",
+          component: "attachments",
+          error: error
+        )
         chats.errorMessage = "Attachment could not be removed: \(error.localizedDescription)"
       }
     }
@@ -523,7 +539,11 @@ struct MacShellView: View {
         pendingAttachmentsByKey[destinationKey] = values
       }
     } catch {
-      MacAppAnalytics.reportError("pending_attachment_store_failed", component: "attachments")
+      MacAppAnalytics.reportError(
+        operation: "pend_attach_transfer",
+        component: "attachments",
+        error: error
+      )
       chats.errorMessage = "The chat started, but pending attachments could not be transferred: \(error.localizedDescription)"
     }
   }
@@ -556,7 +576,11 @@ struct MacShellView: View {
       }
       pendingAttachmentsByKey.removeValue(forKey: key)
     } catch {
-      MacAppAnalytics.reportError("pending_attachment_store_failed", component: "attachments")
+      MacAppAnalytics.reportError(
+        operation: "pend_attach_sent",
+        component: "attachments",
+        error: error
+      )
       chats.errorMessage = "Attachments were sent, but pending-state cleanup failed: \(error.localizedDescription)"
     }
   }
@@ -572,7 +596,11 @@ struct MacShellView: View {
       }
       pendingAttachmentsByKey.removeValue(forKey: key)
     } catch {
-      MacAppAnalytics.reportError("pending_attachment_store_failed", component: "attachments")
+      MacAppAnalytics.reportError(
+        operation: "pend_attach_delete",
+        component: "attachments",
+        error: error
+      )
       chats.errorMessage = "Conversation was deleted, but pending attachment cleanup failed: \(error.localizedDescription)"
     }
   }
@@ -1983,7 +2011,11 @@ final class MacChatNavigation {
     } catch {
       guard !Task.isCancelled, revision == selectionRevision else { return }
       isPreparing = false
-      MacAppAnalytics.reportError("conversation_prepare_failed", component: "chat_storage")
+      MacAppAnalytics.reportError(
+        operation: "conv_prepare",
+        component: "chat_storage",
+        error: error
+      )
       errorMessage = error.localizedDescription
       requestedID = displayedID
     }

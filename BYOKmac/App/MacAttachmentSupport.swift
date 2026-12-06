@@ -997,7 +997,11 @@ struct MacAttachmentPreviewSheet: View {
       tempDirectory = created.directory
       quickLookURL = created.fileURL
     case .failure(let error):
-      MacAppAnalytics.reportError("attachment_preview_failed", component: "attachments")
+      MacAppAnalytics.reportError(
+        operation: "attach_preview",
+        component: "attachments",
+        error: error
+      )
       errorMessage = error.localizedDescription
     }
   }

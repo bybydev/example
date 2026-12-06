@@ -198,3 +198,30 @@ private func makeIOSAnalyticsTestContext() async throws -> IOSAnalyticsTestConte
   try await services.loadStoredState()
   return IOSAnalyticsTestContext(parent: parent, suiteName: suiteName, services: services)
 }
+
+@Test func iOSAnalyticsErrorHelpersEmitValidTokens() {
+  #expect(
+    BYOKAppAnalytics.providerComponent(prefix: "chat", providerKind: .anthropic) == "chat_anthropic"
+  )
+  #expect(
+    BYOKAppAnalytics.providerComponent(prefix: "provider", providerID: BuiltInProviders.geminiID)
+      == "provider_gemini"
+  )
+  #expect(BYOKAppAnalytics.providerComponent(prefix: "chat", providerID: nil) == "chat_custom")
+
+  let stages: [AppBootstrapStage] = [
+    .preparingStorage,
+    .loadingProviders,
+    .loadingProjects,
+    .loadingTools,
+    .loadingChats,
+    .reconciling,
+    .preparingChat,
+  ]
+  for stage in stages {
+    let op = stage.analyticsOperation
+    #expect(!op.isEmpty)
+    #expect(op.count <= BYOKAnalyticsErrorClassifier.maximumSlugLength)
+    #expect(op.first?.isLowercase == true)
+  }
+}

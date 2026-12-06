@@ -2743,7 +2743,11 @@ private struct MacComposerView: View {
       case .success(let urls):
         importURLs(urls)
       case .failure(let error):
-        MacAppAnalytics.reportError("attachment_picker_failed", component: "attachments")
+        MacAppAnalytics.reportError(
+          operation: "attach_file_picker",
+          component: "attachments",
+          error: error
+        )
         chats.errorMessage = error.localizedDescription
       }
     }
@@ -3227,7 +3231,11 @@ private struct MacComposerView: View {
       do {
         return try await MacAttachmentImporter.importURLs(urls)
       } catch {
-        MacAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+        MacAppAnalytics.reportError(
+          operation: "attach_url_import",
+          component: "attachments",
+          error: error
+        )
         chats.errorMessage = error.localizedDescription
         return nil
       }
@@ -3244,7 +3252,11 @@ private struct MacComposerView: View {
       do {
         return try await MacAttachmentImporter.importDroppedImages(images)
       } catch {
-        MacAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+        MacAppAnalytics.reportError(
+          operation: "attach_drop_img",
+          component: "attachments",
+          error: error
+        )
         chats.errorMessage = error.localizedDescription
         return nil
       }
@@ -3261,7 +3273,11 @@ private struct MacComposerView: View {
       do {
         return try await MacAttachmentImporter.importPasteboard()
       } catch {
-        MacAppAnalytics.reportError("attachment_import_failed", component: "attachments")
+        MacAppAnalytics.reportError(
+          operation: "attach_pasteboard",
+          component: "attachments",
+          error: error
+        )
         chats.errorMessage = error.localizedDescription
         return nil
       }
@@ -3828,7 +3844,11 @@ private struct MacUserMessageActions: View {
         try content.write(to: url, atomically: true, encoding: .utf8)
         toastCenter?.success("Exported \"\(url.lastPathComponent)\"")
       } catch {
-        MacAppAnalytics.reportError("message_export_failed", component: "chat")
+        MacAppAnalytics.reportError(
+          operation: "msg_export",
+          component: "chat",
+          error: error
+        )
         chats.errorMessage = error.localizedDescription
       }
     }
@@ -4176,7 +4196,11 @@ private struct MacAssistantMessageActions: View {
         try content.write(to: url, atomically: true, encoding: .utf8)
         toastCenter?.success("Exported \"\(url.lastPathComponent)\"")
       } catch {
-        MacAppAnalytics.reportError("message_export_failed", component: "chat")
+        MacAppAnalytics.reportError(
+          operation: "msg_export",
+          component: "chat",
+          error: error
+        )
         chats.errorMessage = error.localizedDescription
       }
     }

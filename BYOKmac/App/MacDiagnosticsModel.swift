@@ -46,7 +46,11 @@ final class MacDiagnosticsModel {
     do {
       return try TelemetryDiagnostics.exportJSON(events: events)
     } catch {
-      MacAppAnalytics.reportError("diagnostics_export_failed", component: "diagnostics")
+      MacAppAnalytics.reportError(
+        operation: "diag_export",
+        component: "diagnostics",
+        error: error
+      )
       errorMessage = error.localizedDescription
       return nil
     }

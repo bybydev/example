@@ -152,3 +152,41 @@ import Testing
   #expect(fatalStartup.code == "startup_chats_decode_corrupted")
   #expect(fatalStartup.severity == .fatal)
 }
+
+@Test func productAnalyticsReportEnforcesTokenLimitsAndSuppressesUserValidationNoise() {
+  #expect(
+    BYOKAnalyticsErrorClassifier.productAnalyticsReport(
+      operation: "chat",
+      component: "chat_openai",
+      error: CancellationError()
+    ) == nil
+  )
+  #expect(
+    BYOKAnalyticsErrorClassifier.productAnalyticsReport(
+      operation: "project_file_import",
+      component: "projects",
+      error: ProjectWorkspaceError.tooManyFiles
+    ) == nil
+  )
+  #expect(
+    BYOKAnalyticsErrorClassifier.productAnalyticsReport(
+      operation: "attach_file",
+      component: "attachments",
+      error: ProviderError.invalidRequest("A message can include at most 8 attachments.")
+    ) == nil
+  )
+
+  let longReport = BYOKAnalyticsErrorClassifier.productAnalyticsReport(
+    operation: "very_long_operation_name_for_analytics_testing",
+    component: "123_invalid_leading_digit",
+    error: DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "bad"))
+  )
+  #expect(longReport != nil)
+  if let longReport {
+    #expect(longReport.code.count <= 48)
+    #expect(longReport.code.hasSuffix("decode_corrupted"))
+    #expect(longReport.code.first?.isLowercase == true)
+    #expect(longReport.component.count <= 48)
+    #expect(longReport.component.first?.isLowercase == true)
+  }
+}

@@ -85,10 +85,62 @@ enum MacAppAnalytics {
     severity: AppAnalyticsErrorSeverity = .error
   ) {
     guard isEnabled else { return }
+    let cleanCode = BYOKAnalyticsErrorClassifier.sanitizeSlug(code)
+    let cleanComponent = BYOKAnalyticsErrorClassifier.sanitizeSlug(component)
     Task {
       guard isEnabled else { return }
-      try? await client.trackError(code, component: component, severity: severity)
+      try? await client.trackError(cleanCode, component: cleanComponent, severity: severity)
     }
+  }
+
+  static func reportError(
+    operation: String,
+    component: String,
+    error: Error,
+    severity: AppAnalyticsErrorSeverity? = nil
+  ) {
+    guard isEnabled else { return }
+    guard let report = BYOKAnalyticsErrorClassifier.productAnalyticsReport(
+      operation: operation,
+      component: component,
+      error: error,
+      severityOverride: severity == .fatal ? .fatal : nil
+    ) else { return }
+    let resolvedSeverity: AppAnalyticsErrorSeverity =
+      severity ?? (report.severity == .fatal ? .fatal : .error)
+    reportError(report.code, component: report.component, severity: resolvedSeverity)
+  }
+
+  static func reportError(
+    operation: String,
+    component: String,
+    persistedChatErrorCode: String?,
+    severity: AppAnalyticsErrorSeverity? = nil
+  ) {
+    guard isEnabled else { return }
+    guard let report = BYOKAnalyticsErrorClassifier.productAnalyticsReport(
+      operation: operation,
+      component: component,
+      persistedChatErrorCode: persistedChatErrorCode,
+      severityOverride: severity == .fatal ? .fatal : nil
+    ) else { return }
+    let resolvedSeverity: AppAnalyticsErrorSeverity =
+      severity ?? (report.severity == .fatal ? .fatal : .error)
+    reportError(report.code, component: report.component, severity: resolvedSeverity)
+  }
+
+  nonisolated static func providerComponent(
+    prefix: String,
+    providerKind: ProviderKind
+  ) -> String {
+    BYOKAnalyticsErrorClassifier.providerComponent(prefix: prefix, providerKind: providerKind)
+  }
+
+  nonisolated static func providerComponent(
+    prefix: String,
+    providerID: ProviderID?
+  ) -> String {
+    BYOKAnalyticsErrorClassifier.providerComponent(prefix: prefix, providerID: providerID)
   }
 
   static func track(_ event: Event, detail: String?) {

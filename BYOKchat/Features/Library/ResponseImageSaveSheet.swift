@@ -221,10 +221,15 @@ struct ResponseImageSaveSheet: View {
 
     let wanted = selected
     var failures: [String] = []
+    var reportedAnalyticsFailure = false
     for (index, candidate) in candidates.enumerated()
     where wanted.contains(candidate.id) {
       savingID = candidate.id
       guard let data = await fetchData(for: candidate.source) else {
+        if !reportedAnalyticsFailure {
+          reportedAnalyticsFailure = true
+          BYOKAppAnalytics.reportError("lib_resp_img_fetch_failed", component: "library")
+        }
         failures.append("Couldn't fetch \(candidate.label).")
         continue
       }
@@ -239,6 +244,14 @@ struct ResponseImageSaveSheet: View {
         data: data,
         source: .chat(conversationID: conversationID, messageID: messageID),
         onError: { error in
+          if !reportedAnalyticsFailure {
+            reportedAnalyticsFailure = true
+            BYOKAppAnalytics.reportError(
+              operation: "lib_resp_img_save",
+              component: "library",
+              error: error
+            )
+          }
           failures.append("\(candidate.label): \(error.localizedDescription)")
         }
       )
@@ -255,7 +268,6 @@ struct ResponseImageSaveSheet: View {
     }
 
     if !failures.isEmpty {
-      BYOKAppAnalytics.reportError("library_share_failed", component: "library")
       errorMessage = failures.joined(separator: "\n")
     } else {
       dismiss()

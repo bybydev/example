@@ -56,7 +56,7 @@ final class ProviderManagementModel {
   }
 
   func load() async {
-    await perform() {
+    await perform(operation: "provider_load") {
       if let modelCatalog {
         await modelCatalog.load()
         try await registry.refreshBuiltIns()
@@ -68,7 +68,7 @@ final class ProviderManagementModel {
   }
 
   func reloadFromStorage() async {
-    await perform() {
+    await perform(operation: "provider_reload") {
       if let modelCatalog {
         await modelCatalog.load()
         try await registry.refreshBuiltIns()
@@ -216,7 +216,11 @@ final class ProviderManagementModel {
       BYOKAppAnalytics.track(.connectionCreated, dimension: .init(providerKind: kind))
       return account.id
     } catch {
-      BYOKAppAnalytics.reportError("provider_save_failed", component: "provider")
+      BYOKAppAnalytics.reportError(
+        operation: "provider_save",
+        component: BYOKAppAnalytics.providerComponent(prefix: "provider", providerKind: kind),
+        error: error
+      )
       if let createdAccountID {
         _ = try? await accountManager.deleteAccount(createdAccountID)
         try? await reloadSnapshot()
@@ -261,7 +265,10 @@ final class ProviderManagementModel {
     headers: [String: String],
     metadata: [String: String]
   ) async -> Bool {
-    await performResult() {
+    await performResult(
+      operation: "provider_update",
+      component: BYOKAppAnalytics.providerComponent(prefix: "provider", providerKind: account.kind)
+    ) {
       var updated = account
       updated.baseURLOverride = try optionalURL(baseURL)
       updated.additionalHeaders = headers
@@ -272,7 +279,6 @@ final class ProviderManagementModel {
       }
       try await reloadSnapshot()
     }
-  }
 
   /// Scoped account update: fetches the current account from the workspace by
   /// ID and applies only the fields the caller passed. Callers never hand over
@@ -298,7 +304,13 @@ final class ProviderManagementModel {
     manualModelIDs: [String] = [],
     removedManualModelIDs: Set<ModelID> = []
   ) async -> Bool {
-    await performResult() {
+    var didReportCredentialError = false
+    let component = providerComponent(for: accountID)
+    return await performResult(
+      operation: "provider_update",
+      component: component,
+      shouldReport: { !didReportCredentialError }
+    ) {
       var updated = try await workspace.account(id: accountID)
       if let label {
         let trimmed = label.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -339,14 +351,24 @@ final class ProviderManagementModel {
         do {
           try await accountManager.setCredential(nil, accountID: accountID)
         } catch {
-          BYOKAppAnalytics.reportError("provider_credential_save_failed", component: "provider")
+          didReportCredentialError = true
+          BYOKAppAnalytics.reportError(
+            operation: "provider_cred_clear",
+            component: BYOKAppAnalytics.providerComponent(prefix: "provider", providerKind: updated.kind),
+            error: error
+          )
           throw error
         }
       } else if let newCredential, !newCredential.isEmpty {
         do {
           try await accountManager.setCredential(newCredential, accountID: accountID)
         } catch {
-          BYOKAppAnalytics.reportError("provider_credential_save_failed", component: "provider")
+          didReportCredentialError = true
+          BYOKAppAnalytics.reportError(
+            operation: "provider_cred_save",
+            component: BYOKAppAnalytics.providerComponent(prefix: "provider", providerKind: updated.kind),
+            error: error
+          )
           throw error
         }
       }
@@ -395,7 +417,7 @@ final class ProviderManagementModel {
   }
 
   func setDefaultAccount(_ id: ProviderAccountID) async -> Bool {
-    await performResult() {
+    await performResult(operation: "provider_default", component: providerComponent(for: id)) {
       let account = try await workspace.account(id: id)
       guard account.isEnabled else {
         throw ProviderError.invalidRequest("Enable this connection before making it the default.")
@@ -411,7 +433,7 @@ final class ProviderManagementModel {
   }
 
   func setAccountEnabled(_ enabled: Bool, accountID: ProviderAccountID) async -> Bool {
-    await performResult() {
+    await performResult(operation: "provider_toggle", component: providerComponent(for: accountID)) {
       var account = try await workspace.account(id: accountID)
       account.isEnabled = enabled
       try await accountManager.updateAccount(account)
@@ -420,7 +442,7 @@ final class ProviderManagementModel {
   }
 
   func deleteAccount(_ id: ProviderAccountID) async {
-    await perform() {
+    await perform(operation: "provider_delete", component: providerComponent(for: id)) {
       let cleanupFailures = try await accountManager.deleteAccount(id)
       try await reloadSnapshot()
       guard cleanupFailures.isEmpty else {
@@ -430,7 +452,7 @@ final class ProviderManagementModel {
   }
 
   func setDefaultModel(_ modelID: ModelID, accountID: ProviderAccountID) async {
-    await perform() {
+    await perform(operation: "provider_default_model", component: providerComponent(for: accountID)) {
       var account = try await workspace.account(id: accountID)
       account.defaultModelID = modelID
       try await accountManager.updateAccount(account)
@@ -440,7 +462,10 @@ final class ProviderManagementModel {
 
   func testConnectionResult(accountID: ProviderAccountID, modelID: ModelID?) async -> Bool {
     let kind = accounts.first(where: { $0.id == accountID })?.kind ?? .openAICompatible
-    let succeeded = await performResult() {
+    let succeeded = await performResult(
+      operation: "provider_test",
+      component: BYOKAppAnalytics.providerComponent(prefix: "provider", providerKind: kind)
+    ) {
       try await runtime.testConnection(accountID: accountID, modelID: modelID)
     }
     if !succeeded {
@@ -555,14 +580,18 @@ final class ProviderManagementModel {
       catalogRefreshFailures[accountID] = nil
       return .refreshed
     } catch {
-      BYOKAppAnalytics.reportError("provider_refresh_failed", component: "provider")
+      BYOKAppAnalytics.reportError(
+        operation: "provider_refresh",
+        component: providerComponent(for: accountID),
+        error: error
+      )
       catalogRefreshFailures[accountID] = now
       throw error
     }
   }
 
   func refreshModelsResult(accountID: ProviderAccountID) async -> Bool {
-    await performResult() {
+    await performResult(operation: "provider_refresh", component: providerComponent(for: accountID)) {
       _ = try await runtime.refreshModels(accountID: accountID)
       try await reloadSnapshot()
     }
@@ -600,7 +629,7 @@ final class ProviderManagementModel {
   }
 
   func addManualModel(_ modelID: String, accountID: ProviderAccountID) async -> Bool {
-    await performResult() {
+    await performResult(operation: "provider_add_model", component: providerComponent(for: accountID)) {
       let account = try await workspace.account(id: accountID)
       let trimmed = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
       guard !trimmed.isEmpty else { throw ProviderError.invalidModel }
@@ -614,14 +643,14 @@ final class ProviderManagementModel {
   }
 
   func setFavorite(_ favorite: Bool, modelID: ModelID, accountID: ProviderAccountID) async {
-    await perform() {
+    await perform(operation: "provider_model_pref", component: providerComponent(for: accountID)) {
       try await workspace.setFavorite(favorite, modelID: modelID, accountID: accountID)
       try await reloadSnapshot()
     }
   }
 
   func setHidden(_ hidden: Bool, modelID: ModelID, accountID: ProviderAccountID) async {
-    await perform() {
+    await perform(operation: "provider_model_pref", component: providerComponent(for: accountID)) {
       try await workspace.setHidden(hidden, modelID: modelID, accountID: accountID)
       try await reloadSnapshot()
     }
@@ -738,27 +767,45 @@ final class ProviderManagementModel {
     return url
   }
 
-  private func perform(operation: () async throws -> Void) async {
+  private func providerComponent(for accountID: ProviderAccountID) -> String {
+    guard let kind = accounts.first(where: { $0.id == accountID })?.kind else {
+      return "provider"
+    }
+    return BYOKAppAnalytics.providerComponent(prefix: "provider", providerKind: kind)
+  }
+
+  private func perform(
+    operation: String = "provider_op",
+    component: String = "provider",
+    body: () async throws -> Void
+  ) async {
     isBusy = true
     errorMessage = nil
     defer { isBusy = false }
     do {
-      try await operation()
+      try await body()
     } catch {
-      BYOKAppAnalytics.reportError("provider_operation_failed", component: "provider")
+      BYOKAppAnalytics.reportError(operation: operation, component: component, error: error)
       errorMessage = error.localizedDescription
     }
   }
 
-  private func performResult(operation: () async throws -> Void) async -> Bool {
+  private func performResult(
+    operation: String = "provider_op",
+    component: String = "provider",
+    shouldReport: () -> Bool = { true },
+    body: () async throws -> Void
+  ) async -> Bool {
     isBusy = true
     errorMessage = nil
     defer { isBusy = false }
     do {
-      try await operation()
+      try await body()
       return true
     } catch {
-      BYOKAppAnalytics.reportError("provider_operation_failed", component: "provider")
+      if shouldReport() {
+        BYOKAppAnalytics.reportError(operation: operation, component: component, error: error)
+      }
       errorMessage = error.localizedDescription
       return false
     }
