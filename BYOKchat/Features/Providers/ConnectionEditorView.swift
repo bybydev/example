@@ -44,16 +44,18 @@ struct ConnectionEditorView: View {
   @State private var appTitle = ""
   @State private var httpReferer = ""
   @State private var selectedModelID: ModelID?
-  @State private var manualModelID = ""
   @State private var discoveredModels: [ProviderModel]? = nil
   @State private var manualModels: [ProviderModel] = []
   /// Staged until the editor's Done; Cancel leaves persisted models intact.
   @State private var removedManualModelIDs: Set<ModelID> = []
   @State private var discoveryTask: Task<Void, Never>?
   @State private var discoveryID: UUID?
-  @State private var isDiscoveryRunning = false
-  @State private var discoveryWarning: String?
+  @State private var discoveryState: ModelDiscoveryState = .idle
+  @State private var connectionTestTask: Task<Void, Never>?
+  @State private var connectionTestID: UUID?
   @State private var connectionTestState: ConnectionTestState = .idle
+  @State private var isAdvancedExpanded: Bool
+  @State private var showModelPicker = false
   @State private var showDelete = false
   @State private var showDiscardChangesAlert = false
   @State private var isSaving = false
@@ -105,12 +107,25 @@ struct ConnectionEditorView: View {
         _customChatPath = State(initialValue: definition.chatCompletionsPath)
         _customModelsPath = State(initialValue: definition.modelsPath ?? "")
       }
+      let hasCloudEndpointOverride =
+        !existing.kind.isLocalServer
+        && existing.kind != .openAICompatible
+        && existing.baseURLOverride != nil
+      let hasOpenRouterMetadata =
+        !(existing.metadata["appTitle"] ?? "").isEmpty
+        || !(existing.metadata["httpReferer"] ?? "").isEmpty
+      _isAdvancedExpanded = State(
+        initialValue: hasCloudEndpointOverride
+          || hasOpenRouterMetadata
+          || !existing.additionalHeaders.isEmpty
+      )
     } else {
       let initial = initialKind ?? .anthropic
       // Built-in cloud providers inherit `kind.defaultEndpoint` when left empty
       // so we don't persist a redundant `baseURLOverride`.
       _baseURL = State(initialValue: "")
       _selectedModelID = State(initialValue: initial.seedModels.first?.id)
+      _isAdvancedExpanded = State(initialValue: false)
     }
   }
 
@@ -237,7 +252,6 @@ struct ConnectionEditorView: View {
     } else if trimmedLabel.isEmpty {
       return false
     }
-    if !manualModelID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return true }
     let records = modelRecords
     if let existing {
       if records.isEmpty { return true }
@@ -250,44 +264,50 @@ struct ConnectionEditorView: View {
     return records.contains { $0.model.id == selectedModelID }
   }
 
+  private var hasCloudEndpointError: Bool {
+    !showsServerSection
+      && !baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      && resolvedDraftEndpoint == nil
+  }
+
+  private var hasAdvancedError: Bool {
+    hasCloudEndpointError || hasInvalidAdditionalHeaders
+  }
+
+  private var advancedSummary: String {
+    if hasAdvancedError { return "Needs attention" }
+    var parts: [String] = []
+    if !showsServerSection, !baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      parts.append("Custom endpoint")
+    }
+    if kind.extraCredentialFields.contains(.appTitle),
+      !appTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        || !httpReferer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    {
+      parts.append("Attribution")
+    }
+    if !additionalHeaders.isEmpty {
+      parts.append(
+        "\(additionalHeaders.count) \(additionalHeaders.count == 1 ? "header" : "headers")"
+      )
+    }
+    if parts.isEmpty { return "Default" }
+    if parts.count == 1 { return parts[0] }
+    return "\(parts.count) configured"
+  }
+
   var body: some View {
     Form {
       if isCreate {
-        createProviderSection
-        nameSection
-        if isLocalServer {
-          localServerSection
-        } else if isCustom {
-          customWireSection
-        }
-        credentialSection
+        createIdentitySection
+        connectionSection
         modelSection
-        if !showsServerSection {
-          endpointSection
-        }
-        if kind.extraCredentialFields.contains(.appTitle) {
-          openRouterMetadataSection
-        }
-        additionalHeadersSection
+        advancedSection
       } else {
-        lockedProviderHeader
-        nameSection
-        if isLocalServer {
-          localServerSection
-        } else if isCustom {
-          customWireSection
-        }
-        credentialSection
+        editIdentitySection
+        connectionSection
         modelSection
-        if !showsServerSection {
-          endpointSection
-        }
-        if kind.extraCredentialFields.contains(.appTitle) {
-          openRouterMetadataSection
-        }
-        additionalHeadersSection
-        infoSection
-        enabledSection
+        advancedSection
         deleteSection
       }
     }
@@ -313,8 +333,11 @@ struct ConnectionEditorView: View {
       }
       ToolbarItem(placement: .confirmationAction) {
         Button("Save") { save() }
-          .disabled(isSaving || !canSave)
+          .disabled(isSaving || !canSave || (!isCreate && !hasDirtyChanges))
       }
+    }
+    .navigationDestination(isPresented: $showModelPicker) {
+      modelPickerDestination(autoFocusManualInput: focus == .model)
     }
     .alert("Unsaved Changes", isPresented: $showDiscardChangesAlert) {
       Button("Discard Changes", role: .destructive) {
@@ -374,41 +397,81 @@ struct ConnectionEditorView: View {
       if isCreate, !didEditName {
         applySuggestedLabel()
       }
-      if let focus {
-        focusedField = focus
+      switch focus {
+      case .apiKey:
+        focusedField = .apiKey
+      case .model:
+        showModelPicker = true
+      case nil:
+        break
       }
     }
     .onChange(of: discoveryInput) { _, _ in invalidateDiscovery() }
+    .onChange(of: selectedModelID) { _, _ in invalidateConnectionTest() }
+    .onChange(of: hasAdvancedError) { _, hasError in
+      if hasError && !isAdvancedExpanded {
+        withAnimation(.snappy(duration: 0.22)) {
+          isAdvancedExpanded = true
+        }
+      }
+    }
+    .onChange(of: additionalHeaders.count) { oldCount, newCount in
+      if newCount > oldCount && !isAdvancedExpanded {
+        withAnimation(.snappy(duration: 0.22)) {
+          isAdvancedExpanded = true
+        }
+      }
+    }
     .onChange(of: selectedKind) { _, newValue in
       guard isCreate else { return }
       handleSelectedKindChange(to: newValue)
     }
-    .onDisappear { cancelDiscovery() }
+    .onDisappear { cancelPreviewTasks() }
     .disabled(isSaving)
   }
 
   // MARK: - Sections
 
-  private var lockedProviderHeader: some View {
+  private var editIdentitySection: some View {
     Section {
       HStack(spacing: 12) {
         ConnectionProviderMark(
           definition: isCustom ? draftDefinition : currentAccount?.definition,
           size: 38
         )
-        VStack(alignment: .leading, spacing: 2) {
-          Text(isCustom ? "Custom (OpenAI-Compatible)" : kind.displayName)
-            .font(.system(size: 15, weight: .medium))
-          Text("Provider is fixed for this connection")
-            .font(.caption)
-            .foregroundStyle(theme.secondaryForegroundColor)
+        VStack(alignment: .leading, spacing: 3) {
+          TextField(isCustom ? "Server name" : suggestedName, text: $label)
+            .font(.body.weight(.semibold))
+            .textInputAutocapitalization(.words)
+            .autocorrectionDisabled()
+            .onChange(of: label) { _, newValue in
+              handleLabelChange(newValue)
+            }
+          HStack(spacing: 6) {
+            Text(isCustom ? "Custom (OpenAI-Compatible)" : kind.displayName)
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .lineLimit(1)
+            if let id = existing?.id, model.accounts.count > 1, model.isDefaultAccount(id) {
+              Text("Default")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(theme.accentColor)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 1)
+                .background(theme.accentColor.opacity(0.14), in: Capsule())
+            }
+          }
         }
       }
+      .padding(.vertical, 2)
+
+      Toggle("Enabled", isOn: $isEnabled)
+        .onChange(of: isEnabled) { _, _ in isDirty = true }
     }
     .listRowBackground(theme.surfaceColor)
   }
 
-  private var createProviderSection: some View {
+  private var createIdentitySection: some View {
     Section {
       NavigationLink {
         ConnectionProviderPickerView(selection: $selectedKind)
@@ -432,10 +495,33 @@ struct ConnectionEditorView: View {
       }
       .accessibilityLabel("Provider")
       .accessibilityValue(selectedKind.pickerTitle)
+
+      LabeledContent("Name") {
+        TextField(isCustom ? "Server name" : suggestedName, text: $label)
+          .multilineTextAlignment(.trailing)
+          .textInputAutocapitalization(.words)
+          .autocorrectionDisabled()
+          .onChange(of: label) { _, newValue in
+            handleLabelChange(newValue)
+          }
+      }
     } header: {
       Text("Provider")
     }
     .listRowBackground(theme.surfaceColor)
+  }
+
+  private func handleLabelChange(_ newValue: String) {
+    if isApplyingSuggestedLabel {
+      isApplyingSuggestedLabel = false
+      return
+    }
+    isDirty = true
+    if newValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      didEditName = false
+    } else {
+      didEditName = (newValue != suggestedName)
+    }
   }
 
   private func handleSelectedKindChange(to newValue: ProviderKind) {
@@ -452,7 +538,6 @@ struct ConnectionEditorView: View {
     customHeaderName = "X-API-Key"
     customChatPath = "/chat/completions"
     customModelsPath = "/models"
-    manualModelID = ""
     manualModels = []
     removedManualModelIDs = []
     selectedModelID = newValue.seedModels.first?.id
@@ -476,25 +561,111 @@ struct ConnectionEditorView: View {
     }
   }
 
-  private var localServerSection: some View {
+  private var connectionSectionFooter: String? {
+    if isLocalServer { return localServerHint }
+    if isCustom {
+      return "HTTPS is required for internet hosts; HTTP is allowed for local and LAN addresses."
+    }
+    if isCreate && showsCredentialField {
+      return "API keys are stored securely in Keychain."
+    }
+    return nil
+  }
+
+  private var connectionSection: some View {
     Section {
+      if isLocalServer {
+        localServerRows
+      } else if isCustom {
+        customWireRows
+      }
+
+      credentialRows
+      testConnectionButton
+      connectionTestStatusRow
+    } header: {
+      Text("Connection")
+    } footer: {
+      if let footer = connectionSectionFooter {
+        Text(footer)
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+    }
+    .listRowBackground(theme.surfaceColor)
+  }
+
+  @ViewBuilder
+  private var localServerRows: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Server URL")
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(theme.secondaryForegroundColor)
       TextField(localServerPlaceholder, text: $baseURL)
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         .keyboardType(.URL)
         .onChange(of: baseURL) { _, _ in isDirty = true }
-      if showsPhysicalDeviceLoopbackWarning {
-        loopbackWarningLabel
-      }
-      testConnectionButton
-      connectionTestStatusRow
-    } header: {
-      Text("Server")
-    } footer: {
-      Text(localServerHint)
-        .foregroundStyle(theme.secondaryForegroundColor)
     }
-    .listRowBackground(theme.surfaceColor)
+    .padding(.vertical, 2)
+    if showsPhysicalDeviceLoopbackWarning {
+      loopbackWarningLabel
+    }
+  }
+
+  @ViewBuilder
+  private var customWireRows: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Server URL")
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(theme.secondaryForegroundColor)
+      TextField("https://example.com/v1", text: $baseURL)
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .keyboardType(.URL)
+        .onChange(of: baseURL) { _, _ in isDirty = true }
+    }
+    .padding(.vertical, 2)
+    if showsPhysicalDeviceLoopbackWarning {
+      loopbackWarningLabel
+    }
+    Picker("Authentication", selection: $customAuth) {
+      ForEach(AuthenticationChoice.allCases) { choice in
+        Text(choice.title).tag(choice)
+      }
+    }
+    .onChange(of: customAuth) { _, newValue in
+      isDirty = true
+      if newValue == .none {
+        credential = ""
+        isDraftCredentialVisible = false
+        replaceCredential = false
+      }
+    }
+    if customAuth == .header {
+      LabeledContent("Header") {
+        TextField("X-API-Key", text: $customHeaderName)
+          .multilineTextAlignment(.trailing)
+          .textInputAutocapitalization(.never)
+          .autocorrectionDisabled()
+          .onChange(of: customHeaderName) { _, _ in isDirty = true }
+      }
+    }
+    LabeledContent("Chat Path") {
+      TextField("/chat/completions", text: $customChatPath)
+        .font(.callout.monospaced())
+        .multilineTextAlignment(.trailing)
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .onChange(of: customChatPath) { _, _ in isDirty = true }
+    }
+    LabeledContent("Models Path") {
+      TextField("Optional", text: $customModelsPath)
+        .font(.callout.monospaced())
+        .multilineTextAlignment(.trailing)
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .onChange(of: customModelsPath) { _, _ in isDirty = true }
+    }
   }
 
   private var loopbackWarningLabel: some View {
@@ -508,21 +679,17 @@ struct ConnectionEditorView: View {
 
   private var testConnectionButton: some View {
     Button {
-      fetchModels(recordConnectionTest: true)
+      runPreSaveConnectionTest()
     } label: {
       HStack {
         Label("Test Connection", systemImage: "network")
         Spacer()
-        if isDiscoveryRunning {
+        if connectionTestState == .testing {
           ProgressView().controlSize(.small)
         }
       }
     }
-    .disabled(
-      isDiscoveryRunning
-        || resolvedDraftEndpoint == nil
-        || (requiresCredential && !keyAvailableForDiscovery)
-    )
+    .disabled(!canTestConnection)
   }
 
   @ViewBuilder
@@ -534,168 +701,110 @@ struct ConnectionEditorView: View {
       Text("Testing connection…")
         .font(.caption)
         .foregroundStyle(theme.secondaryForegroundColor)
-    case .connected(let count):
-      let summary =
-        count == 0
-        ? "Connected — no models loaded yet"
-        : "Connected — \(count) \(count == 1 ? "model" : "models") found"
-      Label(summary, systemImage: "checkmark.circle.fill")
+    case .connectedVerified(let verifiedModelID):
+      Label("Connected — verified with \(verifiedModelID)", systemImage: "checkmark.circle.fill")
         .font(.caption)
         .foregroundStyle(.green)
+        .fixedSize(horizontal: false, vertical: true)
     case .failed(let message):
       Label(message, systemImage: "exclamationmark.triangle.fill")
         .font(.caption)
         .foregroundStyle(.orange)
+        .fixedSize(horizontal: false, vertical: true)
     }
   }
 
-  private var customWireSection: some View {
-    Section {
-      TextField("https://example.com/v1", text: $baseURL)
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .keyboardType(.URL)
-        .onChange(of: baseURL) { _, _ in isDirty = true }
-      if showsPhysicalDeviceLoopbackWarning {
-        loopbackWarningLabel
+  @ViewBuilder
+  private var credentialRows: some View {
+    if isCreate {
+      if showsCredentialField {
+        credentialField
+      } else {
+        Label("No API key required", systemImage: "checkmark.shield")
+          .foregroundStyle(theme.secondaryForegroundColor)
       }
-      Picker("Authentication", selection: $customAuth) {
-        ForEach(AuthenticationChoice.allCases) { choice in
-          Text(choice.title).tag(choice)
-        }
-      }
-      .onChange(of: customAuth) { _, newValue in
-        isDirty = true
-        if newValue == .none {
-          credential = ""
-          isDraftCredentialVisible = false
-          replaceCredential = false
-        }
-      }
-      if customAuth == .header {
-        TextField("Header name", text: $customHeaderName)
-          .textInputAutocapitalization(.never)
-          .autocorrectionDisabled()
-          .onChange(of: customHeaderName) { _, _ in isDirty = true }
-      }
-      TextField("Chat path", text: $customChatPath)
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .onChange(of: customChatPath) { _, _ in isDirty = true }
-      TextField("Models path (optional)", text: $customModelsPath)
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .onChange(of: customModelsPath) { _, _ in isDirty = true }
-      if draftDefinition.modelsPath != nil {
-        testConnectionButton
-        connectionTestStatusRow
-      }
-    } header: {
-      Text("OpenAI-Compatible Server")
-    } footer: {
-      Text("HTTPS is required for internet hosts; HTTP is allowed for local and LAN addresses.")
-        .foregroundStyle(theme.secondaryForegroundColor)
-    }
-    .listRowBackground(theme.surfaceColor)
-  }
-
-  private var credentialSection: some View {
-    Section {
-      if isCreate {
-        if showsCredentialField {
-          credentialField
-        } else {
-          Label("No API key required", systemImage: "checkmark.shield")
-        }
-      } else if showsCredentialField {
-        if hasStoredCredential && !replaceCredential && !clearCredential {
-          HStack(spacing: 12) {
-            Image(systemName: "checkmark.shield.fill")
-              .foregroundStyle(theme.secondaryForegroundColor)
-            VStack(alignment: .leading, spacing: 3) {
-              Text("API Key").font(.system(size: 15, weight: .medium))
-              Text(storedCredentialSubtitle)
-                .font(.caption)
-                .foregroundStyle(revealFailed ? .orange : theme.secondaryForegroundColor)
-                .lineLimit(1)
-            }
-            Spacer(minLength: 8)
-            Button {
-              toggleReveal()
-            } label: {
-              if isRevealingCredential {
-                ProgressView()
-                  .controlSize(.small)
-                  .frame(width: 36, height: 36)
-              } else {
-                Image(systemName: revealedCredential == nil ? "eye" : "eye.slash")
-                  .frame(width: 36, height: 36)
-              }
-            }
-            .buttonStyle(.plain)
-            .disabled(isRevealingCredential)
-            .accessibilityLabel(revealedCredential == nil ? "Reveal API key" : "Hide API key")
+    } else if showsCredentialField {
+      if hasStoredCredential && !replaceCredential && !clearCredential {
+        HStack(spacing: 12) {
+          Image(systemName: "checkmark.shield.fill")
+            .foregroundStyle(theme.secondaryForegroundColor)
+          VStack(alignment: .leading, spacing: 3) {
+            Text(requiresCredential ? "API Key" : "API Key (Optional)")
+              .font(.system(size: 15, weight: .medium))
+            Text(storedCredentialSubtitle)
+              .font(.caption)
+              .foregroundStyle(revealFailed ? .orange : theme.secondaryForegroundColor)
+              .lineLimit(1)
           }
+          Spacer(minLength: 8)
+          Button {
+            toggleReveal()
+          } label: {
+            if isRevealingCredential {
+              ProgressView()
+                .controlSize(.small)
+                .frame(width: 36, height: 36)
+            } else {
+              Image(systemName: revealedCredential == nil ? "eye" : "eye.slash")
+                .frame(width: 36, height: 36)
+            }
+          }
+          .buttonStyle(.plain)
+          .disabled(isRevealingCredential)
+          .accessibilityLabel(revealedCredential == nil ? "Reveal API key" : "Hide API key")
+        }
 
-          Button("Replace API Key") {
-            replaceCredential = true
-            clearCredential = false
+        Button("Replace API Key") {
+          replaceCredential = true
+          clearCredential = false
+          revealedCredential = nil
+          revealFailed = false
+          isDraftCredentialVisible = false
+          focusedField = .apiKey
+        }
+
+        if !requiresCredential {
+          Button("Remove API Key", role: .destructive) {
+            clearCredential = true
+            replaceCredential = false
+            credential = ""
             revealedCredential = nil
             revealFailed = false
             isDraftCredentialVisible = false
-            focusedField = .apiKey
-          }
-
-          if !requiresCredential {
-            Button("Remove API Key", role: .destructive) {
-              clearCredential = true
-              replaceCredential = false
-              credential = ""
-              revealedCredential = nil
-              revealFailed = false
-              isDraftCredentialVisible = false
-              isDirty = true
-            }
-          }
-        } else {
-          credentialField
-          if hasStoredCredential && clearCredential {
-            Text("Saved API key will be removed when you tap Save.")
-              .font(.caption)
-              .foregroundStyle(theme.secondaryForegroundColor)
-            Button("Keep Saved Key") {
-              clearCredential = false
-              credential = ""
-              isDraftCredentialVisible = false
-            }
-          } else if hasStoredCredential && replaceCredential {
-            Text("Leave blank to keep your saved key.")
-              .font(.caption)
-              .foregroundStyle(theme.secondaryForegroundColor)
-            Button("Keep Saved Key") {
-              replaceCredential = false
-              credential = ""
-              isDraftCredentialVisible = false
-            }
+            isDirty = true
           }
         }
       } else {
-        Label("This provider does not require an API key.", systemImage: "checkmark.shield")
-        if hasStoredCredential {
+        credentialField
+        if hasStoredCredential && clearCredential {
           Text("Saved API key will be removed when you tap Save.")
             .font(.caption)
             .foregroundStyle(theme.secondaryForegroundColor)
+          Button("Keep Saved Key") {
+            clearCredential = false
+            credential = ""
+            isDraftCredentialVisible = false
+          }
+        } else if hasStoredCredential && replaceCredential {
+          Text("Leave blank to keep your saved key.")
+            .font(.caption)
+            .foregroundStyle(theme.secondaryForegroundColor)
+          Button("Keep Saved Key") {
+            replaceCredential = false
+            credential = ""
+            isDraftCredentialVisible = false
+          }
         }
       }
-    } header: {
-      Text(showsCredentialField && !requiresCredential ? "API Key (Optional)" : "API Key")
-    } footer: {
-      if isCreate && showsCredentialField {
-        Text("Stored securely in Keychain.")
+    } else {
+      Label("No API key required", systemImage: "checkmark.shield")
+        .foregroundStyle(theme.secondaryForegroundColor)
+      if hasStoredCredential {
+        Text("Saved API key will be removed when you tap Save.")
+          .font(.caption)
           .foregroundStyle(theme.secondaryForegroundColor)
       }
     }
-    .listRowBackground(theme.surfaceColor)
   }
 
   private var storedCredentialSubtitle: String {
@@ -769,54 +878,103 @@ struct ConnectionEditorView: View {
 
   private var modelSection: some View {
     Section {
+      modelSelectionRow
+
       if draftDefinition.modelsPath != nil {
         Button {
-          fetchModels(recordConnectionTest: true)
+          fetchModels()
         } label: {
           HStack {
             Label("Fetch Models", systemImage: "arrow.clockwise")
             Spacer()
-            if isDiscoveryRunning { ProgressView().controlSize(.small) }
+            if discoveryState == .loading {
+              ProgressView().controlSize(.small)
+            }
             if let discoveredModels {
               Text("\(discoveredModels.count)").foregroundStyle(theme.secondaryForegroundColor)
             }
           }
         }
-        .disabled(
-          isDiscoveryRunning
-            || resolvedDraftEndpoint == nil
-            || (requiresCredential && !keyAvailableForDiscovery)
-        )
-        if !showsServerSection, case .connected = connectionTestState {
-          connectionTestStatusRow
-        }
+        .disabled(!canFetchModels)
       }
 
-      modelSelectionRow
-      TextField("Or enter a model ID", text: $manualModelID)
-        .focused($focusedField, equals: .model)
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .submitLabel(.done)
-        .onSubmit { selectManualModel() }
-        .onChange(of: manualModelID) { _, _ in isDirty = true }
-      if !manualModelID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-        Button("Use Model ID") { selectManualModel() }
-      }
-
-      if let warning = discoveryWarning {
-        Label(warning, systemImage: "exclamationmark.triangle")
-          .font(.footnote)
-          .foregroundStyle(.orange)
-      }
+      modelDiscoveryStatusRow
     } header: {
       Text("Models")
     }
     .listRowBackground(theme.surfaceColor)
   }
 
+  @ViewBuilder
+  private var modelDiscoveryStatusRow: some View {
+    switch discoveryState {
+    case .idle:
+      EmptyView()
+    case .loading:
+      Text("Fetching models…")
+        .font(.caption)
+        .foregroundStyle(theme.secondaryForegroundColor)
+    case .loaded(let count):
+      if count == 0 {
+        Label(
+          "No models returned. Tap Default Model to enter a model ID manually.",
+          systemImage: "exclamationmark.triangle"
+        )
+        .font(.caption)
+        .foregroundStyle(.orange)
+        .fixedSize(horizontal: false, vertical: true)
+      } else {
+        Label(
+          "Fetched \(count) \(count == 1 ? "model" : "models")",
+          systemImage: "checkmark.circle.fill"
+        )
+        .font(.caption)
+        .foregroundStyle(theme.accentColor)
+      }
+    case .failed(let message):
+      Label(message, systemImage: "exclamationmark.triangle.fill")
+        .font(.caption)
+        .foregroundStyle(.orange)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+  }
+
   private var keyAvailableForDiscovery: Bool {
-    !trimmedCredential.isEmpty || hasStoredCredential
+    !trimmedCredential.isEmpty || (hasStoredCredential && !clearCredential)
+  }
+
+  private var hasValidPreviewCredentialsAndEndpoint: Bool {
+    guard resolvedDraftEndpoint != nil, !hasInvalidAdditionalHeaders else { return false }
+    if isCustom {
+      guard !customChatPath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        return false
+      }
+      if customAuth == .header,
+        customHeaderName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      {
+        return false
+      }
+    }
+    if requiresCredential && !keyAvailableForDiscovery {
+      return false
+    }
+    return true
+  }
+
+  private var previewTargetModelID: ModelID? {
+    selectedModelID ?? modelRecords.first?.model.id
+  }
+
+  private var canFetchModels: Bool {
+    discoveryState != .loading
+      && hasValidPreviewCredentialsAndEndpoint
+      && draftDefinition.modelsPath != nil
+  }
+
+  private var canTestConnection: Bool {
+    connectionTestState != .testing
+      && hasValidPreviewCredentialsAndEndpoint
+      && previewTargetModelID != nil
   }
 
   private var modelSelection: Binding<ModelID?> {
@@ -824,45 +982,41 @@ struct ConnectionEditorView: View {
       get: { selectedModelID },
       set: {
         selectedModelID = $0
-        manualModelID = ""
         isDirty = true
       }
     )
   }
 
-  @ViewBuilder
+  private func modelPickerDestination(autoFocusManualInput: Bool = false) -> some View {
+    ConnectionModelPickerView(
+      records: modelRecords,
+      selection: modelSelection,
+      removedManualModelIDs: $removedManualModelIDs,
+      autoFocusManualInput: autoFocusManualInput || modelRecords.isEmpty,
+      onAddManual: addManualModel,
+      onRemoveManual: stageManualRemoval
+    )
+  }
+
   private var modelSelectionRow: some View {
     let records = modelRecords
-    if records.isEmpty {
-      Text("Fetch models or enter a model ID below.")
-        .font(.caption)
-        .foregroundStyle(theme.secondaryForegroundColor)
-    } else {
-      NavigationLink {
-        ConnectionModelPickerView(
-          records: records,
-          selection: modelSelection,
-          removedManualModelIDs: $removedManualModelIDs,
-          onRemoveManual: stageManualRemoval
-        )
-      } label: {
-        LabeledContent("Default model") {
-          VStack(alignment: .trailing, spacing: 2) {
-            Text(selectedModelTitle)
-              .foregroundStyle(theme.secondaryForegroundColor)
-              .lineLimit(1)
-            Text("\(records.count) available")
-              .font(.caption2)
-              .foregroundStyle(theme.secondaryForegroundColor)
-          }
+    return NavigationLink {
+      modelPickerDestination()
+    } label: {
+      LabeledContent("Default Model") {
+        VStack(alignment: .trailing, spacing: 2) {
+          Text(selectedModelTitle)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .lineLimit(1)
+          Text(records.isEmpty ? "Enter model ID" : "\(records.count) available")
+            .font(.caption2)
+            .foregroundStyle(theme.secondaryForegroundColor)
         }
       }
     }
   }
 
   private var selectedModelTitle: String {
-    let typed = manualModelID.trimmingCharacters(in: .whitespacesAndNewlines)
-    if !typed.isEmpty { return typed }
     if let match = modelRecords.first(where: { $0.model.id == selectedModelID }) {
       return match.model.displayName
     }
@@ -872,6 +1026,9 @@ struct ConnectionEditorView: View {
       })
     {
       return hidden.isHidden ? "\(hidden.model.displayName) (Hidden)" : hidden.model.displayName
+    }
+    if let selectedModelID {
+      return selectedModelID.rawValue
     }
     return "Choose model"
   }
@@ -911,8 +1068,8 @@ struct ConnectionEditorView: View {
     }
   }
 
-  private func selectManualModel() {
-    let value = manualModelID.trimmingCharacters(in: .whitespacesAndNewlines)
+  private func addManualModel(_ rawID: String) {
+    let value = rawID.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !value.isEmpty else { return }
     let id = ModelID(rawValue: value)
     removedManualModelIDs.remove(id)
@@ -922,7 +1079,6 @@ struct ConnectionEditorView: View {
         id: id, displayName: value))
     }
     selectedModelID = id
-    manualModelID = ""
     isDirty = true
   }
 
@@ -940,8 +1096,71 @@ struct ConnectionEditorView: View {
     isDirty = true
   }
 
-  private var endpointSection: some View {
+  private var advancedSection: some View {
     Section {
+      Button {
+        withAnimation(.snappy(duration: 0.22)) {
+          isAdvancedExpanded.toggle()
+        }
+      } label: {
+        HStack(spacing: 8) {
+          Text("Advanced")
+            .foregroundStyle(theme.primaryForegroundColor)
+          Spacer(minLength: 8)
+          if hasAdvancedError {
+            Image(systemName: "exclamationmark.triangle.fill")
+              .font(.caption)
+              .foregroundStyle(.red)
+              .accessibilityLabel("Advanced configuration error")
+          }
+          Text(advancedSummary)
+            .font(.subheadline)
+            .foregroundStyle(hasAdvancedError ? Color.red : theme.secondaryForegroundColor)
+          Image(systemName: "chevron.right")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .rotationEffect(.degrees(isAdvancedExpanded ? 90 : 0))
+            .accessibilityHidden(true)
+        }
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityValue(
+        isAdvancedExpanded ? "Expanded, \(advancedSummary)" : "Collapsed, \(advancedSummary)"
+      )
+
+      if isAdvancedExpanded {
+        if !showsServerSection {
+          endpointOverrideRows
+        }
+
+        if kind.extraCredentialFields.contains(.appTitle) {
+          openRouterMetadataRows
+        }
+
+        AdditionalHeadersRows(
+          headers: $additionalHeaders,
+          policy: headerValidationPolicy,
+          editorTarget: $headerEditorTarget
+        ) {
+          isDirty = true
+        }
+      }
+    } footer: {
+      if let auditFooter = auditMetadataFooter {
+        Text(auditFooter)
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+    }
+    .listRowBackground(theme.surfaceColor)
+  }
+
+  @ViewBuilder
+  private var endpointOverrideRows: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Endpoint Override")
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(theme.secondaryForegroundColor)
       HStack(spacing: 8) {
         TextField(endpointPlaceholder, text: $baseURL)
           .textInputAutocapitalization(.never)
@@ -961,86 +1180,48 @@ struct ConnectionEditorView: View {
           .accessibilityLabel("Reset endpoint to default")
         }
       }
-
-      if !baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-        resolvedDraftEndpoint == nil
-      {
-        Label(
-          "Enter a valid URL starting with https:// or http://.",
-          systemImage: "exclamationmark.triangle.fill"
-        )
-        .font(.caption)
-        .foregroundStyle(.red)
-      }
-    } header: {
-      Text("Endpoint (Optional)")
     }
-    .listRowBackground(theme.surfaceColor)
-  }
+    .padding(.vertical, 2)
 
-  private var openRouterMetadataSection: some View {
-    Section {
-      VStack(alignment: .leading, spacing: 6) {
-        Text("App Title")
-          .font(.caption.weight(.semibold))
-          .foregroundStyle(theme.secondaryForegroundColor)
-        TextField("BYOKchat", text: $appTitle)
-          .onChange(of: appTitle) { _, _ in isDirty = true }
-      }
-      .padding(.vertical, 2)
-
-      VStack(alignment: .leading, spacing: 6) {
-        Text("HTTP Referer")
-          .font(.caption.weight(.semibold))
-          .foregroundStyle(theme.secondaryForegroundColor)
-        TextField("Optional", text: $httpReferer)
-          .textInputAutocapitalization(.never)
-          .autocorrectionDisabled()
-          .keyboardType(.URL)
-          .onChange(of: httpReferer) { _, _ in isDirty = true }
-      }
-      .padding(.vertical, 2)
-    } header: {
-      Text("OpenRouter Attribution")
-    }
-    .listRowBackground(theme.surfaceColor)
-  }
-
-  private var additionalHeadersSection: some View {
-    AdditionalHeadersSection(
-      headers: $additionalHeaders,
-      policy: headerValidationPolicy,
-      editorTarget: $headerEditorTarget
-    ) {
-      isDirty = true
+    if hasCloudEndpointError {
+      Label(
+        "Enter a valid URL starting with https:// or http://.",
+        systemImage: "exclamationmark.triangle.fill"
+      )
+      .font(.caption)
+      .foregroundStyle(.red)
     }
   }
 
-  /// Connection name. The field is PRE-FILLED with the suggested name — the
-  /// provider display name, numbered on collision ("Anthropic", "Anthropic 2")
-  /// — so the user always sees the name that will be saved. Editing is free;
-  /// clearing the field back to empty re-enables provider-switch tracking.
-  private var nameSection: some View {
-    Section {
-      TextField(isCustom ? "Server name" : suggestedName, text: $label)
-        .textInputAutocapitalization(.words)
+  @ViewBuilder
+  private var openRouterMetadataRows: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("App Title")
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(theme.secondaryForegroundColor)
+      TextField("BYOKchat", text: $appTitle)
+        .onChange(of: appTitle) { _, _ in isDirty = true }
+    }
+    .padding(.vertical, 2)
+
+    VStack(alignment: .leading, spacing: 6) {
+      Text("HTTP Referer")
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(theme.secondaryForegroundColor)
+      TextField("Optional", text: $httpReferer)
+        .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
-        .onChange(of: label) { _, newValue in
-          if isApplyingSuggestedLabel {
-            isApplyingSuggestedLabel = false
-            return
-          }
-          isDirty = true
-          if newValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            didEditName = false
-          } else {
-            didEditName = (newValue != suggestedName)
-          }
-        }
-    } header: {
-      Text("Name")
+        .keyboardType(.URL)
+        .onChange(of: httpReferer) { _, _ in isDirty = true }
     }
-    .listRowBackground(theme.surfaceColor)
+    .padding(.vertical, 2)
+  }
+
+  private var auditMetadataFooter: String? {
+    guard !isCreate, let account = currentAccount else { return nil }
+    let created = account.createdAt.formatted(date: .abbreviated, time: .shortened)
+    let updated = account.updatedAt.formatted(date: .abbreviated, time: .shortened)
+    return "Created \(created) · Updated \(updated)"
   }
 
   private func applySuggestedLabel() {
@@ -1062,33 +1243,6 @@ struct ConnectionEditorView: View {
   private var endpointPlaceholder: String {
     if isCustom { return "Endpoint (required)" }
     return kind.defaultEndpoint?.absoluteString ?? "Provider default"
-  }
-
-  private var enabledSection: some View {
-    Section {
-      Toggle("Enabled", isOn: $isEnabled)
-        .onChange(of: isEnabled) { _, _ in isDirty = true }
-    }
-    .listRowBackground(theme.surfaceColor)
-  }
-
-  /// Audit metadata for an existing connection.
-  private var infoSection: some View {
-    Section {
-      if let created = currentAccount?.createdAt {
-        LabeledContent("Created") {
-          Text(created.formatted(date: .abbreviated, time: .shortened))
-            .foregroundStyle(theme.secondaryForegroundColor)
-        }
-      }
-      if let updated = currentAccount?.updatedAt {
-        LabeledContent("Updated") {
-          Text(updated.formatted(date: .abbreviated, time: .shortened))
-            .foregroundStyle(theme.secondaryForegroundColor)
-        }
-      }
-    }
-    .listRowBackground(theme.surfaceColor)
   }
 
   private var deleteSection: some View {
@@ -1137,44 +1291,37 @@ struct ConnectionEditorView: View {
     return metadata
   }
 
-  private func cancelDiscovery() {
+  private func cancelPreviewTasks() {
     discoveryTask?.cancel()
     discoveryTask = nil
     discoveryID = nil
-    isDiscoveryRunning = false
+    connectionTestTask?.cancel()
+    connectionTestTask = nil
+    connectionTestID = nil
   }
 
   private func invalidateDiscovery() {
-    cancelDiscovery()
+    cancelPreviewTasks()
     discoveredModels = nil
-    discoveryWarning = nil
+    discoveryState = .idle
     connectionTestState = .idle
   }
 
-  private func fetchModels(recordConnectionTest: Bool = false) {
+  private func invalidateConnectionTest() {
+    connectionTestTask?.cancel()
+    connectionTestTask = nil
+    connectionTestID = nil
+    connectionTestState = .idle
+  }
+
+  private func makePreviewResolvedAccount() throws -> (ResolvedProviderAccount, ProviderAccountID?) {
     guard let endpoint = resolvedDraftEndpoint else {
-      let message = "Enter a valid server URL first."
-      discoveryWarning = message
-      if recordConnectionTest || showsServerSection {
-        connectionTestState = .failed(message)
-      }
-      return
+      throw ProviderError.invalidRequest("Enter a valid server URL first.")
     }
-    let headers: [String: String]
-    do {
-      headers = try AdditionalHeaderItem.validatedDictionary(
-        from: additionalHeaders,
-        policy: headerValidationPolicy
-      )
-    } catch {
-      discoveryWarning = error.localizedDescription
-      if recordConnectionTest || showsServerSection {
-        connectionTestState = .failed(error.localizedDescription)
-      }
-      return
-    }
-    let input = discoveryInput
-    let requestID = UUID()
+    let headers = try AdditionalHeaderItem.validatedDictionary(
+      from: additionalHeaders,
+      policy: headerValidationPolicy
+    )
     let definition = draftDefinition
     let previewLabel = label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       ? (suggestedName.isEmpty ? "Custom" : suggestedName)
@@ -1190,18 +1337,69 @@ struct ConnectionEditorView: View {
       authChoice: isCustom ? definition.authentication : nil,
       seedModelIDs: existing?.seedModelIDs ?? [])
     let storedCredentialID = (clearCredential || (isCustom && customAuth == .none)) ? nil : existing?.id
-    let tracksTestState = recordConnectionTest || showsServerSection
+    return (resolved, storedCredentialID)
+  }
+
+  private func runPreSaveConnectionTest() {
+    guard let targetModelID = previewTargetModelID else {
+      connectionTestState = .failed("Select or add a model first to test this connection.")
+      return
+    }
+    let resolved: ResolvedProviderAccount
+    let storedCredentialID: ProviderAccountID?
+    do {
+      (resolved, storedCredentialID) = try makePreviewResolvedAccount()
+    } catch {
+      connectionTestState = .failed(error.localizedDescription)
+      return
+    }
+    let input = discoveryInput
+    let requestID = UUID()
+    connectionTestTask?.cancel()
+    connectionTestID = requestID
+    connectionTestState = .testing
+    connectionTestTask = Task { @MainActor in
+      defer {
+        if connectionTestID == requestID {
+          connectionTestTask = nil
+        }
+      }
+      do {
+        try await model.testConnectionPreview(
+          for: resolved,
+          modelID: targetModelID,
+          storedCredentialAccountID: storedCredentialID
+        )
+        guard !Task.isCancelled, connectionTestID == requestID, discoveryInput == input,
+          previewTargetModelID == targetModelID
+        else { return }
+        connectionTestState = .connectedVerified(modelID: targetModelID.rawValue)
+      } catch {
+        guard !Task.isCancelled, connectionTestID == requestID, discoveryInput == input,
+          previewTargetModelID == targetModelID
+        else { return }
+        connectionTestState = .failed("Connection failed: \(error.localizedDescription)")
+      }
+    }
+  }
+
+  private func fetchModels() {
+    let resolved: ResolvedProviderAccount
+    let storedCredentialID: ProviderAccountID?
+    do {
+      (resolved, storedCredentialID) = try makePreviewResolvedAccount()
+    } catch {
+      discoveryState = .failed(error.localizedDescription)
+      return
+    }
+    let input = discoveryInput
+    let requestID = UUID()
     discoveryTask?.cancel()
     discoveryID = requestID
-    isDiscoveryRunning = true
-    discoveryWarning = nil
-    if tracksTestState {
-      connectionTestState = .testing
-    }
+    discoveryState = .loading
     discoveryTask = Task { @MainActor in
       defer {
         if discoveryID == requestID {
-          isDiscoveryRunning = false
           discoveryTask = nil
         }
       }
@@ -1211,31 +1409,20 @@ struct ConnectionEditorView: View {
         guard !Task.isCancelled, discoveryID == requestID, discoveryInput == input else { return }
         discoveredModels = models
         isDirty = true
-        if tracksTestState {
-          connectionTestState = .connected(modelCount: models.count)
-        }
+        discoveryState = .loaded(modelCount: models.count)
         if !modelRecords.contains(where: { $0.model.id == selectedModelID }) {
           selectedModelID = modelRecords.first?.model.id
         }
-        if models.isEmpty {
-          discoveryWarning = "No models returned. Enter a model ID manually to continue."
-        }
       } catch {
         guard !Task.isCancelled, discoveryID == requestID, discoveryInput == input else { return }
-        if tracksTestState {
-          connectionTestState = .failed("Connection failed: \(error.localizedDescription)")
-        }
-        if !showsServerSection {
-          discoveryWarning = "Model discovery failed: \(error.localizedDescription) Enter a model ID manually to continue."
-        }
+        discoveryState = .failed("Model discovery failed: \(error.localizedDescription)")
       }
     }
   }
 
   private var hasDirtyChanges: Bool {
-    let typedModel = manualModelID.trimmingCharacters(in: .whitespacesAndNewlines)
-    let resolvedModelID = typedModel.isEmpty ? selectedModelID : ModelID(rawValue: typedModel)
-    let manualIDs = manualModels.map { $0.id.rawValue } + (typedModel.isEmpty ? [] : [typedModel])
+    let resolvedModelID = selectedModelID
+    let manualIDs = manualModels.map { $0.id.rawValue }
     let sanitizedCredential = (isCustom && customAuth == .none) ? "" : trimmedCredential
     let shouldClearCredential =
       (clearCredential || (isCustom && customAuth == .none)) && sanitizedCredential.isEmpty
@@ -1351,10 +1538,9 @@ struct ConnectionEditorView: View {
     }
 
     let metadata = draftMetadata
-    let typedModel = manualModelID.trimmingCharacters(in: .whitespacesAndNewlines)
-    let resolvedModelID = typedModel.isEmpty ? selectedModelID : ModelID(rawValue: typedModel)
+    let resolvedModelID = selectedModelID
     let preview = discoveredModels
-    let manualIDs = manualModels.map { $0.id.rawValue } + (typedModel.isEmpty ? [] : [typedModel])
+    let manualIDs = manualModels.map { $0.id.rawValue }
     let sanitizedCredential = (isCustom && customAuth == .none) ? "" : trimmedCredential
     let shouldClearCredential =
       (clearCredential || (isCustom && customAuth == .none)) && sanitizedCredential.isEmpty
@@ -1367,10 +1553,8 @@ struct ConnectionEditorView: View {
       Set(manualIDs.map(ModelID.init(rawValue:)))
     )
 
-    // Capture values before suspension; invalidate the outstanding preview.
-    discoveryTask?.cancel()
-    discoveryID = nil
-    isDiscoveryRunning = false
+    // Capture values before suspension; invalidate any outstanding preview tasks.
+    cancelPreviewTasks()
 
     let trimmedLabel = label.trimmingCharacters(in: .whitespacesAndNewlines)
     let finalLabel = trimmedLabel.isEmpty ? suggestedName : trimmedLabel
@@ -1395,8 +1579,7 @@ struct ConnectionEditorView: View {
         return
       }
       let modelSelectionChanged =
-        !typedModel.isEmpty
-        || resolvedModelID != latest.defaultModelID
+        resolvedModelID != latest.defaultModelID
         || (resolvedModelID == nil && !effectiveRemoved.isEmpty)
       isSaving = true
       Task { @MainActor in
@@ -1450,10 +1633,17 @@ struct ConnectionEditorView: View {
     }
   }
 
+  private enum ModelDiscoveryState: Equatable {
+    case idle
+    case loading
+    case loaded(modelCount: Int)
+    case failed(String)
+  }
+
   private enum ConnectionTestState: Equatable {
     case idle
     case testing
-    case connected(modelCount: Int)
+    case connectedVerified(modelID: String)
     case failed(String)
   }
 
@@ -1578,20 +1768,32 @@ struct ConnectionProviderPickerView: View {
   }
 }
 
-/// Searchable picker for every provider. Tap selects and pops back to the
-/// editor; only the editor's Save/Done persists the selection.
+/// Searchable picker for every provider. Supports picking from discovered/seed
+/// models or entering a custom model ID; only the editor's Save persists changes.
 struct ConnectionModelPickerView: View {
   let records: [AccountModelRecord]
   @Binding var selection: ModelID?
   @Binding var removedManualModelIDs: Set<ModelID>
+  var autoFocusManualInput = false
+  let onAddManual: (String) -> Void
   let onRemoveManual: (ModelID) -> Void
 
   @Environment(\.dismiss) private var dismiss
   @Environment(\.appFoundationTheme) private var theme
   @State private var searchText = ""
+  @State private var manualModelID = ""
+  @FocusState private var isManualFocused: Bool
+
+  private var trimmedQuery: String {
+    searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private var trimmedManualID: String {
+    manualModelID.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
 
   private var filtered: [AccountModelRecord] {
-    let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    let query = trimmedQuery
     let visibleRecords = records.filter { !removedManualModelIDs.contains($0.model.id) }
     let base = query.isEmpty
       ? visibleRecords
@@ -1620,75 +1822,128 @@ struct ConnectionModelPickerView: View {
     return parts.joined(separator: " • ")
   }
 
+  private func commitManualModel(_ rawID: String) {
+    let trimmed = rawID.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return }
+    onAddManual(trimmed)
+    manualModelID = ""
+    dismiss()
+  }
+
   var body: some View {
     List {
+      Section {
+        HStack(spacing: 10) {
+          TextField("Enter model ID", text: $manualModelID)
+            .focused($isManualFocused)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .submitLabel(.done)
+            .onSubmit { commitManualModel(manualModelID) }
+
+          Button("Use") {
+            commitManualModel(manualModelID)
+          }
+          .buttonStyle(.borderless)
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(
+            trimmedManualID.isEmpty
+              ? theme.secondaryForegroundColor.opacity(0.5)
+              : theme.accentColor
+          )
+          .disabled(trimmedManualID.isEmpty)
+        }
+        .listRowBackground(theme.surfaceColor)
+      } header: {
+        Text("Custom Model")
+          .foregroundStyle(theme.secondaryForegroundColor)
+      } footer: {
+        Text("Enter an exact model ID if it isn't listed below.")
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+
       if filtered.isEmpty {
-        if searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if trimmedQuery.isEmpty {
           ContentUnavailableView(
-            "No Models",
+            "No Listed Models",
             systemImage: "square.stack.3d.up.slash",
-            description: Text("Fetch models or enter a model ID manually.")
+            description: Text("Enter a model ID above or tap Fetch Models in the connection editor.")
           )
           .listRowBackground(Color.clear)
         } else {
-          ContentUnavailableView.search(text: searchText)
-            .listRowBackground(Color.clear)
+          ContentUnavailableView {
+            Label("No Results for \"\(trimmedQuery)\"", systemImage: "magnifyingglass")
+          } description: {
+            Text("Use this exact ID as a custom model.")
+          } actions: {
+            Button("Use \"\(trimmedQuery)\"") {
+              commitManualModel(trimmedQuery)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(theme.accentColor)
+          }
+          .listRowBackground(Color.clear)
         }
       } else {
-        ForEach(filtered) { record in
-          let details = modelDetails(record)
-          Button {
-            selection = record.model.id
-            dismiss()
-          } label: {
-            HStack(alignment: .top, spacing: 10) {
-              VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                  if record.isFavorite {
-                    Image(systemName: "star.fill")
-                      .font(.caption)
-                      .foregroundStyle(.yellow)
+        Section {
+          ForEach(filtered) { record in
+            let details = modelDetails(record)
+            Button {
+              selection = record.model.id
+              dismiss()
+            } label: {
+              HStack(alignment: .top, spacing: 10) {
+                VStack(alignment: .leading, spacing: 4) {
+                  HStack(spacing: 6) {
+                    if record.isFavorite {
+                      Image(systemName: "star.fill")
+                        .font(.caption)
+                        .foregroundStyle(.yellow)
+                    }
+                    Text(record.model.displayName)
+                      .font(.body.weight(.medium))
+                      .foregroundStyle(theme.primaryForegroundColor)
+                    if record.model.id == selection {
+                      Image(systemName: "checkmark")
+                        .foregroundStyle(.tint)
+                    }
                   }
-                  Text(record.model.displayName)
-                    .font(.body.weight(.medium))
-                    .foregroundStyle(theme.primaryForegroundColor)
-                  if record.model.id == selection {
-                    Image(systemName: "checkmark")
-                      .foregroundStyle(.tint)
-                  }
-                }
-                Text(record.model.id.rawValue)
-                  .font(.caption.monospaced())
-                  .foregroundStyle(theme.secondaryForegroundColor)
-                  .lineLimit(2)
-                if !details.isEmpty {
-                  Text(details)
-                    .font(.caption2)
+                  Text(record.model.id.rawValue)
+                    .font(.caption.monospaced())
                     .foregroundStyle(theme.secondaryForegroundColor)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                  if !details.isEmpty {
+                    Text(details)
+                      .font(.caption2)
+                      .foregroundStyle(theme.secondaryForegroundColor)
+                      .lineLimit(1)
+                  }
+                }
+                Spacer(minLength: 8)
+              }
+              .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .listRowBackground(theme.surfaceColor)
+            .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+              if record.isManual {
+                Button("Remove", systemImage: "trash", role: .destructive) {
+                  onRemoveManual(record.model.id)
                 }
               }
-              Spacer(minLength: 8)
             }
-            .contentShape(Rectangle())
-          }
-          .buttonStyle(.plain)
-          .listRowBackground(theme.surfaceColor)
-          .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
-          .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            if record.isManual {
-              Button("Remove", systemImage: "trash", role: .destructive) {
-                onRemoveManual(record.model.id)
+            .contextMenu {
+              if record.isManual {
+                Button("Remove Custom Model", systemImage: "trash", role: .destructive) {
+                  onRemoveManual(record.model.id)
+                }
               }
             }
           }
-          .contextMenu {
-            if record.isManual {
-              Button("Remove Custom Model", systemImage: "trash", role: .destructive) {
-                onRemoveManual(record.model.id)
-              }
-            }
-          }
+        } header: {
+          Text("Available Models")
+            .foregroundStyle(theme.secondaryForegroundColor)
         }
       }
     }
@@ -1698,5 +1953,10 @@ struct ConnectionModelPickerView: View {
     .navigationTitle("Choose Model")
     .navigationBarTitleDisplayMode(.inline)
     .searchable(text: $searchText, prompt: "Search models")
+    .onAppear {
+      if autoFocusManualInput {
+        isManualFocused = true
+      }
+    }
   }
 }

@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.4] - 2026-12-06
+
+### Added
+- Redesigned Usage Analytics (`UsageDashboardView`, `ConversationAnalyticsView`) with interactive trend charts, proportional breakdown bars, and reusable card primitives (`UsageAnalyticsModel`, `UsageAnalyticsComponents`).
+- Four new Pro themes: Ember, Fjord, Glacier, and Stone (14 themes total).
+- Pre-save **Test Connection** across all cloud, local, and custom providers in `ConnectionEditorView` (`ProviderManagementModel.testConnectionPreview`).
+- Outbound prompt caching for Anthropic, OpenRouter, and OpenAI.
+- Granular root-cause error analytics (`BYOKAnalyticsErrorClassifier`) covering transport, auth, rate-limit, and provider failures.
+
+### Changed
+- Made Aubergine the default free theme (1st), with Daylight (2nd) and Midnight (3rd) also free, and updated paywall/comparison copy to `Free: Basic` / `Pro: All themes`.
+- Redesigned `ConnectionEditorView` into a cleaner grouped layout with a collapsible Advanced section, dirty-aware Save button, and manual model ID entry inside `ConnectionModelPickerView`.
+- Aligned `MessageInfoView` with the new Analytics card design.
+- Updated the sidebar header logo to `BYOKWordmark` and updated website, contact, privacy policy, and terms links to `byok.pro`.
+- Updated bundled model catalog (`ModelCatalog.json`).
+
+### Fixed
+- Hardened Anthropic, OpenAI Responses, Gemini, xAI, and OpenAI-compatible provider adapters (model-aware connection probes, error decoding and auth mapping, streaming tool-call merging, continuation replay, non-chat discovery filtering, and role alternation).
+- Hardened remote MCP server support (legacy handshake fallback, expired-session recovery, concurrent multi-server refresh, null `structuredContent` handling, and cancellation continuation safety).
+- Fixed Token Mix reasoning double-counting, OpenAI/Gemini cache billing, context attachment estimation, and tool projection alternation.
+
 ## [1.3] - 2026-11-24
 
 ### Added

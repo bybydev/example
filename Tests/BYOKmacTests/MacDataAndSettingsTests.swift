@@ -206,10 +206,10 @@ struct MacDataAndSettingsTests {
       MacPurchaseStore.writeReviewURL.absoluteString
         == "https://apps.apple.com/app/id6799335915?action=write-review"
     )
-    #expect(MacPurchaseStore.websiteURL.absoluteString == "https://spokiostudio.com/byokchat")
-    #expect(MacPurchaseStore.contactURL.absoluteString == "https://spokiostudio.com/byokchat/contact")
-    #expect(MacPurchaseStore.privacyURL.absoluteString == "https://spokiostudio.com/byokchat/privacy")
-    #expect(MacPurchaseStore.termsURL.absoluteString == "https://spokiostudio.com/byokchat/terms")
+    #expect(MacPurchaseStore.websiteURL.absoluteString == "https://byok.pro/")
+    #expect(MacPurchaseStore.contactURL.absoluteString == "https://byok.pro/contact")
+    #expect(MacPurchaseStore.privacyURL.absoluteString == "https://byok.pro/privacy")
+    #expect(MacPurchaseStore.termsURL.absoluteString == "https://byok.pro/terms")
     #expect(MacPurchaseStore.paywallConfiguration.privacyURL == MacPurchaseStore.privacyURL)
     #expect(MacPurchaseStore.paywallConfiguration.termsURL == MacPurchaseStore.termsURL)
 

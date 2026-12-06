@@ -122,10 +122,10 @@ enum MacPurchaseStore {
 
   static let appStoreID = "6799335915"
   static let writeReviewURL = URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")!
-  static let websiteURL = URL(string: "https://spokiostudio.com/byokchat")!
-  static let contactURL = URL(string: "https://spokiostudio.com/byokchat/contact")!
-  static let privacyURL = URL(string: "https://spokiostudio.com/byokchat/privacy")!
-  static let termsURL = URL(string: "https://spokiostudio.com/byokchat/terms")!
+  static let websiteURL = URL(string: "https://byok.pro/")!
+  static let contactURL = URL(string: "https://byok.pro/contact")!
+  static let privacyURL = URL(string: "https://byok.pro/privacy")!
+  static let termsURL = URL(string: "https://byok.pro/terms")!
 
   static let simulatedProducts: [StoreProduct] = [
     StoreProduct(

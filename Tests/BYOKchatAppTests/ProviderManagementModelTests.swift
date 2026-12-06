@@ -155,6 +155,45 @@ struct ProviderManagementModelTests {
     #expect(resolved.apiKey == "saved-key")
   }
 
+  @Test("Pre-save connection test uses draft configuration and falls back to stored credential")
+  func testConnectionPreviewDoesNotPersist() async throws {
+    let transport = EditorDiscoveryTransport()
+    let environment = try await makeEnvironment(transport: transport)
+    let account = try await environment.manager.createAccount(
+      kind: .openAICompatible, label: "Server", credential: "saved-key",
+      chatCompletionsPath: "/chat/completions", modelsPath: nil, authChoice: .bearer,
+      baseURLOverride: URL(string: "https://old.example/v1"), defaultModelID: "old-model")
+    let before = await environment.workspace.snapshot()
+    var draft = ResolvedProviderAccount(
+      kind: account.kind, id: account.id, providerID: account.providerID, label: account.label,
+      apiKey: "replacement-key", baseURLOverride: URL(string: "https://new.example/v2"),
+      additionalHeaders: ["X-Route": "draft"], chatCompletionsPath: "/chat/test",
+      modelsPath: nil, authChoice: .bearer)
+
+    try await environment.model.testConnectionPreview(
+      for: draft, modelID: "gpt-test", storedCredentialAccountID: account.id)
+    let firstRequest = try #require(await transport.lastRequest())
+    #expect(firstRequest.url?.absoluteString == "https://new.example/v2/chat/test")
+    #expect(firstRequest.value(forHTTPHeaderField: "Authorization") == "Bearer replacement-key")
+    #expect(firstRequest.value(forHTTPHeaderField: "X-Route") == "draft")
+
+    draft.apiKey = nil
+    try await environment.model.testConnectionPreview(
+      for: draft, modelID: "gpt-test", storedCredentialAccountID: account.id)
+    let secondRequest = try #require(await transport.lastRequest())
+    #expect(secondRequest.value(forHTTPHeaderField: "Authorization") == "Bearer saved-key")
+
+    await #expect(throws: ProviderError.self) {
+      try await environment.model.testConnectionPreview(
+        for: draft, modelID: "   ", storedCredentialAccountID: account.id)
+    }
+
+    let after = await environment.workspace.snapshot()
+    #expect(after == before)
+    let resolved = try await environment.manager.resolvedAccount(id: account.id)
+    #expect(resolved.apiKey == "saved-key")
+  }
+
   @Test("Edit saves discovery and manual default while preserving model preferences")
   func editKeepsPreferences() async throws {
     let environment = try await makeEnvironment()
@@ -688,6 +727,11 @@ private actor EditorDiscoveryTransport: ProviderHTTPTransport {
     self.request = request
     calls += 1
     try await Task.sleep(for: .milliseconds(50))
+    if request.httpMethod?.uppercased() == "POST" {
+      return ProviderHTTPResponse(
+        statusCode: 200, headers: [:],
+        data: Data(#"{"choices":[{"message":{"role":"assistant","content":"ok"},"finish_reason":"stop"}]}"#.utf8))
+    }
     return ProviderHTTPResponse(
       statusCode: 200, headers: [:],
       data: Data(#"{"data":[{"id":"new-model","name":"New Model"}]}"#.utf8))

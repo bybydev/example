@@ -162,22 +162,12 @@ struct AdditionalHeadersSection: View {
       .accessibilityValue(isExpanded ? "Expanded, \(summaryLabel)" : "Collapsed, \(summaryLabel)")
 
       if isExpanded {
-        ForEach(headers) { item in
-          headerRow(item)
-        }
-
-        Button {
-          editorTarget = .add
-        } label: {
-          Label("Add Header", systemImage: "plus.circle.fill")
-            .font(.body.weight(.medium))
-            .foregroundStyle(theme.accentColor)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .listRowBackground(theme.surfaceColor)
-        .listRowSeparatorTint(theme.borderColor)
+        AdditionalHeadersRows(
+          headers: $headers,
+          policy: policy,
+          editorTarget: $editorTarget,
+          onChange: onChange
+        )
       }
     } footer: {
       if let footerText, !footerText.isEmpty, isExpanded || hasAnyError {
@@ -199,6 +189,35 @@ struct AdditionalHeadersSection: View {
         }
       }
     }
+  }
+}
+
+/// Reusable header list + "Add Header" button that can live inside any `Form` section.
+struct AdditionalHeadersRows: View {
+  @Binding var headers: [AdditionalHeaderItem]
+  let policy: HTTPHeaderValidationPolicy
+  @Binding var editorTarget: AdditionalHeaderEditorTarget?
+  var onChange: (() -> Void)? = nil
+
+  @Environment(\.appFoundationTheme) private var theme
+
+  var body: some View {
+    ForEach(headers) { item in
+      headerRow(item)
+    }
+
+    Button {
+      editorTarget = .add
+    } label: {
+      Label("Add Header", systemImage: "plus.circle.fill")
+        .font(.body.weight(.medium))
+        .foregroundStyle(theme.accentColor)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .listRowBackground(theme.surfaceColor)
+    .listRowSeparatorTint(theme.borderColor)
   }
 
   @ViewBuilder

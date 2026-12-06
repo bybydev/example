@@ -208,16 +208,16 @@ struct SettingsView: View {
             Label("Rate BYOKchat", systemImage: "star")
           }
         }
-        Link(destination: URL(string: "https://spokiostudio.com/byokchat")!) {
+        Link(destination: BYOKPurchaseStore.websiteURL) {
           Label("Website", systemImage: "globe")
         }
-        Link(destination: URL(string: "https://spokiostudio.com/byokchat/contact")!) {
+        Link(destination: BYOKPurchaseStore.contactURL) {
           Label("Contact Us", systemImage: "envelope")
         }
-        Link(destination: URL(string: "https://spokiostudio.com/byokchat/privacy")!) {
+        Link(destination: BYOKPurchaseStore.privacyURL) {
           Label("Privacy Policy", systemImage: "hand.raised")
         }
-        Link(destination: URL(string: "https://spokiostudio.com/byokchat/terms")!) {
+        Link(destination: BYOKPurchaseStore.termsURL) {
           Label("Terms of Use", systemImage: "doc.text")
         }
         LabeledContent {

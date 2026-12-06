@@ -476,7 +476,7 @@ private struct MacAboutSettingsView: View {
             Text("Website")
               .foregroundStyle(theme.textPrimary)
             Spacer()
-            Button("spokiostudio.com/byokchat") {
+            Button("byok.pro") {
               NSWorkspace.shared.open(MacPurchaseStore.websiteURL)
             }
             .buttonStyle(MacSettingsButtonStyle())

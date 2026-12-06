@@ -8,6 +8,11 @@ final class BYOKPurchaseStore {
   static let yearlyProductID = BYOKProCatalog.yearlyProductID
   static let lifetimeProductID = BYOKProCatalog.lifetimeProductID
 
+  static let websiteURL = URL(string: "https://byok.pro/")!
+  static let contactURL = URL(string: "https://byok.pro/contact")!
+  static let privacyURL = URL(string: "https://byok.pro/privacy")!
+  static let termsURL = URL(string: "https://byok.pro/terms")!
+
   #if DEBUG
   static let simulatedModeKey = "byokchat.developer.simulatedPurchases"
   #endif
@@ -56,8 +61,8 @@ final class BYOKPurchaseStore {
     subtitle: "Unlock every theme, full-text search, unlimited configurations, and your full analytics history.",
     highlightedProductID: yearlyProductID,
     highlightedProductBadge: "BEST VALUE",
-    privacyURL: URL(string: "https://spokiostudio.com/byokchat/privacy")!,
-    termsURL: URL(string: "https://spokiostudio.com/byokchat/terms")!
+    privacyURL: privacyURL,
+    termsURL: termsURL
   )
 
   private static let simulatedProducts: [PurchaseProduct] = [

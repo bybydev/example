@@ -204,15 +204,12 @@ struct ChatSidebarView: View {
   }
 
   private var brandTitle: some View {
-    HStack(spacing: 0) {
-      Text("B").foregroundStyle(Color(red: 0.25, green: 0.49, blue: 1.00))
-      Text("Y").foregroundStyle(Color(red: 0.66, green: 0.34, blue: 0.96))
-      Text("O").foregroundStyle(Color(red: 0.13, green: 0.79, blue: 0.89))
-      Text("K").foregroundStyle(Color(red: 1.00, green: 0.38, blue: 0.47))
-    }
-    .font(.system(size: 29, weight: .bold, design: .rounded))
-    .accessibilityElement(children: .ignore)
-    .accessibilityLabel("BYOK")
+    Image("BYOKWordmark")
+      .resizable()
+      .interpolation(.high)
+      .scaledToFit()
+      .frame(height: 26)
+      .accessibilityLabel("BYOK")
   }
 
   private var searchField: some View {

@@ -481,6 +481,35 @@ final class ProviderManagementModel {
     for account: ResolvedProviderAccount,
     storedCredentialAccountID: ProviderAccountID? = nil
   ) async throws -> [ProviderModel] {
+    let resolved = try await resolveDraftAccountForPreview(
+      account,
+      storedCredentialAccountID: storedCredentialAccountID
+    )
+    return try await runtime.listModels(account: resolved)
+  }
+
+  /// Pre-save connection test against a specific model ID using unsaved draft values.
+  /// Only an unchanged stored credential is read from Keychain; preview never writes.
+  func testConnectionPreview(
+    for account: ResolvedProviderAccount,
+    modelID: ModelID,
+    storedCredentialAccountID: ProviderAccountID? = nil
+  ) async throws {
+    let trimmedModel = modelID.rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmedModel.isEmpty else {
+      throw ProviderError.invalidModel
+    }
+    let resolved = try await resolveDraftAccountForPreview(
+      account,
+      storedCredentialAccountID: storedCredentialAccountID
+    )
+    try await runtime.testConnection(account: resolved, modelID: ModelID(rawValue: trimmedModel))
+  }
+
+  private func resolveDraftAccountForPreview(
+    _ account: ResolvedProviderAccount,
+    storedCredentialAccountID: ProviderAccountID?
+  ) async throws -> ResolvedProviderAccount {
     var resolved = account
     if let baseURL = resolved.baseURLOverride {
       resolved.baseURLOverride = resolved.kind.normalizedBaseURL(baseURL)
@@ -505,7 +534,7 @@ final class ProviderManagementModel {
         }
       }
     }
-    return try await runtime.listModels(account: resolved)
+    return resolved
   }
 
   private func saveModels(

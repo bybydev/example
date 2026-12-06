@@ -117,6 +117,12 @@ struct BYOKProAccessTests {
     #expect(BYOKProFeature.chatSearch.upsellConfiguration.rows.isEmpty)
     #expect(!BYOKProAccess.canUseFullTextSearch(hasPro: false))
     #expect(BYOKProAccess.canUseFullTextSearch(hasPro: true))
+    #expect(BYOKPurchaseStore.websiteURL.absoluteString == "https://byok.pro/")
+    #expect(BYOKPurchaseStore.contactURL.absoluteString == "https://byok.pro/contact")
+    #expect(BYOKPurchaseStore.privacyURL.absoluteString == "https://byok.pro/privacy")
+    #expect(BYOKPurchaseStore.termsURL.absoluteString == "https://byok.pro/terms")
+    #expect(BYOKPurchaseStore.paywallConfiguration.privacyURL == BYOKPurchaseStore.privacyURL)
+    #expect(BYOKPurchaseStore.paywallConfiguration.termsURL == BYOKPurchaseStore.termsURL)
   }
 
   @Test("Free analytics always resolves to today even with a stale historical selection")
