@@ -28,18 +28,24 @@ struct BYOKProAccessTests {
   }
 
   @MainActor
-  @Test("Midnight is the only free theme and the default")
+  @Test("Aubergine, Daylight, and Midnight are free in order with Aubergine as default")
   func freeThemes() {
-    #expect(BYOKchatThemes.catalog.freeThemes.map(\.id) == ["midnight"])
-    #expect(BYOKchatThemes.catalog.proThemes.count == 9)
-    #expect(BYOKchatThemes.catalog.fallbackThemeID == "midnight")
-    #expect(BYOKProAccess.freeThemeCount == 1)
+    #expect(BYOKchatThemes.catalog.themes.count == 14)
+    #expect(BYOKchatThemes.catalog.themes.prefix(3).map(\.id) == ["aubergine", "daylight", "midnight"])
+    #expect(BYOKchatThemes.catalog.freeThemes.map(\.id) == ["aubergine", "daylight", "midnight"])
+    #expect(BYOKchatThemes.catalog.proThemes.count == 11)
+    #expect(BYOKchatThemes.catalog.proThemes.map(\.id).contains("ember"))
+    #expect(BYOKchatThemes.catalog.proThemes.map(\.id).contains("fjord"))
+    #expect(BYOKchatThemes.catalog.proThemes.map(\.id).contains("glacier"))
+    #expect(BYOKchatThemes.catalog.proThemes.map(\.id).contains("stone"))
+    #expect(BYOKchatThemes.catalog.fallbackThemeID == "aubergine")
+    #expect(BYOKProAccess.freeThemeCount == 3)
   }
 
   @MainActor
-  @Test("Theme defaults and saved Paper selections respect the new Free access")
-  func midnightDefaultAndPaperAccess() {
-    let suite = "BYOKProAccessTests.midnight.\(UUID().uuidString)"
+  @Test("Theme defaults and saved selections respect Free and Pro access")
+  func aubergineDefaultAndThemeAccess() {
+    let suite = "BYOKProAccessTests.aubergine.\(UUID().uuidString)"
     defer { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
     let store = UserDefaultsThemeStateStore(storageKey: "theme", suiteName: suite)
     let fresh = ThemeManager(
@@ -48,7 +54,22 @@ struct BYOKProAccessTests {
       hasPro: false,
       previewBehavior: .disabled
     )
-    #expect(fresh.effectiveTheme.id == "midnight")
+    #expect(fresh.effectiveTheme.id == "aubergine")
+
+    for freeThemeID in ["aubergine", "daylight", "midnight"] {
+      store.save(ThemeStoredState(
+        selectedThemeID: freeThemeID,
+        lastKnownHasPro: false,
+        committedThemeID: freeThemeID
+      ))
+      let themes = ThemeManager(
+        catalog: BYOKchatThemes.catalog,
+        stateStore: store,
+        hasPro: false,
+        previewBehavior: .disabled
+      )
+      #expect(themes.effectiveTheme.id == freeThemeID)
+    }
 
     for hasPro in [false, true] {
       store.save(ThemeStoredState(
@@ -62,7 +83,7 @@ struct BYOKProAccessTests {
         hasPro: hasPro,
         previewBehavior: .disabled
       )
-      #expect(themes.effectiveTheme.id == (hasPro ? "paper" : "midnight"))
+      #expect(themes.effectiveTheme.id == (hasPro ? "paper" : "aubergine"))
     }
   }
 
@@ -71,7 +92,7 @@ struct BYOKProAccessTests {
     #expect(BYOKProAccess.comparisonRows.count == 6)
     #expect(
       BYOKProAccess.comparisonRows.map(\.freeValue)
-        == ["1", "1", "1", "Today", "Titles", "Midnight"]
+        == ["1", "1", "1", "Today", "Titles", "Basic"]
     )
     #expect(
       BYOKProAccess.comparisonRows.map(\.proValue)
@@ -87,7 +108,7 @@ struct BYOKProAccessTests {
     #expect(manager.features.map(\.id) == [
       "provider-accounts", "projects", "mcp-servers", "analytics-history", "chat-search", "themes",
     ])
-    #expect(manager.features.map(\.freeValue) == ["1", "1", "1", "Today", "Titles", "Midnight"])
+    #expect(manager.features.map(\.freeValue) == ["1", "1", "1", "Today", "Titles", "Basic"])
     #expect(manager.features.map(\.proValue) == [
       "Unlimited", "Unlimited", "Unlimited", "All date ranges", "Full text search", "All themes",
     ])

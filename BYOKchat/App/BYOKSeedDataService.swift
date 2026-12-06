@@ -35,7 +35,7 @@ struct BYOKSeedConfiguration: Sendable, Equatable {
 
   init(
     preset: BYOKSeedPreset = .showcase,
-    themeID: String = "midnight",
+    themeID: String = "aubergine",
     proEnabled: Bool = true,
     openPaywallOnLaunch: Bool = false
   ) {
@@ -104,7 +104,7 @@ enum BYOKSeedLaunchOptions {
     let validThemeIDs = Set(BYOKchatThemes.catalog.themes.map(\.id))
     let rawTheme = value(after: themeArgument, in: arguments)?.lowercased()
     let themeID = rawTheme.flatMap { validThemeIDs.contains($0) ? $0 : nil }
-      ?? BYOKchatThemes.midnight.id
+      ?? BYOKchatThemes.catalog.fallbackThemeID
 
     let proEnabled: Bool
     if let rawPro = value(after: proArgument, in: arguments)?.lowercased() {
@@ -197,13 +197,15 @@ enum BYOKSeedDataService {
       defaults.removeObject(forKey: simulatedPurchasesKey)
     }
 
-    let validThemeID = BYOKchatThemes.catalog.theme(id: configuration.themeID)?.id
-      ?? BYOKchatThemes.midnight.id
-    let committedID = configuration.proEnabled ? validThemeID : BYOKchatThemes.midnight.id
+    let validTheme = BYOKchatThemes.catalog.theme(id: configuration.themeID)
+      ?? BYOKchatThemes.catalog.fallbackTheme
+    let committedID = (configuration.proEnabled || validTheme.access == .free)
+      ? validTheme.id
+      : BYOKchatThemes.catalog.fallbackThemeID
     let themeStore = UserDefaultsThemeStateStore(storageKey: themeStorageKey)
     themeStore.save(
       ThemeStoredState(
-        selectedThemeID: validThemeID,
+        selectedThemeID: validTheme.id,
         lastKnownHasPro: configuration.proEnabled,
         committedThemeID: committedID
       )

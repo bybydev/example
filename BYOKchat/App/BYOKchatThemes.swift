@@ -4,6 +4,27 @@ import AppFoundation
 enum BYOKchatThemes {
   // MARK: - Dark
 
+  /// Purple-black creative theme with lavender controls and restrained violet surfaces.
+  static let aubergine = AppTheme(
+    id: "aubergine",
+    title: "Aubergine",
+    symbolName: "sparkles",
+    access: .free,
+    appearance: ThemeAppearance(
+      background: ThemeColor(hex: 0x211A29),
+      gradientStart: ThemeColor(hex: 0x3A2D47),
+      gradientEnd: ThemeColor(hex: 0x211A29),
+      accent: ThemeColor(hex: 0xB783F2),
+      primaryForeground: ThemeColor(hex: 0xF5EFFA),
+      secondaryForeground: ThemeColor(hex: 0xC1B2CF),
+      surface: ThemeColor(hex: 0x2E2438),
+      elevatedSurface: ThemeColor(hex: 0x3A2D47),
+      border: ThemeColor(hex: 0x574267),
+      shadow: ThemeColor.black.withAlpha(0.40),
+      preferredColorScheme: .dark
+    )
+  )
+
   /// Deep navy workspace with luminous blue actions and cool, high-contrast typography.
   static let midnight = AppTheme(
     id: "midnight",
@@ -21,27 +42,6 @@ enum BYOKchatThemes {
       elevatedSurface: ThemeColor(hex: 0x16243A),
       border: ThemeColor(hex: 0x263753),
       shadow: ThemeColor.black.withAlpha(0.46),
-      preferredColorScheme: .dark
-    )
-  )
-
-  /// Purple-black creative theme with lavender controls and restrained violet surfaces.
-  static let aubergine = AppTheme(
-    id: "aubergine",
-    title: "Aubergine",
-    symbolName: "sparkles",
-    access: .pro,
-    appearance: ThemeAppearance(
-      background: ThemeColor(hex: 0x211A29),
-      gradientStart: ThemeColor(hex: 0x3A2D47),
-      gradientEnd: ThemeColor(hex: 0x211A29),
-      accent: ThemeColor(hex: 0xB783F2),
-      primaryForeground: ThemeColor(hex: 0xF5EFFA),
-      secondaryForeground: ThemeColor(hex: 0xC1B2CF),
-      surface: ThemeColor(hex: 0x2E2438),
-      elevatedSurface: ThemeColor(hex: 0x3A2D47),
-      border: ThemeColor(hex: 0x574267),
-      shadow: ThemeColor.black.withAlpha(0.40),
       preferredColorScheme: .dark
     )
   )
@@ -109,6 +109,48 @@ enum BYOKchatThemes {
     )
   )
 
+  /// Warm espresso-charcoal night palette with toasted umber surfaces and glowing amber-gold actions.
+  static let ember = AppTheme(
+    id: "ember",
+    title: "Ember",
+    symbolName: "flame.fill",
+    access: .pro,
+    appearance: ThemeAppearance(
+      background: ThemeColor(hex: 0x16110D),
+      gradientStart: ThemeColor(hex: 0x2F2217),
+      gradientEnd: ThemeColor(hex: 0x16110D),
+      accent: ThemeColor(hex: 0xF59E0B),
+      primaryForeground: ThemeColor(hex: 0xF7F1E8),
+      secondaryForeground: ThemeColor(hex: 0xC2B29E),
+      surface: ThemeColor(hex: 0x221B15),
+      elevatedSurface: ThemeColor(hex: 0x2E241C),
+      border: ThemeColor(hex: 0x4A3A2D),
+      shadow: ThemeColor.black.withAlpha(0.46),
+      preferredColorScheme: .dark
+    )
+  )
+
+  /// Deep Nordic ocean-slate canvas with sea-slate surfaces and luminous cyan-teal actions.
+  static let fjord = AppTheme(
+    id: "fjord",
+    title: "Fjord",
+    symbolName: "water.waves",
+    access: .pro,
+    appearance: ThemeAppearance(
+      background: ThemeColor(hex: 0x0A1419),
+      gradientStart: ThemeColor(hex: 0x132C36),
+      gradientEnd: ThemeColor(hex: 0x0A1419),
+      accent: ThemeColor(hex: 0x2DD4BF),
+      primaryForeground: ThemeColor(hex: 0xEAF4F8),
+      secondaryForeground: ThemeColor(hex: 0x90AEB9),
+      surface: ThemeColor(hex: 0x112028),
+      elevatedSurface: ThemeColor(hex: 0x182C36),
+      border: ThemeColor(hex: 0x274553),
+      shadow: ThemeColor.black.withAlpha(0.46),
+      preferredColorScheme: .dark
+    )
+  )
+
   // MARK: - Light
 
   /// Crisp Apple-native cool light workspace: airy mist canvas, bright white cards, cobalt actions.
@@ -116,7 +158,7 @@ enum BYOKchatThemes {
     id: "daylight",
     title: "Daylight",
     symbolName: "sun.max.fill",
-    access: .pro,
+    access: .free,
     appearance: ThemeAppearance(
       background: ThemeColor(hex: 0xECF1F8),
       gradientStart: ThemeColor(hex: 0xF3F6FB),
@@ -216,19 +258,65 @@ enum BYOKchatThemes {
     )
   )
 
+  /// Crisp sea-mist canvas with bright glacial cards and deep ocean-teal accents.
+  static let glacier = AppTheme(
+    id: "glacier",
+    title: "Glacier",
+    symbolName: "snowflake",
+    access: .pro,
+    appearance: ThemeAppearance(
+      background: ThemeColor(hex: 0xEAF4F6),
+      gradientStart: ThemeColor(hex: 0xF2F9FA),
+      gradientEnd: ThemeColor(hex: 0xDFEEF2),
+      accent: ThemeColor(hex: 0x0B7A96),
+      primaryForeground: ThemeColor(hex: 0x112329),
+      secondaryForeground: ThemeColor(hex: 0x4E6872),
+      surface: ThemeColor(hex: 0xF8FCFD),
+      elevatedSurface: ThemeColor(hex: 0xFFFFFF),
+      border: ThemeColor(hex: 0xC7DFE5),
+      shadow: ThemeColor(hex: 0x11323D, alpha: 0.10),
+      preferredColorScheme: .light
+    )
+  )
+
+  /// Minimal architectural neutral gray canvas with pure white cards and refined slate-charcoal accents.
+  static let stone = AppTheme(
+    id: "stone",
+    title: "Stone",
+    symbolName: "circle.lefthalf.filled",
+    access: .pro,
+    appearance: ThemeAppearance(
+      background: ThemeColor(hex: 0xF2F2F4),
+      gradientStart: ThemeColor(hex: 0xF8F8FA),
+      gradientEnd: ThemeColor(hex: 0xE8E8EC),
+      accent: ThemeColor(hex: 0x3F4756),
+      primaryForeground: ThemeColor(hex: 0x18181B),
+      secondaryForeground: ThemeColor(hex: 0x5E626B),
+      surface: ThemeColor(hex: 0xFAFAFB),
+      elevatedSurface: ThemeColor(hex: 0xFFFFFF),
+      border: ThemeColor(hex: 0xD6D8DE),
+      shadow: ThemeColor(hex: 0x18181B, alpha: 0.09),
+      preferredColorScheme: .light
+    )
+  )
+
   static let catalog = ThemeCatalog(
     themes: [
-      midnight,
       aubergine,
+      daylight,
+      midnight,
       obsidian,
       evergreen,
       velvet,
-      daylight,
+      ember,
+      fjord,
       paper,
       iris,
       sage,
       sakura,
+      glacier,
+      stone,
     ],
-    fallbackThemeID: midnight.id
+    fallbackThemeID: aubergine.id
   )
 }

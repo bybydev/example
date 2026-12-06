@@ -8,7 +8,7 @@ import UIKit
 @MainActor
 @Observable
 final class BYOKScreenshotStudioSettings {
-  var themeID = BYOKchatThemes.midnight.id
+  var themeID = BYOKchatThemes.aubergine.id
   var backgroundStyle: ScreenshotBackgroundStyle = .aurora
   var backgroundIntensity = 1.0
 

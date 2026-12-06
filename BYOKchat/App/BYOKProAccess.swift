@@ -44,7 +44,7 @@ enum BYOKProFeature: String, Sendable {
   private var message: String {
     switch self {
     case .themes:
-      "Choose from every BYOK theme with Pro. Midnight is the only free theme."
+      "Choose from every BYOK theme with Pro. Aubergine, Daylight, and Midnight are included for free."
     case .providerAccounts:
       "Keep your existing connection, or upgrade to add unlimited connections."
     case .projects:
@@ -71,7 +71,7 @@ enum BYOKProFeature: String, Sendable {
 }
 
 enum BYOKProAccess {
-  static let freeThemeCount = 1
+  static let freeThemeCount = 3
   static let freeProviderAccountLimit = BYOKProPolicy.freeProviderAccountLimit
   static let freeProjectLimit = BYOKProPolicy.freeProjectLimit
   static let freeMCPServerLimit = BYOKProPolicy.freeMCPServerLimit
@@ -123,8 +123,8 @@ enum BYOKProAccess {
       id: "themes",
       systemImage: "paintpalette.fill",
       title: "Themes",
-      message: "Midnight is free. Pro unlocks the complete theme collection, including Paper.",
-      freeValue: "Midnight",
+      message: "Aubergine, Daylight, and Midnight are free. Pro unlocks the complete theme collection, including Paper.",
+      freeValue: "Basic",
       proValue: "All themes"
     ),
   ]

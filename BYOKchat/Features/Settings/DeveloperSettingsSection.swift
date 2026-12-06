@@ -966,7 +966,7 @@ private struct SeedDataDeveloperView: View {
   @Environment(\.appFoundationTheme) private var theme
 
   @State private var preset: BYOKSeedPreset = .showcase
-  @State private var themeID = BYOKchatThemes.midnight.id
+  @State private var themeID = BYOKchatThemes.aubergine.id
   @State private var proEnabled = true
   @State private var isWorking = false
   @State private var errorMessage: String?
