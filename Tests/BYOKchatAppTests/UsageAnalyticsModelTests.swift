@@ -125,7 +125,6 @@ struct UsageAnalyticsModelTests {
         metadata: ["outputTokensPerSecond": "48.5"]
       )
     )
-    await context.services.telemetryRecorder.flush()
 
     let analyticsModel = UsageAnalyticsModel(services: context.services)
 
