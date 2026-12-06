@@ -170,6 +170,7 @@ struct UsageAnalyticsHeroCard: View {
         .strokeBorder(theme.borderColor, lineWidth: 0.75)
     }
     .accessibilityElement(children: .ignore)
+    .accessibilityAddTraits(.isStaticText)
     .accessibilityLabel(title)
     .accessibilityValue("\(value), \(subtitle)")
   }
