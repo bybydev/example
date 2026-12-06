@@ -1388,7 +1388,7 @@ public actor ConversationStore {
 
   private static func completionIsUncertain(_ error: Error) -> Bool {
     guard let providerError = error as? ProviderError else { return false }
-    guard case .transport(_, let completionUnknown) = providerError else { return false }
+    guard case .transport(_, let completionUnknown, _) = providerError else { return false }
     return completionUnknown
   }
 

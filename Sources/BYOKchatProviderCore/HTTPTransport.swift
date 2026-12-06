@@ -62,7 +62,8 @@ public struct URLSessionProviderHTTPTransport: ProviderHTTPTransport, @unchecked
     } catch {
       throw ProviderError.transport(
         message: error.localizedDescription,
-        completionUnknown: true
+        completionUnknown: true,
+        reason: ProviderTransportFailureReason(error: error)
       )
     }
   }
@@ -91,8 +92,18 @@ public struct URLSessionProviderHTTPTransport: ProviderHTTPTransport, @unchecked
               pair.continuation.yield(Data(pending))
             }
             pair.continuation.finish()
-          } catch {
+          } catch is CancellationError {
+            pair.continuation.finish(throwing: CancellationError())
+          } catch let error as ProviderError {
             pair.continuation.finish(throwing: error)
+          } catch {
+            pair.continuation.finish(
+              throwing: ProviderError.transport(
+                message: error.localizedDescription,
+                completionUnknown: true,
+                reason: ProviderTransportFailureReason(error: error)
+              )
+            )
           }
         }
         pair.continuation.onTermination = { @Sendable _ in
@@ -111,7 +122,8 @@ public struct URLSessionProviderHTTPTransport: ProviderHTTPTransport, @unchecked
       } catch {
         throw ProviderError.transport(
           message: error.localizedDescription,
-          completionUnknown: true
+          completionUnknown: true,
+          reason: ProviderTransportFailureReason(error: error)
         )
       }
     #else

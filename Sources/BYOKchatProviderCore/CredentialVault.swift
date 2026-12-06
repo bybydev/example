@@ -45,7 +45,10 @@ public actor InMemoryCredentialVault: CredentialVault {
         let value = String(data: data, encoding: .utf8)
       else {
         throw ProviderError.transport(
-          message: "Keychain read failed with status \(status).", completionUnknown: false)
+          message: "Keychain read failed with status \(status).",
+          completionUnknown: false,
+          reason: .keychain
+        )
       }
       return value
     }
@@ -56,7 +59,10 @@ public actor InMemoryCredentialVault: CredentialVault {
         let status = SecItemDelete(query as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {
           throw ProviderError.transport(
-            message: "Keychain delete failed with status \(status).", completionUnknown: false)
+            message: "Keychain delete failed with status \(status).",
+            completionUnknown: false,
+            reason: .keychain
+          )
         }
         return
       }
@@ -66,7 +72,10 @@ public actor InMemoryCredentialVault: CredentialVault {
       if updateStatus == errSecSuccess { return }
       guard updateStatus == errSecItemNotFound else {
         throw ProviderError.transport(
-          message: "Keychain update failed with status \(updateStatus).", completionUnknown: false)
+          message: "Keychain update failed with status \(updateStatus).",
+          completionUnknown: false,
+          reason: .keychain
+        )
       }
       var insert = query
       insert[kSecValueData as String] = data
@@ -74,7 +83,10 @@ public actor InMemoryCredentialVault: CredentialVault {
       let insertStatus = SecItemAdd(insert as CFDictionary, nil)
       guard insertStatus == errSecSuccess else {
         throw ProviderError.transport(
-          message: "Keychain insert failed with status \(insertStatus).", completionUnknown: false)
+          message: "Keychain insert failed with status \(insertStatus).",
+          completionUnknown: false,
+          reason: .keychain
+        )
       }
     }
 
@@ -87,7 +99,10 @@ public actor InMemoryCredentialVault: CredentialVault {
       let status = SecItemDelete(query as CFDictionary)
       guard status == errSecSuccess || status == errSecItemNotFound else {
         throw ProviderError.transport(
-          message: "Keychain cleanup failed with status \(status).", completionUnknown: false)
+          message: "Keychain cleanup failed with status \(status).",
+          completionUnknown: false,
+          reason: .keychain
+        )
       }
     }
 
@@ -99,7 +114,10 @@ public actor InMemoryCredentialVault: CredentialVault {
       let status = SecItemDelete(query as CFDictionary)
       guard status == errSecSuccess || status == errSecItemNotFound else {
         throw ProviderError.transport(
-          message: "Keychain cleanup failed with status \(status).", completionUnknown: false)
+          message: "Keychain cleanup failed with status \(status).",
+          completionUnknown: false,
+          reason: .keychain
+        )
       }
     }
 

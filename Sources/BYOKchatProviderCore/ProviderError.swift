@@ -1,5 +1,79 @@
 import Foundation
 
+#if canImport(FoundationNetworking)
+  import FoundationNetworking
+#endif
+
+public enum ProviderTransportFailureReason: String, Sendable, Equatable, CaseIterable {
+  case timedOut = "timed_out"
+  case offline
+  case dnsFailed = "dns_failed"
+  case cannotConnect = "cannot_connect"
+  case connectionLost = "connection_lost"
+  case tlsFailed = "tls_failed"
+  case badURL = "bad_url"
+  case redirectFailed = "redirect_failed"
+  case cancelled
+  case keychain
+  case other
+
+  public init(urlErrorCode code: URLError.Code) {
+    switch code {
+    case .timedOut:
+      self = .timedOut
+    case .notConnectedToInternet:
+      self = .offline
+    case .cannotFindHost, .dnsLookupFailed:
+      self = .dnsFailed
+    case .cannotConnectToHost:
+      self = .cannotConnect
+    case .networkConnectionLost:
+      self = .connectionLost
+    case .secureConnectionFailed,
+      .serverCertificateHasBadDate,
+      .serverCertificateUntrusted,
+      .serverCertificateHasUnknownRoot,
+      .serverCertificateNotYetValid,
+      .clientCertificateRejected,
+      .clientCertificateRequired:
+      self = .tlsFailed
+    case .badURL, .unsupportedURL:
+      self = .badURL
+    case .httpTooManyRedirects, .redirectToNonExistentLocation:
+      self = .redirectFailed
+    case .cancelled:
+      self = .cancelled
+    default:
+      #if canImport(Darwin)
+        if code == .dataNotAllowed || code == .internationalRoamingOff {
+          self = .offline
+          return
+        }
+        if code == .appTransportSecurityRequiresSecureConnection {
+          self = .tlsFailed
+          return
+        }
+      #endif
+      self = .other
+    }
+  }
+
+  public init(error: Error) {
+    if error is CancellationError {
+      self = .cancelled
+    } else if let urlError = error as? URLError {
+      self.init(urlErrorCode: urlError.code)
+    } else {
+      let nsError = error as NSError
+      if nsError.domain == NSURLErrorDomain {
+        self.init(urlErrorCode: URLError.Code(rawValue: nsError.code))
+      } else {
+        self = .other
+      }
+    }
+  }
+}
+
 public enum ProviderError: Error, LocalizedError, Sendable, Equatable {
   case invalidDefinition(String)
   case duplicateProvider(ProviderID)
@@ -21,7 +95,11 @@ public enum ProviderError: Error, LocalizedError, Sendable, Equatable {
   case invalidRequest(String)
   case provider(status: Int, message: String)
   case midStreamProvider(code: String?, message: String)
-  case transport(message: String, completionUnknown: Bool)
+  case transport(
+    message: String,
+    completionUnknown: Bool,
+    reason: ProviderTransportFailureReason? = nil
+  )
   case invalidResponse
   case emptyOutput
   case prematureStreamEnd
@@ -59,7 +137,7 @@ public enum ProviderError: Error, LocalizedError, Sendable, Equatable {
     case .invalidRequest(let message): message
     case .provider(_, let message): message
     case .midStreamProvider(_, let message): message
-    case .transport(let message, _): message
+    case .transport(let message, _, _): message
     case .invalidResponse: "The provider returned an invalid response."
     case .emptyOutput: "The provider returned an empty response."
     case .prematureStreamEnd: "The provider stream ended before completion."

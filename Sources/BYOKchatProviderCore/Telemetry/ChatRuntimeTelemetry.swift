@@ -346,7 +346,11 @@ struct ChatRuntimeTelemetry: Sendable {
       return .init(errorCode: "cancelled", classification: "cancelled")
     }
     guard let error = error as? ProviderError else {
-      return .init(errorCode: "unknown", classification: "unknown")
+      let classified = BYOKAnalyticsErrorClassifier.classify(error)
+      return .init(
+        errorCode: classified.reason == "unknown" ? "unknown" : classified.reason,
+        classification: "unknown"
+      )
     }
 
     switch error {
@@ -369,13 +373,25 @@ struct ChatRuntimeTelemetry: Sendable {
       return .init(errorCode: "invalid_endpoint", classification: "endpoint", httpStatus: 404)
     case .provider(let status, _):
       return .init(errorCode: "provider_http", classification: "http", httpStatus: status)
-    case .midStreamProvider:
-      return .init(errorCode: "mid_stream_provider", classification: "provider_stream")
-    case .transport(_, let completionUnknown):
+    case .midStreamProvider(let code, _):
+      var metadata: [String: String] = [:]
+      if let code = BYOKAnalyticsErrorClassifier.sanitizedProviderErrorCode(code) {
+        metadata["providerErrorCode"] = code
+      }
+      return .init(
+        errorCode: "mid_stream_provider",
+        classification: "provider_stream",
+        metadata: metadata
+      )
+    case .transport(_, let completionUnknown, let reason):
+      var metadata: [String: String] = ["completionUnknown": String(completionUnknown)]
+      if let reason {
+        metadata["transportReason"] = reason.rawValue
+      }
       return .init(
         errorCode: "transport",
         classification: "transport",
-        metadata: ["completionUnknown": String(completionUnknown)]
+        metadata: metadata
       )
     case .invalidResponse:
       return .init(errorCode: "invalid_response", classification: "provider_response")

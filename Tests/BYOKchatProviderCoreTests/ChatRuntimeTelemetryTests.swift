@@ -268,6 +268,34 @@ import Testing
   #expect(rateLimit.errorCode == "rate_limited")
   #expect(rateLimit.httpStatus == 429)
   #expect(rateLimit.metadata["retryAfterProvided"] == "true")
+
+  let transportTimeout = ChatRuntimeTelemetry.failureDescriptor(
+    for: ProviderError.transport(
+      message: "The request timed out.",
+      completionUnknown: true,
+      reason: .timedOut
+    )
+  )
+  #expect(transportTimeout.errorCode == "transport")
+  #expect(transportTimeout.metadata["completionUnknown"] == "true")
+  #expect(transportTimeout.metadata["transportReason"] == "timed_out")
+
+  let midStream = ChatRuntimeTelemetry.failureDescriptor(
+    for: ProviderError.midStreamProvider(
+      code: "overloaded_error",
+      message: "Private server error detail"
+    )
+  )
+  #expect(midStream.errorCode == "mid_stream_provider")
+  #expect(midStream.metadata["providerErrorCode"] == "overloaded_error")
+
+  let midStreamUnsafeCode = ChatRuntimeTelemetry.failureDescriptor(
+    for: ProviderError.midStreamProvider(
+      code: "https://secret.example/token=abc",
+      message: "Private"
+    )
+  )
+  #expect(midStreamUnsafeCode.metadata["providerErrorCode"] == nil)
 }
 
 private func waitForRuntimeTelemetry(
