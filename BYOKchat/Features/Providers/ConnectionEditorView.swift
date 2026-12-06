@@ -69,6 +69,7 @@ struct ConnectionEditorView: View {
   /// pre-fills/updates with the provider-named suggestion.
   @State private var didEditName = false
   @State private var isApplyingSuggestedLabel = false
+  @State private var suppressNextModelTestInvalidation = false
 
   init(
     model: ProviderManagementModel,
@@ -407,7 +408,13 @@ struct ConnectionEditorView: View {
       }
     }
     .onChange(of: discoveryInput) { _, _ in invalidateDiscovery() }
-    .onChange(of: selectedModelID) { _, _ in invalidateConnectionTest() }
+    .onChange(of: selectedModelID) { _, _ in
+      if suppressNextModelTestInvalidation {
+        suppressNextModelTestInvalidation = false
+        return
+      }
+      invalidateConnectionTest()
+    }
     .onChange(of: hasAdvancedError) { _, hasError in
       if hasError && !isAdvancedExpanded {
         withAnimation(.snappy(duration: 0.22)) {
@@ -583,6 +590,15 @@ struct ConnectionEditorView: View {
       credentialRows
       testConnectionButton
       connectionTestStatusRow
+      if connectionTestState == .idle,
+        hasValidPreviewCredentialsAndEndpoint,
+        previewTargetModelID == nil,
+        draftDefinition.modelsPath == nil
+      {
+        Text("Select or enter a model ID below to test this connection.")
+          .font(.caption)
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
     } header: {
       Text("Connection")
     } footer: {
@@ -607,6 +623,16 @@ struct ConnectionEditorView: View {
         .onChange(of: baseURL) { _, _ in isDirty = true }
     }
     .padding(.vertical, 2)
+    if !baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+      resolvedDraftEndpoint == nil
+    {
+      Label(
+        "Enter a valid URL starting with http:// or https://.",
+        systemImage: "exclamationmark.triangle.fill"
+      )
+      .font(.caption)
+      .foregroundStyle(.red)
+    }
     if showsPhysicalDeviceLoopbackWarning {
       loopbackWarningLabel
     }
@@ -625,6 +651,16 @@ struct ConnectionEditorView: View {
         .onChange(of: baseURL) { _, _ in isDirty = true }
     }
     .padding(.vertical, 2)
+    if !baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+      resolvedDraftEndpoint == nil
+    {
+      Label(
+        "Enter a valid URL starting with http:// or https://.",
+        systemImage: "exclamationmark.triangle.fill"
+      )
+      .font(.caption)
+      .foregroundStyle(.red)
+    }
     if showsPhysicalDeviceLoopbackWarning {
       loopbackWarningLabel
     }
@@ -706,6 +742,14 @@ struct ConnectionEditorView: View {
         .font(.caption)
         .foregroundStyle(.green)
         .fixedSize(horizontal: false, vertical: true)
+    case .connectedNoModels:
+      Label(
+        "Connected — server reachable, no models installed yet",
+        systemImage: "checkmark.circle.fill"
+      )
+      .font(.caption)
+      .foregroundStyle(.green)
+      .fixedSize(horizontal: false, vertical: true)
     case .failed(let message):
       Label(message, systemImage: "exclamationmark.triangle.fill")
         .font(.caption)
@@ -974,7 +1018,7 @@ struct ConnectionEditorView: View {
   private var canTestConnection: Bool {
     connectionTestState != .testing
       && hasValidPreviewCredentialsAndEndpoint
-      && previewTargetModelID != nil
+      && (previewTargetModelID != nil || draftDefinition.modelsPath != nil)
   }
 
   private var modelSelection: Binding<ModelID?> {
@@ -1341,7 +1385,9 @@ struct ConnectionEditorView: View {
   }
 
   private func runPreSaveConnectionTest() {
-    guard let targetModelID = previewTargetModelID else {
+    let initialTargetModelID = previewTargetModelID
+    let canDiscoverModelFirst = draftDefinition.modelsPath != nil
+    guard initialTargetModelID != nil || canDiscoverModelFirst else {
       connectionTestState = .failed("Select or add a model first to test this connection.")
       return
     }
@@ -1364,7 +1410,30 @@ struct ConnectionEditorView: View {
           connectionTestTask = nil
         }
       }
+      var testedModelID = initialTargetModelID
       do {
+        if testedModelID == nil {
+          let models = try await model.previewModels(
+            for: resolved,
+            storedCredentialAccountID: storedCredentialID
+          )
+          guard !Task.isCancelled, connectionTestID == requestID, discoveryInput == input else {
+            return
+          }
+          discoveredModels = models
+          discoveryState = .loaded(modelCount: models.count)
+          isDirty = true
+          guard let discoveredTarget = modelRecords.first?.model.id else {
+            connectionTestState = .connectedNoModels
+            return
+          }
+          if selectedModelID != discoveredTarget {
+            suppressNextModelTestInvalidation = true
+            selectedModelID = discoveredTarget
+          }
+          testedModelID = discoveredTarget
+        }
+        guard let targetModelID = testedModelID else { return }
         try await model.testConnectionPreview(
           for: resolved,
           modelID: targetModelID,
@@ -1375,9 +1444,12 @@ struct ConnectionEditorView: View {
         else { return }
         connectionTestState = .connectedVerified(modelID: targetModelID.rawValue)
       } catch {
-        guard !Task.isCancelled, connectionTestID == requestID, discoveryInput == input,
-          previewTargetModelID == targetModelID
-        else { return }
+        guard !Task.isCancelled, connectionTestID == requestID, discoveryInput == input else {
+          return
+        }
+        if let targetModelID = testedModelID, previewTargetModelID != targetModelID {
+          return
+        }
         connectionTestState = .failed("Connection failed: \(error.localizedDescription)")
       }
     }
@@ -1644,6 +1716,7 @@ struct ConnectionEditorView: View {
     case idle
     case testing
     case connectedVerified(modelID: String)
+    case connectedNoModels
     case failed(String)
   }
 
