@@ -36,21 +36,22 @@ final class ProviderWorkspaceTests: XCTestCase {
     let editedSimulatorURL = URL(string: "https://simulator-alt.example.test/api")!
 
     for definition in BuiltInProviders.all {
+      let kind = ProviderKind(providerID: definition.id)
       let account = try await manager.createAccount(
-        kind: ProviderKind(providerID: definition.id),
+        kind: kind,
         label: "\(definition.displayName) Simulator",
         credential: definition.authentication == .none ? nil : "test-key",
         baseURLOverride: initialSimulatorURL
       )
       let initialResolved = try await manager.resolvedAccount(id: account.id)
-      XCTAssertEqual(initialResolved.baseURLOverride, initialSimulatorURL)
+      XCTAssertEqual(initialResolved.baseURLOverride, kind.normalizedBaseURL(initialSimulatorURL))
 
       var edited = account
       edited.baseURLOverride = editedSimulatorURL
       try await manager.updateAccount(edited)
 
       let editedResolved = try await manager.resolvedAccount(id: account.id)
-      XCTAssertEqual(editedResolved.baseURLOverride, editedSimulatorURL)
+      XCTAssertEqual(editedResolved.baseURLOverride, kind.normalizedBaseURL(editedSimulatorURL))
     }
   }
 
