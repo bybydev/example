@@ -223,7 +223,7 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   let date = try #require(ISO8601DateFormatter().date(from: "2026-10-07T02:00:00Z"))
   let account = ProviderAccount(kind: .deepSeek, id: "d", providerID: "deepseek", label: "D")
   let peak = try #require(ModelPriceResolver.resolve(account: account, modelID: "deepseek-v4-flash", model: nil, at: date))
-  #expect(peak.rates.input == "0.3" && peak.version == "2026-11-23:peak")
+  #expect(peak.rates.input == "0.3" && peak.version == "2026-12-06:peak")
   #expect(peak.timeRule != nil)
   let offPeakDate = try #require(ISO8601DateFormatter().date(from: "2026-10-07T04:00:00Z"))
   #expect(ModelPriceResolver.resolve(account: account, modelID: "deepseek-v4-flash", model: nil, at: offPeakDate)?.rates.input == "0.15")
@@ -238,16 +238,16 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   let gptOSS120B = try #require(
     ModelPriceResolver.resolve(account: groq, modelID: "openai/gpt-oss-120b", model: nil)
   )
-  #expect(gptOSS120B.rates.input == "0.15")
-  #expect(gptOSS120B.rates.output == "0.6")
-  #expect(gptOSS120B.rates.cachedInput == "0.075")
+  #expect(gptOSS120B.rates.input == "0.33")
+  #expect(gptOSS120B.rates.output == "0.71")
+  #expect(gptOSS120B.rates.cachedInput == "0.17")
 
   let gptOSS20B = try #require(
     ModelPriceResolver.resolve(account: groq, modelID: "openai/gpt-oss-20b", model: nil)
   )
-  #expect(gptOSS20B.rates.input == "0.075")
-  #expect(gptOSS20B.rates.output == "0.3")
-  #expect(gptOSS20B.rates.cachedInput == "0.0375")
+  #expect(gptOSS20B.rates.input == "0.17")
+  #expect(gptOSS20B.rates.output == "0.36")
+  #expect(gptOSS20B.rates.cachedInput == "0.09")
 
   let qwen38 = try #require(
     ModelPriceResolver.resolve(account: groq, modelID: "qwen/qwen3.8-27b", model: nil)
@@ -280,6 +280,13 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(qwen37Plus.rates.input == "0.4")
   #expect(qwen37Plus.rates.output == "1.6")
   #expect(qwen37Plus.rates.cachedInput == "0.04")
+  let qwen37Standard = qwen37Plus.rates(for: ProviderUsage(inputTokens: 256_000, outputTokens: 1_000))
+  #expect(qwen37Standard.input == "0.4")
+  #expect(qwen37Standard.output == "1.6")
+  let qwen37Long = qwen37Plus.rates(for: ProviderUsage(inputTokens: 256_001, outputTokens: 1_000))
+  #expect(qwen37Long.input == "1.2")
+  #expect(qwen37Long.output == "4.8")
+  #expect(qwen37Long.cachedInput == "0.12")
 
   // Beijing endpoint uses different regional pricing and must not inherit Singapore catalog rates.
   let chinaAccount = ProviderAccount(
@@ -312,6 +319,13 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(kimiPro.rates.input == "2")
   #expect(kimiPro.rates.output == "10")
   #expect(kimiPro.rates.cachedInput == "0.2")
+
+  let qwen4Max = try #require(
+    ModelPriceResolver.resolve(account: together, modelID: "Qwen/Qwen4-Max", model: nil)
+  )
+  #expect(qwen4Max.rates.input == "1.425")
+  #expect(qwen4Max.rates.output == "4.275")
+  #expect(qwen4Max.rates.cachedInput == "0.07125")
 
   let gptOSS = try #require(
     ModelPriceResolver.resolve(account: together, modelID: "openai/gpt-oss-120b", model: nil)
@@ -372,6 +386,15 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(kimiPro.rates.output == "10")
   #expect(kimiPro.rates.cachedInput == "0.2")
 
+  let qwen4Max = try #require(
+    ModelPriceResolver.resolve(
+      account: fireworks, modelID: "accounts/fireworks/models/qwen4-max", model: nil
+    )
+  )
+  #expect(qwen4Max.rates.input == "1.5")
+  #expect(qwen4Max.rates.output == "4.5")
+  #expect(qwen4Max.rates.cachedInput == "0.075")
+
   let gptOSS = try #require(
     ModelPriceResolver.resolve(
       account: fireworks, modelID: "accounts/fireworks/models/gpt-oss-120b", model: nil
@@ -397,8 +420,7 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
 }
 
 @Test func geminiCurrentCatalogPricingResolvesAndRespectsExpiry() throws {
-  let active = try #require(ISO8601DateFormatter().date(from: "2026-11-20T00:00:00Z"))
-  let carbonExpiry = try #require(ISO8601DateFormatter().date(from: "2026-12-01T00:00:00Z"))
+  let active = try #require(ISO8601DateFormatter().date(from: "2026-12-06T00:00:00Z"))
   let flashExpiry = try #require(ISO8601DateFormatter().date(from: "2027-01-01T00:00:00Z"))
   let gemini = ProviderAccount(kind: .gemini, id: "g", providerID: "gemini", label: "Gemini")
 
@@ -409,15 +431,16 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-3.8-flash", model: nil, at: flashExpiry) == nil)
 
   let carbon = try #require(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-4-carbon", model: nil, at: active))
-  #expect(carbon.rates.input == "2")
-  #expect(carbon.rates.output == "10")
-  #expect(carbon.rates.cachedInput == "0.1")
-  #expect(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-4-carbon", model: nil, at: carbonExpiry) == nil)
+  #expect(carbon.rates.input == "4")
+  #expect(carbon.rates.output == "20")
+  #expect(carbon.rates.cachedInput == "0.2")
+  #expect(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-4-carbon", model: nil, at: flashExpiry)?.rates.input == "4")
 
   let argon = try #require(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-4-argon", model: nil, at: active))
-  #expect(argon.rates.input == "2")
-  #expect(argon.rates.output == "10")
-  #expect(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-4-argon", model: nil, at: carbonExpiry) == nil)
+  #expect(argon.rates.input == "4")
+  #expect(argon.rates.output == "20")
+  #expect(argon.rates.cachedInput == "0.2")
+  #expect(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-4-argon", model: nil, at: flashExpiry)?.rates.input == "4")
   #expect(
     ModelPriceResolver.responseModelMatches(
       account: gemini,
@@ -476,6 +499,12 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
 
 @Test func zAIPricingResolvesForDefaultEndpointOnly() throws {
   let account = ProviderAccount(kind: .zAI, id: "z", providerID: "zai", label: "Z.ai")
+  let glm54 = try #require(ModelPriceResolver.resolve(account: account, modelID: "glm-5.4", model: nil))
+  #expect(glm54.source == "bundledCatalog")
+  #expect(glm54.rates.input == "1.4")
+  #expect(glm54.rates.output == "4.4")
+  #expect(glm54.rates.cachedInput == "0.26")
+
   let glm53 = try #require(ModelPriceResolver.resolve(account: account, modelID: "glm-5.3", model: nil))
   #expect(glm53.source == "bundledCatalog")
   #expect(glm53.rates.input == "1.4")
@@ -520,6 +549,12 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
 
 @Test func minimaxPricingResolvesForGlobalEndpointWithLongContextTier() throws {
   let account = ProviderAccount(kind: .minimax, id: "mm", providerID: "minimax", label: "MiniMax")
+  let m4 = try #require(ModelPriceResolver.resolve(account: account, modelID: "MiniMax-M4", model: nil))
+  #expect(m4.source == "bundledCatalog")
+  #expect(m4.rates.input == "0.8")
+  #expect(m4.rates.output == "3.1")
+  #expect(m4.rates.cachedInput == "0.05")
+
   let flash = try #require(ModelPriceResolver.resolve(account: account, modelID: "MiniMax-M3.1-Flash", model: nil))
   #expect(flash.source == "bundledCatalog")
   #expect(flash.rates.input == "0.15")

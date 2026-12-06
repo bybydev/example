@@ -74,6 +74,8 @@ import Testing
   #expect(zAI.modelsPath == "/models")
   #expect(zAI.chatCompletionsPath == "/chat/completions")
   #expect(zAI.kind == .zAI)
+  #expect(zAI.seedModels.first?.id == "glm-5.4")
+  #expect(zAI.seedModels.contains { $0.id == "glm-5.4" })
   #expect(zAI.seedModels.contains { $0.id == "glm-5.3" })
   #expect(zAI.seedModels.contains { $0.id == "glm-5.3-flash" })
   #expect(zAI.seedModels.contains { $0.id == "glm-5.3-flashx" })
@@ -84,6 +86,10 @@ import Testing
   #expect(zAI.seedModels.contains { $0.id == "glm-5" })
   #expect(zAI.seedModels.contains { $0.id == "glm-4.7" })
   #expect(zAI.seedModels.contains { $0.id == "glm-4.7-flash" })
+  let glm54 = try #require(zAI.seedModels.first { $0.id == "glm-5.4" })
+  #expect(glm54.contextWindow == 1_000_000)
+  #expect(glm54.maxOutputTokens == 128_000)
+  #expect(glm54.inputModalities.contains("image"))
   let glm53 = try #require(zAI.seedModels.first { $0.id == "glm-5.3" })
   #expect(glm53.contextWindow == 1_000_000)
   #expect(glm53.maxOutputTokens == 128_000)
@@ -123,9 +129,13 @@ import Testing
   #expect(minimax.modelsPath == "/models")
   #expect(minimax.chatCompletionsPath == "/chat/completions")
   #expect(minimax.kind == .minimax)
-  #expect(minimax.seedModels.map(\.id) == ["MiniMax-M3.1-Flash", "MiniMax-M3"])
-  let m31Flash = try #require(minimax.seedModels.first)
-  #expect(m31Flash.id == "MiniMax-M3.1-Flash")
+  #expect(minimax.seedModels.map(\.id) == ["MiniMax-M4", "MiniMax-M3.1-Flash", "MiniMax-M3"])
+  let m4 = try #require(minimax.seedModels.first)
+  #expect(m4.id == "MiniMax-M4")
+  #expect(m4.contextWindow == 1_000_000)
+  #expect(m4.maxOutputTokens == 524_288)
+  #expect(m4.inputModalities.contains("image"))
+  let m31Flash = try #require(minimax.seedModels.first { $0.id == "MiniMax-M3.1-Flash" })
   #expect(m31Flash.contextWindow == 1_000_000)
   #expect(m31Flash.maxOutputTokens == 512_000)
   #expect(m31Flash.inputModalities.contains("image"))
@@ -227,6 +237,7 @@ import Testing
         "deepseek-ai/DeepSeek-V4-Pro-0813",
         "moonshotai/Kimi-K3.1-Pro",
         "zai-org/GLM-5.3-Flash",
+        "Qwen/Qwen4-Max",
         "openai/gpt-oss-120b",
       ]
   )
@@ -256,6 +267,7 @@ import Testing
         "accounts/fireworks/models/deepseek-v4p1-flash",
         "accounts/fireworks/models/kimi-k3p1-pro",
         "accounts/fireworks/models/glm-5p3-flash",
+        "accounts/fireworks/models/qwen4-max",
         "accounts/fireworks/models/qwen3p8-max",
         "accounts/fireworks/models/gpt-oss-120b",
       ]

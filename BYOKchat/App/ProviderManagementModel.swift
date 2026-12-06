@@ -279,6 +279,7 @@ final class ProviderManagementModel {
       }
       try await reloadSnapshot()
     }
+  }
 
   /// Scoped account update: fetches the current account from the workspace by
   /// ID and applies only the fields the caller passed. Callers never hand over

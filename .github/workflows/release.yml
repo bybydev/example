@@ -67,6 +67,9 @@ jobs:
           xcodebuild -version
           swift --version
 
+      - name: Validate model catalog
+        run: python3 scripts/validate_model_catalog.py --allow-expired
+
       - name: Install XcodeGen
         run: brew install xcodegen
 

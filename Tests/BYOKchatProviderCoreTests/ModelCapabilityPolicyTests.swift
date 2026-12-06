@@ -116,6 +116,12 @@ struct ModelCapabilityPolicyTests {
     let fixed = ModelCapabilityResolver.reasoningControl(kind: .xAI, modelID: "grok-4.20-0309-reasoning")
     #expect(fixed.choices == [.providerDefault, .on])
 
+    let glm54 = ModelCapabilityResolver.reasoningControl(kind: .zAI, modelID: "glm-5.4")
+    #expect(glm54.choices == [.providerDefault, .effort(.low), .effort(.high), .effort(.max)])
+    #expect(glm54.label(for: nil) == "Default (Max)")
+    #expect(glm54.normalize(.init(enabled: false)) == nil)
+    #expect(glm54.normalize(.init(enabled: true, effort: .high))?.effort == .high)
+
     let glm53 = ModelCapabilityResolver.reasoningControl(kind: .zAI, modelID: "glm-5.3")
     #expect(glm53.choices == [.providerDefault, .effort(.low), .effort(.high), .effort(.max)])
     #expect(glm53.label(for: nil) == "Default (Max)")
@@ -150,6 +156,15 @@ struct ModelCapabilityPolicyTests {
     let kimiK25 = ModelCapabilityResolver.reasoningControl(kind: .moonshot, modelID: "kimi-k2.5")
     #expect(kimiK25.choices == [.providerDefault, .off, .effort(.low), .effort(.high), .effort(.max)])
     #expect(kimiK25.normalize(.init(enabled: false))?.enabled == false)
+
+    let m4 = ModelCapabilityResolver.reasoningControl(kind: .minimax, modelID: "MiniMax-M4")
+    #expect(
+      m4.choices
+        == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh), .effort(.max)]
+    )
+    #expect(m4.label(for: nil) == "Default (Max)")
+    #expect(m4.normalize(.init(enabled: false)) == nil)
+    #expect(m4.normalize(.init(enabled: true, effort: .xhigh))?.effort == .xhigh)
 
     let m31Flash = ModelCapabilityResolver.reasoningControl(kind: .minimax, modelID: "MiniMax-M3.1-Flash")
     #expect(
@@ -237,6 +252,12 @@ struct ModelCapabilityPolicyTests {
     #expect(togetherDeepSeek.choices == [.providerDefault, .off, .on])
     #expect(togetherDeepSeek.normalize(.init(enabled: false))?.enabled == false)
 
+    let togetherQwen4 = ModelCapabilityResolver.reasoningControl(
+      kind: .together, modelID: "Qwen/Qwen4-Max"
+    )
+    #expect(togetherQwen4.choices == [.providerDefault, .off, .on])
+    #expect(togetherQwen4.normalize(.init(enabled: false))?.enabled == false)
+
     let togetherLlama = ModelCapabilityResolver.reasoningControl(
       kind: .together, modelID: "meta-llama/Llama-3.3-70B-Instruct-Turbo"
     )
@@ -260,6 +281,15 @@ struct ModelCapabilityPolicyTests {
     )
     #expect(fireworksDeepSeek.normalize(.init(enabled: false))?.enabled == false)
     #expect(fireworksDeepSeek.normalize(.init(enabled: true, effort: .medium))?.effort == .medium)
+
+    let fireworksQwen4 = ModelCapabilityResolver.reasoningControl(
+      kind: .fireworks, modelID: "accounts/fireworks/models/qwen4-max"
+    )
+    #expect(
+      fireworksQwen4.choices
+        == [.providerDefault, .off, .effort(.low), .effort(.medium), .effort(.high)]
+    )
+    #expect(fireworksQwen4.normalize(.init(enabled: false))?.enabled == false)
 
     let fireworksLlama = ModelCapabilityResolver.reasoningControl(
       kind: .fireworks, modelID: "accounts/fireworks/models/llama-v3p1-8b-instruct"
