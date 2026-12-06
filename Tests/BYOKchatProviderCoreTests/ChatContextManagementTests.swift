@@ -109,6 +109,89 @@ import Testing
   #expect(ChatContextBuilder.estimateTokens(chinese) >= 100)
 }
 
+@Test func unhydratedTextAttachmentUsesDeclaredByteCountForContextBudgeting() throws {
+  let largeText = ChatAttachment(
+    id: "text-1",
+    kind: .file,
+    filename: "payload.json",
+    mimeType: "application/json",
+    data: Data(),
+    declaredByteCount: 60_000
+  )
+  let conversation = ChatConversation(
+    providerID: "openrouter",
+    accountID: "account",
+    modelID: "model",
+    messages: [
+      ChatMessage(
+        role: .user,
+        content: "Older turn",
+        attachments: [largeText],
+        status: .complete
+      ),
+      ChatMessage(
+        role: .assistant,
+        content: "Acknowledged.",
+        status: .complete
+      ),
+      ChatMessage(
+        role: .user,
+        content: "Latest question",
+        status: .complete
+      ),
+    ]
+  )
+
+  let unlimited = try ChatContextBuilder.build(
+    conversation: conversation,
+    contextWindow: nil
+  )
+  #expect(unlimited.estimatedInputTokens >= 20_000)
+
+  let trimmed = try ChatContextBuilder.build(
+    conversation: conversation,
+    contextWindow: 4_096,
+    reservedOutputTokens: 256,
+    policy: noSafetyMarginPolicy()
+  )
+  #expect(trimmed.omittedMessageCount == 2)
+  #expect(trimmed.messages.map(\.role) == [.user])
+  #expect(trimmed.messages.first?.content == "Latest question")
+}
+
+@Test func unhydratedOversizedTextAttachmentOnLatestTurnThrowsContextExceeded() throws {
+  let hugeText = ChatAttachment(
+    id: "text-huge",
+    kind: .file,
+    filename: "dump.txt",
+    mimeType: "text/plain",
+    data: Data(),
+    declaredByteCount: 30_000
+  )
+  let conversation = ChatConversation(
+    providerID: "openrouter",
+    accountID: "account",
+    modelID: "model",
+    messages: [
+      ChatMessage(
+        role: .user,
+        content: "Summarize",
+        attachments: [hugeText],
+        status: .complete
+      )
+    ]
+  )
+
+  #expect(throws: ProviderError.self) {
+    _ = try ChatContextBuilder.build(
+      conversation: conversation,
+      contextWindow: 4_096,
+      reservedOutputTokens: 256,
+      policy: noSafetyMarginPolicy()
+    )
+  }
+}
+
 @Test func toolCallAndResultIDsContributeToContextEstimate() throws {
   let conversation = ChatConversation(
     providerID: "openrouter",

@@ -331,13 +331,17 @@ public enum ChatContextBuilder {
   private static func estimate(attachments: [ChatAttachment]) -> Int {
     attachments.reduce(0) { partial, attachment in
       let metadataCost = estimateTokens(attachment.filename) + estimateTokens(attachment.mimeType)
-      if let text = attachment.utf8Text {
+      if !attachment.data.isEmpty, let text = attachment.utf8Text {
         return partial + 16 + metadataCost + estimateTokens(text)
       }
-      if attachment.data.isEmpty, attachment.declaredByteCount ?? 0 > 0 {
-        // Metadata-only row: the bytes will be fetched before the provider
-        // call, so keep the same placeholder cost rather than dropping to the
-        // bare metadata floor.
+      if attachment.data.isEmpty, let declaredBytes = attachment.declaredByteCount, declaredBytes > 0 {
+        // Metadata-only row: the bytes will be fetched right before the provider
+        // call. Estimate text-like files conservatively from their declared byte
+        // length so large unhydrated text/code/JSON files never bypass budgeting.
+        if attachment.isTextLike {
+          let estimatedTextTokens = max(1, Int(ceil(Double(declaredBytes) / 3.0)))
+          return partial + 16 + metadataCost + estimatedTextTokens
+        }
         return partial + metadataCost + (attachment.isImage ? 1_024 : 2_048)
       }
       return partial + metadataCost + (attachment.isImage ? 1_024 : 2_048)

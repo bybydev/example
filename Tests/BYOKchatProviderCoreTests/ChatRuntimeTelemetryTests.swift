@@ -68,6 +68,68 @@ import Testing
   #expect(turnCompleted.metadata["operation"] == "send")
 }
 
+@Test func chatRuntimeTelemetryLogsSeedResolvedContextLimitsWhenModelRecordOmitsThem() async throws {
+  let location = temporaryRuntimeTelemetryLocation()
+  defer { try? FileManager.default.removeItem(at: location.directory) }
+
+  let recorder = TelemetryRecorder(
+    databaseURL: location.database,
+    configuration: runtimeTelemetryConfiguration(),
+    deviceID: "runtime-device",
+    sessionID: "runtime-session"
+  )
+
+  let providerWorkspace = ProviderWorkspaceStore(persistence: InMemoryProviderWorkspacePersistence())
+  try await providerWorkspace.load()
+  let seedModel = try #require(ProviderKind.openai.seedModels.first(where: { $0.contextWindow != nil }))
+  let account = ProviderAccount(
+    kind: .openai,
+    id: "openai-account",
+    providerID: "openai",
+    label: "OpenAI",
+    defaultModelID: seedModel.id
+  )
+  try await providerWorkspace.upsertAccount(account)
+  // Intentionally store a model record with nil contextWindow/maxOutputTokens
+  // to mirror providers whose /models endpoint omits token limits.
+  try await providerWorkspace.addManualModel(
+    ProviderModel(
+      providerID: "openai",
+      id: seedModel.id,
+      displayName: seedModel.displayName
+    ),
+    for: account.id
+  )
+
+  let conversations = ConversationStore(
+    persistence: InMemoryConversationWorkspacePersistence(),
+    blobs: InMemoryAttachmentBlobStore()
+  )
+  try await conversations.load()
+  let conversation = try await conversations.createConversation(
+    providerID: account.providerID,
+    accountID: account.id,
+    modelID: seedModel.id
+  )
+  let runtime = MockStreamingRuntime(mode: .success)
+  let chat = ChatRuntime(
+    providerRuntime: runtime,
+    providerWorkspace: providerWorkspace,
+    conversations: conversations,
+    telemetryRecorder: recorder,
+    partialPersistenceInterval: .zero
+  )
+
+  for try await _ in await chat.send(conversationID: conversation.id, userText: "Hello") {}
+
+  let events = await waitForRuntimeTelemetry(recorder, requiredNames: [.contextBuilt, .chatTurnCompleted])
+  let context = try #require(events.first(where: { $0.name == .contextBuilt }))
+  #expect(context.metadata["contextWindow"] == seedModel.contextWindow.map(String.init))
+  if let maxOutput = seedModel.maxOutputTokens {
+    #expect(context.metadata["modelMaxOutputTokens"] == String(maxOutput))
+  }
+}
+
 @Test func chatRuntimeClassifiesProviderFailureWithoutPersistingErrorText() async throws {
   let location = temporaryRuntimeTelemetryLocation()
   defer { try? FileManager.default.removeItem(at: location.directory) }

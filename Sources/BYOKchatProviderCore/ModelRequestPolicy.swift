@@ -35,9 +35,10 @@ public enum ModelRequestPolicy {
       return "\(attachment.filename) exceeds the 20 MB attachment limit."
     }
     let mime = attachment.mimeType.lowercased()
+    let isTextAttachment = !attachment.data.isEmpty ? (attachment.utf8Text != nil) : attachment.isTextLike
     let capability: ModelCapability = attachment.isImage ? .imageInput
       : mime.hasPrefix("audio/") ? .audioInput
-      : attachment.utf8Text != nil ? .textInput : .fileInput
+      : isTextAttachment ? .textInput : .fileInput
     if capabilities[capability] == .unsupported {
       return "\(attachment.filename) is not supported by the selected model. Choose another model or remove the attachment."
     }
@@ -48,7 +49,7 @@ public enum ModelRequestPolicy {
       if attachment.isImage, attachment.byteCount > 5 * 1_024 * 1_024 {
         return "\(attachment.filename) exceeds Anthropic's 5 MB image limit."
       }
-      if !attachment.isImage, attachment.utf8Text == nil, mime != "application/pdf" {
+      if !attachment.isImage, !isTextAttachment, mime != "application/pdf" {
         return "Anthropic supports text files, images, and PDFs. \(attachment.filename) must be converted first."
       }
     }
@@ -76,7 +77,7 @@ public enum ModelRequestPolicy {
     validateLatestUser: Bool = true
   ) throws -> [ProviderMessage] {
     let latestUser = messages.lastIndex { $0.role == .user }
-    return try messages.enumerated().compactMap { index, original in
+    let projected: [ProviderMessage] = try messages.enumerated().compactMap { index, original in
       var message = original
       let attachments = message.attachments ?? []
       if validateLatestUser, index == latestUser {
@@ -121,6 +122,45 @@ public enum ModelRequestPolicy {
         message.toolContinuation == nil { return nil }
       return message
     }
+
+    guard capabilities[.tools] == .unsupported else { return projected }
+
+    // Rewriting `.tool` rows to `.assistant` can leave consecutive `.assistant`
+    // messages (tool call -> tool result -> final answer), which strict
+    // alternating-role APIs such as Anthropic and Gemini reject. Coalesce
+    // adjacent plain-text assistant entries into one assistant turn.
+    var coalesced: [ProviderMessage] = []
+    coalesced.reserveCapacity(projected.count)
+    for message in projected {
+      if message.role == .assistant,
+        let last = coalesced.last,
+        last.role == .assistant,
+        (last.attachments ?? []).isEmpty,
+        (message.attachments ?? []).isEmpty,
+        (last.toolCalls ?? []).isEmpty,
+        (message.toolCalls ?? []).isEmpty,
+        (last.toolResults ?? []).isEmpty,
+        (message.toolResults ?? []).isEmpty,
+        last.toolContinuation == nil,
+        message.toolContinuation == nil
+      {
+        var merged = last
+        if !message.content.isEmpty {
+          merged.content += (merged.content.isEmpty ? "" : "\n\n") + message.content
+        }
+        if let incomingReasoning = message.reasoning, !incomingReasoning.isEmpty {
+          if let existingReasoning = merged.reasoning, !existingReasoning.isEmpty {
+            merged.reasoning = existingReasoning + "\n\n" + incomingReasoning
+          } else {
+            merged.reasoning = incomingReasoning
+          }
+        }
+        coalesced[coalesced.count - 1] = merged
+      } else {
+        coalesced.append(message)
+      }
+    }
+    return coalesced
   }
 
   public static func prepare(_ original: ProviderRequest, kind: ProviderKind) throws -> ProviderRequest {

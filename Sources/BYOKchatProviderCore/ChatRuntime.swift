@@ -277,8 +277,7 @@ public actor ChatRuntime {
       telemetry.contextBuilt(
         context,
         conversation: conversation,
-        model: model,
-        contextWindowKind: contextWindowKind,
+        capabilities: capabilities,
         requestIndex: 1,
         toolCount: tools.count,
         isContinuation: false,
@@ -582,8 +581,7 @@ public actor ChatRuntime {
           telemetry.contextBuilt(
             continuedContext,
             conversation: conversation,
-            model: model,
-            contextWindowKind: contextWindowKind,
+            capabilities: capabilities,
             requestIndex: toolRoundCount + 1,
             toolCount: tools.count,
             isContinuation: true,

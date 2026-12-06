@@ -432,8 +432,12 @@ struct ModelCapabilityPolicyTests {
     let prepared = try ModelRequestPolicy.prepare(original, kind: .openAICompatible)
     #expect(prepared.tools.isEmpty)
     #expect(prepared.messages.allSatisfy { $0.role != .tool && $0.toolCalls == nil && $0.toolResults == nil && $0.toolContinuation == nil })
+    // Adjacent assistant messages produced by projecting tool rounds coalesce into
+    // one assistant turn so strict alternating-role APIs (Anthropic, Gemini) stay valid.
+    #expect(prepared.messages.map(\.role) == [.user, .assistant, .user])
     #expect(prepared.messages[1].content.contains("weather"))
-    #expect(prepared.messages[2].content.contains("Sunny"))
+    #expect(prepared.messages[1].content.contains("Sunny"))
+    #expect(prepared.messages[1].content.contains("Sunny today."))
     #expect(original.messages[1].toolCalls == [call])
     #expect(original.messages[2].toolResults == [result])
     #expect(original.tools.count == 1)

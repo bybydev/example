@@ -46,8 +46,7 @@ struct ChatRuntimeTelemetry: Sendable {
   func contextBuilt(
     _ context: ChatContextResult,
     conversation: ChatConversation,
-    model: ProviderModel?,
-    contextWindowKind: ProviderContextWindowKind,
+    capabilities: ResolvedModelCapabilities,
     requestIndex: Int,
     toolCount: Int,
     isContinuation: Bool,
@@ -57,18 +56,18 @@ struct ChatRuntimeTelemetry: Sendable {
       "estimatedInputTokens": String(context.estimatedInputTokens),
       "includedMessageCount": String(context.messages.count),
       "omittedMessageCount": String(context.omittedMessageCount),
-      "contextWindowKind": contextWindowKind.rawValue,
+      "contextWindowKind": capabilities.contextWindowKind.rawValue,
       "requestIndex": String(requestIndex),
       "toolCount": String(toolCount),
       "isContinuation": String(isContinuation),
     ]
-    if let contextWindow = model?.contextWindow {
+    if let contextWindow = capabilities.contextWindow {
       metadata["contextWindow"] = String(contextWindow)
     }
     if let maxOutputTokens = conversation.options.maxOutputTokens {
       metadata["requestedMaxOutputTokens"] = String(maxOutputTokens)
     }
-    if let modelMaxOutputTokens = model?.maxOutputTokens {
+    if let modelMaxOutputTokens = capabilities.maxOutputTokens {
       metadata["modelMaxOutputTokens"] = String(modelMaxOutputTokens)
     }
 
