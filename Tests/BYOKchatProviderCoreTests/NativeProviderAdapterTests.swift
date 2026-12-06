@@ -363,13 +363,14 @@ private func nativeAccount(_ providerID: ProviderID) -> ResolvedProviderAccount 
   #expect(partial.usage?.inputTokens == nil)
 }
 
-@Test func geminiBillsThinkingAsOutputAndMarksCacheStorageUnpriced() async throws {
+@Test func geminiBillsThinkingAsOutputAndAllowsImplicitCacheHitsWithoutUnpricedFlag() async throws {
   let data = Data(#"{"modelVersion":"gemini-3.6-flash","candidates":[{"content":{"parts":[{"text":"OK"}]},"finishReason":"STOP"}],"usageMetadata":{"promptTokenCount":100,"candidatesTokenCount":10,"thoughtsTokenCount":20,"cachedContentTokenCount":5}}"#.utf8)
   let adapter = GeminiGenerateContentAdapter(definition: BuiltInProviders.gemini, transport: NativeMockTransport(data: data))
   let response = try await adapter.generate(request: .init(model: "gemini-3.6-flash", messages: [.init(role: .user, content: "Hi")]), account: nativeAccount("gemini"))
   #expect(response.usage?.outputTokens == 30)
   #expect(response.usage?.reasoningTokens == 20)
-  #expect(response.usage?.hasUnpricedCharges == true)
+  #expect(response.usage?.cachedInputTokens == 5)
+  #expect(response.usage?.hasUnpricedCharges == nil)
 }
 
 @Test func gemini4HydrogenSendsThinkingLevelXHighAndStripsSamplingParameters() async throws {

@@ -229,7 +229,7 @@ public enum ModelPriceResolver {
       validUntil: entry.validUntil,
       timeRule: entry.peakMultiplier == nil ? nil : "UTC weekdays 01:00–04:00 and 06:00–10:00; peak multiplier " + (entry.peakMultiplier ?? ""),
       contextNote: entry.contextNote,
-      supportsCacheWriteDuration: entry.provider == "anthropic"
+      supportsCacheWriteDuration: entry.provider == "anthropic" || entry.rates.longCacheWrite != nil
     )
   }
 

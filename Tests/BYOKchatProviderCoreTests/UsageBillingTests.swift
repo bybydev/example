@@ -643,7 +643,24 @@ func analyticsRangesClampHistoryAfterEntitlementLoss() {
   #expect(astra62.rates.cachedInput == "0.4")
   #expect(astra62.rates.cacheWrite == "10")
   #expect(astra62.rates.longCacheWrite == "20")
+  #expect(astra62.supportsCacheWriteDuration == true)
   #expect(astra62.longContextThreshold == 272_000)
+  let astraUnknownTTL = ChatBilling.requestBilling(
+    metadata: [:],
+    usage: ProviderUsage(inputTokens: 1_000, outputTokens: 100, cachedInputTokens: 0, cacheWriteTokens: 200),
+    pricing: astra62
+  )
+  #expect(!astraUnknownTTL.isComplete)
+  #expect(astraUnknownTTL.missingDimensions.contains("cache write duration"))
+  let astraKnownTTL = ChatBilling.requestBilling(
+    metadata: [:],
+    usage: ProviderUsage(
+      inputTokens: 1_000, outputTokens: 100, cachedInputTokens: 0,
+      cacheWriteTokens: 200, longCacheWriteTokens: 50
+    ),
+    pricing: astra62
+  )
+  #expect(astraKnownTTL.isComplete)
   let astra62Long = astra62.rates(for: ProviderUsage(inputTokens: 300_000, outputTokens: 1_000))
   #expect(astra62Long.input == "16")
   #expect(astra62Long.output == "60")

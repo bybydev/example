@@ -895,8 +895,7 @@ private struct GeminiUsage: Decodable {
       inputTokens: promptTokenCount,
       outputTokens: outputTokens,
       cachedInputTokens: cachedContentTokenCount ?? (promptTokenCount == nil ? nil : 0),
-      reasoningTokens: thoughtsTokenCount,
-      hasUnpricedCharges: (cachedContentTokenCount ?? 0) > 0 ? true : nil
+      reasoningTokens: thoughtsTokenCount
     )
   }
 }

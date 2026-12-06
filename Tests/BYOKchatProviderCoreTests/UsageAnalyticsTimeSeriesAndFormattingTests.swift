@@ -179,4 +179,37 @@ struct UsageAnalyticsTimeSeriesAndFormattingTests {
     #expect(context?.omittedMessageCount == 2)
     #expect(context?.isEstimated == false)
   }
+
+  @Test func tokenMixSubtractsCachedAndReasoningWithoutDoubleCounting() {
+    var reasoningAggregate = ChatUsageAggregate()
+    reasoningAggregate.inputTokens = 1_000
+    reasoningAggregate.cachedInputTokens = 400
+    reasoningAggregate.cacheWriteTokens = 100
+    reasoningAggregate.outputTokens = 500
+    reasoningAggregate.reasoningTokens = 300
+
+    let mix = UsageAnalyticsTokenMix(aggregate: reasoningAggregate)
+    #expect(mix.freshInputTokens == 600)
+    #expect(mix.cachedInputTokens == 400)
+    #expect(mix.answerOutputTokens == 200)
+    #expect(mix.reasoningTokens == 300)
+    #expect(mix.cacheWriteTokens == 100)
+    #expect(mix.totalTokens == 1_500)
+    #expect(mix.totalTokens == reasoningAggregate.totalTokens)
+    #expect(mix.outputRowLabel == "Answer Output")
+    #expect(mix.cacheHitRate == 0.4)
+    #expect(abs(mix.share(for: mix.freshInputTokens) - 0.4) < 0.0001)
+    #expect(abs(mix.share(for: mix.answerOutputTokens) - (200.0 / 1_500.0)) < 0.0001)
+    #expect(abs(mix.share(for: mix.reasoningTokens) - 0.2) < 0.0001)
+
+    var plainAggregate = ChatUsageAggregate()
+    plainAggregate.inputTokens = 500
+    plainAggregate.outputTokens = 250
+    let plainMix = UsageAnalyticsTokenMix(aggregate: plainAggregate)
+    #expect(plainMix.outputRowLabel == "Output")
+    #expect(plainMix.answerOutputTokens == 250)
+    #expect(plainMix.reasoningTokens == 0)
+    #expect(plainMix.cacheHitRate == nil)
+    #expect(plainMix.totalTokens == 750)
+  }
 }

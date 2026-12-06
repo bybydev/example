@@ -1027,22 +1027,14 @@ struct MacAnalyticsView: View {
   // MARK: - Token Mix & Efficiency Card
 
   private func tokenMixCard(aggregate: ChatUsageAggregate) -> some View {
-    let cachedInput = min(max(0, aggregate.cachedInputTokens), max(0, aggregate.inputTokens))
-    let freshInput = max(0, aggregate.inputTokens - cachedInput)
-    let output = max(0, aggregate.outputTokens)
-    let reasoning = max(0, aggregate.reasoningTokens)
-    let totalVisual = Double(freshInput + cachedInput + output + reasoning)
+    let mix = UsageAnalyticsTokenMix(aggregate: aggregate)
 
     let segments: [MacAnalyticsBarSegment] = [
-      .init(id: "fresh-input", label: "Fresh Input", value: Double(freshInput), color: theme.accent),
-      .init(id: "cached-input", label: "Cached Input", value: Double(cachedInput), color: theme.success),
-      .init(id: "output", label: "Output", value: Double(output), color: Color.teal),
-      .init(id: "reasoning", label: "Reasoning", value: Double(reasoning), color: Color.indigo),
+      .init(id: "fresh-input", label: "Fresh Input", value: Double(mix.freshInputTokens), color: theme.accent),
+      .init(id: "cached-input", label: "Cached Input", value: Double(mix.cachedInputTokens), color: theme.success),
+      .init(id: "output", label: mix.outputRowLabel, value: Double(mix.answerOutputTokens), color: Color.teal),
+      .init(id: "reasoning", label: "Reasoning", value: Double(mix.reasoningTokens), color: Color.indigo),
     ]
-
-    let cacheHitRate: Double? = aggregate.inputTokens > 0 && aggregate.cachedInputTokens > 0
-      ? min(max(Double(aggregate.cachedInputTokens) / Double(aggregate.inputTokens), 0), 1)
-      : nil
 
     return MacAnalyticsCardContainer {
       HStack(spacing: 8) {
@@ -1052,7 +1044,7 @@ struct MacAnalyticsView: View {
 
         Spacer(minLength: 8)
 
-        if let cacheHitRate {
+        if let cacheHitRate = mix.cacheHitRate {
           Text("\(macUsagePercent(cacheHitRate)) cache hit")
             .font(.caption2.weight(.semibold).monospacedDigit())
             .foregroundStyle(theme.success)
@@ -1062,7 +1054,7 @@ struct MacAnalyticsView: View {
         }
       }
 
-      if aggregate.totalTokens == 0 && reasoning == 0 {
+      if mix.isEmpty {
         Text("Input, cached, output, and reasoning token proportions appear here once replies are recorded.")
           .font(.callout)
           .foregroundStyle(theme.textMuted)
@@ -1073,43 +1065,43 @@ struct MacAnalyticsView: View {
         VStack(spacing: 8) {
           tokenMixRow(
             label: "Fresh Input",
-            tokens: freshInput,
-            share: totalVisual > 0 ? Double(freshInput) / totalVisual : 0,
+            tokens: mix.freshInputTokens,
+            share: mix.share(for: mix.freshInputTokens),
             color: theme.accent
           )
           tokenMixRow(
             label: "Cached Input",
-            tokens: cachedInput,
-            share: totalVisual > 0 ? Double(cachedInput) / totalVisual : 0,
+            tokens: mix.cachedInputTokens,
+            share: mix.share(for: mix.cachedInputTokens),
             color: theme.success
           )
           tokenMixRow(
-            label: "Output",
-            tokens: output,
-            share: totalVisual > 0 ? Double(output) / totalVisual : 0,
+            label: mix.outputRowLabel,
+            tokens: mix.answerOutputTokens,
+            share: mix.share(for: mix.answerOutputTokens),
             color: Color.teal
           )
-          if reasoning > 0 {
+          if mix.reasoningTokens > 0 {
             tokenMixRow(
               label: "Reasoning",
-              tokens: reasoning,
-              share: totalVisual > 0 ? Double(reasoning) / totalVisual : 0,
+              tokens: mix.reasoningTokens,
+              share: mix.share(for: mix.reasoningTokens),
               color: Color.indigo
             )
           }
         }
 
-        if aggregate.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 {
+        if mix.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 {
           Rectangle()
             .fill(theme.separator.opacity(0.55))
             .frame(height: 1)
 
           HStack(spacing: 14) {
-            if aggregate.cacheWriteTokens > 0 {
+            if mix.cacheWriteTokens > 0 {
               compactBadgeStat(
                 icon: "square.and.arrow.down",
                 label: "Cache write",
-                value: macUsageCompactTokens(aggregate.cacheWriteTokens)
+                value: macUsageCompactTokens(mix.cacheWriteTokens)
               )
             }
             if aggregate.toolCallCount > 0 {

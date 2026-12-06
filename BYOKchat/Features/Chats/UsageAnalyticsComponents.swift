@@ -184,22 +184,14 @@ struct UsageAnalyticsTokenMixCard: View {
   @Environment(\.appFoundationTheme) private var theme
 
   var body: some View {
-    let cachedInput = min(max(0, aggregate.cachedInputTokens), max(0, aggregate.inputTokens))
-    let freshInput = max(0, aggregate.inputTokens - cachedInput)
-    let output = max(0, aggregate.outputTokens)
-    let reasoning = max(0, aggregate.reasoningTokens)
-    let totalVisual = Double(freshInput + cachedInput + output + reasoning)
+    let mix = UsageAnalyticsTokenMix(aggregate: aggregate)
 
     let segments: [UsageAnalyticsBarSegment] = [
-      .init(id: "fresh-input", label: "Fresh Input", value: Double(freshInput), color: theme.accentColor),
-      .init(id: "cached-input", label: "Cached Input", value: Double(cachedInput), color: .green),
-      .init(id: "output", label: "Output", value: Double(output), color: .teal),
-      .init(id: "reasoning", label: "Reasoning", value: Double(reasoning), color: .indigo),
+      .init(id: "fresh-input", label: "Fresh Input", value: Double(mix.freshInputTokens), color: theme.accentColor),
+      .init(id: "cached-input", label: "Cached Input", value: Double(mix.cachedInputTokens), color: .green),
+      .init(id: "output", label: mix.outputRowLabel, value: Double(mix.answerOutputTokens), color: .teal),
+      .init(id: "reasoning", label: "Reasoning", value: Double(mix.reasoningTokens), color: .indigo),
     ]
-
-    let cacheHitRate: Double? = aggregate.inputTokens > 0 && aggregate.cachedInputTokens > 0
-      ? min(max(Double(aggregate.cachedInputTokens) / Double(aggregate.inputTokens), 0), 1)
-      : nil
 
     UsageAnalyticsCardContainer {
       HStack(spacing: 8) {
@@ -210,7 +202,7 @@ struct UsageAnalyticsTokenMixCard: View {
 
         Spacer(minLength: 8)
 
-        if let cacheHitRate {
+        if let cacheHitRate = mix.cacheHitRate {
           Text("\(usagePercent(cacheHitRate)) cache hit")
             .font(.caption2.weight(.semibold).monospacedDigit())
             .foregroundStyle(.green)
@@ -220,7 +212,7 @@ struct UsageAnalyticsTokenMixCard: View {
         }
       }
 
-      if aggregate.totalTokens == 0 && reasoning == 0 {
+      if mix.isEmpty {
         Text("Input, cached, output, and reasoning token proportions appear here once replies are recorded.")
           .font(.footnote)
           .foregroundStyle(theme.secondaryForegroundColor)
@@ -231,42 +223,42 @@ struct UsageAnalyticsTokenMixCard: View {
         VStack(spacing: 8) {
           tokenMixRow(
             label: "Fresh Input",
-            tokens: freshInput,
-            share: totalVisual > 0 ? Double(freshInput) / totalVisual : 0,
+            tokens: mix.freshInputTokens,
+            share: mix.share(for: mix.freshInputTokens),
             color: theme.accentColor
           )
           tokenMixRow(
             label: "Cached Input",
-            tokens: cachedInput,
-            share: totalVisual > 0 ? Double(cachedInput) / totalVisual : 0,
+            tokens: mix.cachedInputTokens,
+            share: mix.share(for: mix.cachedInputTokens),
             color: .green
           )
           tokenMixRow(
-            label: "Output",
-            tokens: output,
-            share: totalVisual > 0 ? Double(output) / totalVisual : 0,
+            label: mix.outputRowLabel,
+            tokens: mix.answerOutputTokens,
+            share: mix.share(for: mix.answerOutputTokens),
             color: .teal
           )
-          if reasoning > 0 {
+          if mix.reasoningTokens > 0 {
             tokenMixRow(
               label: "Reasoning",
-              tokens: reasoning,
-              share: totalVisual > 0 ? Double(reasoning) / totalVisual : 0,
+              tokens: mix.reasoningTokens,
+              share: mix.share(for: mix.reasoningTokens),
               color: .indigo
             )
           }
         }
 
-        if aggregate.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 {
+        if mix.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 {
           Divider()
             .overlay(theme.borderColor.opacity(0.6))
 
           HStack(spacing: 14) {
-            if aggregate.cacheWriteTokens > 0 {
+            if mix.cacheWriteTokens > 0 {
               compactBadgeStat(
                 icon: "square.and.arrow.down",
                 label: "Cache write",
-                value: usageCompactTokens(aggregate.cacheWriteTokens)
+                value: usageCompactTokens(mix.cacheWriteTokens)
               )
             }
             if aggregate.toolCallCount > 0 {

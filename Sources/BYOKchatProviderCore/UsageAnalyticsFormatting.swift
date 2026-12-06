@@ -1,5 +1,55 @@
 import Foundation
 
+public struct UsageAnalyticsTokenMix: Sendable, Equatable {
+  public let freshInputTokens: Int
+  public let cachedInputTokens: Int
+  public let answerOutputTokens: Int
+  public let reasoningTokens: Int
+  public let cacheWriteTokens: Int
+
+  /// Splits `ChatUsageAggregate` into non-overlapping token buckets for Token Mix
+  /// visualizations. Every adapter reports `cachedInputTokens` as a subset of
+  /// `inputTokens` and `reasoningTokens` as a subset of `outputTokens`, so we
+  /// subtract both subsets to avoid double-counting.
+  public init(aggregate: ChatUsageAggregate) {
+    let totalInput = max(0, aggregate.inputTokens)
+    let totalOutput = max(0, aggregate.outputTokens)
+    let cached = min(max(0, aggregate.cachedInputTokens), totalInput)
+    let fresh = max(0, totalInput - cached)
+    let reasoning = max(0, aggregate.reasoningTokens)
+    let answer = max(0, totalOutput - reasoning)
+
+    self.freshInputTokens = fresh
+    self.cachedInputTokens = cached
+    self.answerOutputTokens = answer
+    self.reasoningTokens = reasoning
+    self.cacheWriteTokens = max(0, aggregate.cacheWriteTokens)
+  }
+
+  public var totalTokens: Int {
+    freshInputTokens + cachedInputTokens + answerOutputTokens + reasoningTokens
+  }
+
+  public var isEmpty: Bool {
+    totalTokens == 0
+  }
+
+  public var outputRowLabel: String {
+    reasoningTokens > 0 ? "Answer Output" : "Output"
+  }
+
+  public var cacheHitRate: Double? {
+    let totalInput = freshInputTokens + cachedInputTokens
+    guard totalInput > 0, cachedInputTokens > 0 else { return nil }
+    return min(max(Double(cachedInputTokens) / Double(totalInput), 0), 1)
+  }
+
+  public func share(for count: Int) -> Double {
+    guard totalTokens > 0, count > 0 else { return 0 }
+    return Double(count) / Double(totalTokens)
+  }
+}
+
 public enum UsageAnalyticsFormatting {
   public static func buildModelDisplayNameIndex(
     modelsByAccount: [ProviderAccountID: [AccountModelRecord]]
