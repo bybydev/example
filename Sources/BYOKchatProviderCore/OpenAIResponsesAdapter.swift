@@ -33,12 +33,13 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     } else if control.kind == .efforts, let lowest = control.efforts.first {
       probeReasoning = .init(enabled: true, effort: lowest, excludeFromResponse: true)
       probeMaxTokens = 1_024
-    } else if control.kind == .fixed {
+    } else if control.kind == .unsupported {
+      probeReasoning = nil
+      probeMaxTokens = 256
+    } else {
+      // Fixed-reasoning or unknown future models may reason by default.
       probeReasoning = nil
       probeMaxTokens = 1_024
-    } else {
-      probeReasoning = .init(enabled: false)
-      probeMaxTokens = 256
     }
 
     _ = try await generate(
@@ -184,7 +185,7 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     let value = modelID.lowercased()
     let excludedFragments = [
       "realtime", "transcribe", "tts", "embedding", "moderation", "image", "audio",
-      "whisper", "dall-e", "sora", "instruct", "search-preview", "search-api",
+      "whisper", "dall-e", "sora", "instruct", "search-preview", "search-api", "deep-research",
     ]
     if excludedFragments.contains(where: { fragment in value.contains(fragment) }) { return false }
 
@@ -353,7 +354,10 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
       continuation.apiFamily == .openAIResponses,
       case .array(let values) = continuation.payload
     {
-      return values
+      let replayable = Self.replayableOutputItems(values)
+      if !replayable.isEmpty {
+        return replayable
+      }
     }
 
     var values: [JSONValue] = []
@@ -482,12 +486,19 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     _ root: JSONValue,
     account: ResolvedProviderAccount,
     fallbackModel: ModelID,
-    headers: [String: String]
+    headers: [String: String],
+    isStreaming: Bool = false
   ) throws -> ProviderResponse {
     guard case .object(let object) = root else { throw ProviderError.invalidResponse }
 
     if case .object(let error)? = object["error"] {
       let message = error["message"]?.stringValue ?? "OpenAI returned an error."
+      if isStreaming {
+        throw ProviderError.midStreamProvider(
+          code: error["code"]?.stringValue,
+          message: message
+        )
+      }
       throw ProviderError.provider(status: 200, message: message)
     }
 
@@ -555,7 +566,12 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
         else {
           throw ProviderError.invalidResponse
         }
-        let arguments = try JSONValue.parseJSONString(value["arguments"]?.stringValue ?? "{}")
+        let rawArguments = (value["arguments"]?.stringValue ?? "")
+          .trimmingCharacters(in: .whitespacesAndNewlines)
+        let arguments =
+          rawArguments.isEmpty
+          ? JSONValue.object([:])
+          : try JSONValue.parseJSONString(rawArguments)
         toolCalls.append(.init(id: callID, name: name, arguments: arguments))
       default:
         break
@@ -564,36 +580,43 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
 
     let status = object["status"]?.stringValue
     if status == "failed" || status == "cancelled" {
-      let message = object["error"]?.objectValue?["message"]?.stringValue
+      let error = object["error"]?.objectValue
+      let message = error?["message"]?.stringValue
         ?? "OpenAI response \(status ?? "failed")."
+      if isStreaming {
+        throw ProviderError.midStreamProvider(
+          code: error?["code"]?.stringValue ?? status,
+          message: message
+        )
+      }
       throw ProviderError.provider(status: 200, message: message)
     }
 
     let incompleteReason = object["incomplete_details"]?.objectValue?["reason"]?.stringValue
-    guard
-      !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !toolCalls.isEmpty
-    else {
-      if status == "incomplete", let incompleteReason {
-        switch incompleteReason {
-        case "content_filter":
-          throw ProviderError.provider(
-            status: 200,
-            message: "OpenAI blocked this response due to content filtering."
-          )
-        case "max_output_tokens":
-          throw ProviderError.provider(
-            status: 200,
-            message: "OpenAI reached the maximum output token limit before producing a visible response."
-          )
-        default:
-          throw ProviderError.provider(
-            status: 200,
-            message: "OpenAI response was incomplete (\(incompleteReason))."
-          )
-        }
+    let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if status == "incomplete", !hasVisibleText, toolCalls.isEmpty {
+      let message: String
+      switch incompleteReason {
+      case "content_filter":
+        message = "OpenAI blocked this response due to content filtering."
+      case "max_output_tokens":
+        message =
+          "OpenAI reached the maximum output token limit before producing a visible response."
+      case let reason?:
+        message = "OpenAI response was incomplete (\(reason))."
+      case nil:
+        message = "OpenAI response was incomplete."
       }
+      if isStreaming {
+        throw ProviderError.midStreamProvider(
+          code: incompleteReason ?? "incomplete",
+          message: message
+        )
+      }
+      throw ProviderError.provider(status: 200, message: message)
+    }
+    guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
       throw ProviderError.emptyOutput
     }
 
@@ -614,9 +637,10 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
       metadata[ChatBilling.unsupportedContextKey] = "service tier: " + tier
     }
 
-    let providerContinuation: ProviderToolContinuation? = output.isEmpty
+    let replayableOutput = Self.replayableOutputItems(output)
+    let providerContinuation: ProviderToolContinuation? = replayableOutput.isEmpty
       ? nil
-      : .init(apiFamily: .openAIResponses, payload: .array(output))
+      : .init(apiFamily: .openAIResponses, payload: .array(replayableOutput))
 
     return ProviderResponse(
       id: object["id"]?.stringValue,
@@ -634,17 +658,53 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     )
   }
 
+  private static func replayableOutputItems(_ items: [JSONValue]) -> [JSONValue] {
+    // Under `store: false`, OpenAI rejects `reasoning` items that lack
+    // `encrypted_content` or are not followed by an output item.
+    var sanitized: [JSONValue] = []
+    sanitized.reserveCapacity(items.count)
+    for item in items {
+      if case .object(let obj) = item, obj["type"]?.stringValue == "reasoning" {
+        guard let encrypted = obj["encrypted_content"]?.stringValue, !encrypted.isEmpty else {
+          continue
+        }
+      }
+      sanitized.append(item)
+    }
+    while let last = sanitized.last,
+      case .object(let obj) = last,
+      obj["type"]?.stringValue == "reasoning"
+    {
+      sanitized.removeLast()
+    }
+    return sanitized
+  }
+
   private func usageValue(_ value: JSONValue?) -> ProviderUsage? {
     guard case .object(let usage)? = value else { return nil }
     let inputDetails = usage["input_tokens_details"]?.objectValue
+    let cacheWriteTokens = inputDetails?["cache_write_tokens"]?.intValue
     let cacheWriteDetails = inputDetails?["cache_write_tokens_details"]?.objectValue
+    let longCacheWriteTokens: Int? = {
+      if let explicit = cacheWriteDetails?["ttl_12h_tokens"]?.intValue {
+        return explicit
+      }
+      if let shortWrites = cacheWriteDetails?["ttl_30m_tokens"]?.intValue,
+        let totalWrites = cacheWriteTokens,
+        shortWrites >= 0,
+        shortWrites == totalWrites
+      {
+        return 0
+      }
+      return nil
+    }()
     return ProviderUsage(
       inputTokens: usage["input_tokens"]?.intValue,
       outputTokens: usage["output_tokens"]?.intValue,
       cachedInputTokens: inputDetails?["cached_tokens"]?.intValue,
       reasoningTokens: usage["output_tokens_details"]?.objectValue?["reasoning_tokens"]?.intValue,
-      cacheWriteTokens: inputDetails?["cache_write_tokens"]?.intValue,
-      longCacheWriteTokens: cacheWriteDetails?["ttl_12h_tokens"]?.intValue
+      cacheWriteTokens: cacheWriteTokens,
+      longCacheWriteTokens: longCacheWriteTokens
     )
   }
 
@@ -699,7 +759,8 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
         responseObject,
         account: account,
         fallbackModel: fallbackModel,
-        headers: headers
+        headers: headers,
+        isStreaming: true
       )
       if let usage = parsed.usage { continuation.yield(.usage(usage)) }
       finalResponse = parsed

@@ -565,3 +565,140 @@ private func openAIResponsesAccount() -> ResolvedProviderAccount {
   }
   #expect(secondRoot["prompt_cache_key"] == nil)
 }
+
+@Test func openAIResponsesSurfacesIncompleteErrorsEvenWhenReasoningSummaryExists() async throws {
+  let maxTokensWithSummary = Data(
+    """
+    {"id":"resp_inc_1","model":"gpt-6.2-astra","status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"output":[{"id":"rs_1","type":"reasoning","encrypted_content":"opaque","summary":[{"type":"summary_text","text":"Still thinking..."}]}]}
+    """.utf8
+  )
+  let transport = OpenAIResponsesMockTransport(dataResponses: [maxTokensWithSummary])
+  let adapter = OpenAIResponsesAdapter(definition: BuiltInProviders.openAI, transport: transport)
+
+  do {
+    _ = try await adapter.generate(
+      request: ProviderRequest(model: "gpt-6.2-astra", messages: [.init(role: .user, content: "Hi")]),
+      account: openAIResponsesAccount()
+    )
+    Issue.record("Expected incomplete error even when reasoning summary is present")
+  } catch ProviderError.provider(_, let message) {
+    #expect(message.lowercased().contains("maximum output token"))
+  }
+
+  let filteredStream = """
+    event: response.reasoning_summary_text.delta
+    data: {"type":"response.reasoning_summary_text.delta","delta":"Checking policy."}
+
+    event: response.incomplete
+    data: {"type":"response.incomplete","response":{"id":"resp_inc_2","model":"gpt-6.2-astra","status":"incomplete","incomplete_details":{"reason":"content_filter"},"output":[{"id":"rs_2","type":"reasoning","encrypted_content":"opaque","summary":[{"type":"summary_text","text":"Checking policy."}]}]}}
+
+    """
+  let streamAdapter = OpenAIResponsesAdapter(
+    definition: BuiltInProviders.openAI,
+    transport: OpenAIResponsesMockTransport(streamChunks: [Data(filteredStream.utf8)])
+  )
+  do {
+    for try await _ in streamAdapter.stream(
+      request: ProviderRequest(model: "gpt-6.2-astra", messages: [.init(role: .user, content: "Hi")]),
+      account: openAIResponsesAccount()
+    ) {}
+    Issue.record("Expected midStreamProvider content_filter error")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "content_filter")
+    #expect(message.lowercased().contains("content filtering"))
+  }
+}
+
+@Test func openAIResponsesSanitizesUnencryptedAndTrailingReasoningInContinuation() async throws {
+  let unencryptedResponse = Data(
+    """
+    {"id":"resp_unenc","model":"gpt-7-preview","status":"completed","output":[{"id":"rs_no_enc","type":"reasoning","summary":[{"type":"summary_text","text":"Thought"}]},{"id":"msg_1","type":"message","role":"assistant","content":[{"type":"output_text","text":"Hello"}]},{"id":"rs_trailing","type":"reasoning","encrypted_content":"opaque","summary":[]}],"usage":{"input_tokens":10,"output_tokens":5}}
+    """.utf8
+  )
+  let followUpResponse = Data(
+    """
+    {"id":"resp_2","model":"gpt-7-preview","status":"completed","output":[{"id":"msg_2","type":"message","role":"assistant","content":[{"type":"output_text","text":"World"}]}],"usage":{"input_tokens":12,"output_tokens":3}}
+    """.utf8
+  )
+  let transport = OpenAIResponsesMockTransport(dataResponses: [unencryptedResponse, followUpResponse])
+  let adapter = OpenAIResponsesAdapter(definition: BuiltInProviders.openAI, transport: transport)
+  let account = openAIResponsesAccount()
+
+  let first = try await adapter.generate(
+    request: ProviderRequest(model: "gpt-7-preview", messages: [.init(role: .user, content: "Hi")]),
+    account: account
+  )
+  guard let continuation = first.toolContinuation, case .array(let savedItems) = continuation.payload else {
+    Issue.record("Expected sanitized continuation payload")
+    return
+  }
+  #expect(savedItems.count == 1)
+  if case .object(let savedMessage) = savedItems[0] {
+    #expect(savedMessage["type"] == .string("message"))
+  } else {
+    Issue.record("Expected message item in sanitized continuation")
+  }
+
+  // Even a legacy persisted continuation containing an unencrypted reasoning item is sanitized on replay.
+  let legacyContinuation = ProviderToolContinuation(
+    apiFamily: .openAIResponses,
+    payload: .array([
+      .object(["id": .string("rs_legacy"), "type": .string("reasoning"), "summary": .array([])]),
+      .object([
+        "id": .string("msg_legacy"),
+        "type": .string("message"),
+        "role": .string("assistant"),
+        "content": .array([.object(["type": .string("output_text"), "text": .string("Hello")])]),
+      ]),
+    ])
+  )
+  _ = try await adapter.generate(
+    request: ProviderRequest(
+      model: "gpt-7-preview",
+      messages: [
+        .init(role: .user, content: "Hi"),
+        .init(role: .assistant, content: "Hello", toolContinuation: legacyContinuation),
+        .init(role: .user, content: "Next"),
+      ]
+    ),
+    account: account
+  )
+  let secondBody = try #require(await transport.request(at: 1)?.httpBody)
+  let secondRoot = try #require(JSONDecoder.provider.decode(JSONValue.self, from: secondBody).objectValue)
+  guard case .array(let input)? = secondRoot["input"] else {
+    Issue.record("Expected input array")
+    return
+  }
+  #expect(input.contains { item in
+    guard case .object(let obj) = item else { return false }
+    return obj["type"] == .string("reasoning")
+  } == false)
+}
+
+@Test func openAIResponsesHandlesEmptyToolArgumentsAndTtl30mOnlyCacheWrites() async throws {
+  let response = Data(
+    """
+    {"id":"resp_tool_empty","model":"gpt-6.2-astra","status":"completed","output":[{"id":"fc_1","type":"function_call","call_id":"call_empty","name":"get_time","arguments":""}],"usage":{"input_tokens":100,"output_tokens":10,"input_tokens_details":{"cached_tokens":0,"cache_write_tokens":40,"cache_write_tokens_details":{"ttl_30m_tokens":40}}}}
+    """.utf8
+  )
+  let adapter = OpenAIResponsesAdapter(
+    definition: BuiltInProviders.openAI,
+    transport: OpenAIResponsesMockTransport(dataResponses: [response])
+  )
+
+  let result = try await adapter.generate(
+    request: ProviderRequest(
+      model: "gpt-6.2-astra",
+      messages: [.init(role: .user, content: "What time is it?")],
+      tools: [ChatToolDefinition(name: "get_time", description: "Get current time")]
+    ),
+    account: openAIResponsesAccount()
+  )
+
+  let call = try #require(result.toolCalls.first)
+  #expect(call.id == "call_empty")
+  #expect(call.name == "get_time")
+  #expect(call.arguments == .object([:]))
+  #expect(result.usage?.cacheWriteTokens == 40)
+  #expect(result.usage?.longCacheWriteTokens == 0)
+}

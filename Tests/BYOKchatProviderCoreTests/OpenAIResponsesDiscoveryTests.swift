@@ -236,7 +236,9 @@ private func responseRoot(from request: URLRequest) throws -> [String: JSONValue
       {"id":"omni-moderation-latest"},
       {"id":"gpt-3.5-turbo-instruct"},
       {"id":"gpt-4o-search-preview"},
-      {"id":"gpt-5-search-api"}
+      {"id":"gpt-5-search-api"},
+      {"id":"o3-deep-research"},
+      {"id":"o4-mini-deep-research"}
     ]}
     """.utf8
   )
@@ -263,6 +265,8 @@ private func responseRoot(from request: URLRequest) throws -> [String: JSONValue
   #expect(ids.contains("gpt-3.5-turbo-instruct") == false)
   #expect(ids.contains("gpt-4o-search-preview") == false)
   #expect(ids.contains("gpt-5-search-api") == false)
+  #expect(ids.contains("o3-deep-research") == false)
+  #expect(ids.contains("o4-mini-deep-research") == false)
 
   // Curated chat models remain available even if the account's /models payload omits them.
   #expect(ids.contains("gpt-5.6-sol"))
@@ -338,4 +342,23 @@ private func responseRoot(from request: URLRequest) throws -> [String: JSONValue
   #expect(sol62Root["temperature"] == nil)
   #expect(sol62Root["top_p"] == nil)
   #expect(sol62Root["reasoning"] == nil)
+}
+
+@Test func openAIConnectionProbeDistinguishesNonReasoningAndUnknownFutureModels() async throws {
+  let ok1 = Data(#"{"id":"resp_1","model":"gpt-4.1-mini","status":"completed","output":[{"id":"msg_1","type":"message","role":"assistant","content":[{"type":"output_text","text":"OK"}]}]}"#.utf8)
+  let ok2 = Data(#"{"id":"resp_2","model":"gpt-7-future","status":"completed","output":[{"id":"msg_2","type":"message","role":"assistant","content":[{"type":"output_text","text":"OK"}]}]}"#.utf8)
+  let transport = OpenAIDiscoveryMockTransport(dataResponses: [ok1, ok2])
+  let adapter = OpenAIResponsesAdapter(definition: BuiltInProviders.openAI, transport: transport)
+  let account = discoveryOpenAIAccount()
+
+  try await adapter.testConnection(account: account, model: "gpt-4.1-mini")
+  try await adapter.testConnection(account: account, model: "gpt-7-future")
+
+  let gpt41Root = try responseRoot(from: try #require(await transport.request(at: 0)))
+  #expect(gpt41Root["max_output_tokens"] == .number(256))
+  #expect(gpt41Root["reasoning"] == nil)
+
+  let futureRoot = try responseRoot(from: try #require(await transport.request(at: 1)))
+  #expect(futureRoot["max_output_tokens"] == .number(1_024))
+  #expect(futureRoot["reasoning"] == nil)
 }
