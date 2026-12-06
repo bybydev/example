@@ -909,3 +909,303 @@ private actor QueuedMockTransport: ProviderHTTPTransport {
     #expect(message == "Anthropic stream failed.")
   }
 }
+
+@Test func geminiTestConnectionAdaptsThinkingConfigAndMaxTokensPerModel() async throws {
+  let okResponse = Data(
+    #"{"responseId":"resp_probe","candidates":[{"content":{"role":"model","parts":[{"text":"OK"}]},"finishReason":"STOP"}]}"#.utf8
+  )
+  let transport = NativeMockTransport(data: okResponse)
+  let adapter = GeminiGenerateContentAdapter(definition: BuiltInProviders.gemini, transport: transport)
+
+  try await adapter.testConnection(account: nativeAccount("gemini"), model: "gemini-4-carbon")
+  let g4Request = try #require(await transport.lastRequest())
+  let g4Bytes = try #require(g4Request.httpBody)
+  let g4Root = try #require(JSONDecoder.provider.decode(JSONValue.self, from: g4Bytes).objectValue)
+  let g4Generation = try #require(g4Root["generationConfig"]?.objectValue)
+  let g4Thinking = try #require(g4Generation["thinkingConfig"]?.objectValue)
+  #expect(g4Generation["maxOutputTokens"] == .number(1_024))
+  #expect(g4Thinking["thinkingLevel"] == .string("low"))
+  #expect(g4Thinking["includeThoughts"] == .bool(false))
+
+  try await adapter.testConnection(account: nativeAccount("gemini"), model: "gemini-3.6-flash")
+  let g36Request = try #require(await transport.lastRequest())
+  let g36Bytes = try #require(g36Request.httpBody)
+  let g36Root = try #require(JSONDecoder.provider.decode(JSONValue.self, from: g36Bytes).objectValue)
+  let g36Generation = try #require(g36Root["generationConfig"]?.objectValue)
+  let g36Thinking = try #require(g36Generation["thinkingConfig"]?.objectValue)
+  #expect(g36Generation["maxOutputTokens"] == .number(1_024))
+  #expect(g36Thinking["thinkingLevel"] == .string("minimal"))
+  #expect(g36Thinking["includeThoughts"] == .bool(false))
+
+  try await adapter.testConnection(account: nativeAccount("gemini"), model: "gemini-2.5-pro")
+  let pro25Request = try #require(await transport.lastRequest())
+  let pro25Bytes = try #require(pro25Request.httpBody)
+  let pro25Root = try #require(JSONDecoder.provider.decode(JSONValue.self, from: pro25Bytes).objectValue)
+  let pro25Generation = try #require(pro25Root["generationConfig"]?.objectValue)
+  let pro25Thinking = try #require(pro25Generation["thinkingConfig"]?.objectValue)
+  #expect(pro25Generation["maxOutputTokens"] == .number(512))
+  #expect(pro25Thinking["thinkingBudget"] == .number(128))
+  #expect(pro25Thinking["includeThoughts"] == .bool(false))
+
+  try await adapter.testConnection(account: nativeAccount("gemini"), model: "gemini-2.5-flash")
+  let flash25Request = try #require(await transport.lastRequest())
+  let flash25Bytes = try #require(flash25Request.httpBody)
+  let flash25Root = try #require(JSONDecoder.provider.decode(JSONValue.self, from: flash25Bytes).objectValue)
+  let flash25Generation = try #require(flash25Root["generationConfig"]?.objectValue)
+  let flash25Thinking = try #require(flash25Generation["thinkingConfig"]?.objectValue)
+  #expect(flash25Generation["maxOutputTokens"] == .number(64))
+  #expect(flash25Thinking["thinkingBudget"] == .number(0))
+
+  try await adapter.testConnection(account: nativeAccount("gemini"), model: "gemini-2.0-flash")
+  let flash20Request = try #require(await transport.lastRequest())
+  let flash20Bytes = try #require(flash20Request.httpBody)
+  let flash20Root = try #require(JSONDecoder.provider.decode(JSONValue.self, from: flash20Bytes).objectValue)
+  let flash20Generation = try #require(flash20Root["generationConfig"]?.objectValue)
+  #expect(flash20Generation["maxOutputTokens"] == .number(64))
+  #expect(flash20Generation["thinkingConfig"] == nil)
+
+  try await adapter.testConnection(account: nativeAccount("gemini"), model: "gemini-future-unknown")
+  let futureRequest = try #require(await transport.lastRequest())
+  let futureBytes = try #require(futureRequest.httpBody)
+  let futureRoot = try #require(JSONDecoder.provider.decode(JSONValue.self, from: futureBytes).objectValue)
+  let futureGeneration = try #require(futureRoot["generationConfig"]?.objectValue)
+  #expect(futureGeneration["maxOutputTokens"] == .number(1_024))
+  #expect(futureGeneration["thinkingConfig"] == nil)
+}
+
+@Test func geminiMapsHTTP400InvalidAPIKeyToAuthenticationFailed() async throws {
+  let invalidKeyBody = Data(
+    """
+    {"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"API_KEY_INVALID","domain":"googleapis.com"}]}}
+    """.utf8
+  )
+  let invalidKeyAdapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(data: invalidKeyBody, statusCode: 400)
+  )
+  do {
+    _ = try await invalidKeyAdapter.generate(
+      request: .init(model: "gemini-4-carbon", messages: [.init(role: .user, content: "Hi")]),
+      account: nativeAccount("gemini")
+    )
+    Issue.record("Expected authenticationFailed for HTTP 400 API_KEY_INVALID")
+  } catch ProviderError.authenticationFailed {
+    // Expected
+  }
+
+  let other400Body = Data(
+    #"{"error":{"code":400,"message":"Request contains an invalid argument.","status":"INVALID_ARGUMENT"}}"#.utf8
+  )
+  let other400Adapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(data: other400Body, statusCode: 400)
+  )
+  do {
+    _ = try await other400Adapter.generate(
+      request: .init(model: "gemini-4-carbon", messages: [.init(role: .user, content: "Hi")]),
+      account: nativeAccount("gemini")
+    )
+    Issue.record("Expected provider(status: 400) for non-auth INVALID_ARGUMENT")
+  } catch ProviderError.provider(let status, let message) {
+    #expect(status == 400)
+    #expect(message == "Request contains an invalid argument.")
+  }
+
+  let messagelessStreamError = "data: {\"error\":{\"status\":\"INTERNAL\"}}\n\n"
+  let streamErrorAdapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(streamChunks: [Data(messagelessStreamError.utf8)])
+  )
+  do {
+    for try await _ in streamErrorAdapter.stream(
+      request: .init(model: "gemini-4-carbon", messages: [.init(role: .user, content: "Hi")]),
+      account: nativeAccount("gemini")
+    ) {}
+    Issue.record("Expected midStreamProvider for messageless Gemini stream error")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "INTERNAL")
+    #expect(message.contains("INTERNAL"))
+  }
+}
+
+@Test func geminiSurfacesCandidateStopReasonsEvenAfterThinkingInGenerateAndStream() async throws {
+  let safetyAfterThinking = Data(
+    """
+    {"responseId":"resp_safety","candidates":[{"content":{"role":"model","parts":[{"text":"Checking policy.","thought":true}]},"finishReason":"SAFETY","finishMessage":"Blocked due to safety policy."}]}
+    """.utf8
+  )
+  let safetyAdapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(data: safetyAfterThinking)
+  )
+  do {
+    _ = try await safetyAdapter.generate(
+      request: .init(model: "gemini-4-carbon", messages: [.init(role: .user, content: "Test")]),
+      account: nativeAccount("gemini")
+    )
+    Issue.record("Expected SAFETY stop error even when thought summary preceded it")
+  } catch ProviderError.provider(_, let message) {
+    #expect(message.contains("SAFETY"))
+    #expect(message.contains("Blocked due to safety policy."))
+  }
+
+  let maxTokensEmpty = Data(
+    """
+    {"responseId":"resp_max","candidates":[{"content":{"role":"model","parts":[]},"finishReason":"MAX_TOKENS"}]}
+    """.utf8
+  )
+  let maxTokensAdapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(data: maxTokensEmpty)
+  )
+  do {
+    _ = try await maxTokensAdapter.generate(
+      request: .init(model: "gemini-4-carbon", messages: [.init(role: .user, content: "Test")]),
+      account: nativeAccount("gemini")
+    )
+    Issue.record("Expected MAX_TOKENS stop error instead of generic emptyOutput")
+  } catch ProviderError.provider(_, let message) {
+    #expect(message.contains("maximum output token limit"))
+  }
+
+  let malformedToolStream = """
+    data: {"responseId":"resp_tool_err","candidates":[{"content":{"parts":[{"text":"Planning tool call.","thought":true}]}}]}
+
+    data: {"responseId":"resp_tool_err","candidates":[{"finishReason":"MALFORMED_FUNCTION_CALL","finishMessage":"Invalid JSON arguments."}]}
+
+    """
+  let malformedToolAdapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(streamChunks: [Data(malformedToolStream.utf8)])
+  )
+  do {
+    for try await _ in malformedToolAdapter.stream(
+      request: .init(model: "gemini-4-carbon", messages: [.init(role: .user, content: "Test")]),
+      account: nativeAccount("gemini")
+    ) {}
+    Issue.record("Expected midStreamProvider for MALFORMED_FUNCTION_CALL")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "MALFORMED_FUNCTION_CALL")
+    #expect(message.contains("Invalid JSON arguments."))
+  }
+
+  let partialMaxTokensStream = """
+    data: {"responseId":"resp_partial","candidates":[{"content":{"parts":[{"text":"Partial answer"}]},"finishReason":"MAX_TOKENS"}]}
+
+    """
+  let partialAdapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(streamChunks: [Data(partialMaxTokensStream.utf8)])
+  )
+  var completed: ProviderResponse?
+  for try await event in partialAdapter.stream(
+    request: .init(model: "gemini-4-carbon", messages: [.init(role: .user, content: "Test")]),
+    account: nativeAccount("gemini")
+  ) {
+    if case .completed(let response) = event { completed = response }
+  }
+  let response = try #require(completed)
+  #expect(response.text == "Partial answer")
+  #expect(response.finishReason == "MAX_TOKENS")
+}
+
+@Test func geminiModelDiscoveryExcludesNonChatModels() async throws {
+  let payload = Data(
+    """
+    {"models":[
+      {"name":"models/gemini-4-carbon","displayName":"Gemini 4 Carbon","supportedGenerationMethods":["generateContent"],"thinking":true},
+      {"name":"models/gemini-2.5-flash","displayName":"Gemini 2.5 Flash","supportedGenerationMethods":["generateContent"],"thinking":true},
+      {"name":"models/gemini-2.5-flash-preview-tts","displayName":"Gemini 2.5 Flash TTS","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/gemini-2.5-flash-image","displayName":"Gemini 2.5 Flash Image","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/nano-banana-pro-preview","displayName":"Nano Banana Pro","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/gemini-2.5-flash-native-audio-preview","displayName":"Gemini Native Audio","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/gemini-live-2.5-flash","displayName":"Gemini Live","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/gemini-robotics-er-1.5-preview","displayName":"Gemini Robotics","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/gemini-2.5-computer-use-preview","displayName":"Gemini Computer Use","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/deep-research-pro-preview","displayName":"Deep Research Pro","supportedGenerationMethods":["generateContent"]},
+      {"name":"models/aqa","displayName":"AQA","supportedGenerationMethods":["generateContent"]}
+    ]}
+    """.utf8
+  )
+  let adapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: NativeMockTransport(data: payload)
+  )
+  let models = try await adapter.listModels(account: nativeAccount("gemini"))
+  let ids = Set(models.map(\.id))
+
+  #expect(ids.contains("gemini-4-carbon"))
+  #expect(ids.contains("gemini-2.5-flash"))
+  #expect(!ids.contains("gemini-2.5-flash-preview-tts"))
+  #expect(!ids.contains("gemini-2.5-flash-image"))
+  #expect(!ids.contains("nano-banana-pro-preview"))
+  #expect(!ids.contains("gemini-2.5-flash-native-audio-preview"))
+  #expect(!ids.contains("gemini-live-2.5-flash"))
+  #expect(!ids.contains("gemini-robotics-er-1.5-preview"))
+  #expect(!ids.contains("gemini-2.5-computer-use-preview"))
+  #expect(!ids.contains("deep-research-pro-preview"))
+  #expect(!ids.contains("aqa"))
+}
+
+@Test func geminiCoalescesConsecutiveSameRoleMessages() throws {
+  let adapter = GeminiGenerateContentAdapter(definition: BuiltInProviders.gemini)
+  let call = ChatToolCall(
+    id: "call_1",
+    name: "get_weather",
+    arguments: .object(["city": .string("Paris")])
+  )
+  let result = ChatToolResult(
+    callID: "call_1",
+    name: "get_weather",
+    content: .object(["temp": .number(20)])
+  )
+  let body = adapter.requestBody(
+    ProviderRequest(
+      model: "gemini-4-carbon",
+      messages: [
+        .init(role: .user, content: "First"),
+        .init(role: .user, content: "Second"),
+        .init(role: .assistant, content: "", toolCalls: [call]),
+        .init(role: .tool, content: "", toolResults: [result]),
+        .init(role: .user, content: "Follow up"),
+        .init(role: .assistant, content: "Part A"),
+        .init(role: .assistant, content: "Part B"),
+      ]
+    )
+  )
+
+  guard case .array(let contents)? = body["contents"] else {
+    Issue.record("Missing Gemini contents array")
+    return
+  }
+  #expect(contents.count == 4)
+
+  let turn0 = try #require(contents[0].objectValue)
+  #expect(turn0["role"] == .string("user"))
+  guard case .array(let parts0)? = turn0["parts"] else {
+    Issue.record("Missing parts for turn 0")
+    return
+  }
+  #expect(parts0 == [.object(["text": .string("First")]), .object(["text": .string("Second")])])
+
+  let turn1 = try #require(contents[1].objectValue)
+  #expect(turn1["role"] == .string("model"))
+
+  let turn2 = try #require(contents[2].objectValue)
+  #expect(turn2["role"] == .string("user"))
+  guard case .array(let parts2)? = turn2["parts"] else {
+    Issue.record("Missing parts for turn 2")
+    return
+  }
+  #expect(parts2.count == 2)
+  #expect(parts2[0].objectValue?["functionResponse"] != nil)
+  #expect(parts2[1] == .object(["text": .string("Follow up")]))
+
+  let turn3 = try #require(contents[3].objectValue)
+  #expect(turn3["role"] == .string("model"))
+  guard case .array(let parts3)? = turn3["parts"] else {
+    Issue.record("Missing parts for turn 3")
+    return
+  }
+  #expect(parts3 == [.object(["text": .string("Part A")]), .object(["text": .string("Part B")])])
+}

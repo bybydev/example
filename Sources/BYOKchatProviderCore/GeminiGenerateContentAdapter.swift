@@ -18,11 +18,49 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
   }
 
   public func testConnection(account: ResolvedProviderAccount, model: ModelID) async throws {
+    let normalizedID = model.rawValue
+      .replacingOccurrences(of: "models/", with: "")
+      .trimmingCharacters(in: .whitespacesAndNewlines)
+    let resolvedModel = normalizedID.isEmpty ? model : ModelID(rawValue: normalizedID)
+    let capabilities = ModelCapabilityResolver.resolve(
+      kind: definition.capabilityKind,
+      modelID: resolvedModel
+    )
+    let control = capabilities.reasoning
+    let probeReasoning: ReasoningOptions?
+    let preferredMaxTokens: Int
+    if control.allowsOff {
+      probeReasoning = .init(enabled: false)
+      preferredMaxTokens = 64
+    } else if control.kind == .efforts, let lowest = control.efforts.first {
+      probeReasoning = .init(enabled: true, effort: lowest, excludeFromResponse: true)
+      preferredMaxTokens = 1_024
+    } else if control.kind == .budget, let budget = control.budget {
+      probeReasoning = .init(enabled: true, maxTokens: budget.minimum, excludeFromResponse: true)
+      preferredMaxTokens = max(512, budget.minimum + 128)
+    } else if control.kind == .unsupported {
+      probeReasoning = nil
+      preferredMaxTokens = 64
+    } else {
+      // Unknown or fixed-reasoning future models may think by default.
+      probeReasoning = nil
+      preferredMaxTokens = 1_024
+    }
+    let probeMaxTokens: Int
+    if let modelMaximum = capabilities.maxOutputTokens, modelMaximum > 0 {
+      probeMaxTokens = min(preferredMaxTokens, modelMaximum)
+    } else {
+      probeMaxTokens = preferredMaxTokens
+    }
+
     _ = try await generate(
       request: .init(
         model: model,
         messages: [.init(role: .user, content: "Return exactly OK.")],
-        options: .init(maxOutputTokens: 16)
+        options: .init(
+          maxOutputTokens: probeMaxTokens,
+          reasoning: probeReasoning
+        )
       ),
       account: account
     )
@@ -67,6 +105,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       pageToken = next
     }
 
+    let seedIDs = Set(definition.seedModels.map(\.id))
     let discovered = wires.compactMap { wire -> ProviderModel? in
       guard wire.supportedGenerationMethods?.contains("generateContent") != false else { return nil }
       let strippedName = wire.name
@@ -75,6 +114,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       let fallbackBaseID = wire.baseModelID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
       let id = !strippedName.isEmpty ? strippedName : fallbackBaseID
       guard !id.isEmpty else { return nil }
+      guard seedIDs.contains(ModelID(rawValue: id)) || isGeminiChatModelID(id) else { return nil }
       var evidence = ModelCapabilityEvidence()
       evidence.set(.reasoning, supported: wire.thinking, source: .discovery)
       evidence.set(.textInput, supported: true, source: .adapter)
@@ -128,17 +168,29 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       throw ProviderError.invalidResponse
     }
     if let error = decoded.error {
-      throw ProviderError.provider(status: error.code ?? response.statusCode, message: error.message)
+      throw ProviderError.provider(
+        status: error.code ?? response.statusCode,
+        message: error.displayMessage
+      )
     }
     if let blocked = promptBlockError(decoded.promptFeedback) {
       throw ProviderError.provider(status: response.statusCode, message: blocked.message)
     }
 
     let output = try collectOutput(decoded)
-    guard !output.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      || !output.reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      || !output.toolCalls.isEmpty
-    else {
+    let hasVisibleText = !output.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    let hasReasoning = !output.reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if !hasVisibleText,
+      output.toolCalls.isEmpty,
+      let candidate = decoded.candidates.first,
+      let stopError = candidateStopError(
+        finishReason: candidate.finishReason,
+        finishMessage: candidate.finishMessage
+      )
+    {
+      throw ProviderError.provider(status: response.statusCode, message: stopError.message)
+    }
+    guard hasVisibleText || hasReasoning || !output.toolCalls.isEmpty else {
       throw ProviderError.emptyOutput
     }
 
@@ -190,6 +242,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
           var usage: ProviderUsage?
           var responseID: String?
           var finishReason: String?
+          var finishMessage: String?
           var modelVersion: String?
           var completed = false
           var toolCalls: [ChatToolCall] = []
@@ -207,6 +260,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
                 usage: &usage,
                 responseID: &responseID,
                 finishReason: &finishReason,
+                finishMessage: &finishMessage,
                 modelVersion: &modelVersion,
                 completed: &completed,
                 toolCalls: &toolCalls,
@@ -224,6 +278,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
               usage: &usage,
               responseID: &responseID,
               finishReason: &finishReason,
+              finishMessage: &finishMessage,
               modelVersion: &modelVersion,
               completed: &completed,
               toolCalls: &toolCalls,
@@ -233,10 +288,18 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
           }
 
           guard completed else { throw ProviderError.prematureStreamEnd }
-          guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            || !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            || !toolCalls.isEmpty
-          else {
+          let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          if !hasVisibleText,
+            toolCalls.isEmpty,
+            let stopError = candidateStopError(
+              finishReason: finishReason,
+              finishMessage: finishMessage
+            )
+          {
+            throw ProviderError.midStreamProvider(code: stopError.code, message: stopError.message)
+          }
+          guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
             throw ProviderError.emptyOutput
           }
 
@@ -278,6 +341,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     usage: inout ProviderUsage?,
     responseID: inout String?,
     finishReason: inout String?,
+    finishMessage: inout String?,
     modelVersion: inout String?,
     completed: inout Bool,
     toolCalls: inout [ChatToolCall],
@@ -292,7 +356,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       throw ProviderError.invalidResponse
     }
     if let error = decoded.error {
-      throw ProviderError.midStreamProvider(code: error.status, message: error.message)
+      throw ProviderError.midStreamProvider(code: error.status, message: error.displayMessage)
     }
     if let blocked = promptBlockError(decoded.promptFeedback) {
       throw ProviderError.midStreamProvider(code: blocked.code, message: blocked.message)
@@ -335,6 +399,11 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     if let finish = decoded.candidates.first?.finishReason {
       finishReason = finish
       completed = true
+    }
+    if let message = decoded.candidates.first?.finishMessage?.trimmingCharacters(
+      in: .whitespacesAndNewlines
+    ), !message.isEmpty {
+      finishMessage = message
     }
   }
 
@@ -406,9 +475,10 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     let needsThoughtSignature = requiresThoughtSignature(request.model.rawValue)
     var body: [String: JSONValue] = [
       "contents": .array(
-        request.messages
-          .filter { $0.role != .system }
-          .map { messageValue($0, requiresThoughtSignature: needsThoughtSignature) }
+        coalescedContents(
+          from: request.messages,
+          requiresThoughtSignature: needsThoughtSignature
+        )
       )
     ]
     if !system.isEmpty {
@@ -464,10 +534,32 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     return body
   }
 
-  private func messageValue(
+  private func coalescedContents(
+    from messages: [ProviderMessage],
+    requiresThoughtSignature: Bool
+  ) -> [JSONValue] {
+    var result: [(role: String, parts: [JSONValue])] = []
+    for message in messages where message.role != .system {
+      let entry = messageEntry(message, requiresThoughtSignature: requiresThoughtSignature)
+      guard !entry.parts.isEmpty else { continue }
+      if let lastIndex = result.indices.last, result[lastIndex].role == entry.role {
+        result[lastIndex].parts.append(contentsOf: entry.parts)
+      } else {
+        result.append(entry)
+      }
+    }
+    return result.map { entry in
+      .object([
+        "role": .string(entry.role),
+        "parts": .array(entry.parts),
+      ])
+    }
+  }
+
+  private func messageEntry(
     _ message: ProviderMessage,
     requiresThoughtSignature: Bool
-  ) -> JSONValue {
+  ) -> (role: String, parts: [JSONValue]) {
     if message.role == .tool {
       let parts = (message.toolResults ?? []).map { result -> JSONValue in
         let response: JSONValue
@@ -487,7 +579,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
         }
         return .object(["functionResponse": .object(functionResponse)])
       }
-      return .object(["role": .string("user"), "parts": .array(parts)])
+      return ("user", parts)
     }
 
     let role = message.role == .assistant ? "model" : "user"
@@ -545,7 +637,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       }
       parts.append(.object(part))
     }
-    return .object(["role": .string(role), "parts": .array(parts)])
+    return (role, parts)
   }
 
   private func modelsPageURL(baseEndpoint: URL, pageToken: String?) throws -> URL {
@@ -606,10 +698,15 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
 
   private func mapHTTPError(status: Int, headers: [String: String], data: Data) -> ProviderError {
     let envelope = try? JSONDecoder.provider.decode(GeminiErrorEnvelope.self, from: data)
-    let message = envelope?.error?.message ?? HTTPURLResponse.localizedString(forStatusCode: status)
+    let apiError = envelope?.error
+    let rawMessage = apiError?.message?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let message = (rawMessage?.isEmpty == false ? rawMessage : nil)
+      ?? HTTPURLResponse.localizedString(forStatusCode: status)
     let lowered = message.lowercased()
     switch status {
     case 401: return .authenticationFailed
+    case 400 where apiError?.isInvalidAPIKey == true: return .authenticationFailed
+    case 403 where apiError?.isInvalidAPIKey == true: return .authenticationFailed
     case 403: return .permissionDenied
     case 404 where lowered.contains("model"): return .modelUnavailable
     case 404: return .invalidEndpoint
@@ -724,6 +821,44 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     return (reason, message)
   }
 
+  private func candidateStopError(
+    finishReason: String?,
+    finishMessage: String?
+  ) -> (code: String, message: String)? {
+    guard let reason = finishReason?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !reason.isEmpty
+    else { return nil }
+    let normalized = reason.uppercased()
+    guard normalized != "STOP", normalized != "FINISH_REASON_UNSPECIFIED" else { return nil }
+
+    let detail = finishMessage?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let base: String
+    switch normalized {
+    case "MAX_TOKENS":
+      base = "Gemini reached the maximum output token limit before producing a response"
+    case "SAFETY":
+      base = "Response blocked by Gemini safety filters (SAFETY)"
+    case "RECITATION":
+      base = "Response blocked by Gemini recitation filters (RECITATION)"
+    case "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "IMAGE_SAFETY", "IMAGE_PROHIBITED_CONTENT",
+      "IMAGE_RECITATION":
+      base = "Response blocked by Gemini (\(normalized))"
+    case "MALFORMED_FUNCTION_CALL":
+      base = "Gemini produced a malformed tool call (MALFORMED_FUNCTION_CALL)"
+    case "UNEXPECTED_TOOL_CALL":
+      base = "Gemini attempted an unexpected tool call (UNEXPECTED_TOOL_CALL)"
+    case "TOO_MANY_TOOL_CALLS":
+      base = "Gemini exceeded its tool call limit (TOO_MANY_TOOL_CALLS)"
+    default:
+      base = "Gemini stopped without producing a response (\(normalized))"
+    }
+
+    if let detail, !detail.isEmpty {
+      return (normalized, "\(base): \(detail)")
+    }
+    return (normalized, "\(base).")
+  }
+
   private func geminiContinuation(
     signatures: [String: String],
     hasToolCalls: Bool
@@ -747,6 +882,29 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     return values.values.sorted {
       $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending
     }
+  }
+
+  private func isGeminiChatModelID(_ modelID: String) -> Bool {
+    let id = modelID.lowercased()
+    if id == "aqa" || id.hasPrefix("aqa-") {
+      return false
+    }
+    let excludedFragments = [
+      "-tts",
+      "-image",
+      "imagen",
+      "veo",
+      "lyria",
+      "nano-banana",
+      "native-audio",
+      "-live",
+      "transcribe",
+      "robotics",
+      "computer-use",
+      "deep-research",
+      "embedding",
+    ]
+    return !excludedFragments.contains(where: { id.contains($0) })
   }
 
   private func supportsSamplingParameters(_ modelID: String) -> Bool {
@@ -826,6 +984,7 @@ private struct GeminiPromptFeedback: Decodable {
 private struct GeminiCandidate: Decodable {
   var content: GeminiContent?
   var finishReason: String?
+  var finishMessage: String?
   var groundingMetadata: GeminiGroundingMetadata?
 }
 
@@ -900,10 +1059,44 @@ private struct GeminiUsage: Decodable {
   }
 }
 
+private struct GeminiAPIErrorDetail: Decodable {
+  var reason: String?
+
+  init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    reason = try? container.decodeIfPresent(String.self, forKey: .reason)
+  }
+
+  enum CodingKeys: String, CodingKey { case reason }
+}
+
 private struct GeminiAPIError: Decodable {
   var code: Int?
-  var message: String
+  var message: String?
   var status: String?
+  var details: [GeminiAPIErrorDetail]?
+
+  var displayMessage: String {
+    let trimmed = message?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    if !trimmed.isEmpty { return trimmed }
+    if let status = status?.trimmingCharacters(in: .whitespacesAndNewlines), !status.isEmpty {
+      return "Gemini API error (\(status))."
+    }
+    return "Gemini API request failed."
+  }
+
+  var isInvalidAPIKey: Bool {
+    if let details, details.contains(where: { detail in
+      guard let reason = detail.reason?.uppercased() else { return false }
+      return reason == "API_KEY_INVALID" || reason == "API_KEY_EXPIRED"
+    }) {
+      return true
+    }
+    let lowered = message?.lowercased() ?? ""
+    return lowered.contains("api key not valid")
+      || lowered.contains("api key expired")
+      || lowered.contains("invalid api key")
+  }
 }
 
 private struct GeminiErrorEnvelope: Decodable {
