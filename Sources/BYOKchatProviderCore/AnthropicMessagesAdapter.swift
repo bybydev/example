@@ -18,11 +18,39 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
   }
 
   public func testConnection(account: ResolvedProviderAccount, model: ModelID) async throws {
+    let capabilities = ModelCapabilityResolver.resolve(kind: definition.capabilityKind, modelID: model)
+    let control = capabilities.reasoning
+    let probeReasoning: ReasoningOptions?
+    let preferredMaxTokens: Int
+    if control.allowsOff {
+      probeReasoning = .init(enabled: false)
+      preferredMaxTokens = 64
+    } else if control.kind == .efforts, let lowest = control.efforts.first {
+      probeReasoning = .init(enabled: true, effort: lowest, excludeFromResponse: true)
+      preferredMaxTokens = 512
+    } else if control.kind == .unsupported {
+      probeReasoning = nil
+      preferredMaxTokens = 64
+    } else {
+      // Unknown or fixed-reasoning future models may think by default.
+      probeReasoning = nil
+      preferredMaxTokens = 512
+    }
+    let probeMaxTokens: Int
+    if let modelMaximum = capabilities.maxOutputTokens, modelMaximum > 0 {
+      probeMaxTokens = min(preferredMaxTokens, modelMaximum)
+    } else {
+      probeMaxTokens = preferredMaxTokens
+    }
+
     _ = try await generate(
       request: .init(
         model: model,
         messages: [.init(role: .user, content: "Return exactly OK.")],
-        options: .init(maxOutputTokens: 16)
+        options: .init(
+          maxOutputTokens: probeMaxTokens,
+          reasoning: probeReasoning
+        )
       ),
       account: account
     )
@@ -32,8 +60,15 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     reasoning: ReasoningOptions?,
     capabilities: ResolvedModelCapabilities?
   ) -> Int {
+    let alwaysOnReasoning: Bool = {
+      guard reasoning == nil, let control = capabilities?.reasoning else { return false }
+      return control.kind != .unknown && control.kind != .unsupported && !control.allowsOff
+    }()
     let reasoningActive =
-      reasoning?.enabled == true || reasoning?.effort != nil || reasoning?.maxTokens != nil
+      alwaysOnReasoning
+      || reasoning?.enabled == true
+      || reasoning?.effort != nil
+      || reasoning?.maxTokens != nil
     let preferred = reasoningActive ? 16_384 : 4_096
     if let modelMaximum = capabilities?.maxOutputTokens, modelMaximum > 0 {
       return min(preferred, modelMaximum)
@@ -43,11 +78,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
 
   public func listModels(account: ResolvedProviderAccount) async throws -> [ProviderModel] {
     guard let path = definition.modelsPath else { return definition.seedModels }
-    let baseEndpoint = try ProviderHTTP.endpoint(
-      baseURL: account.baseURLOverride ?? definition.defaultBaseURL,
-      path: path,
-      allowsLocalHTTP: definition.allowsLocalHTTP
-    )
+    let baseEndpoint = try endpoint(for: account, path: path)
 
     var wires: [AnthropicModelWire] = []
     var seenCursors: Set<String> = []
@@ -114,11 +145,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     -> ProviderResponse
   {
     let validated = try validateRequest(request, account: account)
-    let url = try ProviderHTTP.endpoint(
-      baseURL: account.baseURLOverride ?? definition.defaultBaseURL,
-      path: definition.chatCompletionsPath,
-      allowsLocalHTTP: definition.allowsLocalHTTP
-    )
+    let url = try endpoint(for: account, path: definition.chatCompletionsPath)
     var urlRequest = try makeRequest(url: url, method: "POST", account: account, streaming: false)
     urlRequest.httpBody = try JSONEncoder.providerEncoder.encode(
       JSONValue.object(try requestBody(validated, streaming: false))
@@ -137,16 +164,15 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     let reasoning = decoded.content.compactMap { $0.type == "thinking" ? $0.thinking : nil }.joined()
     let toolCalls = try decoded.content.compactMap(normalizedToolCall)
     let citations = collectAnthropicCitations(from: decoded.content)
-    guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      || !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      || !toolCalls.isEmpty
-    else {
-      if decoded.stopReason == "refusal" {
-        throw ProviderError.provider(
-          status: response.statusCode,
-          message: "Anthropic refused to answer this request."
-        )
-      }
+    let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if decoded.stopReason == "refusal", !hasVisibleText, toolCalls.isEmpty {
+      throw ProviderError.provider(
+        status: response.statusCode,
+        message: Self.refusalMessage(stopDetails: decoded.stopDetails)
+      )
+    }
+    guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
       throw ProviderError.emptyOutput
     }
 
@@ -172,11 +198,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       let task = Task { @Sendable in
         do {
           let validated = try validateRequest(request, account: account)
-          let url = try ProviderHTTP.endpoint(
-            baseURL: account.baseURLOverride ?? definition.defaultBaseURL,
-            path: definition.chatCompletionsPath,
-            allowsLocalHTTP: definition.allowsLocalHTTP
-          )
+          let url = try endpoint(for: account, path: definition.chatCompletionsPath)
           var urlRequest = try makeRequest(url: url, method: "POST", account: account, streaming: true)
           urlRequest.httpBody = try JSONEncoder.providerEncoder.encode(
             JSONValue.object(try requestBody(validated, streaming: true))
@@ -191,10 +213,11 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
           var decoder = SSEDecoder()
           var text = ""
           var reasoning = ""
-          var usage: ProviderUsage?
+          var rawUsage: AnthropicUsage?
           var responseID: String?
           var modelID = validated.model
           var finishReason: String?
+          var stopDetails: AnthropicStopDetails?
           var completed = false
           var toolFragments: [Int: AnthropicToolAccumulator] = [:]
           var thinkingFragments: [Int: AnthropicThinkingAccumulator] = [:]
@@ -208,10 +231,11 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
                 continuation: continuation,
                 text: &text,
                 reasoning: &reasoning,
-                usage: &usage,
+                rawUsage: &rawUsage,
                 responseID: &responseID,
                 modelID: &modelID,
                 finishReason: &finishReason,
+                stopDetails: &stopDetails,
                 completed: &completed,
                 toolFragments: &toolFragments,
                 thinkingFragments: &thinkingFragments,
@@ -225,10 +249,11 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
               continuation: continuation,
               text: &text,
               reasoning: &reasoning,
-              usage: &usage,
+              rawUsage: &rawUsage,
               responseID: &responseID,
               modelID: &modelID,
               finishReason: &finishReason,
+              stopDetails: &stopDetails,
               completed: &completed,
               toolFragments: &toolFragments,
               thinkingFragments: &thinkingFragments,
@@ -238,16 +263,15 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
 
           guard completed else { throw ProviderError.prematureStreamEnd }
           let toolCalls = try normalizedToolCalls(toolFragments)
-          guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            || !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            || !toolCalls.isEmpty
-          else {
-            if finishReason == "refusal" {
-              throw ProviderError.midStreamProvider(
-                code: "refusal",
-                message: "Anthropic refused to answer this request."
-              )
-            }
+          let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          if finishReason == "refusal", !hasVisibleText, toolCalls.isEmpty {
+            throw ProviderError.midStreamProvider(
+              code: "refusal",
+              message: Self.refusalMessage(stopDetails: stopDetails)
+            )
+          }
+          guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
             throw ProviderError.emptyOutput
           }
 
@@ -261,7 +285,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
                 accountID: account.id,
                 modelID: modelID,
                 finishReason: finishReason,
-                usage: usage,
+                usage: rawUsage?.normalized,
                 toolCalls: toolCalls,
                 toolContinuation: anthropicContinuation(
                   thinkingFragments: thinkingFragments,
@@ -285,10 +309,11 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     continuation: AsyncThrowingStream<ProviderStreamEvent, Error>.Continuation,
     text: inout String,
     reasoning: inout String,
-    usage: inout ProviderUsage?,
+    rawUsage: inout AnthropicUsage?,
     responseID: inout String?,
     modelID: inout ModelID,
     finishReason: inout String?,
+    stopDetails: inout AnthropicStopDetails?,
     completed: inout Bool,
     toolFragments: inout [Int: AnthropicToolAccumulator],
     thinkingFragments: inout [Int: AnthropicThinkingAccumulator],
@@ -307,9 +332,10 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       if let message = decoded.message {
         responseID = message.id ?? responseID
         if let model = message.model { modelID = ModelID(rawValue: model) }
-        if let incoming = message.usage?.normalized {
-          usage = mergeUsage(usage, incoming)
-          continuation.yield(.usage(usage!))
+        if let incoming = message.usage {
+          let merged = rawUsage?.merging(incoming) ?? incoming
+          rawUsage = merged
+          continuation.yield(.usage(merged.normalized))
         }
       }
     case "content_block_start":
@@ -370,16 +396,19 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       }
     case "message_delta":
       if let stop = decoded.delta?.stopReason { finishReason = stop }
-      if let incoming = decoded.usage?.normalized {
-        usage = mergeUsage(usage, incoming)
-        continuation.yield(.usage(usage!))
+      if let details = decoded.delta?.stopDetails { stopDetails = details }
+      if let incoming = decoded.usage {
+        let merged = rawUsage?.merging(incoming) ?? incoming
+        rawUsage = merged
+        continuation.yield(.usage(merged.normalized))
       }
     case "message_stop":
       completed = true
     case "error":
+      let rawMessage = decoded.error?.message?.trimmingCharacters(in: .whitespacesAndNewlines)
       throw ProviderError.midStreamProvider(
         code: decoded.error?.type,
-        message: decoded.error?.message ?? "Anthropic stream failed."
+        message: (rawMessage?.isEmpty == false ? rawMessage : nil) ?? "Anthropic stream failed."
       )
     case "ping", "content_block_stop":
       break
@@ -724,6 +753,19 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     return ProviderToolContinuation(apiFamily: .anthropicMessages, payload: .array(blocks))
   }
 
+  private func endpoint(for account: ResolvedProviderAccount, path: String) throws -> URL {
+    let rawBaseURL = account.baseURLOverride ?? definition.defaultBaseURL
+    let baseURL =
+      path.hasPrefix("/v1/")
+      ? ProviderKind.anthropic.normalizedBaseURL(rawBaseURL)
+      : rawBaseURL
+    return try ProviderHTTP.endpoint(
+      baseURL: baseURL,
+      path: path,
+      allowsLocalHTTP: definition.allowsLocalHTTP
+    )
+  }
+
   private func modelsPageURL(baseEndpoint: URL, afterID: String?) throws -> URL {
     guard var components = URLComponents(url: baseEndpoint, resolvingAgainstBaseURL: false) else {
       throw ProviderError.invalidEndpoint
@@ -771,7 +813,8 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       status == 529
       ? "Anthropic is temporarily overloaded. Try again in a moment."
       : HTTPURLResponse.localizedString(forStatusCode: status)
-    let message = envelope?.error?.message ?? fallbackMessage
+    let rawMessage = envelope?.error?.message?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let message = (rawMessage?.isEmpty == false ? rawMessage : nil) ?? fallbackMessage
     let lowered = message.lowercased()
     switch status {
     case 401: return .authenticationFailed
@@ -823,16 +866,13 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     return citations
   }
 
-  private func mergeUsage(_ current: ProviderUsage?, _ incoming: ProviderUsage) -> ProviderUsage {
-    ProviderUsage(
-      inputTokens: incoming.inputTokens ?? current?.inputTokens,
-      outputTokens: incoming.outputTokens ?? current?.outputTokens,
-      cachedInputTokens: incoming.cachedInputTokens ?? current?.cachedInputTokens,
-      reasoningTokens: incoming.reasoningTokens ?? current?.reasoningTokens,
-      cacheWriteTokens: incoming.cacheWriteTokens ?? current?.cacheWriteTokens,
-      longCacheWriteTokens: incoming.longCacheWriteTokens ?? current?.longCacheWriteTokens,
-      hasUnpricedCharges: incoming.hasUnpricedCharges ?? current?.hasUnpricedCharges
-    )
+  private static func refusalMessage(stopDetails: AnthropicStopDetails?) -> String {
+    if let explanation = stopDetails?.explanation?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !explanation.isEmpty
+    {
+      return explanation
+    }
+    return "Anthropic refused to answer this request."
   }
 }
 
@@ -900,16 +940,24 @@ private struct AnthropicCapability: Decodable {
   var supported: Bool?
 }
 
+private struct AnthropicStopDetails: Decodable, Sendable {
+  var type: String?
+  var category: String?
+  var explanation: String?
+}
+
 private struct AnthropicMessageResponse: Decodable {
   var id: String?
   var model: String?
   var content: [AnthropicContentBlock]
   var stopReason: String?
+  var stopDetails: AnthropicStopDetails?
   var usage: AnthropicUsage?
 
   enum CodingKeys: String, CodingKey {
     case id, model, content, usage
     case stopReason = "stop_reason"
+    case stopDetails = "stop_details"
   }
 }
 
@@ -947,13 +995,13 @@ private struct AnthropicContentBlock: Decodable {
   var citations: [AnthropicCitationWire]?
 }
 
-private struct AnthropicUsage: Decodable {
+private struct AnthropicUsage: Decodable, Sendable {
   var inputTokens: Int?
   var outputTokens: Int?
   var cacheCreationInputTokens: Int?
   var cacheReadInputTokens: Int?
   var cacheCreation: AnthropicCacheCreation?
-  var serverToolUse: [String: Int]?
+  var serverToolUse: [String: JSONValue]?
   var outputTokensDetails: AnthropicOutputTokenDetails?
 
   enum CodingKeys: String, CodingKey {
@@ -966,26 +1014,93 @@ private struct AnthropicUsage: Decodable {
     case outputTokensDetails = "output_tokens_details"
   }
 
+  private static func numericValue(_ value: JSONValue?) -> Double? {
+    guard case .number(let number)? = value else { return nil }
+    return number
+  }
+
+  func merging(_ incoming: Self) -> Self {
+    var mergedServerToolUse = serverToolUse
+    if let incomingTools = incoming.serverToolUse {
+      var combined = mergedServerToolUse ?? [:]
+      for (key, value) in incomingTools {
+        if let existing = Self.numericValue(combined[key]),
+          let next = Self.numericValue(value)
+        {
+          combined[key] = .number(max(existing, next))
+        } else if value != .null {
+          combined[key] = value
+        }
+      }
+      mergedServerToolUse = combined
+    }
+    let mergedCacheCreation: AnthropicCacheCreation? = {
+      guard cacheCreation != nil || incoming.cacheCreation != nil else { return nil }
+      return AnthropicCacheCreation(
+        ephemeral5mInputTokens: incoming.cacheCreation?.ephemeral5mInputTokens
+          ?? cacheCreation?.ephemeral5mInputTokens,
+        ephemeral1hInputTokens: incoming.cacheCreation?.ephemeral1hInputTokens
+          ?? cacheCreation?.ephemeral1hInputTokens
+      )
+    }()
+    let mergedOutputDetails: AnthropicOutputTokenDetails? = {
+      guard outputTokensDetails != nil || incoming.outputTokensDetails != nil else { return nil }
+      return AnthropicOutputTokenDetails(
+        thinkingTokens: incoming.outputTokensDetails?.thinkingTokens
+          ?? outputTokensDetails?.thinkingTokens
+      )
+    }()
+    return Self(
+      inputTokens: incoming.inputTokens ?? inputTokens,
+      outputTokens: incoming.outputTokens ?? outputTokens,
+      cacheCreationInputTokens: incoming.cacheCreationInputTokens ?? cacheCreationInputTokens,
+      cacheReadInputTokens: incoming.cacheReadInputTokens ?? cacheReadInputTokens,
+      cacheCreation: mergedCacheCreation,
+      serverToolUse: mergedServerToolUse,
+      outputTokensDetails: mergedOutputDetails
+    )
+  }
+
   var normalized: ProviderUsage {
     let totalInput = (inputTokens ?? 0) + (cacheCreationInputTokens ?? 0) + (cacheReadInputTokens ?? 0)
+    let resolvedLongCacheWriteTokens: Int? = {
+      if let explicit = cacheCreation?.ephemeral1hInputTokens {
+        return explicit
+      }
+      if let shortWrites = cacheCreation?.ephemeral5mInputTokens,
+        let totalWrites = cacheCreationInputTokens,
+        shortWrites >= 0,
+        shortWrites == totalWrites
+      {
+        return 0
+      }
+      return nil
+    }()
+    let hasServerToolCharges: Bool? = serverToolUse.map { entries in
+      entries.values.contains { (Self.numericValue($0) ?? 0) > 0 }
+    }
     return ProviderUsage(
       inputTokens: inputTokens == nil ? nil : totalInput,
       outputTokens: outputTokens,
       cachedInputTokens: cacheReadInputTokens ?? (inputTokens == nil ? nil : 0),
       reasoningTokens: outputTokensDetails?.thinkingTokens,
       cacheWriteTokens: cacheCreationInputTokens ?? (inputTokens == nil ? nil : 0),
-      longCacheWriteTokens: cacheCreation?.ephemeral1hInputTokens,
-      hasUnpricedCharges: serverToolUse?.values.contains(where: { $0 > 0 })
+      longCacheWriteTokens: resolvedLongCacheWriteTokens,
+      hasUnpricedCharges: hasServerToolCharges
     )
   }
 }
 
-private struct AnthropicCacheCreation: Decodable {
+private struct AnthropicCacheCreation: Decodable, Sendable {
+  var ephemeral5mInputTokens: Int?
   var ephemeral1hInputTokens: Int?
-  enum CodingKeys: String, CodingKey { case ephemeral1hInputTokens = "ephemeral_1h_input_tokens" }
+  enum CodingKeys: String, CodingKey {
+    case ephemeral5mInputTokens = "ephemeral_5m_input_tokens"
+    case ephemeral1hInputTokens = "ephemeral_1h_input_tokens"
+  }
 }
 
-private struct AnthropicOutputTokenDetails: Decodable {
+private struct AnthropicOutputTokenDetails: Decodable, Sendable {
   var thinkingTokens: Int?
   enum CodingKeys: String, CodingKey { case thinkingTokens = "thinking_tokens" }
 }
@@ -1018,18 +1133,20 @@ private struct AnthropicStreamDelta: Decodable {
   var signature: String?
   var partialJSON: String?
   var stopReason: String?
+  var stopDetails: AnthropicStopDetails?
   var citation: AnthropicCitationWire?
 
   enum CodingKeys: String, CodingKey {
     case type, text, thinking, signature, citation
     case partialJSON = "partial_json"
     case stopReason = "stop_reason"
+    case stopDetails = "stop_details"
   }
 }
 
 private struct AnthropicAPIError: Decodable {
   var type: String?
-  var message: String
+  var message: String?
 }
 
 private struct AnthropicErrorEnvelope: Decodable {

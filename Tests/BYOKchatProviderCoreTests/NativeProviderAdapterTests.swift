@@ -666,3 +666,246 @@ private actor QueuedMockTransport: ProviderHTTPTransport {
     #expect(message.lowercased().contains("overloaded"))
   }
 }
+
+@Test func anthropicBaseURLOverrideEndingInV1DoesNotDuplicateV1Path() async throws {
+  let modelsPayload = Data(#"{"data":[{"id":"claude-sonnet-5-5","display_name":"Claude Sonnet 5.5"}]}"#.utf8)
+  let generatePayload = Data(#"{"id":"msg_v1","model":"claude-sonnet-5-5","content":[{"type":"text","text":"OK"}],"stop_reason":"end_turn"}"#.utf8)
+  let streamPayload = Data(
+    """
+    event: message_start
+    data: {"type":"message_start","message":{"id":"msg_v1s","model":"claude-sonnet-5-5","usage":{"input_tokens":5,"output_tokens":0}}}
+
+    event: content_block_delta
+    data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"OK"}}
+
+    event: message_delta
+    data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":2}}
+
+    event: message_stop
+    data: {"type":"message_stop"}
+
+    """.utf8
+  )
+
+  var directV1Account = nativeAccount("anthropic")
+  directV1Account.baseURLOverride = URL(string: "https://api.anthropic.com/v1")
+
+  let modelsTransport = NativeMockTransport(data: modelsPayload)
+  let modelsAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: modelsTransport)
+  _ = try await modelsAdapter.listModels(account: directV1Account)
+  let modelsRequest = try #require(await modelsTransport.lastRequest())
+  #expect(modelsRequest.url?.path == "/v1/models")
+
+  var proxyV1Account = nativeAccount("anthropic")
+  proxyV1Account.baseURLOverride = URL(string: "https://proxy.example.com/anthropic/v1/")
+
+  let generateTransport = NativeMockTransport(data: generatePayload)
+  let generateAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: generateTransport)
+  _ = try await generateAdapter.generate(
+    request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Hi")]),
+    account: proxyV1Account
+  )
+  let generateRequest = try #require(await generateTransport.lastRequest())
+  #expect(generateRequest.url?.path == "/anthropic/v1/messages")
+
+  let streamTransport = NativeMockTransport(streamChunks: [streamPayload])
+  let streamAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: streamTransport)
+  for try await _ in streamAdapter.stream(
+    request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Hi")]),
+    account: proxyV1Account
+  ) {}
+  let streamRequest = try #require(await streamTransport.lastRequest())
+  #expect(streamRequest.url?.path == "/anthropic/v1/messages")
+}
+
+@Test func anthropicTestConnectionAdaptsProbeToModelReasoningPolicy() async throws {
+  let okResponse = Data(#"{"id":"msg_ok","model":"claude-sonnet-5-5","content":[{"type":"text","text":"OK"}],"stop_reason":"end_turn"}"#.utf8)
+
+  let alwaysOnTransport = NativeMockTransport(data: okResponse)
+  let alwaysOnAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: alwaysOnTransport)
+  try await alwaysOnAdapter.testConnection(account: nativeAccount("anthropic"), model: "claude-sonnet-5-5")
+  let alwaysOnBytes = try #require(await alwaysOnTransport.lastRequest()?.httpBody)
+  let alwaysOnBody = try #require(JSONDecoder.provider.decode(JSONValue.self, from: alwaysOnBytes).objectValue)
+  #expect(alwaysOnBody["max_tokens"] == .number(512))
+  #expect(alwaysOnBody["thinking"] == .object(["type": .string("adaptive"), "display": .string("omitted")]))
+  #expect(alwaysOnBody["output_config"] == .object(["effort": .string("low")]))
+
+  let allowsOffTransport = NativeMockTransport(data: okResponse)
+  let allowsOffAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: allowsOffTransport)
+  try await allowsOffAdapter.testConnection(account: nativeAccount("anthropic"), model: "claude-haiku-5-5")
+  let allowsOffBytes = try #require(await allowsOffTransport.lastRequest()?.httpBody)
+  let allowsOffBody = try #require(JSONDecoder.provider.decode(JSONValue.self, from: allowsOffBytes).objectValue)
+  #expect(allowsOffBody["max_tokens"] == .number(64))
+  #expect(allowsOffBody["thinking"] == .object(["type": .string("disabled")]))
+  #expect(allowsOffBody["output_config"] == nil)
+
+  let nonReasoningTransport = NativeMockTransport(data: okResponse)
+  let nonReasoningAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: nonReasoningTransport)
+  try await nonReasoningAdapter.testConnection(account: nativeAccount("anthropic"), model: "claude-3-haiku-20240307")
+  let nonReasoningBytes = try #require(await nonReasoningTransport.lastRequest()?.httpBody)
+  let nonReasoningBody = try #require(JSONDecoder.provider.decode(JSONValue.self, from: nonReasoningBytes).objectValue)
+  #expect(nonReasoningBody["max_tokens"] == .number(64))
+  #expect(nonReasoningBody["thinking"] == nil)
+  #expect(nonReasoningBody["output_config"] == nil)
+
+  let unknownTransport = NativeMockTransport(data: okResponse)
+  let unknownAdapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: unknownTransport)
+  try await unknownAdapter.testConnection(account: nativeAccount("anthropic"), model: "claude-future-unknown")
+  let unknownBytes = try #require(await unknownTransport.lastRequest()?.httpBody)
+  let unknownBody = try #require(JSONDecoder.provider.decode(JSONValue.self, from: unknownBytes).objectValue)
+  #expect(unknownBody["max_tokens"] == .number(512))
+  #expect(unknownBody["thinking"] == nil)
+  #expect(unknownBody["output_config"] == nil)
+}
+
+@Test func anthropicDefaultMaxTokensUsesReasoningCeilingForAlwaysOnThinkingModels() async throws {
+  let okResponse = Data(#"{"id":"msg_1","model":"claude-sonnet-5-5","content":[{"type":"text","text":"OK"}],"stop_reason":"end_turn"}"#.utf8)
+  let transport = NativeMockTransport(data: okResponse)
+  let adapter = AnthropicMessagesAdapter(definition: BuiltInProviders.anthropic, transport: transport)
+
+  _ = try await adapter.generate(
+    request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Hi")]),
+    account: nativeAccount("anthropic")
+  )
+  let sonnetBytes = try #require(await transport.lastRequest()?.httpBody)
+  let sonnetBody = try #require(JSONDecoder.provider.decode(JSONValue.self, from: sonnetBytes).objectValue)
+  #expect(sonnetBody["max_tokens"] == .number(16_384))
+
+  _ = try await adapter.generate(
+    request: .init(model: "claude-haiku-5-5", messages: [.init(role: .user, content: "Hi")]),
+    account: nativeAccount("anthropic")
+  )
+  let haikuBytes = try #require(await transport.lastRequest()?.httpBody)
+  let haikuBody = try #require(JSONDecoder.provider.decode(JSONValue.self, from: haikuBytes).objectValue)
+  #expect(haikuBody["max_tokens"] == .number(4_096))
+
+  _ = try await adapter.generate(
+    request: .init(model: "claude-3-haiku-20240307", messages: [.init(role: .user, content: "Hi")]),
+    account: nativeAccount("anthropic")
+  )
+  let legacyBytes = try #require(await transport.lastRequest()?.httpBody)
+  let legacyBody = try #require(JSONDecoder.provider.decode(JSONValue.self, from: legacyBytes).objectValue)
+  #expect(legacyBody["max_tokens"] == .number(4_096))
+}
+
+@Test func anthropicSurfacesRefusalEvenWhenThinkingPrecededRefusal() async throws {
+  let generateRefusal = Data(
+    #"{"id":"msg_ref2","model":"claude-sonnet-5-5","content":[{"type":"thinking","thinking":"Checking safety policy."}],"stop_reason":"refusal","stop_details":{"type":"refusal","category":"cyber","explanation":"Cannot assist with that request."}}"#.utf8
+  )
+  let generateAdapter = AnthropicMessagesAdapter(
+    definition: BuiltInProviders.anthropic,
+    transport: NativeMockTransport(data: generateRefusal)
+  )
+  do {
+    _ = try await generateAdapter.generate(
+      request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Test")]),
+      account: nativeAccount("anthropic")
+    )
+    Issue.record("Expected refusal error in generate even with thinking output")
+  } catch ProviderError.provider(_, let message) {
+    #expect(message == "Cannot assist with that request.")
+  }
+
+  let streamRefusal = """
+    event: message_start
+    data: {"type":"message_start","message":{"id":"msg_ref3","model":"claude-sonnet-5-5","usage":{"input_tokens":10,"output_tokens":0}}}
+
+    event: content_block_delta
+    data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Evaluating request."}}
+
+    event: message_delta
+    data: {"type":"message_delta","delta":{"stop_reason":"refusal","stop_details":{"type":"refusal","explanation":"Blocked by safety policy."}},"usage":{"output_tokens":12}}
+
+    event: message_stop
+    data: {"type":"message_stop"}
+
+    """
+  let streamAdapter = AnthropicMessagesAdapter(
+    definition: BuiltInProviders.anthropic,
+    transport: NativeMockTransport(streamChunks: [Data(streamRefusal.utf8)])
+  )
+  do {
+    for try await _ in streamAdapter.stream(
+      request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Test")]),
+      account: nativeAccount("anthropic")
+    ) {}
+    Issue.record("Expected refusal error in stream even with thinking_delta")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "refusal")
+    #expect(message == "Blocked by safety policy.")
+  }
+}
+
+@Test func anthropicStreamPreservesCacheUsageAndServerToolChargesAcrossPartialMessageDelta() async throws {
+  let stream = """
+    event: message_start
+    data: {"type":"message_start","message":{"id":"msg_cache","model":"claude-sonnet-5-5","usage":{"input_tokens":50,"output_tokens":1,"cache_creation_input_tokens":2000,"cache_read_input_tokens":1000,"cache_creation":{"ephemeral_1h_input_tokens":500},"server_tool_use":{"web_search_requests":1,"future_null":null}}}}
+
+    event: content_block_delta
+    data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Done"}}
+
+    event: message_delta
+    data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"input_tokens":50,"output_tokens":40,"server_tool_use":{}}}
+
+    event: message_stop
+    data: {"type":"message_stop"}
+
+    """
+  let adapter = AnthropicMessagesAdapter(
+    definition: BuiltInProviders.anthropic,
+    transport: NativeMockTransport(streamChunks: [Data(stream.utf8)])
+  )
+
+  var completed: ProviderResponse?
+  for try await event in adapter.stream(
+    request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Hi")]),
+    account: nativeAccount("anthropic")
+  ) {
+    if case .completed(let response) = event { completed = response }
+  }
+
+  let usage = try #require(completed?.usage)
+  #expect(usage.inputTokens == 3_050)
+  #expect(usage.outputTokens == 40)
+  #expect(usage.cachedInputTokens == 1_000)
+  #expect(usage.cacheWriteTokens == 2_000)
+  #expect(usage.longCacheWriteTokens == 500)
+  #expect(usage.hasUnpricedCharges == true)
+}
+
+@Test func anthropicDefensiveDecodingHandlesEphemeral5mCacheWritesAndMessagelessStreamError() async throws {
+  let fiveMinCache = Data(
+    #"{"id":"msg_5m","model":"claude-sonnet-5-5","content":[{"type":"text","text":"OK"}],"stop_reason":"end_turn","usage":{"input_tokens":100,"output_tokens":10,"cache_creation_input_tokens":30,"cache_creation":{"ephemeral_5m_input_tokens":30}}}"#.utf8
+  )
+  let cacheAdapter = AnthropicMessagesAdapter(
+    definition: BuiltInProviders.anthropic,
+    transport: NativeMockTransport(data: fiveMinCache)
+  )
+  let response = try await cacheAdapter.generate(
+    request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Hi")]),
+    account: nativeAccount("anthropic")
+  )
+  #expect(response.usage?.inputTokens == 130)
+  #expect(response.usage?.cacheWriteTokens == 30)
+  #expect(response.usage?.longCacheWriteTokens == 0)
+
+  let streamError = """
+    event: error
+    data: {"type":"error","error":{"type":"overloaded_error"}}
+
+    """
+  let errorAdapter = AnthropicMessagesAdapter(
+    definition: BuiltInProviders.anthropic,
+    transport: NativeMockTransport(streamChunks: [Data(streamError.utf8)])
+  )
+  do {
+    for try await _ in errorAdapter.stream(
+      request: .init(model: "claude-sonnet-5-5", messages: [.init(role: .user, content: "Hi")]),
+      account: nativeAccount("anthropic")
+    ) {}
+    Issue.record("Expected midStreamProvider error")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "overloaded_error")
+    #expect(message == "Anthropic stream failed.")
+  }
+}

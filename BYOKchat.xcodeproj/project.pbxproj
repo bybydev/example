@@ -218,6 +218,7 @@
 		E31BD791E0A6B42B97CEF7D2 /* ConversationAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD7A1E32286827C21F9BCC8 /* ConversationAnalyticsView.swift */; };
 		E3EB13148236F43607797A66 /* TelemetryLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA49CEA499F6964A280F36D6 /* TelemetryLogsView.swift */; };
 		E4574FB111527253FBC645CA /* MacUTType+Markdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD278A599509229392F2A4C /* MacUTType+Markdown.swift */; };
+		E488B0C3A9F09127ADBEAFEA /* BYOKAnalyticsErrorClassifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048D1A29F1A25E70CD7CDBC2 /* BYOKAnalyticsErrorClassifierTests.swift */; };
 		E62B334D744E45B1889F5A7D /* ModelCapabilityPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9684A80CDCA1D65EC7156601 /* ModelCapabilityPolicyTests.swift */; };
 		E6752EBBFB608AD9A8A7BDE6 /* UsageAnalyticsTimeSeriesAndFormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84591FC5CA1569D37CA003EE /* UsageAnalyticsTimeSeriesAndFormattingTests.swift */; };
 		E782844B148B2CFEC31F2069 /* UsageAnalyticsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17DA566EDBEE8CFD541B45A /* UsageAnalyticsComponents.swift */; };
@@ -276,6 +277,7 @@
 		02D01D0BB18D65473186683A /* BYOKmacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKmacApp.swift; sourceTree = "<group>"; };
 		0337473A79F30B4D8B9EAA8F /* MacPendingAttachmentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPendingAttachmentStore.swift; sourceTree = "<group>"; };
 		03CB5C9E7F5C561AC39CA425 /* ProjectWorkspaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectWorkspaceTests.swift; sourceTree = "<group>"; };
+		048D1A29F1A25E70CD7CDBC2 /* BYOKAnalyticsErrorClassifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKAnalyticsErrorClassifierTests.swift; sourceTree = "<group>"; };
 		04A6B0A5CB5827C2AEC1EF6A /* ProviderManagementModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderManagementModel.swift; sourceTree = "<group>"; };
 		052F9FE8999758C672CC4C41 /* DeepSeekPricingRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepSeekPricingRegressionTests.swift; sourceTree = "<group>"; };
 		0549189CF7DBDD0F0364EFBA /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootView.swift; sourceTree = "<group>"; };
@@ -592,6 +594,7 @@
 				E7A0C412341E13C011AE7C91 /* AttachmentBlobStoreTests.swift */,
 				773598F0890E4BFA6E511C8D /* AttachmentImportValidationTests.swift */,
 				1326DD8D58B2F5DF3C57E1AD /* AttachmentTests.swift */,
+				048D1A29F1A25E70CD7CDBC2 /* BYOKAnalyticsErrorClassifierTests.swift */,
 				DE2B9B627BED0BF8178900E0 /* BYOKCoreServicesTests.swift */,
 				2C727B8EE2D25572A66D8DF0 /* BYOKProPolicyTests.swift */,
 				5779F45BE5492D7D1659DE93 /* ChatContextManagementTests.swift */,
@@ -1235,6 +1238,7 @@
 				4BEB1DF5FB29A9E46A46AAE0 /* AttachmentBlobStoreTests.swift in Sources */,
 				B5D0658EA31D4BC1139387B8 /* AttachmentImportValidationTests.swift in Sources */,
 				0A50084FD871EEF63058EB54 /* AttachmentTests.swift in Sources */,
+				E488B0C3A9F09127ADBEAFEA /* BYOKAnalyticsErrorClassifierTests.swift in Sources */,
 				C2F791F56D65CB170F723692 /* BYOKCoreServicesTests.swift in Sources */,
 				5EFF461D520C1865F85DCF68 /* BYOKProAccessTests.swift in Sources */,
 				EC364B1032B3AC7170ACA4A0 /* BYOKProPolicyTests.swift in Sources */,

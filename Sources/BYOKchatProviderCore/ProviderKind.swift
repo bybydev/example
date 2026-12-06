@@ -186,20 +186,37 @@ public extension ProviderKind {
     }
   }
 
-  /// Auto-appends `/v1` when an Ollama or LM Studio base URL omits a path.
+  /// Auto-appends `/v1` when an Ollama or LM Studio base URL omits a path, and
+  /// strips a redundant trailing `/v1` segment for Anthropic (whose fixed paths
+  /// already start with `/v1/`).
   func normalizedBaseURL(_ url: URL) -> URL {
-    guard isLocalServer,
-      var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-    else {
+    guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
       return url
     }
-    if components.path.isEmpty || components.path == "/" {
-      components.path = "/v1"
-      return components.url ?? url
+    if isLocalServer {
+      if components.path.isEmpty || components.path == "/" {
+        components.path = "/v1"
+        return components.url ?? url
+      }
+      if components.path == "/v1/" {
+        components.path = "/v1"
+        return components.url ?? url
+      }
+      return url
     }
-    if components.path == "/v1/" {
-      components.path = "/v1"
-      return components.url ?? url
+    if self == .anthropic {
+      var trimmedPath = components.path
+      while trimmedPath.hasSuffix("/") {
+        trimmedPath.removeLast()
+      }
+      if trimmedPath == "/v1" {
+        components.path = ""
+        return components.url ?? url
+      }
+      if trimmedPath.hasSuffix("/v1") {
+        components.path = String(trimmedPath.dropLast(3))
+        return components.url ?? url
+      }
     }
     return url
   }

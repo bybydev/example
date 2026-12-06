@@ -255,10 +255,12 @@ public enum ModelPriceResolver {
       let endpoint = account.kind.defaultEndpoint
     else { return nil }
     let configured = account.baseURLOverride ?? endpoint
-    // DeepSeek also accepts the OpenAI-compatible /v1 base URL spelling.
+    // DeepSeek and Anthropic also commonly receive a /v1 base URL spelling.
     // Normalize that exact path only, keeping host/auth/query checks strict.
     var normalized = configured
-    if account.kind == .deepSeek, configured.path == "/v1" || configured.path == "/v1/" {
+    if (account.kind == .deepSeek || account.kind == .anthropic),
+      configured.path == "/v1" || configured.path == "/v1/"
+    {
       guard var components = URLComponents(url: configured, resolvingAgainstBaseURL: false) else {
         return nil
       }

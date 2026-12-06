@@ -188,6 +188,13 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   var custom = account
   custom.baseURLOverride = URL(string: "https://proxy.example.test")
   #expect(ModelPriceResolver.resolve(account: custom, modelID: "claude-sonnet-5", model: nil) == nil)
+  custom.baseURLOverride = URL(string: "https://proxy.example.test/v1")
+  #expect(ModelPriceResolver.resolve(account: custom, modelID: "claude-sonnet-5", model: nil) == nil)
+  custom.baseURLOverride = URL(string: "https://api.anthropic.com/v1")
+  #expect(ModelPriceResolver.resolve(account: custom, modelID: "claude-sonnet-5", model: nil)?.source == "bundledCatalog")
+  custom.baseURLOverride = URL(string: "https://api.anthropic.com/v1/")
+  #expect(ModelPriceResolver.resolve(account: custom, modelID: "claude-sonnet-5", model: nil)?.source == "bundledCatalog")
+  custom.baseURLOverride = URL(string: "https://proxy.example.test")
   #expect(ModelPriceResolver.resolve(account: custom, modelID: discovered.id, model: discovered)?.source == "providerModelAPI")
   let other = ProviderAccount(kind: .openRouter, id: "or", providerID: "openrouter", label: "OR")
   #expect(ModelPriceResolver.resolve(account: other, modelID: "claude-sonnet-5", model: nil) == nil)

@@ -115,3 +115,41 @@ import Testing
     ).absoluteString == "http://192.168.1.20:8080"
   )
 }
+
+@Test func anthropicBaseURLStripsTrailingV1Segment() throws {
+  #expect(
+    ProviderKind.anthropic.normalizedBaseURL(
+      try #require(URL(string: "https://api.anthropic.com"))
+    ).absoluteString == "https://api.anthropic.com"
+  )
+  #expect(
+    ProviderKind.anthropic.normalizedBaseURL(
+      try #require(URL(string: "https://api.anthropic.com/v1"))
+    ).absoluteString == "https://api.anthropic.com"
+  )
+  #expect(
+    ProviderKind.anthropic.normalizedBaseURL(
+      try #require(URL(string: "https://api.anthropic.com/v1/"))
+    ).absoluteString == "https://api.anthropic.com"
+  )
+  #expect(
+    ProviderKind.anthropic.normalizedBaseURL(
+      try #require(URL(string: "https://proxy.example.com/anthropic/v1"))
+    ).absoluteString == "https://proxy.example.com/anthropic"
+  )
+  #expect(
+    ProviderKind.anthropic.normalizedBaseURL(
+      try #require(URL(string: "https://proxy.example.com/anthropic/v1/"))
+    ).absoluteString == "https://proxy.example.com/anthropic"
+  )
+  #expect(
+    ProviderKind.anthropic.normalizedBaseURL(
+      try #require(URL(string: "https://proxy.example.com/api-v1"))
+    ).absoluteString == "https://proxy.example.com/api-v1"
+  )
+  #expect(
+    ProviderKind.anthropic.normalizedBaseURL(
+      try #require(URL(string: "https://proxy.example.com/v1beta"))
+    ).absoluteString == "https://proxy.example.com/v1beta"
+  )
+}
