@@ -419,12 +419,22 @@ final class UsageAnalyticsModel {
     hasLoadedConversation = true
   }
 
-  func clearTelemetry(range: UsageAnalyticsRange, hasPro: Bool) async {
+  func clearTelemetry(
+    range: UsageAnalyticsRange,
+    hasPro: Bool,
+    reference: Date = .now
+  ) async {
     guard !isClearingTelemetry else { return }
     isClearingTelemetry = true
     defer { isClearingTelemetry = false }
     await telemetryRecorder.clearAllTelemetry()
-    await load(range: range, hasPro: hasPro, retry: true, reloadCorpus: true)
+    await load(
+      range: range,
+      hasPro: hasPro,
+      retry: true,
+      reloadCorpus: true,
+      reference: reference
+    )
   }
 
   func conversation(for id: ConversationID) -> ChatConversation? {
