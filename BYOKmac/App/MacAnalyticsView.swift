@@ -2598,41 +2598,7 @@ struct MacAnalyticsSearchField: View {
 nonisolated private func macBuildModelDisplayNameIndex(
   modelsByAccount: [ProviderAccountID: [AccountModelRecord]]
 ) -> [String: String] {
-  var index: [String: String] = [:]
-  for kind in ProviderKind.catalog {
-    for seed in kind.seedModels {
-      let label = seed.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-      if !label.isEmpty, index[seed.id.rawValue] == nil {
-        index[seed.id.rawValue] = label
-      }
-    }
-  }
-
-  let sortedAccountIDs = modelsByAccount.keys.sorted { $0.rawValue < $1.rawValue }
-  var manualFallbacks: [String: String] = [:]
-  var discoveredNames: [String: String] = [:]
-  for accountID in sortedAccountIDs {
-    guard let records = modelsByAccount[accountID] else { continue }
-    for record in records {
-      let label = record.model.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !label.isEmpty else { continue }
-      let rawID = record.model.id.rawValue
-      if !record.isManual {
-        if discoveredNames[rawID] == nil {
-          discoveredNames[rawID] = label
-        }
-      } else if manualFallbacks[rawID] == nil {
-        manualFallbacks[rawID] = label
-      }
-    }
-  }
-  for (id, label) in manualFallbacks {
-    index[id] = label
-  }
-  for (id, label) in discoveredNames {
-    index[id] = label
-  }
-  return index
+  UsageAnalyticsFormatting.buildModelDisplayNameIndex(modelsByAccount: modelsByAccount)
 }
 
 nonisolated private func macAnalyticsOverviewMetrics(
@@ -2694,76 +2660,26 @@ nonisolated func macUsageDisplayName(
   accounts: [ProviderAccount] = [],
   fallbackLabel: String? = nil
 ) -> String {
-  let trimmedRaw = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-  let kind = ProviderKind(providerID: ProviderID(rawValue: trimmedRaw.lowercased()))
-  if !kind.displayName.isEmpty {
-    return kind.displayName
-  }
-  if let matched = accounts.first(where: {
-    $0.providerID.rawValue.caseInsensitiveCompare(trimmedRaw) == .orderedSame
-      || $0.id.rawValue.caseInsensitiveCompare(trimmedRaw) == .orderedSame
-  }) {
-    let trimmed = matched.label.trimmingCharacters(in: .whitespacesAndNewlines)
-    if !trimmed.isEmpty { return trimmed }
-  }
-  if let fallbackLabel {
-    let trimmed = fallbackLabel.trimmingCharacters(in: .whitespacesAndNewlines)
-    if !trimmed.isEmpty { return trimmed }
-  }
-  if UUID(uuidString: trimmedRaw) != nil {
-    return "Custom Provider"
-  }
-  return raw
+  UsageAnalyticsFormatting.providerDisplayName(
+    raw,
+    accounts: accounts,
+    fallbackLabel: fallbackLabel
+  )
 }
 
 nonisolated func macUsageModelDisplayName(
   _ rawModelID: String,
   modelsByAccount: [ProviderAccountID: [AccountModelRecord]] = [:]
 ) -> String {
-  let trimmedID = rawModelID.trimmingCharacters(in: .whitespacesAndNewlines)
-  guard !trimmedID.isEmpty else { return rawModelID }
-
-  let sortedAccountIDs = modelsByAccount.keys.sorted { $0.rawValue < $1.rawValue }
-  var manualFallback: String?
-  for accountID in sortedAccountIDs {
-    guard let records = modelsByAccount[accountID] else { continue }
-    if let match = records.first(where: { $0.model.id.rawValue == trimmedID }) {
-      let label = match.model.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-      if !label.isEmpty {
-        if !match.isManual {
-          return label
-        }
-        if manualFallback == nil {
-          manualFallback = label
-        }
-      }
-    }
-  }
-  if let manualFallback {
-    return manualFallback
-  }
-  for kind in ProviderKind.catalog {
-    if let seed = kind.seedModels.first(where: { $0.id.rawValue == trimmedID }) {
-      let label = seed.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-      if !label.isEmpty { return label }
-    }
-  }
-  return rawModelID
+  UsageAnalyticsFormatting.modelDisplayName(rawModelID, modelsByAccount: modelsByAccount)
 }
 
 nonisolated func macUsageRequestCountLabel(_ count: Int) -> String {
-  count == 1 ? "1 request" : "\(count.formatted()) requests"
+  UsageAnalyticsFormatting.requestCountLabel(count)
 }
 
 nonisolated func macUsageCompactTokens(_ value: Int) -> String {
-  let number = Double(value)
-  if value >= 999_950 {
-    return String(format: "%.2fM", number / 1_000_000)
-  }
-  if value >= 1_000 {
-    return String(format: "%.1fK", number / 1_000)
-  }
-  return value.formatted()
+  UsageAnalyticsFormatting.compactTokens(value)
 }
 
 nonisolated func macUsageCachedTokensWithRate(
@@ -2771,106 +2687,39 @@ nonisolated func macUsageCachedTokensWithRate(
   input: Int,
   compact: Bool = true
 ) -> String {
-  let formatted = compact
-    ? macUsageCompactTokens(cached)
-    : cached.formatted(.number.grouping(.automatic))
-  guard input > 0, cached > 0 else { return formatted }
-  let rate = min(max(Double(cached) / Double(input), 0), 1)
-  return "\(formatted) (\(macUsagePercent(rate)))"
+  UsageAnalyticsFormatting.cachedTokensWithRate(cached: cached, input: input, compact: compact)
 }
 
 nonisolated func macUsageAggregateCost(_ aggregate: ChatUsageAggregate) -> String {
-  guard aggregate.assistantMessageCount > 0 else { return "No requests" }
-  guard aggregate.hasKnownCost else { return "Unavailable" }
-  let prefix = aggregate.isLowerBound ? "≥" : (aggregate.hasEstimatedCost ? "~" : "")
-  return prefix + macUsageFormatUSD(aggregate.costUSD) + (aggregate.hasPartialCost ? " (partial)" : "")
+  UsageAnalyticsFormatting.aggregateCostText(aggregate)
 }
 
 nonisolated func macUsageFormatUSD(_ cost: Decimal) -> String {
-  let value = NSDecimalNumber(decimal: cost).doubleValue
-  let magnitude = abs(value)
-  if magnitude == 0 {
-    return "$0.00"
-  }
-  if magnitude < 0.0009995 {
-    return String(format: "$%.6f", value)
-  }
-  if magnitude < 0.99995 {
-    return String(format: "$%.4f", value)
-  }
-  return String(format: "$%.2f", value)
+  UsageAnalyticsFormatting.formatUSD(cost)
 }
 
 nonisolated func macUsageHistoryFootnote(_ aggregate: ChatUsageAggregate) -> String {
-  let cost = aggregate.hasPartialCost
-    ? "Costs are incomplete: some requests lack usage, pricing, or supported billing details. Estimates may differ from provider charges. "
-    : "Calculated costs are estimates; provider-reported costs use the reported billing scope. "
-  let scope = aggregate.scopedProviderCostMessageCount > 0
-    ? "OpenRouter BYOK subtotals include its account charge; upstream provider spend is excluded. "
-    : ""
-  return cost + scope + "Totals come from saved chat history. Regenerating, editing, or deleting messages can reduce them. API-key usage in other apps is excluded."
+  UsageAnalyticsFormatting.historyFootnote(aggregate)
 }
 
 nonisolated func macUsageDuration(_ milliseconds: Double?) -> String {
-  guard let milliseconds, milliseconds.isFinite, milliseconds >= 0 else { return "—" }
-  if milliseconds < 999.5 {
-    return "\(Int(milliseconds.rounded())) ms"
-  }
-  if milliseconds < 9_995 {
-    return String(format: "%.2f s", milliseconds / 1_000)
-  }
-  return String(format: "%.1f s", milliseconds / 1_000)
+  UsageAnalyticsFormatting.duration(milliseconds)
 }
 
 nonisolated func macUsageRate(_ value: Double?) -> String {
-  guard let value, value.isFinite, value >= 0 else { return "—" }
-  return String(format: "%.1f tok/s", value)
+  UsageAnalyticsFormatting.rate(value)
 }
 
 nonisolated func macUsagePercent(_ value: Double?) -> String {
-  guard let value, value.isFinite else { return "—" }
-  return value.formatted(.percent.precision(.fractionLength(0...1)))
+  UsageAnalyticsFormatting.percent(value)
 }
 
 nonisolated func macUsageCategoryTitle(_ category: TelemetryCategory) -> String {
-  switch category {
-  case .mcp: "MCP"
-  default: category.rawValue.capitalized
-  }
+  UsageAnalyticsFormatting.categoryTitle(category)
 }
 
 nonisolated func macAnalyticsErrorTitle(_ raw: String) -> String {
-  let acronyms: [String: String] = [
-    "http": "HTTP",
-    "https": "HTTPS",
-    "mcp": "MCP",
-    "url": "URL",
-    "uri": "URI",
-    "api": "API",
-    "id": "ID",
-    "ids": "IDs",
-    "json": "JSON",
-    "sse": "SSE",
-    "tls": "TLS",
-    "ssl": "SSL",
-    "eof": "EOF",
-    "dns": "DNS",
-    "tcp": "TCP",
-    "udp": "UDP",
-    "ip": "IP",
-    "utf8": "UTF-8",
-    "oauth": "OAuth",
-    "byok": "BYOK",
-  ]
-  return raw
-    .replacingOccurrences(of: "_", with: " ")
-    .replacingOccurrences(of: "-", with: " ")
-    .split(whereSeparator: \.isWhitespace)
-    .map { part in
-      let lower = part.lowercased()
-      return acronyms[lower] ?? part.capitalized
-    }
-    .joined(separator: " ")
+  UsageAnalyticsFormatting.errorTitle(raw)
 }
 
 nonisolated func macResolveModelContextWindow(
@@ -2878,22 +2727,11 @@ nonisolated func macResolveModelContextWindow(
   accounts: [ProviderAccount],
   modelsByAccount: [ProviderAccountID: [AccountModelRecord]]
 ) -> Int? {
-  let account = accounts.first { $0.id == conversation.accountID }
-  let modelRecord = modelsByAccount[conversation.accountID]?
-    .first { $0.model.id == conversation.modelID }
-  let kind = account?.kind ?? ProviderKind(providerID: conversation.providerID)
-  let resolved = ModelCapabilityResolver.resolve(
-    kind: kind,
-    modelID: conversation.modelID,
-    model: modelRecord?.model
+  UsageAnalyticsFormatting.resolveModelContextWindow(
+    conversation: conversation,
+    accounts: accounts,
+    modelsByAccount: modelsByAccount
   )
-  if let window = resolved.contextWindow, window > 0 {
-    return window
-  }
-  if let rawWindow = modelRecord?.model.contextWindow, rawWindow > 0 {
-    return rawWindow
-  }
-  return nil
 }
 
 nonisolated func macConversationContextUsage(
@@ -2902,24 +2740,10 @@ nonisolated func macConversationContextUsage(
   accounts: [ProviderAccount],
   modelsByAccount: [ProviderAccountID: [AccountModelRecord]]
 ) -> ConversationContextUsage? {
-  let modelWindow = macResolveModelContextWindow(
-    conversation: conversation,
-    accounts: accounts,
-    modelsByAccount: modelsByAccount
-  )
-  guard let usage = UsageAnalytics.latestContextUsage(
+  UsageAnalyticsFormatting.conversationContextUsage(
     conversation: conversation,
     telemetryEvents: telemetryEvents,
-    modelContextWindow: modelWindow
-  ) else {
-    return nil
-  }
-  let omitted = max(usage.omittedMessageCount, max(0, conversation.lastContextOmittedMessageCount))
-  guard omitted != usage.omittedMessageCount else { return usage }
-  return ConversationContextUsage(
-    usedInputTokens: usage.usedInputTokens,
-    contextWindow: usage.contextWindow,
-    omittedMessageCount: omitted,
-    isEstimated: usage.isEstimated
+    accounts: accounts,
+    modelsByAccount: modelsByAccount
   )
 }

@@ -1,0 +1,46 @@
+Hi App Review Team,
+
+Thank you for reviewing my macOS app, BYOK Chat (v1.0). Here is the information you requested—I have also added these details to App Review Information > Notes in App Store Connect.
+
+1. Screen Recording
+
+I attached demo video in reponse. Here's backup url https://drive.google.com/file/d/1c9tanGzFu9ygxKRImfV9N79-jWamURRB/view?usp=sharing
+
+- Device & OS: I tested and recorded this on my physical MacBook Air running the latest macOS.
+- Flow Shown: Launching BYOK Chat from the Dock, adding a DeepSeek provider, chatting, opening the BYOK Pro paywall, unlocking Pro, and demonstrating app features.
+- Accounts & Deletion: BYOK Chat has no user account registration or login. Everything is stored locally on the user's Mac, with API keys saved in macOS Keychain. Users can remove keys, delete conversations, or reset all app data anytime in Settings > Data.
+- User-Generated Content: Not applicable—there are no social feeds, public sharing, or user-to-user content features.
+- Paid Features (BYOK Pro): Shown in the recording. BYOK Pro unlocks unlimited provider accounts, projects, and MCP servers, full-text search, extended analytics history, and all themes. The Monthly, Yearly, and Lifetime IAPs are shared with my live iOS app (com.hoangbkit.byokchat) and are already approved.
+
+2. Purpose, Target Audience, and Value
+
+I built BYOK Chat as a native, local-first Bring-Your-Own-Key (BYOK) AI chat app for macOS. It is for developers, researchers, writers, and AI users who use their own AI API keys or local models. Instead of paying marked-up middleman subscriptions or switching across web consoles, users connect directly to their preferred AI providers or local servers in one private macOS workspace with projects, file attachments, MCP tools.
+
+3. Setup and Testing Instructions
+
+I have already included a test API key in the App Review Information > Notes field.
+1. Launch BYOK Chat and complete or skip onboarding.
+2. Click "Add Provider Connection" (or open AI Providers from the toolbar).
+3. Select the provider matching the test API key in App Review Notes (e.g., DeepSeek) and paste the key.
+4. Select a model (or click "Test") and click "Connect". (Local servers like Ollama or LM Studio can also be used without an API key.)
+5. Start chatting, attach files, create Projects, check Analytics, or open the BYOK Pro paywall from the header or Settings > Plan.
+
+4. External Services and Platforms
+
+- AI Services (User-Configured): Users connect directly with their own API keys to supported cloud providers (e.g., OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, OpenRouter, Mistral, Groq, and custom OpenAI-compatible endpoints) or local servers (Ollama, LM Studio).
+- MCP Servers (User-Configured): Optional remote Model Context Protocol servers added by the user; none are pre-configured.
+- Payments: Apple StoreKit In-App Purchases only.
+- Authentication: None.
+
+5. Regional Differences
+
+BYOK Chat works the same across all regions with no region-locked features or content differences.
+
+6. Regulated Industry & Third-Party Material
+
+BYOK Chat does not operate in a highly regulated industry, and I do not host, bundle, or redistribute protected third-party models or content. Users connect directly to their chosen providers using their own credentials.
+
+Please let me know if I can provide anything else. Thank you for your time!
+
+Best regards,
+Hoang Nguyen
