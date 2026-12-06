@@ -32,12 +32,13 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
     } else if control.kind == .efforts, let lowest = control.efforts.first {
       probeReasoning = .init(enabled: true, effort: lowest, excludeFromResponse: true)
       probeMaxTokens = 1_024
-    } else if control.kind == .fixed {
+    } else if control.kind == .unsupported {
+      probeReasoning = nil
+      probeMaxTokens = 256
+    } else {
+      // Fixed-reasoning or unknown future Grok models may reason by default.
       probeReasoning = nil
       probeMaxTokens = 1_024
-    } else {
-      probeReasoning = .init(enabled: false)
-      probeMaxTokens = 256
     }
 
     _ = try await generate(
@@ -443,7 +444,10 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       providerContinuation.apiFamily == .openAIResponses,
       case .array(let values) = providerContinuation.payload
     {
-      return values
+      let sanitized = Self.replayableOutputItems(values)
+      if !sanitized.isEmpty {
+        return sanitized
+      }
     }
 
     var values: [JSONValue] = []
@@ -621,12 +625,19 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
     account: ResolvedProviderAccount,
     fallbackModel: ModelID,
     headers: [String: String],
-    reportedTicks: Decimal?
+    reportedTicks: Decimal?,
+    isStreaming: Bool = false
   ) throws -> ProviderResponse {
     guard case .object(let object) = root else { throw ProviderError.invalidResponse }
 
     if case .object(let error)? = object["error"] {
       let message = stringValue(error["message"]) ?? "xAI returned an error."
+      if isStreaming {
+        throw ProviderError.midStreamProvider(
+          code: stringValue(error["code"]),
+          message: message
+        )
+      }
       throw ProviderError.provider(status: 200, message: message)
     }
 
@@ -700,7 +711,12 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
           let callID = stringValue(value["call_id"]) ?? stringValue(value["id"]),
           !callID.isEmpty
         else { throw ProviderError.invalidResponse }
-        let arguments = try JSONValue.parseJSONString(stringValue(value["arguments"]) ?? "{}")
+        let rawArguments = (stringValue(value["arguments"]) ?? "")
+          .trimmingCharacters(in: .whitespacesAndNewlines)
+        let arguments =
+          rawArguments.isEmpty
+          ? JSONValue.object([:])
+          : try JSONValue.parseJSONString(rawArguments)
         toolCalls.append(.init(id: callID, name: name, arguments: arguments))
       default:
         break
@@ -712,35 +728,41 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       let errorObject = object["error"]?.objectValue
       let message = errorObject.flatMap { stringValue($0["message"]) }
         ?? "xAI response \(status ?? "failed")."
+      if isStreaming {
+        throw ProviderError.midStreamProvider(
+          code: errorObject.flatMap { stringValue($0["code"]) } ?? status,
+          message: message
+        )
+      }
       throw ProviderError.provider(status: 200, message: message)
     }
 
     let incompleteObject = object["incomplete_details"]?.objectValue
     let incompleteReason = incompleteObject.flatMap { stringValue($0["reason"]) }
-    guard
-      !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !toolCalls.isEmpty
-    else {
-      if status == "incomplete", let incompleteReason {
-        switch incompleteReason {
-        case "content_filter":
-          throw ProviderError.provider(
-            status: 200,
-            message: "xAI blocked this response due to content filtering."
-          )
-        case "max_output_tokens":
-          throw ProviderError.provider(
-            status: 200,
-            message: "xAI reached the maximum output token limit before producing a visible response."
-          )
-        default:
-          throw ProviderError.provider(
-            status: 200,
-            message: "xAI response was incomplete (\(incompleteReason))."
-          )
-        }
+    let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if status == "incomplete", !hasVisibleText, toolCalls.isEmpty {
+      let message: String
+      switch incompleteReason {
+      case "content_filter":
+        message = "xAI blocked this response due to content filtering."
+      case "max_output_tokens":
+        message =
+          "xAI reached the maximum output token limit before producing a visible response."
+      case let reason?:
+        message = "xAI response was incomplete (\(reason))."
+      case nil:
+        message = "xAI response was incomplete."
       }
+      if isStreaming {
+        throw ProviderError.midStreamProvider(
+          code: incompleteReason ?? "incomplete",
+          message: message
+        )
+      }
+      throw ProviderError.provider(status: 200, message: message)
+    }
+    guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
       throw ProviderError.emptyOutput
     }
 
@@ -762,9 +784,10 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       metadata["costUSD"] = ChatBilling.decimalString(ticks / 10_000_000_000)
     }
 
-    let providerContinuation: ProviderToolContinuation? = output.isEmpty
+    let replayableOutput = Self.replayableOutputItems(output)
+    let providerContinuation: ProviderToolContinuation? = replayableOutput.isEmpty
       ? nil
-      : .init(apiFamily: .openAIResponses, payload: .array(output))
+      : .init(apiFamily: .openAIResponses, payload: .array(replayableOutput))
 
     return ProviderResponse(
       id: stringValue(object["id"]),
@@ -780,6 +803,28 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       toolContinuation: providerContinuation,
       citations: citations
     )
+  }
+
+  private static func replayableOutputItems(_ items: [JSONValue]) -> [JSONValue] {
+    // Under `store: false`, Responses APIs reject `reasoning` items that lack
+    // `encrypted_content` or are not followed by an output item.
+    var sanitized: [JSONValue] = []
+    sanitized.reserveCapacity(items.count)
+    for item in items {
+      if case .object(let obj) = item, case .string("reasoning")? = obj["type"] {
+        guard case .string(let encrypted)? = obj["encrypted_content"], !encrypted.isEmpty else {
+          continue
+        }
+      }
+      sanitized.append(item)
+    }
+    while let last = sanitized.last,
+      case .object(let obj) = last,
+      case .string("reasoning")? = obj["type"]
+    {
+      sanitized.removeLast()
+    }
+    return sanitized
   }
 
   private func usageValue(_ value: JSONValue?) -> ProviderUsage? {
@@ -848,7 +893,8 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
         account: account,
         fallbackModel: fallbackModel,
         headers: headers,
-        reportedTicks: reportedCostTicks(from: data, streaming: true)
+        reportedTicks: reportedCostTicks(from: data, streaming: true),
+        isStreaming: true
       )
       if let usage = parsed.usage { continuation.yield(.usage(usage)) }
       finalResponse = parsed

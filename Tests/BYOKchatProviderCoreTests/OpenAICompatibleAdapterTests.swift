@@ -1008,10 +1008,11 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
     ) {}
     Issue.record("Expected length limit error")
   } catch let error as ProviderError {
-    if case .provider(_, let message) = error {
+    if case .midStreamProvider(let code, let message) = error {
+      #expect(code == "length")
       #expect(message.localizedCaseInsensitiveContains("token limit"))
     } else {
-      Issue.record("Expected .provider error for length, got \(error)")
+      Issue.record("Expected .midStreamProvider error for length, got \(error)")
     }
   }
 }
@@ -2206,4 +2207,177 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
   }
   #expect(openAISys["content"] == .string("System instructions"))
   #expect(openAILast["content"] == .string("Follow-up"))
+}
+
+@Test func openAICompatibleStreamToolCallsPreserveIDNameAcrossEmptyDeltasAndHandleOmittedIndex()
+  async throws
+{
+  let emptyFieldStream = """
+    data:
+
+    data: {"id":"tc1","model":"deepseek-flash","choices":[{"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"get_weather","arguments":"{\\"city\\":"}}]},"finish_reason":null}]}
+
+    data: {"id":"tc1","model":"deepseek-flash","choices":[{"delta":{"tool_calls":[{"index":0,"id":"","type":"function","function":{"name":"","arguments":"\\"Paris\\"}"}}]},"finish_reason":"tool_calls"}]}
+
+    data: [DONE] 
+
+    """
+  let adapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.deepSeek,
+    transport: MockTransport(streamChunks: [Data(emptyFieldStream.utf8)])
+  )
+  var completed: ProviderResponse?
+  for try await event in adapter.stream(
+    request: ProviderRequest(model: "deepseek-flash", messages: [.init(role: .user, content: "Weather?")]),
+    account: account(providerID: "deepseek")
+  ) {
+    if case .completed(let response) = event { completed = response }
+  }
+  let firstResponse = try #require(completed)
+  #expect(firstResponse.toolCalls.count == 1)
+  #expect(firstResponse.toolCalls[0].id == "call_1")
+  #expect(firstResponse.toolCalls[0].name == "get_weather")
+  #expect(firstResponse.toolCalls[0].arguments == .object(["city": .string("Paris")]))
+
+  let omittedIndexStream = """
+    data: {"id":"tc2","model":"qwen3","choices":[{"delta":{"tool_calls":[{"id":"call_a","type":"function","function":{"name":"get_weather","arguments":"{\\"city\\":\\"Paris\\"}"}},{"id":"call_b","type":"function","function":{"name":"get_weather","arguments":"{\\"city\\":\\"Tokyo\\"}"}}]},"finish_reason":"tool_calls"}]}
+
+    data: [DONE]
+
+    """
+  let ollamaAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.ollama,
+    transport: MockTransport(streamChunks: [Data(omittedIndexStream.utf8)])
+  )
+  var parallelCompleted: ProviderResponse?
+  for try await event in ollamaAdapter.stream(
+    request: ProviderRequest(model: "qwen3", messages: [.init(role: .user, content: "Weather?")]),
+    account: account(providerID: "ollama")
+  ) {
+    if case .completed(let response) = event { parallelCompleted = response }
+  }
+  let parallelResponse = try #require(parallelCompleted)
+  #expect(parallelResponse.toolCalls.count == 2)
+  #expect(parallelResponse.toolCalls[0].id == "call_a")
+  #expect(parallelResponse.toolCalls[0].arguments == .object(["city": .string("Paris")]))
+  #expect(parallelResponse.toolCalls[1].id == "call_b")
+  #expect(parallelResponse.toolCalls[1].arguments == .object(["city": .string("Tokyo")]))
+}
+
+@Test func openAICompatibleTestConnectionGivesUnknownLocalAndCloudModelsReasoningBudget() async throws {
+  let okResponse = Data(
+    #"{"id":"ok","model":"probe","choices":[{"message":{"content":"OK"},"finish_reason":"stop"}]}"#.utf8
+  )
+
+  let ollamaTransport = MockTransport(data: okResponse)
+  let ollamaAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.ollama,
+    transport: ollamaTransport
+  )
+  try await ollamaAdapter.testConnection(account: account(providerID: "ollama"), model: "deepseek-r1:8b")
+  let ollamaRequest = try #require(await ollamaTransport.lastRequest())
+  let ollamaBytes = try #require(ollamaRequest.httpBody)
+  let ollamaRoot = try #require(JSONDecoder.provider.decode(JSONValue.self, from: ollamaBytes).objectValue)
+  #expect(ollamaRoot["max_tokens"] == .number(1_024))
+
+  let zaiTransport = MockTransport(data: okResponse)
+  let zaiAdapter = OpenAICompatibleAdapter(definition: BuiltInProviders.zAI, transport: zaiTransport)
+  try await zaiAdapter.testConnection(account: account(providerID: "zai"), model: "glm-future-unknown")
+  let zaiRequest = try #require(await zaiTransport.lastRequest())
+  let zaiBytes = try #require(zaiRequest.httpBody)
+  let zaiRoot = try #require(JSONDecoder.provider.decode(JSONValue.self, from: zaiBytes).objectValue)
+  #expect(zaiRoot["max_tokens"] == .number(1_024))
+
+  let groqTransport = MockTransport(data: okResponse)
+  let groqAdapter = OpenAICompatibleAdapter(definition: BuiltInProviders.groq, transport: groqTransport)
+  try await groqAdapter.testConnection(
+    account: account(providerID: "groq"),
+    model: "llama-3.1-8b-instant"
+  )
+  let groqRequest = try #require(await groqTransport.lastRequest())
+  let groqBytes = try #require(groqRequest.httpBody)
+  let groqRoot = try #require(JSONDecoder.provider.decode(JSONValue.self, from: groqBytes).objectValue)
+  #expect(groqRoot["max_completion_tokens"] == .number(16))
+}
+
+@Test func openAICompatibleSurfacesLengthAndContentFilterEvenAfterReasoning() async throws {
+  let lengthAfterReasoning = Data(
+    #"{"id":"len1","model":"deepseek-v4-pro","choices":[{"message":{"content":"","reasoning_content":"Working through the derivation..."},"finish_reason":"length"}]}"#
+      .utf8
+  )
+  let generateAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.deepSeek,
+    transport: MockTransport(data: lengthAfterReasoning)
+  )
+  do {
+    _ = try await generateAdapter.generate(
+      request: ProviderRequest(model: "deepseek-v4-pro", messages: [.init(role: .user, content: "Hi")]),
+      account: account(providerID: "deepseek")
+    )
+    Issue.record("Expected length error even when reasoning_content is non-empty")
+  } catch ProviderError.provider(_, let message) {
+    #expect(message.localizedCaseInsensitiveContains("token limit"))
+  }
+
+  let filteredAfterReasoningStream = """
+    data: {"id":"cf1","model":"deepseek-v4-pro","choices":[{"delta":{"reasoning_content":"Checking request..."},"finish_reason":null}]}
+
+    data: {"id":"cf1","model":"deepseek-v4-pro","choices":[{"delta":{},"finish_reason":"content_filter"}]}
+
+    data: [DONE]
+
+    """
+  let streamAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.deepSeek,
+    transport: MockTransport(streamChunks: [Data(filteredAfterReasoningStream.utf8)])
+  )
+  do {
+    for try await _ in streamAdapter.stream(
+      request: ProviderRequest(model: "deepseek-v4-pro", messages: [.init(role: .user, content: "Hi")]),
+      account: account(providerID: "deepseek")
+    ) {}
+    Issue.record("Expected midStreamProvider content_filter error even after reasoning_content")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "content_filter")
+    #expect(message.localizedCaseInsensitiveContains("content filter"))
+  }
+}
+
+@Test func openAICompatibleDecodesStringAndMessagelessErrorEnvelopes() async throws {
+  let stringErrorAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.ollama,
+    transport: MockTransport(
+      data: Data(#"{"error":"model context length exceeded"}"#.utf8),
+      statusCode: 400
+    )
+  )
+  do {
+    _ = try await stringErrorAdapter.generate(
+      request: ProviderRequest(model: "qwen3", messages: [.init(role: .user, content: "Hi")]),
+      account: account(providerID: "ollama")
+    )
+    Issue.record("Expected provider error with string error message")
+  } catch ProviderError.provider(let status, let message) {
+    #expect(status == 400)
+    #expect(message == "model context length exceeded")
+  }
+
+  let messagelessStream = """
+    data: {"error":{"code":"server_overloaded"}}
+
+    """
+  let streamAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.openRouter,
+    transport: MockTransport(streamChunks: [Data(messagelessStream.utf8)])
+  )
+  do {
+    for try await _ in streamAdapter.stream(
+      request: ProviderRequest(model: "openrouter/free", messages: [.init(role: .user, content: "Hi")]),
+      account: account(providerID: "openrouter")
+    ) {}
+    Issue.record("Expected midStreamProvider for messageless error object")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "server_overloaded")
+    #expect(message.contains("server_overloaded"))
+  }
 }

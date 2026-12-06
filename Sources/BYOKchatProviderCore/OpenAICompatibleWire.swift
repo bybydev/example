@@ -366,14 +366,24 @@ struct ProviderErrorMetadataWire: Decodable {
 
 struct ProviderErrorWire: Decodable {
   var code: String?
-  var message: String
+  var type: String?
+  var message: String?
   var metadata: ProviderErrorMetadataWire?
 
   private enum CodingKeys: String, CodingKey {
-    case code, message, metadata
+    case code, type, message, metadata
   }
 
   init(from decoder: Decoder) throws {
+    if let single = try? decoder.singleValueContainer(),
+      let stringMessage = try? single.decode(String.self)
+    {
+      code = nil
+      type = nil
+      message = stringMessage
+      metadata = nil
+      return
+    }
     let container = try decoder.container(keyedBy: CodingKeys.self)
     if let stringCode = try? container.decodeIfPresent(String.self, forKey: .code) {
       code = stringCode
@@ -382,24 +392,53 @@ struct ProviderErrorWire: Decodable {
     } else {
       code = nil
     }
-    message = try container.decode(String.self, forKey: .message)
+    type = try? container.decodeIfPresent(String.self, forKey: .type)
+    message = try? container.decodeIfPresent(String.self, forKey: .message)
     metadata = try? container.decodeIfPresent(ProviderErrorMetadataWire.self, forKey: .metadata)
   }
 
+  var hasContent: Bool {
+    if let trimmed = message?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+      return true
+    }
+    if let trimmed = code?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+      return true
+    }
+    if let trimmed = type?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+      return true
+    }
+    if let raw = metadata?.raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty {
+      return true
+    }
+    return false
+  }
+
   var displayMessage: String {
-    guard let metadata else { return message }
+    let base: String = {
+      if let trimmed = message?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+        return trimmed
+      }
+      if let trimmed = code?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+        return "Provider error (\(trimmed))."
+      }
+      if let trimmed = type?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+        return "Provider error (\(trimmed))."
+      }
+      return "The provider returned an error."
+    }()
+    guard let metadata else { return base }
     let provider = metadata.providerName?.trimmingCharacters(in: .whitespacesAndNewlines)
     let rawDetail = Self.extractRawMessage(metadata.raw)
-    if let rawDetail, !rawDetail.isEmpty, rawDetail != message {
+    if let rawDetail, !rawDetail.isEmpty, rawDetail != base {
       if let provider, !provider.isEmpty {
-        return "\(message) (\(provider): \(rawDetail))"
+        return "\(base) (\(provider): \(rawDetail))"
       }
-      return "\(message) (\(rawDetail))"
+      return "\(base) (\(rawDetail))"
     }
     if let provider, !provider.isEmpty {
-      return "\(message) (\(provider))"
+      return "\(base) (\(provider))"
     }
-    return message
+    return base
   }
 
   private static func extractRawMessage(_ raw: String?) -> String? {
@@ -469,10 +508,9 @@ struct ProviderErrorEnvelope: Decodable {
   var title: String?
 
   var displayMessage: String? {
-    if let value = error?.displayMessage.trimmingCharacters(in: .whitespacesAndNewlines),
-      !value.isEmpty
-    {
-      return value
+    if let error, error.hasContent {
+      let value = error.displayMessage.trimmingCharacters(in: .whitespacesAndNewlines)
+      if !value.isEmpty { return value }
     }
     if let value = message?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty {
       return value

@@ -40,20 +40,14 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     } else if control.kind == .efforts, let lowest = control.efforts.first {
       probeReasoning = .init(enabled: true, effort: lowest)
       probeMaxTokens = 1_024
-    } else if control.kind == .fixed {
-      probeReasoning = nil
-      probeMaxTokens = 1_024
-    } else if definition.behavior == .deepSeek
-      || definition.behavior == .openRouter
-      || definition.behavior == .nvidia
-      || definition.behavior == .together
-      || definition.behavior == .fireworks
-    {
-      probeReasoning = nil
-      probeMaxTokens = 1_024
-    } else {
+    } else if control.kind == .unsupported {
       probeReasoning = nil
       probeMaxTokens = 16
+    } else {
+      // Fixed-reasoning or unknown models (including Ollama/LM Studio and
+      // newly discovered cloud models) may think by default.
+      probeReasoning = nil
+      probeMaxTokens = 1_024
     }
 
     _ = try await generate(
@@ -341,7 +335,7 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     } catch {
       throw ProviderError.invalidResponse
     }
-    if let error = decoded.error {
+    if let error = decoded.error, error.hasContent {
       throw ProviderError.provider(status: response.statusCode, message: error.displayMessage)
     }
     let message = decoded.choices.first?.message
@@ -361,12 +355,15 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
       : nil
     var citations: [ChatCitation] = []
     appendCitations(from: message?.annotations, topLevelURLs: decoded.citations, into: &citations)
-    guard
-      !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !toolCalls.isEmpty
-    else {
-      throw emptyOutputError(finishReason: finishReason)
+    let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if !hasVisibleText, toolCalls.isEmpty,
+      let stopError = terminalEmptyOutputError(finishReason: finishReason, isStreaming: false)
+    {
+      throw stopError
+    }
+    guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
+      throw ProviderError.emptyOutput
     }
     return .init(
       id: decoded.id,
@@ -463,12 +460,15 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
             throw ProviderError.prematureStreamEnd
           }
           let toolCalls = try normalizedToolCalls(toolFragments)
-          guard
-            !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-              || !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-              || !toolCalls.isEmpty
-          else {
-            throw emptyOutputError(finishReason: finishReason)
+          let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          if !hasVisibleText, toolCalls.isEmpty,
+            let stopError = terminalEmptyOutputError(finishReason: finishReason, isStreaming: true)
+          {
+            throw stopError
+          }
+          guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
+            throw ProviderError.emptyOutput
           }
           let accumulatedDetails = reasoningDetailsAccumulator.values
           let toolContinuation: ProviderToolContinuation? =
@@ -520,11 +520,13 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     reasoningDetailsAccumulator: inout OpenRouterReasoningDetailsAccumulator,
     citations: inout [ChatCitation]
   ) throws {
-    if event.data == "[DONE]" {
+    let trimmed = event.data.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return }
+    if trimmed == "[DONE]" {
       completed = true
       return
     }
-    guard let payload = event.data.data(using: .utf8) else {
+    guard let payload = trimmed.data(using: .utf8) else {
       throw ProviderError.invalidResponse
     }
     let decoded: ChatCompletionChunk
@@ -533,7 +535,7 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     } catch {
       throw ProviderError.invalidResponse
     }
-    if let error = decoded.error {
+    if let error = decoded.error, error.hasContent {
       throw ProviderError.midStreamProvider(code: error.code, message: error.displayMessage)
     }
     if let value = decoded.id { responseID = value }
@@ -570,10 +572,21 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
         continuation.yield(.reasoningDelta(delta))
       }
       for fragment in choice.delta.toolCalls ?? [] {
-        let index = fragment.index ?? 0
+        let index: Int
+        if let explicitIndex = fragment.index {
+          index = explicitIndex
+        } else if let incomingID = fragment.id, !incomingID.isEmpty {
+          if let existingIndex = toolFragments.first(where: { $0.value.id == incomingID })?.key {
+            index = existingIndex
+          } else {
+            index = (toolFragments.keys.max() ?? -1) + 1
+          }
+        } else {
+          index = toolFragments.keys.max() ?? 0
+        }
         var accumulator = toolFragments[index] ?? OpenAIToolCallAccumulator()
-        if let value = fragment.id { accumulator.id = value }
-        if let value = fragment.function?.name { accumulator.name = value }
+        if let value = fragment.id, !value.isEmpty { accumulator.id = value }
+        if let value = fragment.function?.name, !value.isEmpty { accumulator.name = value }
         if let value = fragment.function?.arguments { accumulator.arguments += value }
         toolFragments[index] = accumulator
       }
@@ -637,21 +650,24 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     }
   }
 
-  private func emptyOutputError(finishReason: String?) -> ProviderError {
-    switch finishReason?.lowercased() {
+  private func terminalEmptyOutputError(
+    finishReason: String?,
+    isStreaming: Bool
+  ) -> ProviderError? {
+    let normalized = finishReason?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    let message: String
+    switch normalized {
     case "content_filter":
-      return .provider(
-        status: 200,
-        message: "The response was blocked by the provider's content filter."
-      )
+      message = "The response was blocked by the provider's content filter."
     case "length":
-      return .provider(
-        status: 200,
-        message: "The model reached the maximum output token limit before producing a response."
-      )
+      message = "The model reached the maximum output token limit before producing a response."
     default:
-      return .emptyOutput
+      return nil
     }
+    if isStreaming {
+      return .midStreamProvider(code: normalized, message: message)
+    }
+    return .provider(status: 200, message: message)
   }
 
   private func parseToolArguments(_ raw: String?) throws -> JSONValue {

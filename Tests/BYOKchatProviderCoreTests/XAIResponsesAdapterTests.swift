@@ -489,3 +489,137 @@ func xAIResponsesMapsReasoningToolsVisionUsageAndExactCost(_ effort: ReasoningEf
     #expect(await authTransport.request(at: 1) == nil)
   }
 }
+
+@Test func xAIResponsesHardeningHandlesIncompleteAfterThinkingEmptyArgsUnsafeReasoningReplayAndUnknownProbe()
+  async throws
+{
+  let account = xAIAccount()
+
+  // 1. Incomplete after reasoning summary surfaces error in generate and midStreamProvider in stream.
+  let incompleteAfterThinking = Data(
+    """
+    {"id":"resp_inc","model":"grok-4.7","status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"output":[{"id":"rs_1","type":"reasoning","summary":[{"type":"summary_text","text":"Thinking deeply..."}]}]}
+    """.utf8
+  )
+  let generateIncompleteAdapter = XAIResponsesAdapter(
+    definition: BuiltInProviders.xAI,
+    transport: XAIResponsesMockTransport(dataResponses: [incompleteAfterThinking])
+  )
+  do {
+    _ = try await generateIncompleteAdapter.generate(
+      request: ProviderRequest(model: "grok-4.7", messages: [.init(role: .user, content: "Hi")]),
+      account: account
+    )
+    Issue.record("Expected max_output_tokens error even when reasoning summary is present")
+  } catch ProviderError.provider(_, let message) {
+    #expect(message.localizedCaseInsensitiveContains("token limit"))
+  }
+
+  let incompleteStream = """
+    event: response.reasoning_summary_text.delta
+    data: {"type":"response.reasoning_summary_text.delta","delta":"Thinking..."}
+
+    event: response.incomplete
+    data: {"type":"response.incomplete","response":{"id":"resp_inc2","model":"grok-4.7","status":"incomplete","incomplete_details":{"reason":"content_filter"},"output":[{"id":"rs_1","type":"reasoning","summary":[{"type":"summary_text","text":"Thinking..."}]}]}}
+
+    """
+  let streamIncompleteAdapter = XAIResponsesAdapter(
+    definition: BuiltInProviders.xAI,
+    transport: XAIResponsesMockTransport(streamChunks: [[Data(incompleteStream.utf8)]])
+  )
+  do {
+    for try await _ in streamIncompleteAdapter.stream(
+      request: ProviderRequest(model: "grok-4.7", messages: [.init(role: .user, content: "Hi")]),
+      account: account
+    ) {}
+    Issue.record("Expected midStreamProvider for response.incomplete with content_filter")
+  } catch ProviderError.midStreamProvider(let code, let message) {
+    #expect(code == "content_filter")
+    #expect(message.localizedCaseInsensitiveContains("content filtering"))
+  }
+
+  // 2. Empty function_call arguments parse as {} and unsafe reasoning items are stripped from continuation.
+  let toolAndUnsafeReasoning = Data(
+    """
+    {"id":"resp_tool","model":"grok-4.7","status":"completed","output":[{"id":"rs_no_enc","type":"reasoning","summary":[{"type":"summary_text","text":"Unencrypted"}]},{"id":"fc_1","type":"function_call","call_id":"call_1","name":"ping","arguments":""},{"id":"rs_orphan","type":"reasoning","encrypted_content":"enc_orphan","summary":[]}]}
+    """.utf8
+  )
+  let okFollowup = Data(
+    """
+    {"id":"resp_ok","model":"grok-4.7","status":"completed","output":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Pong"}]}]}
+    """.utf8
+  )
+  let replayTransport = XAIResponsesMockTransport(dataResponses: [toolAndUnsafeReasoning, okFollowup])
+  let replayAdapter = XAIResponsesAdapter(definition: BuiltInProviders.xAI, transport: replayTransport)
+  let toolResponse = try await replayAdapter.generate(
+    request: ProviderRequest(model: "grok-4.7", messages: [.init(role: .user, content: "Ping")]),
+    account: account
+  )
+  #expect(toolResponse.toolCalls.count == 1)
+  #expect(toolResponse.toolCalls[0].arguments == .object([:]))
+  let continuation = try #require(toolResponse.toolContinuation)
+  guard case .array(let savedItems) = continuation.payload else {
+    Issue.record("Expected array payload in xAI tool continuation")
+    return
+  }
+  #expect(savedItems.count == 1)
+  #expect(savedItems[0].objectValue?["type"] == .string("function_call"))
+
+  // Also sanitize legacy persisted continuations on replay.
+  let legacyUnsafeContinuation = ProviderToolContinuation(
+    apiFamily: .openAIResponses,
+    payload: .array([
+      .object(["id": .string("rs_old"), "type": .string("reasoning")]),
+      .object([
+        "type": .string("function_call"),
+        "call_id": .string("call_1"),
+        "name": .string("ping"),
+        "arguments": .string("{}"),
+      ]),
+      .object([
+        "id": .string("rs_tail"),
+        "type": .string("reasoning"),
+        "encrypted_content": .string("enc_tail"),
+      ]),
+    ])
+  )
+  _ = try await replayAdapter.generate(
+    request: ProviderRequest(
+      model: "grok-4.7",
+      messages: [
+        .init(role: .user, content: "Ping"),
+        .init(role: .assistant, content: "", toolCalls: toolResponse.toolCalls, toolContinuation: legacyUnsafeContinuation),
+        .init(
+          role: .tool,
+          content: "",
+          toolResults: [ChatToolResult(callID: "call_1", name: "ping", content: .object(["ok": .bool(true)]))]
+        ),
+      ]
+    ),
+    account: account
+  )
+  let replayRequest = try #require(await replayTransport.request(at: 1))
+  let replayRoot = try xAIRoot(from: replayRequest)
+  guard case .array(let replayInput)? = replayRoot["input"] else {
+    Issue.record("Missing input array in xAI replay request")
+    return
+  }
+  let replayedReasoning = replayInput.filter { $0.objectValue?["type"] == .string("reasoning") }
+  #expect(replayedReasoning.isEmpty)
+
+  // 3. testConnection uses 256 for unsupported non-reasoning Grok and 1024 for unknown future Grok.
+  let probeTransport = XAIResponsesMockTransport(dataResponses: [okFollowup, okFollowup])
+  let probeAdapter = XAIResponsesAdapter(definition: BuiltInProviders.xAI, transport: probeTransport)
+  try await probeAdapter.testConnection(account: account, model: "grok-4.20-non-reasoning")
+  try await probeAdapter.testConnection(account: account, model: "grok-5-future")
+
+  let nonReasoningRequest = try #require(await probeTransport.request(at: 0))
+  let nonReasoningRoot = try xAIRoot(from: nonReasoningRequest)
+  #expect(nonReasoningRoot["max_output_tokens"] == .number(256))
+  #expect(nonReasoningRoot["reasoning"] == nil)
+
+  let unknownRequest = try #require(await probeTransport.request(at: 1))
+  let unknownRoot = try xAIRoot(from: unknownRequest)
+  #expect(unknownRoot["max_output_tokens"] == .number(1_024))
+  #expect(unknownRoot["reasoning"] == nil)
+}
