@@ -671,9 +671,12 @@ struct MacMCPServerSettingsView: View {
   private var isEndpointValid: Bool {
     guard let url = URL(string: trimmedEndpoint),
       let scheme = url.scheme?.lowercased(),
-      scheme == "https" || scheme == "http",
       let host = url.host,
-      !host.isEmpty
+      !host.isEmpty,
+      url.user == nil,
+      url.password == nil,
+      url.fragment == nil,
+      scheme == "https" || (scheme == "http" && ProviderHTTP.isLoopbackHost(host))
     else { return false }
     return true
   }
@@ -686,7 +689,9 @@ struct MacMCPServerSettingsView: View {
     guard !trimmedEndpoint.isEmpty, trimmedEndpoint != "https://", trimmedEndpoint != "http://" else {
       return nil
     }
-    return isEndpointValid ? nil : "Enter a valid http:// or https:// endpoint URL."
+    return isEndpointValid
+      ? nil
+      : "Enter a valid https:// URL (or http://localhost for a local server)."
   }
 
   private var headerValidationPolicy: HTTPHeaderValidationPolicy {
@@ -1428,10 +1433,10 @@ struct MacMCPServerSettingsView: View {
       let newCredential: String?
       if authenticationKind == .none {
         newCredential = ""
-      } else if credential.isEmpty, hasExistingCredential {
+      } else if trimmedCredential.isEmpty, hasExistingCredential {
         newCredential = nil
       } else {
-        newCredential = credential
+        newCredential = trimmedCredential
       }
 
       let saved = await mcp.saveServer(
@@ -1658,7 +1663,6 @@ private struct MacMCPServerToolsCatalogView: View {
 private struct MacMCPToolCatalogRow: View {
   let tool: MCPRemoteTool
   @State private var isHovered = false
-  @State private var copiedSchema = false
 
   var body: some View {
     DisclosureGroup {
@@ -1680,9 +1684,7 @@ private struct MacMCPToolCatalogRow: View {
         }
         DisclosureGroup {
           MacMCPScrollableCodeBlock(
-            text: tool.inputSchema.macPrettyJSONString(),
-            maxHeight: 220,
-            copied: $copiedSchema
+            text: tool.inputSchema.macPrettyJSONString()
           )
           .padding(.top, 4)
         } label: {
@@ -2559,12 +2561,17 @@ struct MacMCPInteractionStack: View {
           Task { await mcp.resolveElicitation(request.id, decision: decision) }
         }
       }
-      ForEach(chats.activeToolCalls(for: conversationID)) { call in
-        MacMCPToolRunningCard(
-          call: call,
-          displayName: mcp.toolDisplayName(call.name),
-          waitingForApproval: approvalCallIDs.contains(call.id)
-        )
+      let activeCalls = chats.activeToolCalls(for: conversationID)
+      if !activeCalls.isEmpty {
+        VStack(alignment: .leading, spacing: 4) {
+          ForEach(activeCalls) { call in
+            MacMCPToolRunningCard(
+              call: call,
+              displayName: mcp.toolDisplayName(call.name),
+              waitingForApproval: approvalCallIDs.contains(call.id)
+            )
+          }
+        }
       }
     }
   }
@@ -2575,7 +2582,6 @@ private struct MacMCPApprovalCard: View {
   let resolve: (MCPToolApprovalDecision) -> Void
 
   @State private var isResolving = false
-  @State private var copiedArguments = false
 
   private var isDestructive: Bool {
     request.destructiveHint == true
@@ -2622,9 +2628,7 @@ private struct MacMCPApprovalCard: View {
 
       DisclosureGroup("Arguments") {
         MacMCPScrollableCodeBlock(
-          text: request.arguments.macPrettyJSONString(),
-          maxHeight: 220,
-          copied: $copiedArguments
+          text: request.arguments.macPrettyJSONString()
         )
         .padding(.top, 6)
       }
@@ -2669,7 +2673,6 @@ private struct MacMCPApprovalCard: View {
     }
     .onChange(of: request.id) { _, _ in
       isResolving = false
-      copiedArguments = false
     }
   }
 
@@ -3057,39 +3060,342 @@ private struct MacMCPElicitationCard: View {
   }
 }
 
+nonisolated enum MacMCPToolCallPresentation {
+  private static let preferredSummaryKeys: [String] = [
+    "path",
+    "url",
+    "uri",
+    "endpoint",
+    "query",
+    "q",
+    "file",
+    "file_path",
+    "filePath",
+    "command",
+    "symbol",
+    "search",
+    "pattern",
+    "name",
+    "title",
+    "topic",
+    "id",
+    "sql",
+    "expression",
+    "prompt",
+    "message",
+    "text",
+  ]
+
+  static func hasArguments(_ arguments: JSONValue) -> Bool {
+    switch arguments {
+    case .null:
+      return false
+    case .string(let value):
+      return !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    case .array(let values):
+      return !values.isEmpty
+    case .object(let values):
+      return !values.isEmpty
+    case .number, .bool:
+      return true
+    }
+  }
+
+  static func argumentSummary(for arguments: JSONValue, maxLength: Int = 56) -> String? {
+    switch arguments {
+    case .null:
+      return nil
+
+    case .string(let value):
+      return normalizedSnippet(value, maxLength: maxLength)
+
+    case .number, .bool:
+      return scalarSummary(arguments).flatMap { normalizedSnippet($0, maxLength: maxLength) }
+
+    case .array(let values):
+      guard !values.isEmpty else { return nil }
+      return "\(values.count) \(values.count == 1 ? "item" : "items")"
+
+    case .object(let map):
+      guard !map.isEmpty else { return nil }
+
+      for key in preferredSummaryKeys {
+        if case .string(let value)? = map[key],
+          let snippet = normalizedSnippet(value, maxLength: maxLength)
+        {
+          return snippet
+        }
+      }
+
+      if map.count == 1, let (key, value) = map.first {
+        switch value {
+        case .string(let text):
+          return normalizedSnippet(text, maxLength: maxLength)
+        case .number, .bool:
+          if let scalar = scalarSummary(value) {
+            return normalizedSnippet("\(key): \(scalar)", maxLength: maxLength)
+          }
+          return nil
+        case .array(let items):
+          return normalizedSnippet(
+            "\(key): \(items.count) \(items.count == 1 ? "item" : "items")",
+            maxLength: maxLength
+          )
+        case .object(let nested):
+          return normalizedSnippet(
+            "\(key): \(nested.count) \(nested.count == 1 ? "field" : "fields")",
+            maxLength: maxLength
+          )
+        case .null:
+          return nil
+        }
+      }
+
+      let sortedKeys = map.keys.sorted()
+      for key in sortedKeys {
+        if case .string(let value)? = map[key],
+          let snippet = normalizedSnippet(value, maxLength: maxLength)
+        {
+          return snippet
+        }
+      }
+
+      let scalarPairs = sortedKeys.compactMap { key -> String? in
+        guard let value = map[key], let scalar = scalarSummary(value) else { return nil }
+        return "\(key): \(scalar)"
+      }
+      if !scalarPairs.isEmpty {
+        return normalizedSnippet(scalarPairs.prefix(2).joined(separator: ", "), maxLength: maxLength)
+      }
+
+      return "\(map.count) args"
+    }
+  }
+
+  static let inlinePreviewLineLimit = 14
+  static let inlinePreviewCharacterLimit = 1_400
+
+  struct PayloadPreview: Equatable, Sendable {
+    let displayedText: String
+    let isTruncated: Bool
+    let lineCount: Int
+    let toggleLabel: String
+  }
+
+  static func payloadPreview(for text: String, isExpanded: Bool) -> PayloadPreview {
+    let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
+    let exceedsLines = lines.count > inlinePreviewLineLimit
+    let exceedsChars = text.count > inlinePreviewCharacterLimit
+    let isLong = exceedsLines || exceedsChars
+
+    let displayedText: String
+    if isLong, !isExpanded {
+      let lineCapped = exceedsLines
+        ? lines.prefix(inlinePreviewLineLimit).joined(separator: "\n")
+        : text
+      let charCapped = lineCapped.count > inlinePreviewCharacterLimit
+        ? String(lineCapped.prefix(inlinePreviewCharacterLimit))
+        : lineCapped
+      displayedText = charCapped + "\n…"
+    } else {
+      displayedText = text
+    }
+
+    let toggleLabel: String
+    if isExpanded {
+      toggleLabel = "Show less"
+    } else if exceedsLines {
+      toggleLabel = "Show all \(lines.count) lines"
+    } else {
+      toggleLabel = "Show all"
+    }
+
+    return PayloadPreview(
+      displayedText: displayedText,
+      isTruncated: isLong,
+      lineCount: lines.count,
+      toggleLabel: toggleLabel
+    )
+  }
+
+  static func byteSizeLabel(for text: String) -> String {
+    ByteCountFormatter.string(fromByteCount: Int64(text.utf8.count), countStyle: .file)
+  }
+
+  private static func scalarSummary(_ value: JSONValue) -> String? {
+    switch value {
+    case .string(let text):
+      let collapsed = collapseWhitespace(text)
+      return collapsed.isEmpty ? nil : collapsed
+    case .number(let number):
+      if let exact = Int(exactly: number) {
+        return String(exact)
+      }
+      return number.isFinite ? String(number) : nil
+    case .bool(let flag):
+      return flag ? "true" : "false"
+    case .object, .array, .null:
+      return nil
+    }
+  }
+
+  private static func collapseWhitespace(_ raw: String) -> String {
+    raw
+      .components(separatedBy: .whitespacesAndNewlines)
+      .filter { !$0.isEmpty }
+      .joined(separator: " ")
+  }
+
+  private static func normalizedSnippet(_ raw: String, maxLength: Int) -> String? {
+    let collapsed = collapseWhitespace(raw)
+    guard !collapsed.isEmpty else { return nil }
+    guard maxLength > 0 else { return nil }
+    guard collapsed.count > maxLength else { return collapsed }
+    let limit = max(1, maxLength - 1)
+    let prefix = String(collapsed.prefix(limit)).trimmingCharacters(in: .whitespaces)
+    return "\(prefix)…"
+  }
+}
+
 private struct MacMCPToolRunningCard: View {
   let call: ChatToolCall
   let displayName: String
   let waitingForApproval: Bool
 
-  @State private var copiedArguments = false
+  @Environment(\.macAppTheme) private var theme
+  @State private var expanded = false
+  @State private var isHeaderHovered = false
+  @State private var isInspectHovered = false
+  @State private var showingInspector = false
+
+  private var argumentSummary: String? {
+    MacMCPToolCallPresentation.argumentSummary(for: call.arguments)
+  }
+
+  private var hasArguments: Bool {
+    MacMCPToolCallPresentation.hasArguments(call.arguments)
+  }
+
+  private var argumentsText: String {
+    call.arguments.macPrettyJSONString()
+  }
 
   var body: some View {
-    DisclosureGroup {
-      MacMCPScrollableCodeBlock(
-        text: call.arguments.macPrettyJSONString(),
-        maxHeight: 200,
-        copied: $copiedArguments
-      )
-      .padding(.top, 6)
-    } label: {
-      HStack(spacing: 8) {
-        ProgressView().controlSize(.mini)
-        Text(displayName)
-          .font(.system(size: 12, weight: .semibold))
-          .lineLimit(1)
-        Spacer()
-        Text(waitingForApproval ? "Waiting for approval" : "Running…")
-          .font(.caption2)
-          .foregroundStyle(waitingForApproval ? Color.orange : MacDesignTokens.Colors.textMuted)
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 4) {
+        Button {
+          expanded.toggle()
+        } label: {
+          headerLabel
+        }
+        .buttonStyle(.plain)
+        .onHover { isHeaderHovered = $0 }
+        .accessibilityLabel(
+          "\(displayName), \(waitingForApproval ? "Waiting for approval" : "Running")"
+        )
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+
+        if expanded, hasArguments {
+          Button {
+            showingInspector = true
+          } label: {
+            Image(systemName: "arrow.up.left.and.arrow.down.right")
+              .font(.system(size: 10.5, weight: .medium))
+              .foregroundStyle(isInspectHovered ? theme.textPrimary : theme.textMuted)
+              .frame(width: 22, height: 22)
+              .background(
+                Color.primary.opacity(isInspectHovered ? MacDesignTokens.Control.hoverOpacity : 0),
+                in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+              )
+              .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .onHover { isInspectHovered = $0 }
+          .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isInspectHovered)
+          .help("Inspect full payload")
+          .accessibilityLabel("Inspect full payload")
+        }
+      }
+
+      if expanded {
+        VStack(alignment: .leading, spacing: 8) {
+          if hasArguments {
+            MacMCPScrollableCodeBlock(
+              title: "ARGUMENTS",
+              text: argumentsText,
+              onInspect: { showingInspector = true }
+            )
+          } else {
+            Text("No arguments")
+              .font(.caption)
+              .foregroundStyle(theme.textMuted)
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.leading, 12)
+        .padding(.vertical, 2)
+        .overlay(alignment: .leading) {
+          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+            .fill(waitingForApproval ? Color.orange.opacity(0.45) : theme.separator)
+            .frame(width: 2)
+            .padding(.vertical, 2)
+            .accessibilityHidden(true)
+        }
+        .padding(.top, 6)
       }
     }
-    .padding(11)
-    .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large))
-    .overlay {
-      RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large)
-        .stroke(MacDesignTokens.Colors.separator, lineWidth: 1)
+    .animation(.easeOut(duration: 0.15), value: expanded)
+    .sheet(isPresented: $showingInspector) {
+      MacToolCallInspectorSheet(
+        call: call,
+        result: nil,
+        displayName: displayName,
+        state: waitingForApproval ? .waitingForApproval : .running,
+        roundNote: ""
+      )
     }
+  }
+
+  private var headerLabel: some View {
+    HStack(spacing: 6) {
+      ProgressView()
+        .controlSize(.mini)
+        .frame(width: 13, height: 13)
+
+      Text(displayName)
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
+        .lineLimit(1)
+        .layoutPriority(1)
+
+      if let argumentSummary {
+        Text(argumentSummary)
+          .font(.caption)
+          .foregroundStyle(theme.textMuted.opacity(0.85))
+          .lineLimit(1)
+          .truncationMode(.middle)
+      }
+
+      Text(waitingForApproval ? "· Waiting for approval" : "· Running…")
+        .font(.caption.weight(.medium))
+        .foregroundStyle(waitingForApproval ? Color.orange : theme.textMuted)
+        .lineLimit(1)
+        .layoutPriority(1)
+
+      Image(systemName: "chevron.right")
+        .font(.system(size: 10, weight: .semibold))
+        .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
+        .rotationEffect(.degrees(expanded ? 90 : 0))
+    }
+    .padding(.horizontal, 6)
+    .padding(.vertical, 4)
+    .background(
+      Color.primary.opacity(isHeaderHovered ? MacDesignTokens.Control.hoverOpacity : 0),
+      in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+    )
+    .contentShape(Rectangle())
+    .padding(.leading, -6)
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHeaderHovered)
   }
 }
 
@@ -3098,155 +3404,728 @@ struct MacToolRoundsView: View {
   let displayName: (String) -> String
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
+    VStack(alignment: .leading, spacing: 4) {
       ForEach(rounds) { round in
         ForEach(round.calls) { call in
           let result = round.results.first { $0.callID == call.id }
-          MacToolResultCard(call: call, result: result, displayName: displayName(call.name))
+          MacToolResultCard(
+            call: call,
+            result: result,
+            displayName: displayName(call.name),
+            roundNote: round.assistantText
+          )
         }
       }
     }
   }
 }
 
-private struct MacToolResultCard: View {
+struct MacToolResultCard: View {
   let call: ChatToolCall
   let result: ChatToolResult?
   let displayName: String
+  var roundNote: String = ""
 
-  @State private var copiedArguments = false
-  @State private var copiedResult = false
+  @Environment(\.macAppTheme) private var theme
+  @State private var expanded = false
+  @State private var isHeaderHovered = false
+  @State private var isInspectHovered = false
+  @State private var showingInspector = false
 
   private var failed: Bool { result?.isError == true || result == nil }
 
+  private var argumentSummary: String? {
+    MacMCPToolCallPresentation.argumentSummary(for: call.arguments)
+  }
+
+  private var hasArguments: Bool {
+    MacMCPToolCallPresentation.hasArguments(call.arguments)
+  }
+
+  private var argumentsText: String {
+    call.arguments.macPrettyJSONString()
+  }
+
   var body: some View {
-    DisclosureGroup {
-      VStack(alignment: .leading, spacing: 10) {
-        VStack(alignment: .leading, spacing: 4) {
-          Text("Arguments").font(.caption.weight(.semibold))
-          MacMCPScrollableCodeBlock(
-            text: call.arguments.macPrettyJSONString(),
-            maxHeight: 220,
-            copied: $copiedArguments
-          )
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 4) {
+        Button {
+          expanded.toggle()
+        } label: {
+          headerLabel
         }
-        if let result {
-          VStack(alignment: .leading, spacing: 4) {
-            Text(result.isError ? "Error" : "Result")
-              .font(.caption.weight(.semibold))
-            MacMCPScrollableCodeBlock(
-              text: result.content.macPrettyJSONString(),
-              maxHeight: 260,
-              copied: $copiedResult
-            )
+        .buttonStyle(.plain)
+        .onHover { isHeaderHovered = $0 }
+        .accessibilityLabel(failed ? "\(displayName), Failed" : "\(displayName), Done")
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+
+        if expanded {
+          Button {
+            showingInspector = true
+          } label: {
+            Image(systemName: "arrow.up.left.and.arrow.down.right")
+              .font(.system(size: 10.5, weight: .medium))
+              .foregroundStyle(isInspectHovered ? theme.textPrimary : theme.textMuted)
+              .frame(width: 22, height: 22)
+              .background(
+                Color.primary.opacity(isInspectHovered ? MacDesignTokens.Control.hoverOpacity : 0),
+                in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+              )
+              .contentShape(Rectangle())
           }
-        } else {
-          Text("No tool result was persisted. The tool round was interrupted or failed before completion.")
-            .font(.caption)
-            .foregroundStyle(.orange)
+          .buttonStyle(.plain)
+          .onHover { isInspectHovered = $0 }
+          .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isInspectHovered)
+          .help("Inspect full payload")
+          .accessibilityLabel("Inspect full payload")
         }
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(.top, 6)
-    } label: {
-      HStack(spacing: 8) {
-        Image(systemName: failed ? "xmark.circle.fill" : "checkmark.circle.fill")
-          .foregroundStyle(failed ? Color.orange : Color.green)
-        Text(displayName)
-          .font(.system(size: 12, weight: .semibold))
-          .lineLimit(2)
-        Spacer()
-        Text(failed ? "Failed" : "Done")
-          .font(.caption2)
-          .foregroundStyle(failed ? Color.orange : MacDesignTokens.Colors.textMuted)
+
+      if expanded {
+        expandedDetails
+          .padding(.top, 6)
       }
     }
-    .padding(.horizontal, 11)
-    .padding(.vertical, 9)
-    .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large))
-    .overlay {
-      RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large)
-        .stroke(MacDesignTokens.Colors.separator, lineWidth: 1)
+    .animation(.easeOut(duration: 0.15), value: expanded)
+    .sheet(isPresented: $showingInspector) {
+      MacToolCallInspectorSheet(
+        call: call,
+        result: result,
+        displayName: displayName,
+        state: failed ? .failed : .completed,
+        roundNote: roundNote
+      )
+    }
+  }
+
+  private var headerLabel: some View {
+    HStack(spacing: 6) {
+      Image(systemName: failed ? "xmark" : "checkmark")
+        .font(.system(size: 10.5, weight: .semibold))
+        .foregroundStyle(failed ? Color.orange : theme.success.opacity(0.85))
+        .frame(width: 13, height: 13)
+
+      Text(displayName)
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
+        .lineLimit(1)
+        .layoutPriority(1)
+
+      if let argumentSummary {
+        Text(argumentSummary)
+          .font(.caption)
+          .foregroundStyle(theme.textMuted.opacity(0.85))
+          .lineLimit(1)
+          .truncationMode(.middle)
+      }
+
+      if failed {
+        Text("· Failed")
+          .font(.caption.weight(.medium))
+          .foregroundStyle(Color.orange)
+          .lineLimit(1)
+          .layoutPriority(1)
+      }
+
+      Image(systemName: "chevron.right")
+        .font(.system(size: 10, weight: .semibold))
+        .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
+        .rotationEffect(.degrees(expanded ? 90 : 0))
+    }
+    .padding(.horizontal, 6)
+    .padding(.vertical, 4)
+    .background(
+      Color.primary.opacity(isHeaderHovered ? MacDesignTokens.Control.hoverOpacity : 0),
+      in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+    )
+    .contentShape(Rectangle())
+    .padding(.leading, -6)
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHeaderHovered)
+  }
+
+  private var expandedDetails: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      if hasArguments {
+        MacMCPScrollableCodeBlock(
+          title: "ARGUMENTS",
+          text: argumentsText,
+          onInspect: { showingInspector = true }
+        )
+      } else {
+        Text("No arguments")
+          .font(.caption)
+          .foregroundStyle(theme.textMuted)
+      }
+
+      if let result {
+        MacMCPScrollableCodeBlock(
+          title: result.isError ? "ERROR" : "RESULT",
+          dotColor: result.isError ? Color.orange : theme.success,
+          isError: result.isError,
+          text: result.content.macPrettyJSONString(),
+          onInspect: { showingInspector = true }
+        )
+      } else {
+        Text("No tool result was persisted. The tool round was interrupted or failed before completion.")
+          .font(.caption)
+          .foregroundStyle(.orange)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.leading, 12)
+    .padding(.vertical, 2)
+    .overlay(alignment: .leading) {
+      RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+        .fill(failed ? Color.orange.opacity(0.45) : theme.separator)
+        .frame(width: 2)
+        .padding(.vertical, 2)
+        .accessibilityHidden(true)
+    }
+  }
+}
+
+private struct MacToolCallInspectorSheet: View {
+  private struct InspectorContentKey: Hashable {
+    let text: String
+    let isDark: Bool
+    let themeID: MacAppThemeID
+  }
+
+  enum StateKind {
+    case running
+    case waitingForApproval
+    case completed
+    case failed
+  }
+
+  let call: ChatToolCall
+  let result: ChatToolResult?
+  let displayName: String
+  let state: StateKind
+  let roundNote: String
+
+  @Environment(\.dismiss) private var dismiss
+  @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.macAppTheme) private var theme
+  @State private var copiedArguments = false
+  @State private var copiedResult = false
+  @State private var copyArgumentsResetTask: Task<Void, Never>?
+  @State private var copyResultResetTask: Task<Void, Never>?
+
+  private var trimmedRoundNote: String {
+    roundNote.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private var hasArguments: Bool {
+    MacMCPToolCallPresentation.hasArguments(call.arguments)
+  }
+
+  private var argumentsText: String {
+    call.arguments.macPrettyJSONString()
+  }
+
+  private var statusPresentation: (label: String, symbol: String, tint: Color) {
+    switch state {
+    case .running:
+      return ("Running", "clock", theme.textMuted)
+    case .waitingForApproval:
+      return ("Waiting for approval", "hand.raised", Color.orange)
+    case .completed:
+      return ("Done", "checkmark", theme.success)
+    case .failed:
+      return ("Failed", "xmark", Color.orange)
+    }
+  }
+
+  private var metadataSubtitle: String {
+    var parts: [String] = []
+    if call.name != displayName {
+      parts.append(call.name)
+    }
+    if !call.id.isEmpty {
+      parts.append(call.id)
+    }
+    return parts.joined(separator: " · ")
+  }
+
+  var body: some View {
+    let status = statusPresentation
+    VStack(spacing: 0) {
+      HStack(alignment: .center, spacing: 10) {
+        VStack(alignment: .leading, spacing: 3) {
+          HStack(spacing: 8) {
+            Image(systemName: status.symbol)
+              .font(.system(size: 12, weight: .semibold))
+              .foregroundStyle(status.tint)
+
+            Text(displayName)
+              .font(.headline)
+              .foregroundStyle(theme.textPrimary)
+              .lineLimit(1)
+
+            Text(status.label)
+              .font(.caption2.weight(.semibold))
+              .foregroundStyle(status.tint)
+              .padding(.horizontal, 7)
+              .padding(.vertical, 2)
+              .background(status.tint.opacity(0.14), in: Capsule())
+          }
+
+          if !metadataSubtitle.isEmpty {
+            Text(metadataSubtitle)
+              .font(.caption.monospaced())
+              .foregroundStyle(theme.textMuted)
+              .textSelection(.enabled)
+              .lineLimit(1)
+              .truncationMode(.middle)
+          }
+        }
+
+        Spacer(minLength: 12)
+
+        Button("Done") { dismiss() }
+          .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
+          .keyboardShortcut(.cancelAction)
+      }
+      .padding(16)
+
+      Divider()
+
+      ScrollView {
+        VStack(alignment: .leading, spacing: 16) {
+          if !trimmedRoundNote.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+              Text("Model Note")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(theme.textMuted)
+              Text(trimmedRoundNote)
+                .font(.system(size: 12.5))
+                .foregroundStyle(theme.textPrimary)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(10)
+                .background(
+                  theme.surface,
+                  in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                )
+                .overlay {
+                  RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(theme.separator.opacity(0.7), lineWidth: 0.6)
+                }
+            }
+          }
+
+          payloadSection(
+            title: "Arguments",
+            titleColor: theme.textMuted,
+            text: hasArguments ? argumentsText : nil,
+            emptyMessage: "No arguments were sent for this tool call.",
+            copied: copiedArguments,
+            onCopy: { copyArguments($0) }
+          )
+
+          switch state {
+          case .running, .waitingForApproval:
+            EmptyView()
+          case .completed, .failed:
+            if let result {
+              payloadSection(
+                title: result.isError ? "Error" : "Result",
+                titleColor: result.isError ? Color.orange : theme.textMuted,
+                text: result.content.macPrettyJSONString(),
+                emptyMessage: nil,
+                copied: copiedResult,
+                onCopy: { copyResult($0) }
+              )
+            } else {
+              VStack(alignment: .leading, spacing: 6) {
+                Text("Result")
+                  .font(.caption.weight(.semibold))
+                  .foregroundStyle(Color.orange)
+                Text("No tool result was persisted. The tool round was interrupted or failed before completion.")
+                  .font(.caption)
+                  .foregroundStyle(Color.orange)
+                  .frame(maxWidth: .infinity, alignment: .leading)
+                  .padding(10)
+                  .background(
+                    Color.orange.opacity(0.08),
+                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                  )
+                  .overlay {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                      .stroke(Color.orange.opacity(0.28), lineWidth: 0.75)
+                  }
+              }
+            }
+          }
+        }
+        .padding(18)
+      }
+    }
+    .frame(
+      minWidth: MacDesignTokens.Sheet.previewMinWidth,
+      idealWidth: MacDesignTokens.Sheet.previewIdealWidth,
+      minHeight: MacDesignTokens.Sheet.previewMinHeight,
+      idealHeight: MacDesignTokens.Sheet.previewIdealHeight
+    )
+    .background(theme.canvas)
+    .onDisappear {
+      copyArgumentsResetTask?.cancel()
+      copyArgumentsResetTask = nil
+      copyResultResetTask?.cancel()
+      copyResultResetTask = nil
+    }
+  }
+
+  private func copyArguments(_ text: String) {
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(text, forType: .string)
+    copiedArguments = true
+    copyArgumentsResetTask?.cancel()
+    copyArgumentsResetTask = Task { @MainActor in
+      try? await Task.sleep(for: .seconds(1.5))
+      guard !Task.isCancelled else { return }
+      copiedArguments = false
+    }
+  }
+
+  private func copyResult(_ text: String) {
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(text, forType: .string)
+    copiedResult = true
+    copyResultResetTask?.cancel()
+    copyResultResetTask = Task { @MainActor in
+      try? await Task.sleep(for: .seconds(1.5))
+      guard !Task.isCancelled else { return }
+      copiedResult = false
+    }
+  }
+
+  @ViewBuilder
+  private func payloadSection(
+    title: String,
+    titleColor: Color,
+    text: String?,
+    emptyMessage: String?,
+    copied: Bool,
+    onCopy: @escaping (String) -> Void
+  ) -> some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 8) {
+        Text(title)
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(titleColor)
+
+        if let text {
+          Text(MacMCPToolCallPresentation.byteSizeLabel(for: text))
+            .font(.caption2)
+            .monospacedDigit()
+            .foregroundStyle(theme.textMuted.opacity(0.8))
+
+          Spacer()
+
+          Button {
+            onCopy(text)
+          } label: {
+            Label(
+              copied ? "Copied" : "Copy",
+              systemImage: copied ? "checkmark" : "doc.on.doc"
+            )
+          }
+          .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
+        }
+      }
+
+      if let text {
+        let highlighted = MacJSONSyntaxHighlighter.highlight(
+          text,
+          isDark: colorScheme == .dark,
+          accentColor: theme.accent,
+          textColor: theme.textPrimary,
+          mutedColor: theme.textMuted
+        )
+        let themeID = MacThemeFoundation.store.effectiveThemeID(
+          hasPro: MacPurchaseStore.manager.hasPro
+        )
+        MacHorizontalPassthroughScrollView(
+          showsHorizontalIndicator: true,
+          contentKey: InspectorContentKey(
+            text: text,
+            isDark: colorScheme == .dark,
+            themeID: themeID
+          )
+        ) {
+          Text(highlighted)
+            .font(.system(size: 12, design: .monospaced))
+            .lineSpacing(2)
+            .fixedSize(horizontal: true, vertical: true)
+            .textSelection(.enabled)
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(
+          theme.codeSurface,
+          in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+        )
+        .overlay {
+          RoundedRectangle(cornerRadius: 8, style: .continuous)
+            .stroke(theme.separator.opacity(0.65), lineWidth: 0.6)
+        }
+      } else if let emptyMessage {
+        Text(emptyMessage)
+          .font(.caption)
+          .foregroundStyle(theme.textMuted)
+      }
     }
   }
 }
 
 private struct MacMCPScrollableCodeBlock: View {
+  let title: String?
+  let dotColor: Color?
+  let isError: Bool
   let text: String
-  let maxHeight: CGFloat
-  @Binding var copied: Bool
+  let allowsCollapse: Bool
+  let onInspect: (() -> Void)?
 
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.macAppTheme) private var theme
+  @State private var isExpanded = false
+  @State private var copied = false
+  @State private var isCopyHovered = false
+  @State private var isExpandHovered = false
+  @State private var isInspectHovered = false
+  @State private var copyResetTask: Task<Void, Never>?
 
-  private var needsScrolling: Bool {
-    text.count > 450 || text.components(separatedBy: .newlines).count > 10
+  init(
+    title: String? = nil,
+    dotColor: Color? = nil,
+    isError: Bool = false,
+    text: String,
+    allowsCollapse: Bool = true,
+    onInspect: (() -> Void)? = nil
+  ) {
+    self.title = title
+    self.dotColor = dotColor
+    self.isError = isError
+    self.text = text
+    self.allowsCollapse = allowsCollapse
+    self.onInspect = onInspect
   }
 
-  private var highlightedJSON: AttributedString {
-    MacJSONSyntaxHighlighter.highlight(
-      text,
+  private struct ContentKey: Hashable {
+    let displayedText: String
+    let isDark: Bool
+    let themeID: MacAppThemeID
+    let hasHeader: Bool
+  }
+
+  private var resolvedDotColor: Color {
+    dotColor ?? (isError ? Color.orange : theme.accent)
+  }
+
+  var body: some View {
+    let preview = allowsCollapse
+      ? MacMCPToolCallPresentation.payloadPreview(for: text, isExpanded: isExpanded)
+      : MacMCPToolCallPresentation.PayloadPreview(
+        displayedText: text,
+        isTruncated: false,
+        lineCount: text.split(separator: "\n", omittingEmptySubsequences: false).count,
+        toggleLabel: ""
+      )
+    let themeID = MacThemeFoundation.store.effectiveThemeID(
+      hasPro: MacPurchaseStore.manager.hasPro
+    )
+    let contentKey = ContentKey(
+      displayedText: preview.displayedText,
+      isDark: colorScheme == .dark,
+      themeID: themeID,
+      hasHeader: title != nil
+    )
+    let highlighted = MacJSONSyntaxHighlighter.highlight(
+      preview.displayedText,
       isDark: colorScheme == .dark,
       accentColor: theme.accent,
       textColor: theme.textPrimary,
       mutedColor: theme.textMuted
     )
-  }
 
-  var body: some View {
-    ZStack(alignment: .topTrailing) {
-      Group {
-        if needsScrolling {
-          ScrollView([.vertical, .horizontal]) {
-            codeText
+    VStack(spacing: 0) {
+      if let title {
+        HStack(spacing: 6) {
+          Circle()
+            .fill(resolvedDotColor)
+            .frame(width: 6, height: 6)
+
+          Text(title)
+            .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
+            .foregroundStyle(isError ? Color.orange : theme.textMuted)
+
+          Text(metadataLabel(lineCount: preview.lineCount))
+            .font(.system(size: 10.5))
+            .monospacedDigit()
+            .foregroundStyle(theme.textMuted.opacity(0.75))
+            .lineLimit(1)
+
+          Spacer(minLength: 8)
+
+          Button {
+            copyPayload()
+          } label: {
+            Image(systemName: copied ? "checkmark" : "doc.on.doc")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(
+                copied
+                  ? theme.accent
+                  : (isCopyHovered ? theme.textPrimary : theme.textMuted)
+              )
+              .frame(width: 22, height: 22)
+              .background(
+                Color.primary.opacity(isCopyHovered ? MacDesignTokens.Control.hoverOpacity : 0),
+                in: RoundedRectangle(cornerRadius: 5, style: .continuous)
+              )
+              .contentShape(Rectangle())
           }
-          .frame(height: maxHeight)
-        } else {
-          codeText
+          .buttonStyle(.plain)
+          .onHover { isCopyHovered = $0 }
+          .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isCopyHovered)
+          .help(copied ? "Copied" : "Copy payload")
+          .accessibilityLabel(copied ? "Copied" : "Copy payload")
+        }
+        .padding(.horizontal, 10)
+        .frame(minHeight: 30)
+        .background(theme.surface.opacity(0.62))
+
+        Rectangle()
+          .fill(theme.separator.opacity(0.6))
+          .frame(height: 0.5)
+      }
+
+      ZStack(alignment: .topTrailing) {
+        MacHorizontalPassthroughScrollView(
+          showsHorizontalIndicator: true,
+          contentKey: contentKey
+        ) {
+          Text(highlighted)
+            .font(.system(size: 11.5, design: .monospaced))
+            .lineSpacing(2)
+            .fixedSize(horizontal: true, vertical: true)
+            .textSelection(.enabled)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .padding(.trailing, title == nil ? 28 : 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+
+        if title == nil {
+          Button {
+            copyPayload()
+          } label: {
+            Image(systemName: copied ? "checkmark" : "doc.on.doc")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(copied ? theme.accent : theme.textMuted)
+              .frame(width: 22, height: 22)
+              .background(theme.surface.opacity(0.92), in: RoundedRectangle(cornerRadius: 5))
+              .overlay {
+                RoundedRectangle(cornerRadius: 5)
+                  .stroke(theme.separator.opacity(0.6), lineWidth: 0.5)
+              }
+          }
+          .buttonStyle(.plain)
+          .padding(6)
+          .help(copied ? "Copied" : "Copy payload")
+          .accessibilityLabel(copied ? "Copied" : "Copy payload")
         }
       }
-      .background(
-        theme.codeSurface,
-        in: RoundedRectangle(cornerRadius: 7, style: .continuous)
-      )
-      .overlay {
-        RoundedRectangle(cornerRadius: 7, style: .continuous)
-          .stroke(theme.separator.opacity(0.65), lineWidth: 0.5)
-      }
 
-      Button {
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(text, forType: .string)
-        copied = true
-        Task { @MainActor in
-          try? await Task.sleep(for: .seconds(1.5))
-          copied = false
-        }
-      } label: {
-        Image(systemName: copied ? "checkmark" : "doc.on.doc")
-          .font(.system(size: 10.5, weight: .semibold))
-          .foregroundStyle(copied ? theme.accent : theme.textMuted)
-          .frame(width: 22, height: 22)
-          .background(theme.surface.opacity(0.92), in: RoundedRectangle(cornerRadius: 5))
-          .overlay {
-            RoundedRectangle(cornerRadius: 5)
-              .stroke(theme.separator.opacity(0.6), lineWidth: 0.5)
+      if allowsCollapse, preview.isTruncated {
+        Rectangle()
+          .fill(theme.separator.opacity(0.6))
+          .frame(height: 0.5)
+
+        HStack(spacing: 0) {
+          Button {
+            isExpanded.toggle()
+          } label: {
+            Label(
+              preview.toggleLabel,
+              systemImage: isExpanded ? "chevron.up" : "chevron.down"
+            )
+            .font(.caption.weight(.medium))
+            .foregroundStyle(isExpandHovered ? theme.textPrimary : theme.textMuted)
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
+            .background(
+              Color.primary.opacity(isExpandHovered ? MacDesignTokens.Control.hoverOpacity : 0)
+            )
+            .contentShape(Rectangle())
           }
+          .buttonStyle(.plain)
+          .onHover { isExpandHovered = $0 }
+          .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isExpandHovered)
+
+          if let onInspect {
+            Rectangle()
+              .fill(theme.separator.opacity(0.6))
+              .frame(width: 0.5, height: 30)
+
+            Button {
+              onInspect()
+            } label: {
+              Label("Inspect", systemImage: "arrow.up.left.and.arrow.down.right")
+                .font(.caption.weight(.medium))
+                .foregroundStyle(isInspectHovered ? theme.textPrimary : theme.textMuted)
+                .padding(.horizontal, 12)
+                .frame(height: 30)
+                .background(
+                  Color.primary.opacity(isInspectHovered ? MacDesignTokens.Control.hoverOpacity : 0)
+                )
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .onHover { isInspectHovered = $0 }
+            .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isInspectHovered)
+            .help("Open full payload in inspector")
+          }
+        }
       }
-      .buttonStyle(.plain)
-      .padding(5)
-      .help(copied ? "Copied" : "Copy payload")
-      .accessibilityLabel(copied ? "Copied" : "Copy payload")
+    }
+    .background(theme.codeSurface)
+    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+    .overlay {
+      RoundedRectangle(cornerRadius: 9, style: .continuous)
+        .stroke(
+          isError ? Color.orange.opacity(0.35) : theme.separator.opacity(0.85),
+          lineWidth: 0.75
+        )
+    }
+    .onChange(of: text) { _, _ in
+      copied = false
+    }
+    .onDisappear {
+      copyResetTask?.cancel()
+      copyResetTask = nil
     }
   }
 
-  private var codeText: some View {
-    Text(highlightedJSON)
-      .font(.system(size: 11.5, design: .monospaced))
-      .textSelection(.enabled)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(8)
-      .padding(.trailing, 28)
+  private func metadataLabel(lineCount: Int) -> String {
+    let size = MacMCPToolCallPresentation.byteSizeLabel(for: text)
+    if lineCount > 1 {
+      return "· \(size) · \(lineCount) lines"
+    }
+    return "· \(size)"
+  }
+
+  private func copyPayload() {
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(text, forType: .string)
+    copied = true
+    copyResetTask?.cancel()
+    copyResetTask = Task { @MainActor in
+      try? await Task.sleep(for: .seconds(1.5))
+      guard !Task.isCancelled else { return }
+      copied = false
+    }
   }
 }
 
@@ -3342,21 +4221,67 @@ private struct MacMCPInlineErrorBanner: View {
 }
 
 extension JSONValue {
-  func macPrettyJSONString() -> String {
+  nonisolated func macPrettyJSONString() -> String {
     if case .string(let value) = self { return value }
-    let encoder = JSONEncoder()
-    encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-    guard let encoded = try? encoder.encode(self),
-      let object = try? JSONSerialization.jsonObject(with: encoded),
-      JSONSerialization.isValidJSONObject(object),
-      let pretty = try? JSONSerialization.data(
-        withJSONObject: object,
-        options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-      ),
-      let value = String(data: pretty, encoding: .utf8)
-    else {
-      return String(describing: self)
+    return macFormatPrettyJSON(indentLevel: 0)
+  }
+
+  private nonisolated func macFormatPrettyJSON(indentLevel: Int) -> String {
+    switch self {
+    case .null:
+      return "null"
+    case .bool(let value):
+      return value ? "true" : "false"
+    case .number(let value):
+      if let exact = Int64(exactly: value) {
+        return String(exact)
+      }
+      return value.isFinite ? String(value) : "null"
+    case .string(let value):
+      return Self.macEscapeJSONString(value)
+    case .array(let items):
+      guard !items.isEmpty else { return "[]" }
+      let childIndent = String(repeating: "  ", count: indentLevel + 1)
+      let closingIndent = String(repeating: "  ", count: indentLevel)
+      let formattedItems = items.map {
+        "\(childIndent)\($0.macFormatPrettyJSON(indentLevel: indentLevel + 1))"
+      }
+      return "[\n\(formattedItems.joined(separator: ",\n"))\n\(closingIndent)]"
+    case .object(let map):
+      guard !map.isEmpty else { return "{}" }
+      let childIndent = String(repeating: "  ", count: indentLevel + 1)
+      let closingIndent = String(repeating: "  ", count: indentLevel)
+      let formattedEntries = map.keys.sorted().compactMap { key -> String? in
+        guard let value = map[key] else { return nil }
+        let escapedKey = Self.macEscapeJSONString(key)
+        let formattedValue = value.macFormatPrettyJSON(indentLevel: indentLevel + 1)
+        return "\(childIndent)\(escapedKey): \(formattedValue)"
+      }
+      return "{\n\(formattedEntries.joined(separator: ",\n"))\n\(closingIndent)}"
     }
-    return value
+  }
+
+  private nonisolated static func macEscapeJSONString(_ value: String) -> String {
+    var escaped = "\""
+    escaped.reserveCapacity(value.count + 2)
+    for scalar in value.unicodeScalars {
+      switch scalar.value {
+      case 0x22: escaped.append("\\\"")
+      case 0x5C: escaped.append("\\\\")
+      case 0x08: escaped.append("\\b")
+      case 0x0C: escaped.append("\\f")
+      case 0x0A: escaped.append("\\n")
+      case 0x0D: escaped.append("\\r")
+      case 0x09: escaped.append("\\t")
+      case 0x00..<0x20:
+        let hex = String(scalar.value, radix: 16, uppercase: true)
+        let padded = String(repeating: "0", count: max(0, 4 - hex.count)) + hex
+        escaped.append("\\u\(padded)")
+      default:
+        escaped.unicodeScalars.append(scalar)
+      }
+    }
+    escaped.append("\"")
+    return escaped
   }
 }

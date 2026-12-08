@@ -313,12 +313,14 @@ final class MacMCPModel {
       server.isEnabled = isEnabled
       try MCPWorkspaceStore.validateServer(server)
 
-      let existingCredential = existing.map { credentialServerIDs.contains($0.id) } ?? false
       if authenticationKind != .none,
-        credential?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false,
-        !existingCredential
+        credential?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false
       {
-        throw MCPError.missingCredential
+        // A nil credential preserves an existing Keychain value; an explicit
+        // empty/whitespace value removes it and cannot satisfy an authenticated server.
+        guard credential == nil, try await runtime.hasCredential(serverID: server.id) else {
+          throw MCPError.missingCredential
+        }
       }
 
       try await runtime.saveServer(server, credential: credential)

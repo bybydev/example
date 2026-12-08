@@ -770,6 +770,88 @@ private actor OpenEndedSSEMCPTransport: ProviderHTTPTransport {
   #expect(pageTwoSession == "session-2")
 }
 
+@Test func legacyDiscoverFallsBackOnHTTP406HTTP500AndInternalRPCError() async throws {
+  let fallbackCases: [(id: MCPServerID, response: ProviderHTTPResponse)] = [
+    ("http406-legacy", jsonResponse(#"{"error":"Not Acceptable"}"#, status: 406)),
+    ("http500-legacy", jsonResponse(#"{"error":"Internal Server Error"}"#, status: 500)),
+    (
+      "rpc32603-legacy",
+      jsonResponse(
+        #"{"jsonrpc":"2.0","id":1,"error":{"code":-32603,"message":"Internal error"}}"#,
+        status: 200
+      )
+    ),
+  ]
+
+  for entry in fallbackCases {
+    let runtime = MCPRemoteRuntime(
+      workspace: MCPWorkspaceStore(persistence: InMemoryMCPWorkspacePersistence()),
+      vault: InMemoryMCPCredentialVault(),
+      transport: LegacyNullIDAndSessionRecoveryTransport(discoverResponse: entry.response)
+    )
+    try await runtime.load()
+    let server = MCPRemoteServer(
+      id: entry.id,
+      name: entry.id.rawValue,
+      endpoint: URL(string: "https://\(entry.id.rawValue).example.com/mcp")!
+    )
+    try await runtime.saveServer(server, credential: nil)
+
+    let snapshot = try await runtime.refreshServer(server.id, force: true)
+    #expect(snapshot.era == .legacy)
+    #expect(snapshot.tools.count == 2)
+  }
+
+  // Auth failures must still fail fast rather than falling back to legacy initialize.
+  let unauthorizedRuntime = MCPRemoteRuntime(
+    workspace: MCPWorkspaceStore(persistence: InMemoryMCPWorkspacePersistence()),
+    vault: InMemoryMCPCredentialVault(),
+    transport: LegacyNullIDAndSessionRecoveryTransport(
+      discoverResponse: jsonResponse(#"{"error":"Unauthorized"}"#, status: 401)
+    )
+  )
+  try await unauthorizedRuntime.load()
+  let unauthorizedServer = MCPRemoteServer(
+    id: "http401-auth",
+    name: "Unauthorized",
+    endpoint: URL(string: "https://auth.example.com/mcp")!
+  )
+  try await unauthorizedRuntime.saveServer(unauthorizedServer, credential: nil)
+  await #expect(throws: MCPError.authenticationFailed) {
+    _ = try await unauthorizedRuntime.refreshServer(unauthorizedServer.id, force: true)
+  }
+}
+
+@Test func validateServerAllowsLoopbackHTTPAndRejectsRemoteHTTP() throws {
+  let validEndpoints = [
+    "https://mcp.example.com/mcp",
+    "http://localhost:3000/mcp",
+    "http://127.0.0.1:8080/mcp",
+    "http://[::1]:3000/mcp",
+  ]
+  for raw in validEndpoints {
+    let server = MCPRemoteServer(name: "Valid", endpoint: URL(string: raw)!)
+    try MCPWorkspaceStore.validateServer(server)
+  }
+
+  let invalidEndpoints = [
+    "http://example.com/mcp",
+    "http://192.168.1.10:3000/mcp",
+    "http://user:pass@localhost:3000/mcp",
+    "http://localhost:3000/mcp#frag",
+  ]
+  for raw in invalidEndpoints {
+    let server = MCPRemoteServer(name: "Invalid", endpoint: URL(string: raw)!)
+    var threwInvalidServer = false
+    do {
+      try MCPWorkspaceStore.validateServer(server)
+    } catch MCPError.invalidServer {
+      threwInvalidServer = true
+    }
+    #expect(threwInvalidServer, "Expected invalidServer for \(raw)")
+  }
+}
+
 private actor LegacyNullIDAndSessionRecoveryTransport: ProviderHTTPTransport {
   private let discoverResponse: ProviderHTTPResponse
   private var sessionCounter = 0

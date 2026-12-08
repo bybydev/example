@@ -1,3 +1,4 @@
+import BYOKchatProviderCore
 import CoreGraphics
 import Foundation
 import Testing
@@ -488,5 +489,112 @@ struct AnswerContentParserTests {
     #expect(matches[0].url.absoluteString == "https://apple.com/swift")
     #expect(matches[1].url.host == "www.example.com")
     #expect(UserMessageTextSupport.linkMatches(in: "Just ChatView.swift v1.2").isEmpty)
+  }
+
+  @Test("iOS MCP presentation summarizes arguments, formats JSON cleanly, and caps long previews")
+  func iosMCPToolCallPresentation() {
+    #expect(
+      MCPToolCallPresentation.argumentSummary(
+        for: .object([
+          "path": .string("/api/v2/streaming-guide"),
+          "format": .string("markdown"),
+        ])
+      ) == "/api/v2/streaming-guide"
+    )
+    #expect(
+      MCPToolCallPresentation.argumentSummary(
+        for: .object([
+          "a": .number(883838383),
+          "b": .number(2828282),
+        ])
+      ) == "a: 883838383, b: 2828282"
+    )
+    #expect(MCPToolCallPresentation.argumentSummary(for: .object([:])) == nil)
+    #expect(MCPToolCallPresentation.hasArguments(.object([:])) == false)
+    #expect(MCPToolCallPresentation.hasArguments(.object(["a": .number(1)])) == true)
+
+    let json: JSONValue = .object(["b": .number(2), "a": .number(1)])
+    #expect(
+      json.prettyJSONString()
+        == """
+        {
+          "a": 1,
+          "b": 2
+        }
+        """
+    )
+
+    let longLines = (1...20).map { "line \($0)" }.joined(separator: "\n")
+    let collapsed = MCPToolCallPresentation.payloadPreview(for: longLines, isExpanded: false)
+    #expect(collapsed.isTruncated == true)
+    #expect(collapsed.toggleLabel == "Show all 20 lines")
+    #expect(collapsed.displayedText.hasSuffix("\n…"))
+  }
+
+  @Test("iOS activity timeline interleaves rounds chronologically and preserves Round 1 reasoning")
+  func iosAssistantActivityTimeline() {
+    let call1 = ChatToolCall(
+      id: "call_1",
+      name: "fail",
+      arguments: .object(["message": .string("deliberate test error")])
+    )
+    let call2 = ChatToolCall(
+      id: "call_2",
+      name: "get_fixture",
+      arguments: .object(["name": .string("user")])
+    )
+    let round1 = ChatToolRound(
+      id: "r1",
+      calls: [call1, call2],
+      results: [
+        ChatToolResult(callID: "call_1", name: "fail", content: .string("error"), isError: true),
+        ChatToolResult(callID: "call_2", name: "get_fixture", content: .string("ok"), isError: false),
+      ],
+      assistantText: "Running tools in parallel:",
+      assistantReasoning: "Need to exercise both tools."
+    )
+
+    let summary = ChatAssistantActivityTimeline.build(
+      rounds: [round1],
+      finalReasoning: "Summarizing results."
+    )
+
+    #expect(summary.usesSummaryWrapper == true)
+    #expect(summary.reasoningCount == 2)
+    #expect(summary.toolCallCount == 2)
+    #expect(summary.failedToolCallCount == 1)
+    #expect(summary.allToolCallsFailed == false)
+    #expect(
+      summary.steps.map(\.id) == [
+        "round-r1-reasoning",
+        "round-r1-narration",
+        "round-r1-call-call_1-0",
+        "round-r1-call-call_2-1",
+        "final-reasoning",
+      ]
+    )
+    #expect(
+      ChatAssistantActivityTimeline.summaryLabel(
+        for: summary,
+        persistedDurationSeconds: 1
+      ) == "Thought for 1s · 2 tool calls (1 failed)"
+    )
+    #expect(
+      ChatAssistantActivityTimeline.combinedReasoning(
+        rounds: [round1],
+        finalReasoning: "Summarizing results."
+      ) == "Need to exercise both tools.\n\n---\n\nSummarizing results."
+    )
+
+    let round1Only = ChatAssistantActivityTimeline.build(rounds: [round1], finalReasoning: "")
+    #expect(
+      ChatAssistantActivityTimeline.combinedReasoning(rounds: [round1], finalReasoning: "")
+        == "Need to exercise both tools."
+    )
+    #expect(round1Only.hasFinalReasoning == false)
+
+    let singleReasoning = ChatAssistantActivityTimeline.build(rounds: [], finalReasoning: "Only reasoning.")
+    #expect(singleReasoning.usesSummaryWrapper == false)
+    #expect(singleReasoning.steps.count == 1)
   }
 }

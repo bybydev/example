@@ -3998,8 +3998,15 @@ private struct MacAssistantMessageActions: View {
     !message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
   }
 
+  private var combinedReasoning: String {
+    MacAssistantActivityTimeline.combinedReasoning(
+      rounds: message.toolRounds ?? [],
+      finalReasoning: message.reasoning
+    )
+  }
+
   private var hasReasoning: Bool {
-    !message.reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    !combinedReasoning.isEmpty
   }
 
   private var attachments: [ChatAttachment] {
@@ -4132,7 +4139,7 @@ private struct MacAssistantMessageActions: View {
           systemImage: "brain"
         ) {
           showingMorePopover = false
-          copyToPasteboard(message.reasoning)
+          copyToPasteboard(combinedReasoning)
           toastCenter?.success("Reasoning copied")
         }
       }

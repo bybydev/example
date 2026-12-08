@@ -524,6 +524,260 @@ struct MacMCPModelTests {
     #expect(fixture.model.errorMessage?.contains("line breaks") == true)
     #expect(try await fixture.vault.credential(serverID: created.id) == "pasted-secret")
   }
+
+  @Test("Editing an authenticated macOS MCP server rejects empty or whitespace credentials without clearing Keychain")
+  func editingAuthenticatedServerRejectsBlankCredential() async throws {
+    let fixture = try await MacMCPFixture.make()
+    let existing = MCPRemoteServer(
+      id: "auth-preserve",
+      name: "Protected MCP",
+      endpoint: URL(string: "https://protected.example.com/mcp")!,
+      authentication: MCPAuthentication(kind: .bearer),
+      isEnabled: false
+    )
+    try await fixture.workspace.upsertServer(existing)
+    try await fixture.vault.setCredential("existing-secret", serverID: existing.id)
+    await fixture.model.reloadFromStorage()
+
+    let whitespaceSaved = await fixture.model.saveServer(
+      existing: existing,
+      name: "Protected MCP",
+      endpoint: "https://protected.example.com/mcp",
+      authenticationKind: .bearer,
+      authenticationHeader: "",
+      credential: "   ",
+      additionalHeaders: [:],
+      isEnabled: false
+    )
+    #expect(whitespaceSaved == false)
+    #expect(fixture.model.errorMessage == MCPError.missingCredential.localizedDescription)
+    #expect(try await fixture.vault.credential(serverID: existing.id) == "existing-secret")
+
+    let emptySaved = await fixture.model.saveServer(
+      existing: existing,
+      name: "Protected MCP",
+      endpoint: "https://protected.example.com/mcp",
+      authenticationKind: .bearer,
+      authenticationHeader: "",
+      credential: "",
+      additionalHeaders: [:],
+      isEnabled: false
+    )
+    #expect(emptySaved == false)
+    #expect(try await fixture.vault.credential(serverID: existing.id) == "existing-secret")
+
+    let preservedSaved = await fixture.model.saveServer(
+      existing: existing,
+      name: "Protected MCP Updated",
+      endpoint: "https://protected.example.com/mcp",
+      authenticationKind: .bearer,
+      authenticationHeader: "",
+      credential: nil,
+      additionalHeaders: [:],
+      isEnabled: false
+    )
+    #expect(preservedSaved)
+    #expect(try await fixture.vault.credential(serverID: existing.id) == "existing-secret")
+  }
+
+  @Test("MCP tool call presentation summarizes arguments and detects empty payloads")
+  func toolCallPresentationSummarizesArguments() {
+    #expect(
+      MacMCPToolCallPresentation.argumentSummary(
+        for: .object([
+          "path": .string("/api/v2/streaming-guide"),
+          "format": .string("markdown"),
+        ])
+      ) == "/api/v2/streaming-guide"
+    )
+    #expect(
+      MacMCPToolCallPresentation.argumentSummary(
+        for: .object([
+          "query": .string("  swift\nconcurrency  "),
+          "limit": .number(10),
+        ])
+      ) == "swift concurrency"
+    )
+    #expect(
+      MacMCPToolCallPresentation.argumentSummary(
+        for: .object([
+          "windowDays": .number(7),
+          "includeSlowest": .bool(true),
+        ])
+      ) == "includeSlowest: true, windowDays: 7"
+    )
+    #expect(
+      MacMCPToolCallPresentation.argumentSummary(
+        for: .object(["filters": .array([.string("a"), .string("b")])])
+      ) == "filters: 2 items"
+    )
+    #expect(
+      MacMCPToolCallPresentation.argumentSummary(
+        for: .string("abcdefghijklmnopqrstuvwxyz"),
+        maxLength: 10
+      ) == "abcdefghi…"
+    )
+    #expect(MacMCPToolCallPresentation.argumentSummary(for: .object([:])) == nil)
+    #expect(MacMCPToolCallPresentation.argumentSummary(for: .null) == nil)
+
+    #expect(MacMCPToolCallPresentation.hasArguments(.object([:])) == false)
+    #expect(MacMCPToolCallPresentation.hasArguments(.null) == false)
+    #expect(MacMCPToolCallPresentation.hasArguments(.string("  \n ")) == false)
+    #expect(MacMCPToolCallPresentation.hasArguments(.object(["path": .string("/v2")])) == true)
+  }
+
+  @Test("MCP JSON formatter uses standard colon spacing and inline preview caps long payloads")
+  func toolCallPayloadFormattingAndPreview() {
+    let payload: JSONValue = .object([
+      "b": .number(2828282),
+      "a": .number(883838383),
+      "nested": .object(["path": .string("/api/v2/guide")]),
+      "emptyArray": .array([]),
+    ])
+    #expect(
+      payload.macPrettyJSONString()
+        == """
+        {
+          "a": 883838383,
+          "b": 2828282,
+          "emptyArray": [],
+          "nested": {
+            "path": "/api/v2/guide"
+          }
+        }
+        """
+    )
+
+    let shortLines = (1...11).map { "line \($0)" }.joined(separator: "\n")
+    let shortPreview = MacMCPToolCallPresentation.payloadPreview(for: shortLines, isExpanded: false)
+    #expect(shortPreview.isTruncated == false)
+    #expect(shortPreview.lineCount == 11)
+    #expect(shortPreview.displayedText == shortLines)
+
+    let longLines = (1...24).map { "line \($0)" }.joined(separator: "\n")
+    let collapsed = MacMCPToolCallPresentation.payloadPreview(for: longLines, isExpanded: false)
+    #expect(collapsed.isTruncated == true)
+    #expect(collapsed.lineCount == 24)
+    #expect(collapsed.toggleLabel == "Show all 24 lines")
+    #expect(collapsed.displayedText.hasSuffix("\n…"))
+
+    let expanded = MacMCPToolCallPresentation.payloadPreview(for: longLines, isExpanded: true)
+    #expect(expanded.isTruncated == true)
+    #expect(expanded.toggleLabel == "Show less")
+    #expect(expanded.displayedText == longLines)
+  }
+
+  @Test("Activity timeline interleaves rounds chronologically, keeps Round 1 reasoning, and formats summary")
+  func assistantActivityTimelineInterleavesAndSummarizes() {
+    let call1 = ChatToolCall(
+      id: "call_1",
+      name: "docs_fetch",
+      arguments: .object(["path": .string("/api/v1/deprecated")])
+    )
+    let call2 = ChatToolCall(
+      id: "call_2",
+      name: "metrics_query",
+      arguments: .object(["windowDays": .number(7)])
+    )
+    let call3 = ChatToolCall(
+      id: "call_3",
+      name: "docs_fetch",
+      arguments: .object(["path": .string("/api/v2/streaming")])
+    )
+
+    let round1 = ChatToolRound(
+      id: "r1",
+      calls: [call1, call2],
+      results: [
+        ChatToolResult(callID: "call_1", name: "docs_fetch", content: .string("404"), isError: true),
+        ChatToolResult(callID: "call_2", name: "metrics_query", content: .object(["p95": .number(142)]), isError: false),
+      ],
+      assistantText: "Checking v1 docs and 7-day metrics.",
+      assistantReasoning: "Need docs and metrics first."
+    )
+    let round2 = ChatToolRound(
+      id: "r2",
+      calls: [call3],
+      results: [
+        ChatToolResult(callID: "call_3", name: "docs_fetch", content: .string("ok"), isError: false)
+      ],
+      assistantText: "",
+      assistantReasoning: "Fallback to v2 route."
+    )
+
+    let summary = MacAssistantActivityTimeline.build(
+      rounds: [round1, round2],
+      finalReasoning: "Synthesizing final answer."
+    )
+
+    #expect(summary.usesSummaryWrapper == true)
+    #expect(summary.reasoningCount == 3)
+    #expect(summary.toolCallCount == 3)
+    #expect(summary.failedToolCallCount == 1)
+    #expect(summary.narrationCount == 1)
+    #expect(summary.hasFinalReasoning == true)
+    #expect(summary.allToolCallsFailed == false)
+    #expect(summary.steps.count == 7)
+
+    #expect(
+      summary.steps.map(\.id) == [
+        "round-r1-reasoning",
+        "round-r1-narration",
+        "round-r1-call-call_1-0",
+        "round-r1-call-call_2-1",
+        "round-r2-reasoning",
+        "round-r2-call-call_3-0",
+        "final-reasoning",
+      ]
+    )
+
+    #expect(
+      MacAssistantActivityTimeline.summaryLabel(
+        for: summary,
+        persistedDurationSeconds: 7,
+        isStreaming: false
+      ) == "Thought for 7s · 3 tool calls (1 failed)"
+    )
+
+    #expect(
+      MacAssistantActivityTimeline.combinedReasoning(
+        rounds: [round1, round2],
+        finalReasoning: "Synthesizing final answer."
+      ) == "Need docs and metrics first.\n\n---\n\nFallback to v2 route.\n\n---\n\nSynthesizing final answer."
+    )
+
+    // Round 1 reasoning survives when Round 2 final reasoning is empty.
+    let round1Only = MacAssistantActivityTimeline.build(rounds: [round2], finalReasoning: "")
+    #expect(round1Only.usesSummaryWrapper == true)
+    #expect(round1Only.reasoningCount == 1)
+    #expect(round1Only.toolCallCount == 1)
+    #expect(round1Only.hasFinalReasoning == false)
+    #expect(
+      MacAssistantActivityTimeline.summaryLabel(for: round1Only) == "Thought · 1 tool call"
+    )
+    #expect(
+      MacAssistantActivityTimeline.combinedReasoning(rounds: [round2], finalReasoning: "")
+        == "Fallback to v2 route."
+    )
+
+    // Single-step turns do not add an extra summary wrapper.
+    let onlyReasoning = MacAssistantActivityTimeline.build(rounds: [], finalReasoning: "Just thinking.")
+    #expect(onlyReasoning.usesSummaryWrapper == false)
+    #expect(onlyReasoning.steps.count == 1)
+
+    let singleToolNoReasoning = MacAssistantActivityTimeline.build(
+      rounds: [
+        ChatToolRound(
+          id: "r3",
+          calls: [call3],
+          results: [ChatToolResult(callID: "call_3", name: "docs_fetch", content: .string("ok"))]
+        )
+      ],
+      finalReasoning: ""
+    )
+    #expect(singleToolNoReasoning.usesSummaryWrapper == false)
+    #expect(singleToolNoReasoning.steps.count == 1)
+  }
 }
 
 @MainActor

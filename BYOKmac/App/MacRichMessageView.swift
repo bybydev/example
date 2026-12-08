@@ -184,15 +184,27 @@ struct MacRichMessageView: View {
   private var assistantMessage: some View {
     let citationSources = providerCitationSources
     let renderedMarkdown = displayAssistantContent
+    let activitySummary = MacAssistantActivityTimeline.build(
+      rounds: toolRounds,
+      finalReasoning: message.reasoning
+    )
+    let isActivityStreaming = isStreaming && message.content.isEmpty
+    let summaryShowsLiveActivity =
+      isActivityStreaming
+      && (activitySummary.usesSummaryWrapper
+        || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
+    let hasActiveToolCalls = !chats.activeToolCalls(for: conversationID).isEmpty
+
     return VStack(alignment: .leading, spacing: 14) {
-      if !message.reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-        MacReasoningDisclosure(
-          text: message.reasoning,
-          isStreaming: isStreaming && message.content.isEmpty,
-          textSize: max(11, transcriptFontSize - 2),
+      if !activitySummary.isEmpty {
+        MacAssistantActivityTimelineView(
+          summary: activitySummary,
+          isStreaming: isActivityStreaming,
+          textSize: transcriptFontSize,
           persistedDurationSeconds: message.metadata["reasoningDurationSeconds"].flatMap(Int.init),
           streamingSnapshot: livePresentation?.reasoningSnapshot,
-          onExpandedChange: { expanded in
+          displayName: mcp.toolDisplayName,
+          onFinalReasoningExpandedChange: { expanded in
             chats.livePresentations[storedMessage.id]?.setReasoningRenderEnabled(expanded)
           }
         )
@@ -205,13 +217,6 @@ struct MacRichMessageView: View {
           onOpenAttachment: { onPreviewAttachment($0, message) },
           saveToLibrary: attachmentSaveClosure,
           loadThumbnail: loadThumbnail
-        )
-      }
-
-      if !toolRounds.isEmpty {
-        MacToolRoundsView(
-          rounds: toolRounds,
-          displayName: mcp.toolDisplayName
         )
       }
 
@@ -242,7 +247,7 @@ struct MacRichMessageView: View {
         if !isStreaming, !citationSources.isEmpty {
           MacInlineCitationChipsRow(sources: citationSources)
         }
-      } else if isStreaming && message.reasoning.isEmpty && attachments.isEmpty && toolRounds.isEmpty {
+      } else if isStreaming && attachments.isEmpty && !summaryShowsLiveActivity && !hasActiveToolCalls {
         HStack(spacing: 7) {
           ProgressView()
             .controlSize(.mini)
@@ -306,9 +311,13 @@ struct MacRichMessageView: View {
       }
     }
 
-    if !message.reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+    let combinedReasoning = MacAssistantActivityTimeline.combinedReasoning(
+      rounds: toolRounds,
+      finalReasoning: message.reasoning
+    )
+    if !combinedReasoning.isEmpty {
       Button("Copy Reasoning", systemImage: "brain") {
-        copyToPasteboard(message.reasoning)
+        copyToPasteboard(combinedReasoning)
       }
     }
 
@@ -496,6 +505,341 @@ struct MacRichMessageView: View {
         )
         chats.errorMessage = error.localizedDescription
       }
+    }
+  }
+}
+
+nonisolated enum MacAssistantActivityTimeline {
+  enum Step: Equatable, Sendable, Identifiable {
+    case reasoning(id: String, text: String, isFinal: Bool)
+    case narration(id: String, text: String)
+    case toolCall(id: String, call: ChatToolCall, result: ChatToolResult?, roundNote: String)
+
+    var id: String {
+      switch self {
+      case .reasoning(let id, _, _),
+        .narration(let id, _),
+        .toolCall(let id, _, _, _):
+        return id
+      }
+    }
+  }
+
+  struct Summary: Equatable, Sendable {
+    let steps: [Step]
+    let reasoningCount: Int
+    let toolCallCount: Int
+    let failedToolCallCount: Int
+    let narrationCount: Int
+    let hasFinalReasoning: Bool
+
+    var isEmpty: Bool { steps.isEmpty }
+
+    var usesSummaryWrapper: Bool {
+      steps.count > 1
+    }
+
+    var hasFailures: Bool {
+      failedToolCallCount > 0
+    }
+
+    var allToolCallsFailed: Bool {
+      toolCallCount > 0 && failedToolCallCount == toolCallCount
+    }
+  }
+
+  static func build(
+    rounds: [ChatToolRound],
+    finalReasoning: String
+  ) -> Summary {
+    var steps: [Step] = []
+    var reasoningCount = 0
+    var toolCallCount = 0
+    var failedToolCallCount = 0
+    var narrationCount = 0
+
+    for round in rounds {
+      if !round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        steps.append(
+          .reasoning(
+            id: "round-\(round.id)-reasoning",
+            text: round.assistantReasoning,
+            isFinal: false
+          )
+        )
+        reasoningCount += 1
+      }
+
+      let trimmedText = round.assistantText.trimmingCharacters(in: .whitespacesAndNewlines)
+      if !trimmedText.isEmpty {
+        steps.append(
+          .narration(
+            id: "round-\(round.id)-narration",
+            text: trimmedText
+          )
+        )
+        narrationCount += 1
+      }
+
+      for (callIndex, call) in round.calls.enumerated() {
+        let result = round.results.first { $0.callID == call.id }
+        if result == nil || result?.isError == true {
+          failedToolCallCount += 1
+        }
+        steps.append(
+          .toolCall(
+            id: "round-\(round.id)-call-\(call.id)-\(callIndex)",
+            call: call,
+            result: result,
+            roundNote: round.assistantText
+          )
+        )
+        toolCallCount += 1
+      }
+    }
+
+    let hasFinalReasoning = !finalReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if hasFinalReasoning {
+      steps.append(
+        .reasoning(
+          id: "final-reasoning",
+          text: finalReasoning,
+          isFinal: true
+        )
+      )
+      reasoningCount += 1
+    }
+
+    return Summary(
+      steps: steps,
+      reasoningCount: reasoningCount,
+      toolCallCount: toolCallCount,
+      failedToolCallCount: failedToolCallCount,
+      narrationCount: narrationCount,
+      hasFinalReasoning: hasFinalReasoning
+    )
+  }
+
+  static func combinedReasoning(
+    rounds: [ChatToolRound],
+    finalReasoning: String
+  ) -> String {
+    var blocks: [String] = []
+    for round in rounds {
+      let trimmed = round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines)
+      if !trimmed.isEmpty {
+        blocks.append(trimmed)
+      }
+    }
+    let trimmedFinal = finalReasoning.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !trimmedFinal.isEmpty {
+      blocks.append(trimmedFinal)
+    }
+    return blocks.joined(separator: "\n\n---\n\n")
+  }
+
+  static func summaryParts(
+    for summary: Summary,
+    persistedDurationSeconds: Int? = nil,
+    isStreaming: Bool = false
+  ) -> (primary: String, failureNote: String?) {
+    var parts: [String] = []
+
+    if summary.reasoningCount > 0 {
+      if isStreaming {
+        parts.append("Thinking…")
+      } else if let persistedDurationSeconds, persistedDurationSeconds > 0 {
+        parts.append(
+          "Thought for \(MacReasoningDurationFormatter.format(seconds: persistedDurationSeconds))"
+        )
+      } else {
+        parts.append("Thought")
+      }
+    } else if isStreaming {
+      parts.append("Working…")
+    }
+
+    if summary.toolCallCount > 0 {
+      let noun = summary.toolCallCount == 1 ? "tool call" : "tool calls"
+      parts.append("\(summary.toolCallCount) \(noun)")
+    }
+
+    let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
+    let failureNote =
+      summary.failedToolCallCount > 0 ? "(\(summary.failedToolCallCount) failed)" : nil
+    return (primary, failureNote)
+  }
+
+  static func summaryLabel(
+    for summary: Summary,
+    persistedDurationSeconds: Int? = nil,
+    isStreaming: Bool = false
+  ) -> String {
+    let parts = summaryParts(
+      for: summary,
+      persistedDurationSeconds: persistedDurationSeconds,
+      isStreaming: isStreaming
+    )
+    if let failureNote = parts.failureNote {
+      return "\(parts.primary) \(failureNote)"
+    }
+    return parts.primary
+  }
+}
+
+private struct MacAssistantActivityTimelineView: View {
+  let summary: MacAssistantActivityTimeline.Summary
+  let isStreaming: Bool
+  let textSize: CGFloat
+  let persistedDurationSeconds: Int?
+  let streamingSnapshot: MacStreamingAnswerSnapshot?
+  let displayName: (String) -> String
+  let onFinalReasoningExpandedChange: ((Bool) -> Void)?
+
+  @Environment(\.macAppTheme) private var theme
+  @State private var isExpanded = false
+  @State private var isHeaderHovered = false
+
+  private var reasoningTextSize: CGFloat {
+    max(11, textSize - 2)
+  }
+
+  private var narrationTextSize: CGFloat {
+    max(12, textSize - 1)
+  }
+
+  var body: some View {
+    if !summary.usesSummaryWrapper, let singleStep = summary.steps.first {
+      stepView(singleStep)
+    } else {
+      VStack(alignment: .leading, spacing: 0) {
+        Button {
+          isExpanded.toggle()
+        } label: {
+          summaryHeaderLabel
+        }
+        .buttonStyle(.plain)
+        .onHover { isHeaderHovered = $0 }
+        .accessibilityLabel(
+          MacAssistantActivityTimeline.summaryLabel(
+            for: summary,
+            persistedDurationSeconds: persistedDurationSeconds,
+            isStreaming: isStreaming
+          )
+        )
+        .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+
+        if isExpanded {
+          VStack(alignment: .leading, spacing: 6) {
+            ForEach(summary.steps) { step in
+              stepView(step)
+            }
+          }
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.leading, 12)
+          .padding(.vertical, 2)
+          .overlay(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+              .fill(summary.allToolCallsFailed ? Color.orange.opacity(0.45) : theme.separator)
+              .frame(width: 2)
+              .padding(.vertical, 2)
+              .accessibilityHidden(true)
+          }
+          .padding(.top, 6)
+        }
+      }
+      .animation(.easeOut(duration: 0.15), value: isExpanded)
+      .onChange(of: isExpanded) { _, expanded in
+        if !expanded {
+          onFinalReasoningExpandedChange?(false)
+        }
+      }
+    }
+  }
+
+  private var summaryHeaderLabel: some View {
+    let parts = MacAssistantActivityTimeline.summaryParts(
+      for: summary,
+      persistedDurationSeconds: persistedDurationSeconds,
+      isStreaming: isStreaming
+    )
+
+    return HStack(spacing: 6) {
+      Group {
+        if isStreaming {
+          ProgressView()
+            .controlSize(.mini)
+        } else if summary.allToolCallsFailed {
+          Image(systemName: "xmark")
+            .font(.system(size: 10.5, weight: .semibold))
+            .foregroundStyle(Color.orange)
+        } else if summary.toolCallCount > 0 {
+          Image(systemName: "checkmark")
+            .font(.system(size: 10.5, weight: .semibold))
+            .foregroundStyle(theme.success.opacity(0.85))
+        } else {
+          Image(systemName: "brain")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
+        }
+      }
+      .frame(width: 13, height: 13)
+
+      Text(parts.primary)
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
+        .lineLimit(1)
+
+      if let failureNote = parts.failureNote {
+        Text(failureNote)
+          .font(.caption.weight(.medium))
+          .foregroundStyle(Color.orange)
+          .lineLimit(1)
+      }
+
+      Image(systemName: "chevron.right")
+        .font(.system(size: 10, weight: .semibold))
+        .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
+        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+    }
+    .padding(.horizontal, 6)
+    .padding(.vertical, 4)
+    .background(
+      Color.primary.opacity(isHeaderHovered ? MacDesignTokens.Control.hoverOpacity : 0),
+      in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+    )
+    .contentShape(Rectangle())
+    .padding(.leading, -6)
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHeaderHovered)
+  }
+
+  @ViewBuilder
+  private func stepView(_ step: MacAssistantActivityTimeline.Step) -> some View {
+    switch step {
+    case .reasoning(_, let text, let isFinal):
+      MacReasoningDisclosure(
+        text: text,
+        isStreaming: isFinal && isStreaming,
+        textSize: reasoningTextSize,
+        persistedDurationSeconds: isFinal ? persistedDurationSeconds : nil,
+        streamingSnapshot: isFinal ? streamingSnapshot : nil,
+        onExpandedChange: isFinal ? onFinalReasoningExpandedChange : nil
+      )
+
+    case .narration(_, let text):
+      MacMarkdownMessageContent(
+        text: text,
+        textSize: narrationTextSize,
+        muted: true
+      )
+
+    case .toolCall(_, let call, let result, let roundNote):
+      MacToolResultCard(
+        call: call,
+        result: result,
+        displayName: displayName(call.name),
+        roundNote: roundNote
+      )
     }
   }
 }

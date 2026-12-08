@@ -1,5 +1,6 @@
 import AppFoundation
 import BYOKchatProviderCore
+import Foundation
 import SwiftUI
 import UIKit
 
@@ -232,43 +233,31 @@ extension ChatView {
         ForEach(visibleMessages) { stored in
           let displayed = chats.displayMessage(stored)
           let isLatest = stored.id == latestAssistantMessageID
-          VStack(alignment: .leading, spacing: 10) {
-            ChatMessageView(
-              message: displayed,
-              accountLabel: stored.accountID.flatMap { accountsByID[$0]?.label },
-              failureContext: failureContextLabel(for: stored, accountsByID: accountsByID),
-              canEdit: stored.role == .user
-                && !isGenerating
-                && canMutateConversation,
-              isLatestAssistant: isLatest,
-              canRegenerate: isLatest
-                && !isGenerating
-                && canMutateConversation,
-              conversationID: conversationID,
-              library: library,
-              onLibraryError: handleLibraryError,
-              loadThumbnail: chats.attachmentThumbnail,
-              onOpenAttachment: openAttachment,
-              edit: {
-                editText = stored.content
-                editTarget = stored
-              },
-              regenerate: regenerate,
-              copy: { UIPasteboard.general.string = displayed.content }
-            )
-
-            if stored.role == .assistant,
-              let rounds = displayed.toolRounds,
-              !rounds.isEmpty
-            {
-              ForEach(rounds) { round in
-                ChatToolRoundView(
-                  round: round,
-                  displayName: { mcp.toolDisplayName($0) }
-                )
-              }
-            }
-          }
+          ChatMessageView(
+            message: displayed,
+            accountLabel: stored.accountID.flatMap { accountsByID[$0]?.label },
+            failureContext: failureContextLabel(for: stored, accountsByID: accountsByID),
+            canEdit: stored.role == .user
+              && !isGenerating
+              && canMutateConversation,
+            isLatestAssistant: isLatest,
+            canRegenerate: isLatest
+              && !isGenerating
+              && canMutateConversation,
+            conversationID: conversationID,
+            library: library,
+            onLibraryError: handleLibraryError,
+            loadThumbnail: chats.attachmentThumbnail,
+            onOpenAttachment: openAttachment,
+            hasActiveToolCalls: isLatest && !activeTools.isEmpty,
+            toolDisplayName: { mcp.toolDisplayName($0) },
+            edit: {
+              editText = stored.content
+              editTarget = stored
+            },
+            regenerate: regenerate,
+            copy: { UIPasteboard.general.string = displayed.content }
+          )
           .contentShape(Rectangle())
           .onTapGesture {
             dismissKeyboard()
@@ -775,22 +764,8 @@ private struct MCPToolApprovalCard: View {
       }
 
       DisclosureGroup("Arguments") {
-        ScrollView([.vertical, .horizontal]) {
-          Text(request.arguments.prettyJSONString())
-            .font(.system(size: 11, design: .monospaced))
-            .foregroundStyle(theme.primaryForegroundColor)
-            .textSelection(.enabled)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(10)
-        }
-        .frame(maxHeight: 180)
-        .background(
-          theme.elevatedSurfaceColor,
-          in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-        )
-        .overlay(
-          RoundedRectangle(cornerRadius: 10, style: .continuous)
-            .stroke(theme.borderColor.opacity(0.7), lineWidth: 0.6)
+        MCPPayloadBlock(
+          text: request.arguments.prettyJSONString()
         )
         .padding(.top, 6)
       }
@@ -875,117 +850,835 @@ private struct MCPToolApprovalCard: View {
   }
 }
 
+nonisolated enum MCPToolCallPresentation {
+  static let inlinePreviewLineLimit = 14
+  static let inlinePreviewCharacterLimit = 1_400
+
+  private static let preferredSummaryKeys: [String] = [
+    "path",
+    "url",
+    "uri",
+    "endpoint",
+    "query",
+    "q",
+    "file",
+    "file_path",
+    "filePath",
+    "command",
+    "symbol",
+    "search",
+    "pattern",
+    "name",
+    "title",
+    "topic",
+    "id",
+    "sql",
+    "expression",
+    "prompt",
+    "message",
+    "text",
+  ]
+
+  struct PayloadPreview: Equatable, Sendable {
+    let displayedText: String
+    let isTruncated: Bool
+    let lineCount: Int
+    let toggleLabel: String
+  }
+
+  static func hasArguments(_ arguments: JSONValue) -> Bool {
+    switch arguments {
+    case .null:
+      return false
+    case .string(let value):
+      return !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    case .array(let values):
+      return !values.isEmpty
+    case .object(let values):
+      return !values.isEmpty
+    case .number, .bool:
+      return true
+    }
+  }
+
+  static func argumentSummary(for arguments: JSONValue, maxLength: Int = 44) -> String? {
+    switch arguments {
+    case .null:
+      return nil
+
+    case .string(let value):
+      return normalizedSnippet(value, maxLength: maxLength)
+
+    case .number, .bool:
+      return scalarSummary(arguments).flatMap { normalizedSnippet($0, maxLength: maxLength) }
+
+    case .array(let values):
+      guard !values.isEmpty else { return nil }
+      return "\(values.count) \(values.count == 1 ? "item" : "items")"
+
+    case .object(let map):
+      guard !map.isEmpty else { return nil }
+
+      for key in preferredSummaryKeys {
+        if case .string(let value)? = map[key],
+          let snippet = normalizedSnippet(value, maxLength: maxLength)
+        {
+          return snippet
+        }
+      }
+
+      if map.count == 1, let (key, value) = map.first {
+        switch value {
+        case .string(let text):
+          return normalizedSnippet(text, maxLength: maxLength)
+        case .number, .bool:
+          if let scalar = scalarSummary(value) {
+            return normalizedSnippet("\(key): \(scalar)", maxLength: maxLength)
+          }
+          return nil
+        case .array(let items):
+          return normalizedSnippet(
+            "\(key): \(items.count) \(items.count == 1 ? "item" : "items")",
+            maxLength: maxLength
+          )
+        case .object(let nested):
+          return normalizedSnippet(
+            "\(key): \(nested.count) \(nested.count == 1 ? "field" : "fields")",
+            maxLength: maxLength
+          )
+        case .null:
+          return nil
+        }
+      }
+
+      let sortedKeys = map.keys.sorted()
+      for key in sortedKeys {
+        if case .string(let value)? = map[key],
+          let snippet = normalizedSnippet(value, maxLength: maxLength)
+        {
+          return snippet
+        }
+      }
+
+      let scalarPairs = sortedKeys.compactMap { key -> String? in
+        guard let value = map[key], let scalar = scalarSummary(value) else { return nil }
+        return "\(key): \(scalar)"
+      }
+      if !scalarPairs.isEmpty {
+        return normalizedSnippet(scalarPairs.prefix(2).joined(separator: ", "), maxLength: maxLength)
+      }
+
+      return "\(map.count) args"
+    }
+  }
+
+  static func payloadPreview(for text: String, isExpanded: Bool) -> PayloadPreview {
+    let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
+    let exceedsLines = lines.count > inlinePreviewLineLimit
+    let exceedsChars = text.count > inlinePreviewCharacterLimit
+    let isLong = exceedsLines || exceedsChars
+
+    let displayedText: String
+    if isLong, !isExpanded {
+      let lineCapped = exceedsLines
+        ? lines.prefix(inlinePreviewLineLimit).joined(separator: "\n")
+        : text
+      let charCapped = lineCapped.count > inlinePreviewCharacterLimit
+        ? String(lineCapped.prefix(inlinePreviewCharacterLimit))
+        : lineCapped
+      displayedText = charCapped + "\n…"
+    } else {
+      displayedText = text
+    }
+
+    let toggleLabel: String
+    if isExpanded {
+      toggleLabel = "Show less"
+    } else if exceedsLines {
+      toggleLabel = "Show all \(lines.count) lines"
+    } else {
+      toggleLabel = "Show all"
+    }
+
+    return PayloadPreview(
+      displayedText: displayedText,
+      isTruncated: isLong,
+      lineCount: lines.count,
+      toggleLabel: toggleLabel
+    )
+  }
+
+  static func byteSizeLabel(for text: String) -> String {
+    ByteCountFormatter.string(fromByteCount: Int64(text.utf8.count), countStyle: .file)
+  }
+
+  private static func scalarSummary(_ value: JSONValue) -> String? {
+    switch value {
+    case .string(let text):
+      let collapsed = collapseWhitespace(text)
+      return collapsed.isEmpty ? nil : collapsed
+    case .number(let number):
+      if let exact = Int(exactly: number) {
+        return String(exact)
+      }
+      return number.isFinite ? String(number) : nil
+    case .bool(let flag):
+      return flag ? "true" : "false"
+    case .object, .array, .null:
+      return nil
+    }
+  }
+
+  private static func collapseWhitespace(_ raw: String) -> String {
+    raw
+      .components(separatedBy: .whitespacesAndNewlines)
+      .filter { !$0.isEmpty }
+      .joined(separator: " ")
+  }
+
+  private static func normalizedSnippet(_ raw: String, maxLength: Int) -> String? {
+    let collapsed = collapseWhitespace(raw)
+    guard !collapsed.isEmpty else { return nil }
+    guard maxLength > 0 else { return nil }
+    guard collapsed.count > maxLength else { return collapsed }
+    let limit = max(1, maxLength - 1)
+    let prefix = String(collapsed.prefix(limit)).trimmingCharacters(in: .whitespaces)
+    return "\(prefix)…"
+  }
+}
+
 private struct MCPToolRunningCard: View {
   let call: ChatToolCall
   let displayName: String
   let isWaitingForApproval: Bool
 
   @Environment(\.appFoundationTheme) private var theme
+  @State private var expanded = false
+  @State private var showingInspector = false
+
+  private var argumentSummary: String? {
+    MCPToolCallPresentation.argumentSummary(for: call.arguments)
+  }
+
+  private var hasArguments: Bool {
+    MCPToolCallPresentation.hasArguments(call.arguments)
+  }
 
   var body: some View {
-    HStack(spacing: 10) {
-      ProgressView().controlSize(.small)
-      VStack(alignment: .leading, spacing: 2) {
-        Text(isWaitingForApproval ? "Waiting for approval" : "Tool requested")
-          .font(.system(size: 12, weight: .semibold))
-        Text(displayName)
-          .font(.system(size: 12))
-          .foregroundStyle(theme.secondaryForegroundColor)
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 4) {
+        Button {
+          withAnimation(.snappy(duration: 0.2)) {
+            expanded.toggle()
+          }
+        } label: {
+          HStack(spacing: 6) {
+            ProgressView()
+              .controlSize(.mini)
+              .frame(width: 14, height: 14)
+
+            Text(displayName)
+              .font(.system(size: 13, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .lineLimit(1)
+              .layoutPriority(1)
+
+            if let argumentSummary {
+              Text(argumentSummary)
+                .font(.system(size: 12.5))
+                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.85))
+                .lineLimit(1)
+                .truncationMode(.middle)
+            }
+
+            Text(isWaitingForApproval ? "· Waiting for approval" : "· Running…")
+              .font(.system(size: 12.5, weight: .medium))
+              .foregroundStyle(isWaitingForApproval ? Color.orange : theme.secondaryForegroundColor)
+              .lineLimit(1)
+              .layoutPriority(1)
+
+            Image(systemName: "chevron.right")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .rotationEffect(.degrees(expanded ? 90 : 0))
+          }
+          .padding(.vertical, 6)
+          .frame(minHeight: 34)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(
+          "\(displayName), \(isWaitingForApproval ? "Waiting for approval" : "Running")"
+        )
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+
+        if expanded, hasArguments {
+          Button {
+            showingInspector = true
+          } label: {
+            Image(systemName: "arrow.up.left.and.arrow.down.right")
+              .font(.system(size: 11.5, weight: .semibold))
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .frame(width: 32, height: 32)
+              .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel("Inspect full payload")
+        }
       }
-      Spacer()
+
+      if expanded {
+        VStack(alignment: .leading, spacing: 8) {
+          if hasArguments {
+            MCPPayloadBlock(
+              title: "ARGUMENTS",
+              text: call.arguments.prettyJSONString(),
+              onInspect: { showingInspector = true }
+            )
+          } else {
+            Text("No arguments")
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.leading, 12)
+        .padding(.vertical, 2)
+        .overlay(alignment: .leading) {
+          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+            .fill(isWaitingForApproval ? Color.orange.opacity(0.45) : theme.borderColor)
+            .frame(width: 2)
+            .padding(.vertical, 2)
+            .accessibilityHidden(true)
+        }
+        .padding(.top, 4)
+      }
     }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 10)
-    .background(
-      theme.surfaceColor,
-      in: RoundedRectangle(cornerRadius: 14, style: .continuous)
-    )
-    .overlay(
-      RoundedRectangle(cornerRadius: 14, style: .continuous)
-        .stroke(theme.borderColor, lineWidth: 0.75)
-    )
+    .sheet(isPresented: $showingInspector) {
+      MCPToolCallInspectorSheet(
+        call: call,
+        result: nil,
+        displayName: displayName,
+        state: isWaitingForApproval ? .waitingForApproval : .running,
+        roundNote: ""
+      )
+    }
   }
 }
 
-private struct ChatToolRoundView: View {
-  let round: ChatToolRound
-  let displayName: (String) -> String
+struct MCPToolResultRow: View {
+  let call: ChatToolCall
+  let result: ChatToolResult?
+  let displayName: String
+  var roundNote: String = ""
 
   @Environment(\.appFoundationTheme) private var theme
+  @State private var expanded = false
+  @State private var showingInspector = false
+
+  private var failed: Bool { result?.isError == true || result == nil }
+
+  private var argumentSummary: String? {
+    MCPToolCallPresentation.argumentSummary(for: call.arguments)
+  }
+
+  private var hasArguments: Bool {
+    MCPToolCallPresentation.hasArguments(call.arguments)
+  }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      ForEach(round.calls) { call in
-        let result = round.results.first { $0.callID == call.id }
-        toolCard(call, result: result)
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 4) {
+        Button {
+          withAnimation(.snappy(duration: 0.2)) {
+            expanded.toggle()
+          }
+        } label: {
+          HStack(spacing: 6) {
+            Image(systemName: failed ? "xmark" : "checkmark")
+              .font(.system(size: 11, weight: .semibold))
+              .foregroundStyle(failed ? Color.orange : Color.green.opacity(0.85))
+              .frame(width: 14, height: 14)
+
+            Text(displayName)
+              .font(.system(size: 13, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .lineLimit(1)
+              .layoutPriority(1)
+
+            if let argumentSummary {
+              Text(argumentSummary)
+                .font(.system(size: 12.5))
+                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.85))
+                .lineLimit(1)
+                .truncationMode(.middle)
+            }
+
+            if failed {
+              Text("· Failed")
+                .font(.system(size: 12.5, weight: .medium))
+                .foregroundStyle(Color.orange)
+                .lineLimit(1)
+                .layoutPriority(1)
+            }
+
+            Image(systemName: "chevron.right")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .rotationEffect(.degrees(expanded ? 90 : 0))
+          }
+          .padding(.vertical, 5)
+          .frame(minHeight: 32)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(failed ? "\(displayName), Failed" : "\(displayName), Done")
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+
+        if expanded {
+          Button {
+            showingInspector = true
+          } label: {
+            Image(systemName: "arrow.up.left.and.arrow.down.right")
+              .font(.system(size: 11.5, weight: .semibold))
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .frame(width: 32, height: 32)
+              .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel("Inspect full payload")
+        }
       }
+
+      if expanded {
+        VStack(alignment: .leading, spacing: 8) {
+          if hasArguments {
+            MCPPayloadBlock(
+              title: "ARGUMENTS",
+              text: call.arguments.prettyJSONString(),
+              onInspect: { showingInspector = true }
+            )
+          } else {
+            Text("No arguments")
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+          }
+
+          if let result {
+            MCPPayloadBlock(
+              title: result.isError ? "ERROR" : "RESULT",
+              dotColor: result.isError ? Color.orange : Color.green.opacity(0.85),
+              isError: result.isError,
+              text: result.content.prettyJSONString(),
+              onInspect: { showingInspector = true }
+            )
+          } else {
+            Text("No tool result was persisted. The tool round was interrupted or failed before completion.")
+              .font(.caption)
+              .foregroundStyle(Color.orange)
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.leading, 12)
+        .padding(.vertical, 2)
+        .overlay(alignment: .leading) {
+          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+            .fill(failed ? Color.orange.opacity(0.45) : theme.borderColor)
+            .frame(width: 2)
+            .padding(.vertical, 2)
+            .accessibilityHidden(true)
+        }
+        .padding(.top, 4)
+      }
+    }
+    .sheet(isPresented: $showingInspector) {
+      MCPToolCallInspectorSheet(
+        call: call,
+        result: result,
+        displayName: displayName,
+        state: failed ? .failed : .completed,
+        roundNote: roundNote
+      )
+    }
+  }
+}
+
+struct MCPPayloadBlock: View {
+  let title: String?
+  let dotColor: Color?
+  let isError: Bool
+  let text: String
+  let allowsCollapse: Bool
+  let onInspect: (() -> Void)?
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+  @State private var isExpanded = false
+
+  init(
+    title: String? = nil,
+    dotColor: Color? = nil,
+    isError: Bool = false,
+    text: String,
+    allowsCollapse: Bool = true,
+    onInspect: (() -> Void)? = nil
+  ) {
+    self.title = title
+    self.dotColor = dotColor
+    self.isError = isError
+    self.text = text
+    self.allowsCollapse = allowsCollapse
+    self.onInspect = onInspect
+  }
+
+  private var resolvedDotColor: Color {
+    dotColor ?? (isError ? Color.orange : theme.accentColor)
+  }
+
+  var body: some View {
+    let preview = allowsCollapse
+      ? MCPToolCallPresentation.payloadPreview(for: text, isExpanded: isExpanded)
+      : MCPToolCallPresentation.PayloadPreview(
+        displayedText: text,
+        isTruncated: false,
+        lineCount: text.split(separator: "\n", omittingEmptySubsequences: false).count,
+        toggleLabel: ""
+      )
+    let highlighted = MCPJSONSyntaxHighlighter.highlight(
+      preview.displayedText,
+      isDark: colorScheme == .dark,
+      accentColor: theme.accentColor,
+      textColor: theme.primaryForegroundColor,
+      mutedColor: theme.secondaryForegroundColor
+    )
+
+    VStack(spacing: 0) {
+      if let title {
+        HStack(spacing: 6) {
+          Circle()
+            .fill(resolvedDotColor)
+            .frame(width: 6, height: 6)
+
+          Text(title)
+            .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
+            .foregroundStyle(isError ? Color.orange : theme.secondaryForegroundColor)
+
+          Text(metadataLabel(lineCount: preview.lineCount))
+            .font(.system(size: 10.5))
+            .monospacedDigit()
+            .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
+            .lineLimit(1)
+
+          Spacer(minLength: 6)
+
+          CopyButton(text: text, accessibilityTitle: "Copy payload", size: .compact)
+        }
+        .padding(.leading, 11)
+        .padding(.trailing, 2)
+        .frame(minHeight: 36)
+        .background(theme.elevatedSurfaceColor)
+
+        Rectangle()
+          .fill(theme.borderColor)
+          .frame(height: 0.5)
+      }
+
+      ZStack(alignment: .topTrailing) {
+        ScrollView(.horizontal) {
+          Text(highlighted)
+            .font(.system(size: 12, design: .monospaced))
+            .lineSpacing(2)
+            .fixedSize(horizontal: true, vertical: true)
+            .textSelection(.enabled)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .padding(.trailing, title == nil ? 36 : 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .scrollIndicators(.visible)
+
+        if title == nil {
+          CopyButton(text: text, accessibilityTitle: "Copy payload", size: .compact)
+            .padding(2)
+        }
+      }
+
+      if allowsCollapse, preview.isTruncated {
+        Rectangle()
+          .fill(theme.borderColor)
+          .frame(height: 0.5)
+
+        HStack(spacing: 0) {
+          Button {
+            withAnimation(.snappy(duration: 0.2)) {
+              isExpanded.toggle()
+            }
+          } label: {
+            Label(
+              preview.toggleLabel,
+              systemImage: isExpanded ? "chevron.up" : "chevron.down"
+            )
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .frame(maxWidth: .infinity)
+            .frame(height: 36)
+            .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+
+          if let onInspect {
+            Rectangle()
+              .fill(theme.borderColor)
+              .frame(width: 0.5, height: 36)
+
+            Button {
+              onInspect()
+            } label: {
+              Label("Inspect", systemImage: "arrow.up.left.and.arrow.down.right")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(theme.secondaryForegroundColor)
+                .padding(.horizontal, 12)
+                .frame(height: 36)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+          }
+        }
+      }
+    }
+    .background(theme.surfaceColor)
+    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    .overlay(
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(isError ? Color.orange.opacity(0.38) : theme.borderColor, lineWidth: 0.75)
+    )
+  }
+
+  private func metadataLabel(lineCount: Int) -> String {
+    let size = MCPToolCallPresentation.byteSizeLabel(for: text)
+    if lineCount > 1 {
+      return "· \(size) · \(lineCount) lines"
+    }
+    return "· \(size)"
+  }
+}
+
+private struct MCPToolCallInspectorSheet: View {
+  enum StateKind {
+    case running
+    case waitingForApproval
+    case completed
+    case failed
+  }
+
+  let call: ChatToolCall
+  let result: ChatToolResult?
+  let displayName: String
+  let state: StateKind
+  let roundNote: String
+
+  @Environment(\.dismiss) private var dismiss
+  @Environment(\.appFoundationTheme) private var theme
+
+  private var trimmedRoundNote: String {
+    roundNote.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private var hasArguments: Bool {
+    MCPToolCallPresentation.hasArguments(call.arguments)
+  }
+
+  private var statusPresentation: (label: String, symbol: String, tint: Color) {
+    switch state {
+    case .running:
+      return ("Running", "clock", theme.secondaryForegroundColor)
+    case .waitingForApproval:
+      return ("Waiting for approval", "hand.raised", Color.orange)
+    case .completed:
+      return ("Done", "checkmark", Color.green)
+    case .failed:
+      return ("Failed", "xmark", Color.orange)
     }
   }
 
-  private func toolCard(_ call: ChatToolCall, result: ChatToolResult?) -> some View {
-    let failed = result?.isError == true || result == nil
-    return DisclosureGroup {
-      VStack(alignment: .leading, spacing: 10) {
-        VStack(alignment: .leading, spacing: 4) {
-          Text("Arguments")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(theme.secondaryForegroundColor)
-          ScrollView([.vertical, .horizontal]) {
-            Text(call.arguments.prettyJSONString())
-              .font(.system(size: 11, design: .monospaced))
-              .foregroundStyle(theme.primaryForegroundColor)
-              .textSelection(.enabled)
-              .frame(maxWidth: .infinity, alignment: .leading)
+  private var metadataSubtitle: String {
+    var parts: [String] = []
+    if call.name != displayName {
+      parts.append(call.name)
+    }
+    if !call.id.isEmpty {
+      parts.append(call.id)
+    }
+    return parts.joined(separator: " · ")
+  }
+
+  var body: some View {
+    let status = statusPresentation
+    NavigationStack {
+      ScrollView {
+        VStack(alignment: .leading, spacing: 14) {
+          VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+              Image(systemName: status.symbol)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(status.tint)
+
+              Text(displayName)
+                .font(.headline)
+                .foregroundStyle(theme.primaryForegroundColor)
+
+              Text(status.label)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(status.tint)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 3)
+                .background(status.tint.opacity(0.14), in: Capsule())
+            }
+
+            if !metadataSubtitle.isEmpty {
+              Text(metadataSubtitle)
+                .font(.caption.monospaced())
+                .foregroundStyle(theme.secondaryForegroundColor)
+                .textSelection(.enabled)
+            }
           }
-          .frame(maxHeight: 220)
-        }
-        if let result {
-          VStack(alignment: .leading, spacing: 4) {
-            Text(result.isError ? "Error" : "Result")
-              .font(.caption.weight(.semibold))
-              .foregroundStyle(result.isError ? Color.red : theme.secondaryForegroundColor)
-            ScrollView([.vertical, .horizontal]) {
-              Text(result.content.prettyJSONString())
-                .font(.system(size: 11, design: .monospaced))
+
+          if !trimmedRoundNote.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+              Text("Model Note")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(theme.secondaryForegroundColor)
+              Text(trimmedRoundNote)
+                .font(.callout)
                 .foregroundStyle(theme.primaryForegroundColor)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(
+                  theme.surfaceColor,
+                  in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                )
+                .overlay(
+                  RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(theme.borderColor, lineWidth: 0.75)
+                )
             }
-            .frame(maxHeight: 220)
           }
-        } else {
-          Text("No result returned.")
-            .font(.caption)
-            .foregroundStyle(theme.secondaryForegroundColor)
+
+          if hasArguments {
+            MCPPayloadBlock(
+              title: "ARGUMENTS",
+              text: call.arguments.prettyJSONString(),
+              allowsCollapse: false
+            )
+          } else {
+            Text("No arguments were sent for this tool call.")
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+          }
+
+          switch state {
+          case .running, .waitingForApproval:
+            EmptyView()
+          case .completed, .failed:
+            if let result {
+              MCPPayloadBlock(
+                title: result.isError ? "ERROR" : "RESULT",
+                dotColor: result.isError ? Color.orange : Color.green.opacity(0.85),
+                isError: result.isError,
+                text: result.content.prettyJSONString(),
+                allowsCollapse: false
+              )
+            } else {
+              Text("No tool result was persisted. The tool round was interrupted or failed before completion.")
+                .font(.caption)
+                .foregroundStyle(Color.orange)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(
+                  Color.orange.opacity(0.08),
+                  in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                )
+                .overlay(
+                  RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(Color.orange.opacity(0.32), lineWidth: 0.75)
+                )
+            }
+          }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+      }
+      .background(theme.backgroundColor.ignoresSafeArea())
+      .navigationTitle("Tool Details")
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbar {
+        ToolbarItem(placement: .cancellationAction) {
+          Button("Close") { dismiss() }
         }
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(.top, 6)
-    } label: {
-      HStack(spacing: 8) {
-        Image(systemName: failed ? "xmark.circle.fill" : "checkmark.circle.fill")
-          .foregroundStyle(failed ? Color.red : theme.secondaryForegroundColor)
-        Text(displayName(call.name))
-          .font(.system(size: 12, weight: .semibold))
-          .foregroundStyle(theme.primaryForegroundColor)
-          .lineLimit(2)
-        Spacer()
-        Text(failed ? "Failed" : "Done")
-          .font(.system(size: 11, weight: failed ? .semibold : .regular))
-          .foregroundStyle(failed ? Color.red : theme.secondaryForegroundColor)
+    }
+    .presentationDetents([.medium, .large])
+    .presentationDragIndicator(.visible)
+  }
+}
+
+enum MCPJSONSyntaxHighlighter {
+  private static let tokenRegex = try? NSRegularExpression(
+    pattern: #"("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?"#
+  )
+
+  static func highlight(
+    _ source: String,
+    isDark: Bool,
+    accentColor: Color,
+    textColor: Color,
+    mutedColor: Color
+  ) -> AttributedString {
+    var attributed = AttributedString(source)
+    attributed.foregroundColor = textColor
+
+    guard let regex = tokenRegex, !source.isEmpty else { return attributed }
+
+    let trimmed = source.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard trimmed.hasPrefix("{") || trimmed.hasPrefix("[") else { return attributed }
+
+    let fullRange = NSRange(source.startIndex..<source.endIndex, in: source)
+    let stringColor = isDark ? Color(red: 0.56, green: 0.84, blue: 0.55) : Color(red: 0.12, green: 0.50, blue: 0.22)
+    let numberColor = isDark ? Color(red: 0.96, green: 0.72, blue: 0.44) : Color(red: 0.74, green: 0.36, blue: 0.05)
+    let keywordColor = isDark ? Color(red: 0.82, green: 0.62, blue: 0.98) : Color(red: 0.55, green: 0.20, blue: 0.76)
+
+    for match in regex.matches(in: source, range: fullRange) {
+      guard let swiftRange = Range(match.range, in: source),
+        let attrLower = AttributedString.Index(swiftRange.lowerBound, within: attributed),
+        let attrUpper = AttributedString.Index(swiftRange.upperBound, within: attributed)
+      else { continue }
+
+      if match.range(at: 1).location != NSNotFound {
+        if match.range(at: 2).location != NSNotFound {
+          if let keyRange = Range(match.range(at: 1), in: source),
+            let keyLower = AttributedString.Index(keyRange.lowerBound, within: attributed),
+            let keyUpper = AttributedString.Index(keyRange.upperBound, within: attributed)
+          {
+            attributed[keyLower..<keyUpper].foregroundColor = accentColor
+          }
+          if let colonRange = Range(match.range(at: 2), in: source),
+            let colonLower = AttributedString.Index(colonRange.lowerBound, within: attributed),
+            let colonUpper = AttributedString.Index(colonRange.upperBound, within: attributed)
+          {
+            attributed[colonLower..<colonUpper].foregroundColor = mutedColor
+          }
+        } else {
+          attributed[attrLower..<attrUpper].foregroundColor = stringColor
+        }
+      } else if match.range(at: 3).location != NSNotFound {
+        attributed[attrLower..<attrUpper].foregroundColor = keywordColor
+      } else {
+        attributed[attrLower..<attrUpper].foregroundColor = numberColor
       }
     }
-    .tint(theme.secondaryForegroundColor)
-    .padding(.horizontal, 11)
-    .padding(.vertical, 9)
-    .background(
-      theme.surfaceColor,
-      in: RoundedRectangle(cornerRadius: 14, style: .continuous)
-    )
-    .overlay(
-      RoundedRectangle(cornerRadius: 14, style: .continuous)
-        .stroke(failed ? Color.red.opacity(0.35) : theme.borderColor, lineWidth: 0.75)
-    )
+
+    return attributed
   }
 }
 
@@ -1342,23 +2035,69 @@ private struct MCPElicitationCard: View {
   }
 }
 
-private extension JSONValue {
-  func prettyJSONString() -> String {
+extension JSONValue {
+  nonisolated func prettyJSONString() -> String {
     if case .string(let value) = self { return value }
-    let encoder = JSONEncoder()
-    encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-    guard let encoded = try? encoder.encode(self),
-      let object = try? JSONSerialization.jsonObject(with: encoded),
-      JSONSerialization.isValidJSONObject(object),
-      let pretty = try? JSONSerialization.data(
-        withJSONObject: object,
-        options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-      ),
-      let value = String(data: pretty, encoding: .utf8)
-    else {
-      return String(describing: self)
+    return formatPrettyJSON(indentLevel: 0)
+  }
+
+  private nonisolated func formatPrettyJSON(indentLevel: Int) -> String {
+    switch self {
+    case .null:
+      return "null"
+    case .bool(let value):
+      return value ? "true" : "false"
+    case .number(let value):
+      if let exact = Int64(exactly: value) {
+        return String(exact)
+      }
+      return value.isFinite ? String(value) : "null"
+    case .string(let value):
+      return Self.escapeJSONString(value)
+    case .array(let items):
+      guard !items.isEmpty else { return "[]" }
+      let childIndent = String(repeating: "  ", count: indentLevel + 1)
+      let closingIndent = String(repeating: "  ", count: indentLevel)
+      let formattedItems = items.map {
+        "\(childIndent)\($0.formatPrettyJSON(indentLevel: indentLevel + 1))"
+      }
+      return "[\n\(formattedItems.joined(separator: ",\n"))\n\(closingIndent)]"
+    case .object(let map):
+      guard !map.isEmpty else { return "{}" }
+      let childIndent = String(repeating: "  ", count: indentLevel + 1)
+      let closingIndent = String(repeating: "  ", count: indentLevel)
+      let formattedEntries = map.keys.sorted().compactMap { key -> String? in
+        guard let value = map[key] else { return nil }
+        let escapedKey = Self.escapeJSONString(key)
+        let formattedValue = value.formatPrettyJSON(indentLevel: indentLevel + 1)
+        return "\(childIndent)\(escapedKey): \(formattedValue)"
+      }
+      return "{\n\(formattedEntries.joined(separator: ",\n"))\n\(closingIndent)}"
     }
-    return value
+  }
+
+  private nonisolated static func escapeJSONString(_ value: String) -> String {
+    var escaped = "\""
+    escaped.reserveCapacity(value.count + 2)
+    for scalar in value.unicodeScalars {
+      switch scalar.value {
+      case 0x22: escaped.append("\\\"")
+      case 0x5C: escaped.append("\\\\")
+      case 0x08: escaped.append("\\b")
+      case 0x0C: escaped.append("\\f")
+      case 0x0A: escaped.append("\\n")
+      case 0x0D: escaped.append("\\r")
+      case 0x09: escaped.append("\\t")
+      case 0x00..<0x20:
+        let hex = String(scalar.value, radix: 16, uppercase: true)
+        let padded = String(repeating: "0", count: max(0, 4 - hex.count)) + hex
+        escaped.append("\\u\(padded)")
+      default:
+        escaped.unicodeScalars.append(scalar)
+      }
+    }
+    escaped.append("\"")
+    return escaped
   }
 }
 

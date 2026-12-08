@@ -361,7 +361,7 @@ public actor MCPRemoteRuntime {
           return .failure(.protocolError(code: error.code, message: error.message))
         }
       }
-      if [400, 404, 405, 422, 501].contains(reply.statusCode) {
+      if [400, 404, 405, 406, 422, 500, 501].contains(reply.statusCode) {
         return .failure(.transport("Legacy MCP probe required."))
       }
       return .failure(httpError(status: reply.statusCode, payload: reply.payload))
@@ -379,9 +379,10 @@ public actor MCPRemoteRuntime {
     case .protocolError(let code, _):
       // Pre-2026 MCP SDK servers often reply to server/discover before
       // initialize with Method Not Found (-32601), Invalid Request (-32600),
-      // Invalid Params (-32602), or Server Not Initialized (-32000 / -32002).
-      return code == -32_601 || code == -32_600 || code == -32_602 || code == -32_000
-        || code == -32_002
+      // Invalid Params (-32602), Internal Error (-32603), or Server Not
+      // Initialized (-32000 / -32002).
+      return code == -32_601 || code == -32_600 || code == -32_602 || code == -32_603
+        || code == -32_000 || code == -32_002
     default:
       return false
     }

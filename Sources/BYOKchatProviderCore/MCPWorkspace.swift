@@ -542,13 +542,15 @@ public actor MCPWorkspaceStore {
   public static func validateServer(_ server: MCPRemoteServer) throws {
     let name = server.name.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !name.isEmpty else { throw MCPError.invalidServer("MCP server name is required.") }
-    guard server.endpoint.scheme?.lowercased() == "https",
-      server.endpoint.host?.isEmpty == false,
+    guard let scheme = server.endpoint.scheme?.lowercased(),
+      let host = server.endpoint.host,
+      !host.isEmpty,
       server.endpoint.user == nil,
-      server.endpoint.password == nil
+      server.endpoint.password == nil,
+      scheme == "https" || (scheme == "http" && ProviderHTTP.isLoopbackHost(host))
     else {
       throw MCPError.invalidServer(
-        "Remote MCP endpoints must use HTTPS and cannot include embedded credentials."
+        "Remote MCP endpoints must use HTTPS (http:// is allowed only for localhost/loopback) and cannot include embedded credentials."
       )
     }
     guard server.endpoint.fragment == nil else {

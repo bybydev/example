@@ -504,6 +504,8 @@ struct ChatMessageView: View {
   /// loading/unavailable pipeline; only in-memory bytes render).
   var loadThumbnail: ((String, CGFloat) async -> Data?)? = nil
   var onOpenAttachment: ((ChatAttachment) -> Void)? = nil
+  var hasActiveToolCalls: Bool = false
+  var toolDisplayName: (String) -> String = { $0 }
   let edit: () -> Void
   let regenerate: () -> Void
   let copy: () -> Void
@@ -511,7 +513,6 @@ struct ChatMessageView: View {
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
   @Environment(BYOKToastCenter.self) private var toastCenter
-  @State private var showReasoningSheet = false
   @State private var showMessageInfo = false
   @State private var showSourcesSheet = false
   @State private var showImageSaveSheet = false
@@ -684,9 +685,6 @@ struct ChatMessageView: View {
     .sheet(isPresented: $showMessageInfo) {
       MessageInfoView(message: message, accountLabel: accountLabel)
     }
-    .sheet(isPresented: $showReasoningSheet) {
-      ReasoningSheet(reasoning: message.reasoning)
-    }
     .sheet(isPresented: $showSourcesSheet) {
       AnswerSourcesSheet(sources: cachedSources)
     }
@@ -749,9 +747,13 @@ struct ChatMessageView: View {
             showSourcesSheet = true
           }
         }
-        if !message.reasoning.isEmpty {
+        let combinedReasoning = ChatAssistantActivityTimeline.combinedReasoning(
+          rounds: message.toolRounds ?? [],
+          finalReasoning: message.reasoning
+        )
+        if !combinedReasoning.isEmpty {
           Button("Copy Reasoning", systemImage: "doc.on.doc") {
-            UIPasteboard.general.string = message.reasoning
+            UIPasteboard.general.string = combinedReasoning
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             toastCenter.success("Reasoning copied")
           }
@@ -821,8 +823,23 @@ struct ChatMessageView: View {
 
   @ViewBuilder
   private var messageBody: some View {
-    if shouldShowReasoningDisclosure {
-      reasoningDisclosure
+    let activitySummary = ChatAssistantActivityTimeline.build(
+      rounds: message.toolRounds ?? [],
+      finalReasoning: message.reasoning
+    )
+    let isActivityStreaming = isMessageStreaming && message.content.isEmpty
+    let summaryShowsLiveActivity =
+      isActivityStreaming
+      && (activitySummary.usesSummaryWrapper
+        || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
+
+    if !activitySummary.isEmpty {
+      ChatAssistantActivityTimelineView(
+        summary: activitySummary,
+        isStreaming: isActivityStreaming,
+        persistedDurationSeconds: message.metadata["reasoningDurationSeconds"].flatMap(Int.init),
+        displayName: toolDisplayName
+      )
     }
 
     if let attachments = message.attachments, !attachments.isEmpty {
@@ -837,59 +854,32 @@ struct ChatMessageView: View {
 
     if !message.content.isEmpty {
       MarkdownMessageContent(text: message.content, isStreaming: isMessageStreaming)
+    } else if isActivityStreaming
+      && (message.attachments?.isEmpty ?? true)
+      && !summaryShowsLiveActivity
+      && !hasActiveToolCalls
+    {
+      HStack(spacing: 8) {
+        ProgressView()
+          .controlSize(.mini)
+        Text("Thinking…")
+          .font(.system(size: 13, weight: .semibold))
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .phaseAnimator([false, true]) { content, phase in
+            content.opacity(phase ? 0.45 : 1)
+          } animation: { _ in
+            .easeInOut(duration: 0.8)
+          }
+      }
+      .padding(.vertical, 4)
     } else if message.status == .complete,
-      message.reasoning.isEmpty,
-      message.attachments?.isEmpty ?? true,
-      message.toolRounds?.isEmpty ?? true
+      activitySummary.isEmpty,
+      message.attachments?.isEmpty ?? true
     {
       Text("No response")
         .font(.callout)
         .foregroundStyle(theme.secondaryForegroundColor)
     }
-  }
-
-  private var shouldShowReasoningDisclosure: Bool {
-    !message.reasoning.isEmpty || isReasoningActive
-  }
-
-  private var isReasoningActive: Bool {
-    isMessageStreaming && message.content.isEmpty
-  }
-
-  private var reasoningDisclosure: some View {
-    Button {
-      guard !message.reasoning.isEmpty else { return }
-      showReasoningSheet = true
-    } label: {
-      HStack(spacing: 8) {
-        if isReasoningActive {
-          Text("Thinking…")
-            .phaseAnimator([false, true]) { content, phase in
-              content.opacity(phase ? 0.45 : 1)
-            } animation: { _ in
-              .easeInOut(duration: 0.8)
-            }
-        } else {
-          Text("Reasoning")
-        }
-
-        Spacer(minLength: 8)
-
-        if !message.reasoning.isEmpty {
-          Image(systemName: "chevron.right")
-            .font(.system(size: 11, weight: .semibold))
-        }
-      }
-      .font(.system(size: 13, weight: .semibold))
-      .foregroundStyle(theme.secondaryForegroundColor)
-      .padding(.vertical, 6)
-      .frame(minHeight: 36)
-      .contentShape(Rectangle())
-    }
-    .buttonStyle(.plain)
-    .disabled(message.reasoning.isEmpty)
-    .accessibilityLabel(isReasoningActive ? "Thinking" : "Reasoning")
-    .accessibilityHint(message.reasoning.isEmpty ? "" : "Opens reasoning in a sheet")
   }
 
   private func actionButton(
@@ -1213,5 +1203,450 @@ private struct UserMessageTextView: View {
       attributed[range].swiftUI.underlineStyle = .single
     }
     return attributed
+  }
+}
+
+nonisolated enum ChatReasoningDurationFormatter {
+  static func format(seconds: Int) -> String {
+    let clamped = max(1, seconds)
+    if clamped < 60 {
+      return "\(clamped)s"
+    }
+    let minutes = clamped / 60
+    let remainder = clamped % 60
+    return remainder == 0 ? "\(minutes)m" : "\(minutes)m \(remainder)s"
+  }
+}
+
+nonisolated enum ChatAssistantActivityTimeline {
+  enum Step: Equatable, Sendable, Identifiable {
+    case reasoning(id: String, text: String, isFinal: Bool)
+    case narration(id: String, text: String)
+    case toolCall(id: String, call: ChatToolCall, result: ChatToolResult?, roundNote: String)
+
+    var id: String {
+      switch self {
+      case .reasoning(let id, _, _),
+        .narration(let id, _),
+        .toolCall(let id, _, _, _):
+        return id
+      }
+    }
+  }
+
+  struct Summary: Equatable, Sendable {
+    let steps: [Step]
+    let reasoningCount: Int
+    let toolCallCount: Int
+    let failedToolCallCount: Int
+    let narrationCount: Int
+    let hasFinalReasoning: Bool
+
+    var isEmpty: Bool { steps.isEmpty }
+
+    var usesSummaryWrapper: Bool {
+      steps.count > 1
+    }
+
+    var hasFailures: Bool {
+      failedToolCallCount > 0
+    }
+
+    var allToolCallsFailed: Bool {
+      toolCallCount > 0 && failedToolCallCount == toolCallCount
+    }
+  }
+
+  static func build(
+    rounds: [ChatToolRound],
+    finalReasoning: String
+  ) -> Summary {
+    var steps: [Step] = []
+    var reasoningCount = 0
+    var toolCallCount = 0
+    var failedToolCallCount = 0
+    var narrationCount = 0
+
+    for round in rounds {
+      if !round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        steps.append(
+          .reasoning(
+            id: "round-\(round.id)-reasoning",
+            text: round.assistantReasoning,
+            isFinal: false
+          )
+        )
+        reasoningCount += 1
+      }
+
+      let trimmedText = round.assistantText.trimmingCharacters(in: .whitespacesAndNewlines)
+      if !trimmedText.isEmpty {
+        steps.append(
+          .narration(
+            id: "round-\(round.id)-narration",
+            text: trimmedText
+          )
+        )
+        narrationCount += 1
+      }
+
+      for (callIndex, call) in round.calls.enumerated() {
+        let result = round.results.first { $0.callID == call.id }
+        if result == nil || result?.isError == true {
+          failedToolCallCount += 1
+        }
+        steps.append(
+          .toolCall(
+            id: "round-\(round.id)-call-\(call.id)-\(callIndex)",
+            call: call,
+            result: result,
+            roundNote: round.assistantText
+          )
+        )
+        toolCallCount += 1
+      }
+    }
+
+    let hasFinalReasoning = !finalReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if hasFinalReasoning {
+      steps.append(
+        .reasoning(
+          id: "final-reasoning",
+          text: finalReasoning,
+          isFinal: true
+        )
+      )
+      reasoningCount += 1
+    }
+
+    return Summary(
+      steps: steps,
+      reasoningCount: reasoningCount,
+      toolCallCount: toolCallCount,
+      failedToolCallCount: failedToolCallCount,
+      narrationCount: narrationCount,
+      hasFinalReasoning: hasFinalReasoning
+    )
+  }
+
+  static func combinedReasoning(
+    rounds: [ChatToolRound],
+    finalReasoning: String
+  ) -> String {
+    var blocks: [String] = []
+    for round in rounds {
+      let trimmed = round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines)
+      if !trimmed.isEmpty {
+        blocks.append(trimmed)
+      }
+    }
+    let trimmedFinal = finalReasoning.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !trimmedFinal.isEmpty {
+      blocks.append(trimmedFinal)
+    }
+    return blocks.joined(separator: "\n\n---\n\n")
+  }
+
+  static func summaryParts(
+    for summary: Summary,
+    persistedDurationSeconds: Int? = nil,
+    isStreaming: Bool = false
+  ) -> (primary: String, failureNote: String?) {
+    var parts: [String] = []
+
+    if summary.reasoningCount > 0 {
+      if isStreaming {
+        parts.append("Thinking…")
+      } else if let persistedDurationSeconds, persistedDurationSeconds > 0 {
+        parts.append(
+          "Thought for \(ChatReasoningDurationFormatter.format(seconds: persistedDurationSeconds))"
+        )
+      } else {
+        parts.append("Thought")
+      }
+    } else if isStreaming {
+      parts.append("Working…")
+    }
+
+    if summary.toolCallCount > 0 {
+      let noun = summary.toolCallCount == 1 ? "tool call" : "tool calls"
+      parts.append("\(summary.toolCallCount) \(noun)")
+    }
+
+    let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
+    let failureNote =
+      summary.failedToolCallCount > 0 ? "(\(summary.failedToolCallCount) failed)" : nil
+    return (primary, failureNote)
+  }
+
+  static func summaryLabel(
+    for summary: Summary,
+    persistedDurationSeconds: Int? = nil,
+    isStreaming: Bool = false
+  ) -> String {
+    let parts = summaryParts(
+      for: summary,
+      persistedDurationSeconds: persistedDurationSeconds,
+      isStreaming: isStreaming
+    )
+    if let failureNote = parts.failureNote {
+      return "\(parts.primary) \(failureNote)"
+    }
+    return parts.primary
+  }
+}
+
+private struct ChatAssistantActivityTimelineView: View {
+  let summary: ChatAssistantActivityTimeline.Summary
+  let isStreaming: Bool
+  let persistedDurationSeconds: Int?
+  let displayName: (String) -> String
+
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var isExpanded = false
+
+  var body: some View {
+    if !summary.usesSummaryWrapper, let singleStep = summary.steps.first {
+      stepView(singleStep)
+    } else {
+      VStack(alignment: .leading, spacing: 0) {
+        Button {
+          withAnimation(.snappy(duration: 0.2)) {
+            isExpanded.toggle()
+          }
+        } label: {
+          summaryHeaderLabel
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(
+          ChatAssistantActivityTimeline.summaryLabel(
+            for: summary,
+            persistedDurationSeconds: persistedDurationSeconds,
+            isStreaming: isStreaming
+          )
+        )
+        .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+
+        if isExpanded {
+          VStack(alignment: .leading, spacing: 6) {
+            ForEach(summary.steps) { step in
+              stepView(step)
+            }
+          }
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.leading, 12)
+          .padding(.vertical, 2)
+          .overlay(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+              .fill(summary.allToolCallsFailed ? Color.orange.opacity(0.45) : theme.borderColor)
+              .frame(width: 2)
+              .padding(.vertical, 2)
+              .accessibilityHidden(true)
+          }
+          .padding(.top, 4)
+        }
+      }
+    }
+  }
+
+  private var summaryHeaderLabel: some View {
+    let parts = ChatAssistantActivityTimeline.summaryParts(
+      for: summary,
+      persistedDurationSeconds: persistedDurationSeconds,
+      isStreaming: isStreaming
+    )
+
+    return HStack(spacing: 6) {
+      Group {
+        if isStreaming {
+          ProgressView()
+            .controlSize(.mini)
+        } else if summary.allToolCallsFailed {
+          Image(systemName: "xmark")
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Color.orange)
+        } else if summary.toolCallCount > 0 {
+          Image(systemName: "checkmark")
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Color.green.opacity(0.85))
+        } else {
+          Image(systemName: "brain")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+        }
+      }
+      .frame(width: 14, height: 14)
+
+      Text(parts.primary)
+        .font(.system(size: 13, weight: .semibold))
+        .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+        .lineLimit(1)
+
+      if let failureNote = parts.failureNote {
+        Text(failureNote)
+          .font(.system(size: 12.5, weight: .medium))
+          .foregroundStyle(Color.orange)
+          .lineLimit(1)
+      }
+
+      Image(systemName: "chevron.right")
+        .font(.system(size: 10.5, weight: .semibold))
+        .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+    }
+    .padding(.vertical, 6)
+    .frame(minHeight: 34)
+    .contentShape(Rectangle())
+  }
+
+  @ViewBuilder
+  private func stepView(_ step: ChatAssistantActivityTimeline.Step) -> some View {
+    switch step {
+    case .reasoning(_, let text, let isFinal):
+      ChatInlineReasoningDisclosure(
+        text: text,
+        isStreaming: isFinal && isStreaming,
+        persistedDurationSeconds: isFinal ? persistedDurationSeconds : nil
+      )
+
+    case .narration(_, let text):
+      narrationView(text)
+
+    case .toolCall(_, let call, let result, let roundNote):
+      MCPToolResultRow(
+        call: call,
+        result: result,
+        displayName: displayName(call.name),
+        roundNote: roundNote
+      )
+    }
+  }
+
+  @ViewBuilder
+  private func narrationView(_ text: String) -> some View {
+    if let attributed = try? AttributedString(
+      markdown: text,
+      options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+    ) {
+      Text(attributed)
+        .font(.system(size: 14))
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .lineSpacing(3)
+        .textSelection(.enabled)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    } else {
+      Text(text)
+        .font(.system(size: 14))
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .lineSpacing(3)
+        .textSelection(.enabled)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+  }
+}
+
+private struct ChatInlineReasoningDisclosure: View {
+  let text: String
+  let isStreaming: Bool
+  let persistedDurationSeconds: Int?
+
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var expanded = false
+  @State private var showSheet = false
+
+  private var title: String {
+    if isStreaming {
+      return "Thinking…"
+    }
+    if let persistedDurationSeconds, persistedDurationSeconds > 0 {
+      return "Thought for \(ChatReasoningDurationFormatter.format(seconds: persistedDurationSeconds))"
+    }
+    return "Thought"
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 4) {
+        Button {
+          withAnimation(.snappy(duration: 0.2)) {
+            expanded.toggle()
+          }
+        } label: {
+          HStack(spacing: 6) {
+            Group {
+              if isStreaming {
+                ProgressView()
+                  .controlSize(.mini)
+              } else {
+                Image(systemName: "brain")
+                  .font(.system(size: 12, weight: .semibold))
+              }
+            }
+            .frame(width: 14, height: 14)
+
+            if isStreaming {
+              Text(title)
+                .phaseAnimator([false, true]) { content, phase in
+                  content.opacity(phase ? 0.45 : 1)
+                } animation: { _ in
+                  .easeInOut(duration: 0.8)
+                }
+            } else {
+              Text(title)
+            }
+
+            Image(systemName: "chevron.right")
+              .font(.system(size: 10.5, weight: .semibold))
+              .rotationEffect(.degrees(expanded ? 90 : 0))
+          }
+          .font(.system(size: 13, weight: .semibold))
+          .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+          .padding(.vertical, 5)
+          .frame(minHeight: 32)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isStreaming ? "Thinking" : "Reasoning")
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+
+        if expanded {
+          CopyButton(text: text, accessibilityTitle: "Copy reasoning", size: .compact)
+
+          Button {
+            showSheet = true
+          } label: {
+            Image(systemName: "arrow.up.left.and.arrow.down.right")
+              .font(.system(size: 11.5, weight: .semibold))
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .frame(width: 32, height: 32)
+              .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel("Open reasoning in sheet")
+        }
+      }
+
+      if expanded {
+        Text(text)
+          .font(.system(size: 13.5))
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .lineSpacing(4)
+          .textSelection(.enabled)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.leading, 12)
+          .padding(.vertical, 4)
+          .overlay(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+              .fill(theme.borderColor)
+              .frame(width: 2)
+              .padding(.vertical, 2)
+              .accessibilityHidden(true)
+          }
+          .padding(.top, 2)
+      }
+    }
+    .sheet(isPresented: $showSheet) {
+      ReasoningSheet(reasoning: text)
+    }
   }
 }
