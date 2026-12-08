@@ -78,6 +78,21 @@ struct MacDataAndSettingsTests {
     #expect(dataManagement.quarantinedShardCount == 0)
     #expect(!FileManager.default.fileExists(atPath: corruptFile.path))
     #expect(await services.conversationStore.containsConversation(conversation.id))
+
+    // Combined clearCache clears both thumbnails and search index together.
+    try FileManager.default.createDirectory(at: derivedDir, withIntermediateDirectories: true)
+    try Data(repeating: 0xEF, count: 1_024).write(to: thumbnailFile)
+    try await services.conversationStore.rebuildSearchIndex()
+    await dataManagement.refreshStorageUsage()
+    #expect((dataManagement.storageReport?.thumbnailCacheBytes ?? 0) > 0)
+    #expect((dataManagement.storageReport?.searchIndexBytes ?? 0) > 0)
+
+    let cleared = await dataManagement.clearCache()
+    #expect(cleared)
+    let afterClearCache = try #require(dataManagement.storageReport)
+    #expect(afterClearCache.thumbnailCacheBytes == 0)
+    #expect(afterClearCache.searchIndexBytes == 0)
+    #expect(try await services.fileBlobStore.loadData("blob-1") == blobData)
   }
 
   @Test("Delete all conversations clears pinned conversation IDs")
@@ -396,6 +411,67 @@ struct MacDataAndSettingsTests {
         == ""
     )
     #expect(session.effectiveSystemPrompt(for: nil, project: nil) == "Custom draft prompt")
+  }
+
+  @Test("Global reusable prompts persist, validate, reset, and round-trip in backups")
+  func globalPromptPresetsPersistenceResetAndBackup() async throws {
+    let context = makeTestContext()
+    defer { context.cleanup() }
+
+    let defaults = context.storage.makeUserDefaults()
+    let preferences = MacPreferencesModel(defaults: defaults)
+    #expect(preferences.globalPromptPresets.isEmpty)
+
+    let first = ProjectPromptPreset(id: "g1", name: "  Summarize  ", prompt: "  Give 3 bullets.  ")
+    #expect(preferences.upsertGlobalPromptPreset(first) == nil)
+    #expect(preferences.globalPromptPresets.count == 1)
+    #expect(preferences.globalPromptPresets.first?.name == "Summarize")
+    #expect(preferences.globalPromptPresets.first?.prompt == "Give 3 bullets.")
+
+    // Duplicate name rejected.
+    let duplicateError = preferences.upsertGlobalPromptPreset(
+      ProjectPromptPreset(id: "g2", name: "summarize", prompt: "Other")
+    )
+    #expect(duplicateError != nil)
+
+    // Persists across reload.
+    let reloaded = MacPreferencesModel(defaults: defaults)
+    #expect(reloaded.globalPromptPresets == preferences.globalPromptPresets)
+
+    // Full backup export + import merge & replace.
+    let app = MacAppModel(
+      storageEnvironment: context.storage,
+      coreServicesFactory: { try makeIsolatedServices(environment: $0) }
+    )
+    await app.start()
+    let dataManagement = try #require(app.dataManagement)
+
+    #expect(
+      app.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g3", name: "Proofread", prompt: "Fix grammar and clarity.")
+      ) == nil
+    )
+
+    let backupData = try #require(await dataManagement.makeBackupData())
+    let backupURL = context.parent.appendingPathComponent("global-prompts-backup.json")
+    try backupData.write(to: backupURL, options: .atomic)
+
+    app.preferences.deleteGlobalPromptPreset("g3")
+    #expect(app.preferences.globalPromptPresets.map(\.id) == ["g1"])
+
+    await dataManagement.importBackup(from: backupURL, strategy: .keepExisting)
+    #expect(Set(app.preferences.globalPromptPresets.map(\.id)) == ["g1", "g3"])
+
+    #expect(
+      app.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g4", name: "Local Only", prompt: "Only before replace.")
+      ) == nil
+    )
+    await dataManagement.importBackup(from: backupURL, strategy: .replaceExisting)
+    #expect(Set(app.preferences.globalPromptPresets.map(\.id)) == ["g1", "g3"])
+
+    app.preferences.reset()
+    #expect(app.preferences.globalPromptPresets.isEmpty)
   }
 }
 

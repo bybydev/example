@@ -76,8 +76,14 @@ public actor ProjectAwareDataPortabilityService {
     self.projectPortability = ProjectPortabilityService(workspace: projects)
   }
 
-  public func exportBackup(defaultSystemPrompt: String) async throws -> Data {
-    let baseData = try await base.exportBackup(defaultSystemPrompt: defaultSystemPrompt)
+  public func exportBackup(
+    defaultSystemPrompt: String,
+    globalPromptPresets: [ProjectPromptPreset] = []
+  ) async throws -> Data {
+    let baseData = try await base.exportBackup(
+      defaultSystemPrompt: defaultSystemPrompt,
+      globalPromptPresets: globalPromptPresets
+    )
     let backup = try JSONDecoder.provider.decode(BYOKchatBackup.self, from: baseData)
 
     var portableEntries: [PortableLibraryEntry]?

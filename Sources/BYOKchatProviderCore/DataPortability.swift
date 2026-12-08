@@ -1,10 +1,133 @@
 import Foundation
 
+public enum GlobalPromptPresetError: LocalizedError, Sendable, Equatable {
+  case emptyName
+  case emptyPrompt
+  case nameTooLong
+  case duplicateName
+  case tooManyPresets
+
+  public var errorDescription: String? {
+    switch self {
+    case .emptyName:
+      "Enter a prompt name."
+    case .emptyPrompt:
+      "Enter the prompt text."
+    case .nameTooLong:
+      "Prompt names must be \(GlobalPromptPresetPolicy.maxNameLength) characters or fewer."
+    case .duplicateName:
+      "A global prompt with this name already exists."
+    case .tooManyPresets:
+      "You can save at most \(GlobalPromptPresetPolicy.maxCount) global prompts."
+    }
+  }
+}
+
+public enum GlobalPromptPresetPolicy {
+  public static let maxCount = 50
+  public static let maxNameLength = ProjectWorkspaceStore.maxPresetNameLength
+
+  public static func sanitized(_ presets: [ProjectPromptPreset]) -> [ProjectPromptPreset] {
+    var seenIDs: Set<String> = []
+    var seenNames: Set<String> = []
+    var result: [ProjectPromptPreset] = []
+    result.reserveCapacity(min(presets.count, maxCount))
+
+    for preset in presets {
+      guard result.count < maxCount else { break }
+      let id = preset.id.trimmingCharacters(in: .whitespacesAndNewlines)
+      let name = preset.name.trimmingCharacters(in: .whitespacesAndNewlines)
+      let prompt = preset.prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard !id.isEmpty, !name.isEmpty, !prompt.isEmpty, name.count <= maxNameLength else {
+        continue
+      }
+      let nameKey = name.lowercased()
+      guard seenIDs.insert(id).inserted, seenNames.insert(nameKey).inserted else {
+        continue
+      }
+      result.append(ProjectPromptPreset(id: id, name: name, prompt: prompt))
+    }
+
+    return result
+  }
+
+  public static func validateUpsert(
+    _ preset: ProjectPromptPreset,
+    into existing: [ProjectPromptPreset]
+  ) throws -> [ProjectPromptPreset] {
+    let trimmedName = preset.name.trimmingCharacters(in: .whitespacesAndNewlines)
+    let trimmedPrompt = preset.prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmedName.isEmpty else { throw GlobalPromptPresetError.emptyName }
+    guard !trimmedPrompt.isEmpty else { throw GlobalPromptPresetError.emptyPrompt }
+    guard trimmedName.count <= maxNameLength else { throw GlobalPromptPresetError.nameTooLong }
+
+    let normalizedID = preset.id.trimmingCharacters(in: .whitespacesAndNewlines)
+    let id = normalizedID.isEmpty ? UUID().uuidString.lowercased() : normalizedID
+    let normalized = ProjectPromptPreset(id: id, name: trimmedName, prompt: trimmedPrompt)
+
+    let nameKey = trimmedName.lowercased()
+    if existing.contains(where: {
+      $0.id != id
+        && $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == nameKey
+    }) {
+      throw GlobalPromptPresetError.duplicateName
+    }
+
+    var updated = existing
+    if let index = updated.firstIndex(where: { $0.id == id }) {
+      updated[index] = normalized
+    } else {
+      guard updated.count < maxCount else { throw GlobalPromptPresetError.tooManyPresets }
+      updated.append(normalized)
+    }
+    return updated
+  }
+
+  public static func merged(
+    existing: [ProjectPromptPreset],
+    imported: [ProjectPromptPreset],
+    strategy: ProviderImportStrategy
+  ) -> [ProjectPromptPreset] {
+    let cleanImported = sanitized(imported)
+    switch strategy {
+    case .replaceExisting:
+      return cleanImported
+    case .keepExisting:
+      var result = sanitized(existing)
+      var seenIDs = Set(result.map(\.id))
+      var seenNames = Set(result.map { $0.name.lowercased() })
+      for preset in cleanImported {
+        guard result.count < maxCount else { break }
+        let nameKey = preset.name.lowercased()
+        guard !seenIDs.contains(preset.id), !seenNames.contains(nameKey) else { continue }
+        seenIDs.insert(preset.id)
+        seenNames.insert(nameKey)
+        result.append(preset)
+      }
+      return result
+    }
+  }
+}
+
 public struct BYOKchatBackupPreferences: Codable, Sendable, Equatable {
   public var defaultSystemPrompt: String
+  public var globalPromptPresets: [ProjectPromptPreset]?
 
-  public init(defaultSystemPrompt: String = "") {
+  public var resolvedGlobalPromptPresets: [ProjectPromptPreset] {
+    GlobalPromptPresetPolicy.sanitized(globalPromptPresets ?? [])
+  }
+
+  public init(
+    defaultSystemPrompt: String = "",
+    globalPromptPresets: [ProjectPromptPreset]? = nil
+  ) {
     self.defaultSystemPrompt = defaultSystemPrompt
+    if let globalPromptPresets {
+      let sanitized = GlobalPromptPresetPolicy.sanitized(globalPromptPresets)
+      self.globalPromptPresets = sanitized.isEmpty ? nil : sanitized
+    } else {
+      self.globalPromptPresets = nil
+    }
   }
 }
 
@@ -41,6 +164,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
   public var conversationCount: Int
   public var mcpServerCount: Int
   public var defaultSystemPrompt: String
+  public var globalPromptPresets: [ProjectPromptPreset]
   public var credentialCleanupFailures: [ProviderAccountID]
   public var mcpCredentialCleanupFailures: [MCPServerID]
 
@@ -50,6 +174,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
     conversationCount: Int,
     mcpServerCount: Int = 0,
     defaultSystemPrompt: String,
+    globalPromptPresets: [ProjectPromptPreset] = [],
     credentialCleanupFailures: [ProviderAccountID] = [],
     mcpCredentialCleanupFailures: [MCPServerID] = []
   ) {
@@ -58,6 +183,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
     self.conversationCount = conversationCount
     self.mcpServerCount = mcpServerCount
     self.defaultSystemPrompt = defaultSystemPrompt
+    self.globalPromptPresets = globalPromptPresets
     self.credentialCleanupFailures = credentialCleanupFailures
     self.mcpCredentialCleanupFailures = mcpCredentialCleanupFailures
   }
@@ -108,7 +234,10 @@ public actor DataPortabilityService {
     self.mcpCredentials = mcpCredentials
   }
 
-  public func exportBackup(defaultSystemPrompt: String) async throws -> Data {
+  public func exportBackup(
+    defaultSystemPrompt: String,
+    globalPromptPresets: [ProjectPromptPreset] = []
+  ) async throws -> Data {
     // ConversationStore keeps attachment rows metadata-only in normal runtime state.
     // Its portability export is the authoritative self-contained form because it
     // hydrates attachment payloads from the blob store and drops only confirmed-missing blobs.
@@ -121,7 +250,10 @@ public actor DataPortabilityService {
       providerWorkspace: await providers.snapshot(),
       conversationWorkspace: conversationWorkspace,
       mcpWorkspace: await mcp?.snapshot(),
-      preferences: .init(defaultSystemPrompt: defaultSystemPrompt)
+      preferences: .init(
+        defaultSystemPrompt: defaultSystemPrompt,
+        globalPromptPresets: globalPromptPresets
+      )
     )
     return try JSONEncoder.providerEncoder.encode(backup)
   }
@@ -217,7 +349,8 @@ public actor DataPortabilityService {
         accountCount: backup.providerWorkspace.accounts.count,
         conversationCount: backup.conversationWorkspace.conversations.count,
         mcpServerCount: backup.mcpWorkspace?.servers.count ?? 0,
-        defaultSystemPrompt: backup.preferences.defaultSystemPrompt
+        defaultSystemPrompt: backup.preferences.defaultSystemPrompt,
+        globalPromptPresets: backup.preferences.resolvedGlobalPromptPresets
       ),
       conversationIDMapping: conversationIDMapping,
       previousProviders: previousProviders,

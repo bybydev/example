@@ -8,6 +8,7 @@ struct MacQuickChatView: View {
   let onToggleAlwaysOnTop: @MainActor () -> Void
   let onOpenInMainWindow: @MainActor (ConversationID?) -> Void
   let onOpenProvidersInMainWindow: @MainActor () -> Void
+  let onOpenSettings: @MainActor (MacSettingsTab?) -> Void
   let onClose: @MainActor () -> Void
 
   @State private var toastCenter = MacToastCenter()
@@ -43,11 +44,14 @@ struct MacQuickChatView: View {
             onToggleAlwaysOnTop: onToggleAlwaysOnTop,
             onOpenInMainWindow: onOpenInMainWindow,
             onOpenProvidersInMainWindow: onOpenProvidersInMainWindow,
+            onOpenSettings: onOpenSettings,
             onClose: onClose
           )
           .environment(workspace)
           .environment(mcp)
           .environment(chats)
+          .environment(model.preferences)
+          .environment(MacSettingsRouter.shared)
           .environment(\.macToastCenter, toastCenter)
           .environment(\.macTranscriptFontSize, CGFloat(model.preferences.transcriptFontSize))
           .macToastOverlay(toastCenter)
@@ -146,10 +150,12 @@ private struct MacQuickChatReadyView: View {
   let onToggleAlwaysOnTop: @MainActor () -> Void
   let onOpenInMainWindow: @MainActor (ConversationID?) -> Void
   let onOpenProvidersInMainWindow: @MainActor () -> Void
+  let onOpenSettings: @MainActor (MacSettingsTab?) -> Void
   let onClose: @MainActor () -> Void
 
   @State private var composerHeight: CGFloat = 0
   @State private var showingTargetPopover = false
+  @State private var showingOverflowPopover = false
   @State private var confirmDelete = false
   @State private var preparedAnswers: [MacAnswerCacheKey: MacPreparedAnswer] = [:]
 
@@ -220,8 +226,10 @@ private struct MacQuickChatReadyView: View {
           openChatSettings: { onOpenInMainWindow(conversationID) },
           configureTools: { onOpenInMainWindow(conversationID) },
           openProjects: { onOpenInMainWindow(conversationID) },
-          openPrompts: { onOpenInMainWindow(conversationID) },
-          applyPromptPreset: { _ in },
+          openPrompts: { onOpenSettings(.prompts) },
+          applyPromptPreset: { preset in
+            applyPromptPreset(preset)
+          },
           onInitialLayoutReady: {}
         )
         .id(conversationID?.rawValue ?? MacQuickChatModel.freshAttachmentKey)
@@ -256,6 +264,7 @@ private struct MacQuickChatReadyView: View {
             onApplyTargetOverride: { newTarget in
               await quickChat.applyTarget(newTarget, providers: providers, chats: chats)
             },
+            openGlobalPrompts: { onOpenSettings(.prompts) },
             manageProviders: { onOpenProvidersInMainWindow() },
             configureTools: { onOpenInMainWindow(conversationID) },
             runAttachmentImport: runAttachmentImport,
@@ -392,20 +401,6 @@ private struct MacQuickChatReadyView: View {
       .help("New Quick Chat (⌘N)")
       .accessibilityLabel("New Quick Chat")
 
-      if conversationID != nil {
-        Button {
-          confirmDelete = true
-        } label: {
-          Image(systemName: "trash")
-            .font(.system(size: 12, weight: .medium))
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
-        }
-        .buttonStyle(MacIconButtonStyle())
-        .disabled(isGenerating || quickChat.isSending)
-        .help("Delete conversation")
-        .accessibilityLabel("Delete conversation")
-      }
-
       Button {
         onOpenInMainWindow(conversationID)
       } label: {
@@ -416,6 +411,8 @@ private struct MacQuickChatReadyView: View {
       .buttonStyle(MacIconButtonStyle())
       .help("Open in Main Window")
       .accessibilityLabel("Open in Main Window")
+
+      overflowMenuButton
 
       Button {
         onClose()
@@ -438,6 +435,77 @@ private struct MacQuickChatReadyView: View {
         .gesture(WindowDragGesture())
         .allowsWindowActivationEvents(true)
     }
+  }
+
+  private var overflowMenuButton: some View {
+    Button {
+      showingOverflowPopover.toggle()
+    } label: {
+      Image(systemName: "ellipsis")
+        .font(.system(size: 12.5, weight: .medium))
+        .foregroundStyle(
+          showingOverflowPopover
+            ? MacDesignTokens.Colors.accent
+            : MacDesignTokens.Colors.textMuted
+        )
+    }
+    .buttonStyle(MacIconButtonStyle())
+    .help("More actions")
+    .accessibilityLabel("More actions")
+    .popover(isPresented: $showingOverflowPopover, arrowEdge: .bottom) {
+      MacThemedActionPopoverContainer(minWidth: 196, maxWidth: 230) {
+        MacThemedPopoverActionRow(title: "Manage Prompts…", systemImage: "text.bubble") {
+          runOverflowAction { onOpenSettings(.prompts) }
+        }
+
+        MacThemedPopoverActionRow(title: "Settings…", systemImage: "gearshape") {
+          runOverflowAction { onOpenSettings(nil) }
+        }
+
+        MacThemedPopoverDivider()
+
+        MacThemedPopoverActionRow(title: "Open in Main Window", systemImage: "pip.exit") {
+          runOverflowAction { onOpenInMainWindow(conversationID) }
+        }
+
+        if conversationID != nil {
+          MacThemedPopoverDivider()
+
+          MacThemedPopoverActionRow(
+            title: "Delete Conversation",
+            systemImage: "trash",
+            isDestructive: true
+          ) {
+            runOverflowAction { confirmDelete = true }
+          }
+          .disabled(isGenerating || quickChat.isSending)
+        }
+      }
+      .presentationBackground(MacDesignTokens.Colors.surface)
+    }
+  }
+
+  private func runOverflowAction(_ action: () -> Void) {
+    showingOverflowPopover = false
+    action()
+  }
+
+  private func applyPromptPreset(_ preset: ProjectPromptPreset) {
+    if let conversationID {
+      let current = chats.draft(for: conversationID)
+      guard let merged = MacComposerSupport.mergedPromptText(
+        current: current,
+        presetPrompt: preset.prompt
+      ) else { return }
+      chats.setDraft(merged, conversationID: conversationID)
+    } else {
+      guard let merged = MacComposerSupport.mergedPromptText(
+        current: quickChat.freshDraft,
+        presetPrompt: preset.prompt
+      ) else { return }
+      quickChat.freshDraft = merged
+    }
+    quickChat.requestComposerFocus()
   }
 
   private func runAttachmentImport(

@@ -51,6 +51,19 @@ final class MacDataManagementModel {
     quarantinedShardCount = max(report.quarantinedCount, storeQuarantinedCount)
   }
 
+  @discardableResult
+  func clearCache() async -> Bool {
+    var succeeded = false
+    await perform(nil, errorCode: "clear_cache") {
+      _ = await fileBlobStore.clearDerivedCache()
+      MacAttachmentThumbnailCache.shared.clear()
+      try await conversations.clearSearchIndex()
+      await refreshStorageUsage()
+      succeeded = true
+    }
+    return succeeded
+  }
+
   func clearThumbnailCache() async {
     await perform("Cached thumbnails cleared.", errorCode: "clear_thumbnails") {
       _ = await fileBlobStore.clearDerivedCache()
@@ -82,7 +95,10 @@ final class MacDataManagementModel {
 
   func makeBackupData() async -> Data? {
     await performResult(errorCode: "backup_export") {
-      try await service.exportBackup(defaultSystemPrompt: app.preferences.defaultSystemPrompt)
+      try await service.exportBackup(
+        defaultSystemPrompt: app.preferences.defaultSystemPrompt,
+        globalPromptPresets: app.preferences.globalPromptPresets
+      )
     }
   }
 
@@ -120,6 +136,10 @@ final class MacDataManagementModel {
           app.preferences.defaultSystemPrompt = summary.defaultSystemPrompt
         }
       }
+      app.preferences.applyImportedGlobalPromptPresets(
+        summary.globalPromptPresets,
+        strategy: strategy
+      )
 
       do {
         try await app.reloadAfterDataMutation()
@@ -327,7 +347,7 @@ final class MacDataManagementModel {
   }
 
   private func perform(
-    _ success: String,
+    _ success: String?,
     errorCode: String?,
     operation: @MainActor () async throws -> Void
   ) async {
@@ -338,7 +358,7 @@ final class MacDataManagementModel {
     defer { isBusy = false }
     do {
       try await operation()
-      if errorMessage == nil, statusMessage == nil { statusMessage = success }
+      if errorMessage == nil, statusMessage == nil, let success { statusMessage = success }
     } catch {
       if let errorCode {
         MacAppAnalytics.reportError(operation: errorCode, component: "data", error: error)

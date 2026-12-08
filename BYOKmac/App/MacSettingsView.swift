@@ -4,8 +4,9 @@ import MacAppFoundation
 import SwiftUI
 
 struct MacSettingsView: View {
-  static let contentWidth: CGFloat = 640
-  static let contentHeight: CGFloat = 440
+  static let contentWidth: CGFloat = 560
+  private static let maxTabHeight: CGFloat = 500
+  private static let minimumThemeTabHeight: CGFloat = 380
 
   let model: MacAppModel
   let purchaseManager: PurchaseManager
@@ -14,60 +15,119 @@ struct MacSettingsView: View {
   @Environment(\.openWindow) private var openWindow
   @Environment(MacSettingsRouter.self) private var settingsRouter
   @State private var selection: MacSettingsTab = .general
+  @State private var tabHeights: [MacSettingsTab: CGFloat] = [:]
 
   var body: some View {
-    TabView(selection: $selection) {
-      MacGeneralSettingsView(
-        preferences: model.preferences,
-        chats: model.chats,
-        quickChat: model.quickChat
-      )
-      .tabItem {
-        Label("General", systemImage: "gearshape")
-      }
-      .tag(MacSettingsTab.general)
+    VStack(spacing: 0) {
+      TabView(selection: $selection) {
+        tabContent(for: .general) {
+          MacSettingsTabScrollContainer(
+            maxHeight: Self.maxTabHeight,
+            measuredHeight: tabHeights[.general],
+            onHeightChange: { tabHeights[.general] = $0 }
+          ) {
+            MacGeneralSettingsView(
+              preferences: model.preferences,
+              quickChat: model.quickChat
+            )
+          }
+        }
+        .tabItem {
+          Label("General", systemImage: "gearshape")
+        }
+        .tag(MacSettingsTab.general)
 
-      MacDataSettingsView(model: model)
+        tabContent(for: .prompts) {
+          MacSettingsTabScrollContainer(
+            maxHeight: Self.maxTabHeight,
+            measuredHeight: tabHeights[.prompts],
+            onHeightChange: { tabHeights[.prompts] = $0 }
+          ) {
+            MacPromptsSettingsView(
+              preferences: model.preferences,
+              chats: model.chats
+            )
+          }
+        }
+        .tabItem {
+          Label("Prompts", systemImage: "text.bubble")
+        }
+        .tag(MacSettingsTab.prompts)
+
+        tabContent(for: .data) {
+          MacDataSettingsView(
+            model: model,
+            maxHeight: Self.maxTabHeight,
+            measuredHeight: tabHeights[.data],
+            onHeightChange: { tabHeights[.data] = $0 }
+          )
+        }
         .tabItem {
           Label("Data", systemImage: "externaldrive")
         }
         .tag(MacSettingsTab.data)
 
-      ThemePickerView(
-        themeStore: model.themeStore,
-        purchaseManager: purchaseManager,
-        variant: .compact,
-        onUpgrade: {
-          MacProAccess.requestUpgrade(.themes)
+        tabContent(for: .theme) {
+          ThemePickerView(
+            themeStore: model.themeStore,
+            purchaseManager: purchaseManager,
+            variant: .compact,
+            onUpgrade: {
+              MacProAccess.requestUpgrade(.themes)
+            }
+          )
+          .frame(
+            maxWidth: .infinity,
+            minHeight: Self.minimumThemeTabHeight,
+            maxHeight: Self.maxTabHeight,
+            alignment: .top
+          )
         }
-      )
-      .padding(20)
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-      .background(theme.canvas)
-      .tabItem {
-        Label("Theme", systemImage: "paintpalette")
-      }
-      .tag(MacSettingsTab.theme)
+        .tabItem {
+          Label("Theme", systemImage: "paintpalette")
+        }
+        .tag(MacSettingsTab.theme)
 
-      MacAppPlanSettingsPane(
-        purchaseManager: purchaseManager,
-        configuration: MacPurchaseStore.planConfiguration,
-        onUpgrade: { openWindow(id: MacWindowID.proPaywall) }
-      )
-      .tabItem {
-        Label("Plan", systemImage: "creditcard")
-      }
-      .tag(MacSettingsTab.plan)
+        tabContent(for: .plan) {
+          MacSettingsTabScrollContainer(
+            maxHeight: Self.maxTabHeight,
+            measuredHeight: tabHeights[.plan],
+            onHeightChange: { tabHeights[.plan] = $0 }
+          ) {
+            ProPlanPane(
+              purchaseManager: purchaseManager,
+              configuration: MacPurchaseStore.planConfiguration,
+              onUpgrade: { openWindow(id: MacWindowID.proPaywall) }
+            )
+            .frame(maxWidth: .infinity, alignment: .top)
+          }
+        }
+        .tabItem {
+          Label("Plan", systemImage: "creditcard")
+        }
+        .tag(MacSettingsTab.plan)
 
-      MacAboutSettingsView()
+        tabContent(for: .about) {
+          MacSettingsTabScrollContainer(
+            maxHeight: Self.maxTabHeight,
+            measuredHeight: tabHeights[.about],
+            onHeightChange: { tabHeights[.about] = $0 }
+          ) {
+            MacAboutSettingsView()
+          }
+        }
         .tabItem {
           Label("About", systemImage: "info.circle")
         }
         .tag(MacSettingsTab.about)
+      }
     }
-    .frame(width: Self.contentWidth, height: Self.contentHeight)
+    .padding(16)
+    .frame(width: Self.contentWidth)
+    .fixedSize(horizontal: false, vertical: true)
     .background(theme.canvas)
     .foregroundStyle(theme.textPrimary)
+    .tint(theme.accent)
     .onAppear {
       consumeRouterRequest()
       MacAppAnalytics.track(.featureOpened, dimension: .settings)
@@ -78,6 +138,19 @@ struct MacSettingsView: View {
     .macProUpsellPresenter()
   }
 
+  @ViewBuilder
+  private func tabContent<Content: View>(
+    for tab: MacSettingsTab,
+    @ViewBuilder content: () -> Content
+  ) -> some View {
+    if selection == tab {
+      content()
+    } else {
+      Color.clear
+        .frame(height: 0)
+    }
+  }
+
   private func consumeRouterRequest() {
     if let tab = settingsRouter.consumeRequestedTab() {
       selection = tab
@@ -85,35 +158,83 @@ struct MacSettingsView: View {
   }
 }
 
-struct MacSettingsCard<Content: View>: View {
-  @Environment(\.macAppTheme) private var theme
+struct MacSettingsTabScrollContainer<Content: View>: View {
+  let maxHeight: CGFloat
+  let measuredHeight: CGFloat?
+  let onHeightChange: (CGFloat) -> Void
   @ViewBuilder let content: () -> Content
 
+  private var resolvedHeight: CGFloat? {
+    guard let measuredHeight, measuredHeight > 0 else { return nil }
+    return min(measuredHeight, maxHeight)
+  }
+
   var body: some View {
-    VStack(alignment: .leading, spacing: 10) {
+    ScrollView {
       content()
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .onGeometryChange(for: CGFloat.self) { proxy in
+          ceil(proxy.size.height)
+        } action: { newHeight in
+          guard newHeight > 0 else { return }
+          if abs((measuredHeight ?? 0) - newHeight) > 0.5 {
+            onHeightChange(newHeight)
+          }
+        }
     }
-    .padding(.horizontal, 14)
-    .padding(.vertical, 10)
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .background(
-      theme.surface,
-      in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-    )
-    .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .strokeBorder(theme.border, lineWidth: 1)
+    .scrollBounceBehavior(.basedOnSize)
+    .scrollContentBackground(.hidden)
+    .frame(height: resolvedHeight)
+    .frame(maxHeight: maxHeight)
+  }
+}
+
+struct MacSettingsCard<Content: View>: View {
+  let title: String?
+  let content: Content
+
+  @Environment(\.macAppTheme) private var theme
+
+  init(
+    _ title: String? = nil,
+    @ViewBuilder content: () -> Content
+  ) {
+    self.title = title
+    self.content = content()
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      if let title {
+        Text(title)
+          .font(.system(size: 11, weight: .semibold))
+          .foregroundStyle(theme.textSecondary)
+          .textCase(.uppercase)
+          .tracking(0.4)
+          .padding(.leading, 2)
+      }
+
+      VStack(alignment: .leading, spacing: 10) {
+        content
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(12)
+      .background(
+        RoundedRectangle(cornerRadius: 10, style: .continuous)
+          .fill(theme.surface)
+      )
+      .overlay {
+        RoundedRectangle(cornerRadius: 10, style: .continuous)
+          .strokeBorder(theme.border.opacity(0.6), lineWidth: 1)
+      }
     }
   }
 }
 
 struct MacSettingsDivider: View {
-  @Environment(\.macAppTheme) private var theme
-
   var body: some View {
-    Rectangle()
-      .fill(theme.separator.opacity(0.75))
-      .frame(height: 1)
+    Divider()
+      .opacity(0.5)
   }
 }
 
@@ -140,7 +261,7 @@ struct MacSettingsButtonStyle: ButtonStyle {
         .font(.system(size: 12, weight: .medium))
         .foregroundStyle(foregroundColor)
         .lineLimit(1)
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 9)
         .frame(height: 26)
         .background(backgroundColor)
         .clipShape(shape)
@@ -157,7 +278,7 @@ struct MacSettingsButtonStyle: ButtonStyle {
 
     private var foregroundColor: Color {
       guard isEnabled else {
-        return isDestructive ? theme.destructive.opacity(0.45) : theme.textMuted
+        return isDestructive ? theme.destructive.opacity(0.45) : theme.textSecondary
       }
       return isDestructive ? theme.destructive : theme.textPrimary
     }
@@ -171,18 +292,18 @@ struct MacSettingsButtonStyle: ButtonStyle {
       }
 
       guard isEnabled else {
-        return theme.surfaceRaised.opacity(0.45)
+        return theme.codeSurface.opacity(0.5)
       }
 
       if configuration.isPressed {
-        return theme.accentSoft
+        return theme.accent.opacity(0.14)
       }
 
       if isHovered {
-        return theme.selection.opacity(0.75)
+        return theme.surfaceRaised
       }
 
-      return theme.surfaceRaised
+      return theme.codeSurface
     }
 
     private var borderColor: Color {
@@ -194,26 +315,145 @@ struct MacSettingsButtonStyle: ButtonStyle {
       }
 
       guard isEnabled else {
-        return theme.border.opacity(0.55)
+        return theme.border.opacity(0.45)
       }
 
       if configuration.isPressed {
-        return theme.accent.opacity(0.45)
+        return theme.accent.opacity(0.35)
       }
 
       if isHovered {
-        return theme.accent.opacity(0.30)
+        return theme.border
       }
 
-      return theme.border
+      return theme.border.opacity(0.7)
     }
   }
 }
 
 private struct MacGeneralSettingsView: View {
   @Bindable var preferences: MacPreferencesModel
-  let chats: MacChatSessionModel?
   @Bindable var quickChat: MacQuickChatModel
+
+  @Environment(\.macAppTheme) private var theme
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      MacSettingsCard {
+        VStack(alignment: .leading, spacing: 10) {
+          VStack(alignment: .leading, spacing: 4) {
+            HStack {
+              Text("Show Quick Chat in menu bar")
+                .foregroundStyle(theme.textPrimary)
+              Spacer()
+              Toggle("Show Quick Chat in menu bar", isOn: $preferences.showMenuBarQuickChat)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .tint(theme.accent)
+            }
+
+            Text("Left-click the menu bar icon to toggle floating Quick Chat, or right-click for quick actions.")
+              .font(.caption)
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+
+          MacSettingsDivider()
+
+          VStack(alignment: .leading, spacing: 4) {
+            HStack {
+              Text("Float Quick Chat above other windows")
+                .foregroundStyle(theme.textPrimary)
+              Spacer()
+              Toggle(
+                "Float Quick Chat above other windows",
+                isOn: $preferences.quickChatAlwaysOnTop
+              )
+              .labelsHidden()
+              .toggleStyle(.switch)
+              .tint(theme.accent)
+            }
+
+            Text("Keeps the minimal Quick Chat panel visible over apps and full-screen spaces until you hide or unpin it.")
+              .font(.caption)
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+
+          MacSettingsDivider()
+
+          VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+              Text("Global Quick Chat shortcut")
+                .foregroundStyle(theme.textPrimary)
+                .lineLimit(1)
+
+              Spacer(minLength: 6)
+
+              MacQuickChatShortcutRecorder(
+                shortcut: $preferences.quickChatShortcut
+              )
+
+              if preferences.quickChatShortcut != .defaultShortcut {
+                Button("Reset") {
+                  preferences.resetQuickChatShortcut()
+                }
+                .buttonStyle(MacSettingsButtonStyle())
+              }
+
+              if preferences.quickChatShortcut != nil {
+                Button("Clear") {
+                  preferences.quickChatShortcut = nil
+                }
+                .buttonStyle(MacSettingsButtonStyle())
+              }
+            }
+
+            if let conflict = quickChat.hotkeyConflictMessage {
+              Label(conflict, systemImage: "exclamationmark.triangle.fill")
+                .font(.caption)
+                .foregroundStyle(.orange)
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+              Text("Opens or hides Quick Chat from any app without requiring Accessibility permissions.")
+                .font(.caption)
+                .foregroundStyle(theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+          }
+        }
+      }
+
+      MacSettingsCard {
+        VStack(alignment: .leading, spacing: 4) {
+          HStack {
+            Text("Share anonymous usage data")
+              .foregroundStyle(theme.textPrimary)
+            Spacer()
+            Toggle("Share anonymous usage data", isOn: $preferences.shareUsageData)
+              .labelsHidden()
+              .toggleStyle(.switch)
+              .tint(theme.accent)
+          }
+
+          Text("Sends anonymous product usage counters to help improve BYOK Chat. Messages, prompts, and file names are never collected.")
+            .font(.caption)
+            .foregroundStyle(theme.textSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+      }
+      .onChange(of: preferences.shareUsageData) { _, enabled in
+        Task { await MacAppAnalytics.setEnabled(enabled) }
+      }
+    }
+    .padding(.top, 8)
+    .padding(.bottom, 4)
+  }
+}
+
+private struct MacPromptsSettingsView: View {
+  @Bindable var preferences: MacPreferencesModel
+  let chats: MacChatSessionModel?
 
   @Environment(\.macAppTheme) private var theme
   @State private var promptDraft: String
@@ -223,14 +463,16 @@ private struct MacGeneralSettingsView: View {
   @State private var savedBadgeTask: Task<Void, Never>?
   @FocusState private var isPromptFocused: Bool
 
+  @State private var showingNewPromptSheet = false
+  @State private var promptToEdit: ProjectPromptPreset?
+  @State private var promptToDelete: ProjectPromptPreset?
+
   init(
     preferences: MacPreferencesModel,
-    chats: MacChatSessionModel?,
-    quickChat: MacQuickChatModel
+    chats: MacChatSessionModel?
   ) {
     self.preferences = preferences
     self.chats = chats
-    self.quickChat = quickChat
     let initial = MacPreferencesModel.normalizedSystemPrompt(preferences.defaultSystemPrompt)
     _promptDraft = State(initialValue: initial)
     _lastSyncedPrompt = State(initialValue: initial)
@@ -250,198 +492,44 @@ private struct MacGeneralSettingsView: View {
     return charLabel
   }
 
+  private var atPromptLimit: Bool {
+    preferences.globalPromptPresets.count >= GlobalPromptPresetPolicy.maxCount
+  }
+
   var body: some View {
-    ScrollView {
-      VStack(alignment: .leading, spacing: 12) {
-        MacSettingsCard {
-          VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-              Text("Default system prompt")
-                .foregroundStyle(theme.textPrimary)
-
-              Spacer(minLength: 8)
-
-              if showSavedBadge {
-                HStack(spacing: 3) {
-                  Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .semibold))
-                  Text("Saved")
-                }
-                .font(.caption)
-                .foregroundStyle(theme.textMuted)
-                .transition(.opacity)
-              }
-
-              if !trimmedPrompt.isEmpty {
-                Text(promptLengthSummary)
-                  .font(.caption)
-                  .monospacedDigit()
-                  .foregroundStyle(theme.textMuted)
-
-                Button("Clear") {
-                  if trimmedPrompt.count > 40 {
-                    confirmClearPrompt = true
-                  } else {
-                    isPromptFocused = false
-                    promptDraft = ""
-                    commitPromptIfNeeded()
-                  }
-                }
-                .buttonStyle(MacSettingsButtonStyle())
-              }
-            }
-            .animation(.easeOut(duration: 0.16), value: showSavedBadge)
-
-            ZStack(alignment: .topLeading) {
-              TextEditor(text: $promptDraft)
-                .font(.system(size: 13))
-                .lineSpacing(3)
-                .foregroundStyle(theme.textPrimary)
-                .scrollContentBackground(.hidden)
-                .focused($isPromptFocused)
-                .frame(height: 140)
-                .padding(.horizontal, 5)
-                .padding(.vertical, 8)
-                .accessibilityLabel("Default System Prompt")
-
-              if promptDraft.isEmpty {
-                Text("e.g. Be concise, direct, and explain trade-offs clearly.")
-                  .font(.system(size: 13))
-                  .lineSpacing(3)
-                  .foregroundStyle(theme.textMuted)
-                  .padding(.top, 8)
-                  .padding(.leading, 10)
-                  .allowsHitTesting(false)
-                  .accessibilityHidden(true)
-              }
-            }
-            .background(
-              theme.canvas,
-              in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-            )
-            .overlay {
-              RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .strokeBorder(
-                  isPromptFocused ? theme.accent.opacity(0.65) : theme.border,
-                  lineWidth: isPromptFocused ? 1.5 : 1
-                )
-                .animation(.easeOut(duration: 0.14), value: isPromptFocused)
-            }
-
-            Text("Copied into new conversations unless a project defines its own instructions. Existing conversations with messages are unchanged.")
-              .font(.caption)
-              .foregroundStyle(theme.textSecondary)
-              .fixedSize(horizontal: false, vertical: true)
-          }
-        }
-
-        MacSettingsCard {
-          VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 4) {
-              HStack {
-                Text("Show Quick Chat in menu bar")
-                  .foregroundStyle(theme.textPrimary)
-                Spacer()
-                Toggle("Show Quick Chat in menu bar", isOn: $preferences.showMenuBarQuickChat)
-                  .labelsHidden()
-                  .toggleStyle(.switch)
-              }
-
-              Text("Left-click the menu bar icon to toggle floating Quick Chat, or right-click for quick actions.")
-                .font(.caption)
-                .foregroundStyle(theme.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-            }
-
-            MacSettingsDivider()
-
-            VStack(alignment: .leading, spacing: 4) {
-              HStack {
-                Text("Float Quick Chat above other windows")
-                  .foregroundStyle(theme.textPrimary)
-                Spacer()
-                Toggle(
-                  "Float Quick Chat above other windows",
-                  isOn: $preferences.quickChatAlwaysOnTop
-                )
-                .labelsHidden()
-                .toggleStyle(.switch)
-              }
-
-              Text("Keeps the minimal Quick Chat panel visible over apps and full-screen spaces until you hide or unpin it.")
-                .font(.caption)
-                .foregroundStyle(theme.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-            }
-
-            MacSettingsDivider()
-
-            VStack(alignment: .leading, spacing: 6) {
-              HStack(spacing: 8) {
-                Text("Global Quick Chat shortcut")
-                  .foregroundStyle(theme.textPrimary)
-
-                Spacer(minLength: 8)
-
-                MacQuickChatShortcutRecorder(
-                  shortcut: $preferences.quickChatShortcut
-                )
-
-                if preferences.quickChatShortcut != .defaultShortcut {
-                  Button("Reset") {
-                    preferences.resetQuickChatShortcut()
-                  }
-                  .buttonStyle(MacSettingsButtonStyle())
-                }
-
-                if preferences.quickChatShortcut != nil {
-                  Button("Clear") {
-                    preferences.quickChatShortcut = nil
-                  }
-                  .buttonStyle(MacSettingsButtonStyle())
-                }
-              }
-
-              if let conflict = quickChat.hotkeyConflictMessage {
-                Label(conflict, systemImage: "exclamationmark.triangle.fill")
-                  .font(.caption)
-                  .foregroundStyle(.orange)
-                  .fixedSize(horizontal: false, vertical: true)
-              } else {
-                Text("Opens or hides Quick Chat from any app without requiring Accessibility permissions.")
-                  .font(.caption)
-                  .foregroundStyle(theme.textSecondary)
-                  .fixedSize(horizontal: false, vertical: true)
-              }
-            }
-          }
-        }
-
-        MacSettingsCard {
-          VStack(alignment: .leading, spacing: 4) {
-            HStack {
-              Text("Share anonymous usage data")
-                .foregroundStyle(theme.textPrimary)
-              Spacer()
-              Toggle("Share anonymous usage data", isOn: $preferences.shareUsageData)
-                .labelsHidden()
-                .toggleStyle(.switch)
-            }
-
-            Text("Sends anonymous product usage counters to help improve BYOK Chat. Messages, prompts, and file names are never collected.")
-              .font(.caption)
-              .foregroundStyle(theme.textSecondary)
-              .fixedSize(horizontal: false, vertical: true)
-          }
-        }
-        .onChange(of: preferences.shareUsageData) { _, enabled in
-          Task { await MacAppAnalytics.setEnabled(enabled) }
-        }
-      }
-      .padding(20)
-      .frame(maxWidth: .infinity, alignment: .topLeading)
+    VStack(alignment: .leading, spacing: 12) {
+      defaultSystemPromptCard
+      reusablePromptsCard
     }
-    .background(theme.canvas)
+    .padding(.top, 8)
+    .padding(.bottom, 4)
+    .sheet(isPresented: $showingNewPromptSheet) {
+      let existingNames = Set(
+        preferences.globalPromptPresets.map {
+          $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        }
+      )
+      MacGlobalPromptEditorSheet(
+        existing: nil,
+        existingNames: existingNames,
+        atLimit: atPromptLimit
+      ) { preset in
+        preferences.upsertGlobalPromptPreset(preset)
+      }
+    }
+    .sheet(item: $promptToEdit) { preset in
+      let otherNames = Set(
+        preferences.globalPromptPresets
+          .filter { $0.id != preset.id }
+          .map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+      )
+      MacGlobalPromptEditorSheet(
+        existing: preset,
+        existingNames: otherNames
+      ) { updated in
+        preferences.upsertGlobalPromptPreset(updated)
+      }
+    }
     .confirmationDialog(
       "Clear default system prompt?",
       isPresented: $confirmClearPrompt,
@@ -455,6 +543,23 @@ private struct MacGeneralSettingsView: View {
       Button("Cancel", role: .cancel) {}
     } message: {
       Text("New conversations will start without a default system prompt.")
+    }
+    .confirmationDialog(
+      promptToDelete.map { "Delete \"\($0.name)\"?" } ?? "Delete prompt?",
+      isPresented: Binding(
+        get: { promptToDelete != nil },
+        set: { if !$0 { promptToDelete = nil } }
+      ),
+      titleVisibility: .visible
+    ) {
+      Button("Delete Prompt", role: .destructive) {
+        guard let target = promptToDelete else { return }
+        promptToDelete = nil
+        preferences.deleteGlobalPromptPreset(target.id)
+      }
+      Button("Cancel", role: .cancel) { promptToDelete = nil }
+    } message: {
+      Text("This removes the reusable prompt from Settings and all chat prompt pickers.")
     }
     .task(id: promptDraft) {
       try? await Task.sleep(for: .milliseconds(350))
@@ -476,6 +581,164 @@ private struct MacGeneralSettingsView: View {
     .onDisappear {
       savedBadgeTask?.cancel()
       commitPromptIfNeeded(showConfirmation: false)
+    }
+  }
+
+  private var defaultSystemPromptCard: some View {
+    MacSettingsCard {
+      VStack(alignment: .leading, spacing: 10) {
+        HStack(spacing: 8) {
+          Text("Default system prompt")
+            .foregroundStyle(theme.textPrimary)
+
+          Spacer(minLength: 8)
+
+          if showSavedBadge {
+            HStack(spacing: 3) {
+              Image(systemName: "checkmark")
+                .font(.system(size: 10, weight: .semibold))
+              Text("Saved")
+            }
+            .font(.caption)
+            .foregroundStyle(theme.textMuted)
+            .transition(.opacity)
+          }
+
+          if !trimmedPrompt.isEmpty {
+            Text(promptLengthSummary)
+              .font(.caption)
+              .monospacedDigit()
+              .foregroundStyle(theme.textMuted)
+
+            Button("Clear") {
+              if trimmedPrompt.count > 40 {
+                confirmClearPrompt = true
+              } else {
+                isPromptFocused = false
+                promptDraft = ""
+                commitPromptIfNeeded()
+              }
+            }
+            .buttonStyle(MacSettingsButtonStyle())
+          }
+        }
+        .animation(.easeOut(duration: 0.16), value: showSavedBadge)
+
+        ZStack(alignment: .topLeading) {
+          TextEditor(text: $promptDraft)
+            .font(.system(size: 13))
+            .lineSpacing(3)
+            .foregroundStyle(theme.textPrimary)
+            .scrollContentBackground(.hidden)
+            .focused($isPromptFocused)
+            .frame(height: 120)
+            .padding(.horizontal, 5)
+            .padding(.vertical, 8)
+            .accessibilityLabel("Default System Prompt")
+
+          if promptDraft.isEmpty {
+            Text("e.g. Be concise, direct, and explain trade-offs clearly.")
+              .font(.system(size: 13))
+              .lineSpacing(3)
+              .foregroundStyle(theme.textMuted)
+              .padding(.top, 8)
+              .padding(.leading, 10)
+              .allowsHitTesting(false)
+              .accessibilityHidden(true)
+          }
+        }
+        .background(
+          theme.canvas,
+          in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+        )
+        .overlay {
+          RoundedRectangle(cornerRadius: 8, style: .continuous)
+            .strokeBorder(
+              isPromptFocused ? theme.accent.opacity(0.65) : theme.border.opacity(0.6),
+              lineWidth: isPromptFocused ? 1.5 : 1
+            )
+            .animation(.easeOut(duration: 0.14), value: isPromptFocused)
+        }
+
+        Text("Copied into new conversations unless a project defines its own instructions. Existing conversations with messages are unchanged.")
+          .font(.caption)
+          .foregroundStyle(theme.textSecondary)
+          .fixedSize(horizontal: false, vertical: true)
+      }
+    }
+  }
+
+  private var reusablePromptsCard: some View {
+    MacSettingsCard {
+      VStack(alignment: .leading, spacing: 10) {
+        HStack(spacing: 8) {
+          HStack(spacing: 6) {
+            Text("Reusable prompts")
+              .foregroundStyle(theme.textPrimary)
+
+            if !preferences.globalPromptPresets.isEmpty {
+              Text("\(preferences.globalPromptPresets.count)")
+                .font(.caption2.weight(.medium))
+                .monospacedDigit()
+                .foregroundStyle(theme.textSecondary)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(theme.codeSurface, in: Capsule())
+            }
+          }
+
+          Spacer(minLength: 8)
+
+          Button {
+            showingNewPromptSheet = true
+          } label: {
+            Label("Add Prompt", systemImage: "plus")
+          }
+          .buttonStyle(MacSettingsButtonStyle())
+          .disabled(atPromptLimit)
+        }
+
+        Text("Available in every chat and Quick Chat alongside project prompts.")
+          .font(.caption)
+          .foregroundStyle(theme.textSecondary)
+          .fixedSize(horizontal: false, vertical: true)
+
+        MacSettingsDivider()
+
+        if preferences.globalPromptPresets.isEmpty {
+          HStack(spacing: 10) {
+            Image(systemName: "text.badge.plus")
+              .font(.system(size: 15, weight: .medium))
+              .foregroundStyle(theme.textMuted)
+              .frame(width: 24)
+
+            Text("No global prompts yet. Save prompts you reuse across conversations.")
+              .font(.caption)
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+          .padding(.vertical, 6)
+        } else {
+          VStack(alignment: .leading, spacing: 8) {
+            ForEach(Array(preferences.globalPromptPresets.enumerated()), id: \.element.id) { index, preset in
+              if index > 0 {
+                MacSettingsDivider()
+              }
+              MacGlobalPromptRow(
+                preset: preset,
+                edit: { promptToEdit = preset },
+                delete: { promptToDelete = preset }
+              )
+            }
+          }
+        }
+
+        if atPromptLimit {
+          Text("Maximum of \(GlobalPromptPresetPolicy.maxCount) global prompts reached.")
+            .font(.caption)
+            .foregroundStyle(theme.textMuted)
+        }
+      }
     }
   }
 
@@ -504,14 +767,281 @@ private struct MacGeneralSettingsView: View {
   }
 }
 
+private struct MacGlobalPromptRow: View {
+  let preset: ProjectPromptPreset
+  let edit: () -> Void
+  let delete: () -> Void
+
+  @Environment(\.macAppTheme) private var theme
+
+  var body: some View {
+    HStack(alignment: .center, spacing: 10) {
+      Button(action: edit) {
+        VStack(alignment: .leading, spacing: 3) {
+          Text(preset.name)
+            .font(.system(size: 13, weight: .medium))
+            .foregroundStyle(theme.textPrimary)
+            .lineLimit(1)
+
+          Text(preset.prompt)
+            .font(.caption)
+            .foregroundStyle(theme.textSecondary)
+            .lineLimit(2)
+            .multilineTextAlignment(.leading)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+
+      HStack(spacing: 6) {
+        Button("Edit", action: edit)
+          .buttonStyle(MacSettingsButtonStyle())
+
+        Button(action: delete) {
+          Image(systemName: "trash")
+            .font(.system(size: 11, weight: .medium))
+        }
+        .buttonStyle(MacSettingsButtonStyle(isDestructive: true))
+        .help("Delete prompt")
+        .accessibilityLabel("Delete \(preset.name)")
+      }
+    }
+    .padding(.vertical, 2)
+  }
+}
+
+private struct MacGlobalPromptEditorSheet: View {
+  let existing: ProjectPromptPreset?
+  let existingNames: Set<String>
+  let atLimit: Bool
+  let save: (ProjectPromptPreset) -> String?
+
+  @Environment(\.macAppTheme) private var theme
+  @Environment(\.dismiss) private var dismiss
+  @FocusState private var focusedField: Field?
+  @State private var name: String
+  @State private var prompt: String
+  @State private var saveError: String?
+
+  private enum Field {
+    case name
+    case prompt
+  }
+
+  init(
+    existing: ProjectPromptPreset?,
+    existingNames: Set<String>,
+    atLimit: Bool = false,
+    save: @escaping (ProjectPromptPreset) -> String?
+  ) {
+    self.existing = existing
+    self.existingNames = existingNames
+    self.atLimit = atLimit
+    self.save = save
+    _name = State(initialValue: existing?.name ?? "")
+    _prompt = State(initialValue: existing?.prompt ?? "")
+  }
+
+  private var trimmedName: String {
+    name.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private var trimmedPrompt: String {
+    prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private var nameError: String? {
+    if atLimit {
+      return GlobalPromptPresetError.tooManyPresets.localizedDescription
+    }
+    guard !trimmedName.isEmpty else { return nil }
+    if trimmedName.count > GlobalPromptPresetPolicy.maxNameLength {
+      return GlobalPromptPresetError.nameTooLong.localizedDescription
+    }
+    if existingNames.contains(trimmedName.lowercased()) {
+      return GlobalPromptPresetError.duplicateName.localizedDescription
+    }
+    return nil
+  }
+
+  private var canSave: Bool {
+    !atLimit
+      && !trimmedName.isEmpty
+      && !trimmedPrompt.isEmpty
+      && nameError == nil
+  }
+
+  var body: some View {
+    VStack(spacing: 0) {
+      HStack(spacing: 10) {
+        Text(existing == nil ? "New Global Prompt" : "Edit Global Prompt")
+          .font(.headline)
+          .foregroundStyle(theme.textPrimary)
+
+        Spacer()
+
+        Button("Cancel") {
+          dismiss()
+        }
+        .buttonStyle(MacSettingsButtonStyle())
+        .keyboardShortcut(.cancelAction)
+
+        Button("Save") {
+          saveValue()
+        }
+        .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+        .disabled(!canSave)
+      }
+      .padding(.horizontal, 16)
+      .padding(.vertical, 12)
+      .background(theme.surface)
+
+      MacSettingsDivider()
+
+      VStack(alignment: .leading, spacing: 12) {
+        if let saveError {
+          HStack(spacing: 8) {
+            Image(systemName: "exclamationmark.triangle.fill")
+              .font(.caption.weight(.semibold))
+              .foregroundStyle(theme.destructive)
+            Text(saveError)
+              .font(.caption)
+              .foregroundStyle(theme.textPrimary)
+              .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+          }
+          .padding(8)
+          .background(
+            theme.destructive.opacity(0.08),
+            in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+          )
+        }
+
+        VStack(alignment: .leading, spacing: 5) {
+          Text("Name")
+            .font(.caption.weight(.medium))
+            .foregroundStyle(theme.textSecondary)
+
+          TextField("e.g. Summarize key points", text: $name)
+            .textFieldStyle(.plain)
+            .font(.system(size: 13))
+            .foregroundStyle(theme.textPrimary)
+            .focused($focusedField, equals: .name)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(
+              theme.surface,
+              in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+            )
+            .overlay {
+              RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .strokeBorder(
+                  focusedField == .name ? theme.accent.opacity(0.65) : theme.border.opacity(0.6),
+                  lineWidth: focusedField == .name ? 1.5 : 1
+                )
+            }
+
+          if let nameError {
+            Text(nameError)
+              .font(.caption)
+              .foregroundStyle(theme.destructive)
+          }
+        }
+
+        VStack(alignment: .leading, spacing: 5) {
+          HStack {
+            Text("Prompt")
+              .font(.caption.weight(.medium))
+              .foregroundStyle(theme.textSecondary)
+            Spacer()
+            if !trimmedPrompt.isEmpty {
+              Text(trimmedPrompt.count == 1 ? "1 char" : "\(trimmedPrompt.count) chars")
+                .font(.caption)
+                .monospacedDigit()
+                .foregroundStyle(theme.textMuted)
+            }
+          }
+
+          ZStack(alignment: .topLeading) {
+            TextEditor(text: $prompt)
+              .font(.system(size: 13))
+              .lineSpacing(3)
+              .foregroundStyle(theme.textPrimary)
+              .scrollContentBackground(.hidden)
+              .focused($focusedField, equals: .prompt)
+              .frame(height: 170)
+              .padding(.horizontal, 5)
+              .padding(.vertical, 8)
+              .accessibilityLabel("Prompt Text")
+
+            if prompt.isEmpty {
+              Text("Write a reusable prompt to insert into chats…")
+                .font(.system(size: 13))
+                .lineSpacing(3)
+                .foregroundStyle(theme.textMuted)
+                .padding(.top, 8)
+                .padding(.leading, 10)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            }
+          }
+          .background(
+            theme.surface,
+            in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+          )
+          .overlay {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+              .strokeBorder(
+                focusedField == .prompt ? theme.accent.opacity(0.65) : theme.border.opacity(0.6),
+                lineWidth: focusedField == .prompt ? 1.5 : 1
+              )
+          }
+        }
+      }
+      .padding(16)
+    }
+    .frame(width: 440)
+    .background(theme.canvas)
+    .foregroundStyle(theme.textPrimary)
+    .tint(theme.accent)
+    .onAppear {
+      focusedField = .name
+    }
+  }
+
+  private func saveValue() {
+    guard canSave else { return }
+    let value = ProjectPromptPreset(
+      id: existing?.id ?? UUID().uuidString.lowercased(),
+      name: trimmedName,
+      prompt: trimmedPrompt
+    )
+    if let error = save(value) {
+      saveError = error
+    } else {
+      dismiss()
+    }
+  }
+}
+
 private struct MacDataSettingsView: View {
   let model: MacAppModel
+  let maxHeight: CGFloat
+  let measuredHeight: CGFloat?
+  let onHeightChange: (CGFloat) -> Void
 
   @Environment(\.macAppTheme) private var theme
 
   var body: some View {
     if let data = model.dataManagement {
-      MacDataManagementView(app: model, data: data)
+      MacDataManagementView(
+        app: model,
+        data: data,
+        maxHeight: maxHeight,
+        measuredHeight: measuredHeight,
+        onHeightChange: onHeightChange
+      )
     } else {
       ContentUnavailableView(
         "Data Management Unavailable",
@@ -519,8 +1049,7 @@ private struct MacDataSettingsView: View {
         description: Text("Finish app startup before importing, exporting, or resetting data.")
       )
       .foregroundStyle(theme.textPrimary)
-      .frame(maxWidth: .infinity, maxHeight: .infinity)
-      .background(theme.canvas)
+      .frame(maxWidth: .infinity, minHeight: 240)
     }
   }
 }
@@ -535,83 +1064,80 @@ private struct MacAboutSettingsView: View {
   }
 
   var body: some View {
-    ScrollView {
-      VStack(alignment: .leading, spacing: 12) {
-        MacSettingsCard {
-          HStack {
-            Text("Version")
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Text(appVersionSummary)
-              .font(.system(size: 12, weight: .medium, design: .monospaced))
-              .foregroundStyle(theme.textSecondary)
-          }
-        }
-
-        MacSettingsCard {
-          HStack {
-            Text("Rate BYOK Chat")
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Button("Write a Review") {
-              NSWorkspace.shared.open(MacPurchaseStore.writeReviewURL)
-            }
-            .buttonStyle(MacSettingsButtonStyle())
-          }
-
-          MacSettingsDivider()
-
-          HStack {
-            Text("Website")
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Button("byok.pro") {
-              NSWorkspace.shared.open(MacPurchaseStore.websiteURL)
-            }
-            .buttonStyle(MacSettingsButtonStyle())
-          }
-
-          MacSettingsDivider()
-
-          HStack {
-            Text("Contact and feedback")
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Button("Contact Us") {
-              NSWorkspace.shared.open(MacPurchaseStore.contactURL)
-            }
-            .buttonStyle(MacSettingsButtonStyle())
-          }
-
-          MacSettingsDivider()
-
-          HStack {
-            Text("Privacy Policy")
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Button("View Policy") {
-              NSWorkspace.shared.open(MacPurchaseStore.privacyURL)
-            }
-            .buttonStyle(MacSettingsButtonStyle())
-          }
-
-          MacSettingsDivider()
-
-          HStack {
-            Text("Terms of Use")
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Button("View Terms") {
-              NSWorkspace.shared.open(MacPurchaseStore.termsURL)
-            }
-            .buttonStyle(MacSettingsButtonStyle())
-          }
+    VStack(alignment: .leading, spacing: 12) {
+      MacSettingsCard {
+        HStack {
+          Text("Version")
+            .foregroundStyle(theme.textPrimary)
+          Spacer()
+          Text(appVersionSummary)
+            .font(.system(size: 12, weight: .medium, design: .monospaced))
+            .foregroundStyle(theme.textSecondary)
         }
       }
-      .padding(20)
-      .frame(maxWidth: .infinity, alignment: .topLeading)
+
+      MacSettingsCard {
+        HStack {
+          Text("Rate BYOK Chat")
+            .foregroundStyle(theme.textPrimary)
+          Spacer()
+          Button("Write a Review") {
+            NSWorkspace.shared.open(MacPurchaseStore.writeReviewURL)
+          }
+          .buttonStyle(MacSettingsButtonStyle())
+        }
+
+        MacSettingsDivider()
+
+        HStack {
+          Text("Website")
+            .foregroundStyle(theme.textPrimary)
+          Spacer()
+          Button("byok.pro") {
+            NSWorkspace.shared.open(MacPurchaseStore.websiteURL)
+          }
+          .buttonStyle(MacSettingsButtonStyle())
+        }
+
+        MacSettingsDivider()
+
+        HStack {
+          Text("Contact and feedback")
+            .foregroundStyle(theme.textPrimary)
+          Spacer()
+          Button("Contact Us") {
+            NSWorkspace.shared.open(MacPurchaseStore.contactURL)
+          }
+          .buttonStyle(MacSettingsButtonStyle())
+        }
+
+        MacSettingsDivider()
+
+        HStack {
+          Text("Privacy Policy")
+            .foregroundStyle(theme.textPrimary)
+          Spacer()
+          Button("View Policy") {
+            NSWorkspace.shared.open(MacPurchaseStore.privacyURL)
+          }
+          .buttonStyle(MacSettingsButtonStyle())
+        }
+
+        MacSettingsDivider()
+
+        HStack {
+          Text("Terms of Use")
+            .foregroundStyle(theme.textPrimary)
+          Spacer()
+          Button("View Terms") {
+            NSWorkspace.shared.open(MacPurchaseStore.termsURL)
+          }
+          .buttonStyle(MacSettingsButtonStyle())
+        }
+      }
     }
-    .background(theme.canvas)
+    .padding(.top, 8)
+    .padding(.bottom, 4)
   }
 }
 
@@ -672,13 +1198,13 @@ private struct MacQuickChatShortcutRecorder: View {
         .padding(.horizontal, 10)
         .frame(minWidth: 96, minHeight: 26)
         .background(
-          isRecording ? theme.accentSoft : theme.surfaceRaised,
+          isRecording ? theme.accentSoft : theme.codeSurface,
           in: RoundedRectangle(cornerRadius: 6, style: .continuous)
         )
         .overlay {
           RoundedRectangle(cornerRadius: 6, style: .continuous)
             .strokeBorder(
-              isRecording ? theme.accent : theme.border,
+              isRecording ? theme.accent : theme.border.opacity(0.7),
               lineWidth: isRecording ? 1.5 : 1
             )
         }

@@ -325,6 +325,100 @@ struct DataPortabilityTransactionTests {
     let mappedConversation = try #require(mcpMappedConversation)
     #expect(await destination.projects.projectID(for: mappedConversation) != nil)
   }
+
+  @Test("Global prompt preset policy validates, sanitizes, and merges")
+  func globalPromptPresetPolicyValidationAndMerge() throws {
+    let first = ProjectPromptPreset(id: "p1", name: "  Summarize  ", prompt: "  TL;DR this.  ")
+    let afterFirst = try GlobalPromptPresetPolicy.validateUpsert(first, into: [])
+    #expect(afterFirst == [ProjectPromptPreset(id: "p1", name: "Summarize", prompt: "TL;DR this.")])
+
+    #expect(throws: GlobalPromptPresetError.emptyName) {
+      _ = try GlobalPromptPresetPolicy.validateUpsert(
+        ProjectPromptPreset(id: "p2", name: "   ", prompt: "Body"),
+        into: afterFirst
+      )
+    }
+
+    #expect(throws: GlobalPromptPresetError.emptyPrompt) {
+      _ = try GlobalPromptPresetPolicy.validateUpsert(
+        ProjectPromptPreset(id: "p2", name: "Valid", prompt: " \n "),
+        into: afterFirst
+      )
+    }
+
+    #expect(throws: GlobalPromptPresetError.duplicateName) {
+      _ = try GlobalPromptPresetPolicy.validateUpsert(
+        ProjectPromptPreset(id: "p2", name: "summarize", prompt: "Another body"),
+        into: afterFirst
+      )
+    }
+
+    // Editing the same ID with the same name is allowed.
+    let edited = try GlobalPromptPresetPolicy.validateUpsert(
+      ProjectPromptPreset(id: "p1", name: "Summarize", prompt: "Updated body"),
+      into: afterFirst
+    )
+    #expect(edited == [ProjectPromptPreset(id: "p1", name: "Summarize", prompt: "Updated body")])
+
+    let longName = String(repeating: "a", count: GlobalPromptPresetPolicy.maxNameLength + 1)
+    #expect(throws: GlobalPromptPresetError.nameTooLong) {
+      _ = try GlobalPromptPresetPolicy.validateUpsert(
+        ProjectPromptPreset(id: "p3", name: longName, prompt: "Body"),
+        into: edited
+      )
+    }
+
+    let existing = [
+      ProjectPromptPreset(id: "a", name: "Explain", prompt: "Local explain"),
+      ProjectPromptPreset(id: "b", name: "Refactor", prompt: "Local refactor"),
+    ]
+    let imported = [
+      ProjectPromptPreset(id: "a", name: "Renamed", prompt: "Same ID skipped"),
+      ProjectPromptPreset(id: "c", name: "refactor", prompt: "Same name skipped"),
+      ProjectPromptPreset(id: "d", name: "Review", prompt: "Imported review"),
+    ]
+
+    let mergedKeep = GlobalPromptPresetPolicy.merged(
+      existing: existing,
+      imported: imported,
+      strategy: .keepExisting
+    )
+    #expect(mergedKeep.map(\.name) == ["Explain", "Refactor", "Review"])
+
+    let mergedReplace = GlobalPromptPresetPolicy.merged(
+      existing: existing,
+      imported: imported,
+      strategy: .replaceExisting
+    )
+    #expect(mergedReplace.map(\.name) == ["Renamed", "refactor", "Review"])
+  }
+
+  @Test("Full backup round-trips global prompt presets and decodes legacy backups without them")
+  func fullBackupRoundTripsGlobalPromptPresets() async throws {
+    let source = try await makePortabilityFixture()
+    let prompts = [
+      ProjectPromptPreset(id: "g1", name: "Summarize", prompt: "Summarize in 3 bullets."),
+      ProjectPromptPreset(id: "g2", name: "Critique", prompt: "Find edge cases and risks."),
+    ]
+    let backupData = try await source.service.exportBackup(
+      defaultSystemPrompt: "Be concise.",
+      globalPromptPresets: prompts
+    )
+
+    let destination = try await makePortabilityFixture()
+    let summary = try await destination.service.importBackup(backupData, strategy: .replaceExisting)
+    #expect(summary.defaultSystemPrompt == "Be concise.")
+    #expect(summary.globalPromptPresets == prompts)
+
+    // Older backups without `globalPromptPresets` decode cleanly to an empty list.
+    let legacyData = try await source.service.exportBackup(defaultSystemPrompt: "Legacy")
+    let legacySummary = try await destination.service.importBackup(
+      legacyData,
+      strategy: .keepExisting
+    )
+    #expect(legacySummary.defaultSystemPrompt == "Legacy")
+    #expect(legacySummary.globalPromptPresets.isEmpty)
+  }
 }
 
 private struct PortabilityFixture {

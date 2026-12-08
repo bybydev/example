@@ -476,6 +476,10 @@ private struct MacChatPromptsSheetHost: View {
   let openProjects: (ProjectID?) -> Void
   let applyPromptPreset: (ProjectPromptPreset) -> Void
 
+  @Environment(MacPreferencesModel.self) private var preferences
+  @Environment(MacSettingsRouter.self) private var settingsRouter
+  @Environment(\.openSettings) private var openSettings
+
   var body: some View {
     Color.clear
       .allowsHitTesting(false)
@@ -484,6 +488,12 @@ private struct MacChatPromptsSheetHost: View {
         MacChatPromptsPickerSheet(
           activeProject: activeProject,
           allProjects: workspace.projects,
+          globalPrompts: preferences.globalPromptPresets,
+          openGlobalPrompts: {
+            modalState.showingPromptsPicker = false
+            settingsRouter.request(.prompts)
+            openSettings()
+          },
           openProjects: {
             modalState.showingPromptsPicker = false
             openProjects(activeProject?.id)
@@ -995,40 +1005,75 @@ struct MacConfigurationRepairBanner: View {
 private struct MacChatPromptsPickerSheet: View {
   let activeProject: ChatProject?
   let allProjects: [ChatProject]
+  let globalPrompts: [ProjectPromptPreset]
+  let openGlobalPrompts: () -> Void
   let openProjects: () -> Void
   let applyPreset: (ProjectPromptPreset) -> Void
 
   @Environment(\.dismiss) private var dismiss
   @State private var searchText = ""
 
-  private struct PromptGroup: Identifiable {
-    let id: ProjectID
-    let project: ChatProject
-    let presets: [ProjectPromptPreset]
+  private enum PromptGroup: Identifiable {
+    case global([ProjectPromptPreset])
+    case project(ChatProject, [ProjectPromptPreset])
+
+    var id: String {
+      switch self {
+      case .global:
+        "global"
+      case .project(let project, _):
+        "project:\(project.id.rawValue)"
+      }
+    }
+
+    var presets: [ProjectPromptPreset] {
+      switch self {
+      case .global(let presets), .project(_, let presets):
+        presets
+      }
+    }
   }
 
   private var trimmedQuery: String {
     searchText.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
+  private var hasAnyPrompts: Bool {
+    !globalPrompts.isEmpty || !allProjects.allSatisfy({ $0.projectPromptPresets.isEmpty })
+  }
+
   private var groups: [PromptGroup] {
     let query = trimmedQuery
-    var orderedProjects: [ChatProject] = []
-    if let activeProject {
-      orderedProjects.append(activeProject)
-    }
-    for project in allProjects where project.id != activeProject?.id {
-      orderedProjects.append(project)
-    }
-    return orderedProjects.compactMap { project in
-      let matching = project.projectPromptPresets.filter { preset in
-        guard !query.isEmpty else { return true }
-        return preset.name.localizedCaseInsensitiveContains(query)
+    func matchingPresets(_ presets: [ProjectPromptPreset]) -> [ProjectPromptPreset] {
+      guard !query.isEmpty else { return presets }
+      return presets.filter { preset in
+        preset.name.localizedCaseInsensitiveContains(query)
           || preset.prompt.localizedCaseInsensitiveContains(query)
       }
-      guard !matching.isEmpty else { return nil }
-      return PromptGroup(id: project.id, project: project, presets: matching)
     }
+
+    var result: [PromptGroup] = []
+
+    if let activeProject {
+      let matching = matchingPresets(activeProject.projectPromptPresets)
+      if !matching.isEmpty {
+        result.append(.project(activeProject, matching))
+      }
+    }
+
+    let matchingGlobal = matchingPresets(globalPrompts)
+    if !matchingGlobal.isEmpty {
+      result.append(.global(matchingGlobal))
+    }
+
+    for project in allProjects where project.id != activeProject?.id {
+      let matching = matchingPresets(project.projectPromptPresets)
+      if !matching.isEmpty {
+        result.append(.project(project, matching))
+      }
+    }
+
+    return result
   }
 
   var body: some View {
@@ -1039,14 +1084,14 @@ private struct MacChatPromptsPickerSheet: View {
             .font(.headline)
           Text(
             activeProject != nil
-              ? "Insert a reusable prompt into the composer"
-              : "Reusable prompts from your projects"
+              ? "Insert a global or project prompt into the composer"
+              : "Insert a reusable prompt into the composer"
           )
           .font(.caption)
           .foregroundStyle(MacDesignTokens.Colors.textMuted)
         }
         Spacer()
-        Button("Manage in Projects…", action: openProjects)
+        Button("Manage Prompts…", action: openGlobalPrompts)
           .buttonStyle(MacActionButtonStyle(.secondary))
         Button("Close") { dismiss() }
           .buttonStyle(MacActionButtonStyle(.secondary))
@@ -1056,7 +1101,7 @@ private struct MacChatPromptsPickerSheet: View {
 
       Divider()
 
-      if !allProjects.allSatisfy({ $0.projectPromptPresets.isEmpty }) {
+      if hasAnyPrompts {
         HStack(spacing: 8) {
           Image(systemName: "magnifyingglass")
             .foregroundStyle(.secondary)
@@ -1088,13 +1133,17 @@ private struct MacChatPromptsPickerSheet: View {
         } description: {
           Text(
             trimmedQuery.isEmpty
-              ? "Add reusable prompt presets inside any project to quickly insert them into chats."
+              ? "Save global prompts in Settings or project prompts inside any project to quickly insert them into chats."
               : "Try a different search term."
           )
         } actions: {
           if trimmedQuery.isEmpty {
-            Button("Open Projects", action: openProjects)
-              .buttonStyle(MacActionButtonStyle(.primary))
+            HStack(spacing: 8) {
+              Button("Add Global Prompt", action: openGlobalPrompts)
+                .buttonStyle(MacActionButtonStyle(.primary))
+              Button("Open Projects", action: openProjects)
+                .buttonStyle(MacActionButtonStyle(.secondary))
+            }
           }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1103,23 +1152,7 @@ private struct MacChatPromptsPickerSheet: View {
           LazyVStack(alignment: .leading, spacing: 14) {
             ForEach(groups) { group in
               VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 6) {
-                  let accent = MacProjectAccentOption(rawValue: group.project.accentID)?.color ?? .blue
-                  Image(systemName: group.project.symbolName)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(accent)
-                  Text(group.project.name)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(MacDesignTokens.Colors.textMuted)
-                  if group.project.id == activeProject?.id {
-                    Text("Current Project")
-                      .font(.caption2.weight(.medium))
-                      .foregroundStyle(MacDesignTokens.Colors.accent)
-                      .padding(.horizontal, 6)
-                      .padding(.vertical, 2)
-                      .background(MacDesignTokens.Colors.accentSoft, in: Capsule())
-                  }
-                }
+                groupHeader(group)
 
                 ForEach(group.presets) { preset in
                   MacHoverablePromptCard(
@@ -1144,6 +1177,47 @@ private struct MacChatPromptsPickerSheet: View {
       height: MacDesignTokens.Sheet.standardHeight
     )
     .background(MacDesignTokens.Colors.canvas)
+  }
+
+  @ViewBuilder
+  private func groupHeader(_ group: PromptGroup) -> some View {
+    switch group {
+    case .global:
+      HStack(spacing: 6) {
+        Image(systemName: "globe")
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(MacDesignTokens.Colors.accent)
+        Text("Global")
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        Spacer()
+        Button("Manage", action: openGlobalPrompts)
+          .buttonStyle(.link)
+          .font(.caption)
+      }
+    case .project(let project, _):
+      HStack(spacing: 6) {
+        let accent = MacProjectAccentOption(rawValue: project.accentID)?.color ?? .blue
+        Image(systemName: project.symbolName)
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(accent)
+        Text(project.name)
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        if project.id == activeProject?.id {
+          Text("Current Project")
+            .font(.caption2.weight(.medium))
+            .foregroundStyle(MacDesignTokens.Colors.accent)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(MacDesignTokens.Colors.accentSoft, in: Capsule())
+        }
+        Spacer()
+        Button("Manage", action: openProjects)
+          .buttonStyle(.link)
+          .font(.caption)
+      }
+    }
   }
 }
 
@@ -1374,6 +1448,7 @@ struct MacTranscriptView: View {
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(MacWorkspaceModel.self) private var workspace
+  @Environment(MacPreferencesModel.self) private var preferences
   @Environment(\.macToastCenter) private var toastCenter
   @State private var scrollState = MacTranscriptScrollState()
   @State private var transcriptContentWidth: CGFloat = 0
@@ -1949,40 +2024,43 @@ struct MacTranscriptView: View {
             .multilineTextAlignment(.center)
             .frame(maxWidth: 500)
         }
+      }
 
-        let accessiblePrompts = workspace.promptPresets(projectID: activeProject.id)
-        if !accessiblePrompts.isEmpty {
-          VStack(spacing: 8) {
-            Text("Project Prompts")
-              .font(.caption.weight(.semibold))
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      let projectPrompts = activeProject.map { workspace.promptPresets(projectID: $0.id) } ?? []
+      let globalPrompts = preferences.globalPromptPresets
+      let starterPrompts = projectPrompts.isEmpty ? globalPrompts : projectPrompts
+      let totalAccessiblePrompts = projectPrompts.count + globalPrompts.count
+      if !starterPrompts.isEmpty {
+        VStack(spacing: 8) {
+          Text(projectPrompts.isEmpty ? "Prompts" : "Project Prompts")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
 
-            LazyVGrid(
-              columns: [GridItem(.adaptive(minimum: 180, maximum: 260), spacing: 8)],
-              spacing: 8
-            ) {
-              ForEach(accessiblePrompts.prefix(4)) { preset in
-                MacHoverablePromptCard(
-                  title: preset.name,
-                  prompt: preset.prompt,
-                  titleSize: 12.5,
-                  promptLineLimit: 2,
-                  padding: 10
-                ) {
-                  applyPromptPreset(preset)
-                }
+          LazyVGrid(
+            columns: [GridItem(.adaptive(minimum: 180, maximum: 260), spacing: 8)],
+            spacing: 8
+          ) {
+            ForEach(starterPrompts.prefix(4)) { preset in
+              MacHoverablePromptCard(
+                title: preset.name,
+                prompt: preset.prompt,
+                titleSize: 12.5,
+                promptLineLimit: 2,
+                padding: 10
+              ) {
+                applyPromptPreset(preset)
               }
             }
-            .frame(maxWidth: 560)
-
-            if accessiblePrompts.count > 4 {
-              Button("All Prompts (\(accessiblePrompts.count))…", action: openPrompts)
-                .buttonStyle(.link)
-                .font(.caption)
-            }
           }
-          .padding(.top, 4)
+          .frame(maxWidth: 560)
+
+          if totalAccessiblePrompts > 4 || (!projectPrompts.isEmpty && !globalPrompts.isEmpty) {
+            Button("All Prompts (\(totalAccessiblePrompts))…", action: openPrompts)
+              .buttonStyle(.link)
+              .font(.caption)
+          }
         }
+        .padding(.top, 4)
       }
 
       HStack(spacing: 8) {
@@ -2625,6 +2703,7 @@ struct MacComposerView: View {
   var draftOverride: Binding<String>? = nil
   var targetOverride: MacChatTarget? = nil
   var onApplyTargetOverride: (@MainActor (MacChatTarget) async -> Bool)? = nil
+  var openGlobalPrompts: (() -> Void)? = nil
   let manageProviders: () -> Void
   let configureTools: () -> Void
   let runAttachmentImport: (@escaping @MainActor () async -> [ChatAttachment]?) -> Void
@@ -2638,6 +2717,9 @@ struct MacComposerView: View {
   }
 
   @Environment(MacWorkspaceModel.self) private var workspace
+  @Environment(MacPreferencesModel.self) private var preferences
+  @Environment(MacSettingsRouter.self) private var settingsRouter
+  @Environment(\.openSettings) private var openSettings
   @FocusState private var editorFocused: Bool
   @State private var urlDropTargeted = false
   @State private var imageDropTargeted = false
@@ -2727,12 +2809,20 @@ struct MacComposerView: View {
     return workspace.projectFiles(projectID: chats.newChatProjectID)
   }
 
-  private var promptPresets: [ProjectPromptPreset] {
+  private var projectPromptPresets: [ProjectPromptPreset] {
     guard showsToolsAndProjects else { return [] }
     if let conversationID {
       return workspace.promptPresets(conversationID: conversationID)
     }
     return workspace.promptPresets(projectID: chats.newChatProjectID)
+  }
+
+  private var globalPromptPresets: [ProjectPromptPreset] {
+    preferences.globalPromptPresets
+  }
+
+  private var hasPromptPresets: Bool {
+    !projectPromptPresets.isEmpty || !globalPromptPresets.isEmpty
   }
 
   private var enabledToolCount: Int {
@@ -3109,7 +3199,7 @@ struct MacComposerView: View {
       }
     }
 
-    if !promptPresets.isEmpty {
+    if hasPromptPresets {
       MacThemedPopoverDivider()
 
       MacThemedPopoverActionRow(
@@ -3168,10 +3258,42 @@ struct MacComposerView: View {
 
   @ViewBuilder
   private var promptsPopoverContent: some View {
+    let totalCount = projectPromptPresets.count + globalPromptPresets.count
+    let showSectionHeaders = !projectPromptPresets.isEmpty && !globalPromptPresets.isEmpty
     let rows = VStack(alignment: .leading, spacing: 2) {
-      ForEach(promptPresets) { preset in
-        MacThemedPopoverActionRow(title: preset.name, systemImage: "text.bubble") {
-          runAttachmentPopoverAction { applyPromptPreset(preset) }
+      if !projectPromptPresets.isEmpty {
+        if showSectionHeaders {
+          Text("Project")
+            .font(.system(size: 10.5, weight: .semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .padding(.horizontal, 8)
+            .padding(.top, 2)
+            .padding(.bottom, 1)
+        }
+        ForEach(projectPromptPresets) { preset in
+          MacThemedPopoverActionRow(title: preset.name, systemImage: "text.bubble") {
+            runAttachmentPopoverAction { applyPromptPreset(preset) }
+          }
+        }
+      }
+
+      if showSectionHeaders {
+        MacThemedPopoverDivider()
+      }
+
+      if !globalPromptPresets.isEmpty {
+        if showSectionHeaders {
+          Text("Global")
+            .font(.system(size: 10.5, weight: .semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .padding(.horizontal, 8)
+            .padding(.top, 2)
+            .padding(.bottom, 1)
+        }
+        ForEach(globalPromptPresets) { preset in
+          MacThemedPopoverActionRow(title: preset.name, systemImage: "globe") {
+            runAttachmentPopoverAction { applyPromptPreset(preset) }
+          }
         }
       }
     }
@@ -3182,13 +3304,26 @@ struct MacComposerView: View {
 
     MacThemedPopoverDivider()
 
-    if promptPresets.count > 7 {
+    if totalCount > 7 {
       ScrollView {
         rows
       }
       .frame(height: 220)
     } else {
       rows
+    }
+
+    MacThemedPopoverDivider()
+
+    MacThemedPopoverActionRow(title: "Manage Prompts…", systemImage: "slider.horizontal.3") {
+      runAttachmentPopoverAction {
+        if let openGlobalPrompts {
+          openGlobalPrompts()
+        } else {
+          settingsRouter.request(.prompts)
+          openSettings()
+        }
+      }
     }
   }
 

@@ -11,6 +11,7 @@ enum MacWindowID {
 
 enum MacSettingsTab: String, CaseIterable, Hashable, Sendable {
   case general
+  case prompts
   case data
   case theme
   case plan

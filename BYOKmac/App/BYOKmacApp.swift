@@ -187,6 +187,7 @@ struct BYOKmacApp: App {
         .environment(purchases)
         .environment(proGateCenter)
         .environment(settingsRouter)
+        .environment(model.preferences)
         .managesPurchases(purchases)
         .managesAnalytics(analytics)
         .managesMacProAccess(
@@ -285,11 +286,13 @@ struct BYOKmacApp: App {
 
     Settings {
       MacSettingsView(model: model, purchaseManager: purchases)
+        .modifier(MacThemeAccentModifier())
         .macAppTheme(model.themeStore, purchaseManager: purchases)
         .syncMacApplicationAppearance(themeStore: model.themeStore, purchaseManager: purchases)
         .environment(purchases)
         .environment(proGateCenter)
         .environment(settingsRouter)
+        .environment(model.preferences)
         .managesPurchases(purchases)
         .managesAnalytics(analytics)
         .managesMacProAccess(
@@ -396,6 +399,9 @@ private final class MacQuickChatCoordinator {
       analytics: analytics,
       onOpenMainWindow: { [weak self] in
         self?.openMainWindow()
+      },
+      onOpenSettings: { [weak self] in
+        self?.openSettings()
       }
     )
     self.panelController = panelController
@@ -496,6 +502,16 @@ private final class MacQuickChatCoordinator {
     }
 
     startObserving()
+  }
+}
+
+@MainActor
+private struct MacThemeAccentModifier: ViewModifier {
+  @Environment(\.macAppTheme) private var theme
+
+  func body(content: Content) -> some View {
+    // Keep legacy SwiftUI `Color.accentColor` call sites aligned with the active theme.
+    content.accentColor(theme.accent)
   }
 }
 

@@ -7,32 +7,18 @@ import UniformTypeIdentifiers
 struct MacDataManagementView: View {
   let app: MacAppModel
   @Bindable var data: MacDataManagementModel
+  let maxHeight: CGFloat
+  let measuredHeight: CGFloat?
+  let onHeightChange: (CGFloat) -> Void
 
   @Environment(\.macAppTheme) private var theme
   @State private var toastCenter = MacToastCenter()
-  @State private var pendingImport: PendingImport?
+  @State private var pendingImportURL: URL?
+  @State private var didClearCache = false
+  @State private var clearCacheFeedbackTask: Task<Void, Never>?
   @State private var confirmPurgeQuarantined = false
   @State private var confirmDeleteConversations = false
-  @State private var confirmDeleteCredentials = false
   @State private var confirmResetApplication = false
-
-  private struct PendingImport: Identifiable {
-    enum Kind: Equatable {
-      case backup
-      case providers
-
-      var title: String {
-        switch self {
-        case .backup: "Import Full Backup"
-        case .providers: "Import Connection Configuration"
-        }
-      }
-    }
-
-    let id = UUID()
-    let kind: Kind
-    let url: URL
-  }
 
   private var report: BYOKStorageUsageReport? {
     data.storageReport
@@ -46,18 +32,39 @@ struct MacDataManagementView: View {
     app.chats?.conversationSummaries.count ?? 0
   }
 
+  private var cacheBytes: Int64 {
+    (report?.thumbnailCacheBytes ?? 0) + (report?.searchIndexBytes ?? 0)
+  }
+
+  private var cacheSizeSummary: String {
+    guard report != nil else { return "—" }
+    return formattedBytes(cacheBytes)
+  }
+
+  private var storageSubtitle: String {
+    guard let report else { return "Calculating…" }
+    let chatLabel = conversationCount == 1 ? "1 chat" : "\(conversationCount) chats"
+    if report.attachmentsBytes > 0 {
+      return "\(chatLabel) · \(formattedBytes(report.attachmentsBytes)) files"
+    }
+    return chatLabel
+  }
+
   var body: some View {
-    ScrollView {
+    MacSettingsTabScrollContainer(
+      maxHeight: maxHeight,
+      measuredHeight: measuredHeight,
+      onHeightChange: onHeightChange
+    ) {
       VStack(alignment: .leading, spacing: 12) {
-        storageUsageSection
-        backupAndWorkspaceSection
+        storageSection
+        backupSection
         destructiveActionsSection
       }
-      .padding(20)
-      .frame(maxWidth: .infinity, alignment: .topLeading)
+      .padding(.top, 8)
+      .padding(.bottom, 4)
     }
-    .background(theme.canvas)
-    .macToastOverlay(toastCenter, topInset: 12)
+    .macToastOverlay(toastCenter, topInset: 8)
     .onAppear {
       if let status = data.statusMessage {
         data.statusMessage = nil
@@ -75,15 +82,18 @@ struct MacDataManagementView: View {
     }
     .onDisappear {
       toastCenter.dismiss()
+      clearCacheFeedbackTask?.cancel()
+      clearCacheFeedbackTask = nil
+      didClearCache = false
     }
     .task {
       await data.refreshStorageUsage()
     }
     .confirmationDialog(
-      pendingImport?.kind.title ?? "Import Data",
+      "Import Backup",
       isPresented: Binding(
-        get: { pendingImport != nil },
-        set: { if !$0 { pendingImport = nil } }
+        get: { pendingImportURL != nil },
+        set: { if !$0 { pendingImportURL = nil } }
       ),
       titleVisibility: .visible
     ) {
@@ -93,25 +103,21 @@ struct MacDataManagementView: View {
       Button("Replace Existing", role: .destructive) {
         runPendingImport(strategy: .replaceExisting)
       }
-      Button("Cancel", role: .cancel) { pendingImport = nil }
+      Button("Cancel", role: .cancel) { pendingImportURL = nil }
     } message: {
-      if pendingImport?.kind == .backup {
-        Text("Merge keeps existing local data where possible. Replace uses the backup as the authoritative provider/chat/project/library state. Credentials are never imported.")
-      } else {
-        Text("Merge keeps existing connections. Replace uses the imported connection configuration as authoritative. Credentials are never imported.")
-      }
+      Text("Merge keeps existing local data where possible. Replace uses the backup as the authoritative state. Credentials are never imported.")
     }
     .confirmationDialog(
-      "Remove unreadable chat files?",
+      "Remove corrupted chat files?",
       isPresented: $confirmPurgeQuarantined,
       titleVisibility: .visible
     ) {
-      Button("Remove Unreadable Shards", role: .destructive) {
+      Button("Remove Files", role: .destructive) {
         Task { await data.purgeQuarantinedConversations() }
       }
       Button("Cancel", role: .cancel) {}
     } message: {
-      Text("This permanently deletes \(quarantinedCount) quarantined file\(quarantinedCount == 1 ? "" : "s") that could not be decoded. Healthy conversations are unaffected.")
+      Text("This permanently deletes \(quarantinedCount) unreadable chat file\(quarantinedCount == 1 ? "" : "s") that could not be decoded. Healthy conversations are unaffected.")
     }
     .confirmationDialog(
       "Delete all conversations?",
@@ -124,18 +130,6 @@ struct MacDataManagementView: View {
       Button("Cancel", role: .cancel) {}
     } message: {
       Text("Projects, provider connections, Library items, and credentials remain. Conversation history cannot be recovered unless it exists in a backup.")
-    }
-    .confirmationDialog(
-      "Delete all credentials?",
-      isPresented: $confirmDeleteCredentials,
-      titleVisibility: .visible
-    ) {
-      Button("Delete All Credentials", role: .destructive) {
-        Task { await data.deleteAllCredentials() }
-      }
-      Button("Cancel", role: .cancel) {}
-    } message: {
-      Text("Connections and MCP servers remain configured, but every API key and MCP credential must be entered again.")
     }
     .confirmationDialog(
       "Reset all BYOK Chat data?",
@@ -162,28 +156,28 @@ struct MacDataManagementView: View {
     }
   }
 
-  private var storageUsageSection: some View {
+  private var storageSection: some View {
     MacSettingsCard {
-      HStack(spacing: 8) {
-        Text("Storage usage")
-          .foregroundStyle(theme.textPrimary)
-        Spacer()
-        if data.isBusy || data.isMeasuringStorage {
-          HStack(spacing: 6) {
-            ProgressView()
-              .controlSize(.small)
-            if data.isBusy {
-              Text("Working…")
-                .font(.caption)
-                .foregroundStyle(theme.textSecondary)
-            }
-          }
+      HStack(alignment: .center, spacing: 12) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text("Storage")
+            .foregroundStyle(theme.textPrimary)
+          Text(storageSubtitle)
+            .font(.caption)
+            .foregroundStyle(theme.textSecondary)
+            .monospacedDigit()
         }
-        Button("Refresh") {
-          Task { await data.refreshStorageUsage() }
+
+        Spacer(minLength: 8)
+
+        if let report {
+          Text(formattedBytes(report.totalBytes))
+            .font(.system(size: 12, weight: .medium, design: .monospaced))
+            .foregroundStyle(theme.textSecondary)
+        } else {
+          ProgressView()
+            .controlSize(.small)
         }
-        .buttonStyle(MacSettingsButtonStyle())
-        .disabled(data.isMeasuringStorage || data.isBusy)
       }
 
       if let report, report.hasCleanupWarning || quarantinedCount > 0 {
@@ -192,21 +186,21 @@ struct MacDataManagementView: View {
             warningRow(
               icon: "externaldrive.badge.exclamationmark",
               title: "Mac storage is running low",
-              detail: "Less than 250 MB is available on this Mac. Clear cached thumbnails or remove large chats and files to avoid failed saves."
+              detail: "Less than 250 MB is available on this Mac. Clear cache or remove large chats and files to avoid failed saves."
             )
           }
           if report.isStorageLarge {
             warningRow(
               icon: "internaldrive",
               title: "Local data is over 500 MB",
-              detail: "Consider clearing cached thumbnails or removing older conversations and unused Library files you no longer need."
+              detail: "Consider clearing cache or removing older conversations and unused Library files."
             )
           }
           if quarantinedCount > 0 {
             warningRow(
               icon: "doc.badge.exclamationmark",
-              title: "\(quarantinedCount) unreadable chat \(quarantinedCount == 1 ? "file" : "files") quarantined",
-              detail: "Corrupted conversation files were set aside so the rest of your history stays safe. You can remove them below to reclaim space."
+              title: "\(quarantinedCount) corrupted chat \(quarantinedCount == 1 ? "file" : "files") found",
+              detail: "Unreadable files were set aside so the rest of your history stays safe."
             )
           }
         }
@@ -214,86 +208,36 @@ struct MacDataManagementView: View {
 
       MacSettingsDivider()
 
-      if let report {
-        VStack(alignment: .leading, spacing: 6) {
-          sizeRow("Chats (\(conversationCount))", bytes: report.conversationsBytes)
-          sizeRow("Files & attachments", bytes: report.attachmentsBytes)
-          sizeRow("Cached thumbnails", bytes: report.thumbnailCacheBytes)
-          if report.searchIndexBytes > 0 {
-            sizeRow("Search index", bytes: report.searchIndexBytes)
-          }
-          sizeRow("Analytics & settings", bytes: report.analyticsBytes + report.otherBytes)
-          if report.quarantinedBytes > 0 || quarantinedCount > 0 {
-            sizeRow("Quarantined files", bytes: report.quarantinedBytes)
-          }
-
-          MacSettingsDivider()
-            .padding(.vertical, 2)
-
-          HStack {
-            Text("Total used")
-              .fontWeight(.medium)
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Text(formattedBytes(report.totalBytes))
-              .font(.system(size: 12, weight: .semibold, design: .monospaced))
-              .foregroundStyle(theme.textPrimary)
-          }
-
-          if let available = report.availableDeviceBytes {
-            HStack {
-              Text("Available on Mac")
-                .foregroundStyle(theme.textSecondary)
-              Spacer()
-              Text(formattedBytes(available))
-                .font(.system(size: 12, weight: .medium, design: .monospaced))
-                .foregroundStyle(report.isDeviceSpaceLow ? theme.warning : theme.textSecondary)
+      HStack(spacing: 8) {
+        Text("Cache: \(cacheSizeSummary)")
+          .foregroundStyle(theme.textPrimary)
+          .monospacedDigit()
+        Spacer()
+        Button {
+          clearCacheWithFeedback()
+        } label: {
+          HStack(spacing: 4) {
+            if didClearCache {
+              Image(systemName: "checkmark")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.green)
+              Text("Cleared")
+            } else {
+              Text("Clear Cache")
             }
           }
-        }
-      } else {
-        HStack(spacing: 8) {
-          ProgressView()
-            .controlSize(.small)
-          Text("Calculating storage…")
-            .font(.caption)
-            .foregroundStyle(theme.textSecondary)
-        }
-      }
-
-      MacSettingsDivider()
-
-      HStack {
-        Text("Cached thumbnails")
-          .foregroundStyle(theme.textPrimary)
-        Spacer()
-        Button("Clear") {
-          Task { await data.clearThumbnailCache() }
+          .contentTransition(.opacity)
         }
         .buttonStyle(MacSettingsButtonStyle())
-        .disabled(data.isBusy || (report?.thumbnailCacheBytes ?? 0) == 0)
-      }
-
-      if (report?.searchIndexBytes ?? 0) > 0 {
-        MacSettingsDivider()
-
-        HStack {
-          Text("Search index")
-            .foregroundStyle(theme.textPrimary)
-          Spacer()
-          Button("Clear") {
-            Task { await data.clearSearchIndex() }
-          }
-          .buttonStyle(MacSettingsButtonStyle())
-          .disabled(data.isBusy)
-        }
+        .disabled(data.isBusy || (!didClearCache && cacheBytes == 0))
+        .animation(.easeOut(duration: 0.16), value: didClearCache)
       }
 
       if quarantinedCount > 0 {
         MacSettingsDivider()
 
         HStack {
-          Text("Unreadable shards (\(quarantinedCount))")
+          Text("Corrupted chat files (\(quarantinedCount))")
             .foregroundStyle(theme.textPrimary)
           Spacer()
           Button("Remove…", role: .destructive) {
@@ -303,26 +247,23 @@ struct MacDataManagementView: View {
           .disabled(data.isBusy)
         }
       }
-
-      Text("Cached thumbnails and the search index regenerate automatically when needed and never delete your chats, attachments, or Library files.")
-        .font(.caption)
-        .foregroundStyle(theme.textSecondary)
-        .fixedSize(horizontal: false, vertical: true)
     }
   }
 
-  private var backupAndWorkspaceSection: some View {
+  private var backupSection: some View {
     MacSettingsCard {
       HStack(alignment: .center, spacing: 12) {
         VStack(alignment: .leading, spacing: 2) {
-          Text("Full backup")
+          Text("Backup")
             .foregroundStyle(theme.textPrimary)
-          Text("Chats, attachments, projects, Library, MCP, connections, and default prompt.")
+          Text("Chats, files, projects, providers, and prompts. Credentials are never included.")
             .font(.caption)
             .foregroundStyle(theme.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
         }
+
         Spacer(minLength: 8)
+
         HStack(spacing: 6) {
           Button("Export…") {
             exportBackup()
@@ -330,72 +271,26 @@ struct MacDataManagementView: View {
           .buttonStyle(MacSettingsButtonStyle())
 
           Button("Import…") {
-            chooseImport(kind: .backup)
+            chooseImport()
           }
           .buttonStyle(MacSettingsButtonStyle())
         }
         .disabled(data.isBusy)
       }
 
-      MacSettingsDivider()
+      if app.lastRecoveryBackupURL != nil {
+        MacSettingsDivider()
 
-      HStack(alignment: .center, spacing: 12) {
-        VStack(alignment: .leading, spacing: 2) {
-          Text("Connections only")
+        HStack {
+          Text("Recovery backup")
             .foregroundStyle(theme.textPrimary)
-          Text("Provider configuration without chat history.")
-            .font(.caption)
-            .foregroundStyle(theme.textSecondary)
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        Spacer(minLength: 8)
-        HStack(spacing: 6) {
-          Button("Export…") {
-            exportProviderConfiguration()
-          }
-          .buttonStyle(MacSettingsButtonStyle())
-
-          Button("Import…") {
-            chooseImport(kind: .providers)
-          }
-          .buttonStyle(MacSettingsButtonStyle())
-        }
-        .disabled(data.isBusy)
-      }
-
-      MacSettingsDivider()
-
-      HStack(alignment: .center, spacing: 12) {
-        VStack(alignment: .leading, spacing: 2) {
-          Text("Workspace folder")
-            .foregroundStyle(theme.textPrimary)
-          Text(app.storageEnvironment.rootDirectory.path)
-            .font(.system(size: 10.5, design: .monospaced))
-            .foregroundStyle(theme.textMuted)
-            .lineLimit(1)
-            .truncationMode(.middle)
-            .help(app.storageEnvironment.rootDirectory.path)
-        }
-        Spacer(minLength: 8)
-        HStack(spacing: 6) {
-          if app.lastRecoveryBackupURL != nil {
-            Button("Last Recovery") {
-              app.revealRecoveryBackup()
-            }
-            .buttonStyle(MacSettingsButtonStyle())
-          }
-
+          Spacer(minLength: 8)
           Button("Show in Finder") {
-            app.revealDataDirectory()
+            app.revealRecoveryBackup()
           }
           .buttonStyle(MacSettingsButtonStyle())
         }
       }
-
-      Text("Backups and connection exports never include API keys, secret headers, or MCP credentials.")
-        .font(.caption)
-        .foregroundStyle(theme.textMuted)
-        .fixedSize(horizontal: false, vertical: true)
     }
   }
 
@@ -415,46 +310,16 @@ struct MacDataManagementView: View {
       MacSettingsDivider()
 
       HStack {
-        Text("Delete all credentials")
+        Text("Reset app data")
           .foregroundStyle(theme.textPrimary)
         Spacer()
-        Button("Delete…", role: .destructive) {
-          confirmDeleteCredentials = true
+        Button("Reset…", role: .destructive) {
+          confirmResetApplication = true
         }
         .buttonStyle(MacSettingsButtonStyle(isDestructive: true))
       }
-
-      MacSettingsDivider()
-
-      VStack(alignment: .leading, spacing: 4) {
-        HStack {
-          Text("Reset all application data")
-            .foregroundStyle(theme.textPrimary)
-          Spacer()
-          Button("Reset…", role: .destructive) {
-            confirmResetApplication = true
-          }
-          .buttonStyle(MacSettingsButtonStyle(isDestructive: true))
-        }
-
-        Text("Moves the workspace to a recovery folder first, then removes provider/MCP credentials and telemetry. Keychain credentials cannot be recovered from the workspace backup.")
-          .font(.caption)
-          .foregroundStyle(theme.textSecondary)
-          .fixedSize(horizontal: false, vertical: true)
-      }
     }
     .disabled(data.isBusy)
-  }
-
-  private func sizeRow(_ title: String, bytes: Int64) -> some View {
-    HStack {
-      Text(title)
-        .foregroundStyle(theme.textSecondary)
-      Spacer()
-      Text(formattedBytes(bytes))
-        .font(.system(size: 12, weight: .medium, design: .monospaced))
-        .foregroundStyle(theme.textSecondary)
-    }
   }
 
   private func warningRow(icon: String, title: String, detail: String) -> some View {
@@ -490,17 +355,29 @@ struct MacDataManagementView: View {
     ByteCountFormatter.string(fromByteCount: max(0, bytes), countStyle: .file)
   }
 
+  private func clearCacheWithFeedback() {
+    guard !data.isBusy else { return }
+    Task { @MainActor in
+      let cleared = await data.clearCache()
+      guard cleared else { return }
+      clearCacheFeedbackTask?.cancel()
+      withAnimation(.easeOut(duration: 0.16)) {
+        didClearCache = true
+      }
+      clearCacheFeedbackTask = Task { @MainActor in
+        try? await Task.sleep(for: .seconds(1.5))
+        guard !Task.isCancelled else { return }
+        withAnimation(.easeOut(duration: 0.2)) {
+          didClearCache = false
+        }
+      }
+    }
+  }
+
   private func exportBackup() {
     Task { @MainActor in
       guard let bytes = await data.makeBackupData() else { return }
       await saveJSON(bytes, suggestedName: "BYOKchat-backup")
-    }
-  }
-
-  private func exportProviderConfiguration() {
-    Task { @MainActor in
-      guard let bytes = await data.makeProviderConfigurationData() else { return }
-      await saveJSON(bytes, suggestedName: "BYOKchat-connections")
     }
   }
 
@@ -524,7 +401,7 @@ struct MacDataManagementView: View {
     }
   }
 
-  private func chooseImport(kind: PendingImport.Kind) {
+  private func chooseImport() {
     Task { @MainActor in
       let panel = NSOpenPanel()
       panel.allowedContentTypes = [.json]
@@ -533,7 +410,7 @@ struct MacDataManagementView: View {
       panel.canChooseDirectories = false
       let response = await presentPanel(panel)
       guard response == .OK, let url = panel.url else { return }
-      pendingImport = PendingImport(kind: kind, url: url)
+      pendingImportURL = url
     }
   }
 
@@ -545,15 +422,10 @@ struct MacDataManagementView: View {
   }
 
   private func runPendingImport(strategy: ProviderImportStrategy) {
-    guard let pending = pendingImport else { return }
-    pendingImport = nil
+    guard let url = pendingImportURL else { return }
+    pendingImportURL = nil
     Task { @MainActor in
-      switch pending.kind {
-      case .backup:
-        await data.importBackup(from: pending.url, strategy: strategy)
-      case .providers:
-        await data.importProviderConfiguration(from: pending.url, strategy: strategy)
-      }
+      await data.importBackup(from: url, strategy: strategy)
     }
   }
 

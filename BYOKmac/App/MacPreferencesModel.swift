@@ -53,6 +53,7 @@ final class MacPreferencesModel {
 
   private enum Key {
     static let defaultSystemPrompt = "defaultSystemPrompt"
+    static let globalPromptPresets = "byokchat.globalPromptPresets"
     static let transcriptFontSize = "byokchat.transcriptFontSize"
     static let showMenuBarQuickChat = "byokchat.quickChat.showMenuBar"
     static let quickChatAlwaysOnTop = "byokchat.quickChat.alwaysOnTop"
@@ -85,6 +86,13 @@ final class MacPreferencesModel {
 
   var hasDefaultSystemPrompt: Bool {
     !Self.normalizedSystemPrompt(defaultSystemPrompt).isEmpty
+  }
+
+  private(set) var globalPromptPresets: [ProjectPromptPreset] = [] {
+    didSet {
+      guard oldValue != globalPromptPresets else { return }
+      persistGlobalPromptPresets()
+    }
   }
 
   var transcriptFontSize: Double {
@@ -179,6 +187,13 @@ final class MacPreferencesModel {
     defaultSystemPrompt = Self.normalizedSystemPrompt(
       defaults.string(forKey: Key.defaultSystemPrompt) ?? ""
     )
+    if let encodedPrompts = defaults.data(forKey: Key.globalPromptPresets),
+      let decodedPrompts = try? JSONDecoder().decode([ProjectPromptPreset].self, from: encodedPrompts)
+    {
+      globalPromptPresets = GlobalPromptPresetPolicy.sanitized(decodedPrompts)
+    } else {
+      globalPromptPresets = []
+    }
     let storedFontSize = defaults.object(forKey: Key.transcriptFontSize) as? Double
     transcriptFontSize = Self.clampedTranscriptFontSize(
       storedFontSize ?? Self.defaultTranscriptFontSize
@@ -227,8 +242,45 @@ final class MacPreferencesModel {
     MacSidebarPinStore.clear(in: defaults)
   }
 
+  @discardableResult
+  func upsertGlobalPromptPreset(_ preset: ProjectPromptPreset) -> String? {
+    do {
+      globalPromptPresets = try GlobalPromptPresetPolicy.validateUpsert(
+        preset,
+        into: globalPromptPresets
+      )
+      return nil
+    } catch {
+      return error.localizedDescription
+    }
+  }
+
+  func deleteGlobalPromptPreset(_ id: String) {
+    globalPromptPresets.removeAll { $0.id == id }
+  }
+
+  func applyImportedGlobalPromptPresets(
+    _ imported: [ProjectPromptPreset],
+    strategy: ProviderImportStrategy
+  ) {
+    globalPromptPresets = GlobalPromptPresetPolicy.merged(
+      existing: globalPromptPresets,
+      imported: imported,
+      strategy: strategy
+    )
+  }
+
+  private func persistGlobalPromptPresets() {
+    if globalPromptPresets.isEmpty {
+      defaults.removeObject(forKey: Key.globalPromptPresets)
+    } else if let encoded = try? JSONEncoder().encode(globalPromptPresets) {
+      defaults.set(encoded, forKey: Key.globalPromptPresets)
+    }
+  }
+
   func reset() {
     defaultSystemPrompt = ""
+    globalPromptPresets = []
     transcriptFontSize = Self.defaultTranscriptFontSize
     showMenuBarQuickChat = true
     quickChatAlwaysOnTop = true

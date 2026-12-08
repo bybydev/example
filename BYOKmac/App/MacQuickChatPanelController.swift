@@ -30,6 +30,7 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
   private let proGateCenter: MacProGateCenter
   private let analytics: AppAnalyticsClient
   private let onOpenMainWindow: @MainActor () -> Void
+  private let onOpenSettings: @MainActor () -> Void
 
   private var panel: MacQuickChatPanel?
 
@@ -42,13 +43,15 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
     purchases: PurchaseManager,
     proGateCenter: MacProGateCenter,
     analytics: AppAnalyticsClient,
-    onOpenMainWindow: @escaping @MainActor () -> Void
+    onOpenMainWindow: @escaping @MainActor () -> Void,
+    onOpenSettings: @escaping @MainActor () -> Void
   ) {
     self.model = model
     self.purchases = purchases
     self.proGateCenter = proGateCenter
     self.analytics = analytics
     self.onOpenMainWindow = onOpenMainWindow
+    self.onOpenSettings = onOpenSettings
     super.init()
   }
 
@@ -167,6 +170,12 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
       onOpenProvidersInMainWindow: { [weak self] in
         self?.openProvidersInMainWindow()
       },
+      onOpenSettings: { [weak self] tab in
+        if let tab {
+          MacSettingsRouter.shared.request(tab)
+        }
+        self?.onOpenSettings()
+      },
       onClose: { [weak self] in
         self?.hide()
       }
@@ -174,6 +183,8 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
     .macAppTheme(model.themeStore, purchaseManager: purchases)
     .environment(purchases)
     .environment(proGateCenter)
+    .environment(model.preferences)
+    .environment(MacSettingsRouter.shared)
     .managesAnalytics(analytics)
 
     let hostingController = NSHostingController(rootView: rootView)
