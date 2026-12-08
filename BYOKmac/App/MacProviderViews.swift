@@ -140,6 +140,7 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
     let displayName: String
     let subtitleID: String?
     let searchKey: String
+    let isDefault: Bool
     let isFavorite: Bool
     let isManual: Bool
     let isHidden: Bool
@@ -158,6 +159,7 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
 
   static func makeRow(
     from record: AccountModelRecord,
+    isDefault: Bool = false,
     capabilities: ResolvedModelCapabilities? = nil
   ) -> RowItem {
     let modelID = record.model.id
@@ -186,6 +188,7 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
       displayName: displayName,
       subtitleID: subtitleID,
       searchKey: searchKey,
+      isDefault: isDefault,
       isFavorite: record.isFavorite,
       isManual: record.isManual,
       isHidden: record.isHidden,
@@ -200,6 +203,7 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
 
   static func makeUnlistedRow(
     modelID: ModelID,
+    isDefault: Bool = false,
     capabilities: ResolvedModelCapabilities? = nil
   ) -> RowItem {
     let contextLabel = capabilities?.contextWindow.map {
@@ -210,6 +214,7 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
       displayName: modelID.rawValue,
       subtitleID: nil,
       searchKey: modelID.rawValue.lowercased(),
+      isDefault: isDefault,
       isFavorite: false,
       isManual: false,
       isHidden: false,
@@ -224,14 +229,74 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
 
   static func makeRows(
     from records: [AccountModelRecord],
+    defaultModelID: ModelID? = nil,
     capabilitiesFor: ((AccountModelRecord) -> ResolvedModelCapabilities)? = nil
   ) -> [RowItem] {
     var rows: [RowItem] = []
     rows.reserveCapacity(records.count)
     for record in records {
-      rows.append(makeRow(from: record, capabilities: capabilitiesFor?(record)))
+      rows.append(
+        makeRow(
+          from: record,
+          isDefault: record.model.id == defaultModelID,
+          capabilities: capabilitiesFor?(record)
+        )
+      )
     }
     return rows
+  }
+
+  struct ProviderSubtitle: Equatable, Sendable {
+    let text: String
+    let isWarning: Bool
+  }
+
+  static func providerSubtitle(
+    label: String,
+    providerName: String,
+    needsCredential: Bool,
+    hasAvailableModels: Bool
+  ) -> ProviderSubtitle? {
+    if needsCredential {
+      return ProviderSubtitle(text: "API key", isWarning: true)
+    }
+    if !hasAvailableModels {
+      return ProviderSubtitle(text: "No models", isWarning: true)
+    }
+    let trimmedLabel = label.trimmingCharacters(in: .whitespacesAndNewlines)
+    let trimmedProvider = providerName.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !trimmedProvider.isEmpty,
+      trimmedLabel.caseInsensitiveCompare(trimmedProvider) != .orderedSame
+    {
+      return ProviderSubtitle(text: trimmedProvider, isWarning: false)
+    }
+    return nil
+  }
+
+  static func makeStagedManualRow(
+    modelID: ModelID,
+    isDefault: Bool = false,
+    capabilities: ResolvedModelCapabilities? = nil
+  ) -> RowItem {
+    let contextLabel = capabilities?.contextWindow.map {
+      "\($0.formatted(.number.notation(.compactName))) ctx"
+    }
+    return RowItem(
+      id: modelID,
+      displayName: modelID.rawValue,
+      subtitleID: nil,
+      searchKey: modelID.rawValue.lowercased(),
+      isDefault: isDefault,
+      isFavorite: false,
+      isManual: true,
+      isHidden: false,
+      isAvailable: true,
+      contextLabel: contextLabel,
+      supportsVision: capabilities?[.imageInput] == .supported,
+      supportsFiles: capabilities?[.fileInput] == .supported,
+      supportsReasoning: capabilities?[.reasoning] == .supported,
+      supportsTools: capabilities?[.tools] == .supported
+    )
   }
 
   static func filterRows(_ rows: [RowItem], query: String) -> [RowItem] {
@@ -265,9 +330,10 @@ struct MacComposerModelPopover: View {
   let manageProviders: () -> Void
   let onCommit: (MacChatTarget) async -> Bool
 
+  @Environment(\.dismiss) private var dismiss
+
   @State private var accountID: ProviderAccountID?
-  @State private var activeAccountID: ProviderAccountID?
-  @State private var activeModelID: ModelID?
+  @State private var modelID: ModelID?
   @State private var reasoning: ReasoningOptions?
   @State private var searchText = ""
   @State private var cachedAccounts: [ProviderAccount] = []
@@ -275,6 +341,7 @@ struct MacComposerModelPopover: View {
   @State private var filteredRows: [MacComposerModelPickerSupport.RowItem] = []
   @State private var showingManualEntry = false
   @State private var manualModelDraft = ""
+  @State private var stagedManualModelIDs: Set<ModelID> = []
   @State private var isRefreshing = false
   @State private var isSaving = false
   @State private var statusMessage: String?
@@ -313,7 +380,10 @@ struct MacComposerModelPopover: View {
     }
 
     let initialRows = seedAccountID.map { id in
-      MacComposerModelPickerSupport.makeRows(from: providers.models(for: id)) { record in
+      MacComposerModelPickerSupport.makeRows(
+        from: providers.models(for: id),
+        defaultModelID: providers.account(id)?.defaultModelID
+      ) { record in
         providers.capabilities(accountID: id, modelID: record.model.id)
       }
     } ?? []
@@ -325,8 +395,7 @@ struct MacComposerModelPopover: View {
     }
 
     _accountID = State(initialValue: seedAccountID)
-    _activeAccountID = State(initialValue: initialTarget?.accountID ?? seedAccountID)
-    _activeModelID = State(initialValue: initialTarget?.modelID ?? seedModelID)
+    _modelID = State(initialValue: seedModelID)
     _reasoning = State(initialValue: control.normalize(initialTarget?.reasoning))
     _cachedAccounts = State(initialValue: sortedAccounts)
     _cachedRows = State(initialValue: initialRows)
@@ -352,14 +421,34 @@ struct MacComposerModelPopover: View {
     return cachedAccounts.first { $0.id == accountID }
   }
 
-  private var selectedAccountNeedsCredential: Bool {
-    guard let account = selectedAccount else { return false }
+  private func needsCredential(for account: ProviderAccount) -> Bool {
     let definition = providers.provider(for: account.providerID) ?? account.definition
     return definition.requiresCredential && !providers.hasCredential(account.id)
   }
 
+  private func hasAvailableModels(for account: ProviderAccount) -> Bool {
+    providers.models(for: account.id).contains(where: \.isAvailable)
+  }
+
+  private var selectedAccountNeedsCredential: Bool {
+    guard let account = selectedAccount else { return false }
+    return needsCredential(for: account)
+  }
+
   private var canSelectFromCurrentAccount: Bool {
     selectedAccount != nil && !selectedAccountNeedsCredential
+  }
+
+  private var selectedRecord: AccountModelRecord? {
+    guard let accountID, let modelID else { return nil }
+    return providers.modelRecord(for: accountID, modelID: modelID)
+  }
+
+  private var selectedModelIsUnavailable: Bool {
+    guard let modelID else { return false }
+    if stagedManualModelIDs.contains(modelID) { return false }
+    guard let record = selectedRecord else { return true }
+    return !record.isAvailable
   }
 
   private var supportsModelDiscovery: Bool {
@@ -371,8 +460,8 @@ struct MacComposerModelPopover: View {
   }
 
   private var activeCapabilities: ResolvedModelCapabilities? {
-    guard let activeAccountID, let activeModelID else { return nil }
-    return providers.capabilities(accountID: activeAccountID, modelID: activeModelID)
+    guard let accountID, let modelID else { return nil }
+    return providers.capabilities(accountID: accountID, modelID: modelID)
   }
 
   private var activeReasoningControl: ModelReasoningControl {
@@ -380,7 +469,7 @@ struct MacComposerModelPopover: View {
   }
 
   private func anthropicOutputLimit(for options: ReasoningOptions?) -> Int? {
-    guard let activeAccountID, providers.account(activeAccountID)?.kind == .anthropic else {
+    guard let accountID, providers.account(accountID)?.kind == .anthropic else {
       return nil
     }
     let fallback = AnthropicMessagesAdapter.defaultMaxTokens(
@@ -397,42 +486,58 @@ struct MacComposerModelPopover: View {
     )
   }
 
+  private var canCommit: Bool {
+    guard let account = selectedAccount, account.isEnabled, !selectedAccountNeedsCredential else {
+      return false
+    }
+    guard modelID != nil, !selectedModelIsUnavailable else { return false }
+    return reasoningError == nil && !isSaving
+  }
+
   private var catalogSignature: String {
     let count = accountID.map { providers.models(for: $0).count } ?? 0
+    let defaultID = accountID.flatMap { providers.account($0)?.defaultModelID?.rawValue } ?? ""
     let refreshStamp = accountID.flatMap { providers.lastModelRefreshAt(for: $0)?.timeIntervalSince1970 } ?? 0
-    return "\(accountID?.rawValue ?? ""):\(count):\(providers.modelCatalogRevision):\(refreshStamp)"
+    return "\(accountID?.rawValue ?? ""):\(count):\(defaultID):\(providers.modelCatalogRevision):\(refreshStamp)"
   }
 
   var body: some View {
     VStack(spacing: 0) {
-      if cachedAccounts.count > 1 {
-        providerStrip
-        Divider()
-      } else if let account = selectedAccount {
-        singleProviderHeader(account)
-        Divider()
-      }
-
-      searchBar
-
-      if showingManualEntry {
-        Divider()
-        manualEntryBar
-      }
-
-      if let warning = accountWarningMessage {
-        Divider()
-        warningStrip(warning)
-      }
+      headerBar
 
       Divider()
 
-      modelList
+      HStack(spacing: 0) {
+        providerSidebar
+          .frame(width: 184)
+          .background(MacDesignTokens.Colors.surface.opacity(0.42))
 
-      if accountID == activeAccountID,
-        !activeReasoningControl.choices.isEmpty,
-        activeAccountID != nil,
-        activeModelID != nil
+        Divider()
+
+        VStack(spacing: 0) {
+          searchBar
+
+          if showingManualEntry {
+            Divider()
+            manualEntryBar
+          }
+
+          if let warning = accountWarningMessage {
+            Divider()
+            warningStrip(warning)
+          }
+
+          Divider()
+
+          modelList
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+      if !activeReasoningControl.choices.isEmpty,
+        accountID != nil,
+        modelID != nil
       {
         Divider()
         reasoningFooter
@@ -442,8 +547,9 @@ struct MacComposerModelPopover: View {
 
       bottomFooter
     }
-    .frame(width: 392, height: 472)
+    .frame(width: 560, height: 472)
     .background(MacDesignTokens.Colors.canvas)
+    .interactiveDismissDisabled(isSaving)
     .onAppear {
       searchFocused = true
     }
@@ -455,53 +561,78 @@ struct MacComposerModelPopover: View {
     }
   }
 
-  private var providerStrip: some View {
-    ScrollViewReader { proxy in
-      ScrollView(.horizontal, showsIndicators: false) {
-        HStack(spacing: 6) {
-          ForEach(cachedAccounts) { account in
-            let isSelected = account.id == accountID
-            let isActiveTarget = account.id == activeAccountID
-            let ready = providers.isReady(account)
-            MacComposerProviderChip(
-              account: account,
-              isSelected: isSelected,
-              isActiveTarget: isActiveTarget,
-              isReady: ready
-            ) {
-              selectAccount(account.id)
-            }
-            .id(account.id)
-          }
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
+  private var headerBar: some View {
+    HStack(alignment: .center, spacing: 8) {
+      VStack(alignment: .leading, spacing: 2) {
+        Text("Provider & Model")
+          .font(.system(size: 13.5, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        Text("Choose the target for this chat.")
+          .font(.caption)
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
       }
-      .onAppear {
-        if let accountID {
-          proxy.scrollTo(accountID, anchor: .center)
-        }
-      }
+      Spacer(minLength: 8)
     }
+    .padding(.horizontal, 14)
+    .padding(.vertical, 10)
     .background(MacDesignTokens.Colors.surface.opacity(0.6))
   }
 
-  private func singleProviderHeader(_ account: ProviderAccount) -> some View {
-    let ready = providers.isReady(account)
-    return HStack(spacing: 8) {
-      MacProviderMark(account: account, size: 20, isReady: ready)
-      Text(account.label)
-        .font(.system(size: 12.5, weight: .semibold))
-        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-        .lineLimit(1)
-      Spacer(minLength: 6)
-      Text(providerDisplayName(account.kind))
-        .font(.caption)
-        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+  private var providerSidebar: some View {
+    VStack(spacing: 0) {
+      if cachedAccounts.isEmpty {
+        VStack(spacing: 6) {
+          Image(systemName: "sparkles")
+            .font(.system(size: 16))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          Text("No Providers")
+            .font(.caption.weight(.medium))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      } else {
+        ScrollViewReader { proxy in
+          ScrollView {
+            LazyVStack(alignment: .leading, spacing: 2) {
+              ForEach(cachedAccounts) { account in
+                let isSelected = account.id == accountID
+                let ready = providers.isReady(account)
+                let subtitle = MacComposerModelPickerSupport.providerSubtitle(
+                  label: account.label,
+                  providerName: providerDisplayName(account.kind),
+                  needsCredential: needsCredential(for: account),
+                  hasAvailableModels: hasAvailableModels(for: account)
+                )
+                MacComposerProviderRow(
+                  account: account,
+                  subtitle: subtitle,
+                  isSelected: isSelected,
+                  isReady: ready
+                ) {
+                  selectAccount(account.id)
+                }
+                .id(account.id)
+              }
+            }
+            .padding(6)
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .onAppear {
+            if let accountID {
+              proxy.scrollTo(accountID, anchor: .center)
+            }
+          }
+        }
+      }
+
+      Divider()
+
+      MacComposerAddProviderRow {
+        manageProviders()
+      }
+      .padding(6)
+      .disabled(isSaving)
     }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 8)
-    .background(MacDesignTokens.Colors.surface.opacity(0.6))
   }
 
   private var searchBar: some View {
@@ -588,12 +719,12 @@ struct MacComposerModelPopover: View {
         .font(.system(size: 12))
         .focused($manualFieldFocused)
         .onSubmit {
-          commitManualModel()
+          stageManualModel()
         }
       Button("Use") {
-        commitManualModel()
+        stageManualModel()
       }
-      .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+      .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
       .disabled(
         manualModelDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
           || !canSelectFromCurrentAccount
@@ -611,6 +742,11 @@ struct MacComposerModelPopover: View {
     }
     if let errorMessage {
       return errorMessage
+    }
+    if selectedModelIsUnavailable {
+      return selectedRecord == nil
+        ? "The current model is not in your saved models. Choose another model or enter a custom ID."
+        : "The current model is no longer reported by this provider. Choose another model or enter a custom ID."
     }
     return nil
   }
@@ -637,35 +773,47 @@ struct MacComposerModelPopover: View {
     .background(Color.orange.opacity(0.10))
   }
 
-  private var unlistedActiveRow: MacComposerModelPickerSupport.RowItem? {
+  private var pinnedStagedRow: MacComposerModelPickerSupport.RowItem? {
     guard trimmedQuery.isEmpty,
       let accountID,
-      accountID == activeAccountID,
-      let activeModelID,
-      !filteredRows.contains(where: { $0.id == activeModelID })
+      let modelID,
+      !filteredRows.contains(where: { $0.id == modelID })
     else { return nil }
-    let capabilities = providers.capabilities(accountID: accountID, modelID: activeModelID)
+    let capabilities = providers.capabilities(accountID: accountID, modelID: modelID)
+    let isDefault = providers.account(accountID)?.defaultModelID == modelID
+    if stagedManualModelIDs.contains(modelID) {
+      return MacComposerModelPickerSupport.makeStagedManualRow(
+        modelID: modelID,
+        isDefault: isDefault,
+        capabilities: capabilities
+      )
+    }
     if let hiddenRecord = providers.models(for: accountID, includeHidden: true)
-      .first(where: { $0.model.id == activeModelID })
+      .first(where: { $0.model.id == modelID })
     {
-      return MacComposerModelPickerSupport.makeRow(from: hiddenRecord, capabilities: capabilities)
+      return MacComposerModelPickerSupport.makeRow(
+        from: hiddenRecord,
+        isDefault: isDefault,
+        capabilities: capabilities
+      )
     }
     return MacComposerModelPickerSupport.makeUnlistedRow(
-      modelID: activeModelID,
+      modelID: modelID,
+      isDefault: isDefault,
       capabilities: capabilities
     )
   }
 
   @ViewBuilder
   private var modelList: some View {
-    let pinnedCurrent = unlistedActiveRow
+    let pinnedCurrent = pinnedStagedRow
     if selectedAccount == nil {
       ContentUnavailableView {
         Label("No Enabled Providers", systemImage: "sparkles")
       } description: {
         Text("Add or enable a provider connection to pick a model.")
       } actions: {
-        Button("Manage Providers…", action: manageProviders)
+        Button("Add Provider…", action: manageProviders)
           .buttonStyle(MacActionButtonStyle(.primary, size: .small))
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -687,7 +835,7 @@ struct MacComposerModelPopover: View {
         if !trimmedQuery.isEmpty, canSelectFromCurrentAccount {
           Button("Use \"\(trimmedQuery)\"") {
             manualModelDraft = trimmedQuery
-            commitManualModel()
+            stageManualModel()
           }
           .buttonStyle(MacActionButtonStyle(.primary, size: .small))
         } else if supportsModelDiscovery, canSelectFromCurrentAccount {
@@ -719,19 +867,18 @@ struct MacComposerModelPopover: View {
         .task(id: accountID) {
           guard trimmedQuery.isEmpty,
             let accountID,
-            accountID == activeAccountID,
-            let activeModelID
+            let scrollModelID = modelID ?? providers.usableModelID(for: accountID)
           else { return }
           await Task.yield()
           guard !Task.isCancelled else { return }
-          proxy.scrollTo(activeModelID, anchor: .center)
+          proxy.scrollTo(scrollModelID, anchor: .center)
         }
       }
     }
   }
 
   private func modelRowView(_ row: MacComposerModelPickerSupport.RowItem) -> some View {
-    let isCurrent = accountID == activeAccountID && row.id == activeModelID
+    let isCurrent = row.id == modelID
     return MacComposerModelRow(
       row: row,
       isSelected: isCurrent,
@@ -756,7 +903,7 @@ struct MacComposerModelPopover: View {
 
         Spacer(minLength: 6)
 
-        if control.choices.count <= 5 {
+        if control.choices.count <= 7 {
           HStack(spacing: 4) {
             ForEach(control.choices, id: \.self) { choice in
               MacComposerReasoningChip(
@@ -797,16 +944,11 @@ struct MacComposerModelPopover: View {
           ), format: .number)
           .textFieldStyle(.roundedBorder)
           .controlSize(.small)
-          .frame(width: 90)
-          .onSubmit {
-            applyCurrentReasoning()
-          }
+          .frame(width: 96)
 
-          Button("Apply") {
-            applyCurrentReasoning()
-          }
-          .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
-          .disabled(reasoningError != nil || isSaving)
+          Text("tokens")
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
 
           Spacer(minLength: 0)
         }
@@ -819,7 +961,7 @@ struct MacComposerModelPopover: View {
           .fixedSize(horizontal: false, vertical: true)
       }
     }
-    .padding(.horizontal, 12)
+    .padding(.horizontal, 14)
     .padding(.vertical, 8)
     .background(MacDesignTokens.Colors.surface.opacity(0.45))
   }
@@ -837,7 +979,7 @@ struct MacComposerModelPopover: View {
           .font(.caption)
           .foregroundStyle(MacDesignTokens.Colors.textMuted)
           .lineLimit(1)
-      } else {
+      } else if selectedAccount != nil {
         Text(
           trimmedQuery.isEmpty
             ? "\(cachedRows.count) \(cachedRows.count == 1 ? "model" : "models")"
@@ -849,22 +991,41 @@ struct MacComposerModelPopover: View {
 
       Spacer(minLength: 8)
 
-      Button("Manage Providers…") {
-        manageProviders()
+      Button("Cancel") {
+        dismiss()
       }
-      .buttonStyle(MacActionButtonStyle(.subtle, size: .small))
+      .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
+      .keyboardShortcut(.cancelAction)
+      .disabled(isSaving)
+
+      Button("Done") {
+        commit()
+      }
+      .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+      .keyboardShortcut((showingManualEntry || !trimmedQuery.isEmpty) ? nil : .defaultAction)
+      .disabled(!canCommit)
     }
-    .padding(.horizontal, 10)
-    .frame(height: 36)
+    .padding(.horizontal, 14)
+    .frame(height: 42)
     .background(MacDesignTokens.Colors.surface.opacity(0.6))
   }
 
   private func selectAccount(_ id: ProviderAccountID) {
-    guard id != accountID else { return }
+    guard id != accountID, !isSaving else { return }
     accountID = id
+    stagedManualModelIDs.removeAll()
     statusMessage = nil
     errorMessage = nil
     showingManualEntry = false
+    manualModelDraft = ""
+    let nextModelID = providers.usableModelID(for: id)
+    modelID = nextModelID
+    if let nextModelID {
+      let control = providers.capabilities(accountID: id, modelID: nextModelID).reasoning
+      reasoning = control.normalize(reasoning)
+    } else {
+      reasoning = nil
+    }
     rebuildAccountRows()
   }
 
@@ -875,8 +1036,10 @@ struct MacComposerModelPopover: View {
       filteredRows = []
       return
     }
-    let rows = MacComposerModelPickerSupport.makeRows(from: providers.models(for: accountID)) {
-      record in
+    let rows = MacComposerModelPickerSupport.makeRows(
+      from: providers.models(for: accountID),
+      defaultModelID: providers.account(accountID)?.defaultModelID
+    ) { record in
       providers.capabilities(accountID: accountID, modelID: record.model.id)
     }
     cachedRows = rows
@@ -894,88 +1057,59 @@ struct MacComposerModelPopover: View {
     }
   }
 
-  private func selectModel(_ modelID: ModelID) {
+  private func selectModel(_ id: ModelID) {
     guard let accountID, canSelectFromCurrentAccount, !isSaving else { return }
-    if accountID == activeAccountID && modelID == activeModelID {
-      return
-    }
-    let control = providers.capabilities(accountID: accountID, modelID: modelID).reasoning
-    let normalized = control.normalize(reasoning)
+    modelID = id
+    errorMessage = nil
+    let control = providers.capabilities(accountID: accountID, modelID: id).reasoning
+    reasoning = control.normalize(reasoning)
+  }
+
+  private func stageManualModel() {
+    let trimmed = manualModelDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty, let accountID, canSelectFromCurrentAccount, !isSaving else { return }
+    let id = ModelID(rawValue: trimmed)
+    stagedManualModelIDs.insert(id)
+    modelID = id
+    let control = providers.capabilities(accountID: accountID, modelID: id).reasoning
+    reasoning = control.normalize(reasoning)
+    manualModelDraft = ""
+    showingManualEntry = false
+    searchText = ""
+    errorMessage = nil
+    searchFocused = true
+  }
+
+  private func applyReasoningChoice(_ choice: ReasoningChoice) {
+    reasoning = activeReasoningControl.options(for: choice, preserving: reasoning)
+    errorMessage = nil
+  }
+
+  private func commit() {
+    guard canCommit, let accountID, let modelID else { return }
+    let normalized = activeReasoningControl.normalize(reasoning)
     let target = MacChatTarget(
       accountID: accountID,
       modelID: modelID,
       reasoning: normalized
     )
-    isSaving = true
-    errorMessage = nil
-    Task { @MainActor in
-      defer { isSaving = false }
-      if await onCommit(target) {
-        activeAccountID = accountID
-        activeModelID = modelID
-        reasoning = normalized
-        statusMessage = "Model updated"
-      } else {
-        errorMessage = "Could not switch to this model."
-      }
-    }
-  }
-
-  private func commitManualModel() {
-    let trimmed = manualModelDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !trimmed.isEmpty, let accountID, canSelectFromCurrentAccount, !isSaving else { return }
-    let id = ModelID(rawValue: trimmed)
-    let control = providers.capabilities(accountID: accountID, modelID: id).reasoning
-    let normalized = control.normalize(reasoning)
-    let target = MacChatTarget(accountID: accountID, modelID: id, reasoning: normalized)
+    let needsEnsureModel =
+      stagedManualModelIDs.contains(modelID) || selectedRecord?.isHidden == true
     isSaving = true
     errorMessage = nil
     Task { @MainActor in
       defer { isSaving = false }
       do {
-        try await providers.ensureSelectableModel(id, for: accountID)
+        if needsEnsureModel {
+          try await providers.ensureSelectableModel(modelID, for: accountID)
+        }
         if await onCommit(target) {
-          activeAccountID = accountID
-          activeModelID = id
-          reasoning = normalized
-          manualModelDraft = ""
-          showingManualEntry = false
-          rebuildAccountRows()
-          statusMessage = "Model updated"
+          dismiss()
         } else {
-          errorMessage = "Could not switch to \"\(trimmed)\"."
+          errorMessage = "Could not apply the selected model."
         }
       } catch {
         errorMessage = error.localizedDescription
-      }
-    }
-  }
-
-  private func applyReasoningChoice(_ choice: ReasoningChoice) {
-    let updated = activeReasoningControl.options(for: choice, preserving: reasoning)
-    reasoning = updated
-    if choice != .budget {
-      applyCurrentReasoning()
-    }
-  }
-
-  private func applyCurrentReasoning() {
-    guard let activeAccountID, let activeModelID, reasoningError == nil, !isSaving else { return }
-    let normalized = activeReasoningControl.normalize(reasoning)
-    let target = MacChatTarget(
-      accountID: activeAccountID,
-      modelID: activeModelID,
-      reasoning: normalized
-    )
-    isSaving = true
-    errorMessage = nil
-    Task { @MainActor in
-      defer { isSaving = false }
-      if await onCommit(target) {
-        reasoning = normalized
-        statusMessage = "Reasoning updated"
-      } else {
-        errorMessage = "Could not update reasoning."
       }
     }
   }
@@ -993,6 +1127,17 @@ struct MacComposerModelPopover: View {
       )
       guard accountID == requestedAccount else { return }
       rebuildAccountRows()
+      if modelID == nil {
+        let fallbackModelID = providers.usableModelID(for: requestedAccount)
+        modelID = fallbackModelID
+        if let fallbackModelID {
+          let control = providers.capabilities(
+            accountID: requestedAccount,
+            modelID: fallbackModelID
+          ).reasoning
+          reasoning = control.normalize(reasoning)
+        }
+      }
       switch result {
       case .refreshed:
         statusMessage = "Models updated"
@@ -1008,10 +1153,10 @@ struct MacComposerModelPopover: View {
   }
 }
 
-private struct MacComposerProviderChip: View {
+private struct MacComposerProviderRow: View {
   let account: ProviderAccount
+  let subtitle: MacComposerModelPickerSupport.ProviderSubtitle?
   let isSelected: Bool
-  let isActiveTarget: Bool
   let isReady: Bool
   let action: () -> Void
 
@@ -1019,44 +1164,85 @@ private struct MacComposerProviderChip: View {
 
   var body: some View {
     Button(action: action) {
-      HStack(spacing: 5) {
-        MacProviderMark(account: account, size: 16, isReady: isReady)
-        Text(account.label)
-          .font(.system(size: 11.5, weight: isSelected ? .semibold : .medium))
-          .foregroundStyle(
-            isSelected ? MacDesignTokens.Colors.textPrimary : MacDesignTokens.Colors.textMuted
-          )
-          .lineLimit(1)
-        if !isReady {
-          Circle()
-            .fill(Color.orange)
-            .frame(width: 5, height: 5)
-        } else if isActiveTarget && !isSelected {
-          Circle()
-            .fill(MacDesignTokens.Colors.accent)
-            .frame(width: 5, height: 5)
+      HStack(spacing: 8) {
+        MacProviderMark(account: account, size: 22, isReady: isReady)
+
+        VStack(alignment: .leading, spacing: 1.5) {
+          Text(account.label)
+            .font(.system(size: 12, weight: isSelected ? .semibold : .medium))
+            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+            .lineLimit(1)
+
+          if let subtitle {
+            if subtitle.isWarning {
+              Label(subtitle.text, systemImage: "exclamationmark.triangle.fill")
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(.orange)
+                .lineLimit(1)
+            } else {
+              Text(subtitle.text)
+                .font(.system(size: 10.5))
+                .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                .lineLimit(1)
+            }
+          }
         }
+
+        Spacer(minLength: 0)
       }
       .padding(.horizontal, 8)
-      .frame(height: 26)
-      .background(
-        isSelected
-          ? MacDesignTokens.Colors.accentSoft
-          : Color.primary.opacity(isHovered ? 0.055 : 0.025),
-        in: Capsule()
-      )
-      .overlay {
-        Capsule()
-          .stroke(
-            isSelected
-              ? MacDesignTokens.Colors.accent.opacity(0.6)
-              : MacDesignTokens.Colors.separator.opacity(0.75),
-            lineWidth: 0.75
-          )
-      }
-      .contentShape(Capsule())
+      .padding(.vertical, 6)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .background(rowBackground, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+      .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
+    .onHover { isHovered = $0 }
+  }
+
+  private var rowBackground: Color {
+    if isSelected { return MacDesignTokens.Colors.selection }
+    if isHovered { return Color.primary.opacity(0.05) }
+    return Color.clear
+  }
+}
+
+private struct MacComposerAddProviderRow: View {
+  let action: () -> Void
+
+  @State private var isHovered = false
+
+  var body: some View {
+    Button(action: action) {
+      HStack(spacing: 8) {
+        Image(systemName: "plus")
+          .font(.system(size: 11, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.accent)
+          .frame(width: 22, height: 22)
+          .background(
+            MacDesignTokens.Colors.accentSoft,
+            in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+          )
+
+        Text("Add Provider…")
+          .font(.system(size: 12, weight: .medium))
+          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+          .lineLimit(1)
+
+        Spacer(minLength: 0)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 6)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .background(
+        isHovered ? Color.primary.opacity(0.05) : Color.clear,
+        in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+      )
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .help("Open Providers to add or manage connections")
+    .accessibilityLabel("Add Provider")
     .onHover { isHovered = $0 }
   }
 }
@@ -1083,6 +1269,15 @@ private struct MacComposerModelRow: View {
               Image(systemName: "star.fill")
                 .font(.system(size: 9))
                 .foregroundStyle(MacDesignTokens.Colors.accent)
+            }
+
+            if row.isDefault {
+              Text("Default")
+                .font(.system(size: 9.5, weight: .medium))
+                .foregroundStyle(MacDesignTokens.Colors.accent)
+                .padding(.horizontal, 5)
+                .padding(.vertical, 1)
+                .background(MacDesignTokens.Colors.accentSoft, in: Capsule())
             }
 
             if row.isManual {

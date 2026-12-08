@@ -53,18 +53,12 @@ final class MacMenuBarController: NSObject {
   }
 
   private func makeStatusBarImage() -> NSImage? {
-    if let branded = NSImage(named: NSImage.Name("MenuBarIcon"))?.copy() as? NSImage {
-      branded.size = NSSize(width: 18, height: 18)
-      branded.isTemplate = true
-      branded.accessibilityDescription = "BYOK Chat Quick Chat"
-      return branded
-    }
-    let fallback = NSImage(
+    let image = NSImage(
       systemSymbolName: "bubble.left.and.bubble.right",
       accessibilityDescription: "BYOK Chat Quick Chat"
     )
-    fallback?.isTemplate = true
-    return fallback
+    image?.isTemplate = true
+    return image
   }
 
   @objc

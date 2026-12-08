@@ -622,6 +622,69 @@ struct MacChatSessionModelTests {
       MacConversationExportSupport.markdownFilename(for: "   ") == "BYOKchat-conversation"
     )
   }
+
+  @Test("New chat target tracks provider default model changes until explicitly overridden")
+  func newChatTargetTracksProviderDefaultModelChanges() async throws {
+    let context = try await makeMacCoreTestContext()
+    defer { context.cleanup() }
+
+    let firstModel = ProviderModel(
+      providerID: BuiltInProviders.openAIID,
+      id: "gpt-4o",
+      displayName: "GPT-4o"
+    )
+    let secondModel = ProviderModel(
+      providerID: BuiltInProviders.openAIID,
+      id: "gpt-4.1",
+      displayName: "GPT-4.1"
+    )
+    let thirdModel = ProviderModel(
+      providerID: BuiltInProviders.openAIID,
+      id: "gpt-4.1-mini",
+      displayName: "GPT-4.1 Mini"
+    )
+    let account = try await context.services.accountManager.createAccount(
+      kind: .openAI,
+      label: "OpenAI",
+      credential: "test-key",
+      defaultModelID: firstModel.id
+    )
+    try await context.services.providerWorkspace.mergeModels(
+      [firstModel, secondModel, thirdModel],
+      for: account.id
+    )
+
+    let providers = MacProviderModel(services: context.services)
+    try await providers.load()
+    let session = MacChatSessionModel(
+      services: context.services,
+      providers: providers,
+      preferences: context.preferences,
+      initialSummaries: await context.services.conversationStore.conversationSummaries()
+    )
+
+    #expect(session.target(for: nil)?.modelID == firstModel.id)
+
+    let updated = await providers.setDefaultModel(secondModel.id, accountID: account.id)
+    #expect(updated)
+    session.refreshNewChatTargetAfterProviderChanges()
+    #expect(session.target(for: nil)?.modelID == secondModel.id)
+
+    let overridden = await session.applyTarget(
+      MacChatTarget(accountID: account.id, modelID: thirdModel.id, reasoning: nil),
+      conversationID: nil
+    )
+    #expect(overridden)
+    #expect(session.target(for: nil)?.modelID == thirdModel.id)
+
+    let updatedAgain = await providers.setDefaultModel(firstModel.id, accountID: account.id)
+    #expect(updatedAgain)
+    session.refreshNewChatTargetAfterProviderChanges()
+    #expect(session.target(for: nil)?.modelID == thirdModel.id)
+
+    session.resetNewChat()
+    #expect(session.target(for: nil)?.modelID == firstModel.id)
+  }
 }
 
 private enum MacChatSessionTestError: Error {

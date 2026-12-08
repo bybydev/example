@@ -166,7 +166,7 @@ final class MacChatSessionModel {
       sortedSummaries.map { ($0.id, $0) },
       uniquingKeysWith: { first, _ in first }
     )
-    newChatTarget = providers.preferredTarget()
+    newChatTarget = nil
   }
 
   var sendsOnReturn: Bool { preferences.sendOnReturn }
@@ -797,7 +797,7 @@ final class MacChatSessionModel {
     if hasQueuedNewChat {
       newChatProjectID = queuedNewChatProjectID
       newChatDraft = queuedNewChatDraft ?? ""
-      newChatTarget = queuedNewChatTarget ?? providers.preferredTarget()
+      newChatTarget = queuedNewChatTarget
       hasQueuedNewChat = false
       queuedNewChatProjectID = nil
       queuedNewChatDraft = nil
@@ -805,7 +805,7 @@ final class MacChatSessionModel {
     } else {
       newChatProjectID = nil
       newChatDraft = ""
-      newChatTarget = providers.preferredTarget()
+      newChatTarget = nil
     }
   }
 
@@ -1475,18 +1475,18 @@ final class MacChatSessionModel {
   }
 
   private func validatedNewChatTarget() -> MacChatTarget? {
-    if let current = newChatTarget,
-      let account = providers.account(current.accountID),
-      providers.isReady(account),
-      providers.models(for: current.accountID).contains(where: {
-        $0.model.id == current.modelID && $0.isAvailable
-      })
-    {
-      return current
+    if let current = newChatTarget {
+      if let account = providers.account(current.accountID),
+        providers.isReady(account),
+        providers.models(for: current.accountID).contains(where: {
+          $0.model.id == current.modelID && $0.isAvailable
+        })
+      {
+        return current
+      }
+      newChatTarget = nil
     }
-    let replacement = providers.preferredTarget()
-    newChatTarget = replacement
-    return replacement
+    return providers.preferredTarget()
   }
 
   private func cancelDraftPersistence(for conversationID: ConversationID) {

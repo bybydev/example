@@ -927,7 +927,53 @@ struct MacProviderModelTests {
     let unlisted = MacComposerModelPickerSupport.makeUnlistedRow(modelID: "removed-model")
     #expect(unlisted.id == "removed-model")
     #expect(!unlisted.isAvailable)
+    #expect(!unlisted.isDefault)
     #expect(unlisted.hasMetadataLine)
+
+    let defaultFlaggedRows = MacComposerModelPickerSupport.makeRows(
+      from: records,
+      defaultModelID: "claude-sonnet-4-5"
+    )
+    #expect(defaultFlaggedRows.map(\.isDefault) == [true, false, false])
+
+    let staged = MacComposerModelPickerSupport.makeStagedManualRow(modelID: "custom-staged")
+    #expect(staged.id == "custom-staged")
+    #expect(staged.isManual)
+    #expect(staged.isAvailable)
+    #expect(!staged.isDefault)
+
+    #expect(
+      MacComposerModelPickerSupport.providerSubtitle(
+        label: "OpenAI",
+        providerName: "OpenAI",
+        needsCredential: false,
+        hasAvailableModels: true
+      ) == nil
+    )
+    #expect(
+      MacComposerModelPickerSupport.providerSubtitle(
+        label: "Work",
+        providerName: "OpenAI",
+        needsCredential: false,
+        hasAvailableModels: true
+      ) == .init(text: "OpenAI", isWarning: false)
+    )
+    #expect(
+      MacComposerModelPickerSupport.providerSubtitle(
+        label: "Gemini",
+        providerName: "Google Gemini",
+        needsCredential: true,
+        hasAvailableModels: true
+      ) == .init(text: "API key", isWarning: true)
+    )
+    #expect(
+      MacComposerModelPickerSupport.providerSubtitle(
+        label: "Ollama",
+        providerName: "Ollama",
+        needsCredential: false,
+        hasAvailableModels: false
+      ) == .init(text: "No models", isWarning: true)
+    )
   }
 
   @Test("testConnection succeeds for hidden available models and falls back when all models are hidden")
