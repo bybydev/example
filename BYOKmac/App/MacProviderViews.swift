@@ -299,6 +299,24 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
     )
   }
 
+  static func reasoningChoiceTitle(_ choice: ReasoningChoice) -> String {
+    switch choice {
+    case .providerDefault: "Auto"
+    case .off: "Off"
+    case .on: "On"
+    case .effort(let effort):
+      switch effort {
+      case .minimal: "Min"
+      case .low: "Low"
+      case .medium: "Med"
+      case .high: "High"
+      case .xhigh: "XHigh"
+      case .max: "Max"
+      }
+    case .budget: "Budget"
+    }
+  }
+
   static func filterRows(_ rows: [RowItem], query: String) -> [RowItem] {
     let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     guard !trimmed.isEmpty else { return rows }
@@ -339,6 +357,7 @@ struct MacComposerModelPopover: View {
   @State private var cachedAccounts: [ProviderAccount] = []
   @State private var cachedRows: [MacComposerModelPickerSupport.RowItem] = []
   @State private var filteredRows: [MacComposerModelPickerSupport.RowItem] = []
+  @State private var hasLoadedRows = false
   @State private var showingManualEntry = false
   @State private var manualModelDraft = ""
   @State private var stagedManualModelIDs: Set<ModelID> = []
@@ -379,14 +398,6 @@ struct MacComposerModelPopover: View {
       seedModelID = nil
     }
 
-    let initialRows = seedAccountID.map { id in
-      MacComposerModelPickerSupport.makeRows(
-        from: providers.models(for: id),
-        defaultModelID: providers.account(id)?.defaultModelID
-      ) { record in
-        providers.capabilities(accountID: id, modelID: record.model.id)
-      }
-    } ?? []
     let control: ModelReasoningControl
     if let seedAccountID, let seedModelID {
       control = providers.capabilities(accountID: seedAccountID, modelID: seedModelID).reasoning
@@ -398,8 +409,6 @@ struct MacComposerModelPopover: View {
     _modelID = State(initialValue: seedModelID)
     _reasoning = State(initialValue: control.normalize(initialTarget?.reasoning))
     _cachedAccounts = State(initialValue: sortedAccounts)
-    _cachedRows = State(initialValue: initialRows)
-    _filteredRows = State(initialValue: initialRows)
   }
 
   private static func sortedEnabledAccounts(from providers: MacProviderModel) -> [ProviderAccount] {
@@ -535,13 +544,9 @@ struct MacComposerModelPopover: View {
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-      if !activeReasoningControl.choices.isEmpty,
-        accountID != nil,
-        modelID != nil
-      {
-        Divider()
-        reasoningFooter
-      }
+      Divider()
+
+      reasoningFooter
 
       Divider()
 
@@ -551,6 +556,10 @@ struct MacComposerModelPopover: View {
     .background(MacDesignTokens.Colors.canvas)
     .interactiveDismissDisabled(isSaving)
     .onAppear {
+      if !hasLoadedRows {
+        rebuildAccountRows()
+        hasLoadedRows = true
+      }
       searchFocused = true
     }
     .onChange(of: searchText) { _, newValue in
@@ -817,6 +826,9 @@ struct MacComposerModelPopover: View {
           .buttonStyle(MacActionButtonStyle(.primary, size: .small))
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
+    } else if !hasLoadedRows {
+      Color.clear
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     } else if filteredRows.isEmpty && pinnedCurrent == nil {
       ContentUnavailableView {
         Label(
@@ -890,71 +902,72 @@ struct MacComposerModelPopover: View {
 
   private var reasoningFooter: some View {
     let control = activeReasoningControl
+    let hasReasoningChoices =
+      accountID != nil && modelID != nil && !control.choices.isEmpty
     let currentChoice = control.choice(for: reasoning)
     let showsBudget =
-      currentChoice == .budget
-      || (control.combinesEffortAndBudget == true && reasoning != nil && reasoning?.enabled != false)
+      hasReasoningChoices
+      && (currentChoice == .budget
+        || (control.combinesEffortAndBudget == true && reasoning != nil && reasoning?.enabled != false))
 
-    return VStack(alignment: .leading, spacing: 6) {
+    return VStack(alignment: .leading, spacing: 8) {
       HStack(spacing: 8) {
         Label("Reasoning", systemImage: "brain")
           .font(.system(size: 11.5, weight: .semibold))
           .foregroundStyle(MacDesignTokens.Colors.textMuted)
 
-        Spacer(minLength: 6)
+        Spacer(minLength: 8)
 
-        if control.choices.count <= 7 {
-          HStack(spacing: 4) {
+        if showsBudget, let budget = control.budget {
+          HStack(spacing: 6) {
+            Text("Budget")
+              .font(.caption)
+              .foregroundStyle(MacDesignTokens.Colors.textMuted)
+
+            TextField("Tokens", value: Binding(
+              get: { reasoning?.maxTokens ?? budget.defaultTokens },
+              set: { value in
+                var options = reasoning ?? ReasoningOptions(enabled: true)
+                options.maxTokens = value
+                reasoning = options
+              }
+            ), format: .number)
+            .textFieldStyle(.roundedBorder)
+            .controlSize(.small)
+            .frame(width: 88)
+
+            Text("tokens")
+              .font(.caption)
+              .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          }
+        }
+      }
+      .frame(height: 22)
+
+      if hasReasoningChoices {
+        ScrollView(.horizontal, showsIndicators: false) {
+          HStack(spacing: 6) {
             ForEach(control.choices, id: \.self) { choice in
               MacComposerReasoningChip(
-                title: choice.title,
+                title: MacComposerModelPickerSupport.reasoningChoiceTitle(choice),
+                helpText: choice.title,
                 isSelected: currentChoice == choice
               ) {
                 applyReasoningChoice(choice)
               }
             }
           }
-        } else {
-          Picker("Reasoning", selection: Binding(
-            get: { currentChoice },
-            set: { applyReasoningChoice($0) }
-          )) {
-            ForEach(control.choices, id: \.self) { choice in
-              Text(choice.title).tag(choice)
-            }
-          }
-          .labelsHidden()
-          .controlSize(.small)
         }
+        .frame(height: 26)
+      } else {
+        Text("Not configurable for this model")
+          .font(.caption)
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .frame(height: 26)
       }
 
-      if showsBudget, let budget = control.budget {
-        HStack(spacing: 6) {
-          Text("Budget")
-            .font(.caption)
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
-
-          TextField("Tokens", value: Binding(
-            get: { reasoning?.maxTokens ?? budget.defaultTokens },
-            set: { value in
-              var options = reasoning ?? ReasoningOptions(enabled: true)
-              options.maxTokens = value
-              reasoning = options
-            }
-          ), format: .number)
-          .textFieldStyle(.roundedBorder)
-          .controlSize(.small)
-          .frame(width: 96)
-
-          Text("tokens")
-            .font(.caption)
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
-
-          Spacer(minLength: 0)
-        }
-      }
-
-      if let reasoningError {
+      if hasReasoningChoices, let reasoningError {
         Text(reasoningError)
           .font(.caption2)
           .foregroundStyle(.red)
@@ -962,7 +975,7 @@ struct MacComposerModelPopover: View {
       }
     }
     .padding(.horizontal, 14)
-    .padding(.vertical, 8)
+    .padding(.vertical, 9)
     .background(MacDesignTokens.Colors.surface.opacity(0.45))
   }
 
@@ -1095,18 +1108,31 @@ struct MacComposerModelPopover: View {
     )
     let needsEnsureModel =
       stagedManualModelIDs.contains(modelID) || selectedRecord?.isHidden == true
+
+    if target == initialTarget && !needsEnsureModel {
+      dismiss()
+      return
+    }
+
+    if !needsEnsureModel {
+      let onCommit = self.onCommit
+      dismiss()
+      Task { @MainActor in
+        _ = await onCommit(target)
+      }
+      return
+    }
+
     isSaving = true
     errorMessage = nil
+    let onCommit = self.onCommit
     Task { @MainActor in
       defer { isSaving = false }
       do {
-        if needsEnsureModel {
-          try await providers.ensureSelectableModel(modelID, for: accountID)
-        }
-        if await onCommit(target) {
-          dismiss()
-        } else {
-          errorMessage = "Could not apply the selected model."
+        try await providers.ensureSelectableModel(modelID, for: accountID)
+        dismiss()
+        Task { @MainActor in
+          _ = await onCommit(target)
         }
       } catch {
         errorMessage = error.localizedDescription
@@ -1389,6 +1415,7 @@ private struct MacComposerModelRow: View {
 
 private struct MacComposerReasoningChip: View {
   let title: String
+  let helpText: String
   let isSelected: Bool
   let action: () -> Void
 
@@ -1397,30 +1424,32 @@ private struct MacComposerReasoningChip: View {
   var body: some View {
     Button(action: action) {
       Text(title)
-        .font(.system(size: 11, weight: isSelected ? .semibold : .medium))
+        .font(.system(size: 11.5, weight: isSelected ? .semibold : .medium))
         .foregroundStyle(
-          isSelected ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted
+          isSelected ? MacDesignTokens.Colors.textPrimary : MacDesignTokens.Colors.textMuted
         )
-        .padding(.horizontal, 8)
-        .frame(height: 22)
+        .padding(.horizontal, 10)
+        .frame(height: 26)
         .background(
           isSelected
             ? MacDesignTokens.Colors.accentSoft
             : Color.primary.opacity(isHovered ? 0.06 : 0.03),
-          in: Capsule()
+          in: RoundedRectangle(cornerRadius: 7, style: .continuous)
         )
         .overlay {
-          Capsule()
+          RoundedRectangle(cornerRadius: 7, style: .continuous)
             .stroke(
               isSelected
-                ? MacDesignTokens.Colors.accent.opacity(0.55)
-                : MacDesignTokens.Colors.separator.opacity(0.65),
-              lineWidth: 0.75
+                ? MacDesignTokens.Colors.accent.opacity(0.75)
+                : MacDesignTokens.Colors.separator.opacity(0.75),
+              lineWidth: isSelected ? 1 : 0.75
             )
         }
-        .contentShape(Capsule())
+        .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
     }
     .buttonStyle(.plain)
+    .help(helpText)
+    .accessibilityLabel(helpText)
     .onHover { isHovered = $0 }
   }
 }

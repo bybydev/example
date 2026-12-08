@@ -974,6 +974,23 @@ struct MacProviderModelTests {
         hasAvailableModels: false
       ) == .init(text: "No models", isWarning: true)
     )
+
+    let allChoices: [ReasoningChoice] = [
+      .providerDefault,
+      .off,
+      .on,
+      .effort(.minimal),
+      .effort(.low),
+      .effort(.medium),
+      .effort(.high),
+      .effort(.xhigh),
+      .effort(.max),
+      .budget,
+    ]
+    #expect(
+      allChoices.map(MacComposerModelPickerSupport.reasoningChoiceTitle)
+        == ["Auto", "Off", "On", "Min", "Low", "Med", "High", "XHigh", "Max", "Budget"]
+    )
   }
 
   @Test("testConnection succeeds for hidden available models and falls back when all models are hidden")

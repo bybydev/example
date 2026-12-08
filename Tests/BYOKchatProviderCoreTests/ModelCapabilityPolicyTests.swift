@@ -525,4 +525,26 @@ struct ModelCapabilityPolicyTests {
     #expect(context.messages.last?.content == "Hello")
     #expect(conversation.messages.last?.content == "Hello")
   }
+
+  @Test("Reasoning choices always sort effort levels in ascending order")
+  func reasoningChoicesSortEffortsAscending() {
+    let control = ModelReasoningControl(
+      kind: .efforts,
+      efforts: [.max, .xhigh, .high, .medium, .low, .minimal],
+      allowsOff: true,
+      source: .discovery
+    )
+    #expect(
+      control.choices == [
+        .providerDefault,
+        .off,
+        .effort(.minimal),
+        .effort(.low),
+        .effort(.medium),
+        .effort(.high),
+        .effort(.xhigh),
+        .effort(.max),
+      ]
+    )
+  }
 }

@@ -136,7 +136,8 @@ public struct ModelReasoningControl: Codable, Hashable, Sendable {
     guard kind != .unknown, kind != .unsupported else { return [] }
     var result: [ReasoningChoice] = [.providerDefault]
     if allowsOff { result.append(.off) }
-    result += efforts.map(ReasoningChoice.effort)
+    let orderedEfforts = ReasoningEffort.allCases.filter { efforts.contains($0) }
+    result += orderedEfforts.map(ReasoningChoice.effort)
     if budget != nil { result.append(.budget) }
     if kind == .fixed { result.append(.on) }
     return result
