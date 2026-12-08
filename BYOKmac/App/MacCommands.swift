@@ -11,6 +11,16 @@ struct MacCommands: Commands {
       }
       .keyboardShortcut("n", modifiers: .command)
       .disabled(!model.isReady)
+
+      Divider()
+
+      Button("Toggle Quick Chat") {
+        model.requestToggleQuickChat()
+      }
+
+      Button("New Quick Chat") {
+        model.requestNewQuickChat()
+      }
     }
 
     CommandGroup(replacing: .sidebar) {

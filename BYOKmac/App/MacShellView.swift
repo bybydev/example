@@ -91,6 +91,11 @@ struct MacShellView: View {
         isImportingAttachments: (importingAttachmentCountsByKey[attachmentKey(paneConversationID)] ?? 0) > 0,
         sidebarVisible: sidebarVisible,
         toggleSidebar: { sidebarVisible.toggle() },
+        isQuickChatVisible: model.quickChat.isPanelVisible,
+        quickChatShortcutLabel: model.preferences.quickChatShortcut?.displayString,
+        toggleQuickChat: {
+          model.requestToggleQuickChat(conversationID: paneConversationID)
+        },
         manageProviders: { utilitySheets.present(.providers) },
         configureTools: {
           modals.presentChatTools(for: paneConversationID)
@@ -205,9 +210,19 @@ struct MacShellView: View {
     }
     .background(MacDesignTokens.Colors.canvas)
     .onAppear {
-      if !didSelectInitialChat {
+      if let requestedID = model.consumeRequestedMainWindowConversationID(),
+        chats.summary(requestedID) != nil
+      {
+        didSelectInitialChat = true
+        searchText = ""
+        chats.updateSearch("")
+        navigation.requestedID = requestedID
+      } else if !didSelectInitialChat {
         didSelectInitialChat = true
         navigation.requestedID = chats.conversationSummaries.first?.id
+      }
+      if model.consumeRequestedOpenProvidersInMainWindow() {
+        utilitySheets.present(.providers)
       }
       if MacProAccess.canUseChatSearch(hasPro: purchaseManager.hasPro) {
         chats.updateSearch(searchText)
@@ -238,6 +253,24 @@ struct MacShellView: View {
     }
     .onChange(of: chats.conversationSummaries.map(\.id)) { _, ids in
       navigation.removeDeletedConversations(validIDs: ids)
+      Task { @MainActor in
+        await model.quickChat.reconcileDeletedConversations(
+          validIDs: ids,
+          pendingStore: model.pendingAttachmentStore
+        )
+      }
+    }
+    .onChange(of: model.openConversationRequestID) { _, _ in
+      guard let requestedID = model.consumeRequestedMainWindowConversationID(),
+        chats.summary(requestedID) != nil
+      else { return }
+      searchText = ""
+      chats.updateSearch("")
+      navigation.requestedID = requestedID
+    }
+    .onChange(of: model.openProvidersRequestID) { _, _ in
+      guard model.consumeRequestedOpenProvidersInMainWindow() else { return }
+      utilitySheets.present(.providers)
     }
     .onChange(of: model.newChatRequestID) { _, _ in
       startNewChat(chats: chats, forceReset: true)

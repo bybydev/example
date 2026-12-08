@@ -1,4 +1,5 @@
 import BYOKchatProviderCore
+import CoreGraphics
 import Foundation
 import Observation
 
@@ -53,6 +54,11 @@ final class MacPreferencesModel {
   private enum Key {
     static let defaultSystemPrompt = "defaultSystemPrompt"
     static let transcriptFontSize = "byokchat.transcriptFontSize"
+    static let showMenuBarQuickChat = "byokchat.quickChat.showMenuBar"
+    static let quickChatAlwaysOnTop = "byokchat.quickChat.alwaysOnTop"
+    static let quickChatShortcut = "byokchat.quickChat.shortcut"
+    static let quickChatShortcutCleared = "byokchat.quickChat.shortcutCleared"
+    static let quickChatPanelFrame = "byokchat.quickChat.panelFrame"
   }
 
   private let defaults: UserDefaults
@@ -120,6 +126,52 @@ final class MacPreferencesModel {
     }
   }
 
+  var showMenuBarQuickChat: Bool {
+    didSet {
+      guard oldValue != showMenuBarQuickChat else { return }
+      defaults.set(showMenuBarQuickChat, forKey: Key.showMenuBarQuickChat)
+    }
+  }
+
+  var quickChatAlwaysOnTop: Bool {
+    didSet {
+      guard oldValue != quickChatAlwaysOnTop else { return }
+      defaults.set(quickChatAlwaysOnTop, forKey: Key.quickChatAlwaysOnTop)
+    }
+  }
+
+  var quickChatShortcut: MacQuickChatShortcut? {
+    didSet {
+      guard oldValue != quickChatShortcut else { return }
+      if let shortcut = quickChatShortcut {
+        defaults.set(false, forKey: Key.quickChatShortcutCleared)
+        if let encoded = try? JSONEncoder().encode(shortcut) {
+          defaults.set(encoded, forKey: Key.quickChatShortcut)
+        }
+      } else {
+        defaults.removeObject(forKey: Key.quickChatShortcut)
+        defaults.set(true, forKey: Key.quickChatShortcutCleared)
+      }
+    }
+  }
+
+  var quickChatPanelFrame: CGRect? {
+    didSet {
+      guard oldValue != quickChatPanelFrame else { return }
+      if let frame = quickChatPanelFrame {
+        let raw: [Double] = [
+          Double(frame.origin.x),
+          Double(frame.origin.y),
+          Double(frame.size.width),
+          Double(frame.size.height),
+        ]
+        defaults.set(raw, forKey: Key.quickChatPanelFrame)
+      } else {
+        defaults.removeObject(forKey: Key.quickChatPanelFrame)
+      }
+    }
+  }
+
   var sendOnReturn: Bool { true }
 
   init(defaults: UserDefaults = .standard) {
@@ -132,6 +184,39 @@ final class MacPreferencesModel {
       storedFontSize ?? Self.defaultTranscriptFontSize
     )
     shareUsageData = MacAppAnalytics.shareUsageDataPreference(in: defaults)
+    showMenuBarQuickChat = defaults.object(forKey: Key.showMenuBarQuickChat) as? Bool ?? true
+    quickChatAlwaysOnTop = defaults.object(forKey: Key.quickChatAlwaysOnTop) as? Bool ?? true
+
+    let shortcutCleared = defaults.bool(forKey: Key.quickChatShortcutCleared)
+    if shortcutCleared {
+      quickChatShortcut = nil
+    } else if let data = defaults.data(forKey: Key.quickChatShortcut),
+      let decoded = try? JSONDecoder().decode(MacQuickChatShortcut.self, from: data),
+      decoded.isValid
+    {
+      quickChatShortcut = decoded
+    } else {
+      quickChatShortcut = .defaultShortcut
+    }
+
+    if let rawFrame = defaults.array(forKey: Key.quickChatPanelFrame) as? [Double],
+      rawFrame.count == 4,
+      rawFrame[2] > 0,
+      rawFrame[3] > 0
+    {
+      quickChatPanelFrame = CGRect(
+        x: rawFrame[0],
+        y: rawFrame[1],
+        width: rawFrame[2],
+        height: rawFrame[3]
+      )
+    } else {
+      quickChatPanelFrame = nil
+    }
+  }
+
+  func resetQuickChatShortcut() {
+    quickChatShortcut = .defaultShortcut
   }
 
   func prunePinnedConversations(keeping validIDs: Set<ConversationID>) {
@@ -145,6 +230,10 @@ final class MacPreferencesModel {
   func reset() {
     defaultSystemPrompt = ""
     transcriptFontSize = Self.defaultTranscriptFontSize
+    showMenuBarQuickChat = true
+    quickChatAlwaysOnTop = true
+    quickChatShortcut = .defaultShortcut
+    quickChatPanelFrame = nil
     clearPinnedConversations()
   }
 }

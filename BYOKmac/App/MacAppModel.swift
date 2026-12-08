@@ -138,6 +138,7 @@ final class MacAppModel {
   let storageEnvironment: BYOKStorageEnvironment
   let preferences: MacPreferencesModel
   let themeStore: MacAppThemeStore
+  let quickChat = MacQuickChatModel()
 
   private(set) var startupState: MacStartupState = .idle
   private(set) var coreServices: BYOKCoreServices?
@@ -159,10 +160,19 @@ final class MacAppModel {
   private(set) var nextChatRequestID = 0
   private(set) var sidebarToggleRequestID = 0
   private(set) var exportMarkdownRequestID = 0
+  private(set) var openConversationRequestID = 0
+  private(set) var openProvidersRequestID = 0
+  private(set) var quickChatToggleRequestID = 0
+  private(set) var quickChatNewRequestID = 0
+  private(set) var quickChatPopOutRequestID = 0
   private(set) var runtimeGeneration = 0
   var canExportActiveConversation = false
 
   private let coreServicesFactory: MacCoreServicesFactory
+  @ObservationIgnored private var pendingMainWindowConversationID: ConversationID?
+  @ObservationIgnored private var pendingOpenProvidersInMainWindow = false
+  @ObservationIgnored private var pendingQuickChatPopOutConversationID: ConversationID?
+  @ObservationIgnored private var hasPendingQuickChatPopOut = false
   @ObservationIgnored private var catalogRefreshTask: Task<Void, Never>?
   @ObservationIgnored private var postStartupMaintenanceTask: Task<Void, Never>?
   @ObservationIgnored private var orphanSweepTask: Task<Void, Never>?
@@ -460,6 +470,49 @@ final class MacAppModel {
     exportMarkdownRequestID &+= 1
   }
 
+  func requestOpenConversationInMainWindow(_ id: ConversationID) {
+    pendingMainWindowConversationID = id
+    openConversationRequestID &+= 1
+  }
+
+  func consumeRequestedMainWindowConversationID() -> ConversationID? {
+    defer { pendingMainWindowConversationID = nil }
+    return pendingMainWindowConversationID
+  }
+
+  func requestOpenProvidersInMainWindow() {
+    pendingOpenProvidersInMainWindow = true
+    openProvidersRequestID &+= 1
+  }
+
+  func consumeRequestedOpenProvidersInMainWindow() -> Bool {
+    guard pendingOpenProvidersInMainWindow else { return false }
+    pendingOpenProvidersInMainWindow = false
+    return true
+  }
+
+  func requestToggleQuickChat() {
+    quickChatToggleRequestID &+= 1
+  }
+
+  func requestNewQuickChat() {
+    quickChatNewRequestID &+= 1
+  }
+
+  func requestToggleQuickChat(conversationID: ConversationID?) {
+    pendingQuickChatPopOutConversationID = conversationID
+    hasPendingQuickChatPopOut = true
+    quickChatPopOutRequestID &+= 1
+  }
+
+  func consumeRequestedQuickChatPopOut() -> (hasRequest: Bool, conversationID: ConversationID?) {
+    guard hasPendingQuickChatPopOut else { return (false, nil) }
+    let conversationID = pendingQuickChatPopOutConversationID
+    pendingQuickChatPopOutConversationID = nil
+    hasPendingQuickChatPopOut = false
+    return (true, conversationID)
+  }
+
   private func projectTarget(_ projectID: ProjectID?) -> MacChatTarget? {
     guard let project = workspace?.project(projectID), let providers else { return nil }
     return resolveMacProjectTarget(project: project, providers: providers)
@@ -719,6 +772,8 @@ final class MacAppModel {
     diagnostics = nil
     pendingAttachmentStore = nil
     canExportActiveConversation = false
+    quickChat.conversationID = nil
+    quickChat.pendingAttachments = []
   }
 
   private func sweepOrphanFiles(services: BYOKCoreServices) async throws {

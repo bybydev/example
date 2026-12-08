@@ -1259,6 +1259,64 @@ nonisolated enum MacMessageDetailsFormatter {
     let footnote: String
   }
 
+  struct TokenBuckets: Sendable, Equatable {
+    let input: Int?
+    let freshInput: Int?
+    let cachedInput: Int
+    let cacheWrite: Int
+    let longCacheWrite: Int
+    let output: Int?
+    let answerOutput: Int?
+    let reasoning: Int
+
+    init(usage: ProviderUsage?) {
+      let rawInput = usage?.inputTokens.map { max(0, $0) }
+      let rawOutput = usage?.outputTokens.map { max(0, $0) }
+      let rawCached = max(0, usage?.cachedInputTokens ?? 0)
+      let rawReasoning = max(0, usage?.reasoningTokens ?? 0)
+
+      self.input = rawInput
+      self.cachedInput = rawInput.map { min(rawCached, $0) } ?? rawCached
+      self.freshInput = rawInput.map { max(0, $0 - min(rawCached, $0)) }
+      self.cacheWrite = max(0, usage?.cacheWriteTokens ?? 0)
+      self.longCacheWrite = max(0, usage?.longCacheWriteTokens ?? 0)
+      self.output = rawOutput
+      self.reasoning = rawReasoning
+      self.answerOutput = rawOutput.map { max(0, $0 - rawReasoning) }
+    }
+
+    var total: Int? {
+      guard let input, let output else { return nil }
+      return input + output
+    }
+
+    var cacheHitRate: Double? {
+      guard let input, input > 0, cachedInput > 0 else { return nil }
+      return min(max(Double(cachedInput) / Double(input), 0), 1)
+    }
+
+    var hasAnyTokenCounts: Bool {
+      input != nil
+        || output != nil
+        || cachedInput > 0
+        || cacheWrite > 0
+        || longCacheWrite > 0
+        || reasoning > 0
+    }
+
+    var barTotal: Int {
+      (freshInput ?? 0) + cachedInput + (answerOutput ?? 0) + reasoning
+    }
+  }
+
+  struct HeroSummary: Sendable, Equatable {
+    let costTitle: String
+    let costValue: String
+    let costSubtitle: String
+    let tokensValue: String
+    let tokensSubtitle: String
+  }
+
   struct PerformanceRow: Sendable, Equatable, Identifiable {
     let id: String
     let label: String
@@ -1480,23 +1538,74 @@ nonisolated enum MacMessageDetailsFormatter {
   }
 
   static func errorTitle(_ raw: String) -> String {
-    let acronyms: [String: String] = [
-      "http": "HTTP",
-      "mcp": "MCP",
-      "url": "URL",
-      "api": "API",
-      "id": "ID",
-      "json": "JSON",
-      "sse": "SSE",
-    ]
-    return raw
-      .replacingOccurrences(of: "_", with: " ")
-      .split(separator: " ")
-      .map { part in
-        let lower = part.lowercased()
-        return acronyms[lower] ?? part.capitalized
+    UsageAnalyticsFormatting.errorTitle(raw)
+  }
+
+  static func heroSummary(
+    usage: ProviderUsage?,
+    billing: ChatBillingSnapshot,
+    locale: Locale = .current
+  ) -> HeroSummary {
+    let buckets = TokenBuckets(usage: usage)
+    let tokensValue: String = {
+      if let total = buckets.total {
+        return UsageAnalyticsFormatting.compactTokens(total)
       }
-      .joined(separator: " ")
+      if let input = buckets.input {
+        return UsageAnalyticsFormatting.compactTokens(input)
+      }
+      if let output = buckets.output {
+        return UsageAnalyticsFormatting.compactTokens(output)
+      }
+      return "—"
+    }()
+
+    let tokensSubtitle: String = {
+      var parts: [String] = []
+      if let input = buckets.input {
+        parts.append("\(UsageAnalyticsFormatting.compactTokens(input)) in")
+      }
+      if let output = buckets.output {
+        parts.append("\(UsageAnalyticsFormatting.compactTokens(output)) out")
+      }
+      if let rate = buckets.cacheHitRate {
+        parts.append("\(percent(rate, locale: locale)) cached")
+      }
+      return parts.isEmpty ? "No usage reported" : parts.joined(separator: " · ")
+    }()
+
+    let costTitle = billing.accuracy == .calculated ? "Est. Cost" : "Cost"
+    let costValue: String = {
+      guard let cost = billing.costUSD else { return "—" }
+      let prefix = billing.isLowerBound ? "≥" : (billing.accuracy == .calculated ? "~" : "")
+      return prefix + formatUSD(cost)
+    }()
+    let costSubtitle: String = {
+      var parts: [String] = []
+      if billing.modelRequestCount > 1 {
+        parts.append(UsageAnalyticsFormatting.requestCountLabel(billing.modelRequestCount))
+      }
+      if billing.costUSD == nil {
+        parts.append("Unavailable")
+      } else if !billing.isComplete {
+        parts.append("Partial estimate")
+      } else {
+        switch billing.accuracy {
+        case .providerReported: parts.append("Provider reported")
+        case .calculated: parts.append("Estimated")
+        case .unavailable: parts.append("Unavailable")
+        }
+      }
+      return parts.joined(separator: " · ")
+    }()
+
+    return HeroSummary(
+      costTitle: costTitle,
+      costValue: costValue,
+      costSubtitle: costSubtitle,
+      tokensValue: tokensValue,
+      tokensSubtitle: tokensSubtitle
+    )
   }
 
   static func tokenCount(_ value: Int, locale: Locale = .current) -> String {
@@ -1942,6 +2051,7 @@ struct MacMessageDetailsView: View {
   let telemetryRecorder: TelemetryRecorder?
 
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.macAppTheme) private var theme
   @Environment(\.macToastCenter) private var toastCenter
 
   @State private var messagePerformance: TelemetryPerformanceAggregate?
@@ -2021,6 +2131,23 @@ struct MacMessageDetailsView: View {
     message.role == .assistant || message.usage != nil || billing.costUSD != nil
   }
 
+  private var tokenBuckets: MacMessageDetailsFormatter.TokenBuckets {
+    MacMessageDetailsFormatter.TokenBuckets(usage: message.usage)
+  }
+
+  private var heroSummary: MacMessageDetailsFormatter.HeroSummary {
+    MacMessageDetailsFormatter.heroSummary(usage: message.usage, billing: billing)
+  }
+
+  private var statusBadge: (label: String, tint: Color)? {
+    switch message.status {
+    case .failed: ("Failed", .red)
+    case .cancelled: ("Stopped", .orange)
+    case .interrupted: ("Interrupted", .orange)
+    case .pending, .streaming, .complete: nil
+    }
+  }
+
   var body: some View {
     VStack(spacing: 0) {
       headerBar
@@ -2028,8 +2155,8 @@ struct MacMessageDetailsView: View {
 
       ScrollView {
         VStack(alignment: .leading, spacing: 14) {
-          if target.hasAnyMetadata {
-            modelSection
+          if message.role == .assistant {
+            assistantHeroStrip
           }
 
           if showUsageSection {
@@ -2038,6 +2165,10 @@ struct MacMessageDetailsView: View {
 
           if message.role == .assistant, !performanceRows.isEmpty {
             performanceSection
+          }
+
+          if target.hasAnyMetadata {
+            modelSection
           }
 
           requestSection
@@ -2070,8 +2201,18 @@ struct MacMessageDetailsView: View {
   private var headerBar: some View {
     HStack(spacing: 10) {
       VStack(alignment: .leading, spacing: 2) {
-        Text("Message Details")
-          .font(.headline)
+        HStack(spacing: 8) {
+          Text("Message Details")
+            .font(.headline)
+          if let badge = statusBadge {
+            Text(badge.label)
+              .font(.caption2.weight(.semibold))
+              .foregroundStyle(badge.tint)
+              .padding(.horizontal, 7)
+              .padding(.vertical, 2)
+              .background(badge.tint.opacity(0.14), in: Capsule())
+          }
+        }
         Text(headerSubtitle)
           .font(.caption)
           .foregroundStyle(MacDesignTokens.Colors.textMuted)
@@ -2132,106 +2273,210 @@ struct MacMessageDetailsView: View {
     }
   }
 
+  private var assistantHeroStrip: some View {
+    let summary = heroSummary
+    return HStack(spacing: 10) {
+      MacAnalyticsHeroCard(
+        title: summary.costTitle,
+        value: summary.costValue,
+        subtitle: summary.costSubtitle,
+        symbol: "dollarsign.circle",
+        tint: theme.accent
+      )
+      MacAnalyticsHeroCard(
+        title: "Tokens",
+        value: summary.tokensValue,
+        subtitle: summary.tokensSubtitle,
+        symbol: "sum",
+        tint: Color.teal
+      )
+    }
+  }
+
   private var usageAndCostSection: some View {
-    let usage = message.usage
-    let hasTokens =
-      usage?.inputTokens != nil
-      || (usage?.cachedInputTokens ?? 0) > 0
-      || (usage?.cacheWriteTokens ?? 0) > 0
-      || (usage?.longCacheWriteTokens ?? 0) > 0
-      || usage?.outputTokens != nil
-      || (usage?.reasoningTokens ?? 0) > 0
+    let buckets = tokenBuckets
+    let segments: [MacAnalyticsBarSegment] = [
+      .init(
+        id: "fresh-input",
+        label: buckets.cachedInput > 0 ? "Fresh Input" : "Input",
+        value: Double(buckets.freshInput ?? 0),
+        color: theme.accent
+      ),
+      .init(
+        id: "cached-input",
+        label: "Cached Input",
+        value: Double(buckets.cachedInput),
+        color: theme.success
+      ),
+      .init(
+        id: "output",
+        label: buckets.reasoning > 0 ? "Answer Output" : "Output",
+        value: Double(buckets.answerOutput ?? 0),
+        color: Color.teal
+      ),
+      .init(
+        id: "reasoning",
+        label: "Reasoning",
+        value: Double(buckets.reasoning),
+        color: Color.indigo
+      ),
+    ]
 
     return detailsCard(
       "Tokens & Cost",
-      systemImage: "chart.bar.doc.horizontal",
+      systemImage: "square.stack.3d.up",
       footer: message.role == .assistant ? cost.footnote : nil
     ) {
-      VStack(spacing: 8) {
-        if let input = usage?.inputTokens {
-          detailRow(
-            "Input",
-            value: MacMessageDetailsFormatter.tokenCount(input),
-            monospacedDigits: true
-          )
-        }
-        if let cached = usage?.cachedInputTokens, cached > 0 {
-          detailRow(
-            "Cached input",
-            value: MacMessageDetailsFormatter.cachedTokensWithRate(
-              cached: cached,
-              input: usage?.inputTokens ?? 0
-            ),
-            monospacedDigits: true
-          )
-        }
-        if let cacheWrite = usage?.cacheWriteTokens, cacheWrite > 0 {
-          detailRow(
-            "Cache write",
-            value: MacMessageDetailsFormatter.tokenCount(cacheWrite),
-            monospacedDigits: true
-          )
-        }
-        if let longCacheWrite = usage?.longCacheWriteTokens, longCacheWrite > 0 {
-          detailRow(
-            "Long cache write",
-            value: MacMessageDetailsFormatter.tokenCount(longCacheWrite),
-            monospacedDigits: true
-          )
-        }
-        if let output = usage?.outputTokens {
-          detailRow(
-            "Output",
-            value: MacMessageDetailsFormatter.tokenCount(output),
-            monospacedDigits: true
-          )
-        }
-        if let reasoning = usage?.reasoningTokens, reasoning > 0 {
-          detailRow(
-            "Reasoning",
-            value: MacMessageDetailsFormatter.tokenCount(reasoning),
-            monospacedDigits: true
-          )
-        }
-        if let input = usage?.inputTokens, let output = usage?.outputTokens {
-          detailRow(
-            "Total tokens",
-            value: MacMessageDetailsFormatter.tokenCount(input + output),
-            monospacedDigits: true,
-            emphasized: true
-          )
+      if let cacheHitRate = buckets.cacheHitRate {
+        Text("\(MacMessageDetailsFormatter.percent(cacheHitRate)) cache hit")
+          .font(.caption2.weight(.semibold).monospacedDigit())
+          .foregroundStyle(theme.success)
+          .padding(.horizontal, 7)
+          .padding(.vertical, 3)
+          .background(theme.success.opacity(0.14), in: Capsule())
+      }
+    } content: {
+      VStack(alignment: .leading, spacing: 10) {
+        if buckets.barTotal > 0 {
+          MacAnalyticsProportionalBar(segments: segments, height: 8)
         }
 
-        if message.role == .assistant {
-          if hasTokens {
-            Divider()
-              .padding(.vertical, 2)
+        VStack(spacing: 8) {
+          if let fresh = buckets.freshInput {
+            tokenDotRow(
+              buckets.cachedInput > 0 ? "Fresh input" : "Input",
+              value: MacMessageDetailsFormatter.tokenCount(fresh),
+              color: theme.accent
+            )
+          }
+          if buckets.cachedInput > 0 {
+            tokenDotRow(
+              "Cached input",
+              value: MacMessageDetailsFormatter.cachedTokensWithRate(
+                cached: buckets.cachedInput,
+                input: buckets.input ?? 0
+              ),
+              color: theme.success
+            )
+          }
+          if buckets.cacheWrite > 0 {
+            detailRow(
+              "Cache write",
+              value: MacMessageDetailsFormatter.tokenCount(buckets.cacheWrite),
+              monospacedDigits: true
+            )
+          }
+          if buckets.longCacheWrite > 0 {
+            detailRow(
+              "Long cache write",
+              value: MacMessageDetailsFormatter.tokenCount(buckets.longCacheWrite),
+              monospacedDigits: true
+            )
+          }
+          if let answer = buckets.answerOutput {
+            tokenDotRow(
+              buckets.reasoning > 0 ? "Answer output" : "Output",
+              value: MacMessageDetailsFormatter.tokenCount(answer),
+              color: Color.teal
+            )
+          }
+          if buckets.reasoning > 0 {
+            tokenDotRow(
+              "Reasoning",
+              value: MacMessageDetailsFormatter.tokenCount(buckets.reasoning),
+              color: Color.indigo
+            )
+          }
+          if let total = buckets.total {
+            detailRow(
+              "Total tokens",
+              value: MacMessageDetailsFormatter.tokenCount(total),
+              monospacedDigits: true,
+              emphasized: true
+            )
           }
 
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
-            HStack(spacing: 6) {
-              Text(cost.label)
-                .font(.system(size: 12.5))
-                .foregroundStyle(MacDesignTokens.Colors.textMuted)
-              costBadge(cost.badgeTitle, kind: cost.badgeKind)
+          if message.role == .assistant {
+            if buckets.hasAnyTokenCounts {
+              Divider()
+                .padding(.vertical, 2)
             }
-            Spacer(minLength: 12)
-            Text(cost.value)
-              .font(.system(size: 13, weight: .semibold))
-              .monospacedDigit()
-              .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-              .textSelection(.enabled)
+
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+              HStack(spacing: 6) {
+                Text(cost.label)
+                  .font(.system(size: 12.5))
+                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                costBadge(cost.badgeTitle, kind: cost.badgeKind)
+              }
+              Spacer(minLength: 12)
+              Text(cost.value)
+                .font(.system(size: 13, weight: .semibold))
+                .monospacedDigit()
+                .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+                .textSelection(.enabled)
+            }
           }
         }
       }
     }
   }
 
+  private func tokenDotRow(_ label: String, value: String, color: Color) -> some View {
+    HStack(alignment: .firstTextBaseline, spacing: 8) {
+      Circle()
+        .fill(color)
+        .frame(width: 7, height: 7)
+      Text(label)
+        .font(.system(size: 12.5))
+        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      Spacer(minLength: 12)
+      Text(value)
+        .font(.system(size: 12.5))
+        .monospacedDigit()
+        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        .multilineTextAlignment(.trailing)
+    }
+  }
+
   private var performanceSection: some View {
-    detailsCard("Performance", systemImage: "gauge.with.dots.needle.67percent") {
-      VStack(spacing: 8) {
-        ForEach(performanceRows) { row in
-          detailRow(row.label, value: row.value, monospacedDigits: true)
+    let tileRows = performanceRows.filter { $0.id != "total-duration" }
+    let totalRow = performanceRows.first { $0.id == "total-duration" }
+
+    return detailsCard("Performance", systemImage: "waveform.path.ecg") {
+      VStack(alignment: .leading, spacing: 10) {
+        if !tileRows.isEmpty {
+          HStack(spacing: 8) {
+            ForEach(tileRows) { row in
+              VStack(alignment: .leading, spacing: 3) {
+                Text(row.label)
+                  .font(.caption2.weight(.medium))
+                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                  .lineLimit(1)
+                Text(row.value)
+                  .font(.system(size: 14, weight: .semibold, design: .rounded))
+                  .monospacedDigit()
+                  .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+                  .lineLimit(1)
+                  .minimumScaleFactor(0.8)
+              }
+              .padding(.horizontal, 10)
+              .padding(.vertical, 8)
+              .frame(maxWidth: .infinity, alignment: .leading)
+              .background(
+                theme.canvas.opacity(0.65),
+                in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+              )
+              .overlay {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                  .strokeBorder(MacDesignTokens.Colors.separator.opacity(0.7), lineWidth: 0.6)
+              }
+            }
+          }
+        }
+
+        if let totalRow {
+          detailRow(totalRow.label, value: totalRow.value, monospacedDigits: true)
         }
       }
     }
@@ -2535,11 +2780,29 @@ struct MacMessageDetailsView: View {
     footer: String? = nil,
     @ViewBuilder content: () -> Content
   ) -> some View {
+    detailsCard(title, systemImage: systemImage, footer: footer) {
+      EmptyView()
+    } content: {
+      content()
+    }
+  }
+
+  private func detailsCard<HeaderTrailing: View, Content: View>(
+    _ title: String,
+    systemImage: String,
+    footer: String? = nil,
+    @ViewBuilder headerTrailing: () -> HeaderTrailing,
+    @ViewBuilder content: () -> Content
+  ) -> some View {
     VStack(alignment: .leading, spacing: 6) {
       VStack(alignment: .leading, spacing: 10) {
-        Label(title, systemImage: systemImage)
-          .font(.system(size: 13, weight: .semibold))
-          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        HStack(spacing: 8) {
+          Label(title, systemImage: systemImage)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+          Spacer(minLength: 8)
+          headerTrailing()
+        }
         content()
       }
       .padding(14)

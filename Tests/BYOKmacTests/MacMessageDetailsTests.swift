@@ -194,6 +194,10 @@ struct MacMessageDetailsTests {
 
     #expect(MacMessageDetailsFormatter.errorTitle("mcp_json_api_error") == "MCP JSON API Error")
     #expect(MacMessageDetailsFormatter.errorTitle("invalid_url_id") == "Invalid URL ID")
+    #expect(MacMessageDetailsFormatter.errorTitle("tls_handshake_failed") == "TLS Handshake Failed")
+    #expect(MacMessageDetailsFormatter.errorTitle("dns_lookup_failed") == "DNS Lookup Failed")
+    #expect(MacMessageDetailsFormatter.errorTitle("oauth_token_expired") == "OAuth Token Expired")
+    #expect(MacMessageDetailsFormatter.errorTitle("eof-error") == "EOF Error")
     #expect(MacMessageDetailsFormatter.statusLabel(for: .cancelled) == "Stopped")
     #expect(MacMessageDetailsFormatter.statusLabel(for: .interrupted) == "Interrupted")
   }
@@ -487,5 +491,84 @@ struct MacMessageDetailsTests {
     #expect(text.contains("Context trimmed: 2 earlier messages"))
     #expect(text.contains("Finish reason: Completed"))
     #expect(text.contains("Tools: 1 rounds, 2 calls, 1 errors"))
+  }
+
+  // MARK: - Token Buckets & Hero Summary
+
+  @Test("TokenBuckets splits fresh input and answer output without double-counting reasoning")
+  func tokenBucketsAvoidsReasoningDoubleCounting() {
+    let usage = ProviderUsage(
+      inputTokens: 1_200,
+      outputTokens: 500,
+      cachedInputTokens: 300,
+      reasoningTokens: 200,
+      cacheWriteTokens: 150,
+      longCacheWriteTokens: 50
+    )
+    let buckets = MacMessageDetailsFormatter.TokenBuckets(usage: usage)
+
+    #expect(buckets.input == 1_200)
+    #expect(buckets.freshInput == 900)
+    #expect(buckets.cachedInput == 300)
+    #expect(buckets.cacheWrite == 150)
+    #expect(buckets.longCacheWrite == 50)
+    #expect(buckets.output == 500)
+    #expect(buckets.answerOutput == 300)
+    #expect(buckets.reasoning == 200)
+    #expect(buckets.total == 1_700)
+    #expect(buckets.barTotal == 1_700)
+    #expect(buckets.cacheHitRate == 0.25)
+    #expect(buckets.hasAnyTokenCounts)
+
+    let empty = MacMessageDetailsFormatter.TokenBuckets(usage: nil)
+    #expect(!empty.hasAnyTokenCounts)
+    #expect(empty.total == nil)
+    #expect(empty.barTotal == 0)
+    #expect(empty.cacheHitRate == nil)
+  }
+
+  @Test("Hero summary formats cost and compact token cards across billing states")
+  func heroSummaryFormatsCostAndTokens() {
+    let usage = ProviderUsage(
+      inputTokens: 1_200,
+      outputTokens: 300,
+      cachedInputTokens: 300
+    )
+    let message = ChatMessage(
+      role: .assistant,
+      content: "Done",
+      status: .complete,
+      usage: usage,
+      metadata: [
+        ChatBilling.costKey: "0.0125",
+        ChatBilling.accuracyKey: ChatCostAccuracy.calculated.rawValue,
+        ChatBilling.completenessKey: "true",
+        ChatBilling.modelRequestCountKey: "2",
+      ]
+    )
+    let billing = ChatBilling.snapshot(for: message)
+    let summary = MacMessageDetailsFormatter.heroSummary(
+      usage: usage,
+      billing: billing,
+      locale: enUS
+    )
+
+    #expect(summary.costTitle == "Est. Cost")
+    #expect(summary.costValue == "~$0.0125")
+    #expect(summary.costSubtitle == "2 requests · Estimated")
+    #expect(summary.tokensValue == "1.5K")
+    #expect(summary.tokensSubtitle == "1.2K in · 300 out · 25% cached")
+
+    let unpriced = ChatMessage(role: .assistant, content: "Hi", status: .complete)
+    let emptySummary = MacMessageDetailsFormatter.heroSummary(
+      usage: nil,
+      billing: ChatBilling.snapshot(for: unpriced),
+      locale: enUS
+    )
+    #expect(emptySummary.costTitle == "Cost")
+    #expect(emptySummary.costValue == "—")
+    #expect(emptySummary.costSubtitle == "Unavailable")
+    #expect(emptySummary.tokensValue == "—")
+    #expect(emptySummary.tokensSubtitle == "No usage reported")
   }
 }

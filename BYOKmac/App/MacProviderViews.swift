@@ -2157,6 +2157,7 @@ struct MacConnectionEditorView: View {
     case testing
     case fetchingModels
     case discovered(modelCount: Int)
+    case connectedNoModels
     case connectedVerified(modelID: String)
     case failed(String)
   }
@@ -2238,6 +2239,7 @@ struct MacConnectionEditorView: View {
   @State private var isDiscoveryRunning = false
   @State private var discoveryWarning: String?
   @State private var connectionTestState: ConnectionTestState = .idle
+  @State private var suppressNextModelTestInvalidation = false
 
   private var existing: ProviderAccount? {
     switch route {
@@ -2537,8 +2539,13 @@ struct MacConnectionEditorView: View {
     return selectedModelID ?? modelRecords.first?.model.id
   }
 
+  private var previewModelSelectionKey: String {
+    previewTargetModelID?.rawValue ?? ""
+  }
+
   private var canTestConnection: Bool {
-    hasValidPreviewCredentialsAndEndpoint && previewTargetModelID != nil
+    hasValidPreviewCredentialsAndEndpoint
+      && (previewTargetModelID != nil || draftDefinition.modelsPath != nil)
   }
 
   private var hasNonEnabledUnsavedChanges: Bool {
@@ -2735,6 +2742,13 @@ struct MacConnectionEditorView: View {
     .background(MacDesignTokens.Colors.canvas)
     .interactiveDismissDisabled(isSaving || hasUnsavedChanges)
     .onChange(of: discoveryInput) { _, _ in invalidateDiscovery() }
+    .onChange(of: previewModelSelectionKey) { _, _ in
+      if suppressNextModelTestInvalidation {
+        suppressNextModelTestInvalidation = false
+        return
+      }
+      invalidateConnectionTestForModelChange()
+    }
     .onDisappear {
       cancelDiscovery()
       hideRevealedCredential()
@@ -2815,8 +2829,8 @@ struct MacConnectionEditorView: View {
       .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
       .disabled(!canTestConnection || isSaving)
       .help(
-        previewTargetModelID == nil
-          ? "Fetch models or enter a model ID first to verify chat requests."
+        previewTargetModelID == nil && draftDefinition.modelsPath == nil
+          ? "Enter a model ID first to verify chat requests."
           : "Test this connection using your current settings."
       )
 
@@ -2972,7 +2986,7 @@ struct MacConnectionEditorView: View {
       settingsRow("Default Model") {
         HStack(spacing: 6) {
           if isCreate && draftDefinition.modelsPath != nil {
-            Button(isDiscoveryRunning ? "Fetching…" : "Fetch") {
+            Button(connectionTestState == .fetchingModels ? "Fetching…" : "Fetch") {
               fetchModels()
             }
             .buttonStyle(MacActionButtonStyle(.subtle, size: .small))
@@ -3535,6 +3549,14 @@ struct MacConnectionEditorView: View {
         .font(.caption)
         .foregroundStyle(MacDesignTokens.Colors.accent)
         .fixedSize(horizontal: false, vertical: true)
+    case .connectedNoModels:
+      Label(
+        "Server reachable, but no models were returned. Pull or load a model on the server, or enter a model ID manually.",
+        systemImage: "exclamationmark.triangle.fill"
+      )
+      .font(.caption)
+      .foregroundStyle(.orange)
+      .fixedSize(horizontal: false, vertical: true)
     case .connectedVerified(let verifiedModelID):
       Label("Connected — verified with \(verifiedModelID)", systemImage: "checkmark.circle.fill")
         .font(.caption)
@@ -3643,6 +3665,19 @@ struct MacConnectionEditorView: View {
     discoveredModels = nil
     discoveryWarning = nil
     connectionTestState = .idle
+    suppressNextModelTestInvalidation = false
+  }
+
+  private func invalidateConnectionTestForModelChange() {
+    switch connectionTestState {
+    case .testing:
+      cancelDiscovery()
+      connectionTestState = .idle
+    case .connectedNoModels, .connectedVerified, .failed:
+      connectionTestState = .idle
+    case .idle, .fetchingModels, .discovered:
+      break
+    }
   }
 
   private func makePreviewResolvedAccount() throws -> (ResolvedProviderAccount, ProviderAccountID?) {
@@ -3667,9 +3702,7 @@ struct MacConnectionEditorView: View {
       baseURLOverride: endpoint,
       additionalHeaders: headers,
       metadata: draftMetadata,
-      chatCompletionsPath: isCustom
-        ? chatPath.trimmingCharacters(in: .whitespacesAndNewlines)
-        : nil,
+      chatCompletionsPath: isCustom ? definition.chatCompletionsPath : nil,
       modelsPath: isCustom ? definition.modelsPath : nil,
       authChoice: isCustom ? definition.authentication : nil,
       seedModelIDs: isCustom ? parseSeedModels(seedModelsText) : (existing?.seedModelIDs ?? [])
@@ -3679,8 +3712,10 @@ struct MacConnectionEditorView: View {
   }
 
   private func runPreSaveConnectionTest() {
-    guard let targetModelID = previewTargetModelID else {
-      let message = "Fetch models or enter a model ID first to test this connection."
+    let initialTargetModelID = previewTargetModelID
+    let canDiscoverModelFirst = draftDefinition.modelsPath != nil
+    guard initialTargetModelID != nil || canDiscoverModelFirst else {
+      let message = "Select or enter a model ID first to test this connection."
       discoveryWarning = message
       connectionTestState = .failed(message)
       return
@@ -3708,16 +3743,44 @@ struct MacConnectionEditorView: View {
           discoveryTask = nil
         }
       }
+      var testedModelID = initialTargetModelID
       do {
+        if testedModelID == nil {
+          let models = try await model.previewModels(
+            for: resolved,
+            storedCredentialAccountID: storedCredentialID
+          )
+          guard !Task.isCancelled, discoveryID == requestID, discoveryInput == input else {
+            return
+          }
+          discoveredModels = models
+          guard let discoveredTarget = modelRecords.first?.model.id else {
+            connectionTestState = .connectedNoModels
+            return
+          }
+          if selectedModelID != discoveredTarget {
+            suppressNextModelTestInvalidation = true
+            selectedModelID = discoveredTarget
+          }
+          testedModelID = discoveredTarget
+        }
+        guard let targetModelID = testedModelID else { return }
         try await model.testConnectionPreview(
           for: resolved,
           modelID: targetModelID,
           storedCredentialAccountID: storedCredentialID
         )
-        guard !Task.isCancelled, discoveryID == requestID, discoveryInput == input else { return }
+        guard !Task.isCancelled, discoveryID == requestID, discoveryInput == input,
+          previewTargetModelID == targetModelID
+        else { return }
         connectionTestState = .connectedVerified(modelID: targetModelID.rawValue)
       } catch {
-        guard !Task.isCancelled, discoveryID == requestID, discoveryInput == input else { return }
+        guard !Task.isCancelled, discoveryID == requestID, discoveryInput == input else {
+          return
+        }
+        if let targetModelID = testedModelID, previewTargetModelID != targetModelID {
+          return
+        }
         connectionTestState = .failed("Connection failed: \(error.localizedDescription)")
       }
     }
@@ -3824,6 +3887,7 @@ struct MacConnectionEditorView: View {
     saveError = nil
     discoveryWarning = nil
     connectionTestState = .idle
+    suppressNextModelTestInvalidation = false
   }
 
   private func closeEditor() {

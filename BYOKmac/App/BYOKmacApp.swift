@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import MacAppFoundation
+import Observation
 import SwiftUI
 
 enum BYOKmacWindowID {
@@ -12,6 +13,116 @@ enum BYOKmacWindowID {
 final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
   weak var model: MacAppModel?
   private var hasRepliedToTermination = false
+  private var quickChatCoordinator: MacQuickChatCoordinator?
+  private var openMainWindowHandler: (@MainActor () -> Void)?
+  private var openSettingsHandler: (@MainActor () -> Void)?
+
+  func configureQuickChat(
+    model: MacAppModel,
+    purchases: PurchaseManager,
+    proGateCenter: MacProGateCenter,
+    analytics: AppAnalyticsClient,
+    openMainWindow: @escaping @MainActor () -> Void,
+    openSettings: @escaping @MainActor () -> Void
+  ) {
+    self.model = model
+    openMainWindowHandler = openMainWindow
+    openSettingsHandler = openSettings
+
+    if let coordinator = quickChatCoordinator {
+      coordinator.updateWindowActions(
+        openMainWindow: { [weak self] in
+          self?.bringMainWindowToFront()
+        },
+        hideMainWindow: { [weak self] in
+          self?.hideMainWindow()
+        },
+        openSettings: { [weak self] in
+          self?.openSettingsWindow()
+        }
+      )
+      return
+    }
+
+    guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
+      return
+    }
+
+    let coordinator = MacQuickChatCoordinator(
+      model: model,
+      purchases: purchases,
+      proGateCenter: proGateCenter,
+      analytics: analytics,
+      openMainWindow: { [weak self] in
+        self?.bringMainWindowToFront()
+      },
+      hideMainWindow: { [weak self] in
+        self?.hideMainWindow()
+      },
+      openSettings: { [weak self] in
+        self?.openSettingsWindow()
+      },
+      quitApp: {
+        NSApp.terminate(nil)
+      }
+    )
+    quickChatCoordinator = coordinator
+    coordinator.start()
+  }
+
+  func applicationShouldHandleReopen(
+    _ sender: NSApplication,
+    hasVisibleWindows flag: Bool
+  ) -> Bool {
+    let hasVisiblePrimaryWindow = sender.windows.contains { window in
+      window.isVisible && !(window is NSPanel) && window.canBecomeMain
+    }
+    if !flag || !hasVisiblePrimaryWindow {
+      bringMainWindowToFront()
+    }
+    return true
+  }
+
+  private func primaryMainWindow() -> NSWindow? {
+    if let mainWindow = NSApp.windows.first(where: { window in
+      !(window is NSPanel)
+        && window.canBecomeMain
+        && window.toolbar?.identifier == MacMainWindowConfigurationView.toolbarIdentifier
+    }) {
+      return mainWindow
+    }
+    return NSApp.windows.first(where: { !($0 is NSPanel) && $0.canBecomeMain })
+  }
+
+  private func bringMainWindowToFront() {
+    NSApp.activate(ignoringOtherApps: true)
+    if let existingMain = primaryMainWindow() {
+      if existingMain.isMiniaturized {
+        existingMain.deminiaturize(nil)
+      }
+      existingMain.makeKeyAndOrderFront(nil)
+    } else {
+      openMainWindowHandler?()
+    }
+  }
+
+  private func hideMainWindow() {
+    guard let mainWindow = primaryMainWindow(), mainWindow.isVisible else { return }
+    if mainWindow.styleMask.contains(.fullScreen) {
+      mainWindow.close()
+    } else {
+      mainWindow.orderOut(nil)
+    }
+  }
+
+  private func openSettingsWindow() {
+    NSApp.activate(ignoringOtherApps: true)
+    if let openSettingsHandler {
+      openSettingsHandler()
+    } else {
+      NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+    }
+  }
 
   func applicationDidResignActive(_ notification: Notification) {
     Task { @MainActor [weak self] in
@@ -53,6 +164,7 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
 struct BYOKmacApp: App {
   @NSApplicationDelegateAdaptor(BYOKmacAppDelegate.self) private var appDelegate
   @Environment(\.openWindow) private var openWindow
+  @Environment(\.openSettings) private var openSettings
   @State private var model = MacAppModel()
   @State private var proGateCenter = MacProGateCenter.shared
   @State private var settingsRouter = MacSettingsRouter.shared
@@ -83,7 +195,7 @@ struct BYOKmacApp: App {
           proGateCenter: proGateCenter
         )
         .onAppear {
-          appDelegate.model = model
+          configureQuickChatCoordinator()
         }
         .task {
           await model.start()
@@ -126,7 +238,7 @@ struct BYOKmacApp: App {
         .managesPurchases(purchases)
         .managesAnalytics(analytics)
         .onAppear {
-          appDelegate.model = model
+          configureQuickChatCoordinator()
         }
         .task {
           await model.start()
@@ -186,12 +298,204 @@ struct BYOKmacApp: App {
           proGateCenter: proGateCenter
         )
         .onAppear {
-          appDelegate.model = model
+          configureQuickChatCoordinator()
         }
         .task {
           await model.start()
         }
     }
+  }
+
+  private func configureQuickChatCoordinator() {
+    let openWindowAction = openWindow
+    let openSettingsAction = openSettings
+    appDelegate.configureQuickChat(
+      model: model,
+      purchases: purchases,
+      proGateCenter: proGateCenter,
+      analytics: analytics,
+      openMainWindow: {
+        openWindowAction(id: BYOKmacWindowID.main)
+      },
+      openSettings: {
+        openSettingsAction()
+      }
+    )
+  }
+}
+
+@MainActor
+private final class MacQuickChatCoordinator {
+  private let model: MacAppModel
+  private let purchases: PurchaseManager
+  private let proGateCenter: MacProGateCenter
+  private let analytics: AppAnalyticsClient
+  private let quitApp: @MainActor () -> Void
+
+  private var openMainWindow: @MainActor () -> Void
+  private var hideMainWindow: @MainActor () -> Void
+  private var openSettings: @MainActor () -> Void
+
+  private var panelController: MacQuickChatPanelController?
+  private var menuBarController: MacMenuBarController?
+  private var hotkeyManager: MacGlobalHotkeyManager?
+
+  private var lastShowMenuBar: Bool
+  private var lastAlwaysOnTop: Bool
+  private var lastShortcut: MacQuickChatShortcut?
+  private var lastToggleRequestID: Int
+  private var lastNewRequestID: Int
+  private var lastPopOutRequestID: Int
+  private var isStarted = false
+
+  init(
+    model: MacAppModel,
+    purchases: PurchaseManager,
+    proGateCenter: MacProGateCenter,
+    analytics: AppAnalyticsClient,
+    openMainWindow: @escaping @MainActor () -> Void,
+    hideMainWindow: @escaping @MainActor () -> Void,
+    openSettings: @escaping @MainActor () -> Void,
+    quitApp: @escaping @MainActor () -> Void
+  ) {
+    self.model = model
+    self.purchases = purchases
+    self.proGateCenter = proGateCenter
+    self.analytics = analytics
+    self.openMainWindow = openMainWindow
+    self.hideMainWindow = hideMainWindow
+    self.openSettings = openSettings
+    self.quitApp = quitApp
+
+    lastShowMenuBar = model.preferences.showMenuBarQuickChat
+    lastAlwaysOnTop = model.preferences.quickChatAlwaysOnTop
+    lastShortcut = model.preferences.quickChatShortcut
+    lastToggleRequestID = model.quickChatToggleRequestID
+    lastNewRequestID = model.quickChatNewRequestID
+    lastPopOutRequestID = model.quickChatPopOutRequestID
+  }
+
+  func updateWindowActions(
+    openMainWindow: @escaping @MainActor () -> Void,
+    hideMainWindow: @escaping @MainActor () -> Void,
+    openSettings: @escaping @MainActor () -> Void
+  ) {
+    self.openMainWindow = openMainWindow
+    self.hideMainWindow = hideMainWindow
+    self.openSettings = openSettings
+  }
+
+  func start() {
+    guard !isStarted else { return }
+    isStarted = true
+
+    let panelController = MacQuickChatPanelController(
+      model: model,
+      purchases: purchases,
+      proGateCenter: proGateCenter,
+      analytics: analytics,
+      onOpenMainWindow: { [weak self] in
+        self?.openMainWindow()
+      }
+    )
+    self.panelController = panelController
+
+    let menuBarController = MacMenuBarController(
+      isQuickChatVisible: { [weak self] in
+        self?.panelController?.isVisible == true
+      },
+      onToggleQuickChat: { [weak self] anchor in
+        self?.panelController?.toggle(anchorFrame: anchor)
+      },
+      onNewQuickChat: { [weak self] anchor in
+        self?.panelController?.show(anchorFrame: anchor, startNew: true)
+      },
+      onOpenMainWindow: { [weak self] in
+        self?.openMainWindow()
+      },
+      onOpenSettings: { [weak self] in
+        self?.openSettings()
+      },
+      onQuit: { [weak self] in
+        self?.quitApp()
+      }
+    )
+    self.menuBarController = menuBarController
+
+    let hotkeyManager = MacGlobalHotkeyManager { [weak self] in
+      guard let self else { return }
+      self.panelController?.toggle(anchorFrame: self.menuBarController?.statusItemScreenFrame)
+    }
+    self.hotkeyManager = hotkeyManager
+
+    menuBarController.setVisible(lastShowMenuBar)
+    panelController.updateAlwaysOnTop(lastAlwaysOnTop)
+    model.quickChat.hotkeyConflictMessage = hotkeyManager.register(lastShortcut)
+    startObserving()
+  }
+
+  private func startObserving() {
+    withObservationTracking {
+      _ = model.preferences.showMenuBarQuickChat
+      _ = model.preferences.quickChatAlwaysOnTop
+      _ = model.preferences.quickChatShortcut
+      _ = model.quickChatToggleRequestID
+      _ = model.quickChatNewRequestID
+      _ = model.quickChatPopOutRequestID
+    } onChange: { [weak self] in
+      Task { @MainActor [weak self] in
+        self?.handleObservedChanges()
+      }
+    }
+  }
+
+  private func handleObservedChanges() {
+    let showMenuBar = model.preferences.showMenuBarQuickChat
+    if showMenuBar != lastShowMenuBar {
+      lastShowMenuBar = showMenuBar
+      menuBarController?.setVisible(showMenuBar)
+    }
+
+    let alwaysOnTop = model.preferences.quickChatAlwaysOnTop
+    if alwaysOnTop != lastAlwaysOnTop {
+      lastAlwaysOnTop = alwaysOnTop
+      panelController?.updateAlwaysOnTop(alwaysOnTop)
+    }
+
+    let shortcut = model.preferences.quickChatShortcut
+    if shortcut != lastShortcut {
+      lastShortcut = shortcut
+      model.quickChat.hotkeyConflictMessage = hotkeyManager?.register(shortcut)
+    }
+
+    let toggleID = model.quickChatToggleRequestID
+    if toggleID != lastToggleRequestID {
+      lastToggleRequestID = toggleID
+      panelController?.toggle(anchorFrame: menuBarController?.statusItemScreenFrame)
+    }
+
+    let newID = model.quickChatNewRequestID
+    if newID != lastNewRequestID {
+      lastNewRequestID = newID
+      panelController?.show(anchorFrame: menuBarController?.statusItemScreenFrame, startNew: true)
+    }
+
+    let popOutID = model.quickChatPopOutRequestID
+    if popOutID != lastPopOutRequestID {
+      lastPopOutRequestID = popOutID
+      let popOut = model.consumeRequestedQuickChatPopOut()
+      if popOut.hasRequest {
+        panelController?.togglePopOut(
+          conversationID: popOut.conversationID,
+          anchorFrame: menuBarController?.statusItemScreenFrame
+        )
+        if panelController?.isVisible == true {
+          hideMainWindow()
+        }
+      }
+    }
+
+    startObserving()
   }
 }
 
@@ -250,7 +554,7 @@ private struct MacMainWindowConfigurator: NSViewRepresentable {
 
 @MainActor
 private final class MacMainWindowConfigurationView: NSView {
-  private static let toolbarIdentifier = NSToolbar.Identifier("BYOKchatTitlebarGeometry")
+  static let toolbarIdentifier = NSToolbar.Identifier("BYOKchatTitlebarGeometry")
 
   private var toolbarVisibilityBeforeFullScreen: Bool?
 

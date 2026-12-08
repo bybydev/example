@@ -946,6 +946,74 @@ final class MacChatSessionModel {
     return effectiveID
   }
 
+  func validateQuickChatTarget(_ candidate: MacChatTarget?) -> MacChatTarget? {
+    if var current = candidate,
+      let account = providers.account(current.accountID),
+      providers.isReady(account),
+      providers.models(for: current.accountID).contains(where: {
+        $0.model.id == current.modelID && $0.isAvailable
+      })
+    {
+      current.reasoning = providers.capabilities(accountID: current.accountID, modelID: current.modelID)
+        .reasoning.normalize(current.reasoning)
+      return current
+    }
+    return providers.preferredTarget()
+  }
+
+  /// Sends a message from Quick Chat without mutating the main window's fresh
+  /// New Chat draft, queued project, or draft tool configuration.
+  @discardableResult
+  func sendQuickChat(
+    conversationID: ConversationID?,
+    text: String,
+    attachments: [ChatAttachment] = [],
+    target: MacChatTarget? = nil
+  ) async -> ConversationID? {
+    if let conversationID {
+      return await send(conversationID: conversationID, text: text, attachments: attachments)
+    }
+
+    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty || !attachments.isEmpty else { return nil }
+
+    guard let effectiveTarget = validateQuickChatTarget(target),
+      let account = providers.account(effectiveTarget.accountID),
+      providers.isReady(account)
+    else {
+      errorMessage = "Set up a provider connection before starting a chat."
+      return nil
+    }
+
+    do {
+      let systemPrompt = preferences.defaultSystemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+      var options = ProviderRequestOptions()
+      options.reasoning = effectiveTarget.reasoning
+
+      let conversation = try await store.createConversation(
+        providerID: account.providerID,
+        accountID: account.id,
+        modelID: effectiveTarget.modelID,
+        systemPrompt: systemPrompt,
+        options: options
+      )
+
+      hydratedConversations[conversation.id] = conversation
+      try await reloadSummaries()
+      setDraft("", conversationID: conversation.id)
+      startGeneration(conversationID: conversation.id, action: .send(trimmed, attachments))
+      return conversation.id
+    } catch {
+      MacAppAnalytics.reportError(
+        operation: "conv_create",
+        component: "chat_storage",
+        error: error
+      )
+      errorMessage = error.localizedDescription
+      return nil
+    }
+  }
+
   func editAndResend(
     conversationID: ConversationID,
     messageID: ChatMessageID,

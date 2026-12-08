@@ -96,6 +96,9 @@ struct MacChatPane: View {
   let isImportingAttachments: Bool
   let sidebarVisible: Bool
   let toggleSidebar: () -> Void
+  let isQuickChatVisible: Bool
+  let quickChatShortcutLabel: String?
+  let toggleQuickChat: () -> Void
   let manageProviders: () -> Void
   let configureTools: () -> Void
   let openChatSettings: () -> Void
@@ -240,6 +243,9 @@ struct MacChatPane: View {
         enabledToolCount: enabledToolCount,
         sidebarVisible: sidebarVisible,
         toggleSidebar: toggleSidebar,
+        isQuickChatVisible: isQuickChatVisible,
+        quickChatShortcutLabel: quickChatShortcutLabel,
+        toggleQuickChat: toggleQuickChat,
         openPrompts: { modalState.showingPromptsPicker = true },
         openChatSettings: openChatSettings,
         openTools: configureTools,
@@ -501,6 +507,9 @@ private struct MacChatHeader: View {
   let enabledToolCount: Int
   let sidebarVisible: Bool
   let toggleSidebar: () -> Void
+  let isQuickChatVisible: Bool
+  let quickChatShortcutLabel: String?
+  let toggleQuickChat: () -> Void
   let openPrompts: () -> Void
   let openChatSettings: () -> Void
   let openTools: () -> Void
@@ -516,6 +525,21 @@ private struct MacChatHeader: View {
 
   private var otherProjects: [ChatProject] {
     allProjects.filter { $0.id != activeProject?.id }
+  }
+
+  private var quickChatTooltip: String {
+    let base: String
+    if isQuickChatVisible {
+      base = "Hide Floating Quick Chat"
+    } else if hasPersistedConversation {
+      base = "Float This Chat in Quick Chat"
+    } else {
+      base = "Open Floating Quick Chat"
+    }
+    if let quickChatShortcutLabel, !quickChatShortcutLabel.isEmpty {
+      return "\(base) (\(quickChatShortcutLabel))"
+    }
+    return base
   }
 
   var body: some View {
@@ -564,6 +588,19 @@ private struct MacChatHeader: View {
         .contentShape(Rectangle())
         .gesture(WindowDragGesture())
         .allowsWindowActivationEvents(true)
+
+      Button(action: toggleQuickChat) {
+        Image(systemName: isQuickChatVisible ? "pip.exit" : "pip.enter")
+          .font(.system(size: 13, weight: .medium))
+          .foregroundStyle(
+            isQuickChatVisible
+              ? MacDesignTokens.Colors.accent
+              : MacDesignTokens.Colors.textMuted
+          )
+      }
+      .buttonStyle(MacIconButtonStyle())
+      .help(quickChatTooltip)
+      .accessibilityLabel(isQuickChatVisible ? "Hide Floating Quick Chat" : "Open Floating Quick Chat")
 
       MacProHeaderButton()
         .fixedSize()
@@ -901,7 +938,7 @@ private struct MacContextOmittedBanner: View {
   }
 }
 
-private struct MacConfigurationRepairBanner: View {
+struct MacConfigurationRepairBanner: View {
   let issue: MacChatConfigurationIssue
   let switchModel: () -> Void
   let openProviders: () -> Void
@@ -1213,7 +1250,7 @@ private struct MacProHeaderButton: View {
   }
 }
 
-private struct MacTranscriptFindScrollTarget: Equatable {
+struct MacTranscriptFindScrollTarget: Equatable {
   let token = UUID()
   let messageID: ChatMessageID
 }
@@ -1310,7 +1347,7 @@ private struct MacTranscriptFindBar: View {
   }
 }
 
-private struct MacTranscriptView: View {
+struct MacTranscriptView: View {
   @Bindable var providers: MacProviderModel
   @Bindable var chats: MacChatSessionModel
   @Bindable var mcp: MacMCPModel
@@ -1318,6 +1355,8 @@ private struct MacTranscriptView: View {
   let activeProject: ChatProject?
   let bottomSpace: CGFloat
   let isActive: Bool
+  let compactLayout: Bool
+  let targetOverride: MacChatTarget?
   let navigationTarget: MacTranscriptNavigationTarget?
   let findScrollTarget: MacTranscriptFindScrollTarget?
   let chooseTarget: () -> Void
@@ -1370,6 +1409,8 @@ private struct MacTranscriptView: View {
     activeProject: ChatProject?,
     bottomSpace: CGFloat,
     isActive: Bool,
+    compactLayout: Bool = false,
+    targetOverride: MacChatTarget? = nil,
     navigationTarget: MacTranscriptNavigationTarget?,
     findScrollTarget: MacTranscriptFindScrollTarget? = nil,
     chooseTarget: @escaping () -> Void,
@@ -1388,6 +1429,8 @@ private struct MacTranscriptView: View {
     self.activeProject = activeProject
     self.bottomSpace = bottomSpace
     self.isActive = isActive
+    self.compactLayout = compactLayout
+    self.targetOverride = targetOverride
     self.navigationTarget = navigationTarget
     self.findScrollTarget = findScrollTarget
     self.chooseTarget = chooseTarget
@@ -1461,7 +1504,7 @@ private struct MacTranscriptView: View {
         List {
           transcriptRow(attachScrollAnchor: true) {
             Color.clear
-              .frame(height: MacDesignTokens.Spacing.transcriptTop)
+              .frame(height: compactLayout ? 14 : MacDesignTokens.Spacing.transcriptTop)
           }
           .accessibilityHidden(true)
 
@@ -1488,7 +1531,10 @@ private struct MacTranscriptView: View {
 
               ForEach(visibleMessages) { message in
                 let isLatestAssistant = message.id == latestAssistantID
-                transcriptRow(bottomSpacing: message.role == .user ? 22 : 48) {
+                let rowBottomSpacing: CGFloat = compactLayout
+                  ? (message.role == .user ? 16 : 30)
+                  : (message.role == .user ? 22 : 48)
+                transcriptRow(bottomSpacing: rowBottomSpacing) {
                   MacTranscriptMessageRow(
                     providers: providers,
                     chats: chats,
@@ -1703,7 +1749,8 @@ private struct MacTranscriptView: View {
       }
       .environment(\.macTranscriptContentWidth, transcriptContentWidth)
       .onGeometryChange(for: CGFloat.self) { proxy in
-        let available = max(proxy.size.width - MacDesignTokens.Spacing.large * 2, 0)
+        let horizontalPadding: CGFloat = compactLayout ? 14 : MacDesignTokens.Spacing.large
+        let available = max(proxy.size.width - horizontalPadding * 2, 0)
         let clamped = min(available, MacDesignTokens.Layout.transcriptMaximumWidth)
         return (clamped / 2).rounded() * 2
       } action: { newWidth in
@@ -1757,7 +1804,7 @@ private struct MacTranscriptView: View {
     content()
       .frame(maxWidth: MacDesignTokens.Layout.transcriptMaximumWidth, alignment: .leading)
       .frame(maxWidth: .infinity, alignment: .center)
-      .padding(.horizontal, MacDesignTokens.Spacing.large)
+      .padding(.horizontal, compactLayout ? 14 : MacDesignTokens.Spacing.large)
       .padding(.bottom, bottomSpacing)
       .background {
         if attachScrollAnchor {
@@ -1820,7 +1867,10 @@ private struct MacTranscriptView: View {
   }
 
   private var activeTargetSubline: String? {
-    guard let target = chats.target(for: conversationID) else { return nil }
+    let resolvedTarget = conversationID == nil
+      ? (targetOverride ?? chats.target(for: nil))
+      : chats.target(for: conversationID)
+    guard let target = resolvedTarget else { return nil }
     let accountName = providers.account(target.accountID)?.label
       ?? conversation?.providerID.rawValue
       ?? "Provider"
@@ -1829,7 +1879,35 @@ private struct MacTranscriptView: View {
     return "Using \(accountName) · \(modelName)"
   }
 
+  @ViewBuilder
   private func readyHeroView(subline: String?) -> some View {
+    if compactLayout {
+      VStack(spacing: 10) {
+        Image(systemName: "bubble.left.and.bubble.right")
+          .font(.system(size: 24, weight: .medium))
+          .foregroundStyle(MacDesignTokens.Colors.accent)
+          .accessibilityHidden(true)
+
+        Text("Quick Chat")
+          .font(.title3.weight(.semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+          .accessibilityAddTraits(.isHeader)
+
+        if let subline {
+          Text(subline)
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .multilineTextAlignment(.center)
+        }
+      }
+      .frame(maxWidth: .infinity)
+      .padding(.top, 48)
+    } else {
+      fullReadyHeroView(subline: subline)
+    }
+  }
+
+  private func fullReadyHeroView(subline: String?) -> some View {
     VStack(spacing: 16) {
       if let activeProject {
         let accent = MacProjectAccentOption(rawValue: activeProject.accentID)?.color ?? .blue
@@ -2531,7 +2609,7 @@ nonisolated enum MacComposerSupport: Sendable {
   }
 }
 
-private struct MacComposerView: View {
+struct MacComposerView: View {
   @Bindable var providers: MacProviderModel
   @Bindable var chats: MacChatSessionModel
   @Bindable var mcp: MacMCPModel
@@ -2542,6 +2620,11 @@ private struct MacComposerView: View {
   let isSending: Bool
   let isImportingAttachments: Bool
   @Binding var showingTargetPopover: Bool
+  var compactLayout = false
+  var showsToolsAndProjects = true
+  var draftOverride: Binding<String>? = nil
+  var targetOverride: MacChatTarget? = nil
+  var onApplyTargetOverride: (@MainActor (MacChatTarget) async -> Bool)? = nil
   let manageProviders: () -> Void
   let configureTools: () -> Void
   let runAttachmentImport: (@escaping @MainActor () async -> [ChatAttachment]?) -> Void
@@ -2570,7 +2653,10 @@ private struct MacComposerView: View {
   }
 
   private var target: MacChatTarget? {
-    chats.target(for: conversationID)
+    if conversationID == nil, let targetOverride {
+      return targetOverride
+    }
+    return chats.target(for: conversationID)
   }
 
   private var selectedAccount: ProviderAccount? {
@@ -2613,7 +2699,10 @@ private struct MacComposerView: View {
   }
 
   private var draftBinding: Binding<String> {
-    Binding(
+    if let draftOverride {
+      return draftOverride
+    }
+    return Binding(
       get: { chats.draft(for: conversationID) },
       set: { chats.setDraft($0, conversationID: conversationID) }
     )
@@ -2631,6 +2720,7 @@ private struct MacComposerView: View {
   }
 
   private var projectFiles: [ProjectFile] {
+    guard showsToolsAndProjects else { return [] }
     if let conversationID {
       return workspace.projectFiles(conversationID: conversationID)
     }
@@ -2638,6 +2728,7 @@ private struct MacComposerView: View {
   }
 
   private var promptPresets: [ProjectPromptPreset] {
+    guard showsToolsAndProjects else { return [] }
     if let conversationID {
       return workspace.promptPresets(conversationID: conversationID)
     }
@@ -2645,6 +2736,7 @@ private struct MacComposerView: View {
   }
 
   private var enabledToolCount: Int {
+    guard showsToolsAndProjects else { return 0 }
     let configuration: MCPChatToolConfiguration
     if let conversationID {
       configuration = mcp.chatConfiguration(for: conversationID)
@@ -2798,7 +2890,7 @@ private struct MacComposerView: View {
   }
 
   private var composerShape: RoundedRectangle {
-    RoundedRectangle(cornerRadius: 18, style: .continuous)
+    RoundedRectangle(cornerRadius: compactLayout ? 14 : 18, style: .continuous)
   }
 
   private var composerDropOverlay: some View {
@@ -2865,8 +2957,8 @@ private struct MacComposerView: View {
       axis: .vertical
     )
     .textFieldStyle(.plain)
-    .font(.system(size: 15))
-    .lineLimit(1...8)
+    .font(.system(size: compactLayout ? 14 : 15))
+    .lineLimit(compactLayout ? 1...6 : 1...8)
     .focused($editorFocused)
     .padding(.horizontal, 3)
     .padding(.vertical, 6)
@@ -3029,13 +3121,15 @@ private struct MacComposerView: View {
       }
     }
 
-    MacThemedPopoverDivider()
+    if showsToolsAndProjects {
+      MacThemedPopoverDivider()
 
-    MacThemedPopoverActionRow(
-      title: enabledToolCount == 0 ? "Tools" : "Tools · \(enabledToolCount)",
-      systemImage: "wrench.and.screwdriver"
-    ) {
-      runAttachmentPopoverAction(configureTools)
+      MacThemedPopoverActionRow(
+        title: enabledToolCount == 0 ? "Tools" : "Tools · \(enabledToolCount)",
+        systemImage: "wrench.and.screwdriver"
+      ) {
+        runAttachmentPopoverAction(configureTools)
+      }
     }
   }
 
@@ -3127,7 +3221,10 @@ private struct MacComposerView: View {
           manageProviders()
         },
         onCommit: { newTarget in
-          await chats.applyTarget(newTarget, conversationID: conversationID)
+          if conversationID == nil, let onApplyTargetOverride {
+            return await onApplyTargetOverride(newTarget)
+          }
+          return await chats.applyTarget(newTarget, conversationID: conversationID)
         }
       )
     }

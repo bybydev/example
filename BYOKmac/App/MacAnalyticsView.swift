@@ -1859,7 +1859,7 @@ struct MacAnalyticsView: View {
 
 // MARK: - Redesigned Cards & Components
 
-private struct MacAnalyticsHeroCard: View {
+struct MacAnalyticsHeroCard: View {
   let title: String
   let value: String
   let subtitle: String

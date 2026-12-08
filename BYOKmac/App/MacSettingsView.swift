@@ -19,7 +19,8 @@ struct MacSettingsView: View {
     TabView(selection: $selection) {
       MacGeneralSettingsView(
         preferences: model.preferences,
-        chats: model.chats
+        chats: model.chats,
+        quickChat: model.quickChat
       )
       .tabItem {
         Label("General", systemImage: "gearshape")
@@ -212,6 +213,7 @@ struct MacSettingsButtonStyle: ButtonStyle {
 private struct MacGeneralSettingsView: View {
   @Bindable var preferences: MacPreferencesModel
   let chats: MacChatSessionModel?
+  @Bindable var quickChat: MacQuickChatModel
 
   @Environment(\.macAppTheme) private var theme
   @State private var promptDraft: String
@@ -221,9 +223,14 @@ private struct MacGeneralSettingsView: View {
   @State private var savedBadgeTask: Task<Void, Never>?
   @FocusState private var isPromptFocused: Bool
 
-  init(preferences: MacPreferencesModel, chats: MacChatSessionModel?) {
+  init(
+    preferences: MacPreferencesModel,
+    chats: MacChatSessionModel?,
+    quickChat: MacQuickChatModel
+  ) {
     self.preferences = preferences
     self.chats = chats
+    self.quickChat = quickChat
     let initial = MacPreferencesModel.normalizedSystemPrompt(preferences.defaultSystemPrompt)
     _promptDraft = State(initialValue: initial)
     _lastSyncedPrompt = State(initialValue: initial)
@@ -325,6 +332,88 @@ private struct MacGeneralSettingsView: View {
               .font(.caption)
               .foregroundStyle(theme.textSecondary)
               .fixedSize(horizontal: false, vertical: true)
+          }
+        }
+
+        MacSettingsCard {
+          VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
+              HStack {
+                Text("Show Quick Chat in menu bar")
+                  .foregroundStyle(theme.textPrimary)
+                Spacer()
+                Toggle("Show Quick Chat in menu bar", isOn: $preferences.showMenuBarQuickChat)
+                  .labelsHidden()
+                  .toggleStyle(.switch)
+              }
+
+              Text("Left-click the menu bar icon to toggle floating Quick Chat, or right-click for quick actions.")
+                .font(.caption)
+                .foregroundStyle(theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+
+            MacSettingsDivider()
+
+            VStack(alignment: .leading, spacing: 4) {
+              HStack {
+                Text("Float Quick Chat above other windows")
+                  .foregroundStyle(theme.textPrimary)
+                Spacer()
+                Toggle(
+                  "Float Quick Chat above other windows",
+                  isOn: $preferences.quickChatAlwaysOnTop
+                )
+                .labelsHidden()
+                .toggleStyle(.switch)
+              }
+
+              Text("Keeps the minimal Quick Chat panel visible over apps and full-screen spaces until you hide or unpin it.")
+                .font(.caption)
+                .foregroundStyle(theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+
+            MacSettingsDivider()
+
+            VStack(alignment: .leading, spacing: 6) {
+              HStack(spacing: 8) {
+                Text("Global Quick Chat shortcut")
+                  .foregroundStyle(theme.textPrimary)
+
+                Spacer(minLength: 8)
+
+                MacQuickChatShortcutRecorder(
+                  shortcut: $preferences.quickChatShortcut
+                )
+
+                if preferences.quickChatShortcut != .defaultShortcut {
+                  Button("Reset") {
+                    preferences.resetQuickChatShortcut()
+                  }
+                  .buttonStyle(MacSettingsButtonStyle())
+                }
+
+                if preferences.quickChatShortcut != nil {
+                  Button("Clear") {
+                    preferences.quickChatShortcut = nil
+                  }
+                  .buttonStyle(MacSettingsButtonStyle())
+                }
+              }
+
+              if let conflict = quickChat.hotkeyConflictMessage {
+                Label(conflict, systemImage: "exclamationmark.triangle.fill")
+                  .font(.caption)
+                  .foregroundStyle(.orange)
+                  .fixedSize(horizontal: false, vertical: true)
+              } else {
+                Text("Opens or hides Quick Chat from any app without requiring Accessibility permissions.")
+                  .font(.caption)
+                  .foregroundStyle(theme.textSecondary)
+                  .fixedSize(horizontal: false, vertical: true)
+              }
+            }
           }
         }
 
@@ -523,5 +612,127 @@ private struct MacAboutSettingsView: View {
       .frame(maxWidth: .infinity, alignment: .topLeading)
     }
     .background(theme.canvas)
+  }
+}
+
+@MainActor
+private final class MacShortcutEventMonitor {
+  private var monitor: Any?
+
+  func start(handler: @escaping @MainActor (UInt16, MacHotkeyModifiers) -> Bool) {
+    stop()
+    monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+      let keyCode = event.keyCode
+      let modifiers = MacHotkeyModifiers(eventFlags: event.modifierFlags)
+      let consumed = MainActor.assumeIsolated {
+        handler(keyCode, modifiers)
+      }
+      return consumed ? nil : event
+    }
+  }
+
+  func stop() {
+    if let monitor {
+      NSEvent.removeMonitor(monitor)
+      self.monitor = nil
+    }
+  }
+}
+
+private struct MacQuickChatShortcutRecorder: View {
+  @Binding var shortcut: MacQuickChatShortcut?
+
+  @Environment(\.macAppTheme) private var theme
+  @State private var isRecording = false
+  @State private var validationHint: String?
+  @State private var eventMonitor = MacShortcutEventMonitor()
+
+  private var labelText: String {
+    if isRecording {
+      return validationHint ?? "Press shortcut…"
+    }
+    return shortcut?.displayString ?? "Off"
+  }
+
+  var body: some View {
+    Button {
+      if isRecording {
+        stopRecording()
+      } else {
+        startRecording()
+      }
+    } label: {
+      Text(labelText)
+        .font(.system(size: 12, weight: .medium, design: .rounded))
+        .foregroundStyle(
+          isRecording
+            ? theme.accent
+            : (shortcut == nil ? theme.textMuted : theme.textPrimary)
+        )
+        .padding(.horizontal, 10)
+        .frame(minWidth: 96, minHeight: 26)
+        .background(
+          isRecording ? theme.accentSoft : theme.surfaceRaised,
+          in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+        )
+        .overlay {
+          RoundedRectangle(cornerRadius: 6, style: .continuous)
+            .strokeBorder(
+              isRecording ? theme.accent : theme.border,
+              lineWidth: isRecording ? 1.5 : 1
+            )
+        }
+    }
+    .buttonStyle(.plain)
+    .help(
+      isRecording
+        ? "Press a key combination with Command, Option, or Control. Press Escape to cancel."
+        : "Click to record a global Quick Chat shortcut"
+    )
+    .accessibilityLabel("Global Quick Chat shortcut")
+    .accessibilityValue(shortcut?.displayString ?? "Off")
+    .onDisappear {
+      stopRecording()
+    }
+  }
+
+  private func startRecording() {
+    stopRecording()
+    isRecording = true
+    validationHint = nil
+
+    eventMonitor.start { keyCode, modifiers in
+      handleKeyDown(keyCode: keyCode, modifiers: modifiers)
+    }
+  }
+
+  private func stopRecording() {
+    eventMonitor.stop()
+    isRecording = false
+    validationHint = nil
+  }
+
+  private func handleKeyDown(keyCode: UInt16, modifiers: MacHotkeyModifiers) -> Bool {
+    // Escape cancels recording without changing the stored shortcut.
+    if keyCode == 53 {
+      stopRecording()
+      return true
+    }
+
+    // Bare Delete/Backspace clears the shortcut.
+    if (keyCode == 51 || keyCode == 117) && modifiers.isEmpty {
+      shortcut = nil
+      stopRecording()
+      return true
+    }
+
+    guard MacQuickChatShortcut.isValid(keyCode: keyCode, modifiers: modifiers) else {
+      validationHint = "Add ⌘, ⌥, or ⌃"
+      return true
+    }
+
+    shortcut = MacQuickChatShortcut(keyCode: keyCode, modifiers: modifiers)
+    stopRecording()
+    return true
   }
 }

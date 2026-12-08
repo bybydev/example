@@ -929,6 +929,53 @@ struct MacProviderModelTests {
     #expect(!unlisted.isAvailable)
     #expect(unlisted.hasMetadataLine)
   }
+
+  @Test("testConnection succeeds for hidden available models and falls back when all models are hidden")
+  func testConnectionAllowsHiddenAvailableModels() async throws {
+    let okResponse = Data(
+      #"{"id":"chatcmpl-1","choices":[{"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}]}"#.utf8
+    )
+    let transport = StubMacHTTPTransport(responses: [
+      .success(ProviderHTTPResponse(statusCode: 200, headers: [:], data: okResponse)),
+      .success(ProviderHTTPResponse(statusCode: 200, headers: [:], data: okResponse)),
+    ])
+    let context = try await makeMacProviderTestContext(providerTransport: transport)
+    defer { context.cleanup() }
+
+    let account = try await context.services.accountManager.createAccount(
+      kind: .deepSeek,
+      label: "DeepSeek",
+      credential: "sk-test",
+      defaultModelID: "deepseek-chat"
+    )
+    try await context.services.providerWorkspace.mergeModels(
+      [
+        ProviderModel(
+          providerID: account.providerID,
+          id: "deepseek-chat",
+          displayName: "DeepSeek Chat"
+        )
+      ],
+      for: account.id
+    )
+    try await context.services.providerWorkspace.setHidden(
+      true,
+      modelID: "deepseek-chat",
+      accountID: account.id
+    )
+
+    let model = MacProviderModel(services: context.services, runtime: context.runtime)
+    try await model.load()
+
+    let explicitResult = await model.testConnection(accountID: account.id, modelID: "deepseek-chat")
+    #expect(explicitResult)
+    #expect(model.errorMessage == nil)
+
+    let fallbackResult = await model.testConnection(accountID: account.id, modelID: nil)
+    #expect(fallbackResult)
+    #expect(model.errorMessage == nil)
+    #expect(await transport.requestCount == 2)
+  }
 }
 
 @MainActor

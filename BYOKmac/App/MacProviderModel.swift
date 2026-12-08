@@ -808,11 +808,13 @@ final class MacProviderModel {
     let succeeded = await performResult(analyticsOperation: "provider_test", component: component) {
       let selectedModelID: ModelID
       if let modelID {
-        guard models(for: accountID).contains(where: { $0.model.id == modelID && $0.isAvailable }) else {
+        guard models(for: accountID, includeHidden: true).contains(where: { $0.model.id == modelID && $0.isAvailable }) else {
           throw ProviderError.modelUnavailable
         }
         selectedModelID = modelID
-      } else if let fallback = usableModelID(for: accountID) {
+      } else if let fallback = usableModelID(for: accountID)
+        ?? models(for: accountID, includeHidden: true).first(where: { $0.isAvailable })?.model.id
+      {
         selectedModelID = fallback
       } else {
         throw ProviderError.invalidModel
