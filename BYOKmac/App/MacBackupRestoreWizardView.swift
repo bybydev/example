@@ -46,7 +46,7 @@ struct MacBackupExportWizardSheet: View {
       footer
     }
     .frame(width: 480, height: 500)
-    .background(theme.background)
+    .background(theme.canvas)
     .task {
       let preview = await data.loadExportPreview()
       selection = .allAvailable(for: preview.availability)
@@ -352,7 +352,7 @@ struct MacBackupRestoreWizardSheet: View {
       footer
     }
     .frame(width: 500, height: 560)
-    .background(theme.background)
+    .background(theme.canvas)
     .task {
       await loadManifest()
     }
