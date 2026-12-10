@@ -1025,6 +1025,57 @@ struct DataManagementModelTests {
     #expect(preferences.hasDefaultSystemPrompt)
   }
 
+  @Test("AppPreferencesModel persists, validates, merges, and resets global prompt presets")
+  func globalPromptPresetsPersistenceAndCRUD() throws {
+    let suiteName = "byokchat.tests.globalPrompts.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defaults.removePersistentDomain(forName: suiteName)
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+
+    let preferences = AppPreferencesModel(defaults: defaults)
+    #expect(preferences.globalPromptPresets.isEmpty)
+
+    let createError = preferences.upsertGlobalPromptPreset(
+      ProjectPromptPreset(id: "g1", name: "  Summarize  ", prompt: "  Summarize in 3 bullets.  ")
+    )
+    #expect(createError == nil)
+    #expect(preferences.globalPromptPresets == [
+      ProjectPromptPreset(id: "g1", name: "Summarize", prompt: "Summarize in 3 bullets.")
+    ])
+
+    let duplicateError = preferences.upsertGlobalPromptPreset(
+      ProjectPromptPreset(id: "g2", name: "summarize", prompt: "Duplicate body")
+    )
+    #expect(duplicateError == GlobalPromptPresetError.duplicateName.localizedDescription)
+
+    let editError = preferences.upsertGlobalPromptPreset(
+      ProjectPromptPreset(id: "g1", name: "Summarize", prompt: "Updated prompt")
+    )
+    #expect(editError == nil)
+
+    // Reload from the same UserDefaults suite using the shared key.
+    let reloaded = AppPreferencesModel(defaults: defaults)
+    #expect(reloaded.globalPromptPresets == [
+      ProjectPromptPreset(id: "g1", name: "Summarize", prompt: "Updated prompt")
+    ])
+
+    reloaded.applyImportedGlobalPromptPresets(
+      [
+        ProjectPromptPreset(id: "g2", name: "Critique", prompt: "Find edge cases."),
+        ProjectPromptPreset(id: "g3", name: "summarize", prompt: "Conflicting name skipped"),
+      ],
+      strategy: .keepExisting
+    )
+    #expect(reloaded.globalPromptPresets.map(\.name) == ["Summarize", "Critique"])
+
+    reloaded.deleteGlobalPromptPreset("g1")
+    #expect(reloaded.globalPromptPresets.map(\.id) == ["g2"])
+
+    reloaded.reset()
+    #expect(reloaded.globalPromptPresets.isEmpty)
+    #expect(defaults.data(forKey: GlobalPromptPresetPolicy.userDefaultsKey) == nil)
+  }
+
   @Test("Syncing default system prompt updates staged unsent chats without overwriting project instructions or active history")
   func syncDefaultSystemPromptUpdatesOnlyEligibleStagedChats() async throws {
     let harness = try await makeHarness()

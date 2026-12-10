@@ -142,6 +142,7 @@ struct ChatView: View {
   var pushedFromStack: Bool = false
 
   // Non-private: the chat content extension in ChatView+Content.swift uses it.
+  @Environment(AppModel.self) var appModel: AppModel?
   @Environment(\.appFoundationTheme) var theme
   @Environment(\.dismiss) var dismiss
   @Environment(\.displayScale) var displayScale
@@ -183,6 +184,7 @@ struct ChatView: View {
   @State var photoPickerItems: [PhotosPickerItem] = []
   @State var showFileImporter = false
   @State var showLibraryPicker = false
+  @State var showPromptsPicker = false
   @State var libraryErrorMessage: String?
   @State var attachmentImagePreview: ChatAttachmentImagePreview?
   @State var attachmentImagePreviewTempDirectory: URL?
@@ -303,6 +305,21 @@ struct ChatView: View {
         appendAttachments(attachments)
       }
       .presentationDragIndicator(.visible)
+    }
+    .sheet(isPresented: $showPromptsPicker) {
+      if let preferences = appModel?.preferences {
+        ChatPromptsPickerView(
+          preferences: preferences,
+          chats: chats,
+          activeProject: project,
+          allProjects: projects.projects
+        ) { preset in
+          applyPromptPreset(preset)
+        }
+        .environment(\.appFoundationTheme, theme)
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+      }
     }
     .sheet(item: $attachmentImagePreview, onDismiss: {
       cleanupAttachmentImagePreviewTempDirectory()
@@ -500,12 +517,11 @@ struct ChatView: View {
           .labelStyle(.iconOnly)
 
         Menu {
-          if let project, !project.projectPromptPresets.isEmpty {
-            Menu("Prompts", systemImage: "text.bubble") {
-              ForEach(project.projectPromptPresets) { preset in
-                Button(preset.name) { applyPromptPreset(preset) }
-              }
+          if appModel != nil {
+            Button("Prompts", systemImage: "text.bubble") {
+              showPromptsPicker = true
             }
+            .disabled(conversation == nil)
           }
           Button("Chat Settings", systemImage: "slider.horizontal.3") {
             showChatSettings = true
@@ -740,6 +756,7 @@ struct ChatView: View {
       pendingAttachments = []
       showCameraPicker = false
       cameraAccessAlert = nil
+      showPromptsPicker = false
       photoPickerItems = []
       attachmentPreviewGeneration &+= 1
       isLoadingAttachmentPreview = false
@@ -872,16 +889,12 @@ struct ChatView: View {
     }
   }
 
-  /// Internal: also called from the empty-state preset grid in
-  /// ChatView+Content.swift.
   func applyPromptPreset(_ preset: ProjectPromptPreset) {
-    let value = preset.prompt.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !value.isEmpty else { return }
-    if draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-      draft = value
-    } else {
-      draft += "\n\n" + value
-    }
+    guard let merged = GlobalPromptPresetPolicy.mergedDraftText(
+      current: draft,
+      presetPrompt: preset.prompt
+    ) else { return }
+    draft = merged
   }
 
   private func prepareMarkdownExport() {

@@ -419,6 +419,76 @@ struct DataPortabilityTransactionTests {
     #expect(legacySummary.defaultSystemPrompt == "Legacy")
     #expect(legacySummary.globalPromptPresets.isEmpty)
   }
+
+  @Test("Global prompt preset shared helpers persist, merge drafts, summarize length, and group picker results")
+  func globalPromptPresetSharedHelpers() throws {
+    let suiteName = "byokchat.tests.globalPromptHelpers.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defaults.removePersistentDomain(forName: suiteName)
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+
+    let saved = [
+      ProjectPromptPreset(id: "g1", name: "  Summarize  ", prompt: "  Summarize clearly.  "),
+      ProjectPromptPreset(id: "g2", name: "summarize", prompt: "Duplicate name dropped"),
+      ProjectPromptPreset(id: "g3", name: "Critique", prompt: "Find edge cases."),
+    ]
+    GlobalPromptPresetPolicy.save(saved, to: defaults)
+    let loaded = GlobalPromptPresetPolicy.load(from: defaults)
+    #expect(loaded == [
+      ProjectPromptPreset(id: "g1", name: "Summarize", prompt: "Summarize clearly."),
+      ProjectPromptPreset(id: "g3", name: "Critique", prompt: "Find edge cases."),
+    ])
+
+    GlobalPromptPresetPolicy.save([], to: defaults)
+    #expect(defaults.data(forKey: GlobalPromptPresetPolicy.userDefaultsKey) == nil)
+    #expect(GlobalPromptPresetPolicy.load(from: defaults).isEmpty)
+
+    #expect(GlobalPromptPresetPolicy.mergedDraftText(current: "", presetPrompt: "  Hello  ") == "Hello")
+    #expect(GlobalPromptPresetPolicy.mergedDraftText(current: "   ", presetPrompt: "Hello") == "Hello")
+    #expect(GlobalPromptPresetPolicy.mergedDraftText(current: "Existing", presetPrompt: "More") == "Existing\n\nMore")
+    #expect(GlobalPromptPresetPolicy.mergedDraftText(current: "Existing", presetPrompt: "   ") == nil)
+
+    #expect(GlobalPromptPresetPolicy.lengthSummary(for: "a") == "1 char")
+    #expect(GlobalPromptPresetPolicy.lengthSummary(for: "hello") == "5 chars")
+    #expect(GlobalPromptPresetPolicy.lengthSummary(for: String(repeating: "x", count: 40)) == "40 chars · ~10 tokens")
+
+    let activeProject = ChatProject(
+      id: ProjectID(rawValue: "proj-active"),
+      name: "Active",
+      promptPresets: [ProjectPromptPreset(id: "p1", name: "Debug", prompt: "Debug this crash.")]
+    )
+    let otherProject = ChatProject(
+      id: ProjectID(rawValue: "proj-other"),
+      name: "Other",
+      promptPresets: [ProjectPromptPreset(id: "p2", name: "Translate", prompt: "Translate to Spanish.")]
+    )
+    let emptyProject = ChatProject(
+      id: ProjectID(rawValue: "proj-empty"),
+      name: "Empty",
+      promptPresets: []
+    )
+    let globalPrompts = [
+      ProjectPromptPreset(id: "g1", name: "Summarize", prompt: "Summarize key points."),
+      ProjectPromptPreset(id: "g2", name: "Polish", prompt: "Polish tone and debug phrasing."),
+    ]
+
+    let allGroups = GlobalPromptPresetPolicy.pickerGroups(
+      activeProject: activeProject,
+      allProjects: [otherProject, activeProject, emptyProject],
+      globalPrompts: globalPrompts
+    )
+    #expect(allGroups.map(\.id) == ["project:proj-active", "global", "project:proj-other"])
+
+    let filtered = GlobalPromptPresetPolicy.pickerGroups(
+      activeProject: activeProject,
+      allProjects: [otherProject, activeProject, emptyProject],
+      globalPrompts: globalPrompts,
+      query: "debug"
+    )
+    #expect(filtered.map(\.id) == ["project:proj-active", "global"])
+    #expect(filtered[0].presets.map(\.id) == ["p1"])
+    #expect(filtered[1].presets.map(\.id) == ["g2"])
+  }
 }
 
 private struct PortabilityFixture {

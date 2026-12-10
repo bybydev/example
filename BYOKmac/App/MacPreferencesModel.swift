@@ -53,7 +53,6 @@ final class MacPreferencesModel {
 
   private enum Key {
     static let defaultSystemPrompt = "defaultSystemPrompt"
-    static let globalPromptPresets = "byokchat.globalPromptPresets"
     static let transcriptFontSize = "byokchat.transcriptFontSize"
     static let showMenuBarQuickChat = "byokchat.quickChat.showMenuBar"
     static let quickChatAlwaysOnTop = "byokchat.quickChat.alwaysOnTop"
@@ -187,13 +186,7 @@ final class MacPreferencesModel {
     defaultSystemPrompt = Self.normalizedSystemPrompt(
       defaults.string(forKey: Key.defaultSystemPrompt) ?? ""
     )
-    if let encodedPrompts = defaults.data(forKey: Key.globalPromptPresets),
-      let decodedPrompts = try? JSONDecoder().decode([ProjectPromptPreset].self, from: encodedPrompts)
-    {
-      globalPromptPresets = GlobalPromptPresetPolicy.sanitized(decodedPrompts)
-    } else {
-      globalPromptPresets = []
-    }
+    globalPromptPresets = GlobalPromptPresetPolicy.load(from: defaults)
     let storedFontSize = defaults.object(forKey: Key.transcriptFontSize) as? Double
     transcriptFontSize = Self.clampedTranscriptFontSize(
       storedFontSize ?? Self.defaultTranscriptFontSize
@@ -271,11 +264,7 @@ final class MacPreferencesModel {
   }
 
   private func persistGlobalPromptPresets() {
-    if globalPromptPresets.isEmpty {
-      defaults.removeObject(forKey: Key.globalPromptPresets)
-    } else if let encoded = try? JSONEncoder().encode(globalPromptPresets) {
-      defaults.set(encoded, forKey: Key.globalPromptPresets)
-    }
+    GlobalPromptPresetPolicy.save(globalPromptPresets, to: defaults)
   }
 
   func reset() {

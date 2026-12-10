@@ -23,9 +23,107 @@ public enum GlobalPromptPresetError: LocalizedError, Sendable, Equatable {
   }
 }
 
+public enum PromptPresetPickerGroup: Identifiable, Sendable, Equatable {
+  case global([ProjectPromptPreset])
+  case project(ChatProject, [ProjectPromptPreset])
+
+  public var id: String {
+    switch self {
+    case .global:
+      "global"
+    case .project(let project, _):
+      "project:\(project.id.rawValue)"
+    }
+  }
+
+  public var presets: [ProjectPromptPreset] {
+    switch self {
+    case .global(let presets), .project(_, let presets):
+      presets
+    }
+  }
+}
+
 public enum GlobalPromptPresetPolicy {
+  public static let userDefaultsKey = "byokchat.globalPromptPresets"
   public static let maxCount = 50
   public static let maxNameLength = ProjectWorkspaceStore.maxPresetNameLength
+
+  public static func load(from defaults: UserDefaults) -> [ProjectPromptPreset] {
+    guard let data = defaults.data(forKey: userDefaultsKey),
+      let decoded = try? JSONDecoder().decode([ProjectPromptPreset].self, from: data)
+    else {
+      return []
+    }
+    return sanitized(decoded)
+  }
+
+  public static func save(_ presets: [ProjectPromptPreset], to defaults: UserDefaults) {
+    let clean = sanitized(presets)
+    if clean.isEmpty {
+      defaults.removeObject(forKey: userDefaultsKey)
+    } else if let encoded = try? JSONEncoder().encode(clean) {
+      defaults.set(encoded, forKey: userDefaultsKey)
+    }
+  }
+
+  public static func mergedDraftText(current: String, presetPrompt: String) -> String? {
+    let value = presetPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !value.isEmpty else { return nil }
+    if current.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      return value
+    }
+    return current + "\n\n" + value
+  }
+
+  public static func lengthSummary(for text: String) -> String {
+    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    let charCount = trimmed.count
+    let charLabel = charCount == 1 ? "1 char" : "\(charCount) chars"
+    if charCount >= 40 {
+      let approxTokens = max(1, Int((Double(charCount) / 4.0).rounded()))
+      return "\(charLabel) · ~\(approxTokens) tokens"
+    }
+    return charLabel
+  }
+
+  public static func pickerGroups(
+    activeProject: ChatProject?,
+    allProjects: [ChatProject],
+    globalPrompts: [ProjectPromptPreset],
+    query: String = ""
+  ) -> [PromptPresetPickerGroup] {
+    let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
+    func matching(_ presets: [ProjectPromptPreset]) -> [ProjectPromptPreset] {
+      guard !trimmedQuery.isEmpty else { return presets }
+      return presets.filter { preset in
+        preset.name.localizedCaseInsensitiveContains(trimmedQuery)
+          || preset.prompt.localizedCaseInsensitiveContains(trimmedQuery)
+      }
+    }
+
+    var groups: [PromptPresetPickerGroup] = []
+    if let activeProject {
+      let matched = matching(activeProject.projectPromptPresets)
+      if !matched.isEmpty {
+        groups.append(.project(activeProject, matched))
+      }
+    }
+
+    let matchedGlobal = matching(globalPrompts)
+    if !matchedGlobal.isEmpty {
+      groups.append(.global(matchedGlobal))
+    }
+
+    for project in allProjects where project.id != activeProject?.id {
+      let matched = matching(project.projectPromptPresets)
+      if !matched.isEmpty {
+        groups.append(.project(project, matched))
+      }
+    }
+
+    return groups
+  }
 
   public static func sanitized(_ presets: [ProjectPromptPreset]) -> [ProjectPromptPreset] {
     var seenIDs: Set<String> = []

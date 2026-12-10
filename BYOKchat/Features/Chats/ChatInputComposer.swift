@@ -79,6 +79,8 @@ struct ChatComposer: View {
   let pickFile: () -> Void
   /// Presents the attach-from-library picker. Hidden from the menu when nil.
   var pickFromLibrary: (() -> Void)?
+  /// Presents the reusable prompts picker. Hidden from the menu when nil.
+  var openPrompts: (() -> Void)?
   let projectFiles: [ProjectFile]
   let attachProjectFile: (ProjectFile) -> Void
   let removeAttachment: (String) -> Void
@@ -108,6 +110,7 @@ struct ChatComposer: View {
     pickPhoto: @escaping () -> Void,
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
+    openPrompts: (() -> Void)? = nil,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
     removeAttachment: @escaping (String) -> Void,
@@ -126,6 +129,7 @@ struct ChatComposer: View {
     self.pickPhoto = pickPhoto
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
+    self.openPrompts = openPrompts
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
     self.removeAttachment = removeAttachment
@@ -146,6 +150,7 @@ struct ChatComposer: View {
     pickPhoto: @escaping () -> Void,
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
+    openPrompts: (() -> Void)? = nil,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
     removeAttachment: @escaping (String) -> Void,
@@ -188,6 +193,7 @@ struct ChatComposer: View {
     self.pickPhoto = pickPhoto
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
+    self.openPrompts = openPrompts
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
     self.removeAttachment = removeAttachment
@@ -210,6 +216,12 @@ struct ChatComposer: View {
     activity != .creating
       && !isImportingAttachments
       && attachments.count < ChatComposerLayoutPolicy.maxAttachmentCount
+  }
+
+  private var canOpenOptionsMenu: Bool {
+    activity != .creating
+      && !isImportingAttachments
+      && (canAddMoreAttachments || openPrompts != nil)
   }
 
   private var isCompact: Bool {
@@ -377,11 +389,15 @@ struct ChatComposer: View {
     Menu {
       if let takePhoto {
         Button("Camera", systemImage: "camera", action: takePhoto)
+          .disabled(!canAddMoreAttachments)
       }
       Button("Photo", systemImage: "photo", action: pickPhoto)
+        .disabled(!canAddMoreAttachments)
       Button("File", systemImage: "doc", action: pickFile)
+        .disabled(!canAddMoreAttachments)
       if let pickFromLibrary {
         Button("From Library…", systemImage: "books.vertical", action: pickFromLibrary)
+          .disabled(!canAddMoreAttachments)
       }
       if !projectFiles.isEmpty {
         let attachedIDs = Set(attachments.map(\.id))
@@ -397,9 +413,14 @@ struct ChatComposer: View {
                 Text(file.filename)
               }
             }
-            .disabled(isAttached)
+            .disabled(isAttached || !canAddMoreAttachments)
           }
         }
+        .disabled(!canAddMoreAttachments)
+      }
+      if let openPrompts {
+        Divider()
+        Button("Prompts", systemImage: "text.bubble", action: openPrompts)
       }
     } label: {
       Group {
@@ -411,16 +432,16 @@ struct ChatComposer: View {
           Image(systemName: "plus")
             .font(.system(size: 21, weight: .regular))
             .foregroundStyle(theme.primaryForegroundColor)
-            .opacity(canAddMoreAttachments ? 1 : 0.45)
+            .opacity(canOpenOptionsMenu ? 1 : 0.45)
         }
       }
       .frame(width: 38, height: 38)
       .contentShape(Circle())
     }
-    .disabled(!canAddMoreAttachments)
-    .accessibilityLabel(isImportingAttachments ? "Importing attachments" : "Add attachment")
+    .disabled(!canOpenOptionsMenu)
+    .accessibilityLabel(isImportingAttachments ? "Importing attachments" : "Add attachment or prompt")
     .accessibilityHint(
-      attachments.count >= ChatComposerLayoutPolicy.maxAttachmentCount
+      attachments.count >= ChatComposerLayoutPolicy.maxAttachmentCount && openPrompts == nil
         ? "Maximum of \(ChatComposerLayoutPolicy.maxAttachmentCount) attachments reached."
         : ""
     )

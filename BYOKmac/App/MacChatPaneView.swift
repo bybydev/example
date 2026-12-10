@@ -1013,27 +1013,6 @@ private struct MacChatPromptsPickerSheet: View {
   @Environment(\.dismiss) private var dismiss
   @State private var searchText = ""
 
-  private enum PromptGroup: Identifiable {
-    case global([ProjectPromptPreset])
-    case project(ChatProject, [ProjectPromptPreset])
-
-    var id: String {
-      switch self {
-      case .global:
-        "global"
-      case .project(let project, _):
-        "project:\(project.id.rawValue)"
-      }
-    }
-
-    var presets: [ProjectPromptPreset] {
-      switch self {
-      case .global(let presets), .project(_, let presets):
-        presets
-      }
-    }
-  }
-
   private var trimmedQuery: String {
     searchText.trimmingCharacters(in: .whitespacesAndNewlines)
   }
@@ -1042,38 +1021,13 @@ private struct MacChatPromptsPickerSheet: View {
     !globalPrompts.isEmpty || !allProjects.allSatisfy({ $0.projectPromptPresets.isEmpty })
   }
 
-  private var groups: [PromptGroup] {
-    let query = trimmedQuery
-    func matchingPresets(_ presets: [ProjectPromptPreset]) -> [ProjectPromptPreset] {
-      guard !query.isEmpty else { return presets }
-      return presets.filter { preset in
-        preset.name.localizedCaseInsensitiveContains(query)
-          || preset.prompt.localizedCaseInsensitiveContains(query)
-      }
-    }
-
-    var result: [PromptGroup] = []
-
-    if let activeProject {
-      let matching = matchingPresets(activeProject.projectPromptPresets)
-      if !matching.isEmpty {
-        result.append(.project(activeProject, matching))
-      }
-    }
-
-    let matchingGlobal = matchingPresets(globalPrompts)
-    if !matchingGlobal.isEmpty {
-      result.append(.global(matchingGlobal))
-    }
-
-    for project in allProjects where project.id != activeProject?.id {
-      let matching = matchingPresets(project.projectPromptPresets)
-      if !matching.isEmpty {
-        result.append(.project(project, matching))
-      }
-    }
-
-    return result
+  private var groups: [PromptPresetPickerGroup] {
+    GlobalPromptPresetPolicy.pickerGroups(
+      activeProject: activeProject,
+      allProjects: allProjects,
+      globalPrompts: globalPrompts,
+      query: searchText
+    )
   }
 
   var body: some View {
@@ -1180,7 +1134,7 @@ private struct MacChatPromptsPickerSheet: View {
   }
 
   @ViewBuilder
-  private func groupHeader(_ group: PromptGroup) -> some View {
+  private func groupHeader(_ group: PromptPresetPickerGroup) -> some View {
     switch group {
     case .global:
       HStack(spacing: 6) {
@@ -2678,12 +2632,7 @@ nonisolated enum MacComposerSupport: Sendable {
   }
 
   static func mergedPromptText(current: String, presetPrompt: String) -> String? {
-    let value = presetPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !value.isEmpty else { return nil }
-    if current.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-      return value
-    }
-    return current + "\n\n" + value
+    GlobalPromptPresetPolicy.mergedDraftText(current: current, presetPrompt: presetPrompt)
   }
 }
 

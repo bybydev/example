@@ -143,6 +143,7 @@ extension ChatView {
       pickPhoto: openPhotoPicker,
       pickFile: openFileImporter,
       pickFromLibrary: openLibraryPicker,
+      openPrompts: appModel != nil ? { showPromptsPicker = true } : nil,
       projectFiles: projects.project(for: conversationID)?.projectFiles ?? [],
       attachProjectFile: { file in
         Task { @MainActor in

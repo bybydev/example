@@ -60,6 +60,11 @@ final class AppPreferencesModel {
 
   var defaultSystemPrompt: String {
     didSet {
+      let normalized = Self.normalizedSystemPrompt(defaultSystemPrompt)
+      if defaultSystemPrompt != normalized {
+        defaultSystemPrompt = normalized
+        return
+      }
       guard oldValue != defaultSystemPrompt else { return }
       defaults.set(defaultSystemPrompt, forKey: Key.defaultSystemPrompt)
     }
@@ -69,11 +74,19 @@ final class AppPreferencesModel {
     !Self.normalizedSystemPrompt(defaultSystemPrompt).isEmpty
   }
 
+  private(set) var globalPromptPresets: [ProjectPromptPreset] = [] {
+    didSet {
+      guard oldValue != globalPromptPresets else { return }
+      GlobalPromptPresetPolicy.save(globalPromptPresets, to: defaults)
+    }
+  }
+
   init(defaults: UserDefaults = .standard) {
     self.defaults = defaults
     defaultSystemPrompt = Self.normalizedSystemPrompt(
       defaults.string(forKey: Key.defaultSystemPrompt) ?? ""
     )
+    globalPromptPresets = GlobalPromptPresetPolicy.load(from: defaults)
   }
 
   func prunePinnedConversations(keeping validIDs: Set<ConversationID>) {
@@ -84,8 +97,37 @@ final class AppPreferencesModel {
     SidebarPinStore.clear(in: defaults)
   }
 
+  @discardableResult
+  func upsertGlobalPromptPreset(_ preset: ProjectPromptPreset) -> String? {
+    do {
+      globalPromptPresets = try GlobalPromptPresetPolicy.validateUpsert(
+        preset,
+        into: globalPromptPresets
+      )
+      return nil
+    } catch {
+      return error.localizedDescription
+    }
+  }
+
+  func deleteGlobalPromptPreset(_ id: String) {
+    globalPromptPresets.removeAll { $0.id == id }
+  }
+
+  func applyImportedGlobalPromptPresets(
+    _ imported: [ProjectPromptPreset],
+    strategy: ProviderImportStrategy
+  ) {
+    globalPromptPresets = GlobalPromptPresetPolicy.merged(
+      existing: globalPromptPresets,
+      imported: imported,
+      strategy: strategy
+    )
+  }
+
   func reset() {
     defaultSystemPrompt = ""
+    globalPromptPresets = []
     clearPinnedConversations()
   }
 }

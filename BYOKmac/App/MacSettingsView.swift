@@ -483,13 +483,7 @@ private struct MacPromptsSettingsView: View {
   }
 
   private var promptLengthSummary: String {
-    let charCount = trimmedPrompt.count
-    let charLabel = charCount == 1 ? "1 char" : "\(charCount) chars"
-    if charCount >= 40 {
-      let approxTokens = max(1, Int((Double(charCount) / 4.0).rounded()))
-      return "\(charLabel) · ~\(approxTokens) tokens"
-    }
-    return charLabel
+    GlobalPromptPresetPolicy.lengthSummary(for: trimmedPrompt)
   }
 
   private var atPromptLimit: Bool {
