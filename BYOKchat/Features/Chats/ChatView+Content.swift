@@ -130,21 +130,36 @@ extension ChatView {
   }
 
   private func chatComposer(for conversation: ChatConversation, isGenerating: Bool) -> some View {
-    ChatInputComposer(
+    let canSend = configurationIssue(conversation) == nil && chats.canSend(conversation.id)
+    let projectFiles = projects.project(for: conversationID)?.projectFiles ?? []
+    let takePhotoAction: (() -> Void)?
+    if CameraAuthorizationSupport.isCameraAvailable {
+      takePhotoAction = { openCamera() }
+    } else {
+      takePhotoAction = nil
+    }
+    let openPromptsAction: (() -> Void)?
+    if appModel != nil {
+      openPromptsAction = { showPromptsPicker = true }
+    } else {
+      openPromptsAction = nil
+    }
+
+    return ChatInputComposer(
       draft: $draft,
       attachments: pendingAttachments,
       isGenerating: isGenerating,
       isImportingAttachments: isImportingAttachments,
-      canSend: configurationIssue(conversation) == nil && chats.canSend(conversation.id),
+      canSend: canSend,
       conversation: conversation,
       providers: providers,
       openChatSettings: { showTargetSettings = true },
-      takePhoto: CameraAuthorizationSupport.isCameraAvailable ? openCamera : nil,
+      takePhoto: takePhotoAction,
       pickPhoto: openPhotoPicker,
       pickFile: openFileImporter,
       pickFromLibrary: openLibraryPicker,
-      openPrompts: appModel != nil ? { showPromptsPicker = true } : nil,
-      projectFiles: projects.project(for: conversationID)?.projectFiles ?? [],
+      openPrompts: openPromptsAction,
+      projectFiles: projectFiles,
       attachProjectFile: { file in
         Task { @MainActor in
           await self.attachProjectFile(file)

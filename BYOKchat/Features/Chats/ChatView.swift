@@ -531,7 +531,7 @@ struct ChatView: View {
             showToolSettings = true
           }
           .disabled(conversation == nil)
-          if let project {
+          if project != nil {
             Button("Project Settings", systemImage: "folder.badge.gearshape") {
               showProjectEditorSheet = true
             }
