@@ -136,6 +136,20 @@ actor MacPendingAttachmentStore {
     state = candidate
   }
 
+  func pruneConversationKeys(keeping validIDs: Set<ConversationID>) throws {
+    let validKeys = Set(validIDs.map { Self.key(for: $0) })
+    let staleKeys = state.attachmentsByKey.keys.filter { key in
+      key.hasPrefix("conversation::") && !validKeys.contains(key)
+    }
+    guard !staleKeys.isEmpty else { return }
+    var candidate = state
+    for key in staleKeys {
+      candidate.attachmentsByKey.removeValue(forKey: key)
+    }
+    try persist(candidate)
+    state = candidate
+  }
+
   func referencedIDs() -> Set<String> {
     Set(state.attachmentsByKey.values.flatMap { $0.map(\.id) }).union(inFlightIDs)
   }

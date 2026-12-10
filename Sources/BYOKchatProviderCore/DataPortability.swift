@@ -207,6 +207,67 @@ public enum GlobalPromptPresetPolicy {
   }
 }
 
+public enum BYOKBackupPolicy {
+  public static let exportActiveGenerationErrorMessage =
+    "Wait for active replies to finish before exporting a backup."
+  public static let importSuccessMessage =
+    "Backup imported. Re-enter credentials for imported connections and MCP servers."
+
+  public static func suggestedFilename(
+    for date: Date = .now,
+    prefix: String = "BYOKchat-backup"
+  ) -> String {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.dateFormat = "yyyy-MM-dd-HHmmss"
+    return "\(prefix)-\(formatter.string(from: date)).json"
+  }
+
+  public static func mergedDefaultSystemPrompt(
+    existing: String,
+    imported: String,
+    strategy: ProviderImportStrategy
+  ) -> String {
+    let cleanExisting = existing.trimmingCharacters(in: .whitespacesAndNewlines)
+    let cleanImported = imported.trimmingCharacters(in: .whitespacesAndNewlines)
+    switch strategy {
+    case .replaceExisting:
+      return cleanImported
+    case .keepExisting:
+      return cleanExisting.isEmpty ? cleanImported : cleanExisting
+    }
+  }
+
+  public static func credentialCleanupWarningMessage(
+    providerFailures: [ProviderAccountID],
+    mcpFailures: [MCPServerID]
+  ) -> String? {
+    var messages: [String] = []
+    if !providerFailures.isEmpty {
+      messages.append(
+        ProviderError.credentialCleanupFailed(providerFailures).localizedDescription
+      )
+    }
+    if !mcpFailures.isEmpty {
+      messages.append(
+        "The backup was restored, but Keychain cleanup failed for MCP servers: "
+          + mcpFailures.map(\.rawValue).joined(separator: ", ")
+      )
+    }
+    return messages.isEmpty ? nil : messages.joined(separator: "\n\n")
+  }
+
+  public static func readSecurityScopedData(from url: URL) async throws -> Data {
+    try await Task.detached(priority: .userInitiated) {
+      #if canImport(Darwin)
+        let accessed = url.startAccessingSecurityScopedResource()
+        defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+      #endif
+      return try Data(contentsOf: url, options: .mappedIfSafe)
+    }.value
+  }
+}
+
 public struct BYOKchatBackupPreferences: Codable, Sendable, Equatable {
   public var defaultSystemPrompt: String
   public var globalPromptPresets: [ProjectPromptPreset]?
@@ -294,7 +355,7 @@ struct DataPortabilityImportTransaction: Sendable {
   var summary: BYOKchatImportSummary
   var conversationIDMapping: [ConversationID: ConversationID]
   var previousProviders: Data
-  var previousConversations: Data
+  var previousConversations: ConversationWorkspaceState
   var previousMCP: Data?
   var previousAccountIDs: [ProviderAccountID]
   var previousMCPServerIDs: [MCPServerID]
@@ -336,24 +397,38 @@ public actor DataPortabilityService {
     defaultSystemPrompt: String,
     globalPromptPresets: [ProjectPromptPreset] = []
   ) async throws -> Data {
+    let backup = await exportBackupModel(
+      defaultSystemPrompt: defaultSystemPrompt,
+      globalPromptPresets: globalPromptPresets
+    )
+    return try JSONEncoder.providerEncoder.encode(backup)
+  }
+
+  func exportBackupModel(
+    defaultSystemPrompt: String,
+    globalPromptPresets: [ProjectPromptPreset] = []
+  ) async -> BYOKchatBackup {
     // ConversationStore keeps attachment rows metadata-only in normal runtime state.
     // Its portability export is the authoritative self-contained form because it
     // hydrates attachment payloads from the blob store and drops only confirmed-missing blobs.
-    let conversationData = try await conversations.exportWorkspace()
-    let conversationWorkspace = try JSONDecoder.provider.decode(
-      ConversationWorkspaceState.self,
-      from: conversationData
+    let conversationWorkspace = await conversations.exportWorkspaceState(
+      excludingEmptyIOSPlaceholders: true
     )
-    let backup = BYOKchatBackup(
+    let exportedConversationIDs = Set(conversationWorkspace.conversations.map { $0.id.rawValue })
+    var mcpSnapshot = await mcp?.snapshot()
+    if let configurations = mcpSnapshot?.chatConfigurations {
+      let filtered = configurations.filter { exportedConversationIDs.contains($0.key) }
+      mcpSnapshot?.chatConfigurations = filtered.isEmpty ? nil : filtered
+    }
+    return BYOKchatBackup(
       providerWorkspace: await providers.snapshot(),
       conversationWorkspace: conversationWorkspace,
-      mcpWorkspace: await mcp?.snapshot(),
+      mcpWorkspace: mcpSnapshot,
       preferences: .init(
         defaultSystemPrompt: defaultSystemPrompt,
         globalPromptPresets: globalPromptPresets
       )
     )
-    return try JSONEncoder.providerEncoder.encode(backup)
   }
 
   public func importBackup(
@@ -372,6 +447,13 @@ public actor DataPortabilityService {
     strategy: ProviderImportStrategy
   ) async throws -> DataPortabilityImportTransaction {
     let backup = try JSONDecoder.provider.decode(BYOKchatBackup.self, from: data)
+    return try await beginImportBackup(backup, strategy: strategy)
+  }
+
+  func beginImportBackup(
+    _ backup: BYOKchatBackup,
+    strategy: ProviderImportStrategy
+  ) async throws -> DataPortabilityImportTransaction {
     guard backup.schemaVersion == BYOKchatBackup.currentSchemaVersion else {
       throw ProviderError.backupVersionUnsupported(backup.schemaVersion)
     }
@@ -396,19 +478,20 @@ public actor DataPortabilityService {
     try await validateConversationTargets(in: backup, strategy: strategy)
 
     let previousProviders = try await providers.exportConfiguration()
-    let previousConversations = try await conversations.exportWorkspace()
+    let previousConversations = await conversations.exportWorkspaceState(
+      excludingEmptyIOSPlaceholders: false
+    )
     let previousMCP = try await mcp?.exportConfiguration()
     let previousAccountIDs = await providers.allAccounts().map(\.id)
     let previousMCPServerIDs = await mcp?.allServers().map(\.id) ?? []
 
     let providerData = try JSONEncoder.providerEncoder.encode(backup.providerWorkspace)
-    let conversationData = try JSONEncoder.providerEncoder.encode(backup.conversationWorkspace)
     let conversationIDMapping: [ConversationID: ConversationID]
 
     do {
       try await providers.importConfiguration(providerData, strategy: strategy)
-      conversationIDMapping = try await conversations.importWorkspace(
-        conversationData,
+      conversationIDMapping = try await conversations.importWorkspaceState(
+        backup.conversationWorkspace,
         strategy: strategy
       )
       if let mcp, let importedMCP = backup.mcpWorkspace {
@@ -528,11 +611,11 @@ public actor DataPortabilityService {
 
   private func restoreCore(
     providers previousProviders: Data,
-    conversations previousConversations: Data,
+    conversations previousConversations: ConversationWorkspaceState,
     mcp previousMCP: Data?
   ) async throws -> [ConversationID: ConversationID] {
     try await providers.importConfiguration(previousProviders, strategy: .replaceExisting)
-    let rollbackMapping = try await conversations.importWorkspace(
+    let rollbackMapping = try await conversations.importWorkspaceState(
       previousConversations,
       strategy: .replaceExisting
     )

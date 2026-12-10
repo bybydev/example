@@ -473,6 +473,74 @@ struct MacDataAndSettingsTests {
     app.preferences.reset()
     #expect(app.preferences.globalPromptPresets.isEmpty)
   }
+
+  @Test("Replace backup import prunes stale pending attachments and clears stale Quick Chat selection")
+  func replaceBackupPrunesPendingAttachmentsAndQuickChat() async throws {
+    let context = makeTestContext()
+    defer { context.cleanup() }
+
+    let app = MacAppModel(
+      storageEnvironment: context.storage,
+      coreServicesFactory: { try makeIsolatedServices(environment: $0) }
+    )
+    await app.start()
+
+    let services = try #require(app.coreServices)
+    let dataManagement = try #require(app.dataManagement)
+    let pendingStore = try #require(app.pendingAttachmentStore)
+
+    let account = try await services.accountManager.createAccount(
+      kind: .openai,
+      label: "OpenAI",
+      credential: "sk-test",
+      defaultModelID: "gpt-4o"
+    )
+    try await services.providerWorkspace.mergeModels(
+      [ProviderModel(providerID: account.providerID, id: "gpt-4o", displayName: "GPT-4o")],
+      for: account.id
+    )
+    let conversation = try await services.conversationStore.createConversation(
+      providerID: account.providerID,
+      accountID: account.id,
+      modelID: "gpt-4o"
+    )
+    let turn = try await services.conversationStore.beginTurn(
+      conversationID: conversation.id,
+      userText: "Hello"
+    )
+    _ = try await services.conversationStore.completeMessage(
+      conversationID: conversation.id,
+      messageID: turn.assistantMessage.id,
+      response: ProviderResponse(
+        text: "Hi",
+        providerID: account.providerID,
+        accountID: account.id,
+        modelID: "gpt-4o"
+      )
+    )
+
+    let backupData = try #require(await dataManagement.makeBackupData())
+    let backupURL = context.parent.appendingPathComponent("replace-cleanup-backup.json")
+    try backupData.write(to: backupURL, options: .atomic)
+
+    let staleAttachment = ChatAttachment(
+      id: "pending-stale-1",
+      kind: .file,
+      filename: "draft.txt",
+      mimeType: "text/plain",
+      data: Data("pending".utf8)
+    )
+    _ = try await pendingStore.append([staleAttachment], to: MacPendingAttachmentStore.key(for: conversation.id))
+    app.quickChat.conversationID = conversation.id
+    app.quickChat.pendingAttachments = [staleAttachment]
+
+    await dataManagement.importBackup(from: backupURL, strategy: .replaceExisting)
+
+    let refreshedPendingStore = try #require(app.pendingAttachmentStore)
+    #expect(await refreshedPendingStore.attachments(for: MacPendingAttachmentStore.key(for: conversation.id)).isEmpty)
+    #expect(app.quickChat.conversationID == nil)
+    #expect(app.quickChat.pendingAttachments.isEmpty)
+  }
 }
 
 private struct MacDataAndSettingsTestContext {

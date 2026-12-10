@@ -95,7 +95,11 @@ final class MacDataManagementModel {
 
   func makeBackupData() async -> Data? {
     await performResult(errorCode: "backup_export") {
-      try await service.exportBackup(
+      if app.chats?.activeConversationIDs.isEmpty == false {
+        throw ProviderError.invalidRequest(BYOKBackupPolicy.exportActiveGenerationErrorMessage)
+      }
+      await app.flushPendingState()
+      return try await service.exportBackup(
         defaultSystemPrompt: app.preferences.defaultSystemPrompt,
         globalPromptPresets: app.preferences.globalPromptPresets
       )
@@ -110,10 +114,10 @@ final class MacDataManagementModel {
 
   func importBackup(from url: URL, strategy: ProviderImportStrategy) async {
     await perform(
-      "Backup imported. Re-enter credentials for imported connections and MCP servers.",
+      BYOKBackupPolicy.importSuccessMessage,
       errorCode: "backup_import"
     ) {
-      let data = try await Self.readSecurityScopedData(from: url)
+      let data = try await BYOKBackupPolicy.readSecurityScopedData(from: url)
       let existingDefaultPrompt = app.preferences.defaultSystemPrompt
       await app.stopAllGenerations()
 
@@ -128,14 +132,11 @@ final class MacDataManagementModel {
         throw error
       }
 
-      switch strategy {
-      case .replaceExisting:
-        app.preferences.defaultSystemPrompt = summary.defaultSystemPrompt
-      case .keepExisting:
-        if existingDefaultPrompt.isEmpty {
-          app.preferences.defaultSystemPrompt = summary.defaultSystemPrompt
-        }
-      }
+      app.preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
+        existing: existingDefaultPrompt,
+        imported: summary.defaultSystemPrompt,
+        strategy: strategy
+      )
       app.preferences.applyImportedGlobalPromptPresets(
         summary.globalPromptPresets,
         strategy: strategy
@@ -156,20 +157,11 @@ final class MacDataManagementModel {
       }
       await refreshStorageUsage()
 
-      var cleanupMessages: [String] = []
-      if !summary.credentialCleanupFailures.isEmpty {
-        cleanupMessages.append(
-          ProviderError.credentialCleanupFailed(summary.credentialCleanupFailures).localizedDescription
-        )
-      }
-      if !summary.mcpCredentialCleanupFailures.isEmpty {
-        cleanupMessages.append(
-          "The backup was restored, but Keychain cleanup failed for MCP servers: "
-            + summary.mcpCredentialCleanupFailures.map(\.rawValue).joined(separator: ", ")
-        )
-      }
-      if !cleanupMessages.isEmpty {
-        errorMessage = cleanupMessages.joined(separator: "\n\n")
+      if let cleanupWarning = BYOKBackupPolicy.credentialCleanupWarningMessage(
+        providerFailures: summary.credentialCleanupFailures,
+        mcpFailures: summary.mcpCredentialCleanupFailures
+      ) {
+        errorMessage = cleanupWarning
       }
     }
   }
@@ -179,7 +171,7 @@ final class MacDataManagementModel {
       "Connection configuration imported. Credentials were not included.",
       errorCode: nil
     ) {
-      let data = try await Self.readSecurityScopedData(from: url)
+      let data = try await BYOKBackupPolicy.readSecurityScopedData(from: url)
       let imported = try JSONDecoder().decode(ProviderWorkspaceState.self, from: data)
       let existingState = await providerWorkspace.snapshot()
       let existing = existingState.accounts.map(\.id)
@@ -336,14 +328,6 @@ final class MacDataManagementModel {
     if app.storageEnvironment.userDefaultsSuiteName != nil {
       MacSidebarPinStore.clear(in: app.storageEnvironment.makeUserDefaults())
     }
-  }
-
-  private nonisolated static func readSecurityScopedData(from url: URL) async throws -> Data {
-    try await Task.detached(priority: .userInitiated) {
-      let accessed = url.startAccessingSecurityScopedResource()
-      defer { if accessed { url.stopAccessingSecurityScopedResource() } }
-      return try Data(contentsOf: url, options: .mappedIfSafe)
-    }.value
   }
 
   private func perform(

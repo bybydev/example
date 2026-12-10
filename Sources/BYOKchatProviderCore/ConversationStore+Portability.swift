@@ -1,6 +1,8 @@
 import Foundation
 
 extension ConversationStore {
+  static let missingAttachmentFallbackContent = "[Attachment unavailable in backup]"
+
   /// Imports conversations and returns a mapping from source conversation IDs to the
   /// effective local IDs. Merge imports can map a source conversation onto an existing
   /// local conversation when the ID or portable fingerprint already exists.
@@ -10,6 +12,14 @@ extension ConversationStore {
     strategy: ProviderImportStrategy
   ) async throws -> [ConversationID: ConversationID] {
     let imported = try JSONDecoder.provider.decode(ConversationWorkspaceState.self, from: data)
+    return try await importWorkspaceState(imported, strategy: strategy)
+  }
+
+  @discardableResult
+  func importWorkspaceState(
+    _ imported: ConversationWorkspaceState,
+    strategy: ProviderImportStrategy
+  ) async throws -> [ConversationID: ConversationID] {
     guard imported.schemaVersion == ConversationWorkspaceState.currentSchemaVersion else {
       throw ProviderError.conversationVersionUnsupported(imported.schemaVersion)
     }
@@ -63,7 +73,6 @@ extension ConversationStore {
   }
 
   private func restorePortableConversation(_ source: ChatConversation) async throws -> ConversationID {
-    let now = Date.now
     let trimmedTitle = source.title.trimmingCharacters(in: .whitespacesAndNewlines)
     let title = trimmedTitle.isEmpty ? "New Chat" : trimmedTitle
     let draft = source.draftText?.isEmpty == true ? nil : source.draftText
@@ -89,12 +98,12 @@ extension ConversationStore {
         role: .user,
         content: trimmedUser,
         attachments: userAttachments.isEmpty ? nil : userAttachments,
-        createdAt: now,
-        updatedAt: now,
+        createdAt: message.createdAt,
+        updatedAt: message.updatedAt,
         status: .complete,
-        providerID: source.providerID,
-        accountID: source.accountID,
-        modelID: source.modelID
+        providerID: message.providerID ?? source.providerID,
+        accountID: message.accountID ?? source.accountID,
+        modelID: message.modelID ?? source.modelID
       )
       restoredMessages.append(userMessage)
 
@@ -108,8 +117,9 @@ extension ConversationStore {
             content: assistant.content,
             reasoning: assistant.reasoning,
             toolRounds: assistant.toolRounds,
-            createdAt: now,
-            updatedAt: now,
+            citations: assistant.citations,
+            createdAt: assistant.createdAt,
+            updatedAt: assistant.updatedAt,
             status: .complete,
             providerID: assistant.providerID ?? source.providerID,
             accountID: assistant.accountID ?? source.accountID,
@@ -126,12 +136,16 @@ extension ConversationStore {
             content: assistant.content,
             reasoning: assistant.reasoning,
             toolRounds: assistant.toolRounds,
-            createdAt: now,
-            updatedAt: now,
+            citations: assistant.citations,
+            createdAt: assistant.createdAt,
+            updatedAt: assistant.updatedAt,
             status: .cancelled,
             providerID: assistant.providerID ?? source.providerID,
             accountID: assistant.accountID ?? source.accountID,
             modelID: assistant.modelID ?? source.modelID,
+            finishReason: assistant.finishReason,
+            usage: assistant.usage,
+            metadata: assistant.metadata,
             completionUncertain: false
           )
         case .failed, .interrupted, .pending, .streaming:
@@ -142,13 +156,17 @@ extension ConversationStore {
             content: assistant.content,
             reasoning: assistant.reasoning,
             toolRounds: assistant.toolRounds,
-            createdAt: now,
-            updatedAt: now,
+            citations: assistant.citations,
+            createdAt: assistant.createdAt,
+            updatedAt: assistant.updatedAt,
             status: .failed,
             providerID: assistant.providerID ?? source.providerID,
             accountID: assistant.accountID ?? source.accountID,
             modelID: assistant.modelID ?? source.modelID,
-            errorCode: String(describing: error),
+            finishReason: assistant.finishReason,
+            usage: assistant.usage,
+            metadata: assistant.metadata,
+            errorCode: assistant.errorCode ?? String(describing: error),
             errorDescription: error.errorDescription ?? description,
             completionUncertain: false
           )
@@ -161,12 +179,12 @@ extension ConversationStore {
             role: .assistant,
             content: "",
             reasoning: "",
-            createdAt: now,
-            updatedAt: now,
+            createdAt: message.updatedAt,
+            updatedAt: message.updatedAt,
             status: .cancelled,
-            providerID: source.providerID,
-            accountID: source.accountID,
-            modelID: source.modelID,
+            providerID: message.providerID ?? source.providerID,
+            accountID: message.accountID ?? source.accountID,
+            modelID: message.modelID ?? source.modelID,
             completionUncertain: false
           )
         )
@@ -177,8 +195,8 @@ extension ConversationStore {
     let restored = ChatConversation(
       id: ConversationID(),
       title: title,
-      createdAt: now,
-      updatedAt: now,
+      createdAt: source.createdAt,
+      updatedAt: source.updatedAt,
       providerID: source.providerID,
       accountID: source.accountID,
       modelID: source.modelID,
@@ -193,18 +211,19 @@ extension ConversationStore {
   }
 
   private static func portableFingerprint(_ conversation: ChatConversation) throws -> String {
+    let trimmedTitle = conversation.title.trimmingCharacters(in: .whitespacesAndNewlines)
     let value = PortableConversationFingerprint(
-      title: conversation.title,
+      title: trimmedTitle.isEmpty ? "New Chat" : trimmedTitle,
       providerID: conversation.providerID,
       accountID: conversation.accountID,
       modelID: conversation.modelID,
       systemPrompt: conversation.systemPrompt,
       options: conversation.options,
-      messages: conversation.messages.map(PortableMessageFingerprint.init),
-      lastContextOmittedMessageCount: conversation.lastContextOmittedMessageCount,
-      draftText: conversation.draftText
+      messages: conversation.messages.map { PortableMessageFingerprint($0, in: conversation) },
+      lastContextOmittedMessageCount: max(0, conversation.lastContextOmittedMessageCount),
+      draftText: conversation.draftText?.isEmpty == true ? nil : conversation.draftText
     )
-    return try JSONEncoder.providerEncoder.encode(value).base64EncodedString()
+    return try JSONEncoder.providerEncoderWithoutAttachmentData.encode(value).base64EncodedString()
   }
 }
 
@@ -220,12 +239,29 @@ private struct PortableConversationFingerprint: Encodable {
   var draftText: String?
 }
 
+private struct PortableAttachmentFingerprint: Encodable {
+  var id: String
+  var kind: ChatAttachmentKind
+  var filename: String
+  var mimeType: String
+  var byteCount: Int
+
+  init(_ attachment: ChatAttachment) {
+    id = attachment.id
+    kind = attachment.kind
+    filename = attachment.filename
+    mimeType = attachment.mimeType
+    byteCount = attachment.byteCount
+  }
+}
+
 private struct PortableMessageFingerprint: Encodable {
   var role: ChatMessageRole
   var content: String
   var reasoning: String
-  var attachments: [ChatAttachment]?
+  var attachments: [PortableAttachmentFingerprint]?
   var toolRounds: [ChatToolRound]?
+  var citations: [ChatCitation]?
   var status: ChatMessageStatus
   var providerID: ProviderID?
   var accountID: ProviderAccountID?
@@ -238,26 +274,37 @@ private struct PortableMessageFingerprint: Encodable {
   var errorDescription: String?
   var completionUncertain: Bool?
 
-  init(_ message: ChatMessage) {
+  init(_ message: ChatMessage, in conversation: ChatConversation) {
     role = message.role
-    content = message.content
+    content = message.role == .user
+      ? message.content.trimmingCharacters(in: .whitespacesAndNewlines)
+      : message.content
     reasoning = message.reasoning
-    attachments = message.attachments
+    let mappedAttachments = message.attachments?.map(PortableAttachmentFingerprint.init)
+    attachments = mappedAttachments?.isEmpty == true ? nil : mappedAttachments
     toolRounds = message.toolRounds
+    citations = message.citations
     status = switch message.status {
     case .complete: .complete
     case .cancelled: .cancelled
     case .failed, .interrupted, .pending, .streaming: .failed
     }
-    providerID = message.providerID
-    accountID = message.accountID
-    modelID = message.modelID
+    providerID = message.providerID ?? conversation.providerID
+    accountID = message.accountID ?? conversation.accountID
+    modelID = message.modelID ?? conversation.modelID
     finishReason = message.finishReason
     usage = message.usage
-    providerContinuation = message.providerContinuation
+    providerContinuation = status == .complete ? message.providerContinuation : nil
     metadata = message.metadata
-    errorCode = message.errorCode
-    errorDescription = message.errorDescription
-    completionUncertain = message.completionUncertain
+    if status == .failed {
+      let description = message.errorDescription ?? "Imported generation did not complete."
+      let error = ProviderError.invalidRequest(description)
+      errorCode = message.errorCode ?? String(describing: error)
+      errorDescription = error.errorDescription ?? description
+    } else {
+      errorCode = nil
+      errorDescription = nil
+    }
+    completionUncertain = false
   }
 }

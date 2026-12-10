@@ -347,6 +347,15 @@ final class MacAppModel {
     providers = providerModel
 
     let conversations = await conversationStore.conversationSummaries()
+    let validConversationIDs = Set(conversations.map(\.id))
+    try? await pendingStore.pruneConversationKeys(keeping: validConversationIDs)
+    if let quickChatConversationID = quickChat.conversationID,
+      !validConversationIDs.contains(quickChatConversationID)
+    {
+      quickChat.conversationID = nil
+      quickChat.pendingAttachments = []
+    }
+
     let chatModel = MacChatSessionModel(
       services: services,
       providers: providerModel,
@@ -358,7 +367,7 @@ final class MacAppModel {
     }
     chats = chatModel
 
-    try await projectWorkspace.reconcileConversationIDs(Set(conversations.map(\.id)))
+    try await projectWorkspace.reconcileConversationIDs(validConversationIDs)
 
     mcp?.stopInteractionObservers()
     let workspaceModel = MacWorkspaceModel(services: services)

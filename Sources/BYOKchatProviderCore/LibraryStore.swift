@@ -307,6 +307,7 @@ public actor LibraryStore {
           source: value.source
         )
       )
+      candidate.tombstones.removeValue(forKey: value.id.rawValue)
       existing.insert(value.id)
     }
     if !pendingBlobs.isEmpty {

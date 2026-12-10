@@ -489,6 +489,82 @@ struct DataPortabilityTransactionTests {
     #expect(filtered[0].presets.map(\.id) == ["p1"])
     #expect(filtered[1].presets.map(\.id) == ["g2"])
   }
+
+  @Test("Backup policy helpers format filenames, merge default prompts, and summarize cleanup warnings")
+  func backupPolicyHelpers() async throws {
+    let filename = BYOKBackupPolicy.suggestedFilename(for: Date(timeIntervalSince1970: 1_700_000_000))
+    #expect(filename.hasPrefix("BYOKchat-backup-"))
+    #expect(filename.hasSuffix(".json"))
+
+    #expect(
+      BYOKBackupPolicy.mergedDefaultSystemPrompt(
+        existing: "Local",
+        imported: "  Imported  ",
+        strategy: .keepExisting
+      ) == "Local"
+    )
+    #expect(
+      BYOKBackupPolicy.mergedDefaultSystemPrompt(
+        existing: "   ",
+        imported: "  Imported  ",
+        strategy: .keepExisting
+      ) == "Imported"
+    )
+    #expect(
+      BYOKBackupPolicy.mergedDefaultSystemPrompt(
+        existing: "Local",
+        imported: "  Imported  ",
+        strategy: .replaceExisting
+      ) == "Imported"
+    )
+
+    #expect(
+      BYOKBackupPolicy.credentialCleanupWarningMessage(providerFailures: [], mcpFailures: []) == nil
+    )
+    let warning = try #require(
+      BYOKBackupPolicy.credentialCleanupWarningMessage(
+        providerFailures: [ProviderAccountID(rawValue: "acct-1")],
+        mcpFailures: [MCPServerID(rawValue: "mcp-1")]
+      )
+    )
+    #expect(warning.contains("mcp-1"))
+
+    let tempURL = FileManager.default.temporaryDirectory
+      .appendingPathComponent("byok-backup-policy-\(UUID().uuidString).json")
+    defer { try? FileManager.default.removeItem(at: tempURL) }
+    let payload = Data("{\"ok\":true}".utf8)
+    try payload.write(to: tempURL, options: .atomic)
+    #expect(try await BYOKBackupPolicy.readSecurityScopedData(from: tempURL) == payload)
+  }
+
+  @Test("Library backup restore clears tombstones for restored entries")
+  func libraryRestoreClearsTombstones() async throws {
+    let persistence = InMemoryLibraryWorkspacePersistence()
+    let fixture = try await makePortabilityFixture(libraryPersistence: persistence)
+    let entry = try await fixture.library.add(
+      filename: "notes.txt",
+      mimeType: "text/plain",
+      data: Data("library content".utf8)
+    )
+    let backup = try await fixture.service.exportBackup(defaultSystemPrompt: "")
+
+    try await fixture.library.deleteEntries([entry.id])
+    let afterDeleteData = try #require(await persistence.loadData())
+    let afterDeleteState = try JSONDecoder.provider.decode(
+      LibraryWorkspaceState.self,
+      from: afterDeleteData
+    )
+    #expect(afterDeleteState.tombstones[entry.id.rawValue] != nil)
+
+    _ = try await fixture.service.importBackup(backup, strategy: .replaceExisting)
+    let afterRestoreData = try #require(await persistence.loadData())
+    let afterRestoreState = try JSONDecoder.provider.decode(
+      LibraryWorkspaceState.self,
+      from: afterRestoreData
+    )
+    #expect(afterRestoreState.entries.map(\.id) == [entry.id])
+    #expect(afterRestoreState.tombstones[entry.id.rawValue] == nil)
+  }
 }
 
 private struct PortabilityFixture {

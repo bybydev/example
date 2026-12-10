@@ -731,6 +731,8 @@ struct DataManagementModelTests {
     let chatsModel: ChatManagementModel
     let projectWorkspace: ProjectWorkspaceStore
     let projectsModel: ProjectManagementModel
+    let libraryStore: LibraryStore
+    let libraryModel: LibraryManagementModel
     let mcpWorkspace: MCPWorkspaceStore
     let mcpVault: InMemoryMCPCredentialVault
     let mcpRuntime: MCPRemoteRuntime
@@ -744,6 +746,7 @@ struct DataManagementModelTests {
     providerVault: any CredentialVault = InMemoryCredentialVault()
   ) async throws -> TestHarness {
     let registry = try ProviderRegistry.builtIn()
+    let blobs = InMemoryAttachmentBlobStore()
     let providerWorkspace = ProviderWorkspaceStore(
       persistence: InMemoryProviderWorkspacePersistence()
     )
@@ -758,10 +761,16 @@ struct DataManagementModelTests {
       accounts: accountManager
     )
     let conversationStore = ConversationStore(
-      persistence: InMemoryConversationWorkspacePersistence()
+      persistence: InMemoryConversationWorkspacePersistence(),
+      blobs: blobs
     )
     let projectWorkspace = ProjectWorkspaceStore(
-      persistence: InMemoryProjectWorkspacePersistence()
+      persistence: InMemoryProjectWorkspacePersistence(),
+      blobs: blobs
+    )
+    let libraryStore = LibraryStore(
+      persistence: InMemoryLibraryWorkspacePersistence(),
+      blobs: blobs
     )
     let mcpWorkspace = MCPWorkspaceStore(
       persistence: InMemoryMCPWorkspacePersistence()
@@ -784,6 +793,19 @@ struct DataManagementModelTests {
       conversations: conversationStore,
       toolRuntime: toolRuntime
     )
+    let basePortability = DataPortabilityService(
+      providers: providerWorkspace,
+      conversations: conversationStore,
+      accounts: accountManager,
+      mcp: mcpWorkspace,
+      mcpCredentials: mcpVault
+    )
+    let dataPortabilityService = ProjectAwareDataPortabilityService(
+      base: basePortability,
+      projects: projectWorkspace,
+      conversations: conversationStore,
+      library: libraryStore
+    )
 
     let suiteName = "byokchat.tests.dataManagement.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suiteName))
@@ -797,6 +819,7 @@ struct DataManagementModelTests {
       runtime: providerRuntime
     )
     let projectsModel = ProjectManagementModel(workspace: projectWorkspace)
+    let libraryModel = LibraryManagementModel(store: libraryStore)
     let chatsModel = ChatManagementModel(
       providerWorkspace: providerWorkspace,
       conversations: conversationStore,
@@ -816,12 +839,14 @@ struct DataManagementModelTests {
       elicitations: elicitations
     )
     let model = DataPortabilityModel(
+      service: dataPortabilityService,
       conversations: conversationStore,
       accountManager: accountManager,
       preferences: preferences,
       providersModel: providersModel,
       chatsModel: chatsModel,
       projectsModel: projectsModel,
+      libraryModel: libraryModel,
       mcpModel: mcpModel
     )
 
@@ -834,6 +859,8 @@ struct DataManagementModelTests {
       chatsModel: chatsModel,
       projectWorkspace: projectWorkspace,
       projectsModel: projectsModel,
+      libraryStore: libraryStore,
+      libraryModel: libraryModel,
       mcpWorkspace: mcpWorkspace,
       mcpVault: mcpVault,
       mcpRuntime: mcpRuntime,
@@ -1002,6 +1029,134 @@ struct DataManagementModelTests {
     #expect(harness.providersModel.credentialAccountIDs.contains(failingAccount.id))
     #expect(!harness.mcpModel.hasCredential(server.id))
     #expect(await harness.mcpVault.credential(serverID: server.id) == nil)
+  }
+
+  @Test("iOS backup export and import round-trip workspaces, prompts, and trigger idle orphan sweep")
+  func backupExportAndImportRoundTrip() async throws {
+    let source = try await makeHarness()
+    defer { source.defaults.removePersistentDomain(forName: source.defaultsSuiteName) }
+
+    await source.providersModel.load()
+    await source.projectsModel.load()
+    await source.libraryModel.load()
+    await source.mcpModel.load()
+    await source.chatsModel.load()
+
+    let account = try await source.accountManager.createAccount(
+      kind: .openai,
+      label: "OpenAI",
+      credential: "sk-source",
+      defaultModelID: "gpt-4o"
+    )
+    try await source.providerWorkspace.mergeModels(
+      [ProviderModel(providerID: account.providerID, id: "gpt-4o", displayName: "GPT-4o")],
+      for: account.id
+    )
+    let attachment = ChatAttachment(
+      id: "ios-att-1",
+      kind: .file,
+      filename: "notes.txt",
+      mimeType: "text/plain",
+      data: Data("hello ios backup".utf8)
+    )
+    let conversation = try await source.conversationStore.createConversation(
+      providerID: account.providerID,
+      accountID: account.id,
+      modelID: "gpt-4o"
+    )
+    let turn = try await source.conversationStore.beginTurn(
+      conversationID: conversation.id,
+      userText: "Backup this chat",
+      attachments: [attachment]
+    )
+    _ = try await source.conversationStore.completeMessage(
+      conversationID: conversation.id,
+      messageID: turn.assistantMessage.id,
+      response: ProviderResponse(
+        text: "Backed up.",
+        providerID: account.providerID,
+        accountID: account.id,
+        modelID: "gpt-4o"
+      )
+    )
+    let project = try await source.projectWorkspace.createProject(
+      name: "iOS Backup Project",
+      symbolName: "folder.fill",
+      accentID: "blue",
+      accountID: account.id,
+      modelID: "gpt-4o",
+      instructions: "Project instructions"
+    )
+    try await source.projectWorkspace.assignConversation(conversation.id, to: project.id)
+    _ = try await source.libraryStore.add(
+      filename: "reference.txt",
+      mimeType: "text/plain",
+      data: Data("library payload".utf8)
+    )
+    let server = MCPRemoteServer(
+      id: "ios-mcp-1",
+      name: "Docs MCP",
+      endpoint: try #require(URL(string: "https://mcp.example.com/ios"))
+    )
+    try await source.mcpRuntime.saveServer(server, credential: nil)
+    source.preferences.defaultSystemPrompt = "Be concise on iOS."
+    #expect(
+      source.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g-ios", name: "Summarize", prompt: "Give 3 bullets.")
+      ) == nil
+    )
+
+    let document = try #require(await source.model.makeBackupDocument())
+    let backupURL = FileManager.default.temporaryDirectory
+      .appendingPathComponent("ios-backup-\(UUID().uuidString).json")
+    defer { try? FileManager.default.removeItem(at: backupURL) }
+    try document.data.write(to: backupURL, options: .atomic)
+
+    let destination = try await makeHarness()
+    defer { destination.defaults.removePersistentDomain(forName: destination.defaultsSuiteName) }
+    await destination.providersModel.load()
+    await destination.projectsModel.load()
+    await destination.libraryModel.load()
+    await destination.mcpModel.load()
+    await destination.chatsModel.load()
+
+    let sweepObservedIdle = CallbackFlag()
+    destination.model.onConversationsDeleted = { [weak destModel = destination.model] in
+      if destModel?.isBusy == false {
+        sweepObservedIdle.called = true
+      }
+    }
+
+    destination.preferences.defaultSystemPrompt = "Keep local default."
+    #expect(
+      destination.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g-local", name: "Local Only", prompt: "Stay on merge.")
+      ) == nil
+    )
+
+    await destination.model.importBackup(from: backupURL, strategy: .keepExisting)
+    #expect(destination.model.errorMessage == nil)
+    #expect(destination.model.statusMessage == BYOKBackupPolicy.importSuccessMessage)
+    #expect(sweepObservedIdle.called)
+    #expect(destination.providersModel.accounts.map(\.id) == [account.id])
+    #expect(!destination.providersModel.credentialAccountIDs.contains(account.id))
+    #expect(destination.chatsModel.conversations.count == 1)
+    #expect(destination.projectsModel.projects.map(\.name) == ["iOS Backup Project"])
+    #expect(destination.libraryModel.entries.map(\.filename) == ["reference.txt"])
+    #expect(destination.mcpModel.servers.map(\.id) == [server.id])
+    #expect(destination.preferences.defaultSystemPrompt == "Keep local default.")
+    #expect(Set(destination.preferences.globalPromptPresets.map(\.id)) == ["g-local", "g-ios"])
+
+    // Re-importing with Merge is idempotent even with attachments.
+    await destination.model.importBackup(from: backupURL, strategy: .keepExisting)
+    #expect(destination.chatsModel.conversations.count == 1)
+
+    // Replace overwrites default system prompt and global prompts with backup state.
+    await destination.model.importBackup(from: backupURL, strategy: .replaceExisting)
+    #expect(destination.model.errorMessage == nil)
+    #expect(destination.preferences.defaultSystemPrompt == "Be concise on iOS.")
+    #expect(destination.preferences.globalPromptPresets.map(\.id) == ["g-ios"])
+    #expect(destination.chatsModel.conversations.count == 1)
   }
 
   @Test("Default system prompt normalization treats whitespace-only as empty while preserving internal newlines")

@@ -385,7 +385,7 @@ struct MacDataManagementView: View {
     let panel = NSSavePanel()
     panel.allowedContentTypes = [.json]
     panel.canCreateDirectories = true
-    panel.nameFieldStringValue = "\(suggestedName)-\(Self.fileDate).json"
+    panel.nameFieldStringValue = BYOKBackupPolicy.suggestedFilename(prefix: suggestedName)
     let response = await presentPanel(panel)
     guard response == .OK, let url = panel.url else { return }
     do {
@@ -427,11 +427,5 @@ struct MacDataManagementView: View {
     Task { @MainActor in
       await data.importBackup(from: url, strategy: strategy)
     }
-  }
-
-  private static var fileDate: String {
-    let formatter = DateFormatter()
-    formatter.dateFormat = "yyyy-MM-dd-HHmmss"
-    return formatter.string(from: .now)
   }
 }

@@ -140,12 +140,14 @@ final class AppModel {
       }
     }
     dataPortability = DataPortabilityModel(
+      service: coreServices.dataPortability,
       conversations: coreServices.conversationStore,
       accountManager: coreServices.accountManager,
       preferences: preferences,
       providersModel: providerModel,
       chatsModel: chatModel,
       projectsModel: projectModel,
+      libraryModel: libraryModel,
       mcpModel: mcpModel,
       storageEnvironment: coreServices.environment,
       fileBlobStore: coreServices.fileBlobStore

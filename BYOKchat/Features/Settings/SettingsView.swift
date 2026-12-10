@@ -1,6 +1,7 @@
 import AppFoundation
 import BYOKchatProviderCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
   @Bindable var model: AppModel
@@ -11,6 +12,11 @@ struct SettingsView: View {
   @Environment(\.dismiss) private var dismiss
   @State private var confirmDeleteConversations = false
   @State private var confirmDeleteCredentials = false
+  @State private var exportDocument: JSONExportDocument?
+  @State private var exportFilename = BYOKBackupPolicy.suggestedFilename()
+  @State private var showBackupExporter = false
+  @State private var showBackupImporter = false
+  @State private var pendingImportURL: URL?
   @State private var showThemeUpsell = false
   @State private var showPaywall = false
   @State private var toastCenter = BYOKToastCenter()
@@ -84,6 +90,67 @@ struct SettingsView: View {
       } message: {
         Text(
           "Connections and MCP servers remain configured, but every API key and MCP credential must be entered again."
+        )
+      }
+      .fileExporter(
+        isPresented: $showBackupExporter,
+        document: exportDocument,
+        contentType: .json,
+        defaultFilename: exportFilename
+      ) { result in
+        exportDocument = nil
+        switch result {
+        case .success(let url):
+          model.dataPortability.statusMessage = "Exported \(url.lastPathComponent)"
+        case .failure(let error):
+          if (error as? CocoaError)?.code != .userCancelled {
+            BYOKAppAnalytics.reportError(
+              operation: "data_export_write",
+              component: "data",
+              error: error
+            )
+            model.dataPortability.errorMessage = error.localizedDescription
+          }
+        }
+      }
+      .fileImporter(
+        isPresented: $showBackupImporter,
+        allowedContentTypes: [.json]
+      ) { result in
+        switch result {
+        case .success(let url):
+          pendingImportURL = url
+        case .failure(let error):
+          if (error as? CocoaError)?.code != .userCancelled {
+            BYOKAppAnalytics.reportError(
+              operation: "backup_import_pick",
+              component: "data",
+              error: error
+            )
+            model.dataPortability.errorMessage = error.localizedDescription
+          }
+        }
+      }
+      .confirmationDialog(
+        "Import Backup",
+        isPresented: Binding(
+          get: { pendingImportURL != nil },
+          set: { if !$0 { pendingImportURL = nil } }
+        ),
+        titleVisibility: .visible
+      ) {
+        Button("Merge with Existing") {
+          runPendingImport(strategy: .keepExisting)
+        }
+        Button("Replace Existing", role: .destructive) {
+          runPendingImport(strategy: .replaceExisting)
+        }
+        Button("Cancel", role: .cancel) {
+          pendingImportURL = nil
+        }
+      } message: {
+        Text(
+          "Merge keeps existing local data where possible. Replace uses the backup as the authoritative state. Credentials are never imported."
         )
       }
   }
@@ -166,6 +233,13 @@ struct SettingsView: View {
           }
         }
 
+        Button("Export Backup", systemImage: "square.and.arrow.up") {
+          exportBackup()
+        }
+        Button("Import Backup", systemImage: "square.and.arrow.down") {
+          showBackupImporter = true
+        }
+
         Button("Delete All Conversations", systemImage: "trash", role: .destructive) {
           confirmDeleteConversations = true
         }
@@ -184,7 +258,7 @@ struct SettingsView: View {
         Text("Data Management")
       } footer: {
         Text(
-          "Deleting conversations keeps your connections, projects, and Library files. Deleting credentials removes stored API keys and MCP tokens from Keychain."
+          "Backups include chats, files, projects, connections, MCP servers, and prompts. API keys and MCP credentials are never included."
         )
         .foregroundStyle(theme.secondaryForegroundColor)
       }
@@ -251,6 +325,23 @@ struct SettingsView: View {
     .scrollContentBackground(.hidden)
     .foregroundStyle(theme.primaryForegroundColor)
     .background(AppThemeBackground(theme: theme))
+  }
+
+  private func exportBackup() {
+    Task { @MainActor in
+      guard let document = await model.dataPortability.makeBackupDocument() else { return }
+      exportDocument = document
+      exportFilename = BYOKBackupPolicy.suggestedFilename()
+      showBackupExporter = true
+    }
+  }
+
+  private func runPendingImport(strategy: ProviderImportStrategy) {
+    guard let url = pendingImportURL else { return }
+    pendingImportURL = nil
+    Task { @MainActor in
+      await model.dataPortability.importBackup(from: url, strategy: strategy)
+    }
   }
 
   private var promptsSummaryText: String {

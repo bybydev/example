@@ -80,15 +80,22 @@ public actor ProjectAwareDataPortabilityService {
     defaultSystemPrompt: String,
     globalPromptPresets: [ProjectPromptPreset] = []
   ) async throws -> Data {
-    let baseData = try await base.exportBackup(
+    let backup = await base.exportBackupModel(
       defaultSystemPrompt: defaultSystemPrompt,
       globalPromptPresets: globalPromptPresets
     )
-    let backup = try JSONDecoder.provider.decode(BYOKchatBackup.self, from: baseData)
 
     var portableEntries: [PortableLibraryEntry]?
     if let library {
       portableEntries = await Self.portableLibraryEntries(from: library)
+    }
+
+    let exportedConversationIDs = Set(
+      backup.conversationWorkspace.conversations.map { $0.id.rawValue }
+    )
+    var projectWorkspace = await projectPortability.exportWorkspace()
+    projectWorkspace.conversationProjectIDs = projectWorkspace.conversationProjectIDs.filter {
+      exportedConversationIDs.contains($0.key)
     }
 
     let extended = ProjectAwareBYOKchatBackup(
@@ -99,7 +106,7 @@ public actor ProjectAwareDataPortabilityService {
       mcpWorkspace: backup.mcpWorkspace,
       // Project runtime state is metadata-only. Use its dedicated export boundary so
       // reference-file bytes are hydrated into the portable document.
-      projectWorkspace: await projectPortability.exportWorkspace(),
+      projectWorkspace: projectWorkspace,
       libraryEntries: portableEntries,
       preferences: backup.preferences
     )
@@ -129,9 +136,17 @@ public actor ProjectAwareDataPortabilityService {
 
     // The core importer commits provider/chat/MCP workspace data but deliberately leaves
     // Keychain credentials untouched until Projects and Library have also committed.
+    let coreBackup = BYOKchatBackup(
+      schemaVersion: extended.schemaVersion,
+      exportedAt: extended.exportedAt,
+      providerWorkspace: extended.providerWorkspace,
+      conversationWorkspace: extended.conversationWorkspace,
+      mcpWorkspace: extended.mcpWorkspace,
+      preferences: extended.preferences
+    )
     let transaction: DataPortabilityImportTransaction
     do {
-      transaction = try await base.beginImportBackup(data, strategy: strategy)
+      transaction = try await base.beginImportBackup(coreBackup, strategy: strategy)
     } catch let rolledBack as DataPortabilityRolledBackImportError {
       // Core rollback can recreate conversations with fresh local IDs. Even though Projects
       // were not part of the failed core import, their old conversation keys must therefore

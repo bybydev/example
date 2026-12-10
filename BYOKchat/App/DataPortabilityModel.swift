@@ -51,12 +51,14 @@ private enum DataManagementError: LocalizedError {
 @MainActor
 @Observable
 final class DataPortabilityModel {
+  private let service: ProjectAwareDataPortabilityService
   private let conversations: ConversationStore
   private let accountManager: ProviderAccountManager
   private let preferences: AppPreferencesModel
   private let providersModel: ProviderManagementModel
   private let chatsModel: ChatManagementModel
   private let projectsModel: ProjectManagementModel
+  private let libraryModel: LibraryManagementModel
   private let mcpModel: MCPManagementModel
   private let storageEnvironment: BYOKStorageEnvironment?
   private let fileBlobStore: FileAttachmentBlobStore?
@@ -69,22 +71,26 @@ final class DataPortabilityModel {
   var errorMessage: String?
 
   init(
+    service: ProjectAwareDataPortabilityService,
     conversations: ConversationStore,
     accountManager: ProviderAccountManager,
     preferences: AppPreferencesModel,
     providersModel: ProviderManagementModel,
     chatsModel: ChatManagementModel,
     projectsModel: ProjectManagementModel,
+    libraryModel: LibraryManagementModel,
     mcpModel: MCPManagementModel,
     storageEnvironment: BYOKStorageEnvironment? = nil,
     fileBlobStore: FileAttachmentBlobStore? = nil
   ) {
+    self.service = service
     self.conversations = conversations
     self.accountManager = accountManager
     self.preferences = preferences
     self.providersModel = providersModel
     self.chatsModel = chatsModel
     self.projectsModel = projectsModel
+    self.libraryModel = libraryModel
     self.mcpModel = mcpModel
     self.storageEnvironment = storageEnvironment
     self.fileBlobStore = fileBlobStore
@@ -100,6 +106,75 @@ final class DataPortabilityModel {
       layout.measureUsage(telemetryDirectory: telemetryDir)
     }.value
     storageReport = report
+  }
+
+  func makeBackupDocument() async -> JSONExportDocument? {
+    await performResult(errorCode: "backup_export") {
+      if chatsModel.hasActiveGenerations {
+        throw ProviderError.invalidRequest(BYOKBackupPolicy.exportActiveGenerationErrorMessage)
+      }
+      await chatsModel.persistActiveMessages()
+      let data = try await service.exportBackup(
+        defaultSystemPrompt: preferences.defaultSystemPrompt,
+        globalPromptPresets: preferences.globalPromptPresets
+      )
+      return JSONExportDocument(data: data)
+    }
+  }
+
+  func importBackup(from url: URL, strategy: ProviderImportStrategy) async {
+    var shouldSweepOrphans = false
+    await perform(BYOKBackupPolicy.importSuccessMessage, errorCode: "backup_import") {
+      let data = try await BYOKBackupPolicy.readSecurityScopedData(from: url)
+      let existingDefaultPrompt = preferences.defaultSystemPrompt
+      await chatsModel.stopAllGenerations()
+
+      let summary: BYOKchatImportSummary
+      do {
+        summary = try await service.importBackup(data, strategy: strategy)
+      } catch {
+        // A failed full-backup import rolls persistent workspaces back as one logical
+        // transaction. Reload best-effort so the presentation reflects that restored state.
+        _ = await reloadAfterDataMutation()
+        await refreshStorageUsage()
+        throw error
+      }
+
+      shouldSweepOrphans = true
+      preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
+        existing: existingDefaultPrompt,
+        imported: summary.defaultSystemPrompt,
+        strategy: strategy
+      )
+      preferences.applyImportedGlobalPromptPresets(
+        summary.globalPromptPresets,
+        strategy: strategy
+      )
+
+      if let refreshError = await reloadAfterDataMutation() {
+        BYOKAppAnalytics.reportError(
+          operation: "post_import_refresh",
+          component: "data",
+          error: DataManagementError.combined(refreshError)
+        )
+        // Persistent restore is authoritative. A presentation refresh failure must not tell
+        // the user the backup failed and invite a dangerous retry of an already-committed import.
+        statusMessage =
+          "Backup imported, but the app could not refresh its views: \(refreshError)"
+      }
+
+      if let cleanupWarning = BYOKBackupPolicy.credentialCleanupWarningMessage(
+        providerFailures: summary.credentialCleanupFailures,
+        mcpFailures: summary.mcpCredentialCleanupFailures
+      ) {
+        errorMessage = cleanupWarning
+      }
+    }
+
+    if shouldSweepOrphans {
+      await onConversationsDeleted?()
+      await refreshStorageUsage()
+    }
   }
 
   func clearThumbnailCache() async {
@@ -126,9 +201,11 @@ final class DataPortabilityModel {
   }
 
   func deleteAllConversations() async {
+    var shouldSweepOrphans = false
     await perform("All conversations deleted.") {
       await chatsModel.stopAllGenerations()
       try await conversations.deleteAllConversations()
+      shouldSweepOrphans = true
       preferences.clearPinnedConversations()
       await chatsModel.reloadFromStorage()
       await projectsModel.reconcile(conversations: chatsModel.conversations)
@@ -140,11 +217,13 @@ final class DataPortabilityModel {
         cleanupError = error
         await mcpModel.reloadFromStorage()
       }
-      await onConversationsDeleted?()
-      await refreshStorageUsage()
       if let cleanupError {
         throw cleanupError
       }
+    }
+    if shouldSweepOrphans {
+      await onConversationsDeleted?()
+      await refreshStorageUsage()
     }
   }
 
@@ -172,19 +251,69 @@ final class DataPortabilityModel {
     }
   }
 
+  private func reloadAfterDataMutation() async -> String? {
+    providersModel.errorMessage = nil
+    projectsModel.errorMessage = nil
+    chatsModel.errorMessage = nil
+    mcpModel.errorMessage = nil
+    libraryModel.errorMessage = nil
+
+    await providersModel.reloadFromStorage()
+    await projectsModel.reloadFromStorage()
+    await chatsModel.reloadFromStorage()
+    await libraryModel.reloadFromStorage()
+    await projectsModel.reconcile(conversations: chatsModel.conversations)
+    await mcpModel.reloadFromStorage()
+    AttachmentThumbnailLoader.clearMemoryCache()
+
+    let errors = [
+      providersModel.errorMessage,
+      projectsModel.errorMessage,
+      chatsModel.errorMessage,
+      libraryModel.errorMessage,
+      mcpModel.errorMessage,
+    ].compactMap { $0 }
+    return errors.isEmpty ? nil : errors.joined(separator: "\n")
+  }
+
   private func perform(
     _ success: String,
+    errorCode: String? = nil,
     operation: @MainActor () async throws -> Void
   ) async {
     guard !isBusy else { return }
     isBusy = true
     errorMessage = nil
+    statusMessage = nil
     defer { isBusy = false }
     do {
       try await operation()
-      statusMessage = success
+      if errorMessage == nil, statusMessage == nil {
+        statusMessage = success
+      }
     } catch {
+      if let errorCode {
+        BYOKAppAnalytics.reportError(operation: errorCode, component: "data", error: error)
+      }
       errorMessage = error.localizedDescription
+    }
+  }
+
+  private func performResult<Value>(
+    errorCode: String,
+    _ operation: @MainActor () async throws -> Value
+  ) async -> Value? {
+    guard !isBusy else { return nil }
+    isBusy = true
+    errorMessage = nil
+    statusMessage = nil
+    defer { isBusy = false }
+    do {
+      return try await operation()
+    } catch {
+      BYOKAppAnalytics.reportError(operation: errorCode, component: "data", error: error)
+      errorMessage = error.localizedDescription
+      return nil
     }
   }
 }

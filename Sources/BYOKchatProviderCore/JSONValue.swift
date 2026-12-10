@@ -43,9 +43,9 @@ public enum JSONValue: Codable, Sendable, Equatable {
 
 public extension CodingUserInfoKey {
   /// When `false`, `ChatAttachment` omits its inline `data` payload while
-  /// encoding. Persistence uses this so attachment bytes live in blob files
-  /// instead of the workspace JSON; exports and fingerprints keep the default
-  /// (`true`), which embeds data for self-contained payloads.
+  /// encoding. Persistence and portability fingerprints use this so attachment
+  /// bytes stay in blob files and metadata-only shards match hydrated backups;
+  /// exports keep the default (`true`) for self-contained backup documents.
   static let byokEmbedsAttachmentData = CodingUserInfoKey(
     rawValue: "byokchat.embedsAttachmentData"
   )!

@@ -153,7 +153,20 @@ public actor ConversationStore {
   }
 
   public func exportWorkspace() async throws -> Data {
+    let exported = await exportWorkspaceState()
+    return try JSONEncoder.providerEncoder.encode(exported)
+  }
+
+  /// Hydrated, self-contained workspace snapshot for backups and rollback.
+  /// Filters out unsent iOS placeholder chats and substitutes a placeholder if
+  /// an attachment-only user message lost all of its blobs on disk.
+  func exportWorkspaceState(
+    excludingEmptyIOSPlaceholders: Bool = true
+  ) async -> ConversationWorkspaceState {
     var exported = await snapshot()
+    if excludingEmptyIOSPlaceholders {
+      exported.conversations.removeAll { $0.isIOSNewChat == true && $0.messages.isEmpty }
+    }
     for conversationIndex in exported.conversations.indices {
       for messageIndex in exported.conversations[conversationIndex].messages.indices {
         guard
@@ -171,9 +184,17 @@ public actor ConversationStore {
         }
         exported.conversations[conversationIndex].messages[messageIndex].attachments =
           kept.isEmpty ? nil : kept
+        if kept.isEmpty,
+          exported.conversations[conversationIndex].messages[messageIndex].role == .user,
+          exported.conversations[conversationIndex].messages[messageIndex].content
+            .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        {
+          exported.conversations[conversationIndex].messages[messageIndex].content =
+            Self.missingAttachmentFallbackContent
+        }
       }
     }
-    return try JSONEncoder.providerEncoder.encode(exported)
+    return exported
   }
 
   /// Explicit full-corpus read for backup/analytics/library flows. Reads without
