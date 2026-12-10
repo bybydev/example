@@ -73,6 +73,8 @@ struct ChatComposer: View {
   let targetSummary: String
   let targetDetails: String
   let openTarget: () -> Void
+  /// Presents direct camera capture. Hidden from the menu when nil.
+  var takePhoto: (() -> Void)?
   let pickPhoto: () -> Void
   let pickFile: () -> Void
   /// Presents the attach-from-library picker. Hidden from the menu when nil.
@@ -102,6 +104,7 @@ struct ChatComposer: View {
     targetSummary: String,
     targetDetails: String,
     openTarget: @escaping () -> Void,
+    takePhoto: (() -> Void)? = nil,
     pickPhoto: @escaping () -> Void,
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
@@ -119,6 +122,7 @@ struct ChatComposer: View {
     self.targetSummary = targetSummary
     self.targetDetails = targetDetails
     self.openTarget = openTarget
+    self.takePhoto = takePhoto
     self.pickPhoto = pickPhoto
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
@@ -138,6 +142,7 @@ struct ChatComposer: View {
     conversation: ChatConversation,
     providers: ProviderManagementModel,
     openChatSettings: @escaping () -> Void,
+    takePhoto: (() -> Void)? = nil,
     pickPhoto: @escaping () -> Void,
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
@@ -179,6 +184,7 @@ struct ChatComposer: View {
       reasoningDetail,
     ].filter { !$0.isEmpty }.joined(separator: " · ")
     openTarget = openChatSettings
+    self.takePhoto = takePhoto
     self.pickPhoto = pickPhoto
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
@@ -245,6 +251,7 @@ struct ChatComposer: View {
           attachments: attachments,
           presentation: .composer,
           removeAttachment: removeAttachment,
+          takePhoto: takePhoto,
           pickPhoto: pickPhoto,
           pickFile: pickFile,
           pickFromLibrary: pickFromLibrary,
@@ -368,6 +375,9 @@ struct ChatComposer: View {
 
   private var optionsButton: some View {
     Menu {
+      if let takePhoto {
+        Button("Camera", systemImage: "camera", action: takePhoto)
+      }
       Button("Photo", systemImage: "photo", action: pickPhoto)
       Button("File", systemImage: "doc", action: pickFile)
       if let pickFromLibrary {

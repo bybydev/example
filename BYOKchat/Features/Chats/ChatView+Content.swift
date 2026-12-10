@@ -139,6 +139,7 @@ extension ChatView {
       conversation: conversation,
       providers: providers,
       openChatSettings: { showTargetSettings = true },
+      takePhoto: CameraAuthorizationSupport.isCameraAvailable ? openCamera : nil,
       pickPhoto: openPhotoPicker,
       pickFile: openFileImporter,
       pickFromLibrary: openLibraryPicker,

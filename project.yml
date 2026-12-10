@@ -43,6 +43,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: BYOK Chat uses the camera so you can take photos and attach them to your chats.
         NSPhotoLibraryAddUsageDescription: BYOK Chat saves images to your photo library when you choose Save Image.
         NSLocalNetworkUsageDescription: BYOK Chat uses your local network to connect to local AI servers such as Ollama or LM Studio on your Wi-Fi network.
         NSAppTransportSecurity:

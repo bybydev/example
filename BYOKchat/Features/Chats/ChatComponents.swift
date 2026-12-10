@@ -102,6 +102,7 @@ struct ChatAttachmentStrip: View {
   let attachments: [ChatAttachment]
   var presentation: ChatAttachmentPresentation = .message
   var removeAttachment: ((String) -> Void)?
+  var takePhoto: (() -> Void)? = nil
   var pickPhoto: (() -> Void)?
   var pickFile: (() -> Void)?
   var pickFromLibrary: (() -> Void)? = nil
@@ -266,6 +267,9 @@ struct ChatAttachmentStrip: View {
     pickFile: @escaping () -> Void
   ) -> some View {
     Menu {
+      if let takePhoto {
+        Button("Camera", systemImage: "camera", action: takePhoto)
+      }
       Button("Photo", systemImage: "photo", action: pickPhoto)
       Button("File", systemImage: "doc", action: pickFile)
       if let pickFromLibrary {

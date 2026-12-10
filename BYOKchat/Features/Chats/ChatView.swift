@@ -171,7 +171,14 @@ struct ChatView: View {
   @State var pendingEarlierAnchorID: ChatMessageID?
   @State var markdownDocument: MarkdownExportDocument?
   @State var showMarkdownExporter = false
+  struct CameraAccessAlert: Equatable {
+    let message: String
+    let canOpenSettings: Bool
+  }
+
   @State var pendingAttachments: [ChatAttachment] = []
+  @State var showCameraPicker = false
+  @State var cameraAccessAlert: CameraAccessAlert?
   @State var showPhotoPicker = false
   @State var photoPickerItems: [PhotosPickerItem] = []
   @State var showFileImporter = false
@@ -256,6 +263,18 @@ struct ChatView: View {
         existingContent
       }
     }
+    .fullScreenCover(isPresented: $showCameraPicker) {
+      CameraCaptureView(
+        onCapture: { image in
+          showCameraPicker = false
+          importCapturedPhoto(image)
+        },
+        onCancel: {
+          showCameraPicker = false
+        }
+      )
+      .ignoresSafeArea()
+    }
     .photosPicker(
       isPresented: $showPhotoPicker,
       selection: $photoPickerItems,
@@ -309,6 +328,28 @@ struct ChatView: View {
       Button("OK") { libraryErrorMessage = nil }
     } message: {
       Text(libraryErrorMessage ?? "Unknown error")
+    }
+    .alert(
+      "Camera Access",
+      isPresented: Binding(
+        get: { cameraAccessAlert != nil },
+        set: { if !$0 { cameraAccessAlert = nil } }
+      ),
+      presenting: cameraAccessAlert
+    ) { alert in
+      if alert.canOpenSettings {
+        Button("Open Settings") {
+          cameraAccessAlert = nil
+          if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(settingsURL)
+          }
+        }
+      }
+      Button("OK", role: .cancel) {
+        cameraAccessAlert = nil
+      }
+    } message: { alert in
+      Text(alert.message)
     }
   }
 
@@ -697,6 +738,8 @@ struct ChatView: View {
       attachmentImportGeneration &+= 1
       activeAttachmentImportCount = 0
       pendingAttachments = []
+      showCameraPicker = false
+      cameraAccessAlert = nil
       photoPickerItems = []
       attachmentPreviewGeneration &+= 1
       isLoadingAttachmentPreview = false
@@ -853,6 +896,83 @@ struct ChatView: View {
       )
     )
     showMarkdownExporter = true
+  }
+
+  func openCamera() {
+    guard pendingAttachments.count < ChatComposerLayoutPolicy.maxAttachmentCount else {
+      chats.errorMessage = "A message can include at most \(ChatComposerLayoutPolicy.maxAttachmentCount) attachments."
+      return
+    }
+    guard CameraAuthorizationSupport.isCameraAvailable else {
+      cameraAccessAlert = CameraAccessAlert(
+        message: "Camera is not available on this device.",
+        canOpenSettings: false
+      )
+      return
+    }
+    UIApplication.shared.sendAction(
+      #selector(UIResponder.resignFirstResponder),
+      to: nil,
+      from: nil,
+      for: nil
+    )
+    let generation = attachmentImportGeneration
+    Task { @MainActor in
+      let access = await CameraAuthorizationSupport.requestAccessIfNeeded()
+      guard attachmentImportGeneration == generation else { return }
+      switch access {
+      case .authorized:
+        showCameraPicker = true
+      case .denied:
+        cameraAccessAlert = CameraAccessAlert(
+          message: "Allow camera access in Settings to take photos and attach them to your chats.",
+          canOpenSettings: true
+        )
+      case .restricted:
+        cameraAccessAlert = CameraAccessAlert(
+          message: "Camera access is restricted on this device.",
+          canOpenSettings: false
+        )
+      case .unavailable:
+        cameraAccessAlert = CameraAccessAlert(
+          message: "Camera is not available on this device.",
+          canOpenSettings: false
+        )
+      }
+    }
+  }
+
+  private func importCapturedPhoto(_ image: UIImage) {
+    let generation = attachmentImportGeneration
+    Task { @MainActor in
+      activeAttachmentImportCount += 1
+      defer {
+        if attachmentImportGeneration == generation {
+          activeAttachmentImportCount = max(0, activeAttachmentImportCount - 1)
+        }
+      }
+
+      let prepared = await Task.detached(priority: .userInitiated) {
+        CameraPhotoProcessor.prepareJPEG(from: image)
+      }.value
+      guard attachmentImportGeneration == generation else { return }
+
+      guard let prepared else {
+        BYOKAppAnalytics.reportError("attach_camera_encode_failed", component: "attachments")
+        chats.errorMessage = "The captured photo could not be processed."
+        return
+      }
+
+      let attachment = ChatAttachment(
+        kind: .image,
+        filename: CameraPhotoProcessor.captureFilename(),
+        mimeType: prepared.mimeType,
+        data: prepared.data
+      )
+      if let validationError = appendAttachmentsReturningError([attachment]) {
+        chats.errorMessage = validationError
+      }
+    }
   }
 
   func openPhotoPicker() {
