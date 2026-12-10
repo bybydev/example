@@ -242,6 +242,10 @@ struct ChatComposer: View {
     return topPadding + textHeight + 4
   }
 
+  private var isContentScrollable: Bool {
+    measuredContentHeight > textHeightCap + 1
+  }
+
   private var contentViewportHeight: CGFloat {
     if isCompact {
       return max(50, compactContentHeight)
@@ -313,10 +317,32 @@ struct ChatComposer: View {
               )
             }
           )
+          .frame(maxWidth: .infinity, minHeight: contentViewportHeight, alignment: .topLeading)
+          .background {
+            if !isEditorFocused && !draft.isEmpty {
+              Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture {
+                  isEditorFocused = true
+                }
+                .accessibilityHidden(true)
+            }
+          }
       }
-      .scrollIndicators(measuredContentHeight > textHeightCap + 1 ? .visible : .hidden)
+      .scrollIndicators(isContentScrollable ? .visible : .hidden)
+      .scrollDisabled(!isContentScrollable)
       .scrollBounceBehavior(.basedOnSize)
       .frame(height: contentViewportHeight)
+      .overlay {
+        if !isEditorFocused && draft.isEmpty {
+          Color.clear
+            .contentShape(Rectangle())
+            .onTapGesture {
+              isEditorFocused = true
+            }
+            .accessibilityHidden(true)
+        }
+      }
       .overlay(alignment: .center) {
         if isCompact {
           compactControls
@@ -354,7 +380,6 @@ struct ChatComposer: View {
       .lineLimit(1...)
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: .infinity, minHeight: max(40, compactContentHeight - 10), alignment: .leading)
-      .contentShape(Rectangle())
       .focused($isEditorFocused)
       .accessibilityLabel("Message")
   }
