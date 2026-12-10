@@ -13,6 +13,9 @@ let package = Package(
       targets: ["BYOKchatProviderCore"]
     ),
   ],
+  dependencies: [
+    .package(url: "https://github.com/weichsel/ZIPFoundation.git", exact: "0.9.20"),
+  ],
   targets: [
     .systemLibrary(
       name: "CSQLite",
@@ -20,7 +23,10 @@ let package = Package(
     ),
     .target(
       name: "BYOKchatProviderCore",
-      dependencies: ["CSQLite"],
+      dependencies: [
+        "CSQLite",
+        .product(name: "ZIPFoundation", package: "ZIPFoundation"),
+      ],
       path: "Sources/BYOKchatProviderCore",
       resources: [.process("Resources")]
     ),

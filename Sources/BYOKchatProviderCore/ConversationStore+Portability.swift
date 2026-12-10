@@ -2,6 +2,7 @@ import Foundation
 
 extension ConversationStore {
   static let missingAttachmentFallbackContent = "[Attachment unavailable in backup]"
+  static let omittedAttachmentFallbackContent = "[Attachment omitted from backup]"
 
   /// Imports conversations and returns a mapping from source conversation IDs to the
   /// effective local IDs. Merge imports can map a source conversation onto an existing
@@ -18,12 +19,16 @@ extension ConversationStore {
   @discardableResult
   func importWorkspaceState(
     _ imported: ConversationWorkspaceState,
-    strategy: ProviderImportStrategy
+    strategy: ProviderImportStrategy,
+    allowMetadataOnlyAttachments: Bool = false
   ) async throws -> [ConversationID: ConversationID] {
     guard imported.schemaVersion == ConversationWorkspaceState.currentSchemaVersion else {
       throw ProviderError.conversationVersionUnsupported(imported.schemaVersion)
     }
-    try WorkspaceImportValidator.validateConversationWorkspace(imported)
+    try WorkspaceImportValidator.validateConversationWorkspace(
+      imported,
+      allowMetadataOnlyAttachments: allowMetadataOnlyAttachments
+    )
 
     let replacing: Bool
     switch strategy {

@@ -197,6 +197,111 @@ public actor ConversationStore {
     return exported
   }
 
+  /// Metadata-only workspace snapshot for streaming `.byokchat` archive exports.
+  /// Never loads attachment bytes into memory; returns deduplicated blob records
+  /// for blobs confirmed present in `blobs`.
+  func exportMetadataWorkspaceState(
+    excludingEmptyIOSPlaceholders: Bool = true,
+    includeAttachments: Bool = true
+  ) async -> (workspace: ConversationWorkspaceState, blobs: [BYOKBackupBlobRecord]) {
+    var exported = await snapshot()
+    if excludingEmptyIOSPlaceholders {
+      exported.conversations.removeAll { $0.isIOSNewChat == true && $0.messages.isEmpty }
+    }
+    let storedIDs = includeAttachments ? ((try? await blobs.storedIDs()) ?? []) : []
+    var blobRecordsByID: [String: BYOKBackupBlobRecord] = [:]
+
+    for conversationIndex in exported.conversations.indices {
+      let fallbackDate = exported.conversations[conversationIndex].createdAt
+      for messageIndex in exported.conversations[conversationIndex].messages.indices {
+        let message = exported.conversations[conversationIndex].messages[messageIndex]
+        guard let attachments = message.attachments, !attachments.isEmpty else { continue }
+
+        if !includeAttachments {
+          exported.conversations[conversationIndex].messages[messageIndex].attachments = nil
+          if message.role == .user,
+            message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          {
+            exported.conversations[conversationIndex].messages[messageIndex].content =
+              Self.omittedAttachmentFallbackContent
+          }
+          continue
+        }
+
+        var kept: [ChatAttachment] = []
+        kept.reserveCapacity(attachments.count)
+        for var attachment in attachments {
+          let byteCount: Int
+          if !attachment.data.isEmpty {
+            byteCount = attachment.data.count
+          } else if storedIDs.contains(attachment.id) {
+            if let existingCount = attachment.declaredByteCount, existingCount > 0 {
+              byteCount = existingCount
+            } else if let metadata = try? await blobs.metadata(for: attachment.id),
+              metadata.byteCount > 0
+            {
+              byteCount = metadata.byteCount
+            } else if let loaded = try? await blobs.loadData(attachment.id), !loaded.isEmpty {
+              byteCount = loaded.count
+            } else {
+              continue
+            }
+          } else {
+            continue
+          }
+
+          attachment.data = Data()
+          attachment.declaredByteCount = byteCount
+          kept.append(attachment)
+
+          if blobRecordsByID[attachment.id] == nil {
+            blobRecordsByID[attachment.id] = BYOKBackupBlobRecord(
+              id: attachment.id,
+              filename: attachment.filename,
+              mimeType: attachment.mimeType,
+              byteCount: byteCount,
+              createdAt: message.createdAt == .distantPast ? fallbackDate : message.createdAt
+            )
+          }
+        }
+
+        exported.conversations[conversationIndex].messages[messageIndex].attachments =
+          kept.isEmpty ? nil : kept
+        if kept.isEmpty,
+          message.role == .user,
+          message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        {
+          exported.conversations[conversationIndex].messages[messageIndex].content =
+            Self.missingAttachmentFallbackContent
+        }
+      }
+    }
+
+    let sortedBlobs = blobRecordsByID.values.sorted { $0.id < $1.id }
+    return (exported, sortedBlobs)
+  }
+
+  /// Fast local preview counts and attachment blob totals for the Export Wizard
+  /// without opening individual shards or loading blob bytes.
+  func backupExportMetrics() async -> (conversationCount: Int, blobIDs: [String: Int]) {
+    let eligible = indexEntries.values.filter { !($0.isIOSNewChat == true && $0.messageCount == 0) }
+    let storedIDs = (try? await blobs.storedIDs()) ?? []
+    var bytesByID: [String: Int] = [:]
+    for entry in eligible {
+      for message in entry.messages {
+        for attachment in message.attachments ?? [] where storedIDs.contains(attachment.id) {
+          if bytesByID[attachment.id] != nil { continue }
+          if attachment.byteCount > 0 {
+            bytesByID[attachment.id] = attachment.byteCount
+          } else if let meta = try? await blobs.metadata(for: attachment.id), meta.byteCount > 0 {
+            bytesByID[attachment.id] = meta.byteCount
+          }
+        }
+      }
+    }
+    return (eligible.count, bytesByID)
+  }
+
   /// Explicit full-corpus read for backup/analytics/library flows. Reads without
   /// flooding the bounded hydrated LRU cache.
   public func allConversations() async -> [ChatConversation] {

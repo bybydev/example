@@ -186,7 +186,10 @@ public enum WorkspaceImportValidator {
     }
   }
 
-  public static func validateConversationWorkspace(_ workspace: ConversationWorkspaceState) throws {
+  public static func validateConversationWorkspace(
+    _ workspace: ConversationWorkspaceState,
+    allowMetadataOnlyAttachments: Bool = false
+  ) throws {
     try requireUnique(
       workspace.conversations,
       id: \ChatConversation.id,
@@ -201,7 +204,11 @@ public enum WorkspaceImportValidator {
             "Duplicate chat message ID: \(message.id.rawValue)"
           )
         }
-        try validateAttachments(message.attachments ?? [], messageID: message.id)
+        try validateAttachments(
+          message.attachments ?? [],
+          messageID: message.id,
+          allowMetadataOnly: allowMetadataOnlyAttachments
+        )
         try validateProviderContinuation(message.providerContinuation, messageID: message.id)
         let toolRounds = message.toolRounds ?? []
         if message.role == .user, !toolRounds.isEmpty {
@@ -240,14 +247,18 @@ public enum WorkspaceImportValidator {
 
   private static func validateAttachments(
     _ attachments: [ChatAttachment],
-    messageID: ChatMessageID
+    messageID: ChatMessageID,
+    allowMetadataOnly: Bool = false
   ) throws {
     guard attachments.count <= 8 else {
       throw ProviderError.importConflict(
         "Message \(messageID.rawValue) contains more than 8 attachments."
       )
     }
-    guard attachments.allSatisfy({ !$0.data.isEmpty && $0.byteCount <= 20 * 1_024 * 1_024 }) else {
+    guard attachments.allSatisfy({ attachment in
+      let hasBytes = allowMetadataOnly ? attachment.byteCount > 0 : !attachment.data.isEmpty
+      return hasBytes && attachment.byteCount <= 20 * 1_024 * 1_024
+    }) else {
       throw ProviderError.importConflict(
         "Message \(messageID.rawValue) contains an empty attachment or one larger than 20 MB."
       )

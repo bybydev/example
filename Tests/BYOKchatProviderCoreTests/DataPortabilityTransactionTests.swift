@@ -5,7 +5,7 @@ import Testing
 
 @Suite("Full backup transactions")
 struct DataPortabilityTransactionTests {
-  @Test("Full backup hydrates chat and Project blob payloads")
+  @Test("Full .byokchat archive stores deduplicated blobs and round-trips all workspaces")
   func fullBackupIsSelfContained() async throws {
     let fixture = try await makePortabilityFixture()
     let account = try await installAccount(
@@ -49,35 +49,38 @@ struct DataPortabilityTransactionTests {
     )
 
     let libraryBytes = Data("library bytes".utf8)
-    _ = try await fixture.library.add(
+    let libraryEntry = try await fixture.library.add(
       filename: "library.txt",
       mimeType: "text/plain",
       data: libraryBytes
     )
 
-    let data = try await fixture.service.exportBackup(defaultSystemPrompt: "Portable")
-    let backup = try JSONDecoder.provider.decode(ProjectAwareBYOKchatBackup.self, from: data)
-
-    let exportedAttachment = try #require(
-      backup.conversationWorkspace.conversations
-        .flatMap(\.messages)
-        .flatMap { $0.attachments ?? [] }
-        .first(where: { $0.id == attachment.id })
+    let archiveURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: archiveURL) }
+    let manifest = try await fixture.service.exportBackupArchive(
+      to: archiveURL,
+      metadata: BYOKBackupSourceMetadata(platform: .ios, appVersion: "1.5", buildVersion: "1"),
+      defaultSystemPrompt: "Portable"
     )
-    #expect(exportedAttachment.data == chatBytes)
+    #expect(manifest.formatVersion == BYOKBackupManifest.currentFormatVersion)
+    #expect(manifest.sourcePlatform == .ios)
+    #expect(manifest.includesAttachments)
+    #expect(manifest.blobCount == 3)
+    #expect(manifest.availability.conversationCount == 1)
+    #expect(manifest.availability.projectCount == 1)
+    #expect(manifest.availability.libraryEntryCount == 1)
 
-    let projectWorkspace = try #require(backup.projectWorkspace)
-    let exportedProjectFile = try #require(
-      projectWorkspace.projects
-        .flatMap(\.projectFiles)
-        .first(where: { $0.id == "project-file" })
+    let destination = try await makePortabilityFixture()
+    let summary = try await destination.service.importBackupArchive(
+      from: archiveURL,
+      strategy: .replaceExisting
     )
-    #expect(exportedProjectFile.data == projectBytes)
-
-    let exportedLibrary = try #require(
-      backup.libraryEntries?.first(where: { $0.filename == "library.txt" })
-    )
-    #expect(exportedLibrary.data == libraryBytes)
+    #expect(summary.conversationCount == 1)
+    #expect(summary.projectCount == 1)
+    #expect(summary.libraryEntryCount == 1)
+    #expect(try await destination.blobs.loadData(attachment.id) == chatBytes)
+    #expect(try await destination.blobs.loadData("project-file") == projectBytes)
+    #expect(try await destination.blobs.loadData(libraryEntry.id.rawValue) == libraryBytes)
   }
 
   @Test("Project replace import preserves IDs and publishes in one save")
@@ -132,7 +135,9 @@ struct DataPortabilityTransactionTests {
       instructions: "Imported"
     )
     try await source.projects.assignConversation(sourceConversation, to: importedProject.id)
-    let backup = try await source.service.exportBackup(defaultSystemPrompt: "Imported prompt")
+    let backupURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: backupURL) }
+    _ = try await source.service.exportBackupArchive(to: backupURL, defaultSystemPrompt: "Imported prompt")
 
     let projectPersistence = OneShotFailureProjectPersistence()
     let destination = try await makePortabilityFixture(projectPersistence: projectPersistence)
@@ -161,7 +166,10 @@ struct DataPortabilityTransactionTests {
     await projectPersistence.failNextSave()
     var failed = false
     do {
-      _ = try await destination.service.importBackup(backup, strategy: .replaceExisting)
+      _ = try await destination.service.importBackupArchive(
+        from: backupURL,
+        strategy: .replaceExisting
+      )
     } catch {
       failed = true
     }
@@ -207,7 +215,9 @@ struct DataPortabilityTransactionTests {
       mimeType: "text/plain",
       data: Data("imported library".utf8)
     )
-    let backup = try await source.service.exportBackup(defaultSystemPrompt: "")
+    let backupURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: backupURL) }
+    _ = try await source.service.exportBackupArchive(to: backupURL, defaultSystemPrompt: "")
 
     let libraryPersistence = OneShotFailureLibraryPersistence()
     let destination = try await makePortabilityFixture(libraryPersistence: libraryPersistence)
@@ -236,7 +246,10 @@ struct DataPortabilityTransactionTests {
     await libraryPersistence.failNextSave()
     var failed = false
     do {
-      _ = try await destination.service.importBackup(backup, strategy: .replaceExisting)
+      _ = try await destination.service.importBackupArchive(
+        from: backupURL,
+        strategy: .replaceExisting
+      )
     } catch {
       failed = true
     }
@@ -292,7 +305,9 @@ struct DataPortabilityTransactionTests {
       serverID: server.id,
       conversationID: sourceConversation
     )
-    let backup = try await source.service.exportBackup(defaultSystemPrompt: "")
+    let backupURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: backupURL) }
+    _ = try await source.service.exportBackupArchive(to: backupURL, defaultSystemPrompt: "")
 
     let destination = try await makePortabilityFixture()
     let destinationAccount = try await installAccount(
@@ -313,7 +328,7 @@ struct DataPortabilityTransactionTests {
       userText: "Equivalent conversation"
     )
 
-    _ = try await destination.service.importBackup(backup, strategy: .keepExisting)
+    _ = try await destination.service.importBackupArchive(from: backupURL, strategy: .keepExisting)
 
     var mcpMappedConversation: ConversationID?
     for id in [first, second] {
@@ -393,31 +408,42 @@ struct DataPortabilityTransactionTests {
     #expect(mergedReplace.map(\.name) == ["Renamed", "refactor", "Review"])
   }
 
-  @Test("Full backup round-trips global prompt presets and decodes legacy backups without them")
+  @Test("Full .byokchat archive round-trips global prompt presets and supports selective restore")
   func fullBackupRoundTripsGlobalPromptPresets() async throws {
     let source = try await makePortabilityFixture()
     let prompts = [
       ProjectPromptPreset(id: "g1", name: "Summarize", prompt: "Summarize in 3 bullets."),
       ProjectPromptPreset(id: "g2", name: "Critique", prompt: "Find edge cases and risks."),
     ]
-    let backupData = try await source.service.exportBackup(
+    let backupURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: backupURL) }
+    _ = try await source.service.exportBackupArchive(
+      to: backupURL,
       defaultSystemPrompt: "Be concise.",
       globalPromptPresets: prompts
     )
 
     let destination = try await makePortabilityFixture()
-    let summary = try await destination.service.importBackup(backupData, strategy: .replaceExisting)
+    let summary = try await destination.service.importBackupArchive(
+      from: backupURL,
+      strategy: .replaceExisting
+    )
     #expect(summary.defaultSystemPrompt == "Be concise.")
     #expect(summary.globalPromptPresets == prompts)
+    #expect(summary.restoredPrompts)
 
-    // Older backups without `globalPromptPresets` decode cleanly to an empty list.
-    let legacyData = try await source.service.exportBackup(defaultSystemPrompt: "Legacy")
-    let legacySummary = try await destination.service.importBackup(
-      legacyData,
+    let defaultOnlyURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: defaultOnlyURL) }
+    _ = try await source.service.exportBackupArchive(
+      to: defaultOnlyURL,
+      defaultSystemPrompt: "Default Only"
+    )
+    let defaultOnlySummary = try await destination.service.importBackupArchive(
+      from: defaultOnlyURL,
       strategy: .keepExisting
     )
-    #expect(legacySummary.defaultSystemPrompt == "Legacy")
-    #expect(legacySummary.globalPromptPresets.isEmpty)
+    #expect(defaultOnlySummary.defaultSystemPrompt == "Default Only")
+    #expect(defaultOnlySummary.globalPromptPresets.isEmpty)
   }
 
   @Test("Global prompt preset shared helpers persist, merge drafts, summarize length, and group picker results")
@@ -490,11 +516,11 @@ struct DataPortabilityTransactionTests {
     #expect(filtered[1].presets.map(\.id) == ["g2"])
   }
 
-  @Test("Backup policy helpers format filenames, merge default prompts, and summarize cleanup warnings")
+  @Test("Backup policy helpers format .byokchat filenames, merge default prompts, and summarize cleanup warnings")
   func backupPolicyHelpers() async throws {
     let filename = BYOKBackupPolicy.suggestedFilename(for: Date(timeIntervalSince1970: 1_700_000_000))
     #expect(filename.hasPrefix("BYOKchat-backup-"))
-    #expect(filename.hasSuffix(".json"))
+    #expect(filename.hasSuffix(".byokchat"))
 
     #expect(
       BYOKBackupPolicy.mergedDefaultSystemPrompt(
@@ -546,7 +572,9 @@ struct DataPortabilityTransactionTests {
       mimeType: "text/plain",
       data: Data("library content".utf8)
     )
-    let backup = try await fixture.service.exportBackup(defaultSystemPrompt: "")
+    let backupURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: backupURL) }
+    _ = try await fixture.service.exportBackupArchive(to: backupURL, defaultSystemPrompt: "")
 
     try await fixture.library.deleteEntries([entry.id])
     let afterDeleteData = try #require(await persistence.loadData())
@@ -556,7 +584,10 @@ struct DataPortabilityTransactionTests {
     )
     #expect(afterDeleteState.tombstones[entry.id.rawValue] != nil)
 
-    _ = try await fixture.service.importBackup(backup, strategy: .replaceExisting)
+    _ = try await fixture.service.importBackupArchive(
+      from: backupURL,
+      strategy: .replaceExisting
+    )
     let afterRestoreData = try #require(await persistence.loadData())
     let afterRestoreState = try JSONDecoder.provider.decode(
       LibraryWorkspaceState.self,
@@ -565,6 +596,124 @@ struct DataPortabilityTransactionTests {
     #expect(afterRestoreState.entries.map(\.id) == [entry.id])
     #expect(afterRestoreState.tombstones[entry.id.rawValue] == nil)
   }
+
+  @Test("Selective export without attachments disables attachments on inspect and selective restore leaves unselected categories untouched")
+  func selectiveExportAndImportRespectToggles() async throws {
+    let source = try await makePortabilityFixture()
+    let account = try await installAccount(
+      in: source,
+      accountID: "selective-account",
+      modelID: "selective-model"
+    )
+    let chatAttachment = ChatAttachment(
+      id: "selective-att",
+      kind: .file,
+      filename: "spec.txt",
+      mimeType: "text/plain",
+      data: Data("attachment bytes".utf8)
+    )
+    _ = try await createCompletedConversation(
+      in: source,
+      account: account,
+      modelID: "selective-model",
+      userText: "",
+      attachments: [chatAttachment]
+    )
+    _ = try await source.library.add(
+      filename: "lib.txt",
+      mimeType: "text/plain",
+      data: Data("library bytes".utf8)
+    )
+
+    let noAttachURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: noAttachURL) }
+    let preview = await source.service.inspectExportPreview(
+      defaultSystemPrompt: "Exported Prompt",
+      globalPromptPresets: [ProjectPromptPreset(id: "g1", name: "Short", prompt: "Be short.")]
+    )
+    #expect(preview.availability.isAvailable(.attachments))
+    #expect(preview.availability.isAvailable(.library))
+
+    var exportSelection = BYOKBackupSelection.allAvailable(for: preview.availability)
+    exportSelection.includeAttachments = false
+    exportSelection.includeLibrary = false
+    let manifest = try await source.service.exportBackupArchive(
+      to: noAttachURL,
+      selection: exportSelection,
+      defaultSystemPrompt: "Exported Prompt",
+      globalPromptPresets: [ProjectPromptPreset(id: "g1", name: "Short", prompt: "Be short.")]
+    )
+    #expect(!manifest.includesAttachments)
+    #expect(!manifest.availability.isAvailable(.attachments))
+    #expect(!manifest.availability.isAvailable(.library))
+    #expect(manifest.availability.isAvailable(.chats))
+    #expect(manifest.availability.isAvailable(.prompts))
+
+    let destination = try await makePortabilityFixture()
+    let localAccount = try await installAccount(
+      in: destination,
+      accountID: "local-account",
+      modelID: "local-model"
+    )
+    _ = try await createCompletedConversation(
+      in: destination,
+      account: localAccount,
+      modelID: "local-model",
+      userText: "Keep my local chat"
+    )
+
+    // Restore ONLY prompts with Replace: local chats and connections stay untouched.
+    let promptsOnlySelection = BYOKBackupSelection(
+      includeProviders: false,
+      includeChats: false,
+      includeAttachments: false,
+      includeProjects: false,
+      includeLibrary: false,
+      includeMCP: false,
+      includePrompts: true
+    )
+    let promptsSummary = try await destination.service.importBackupArchive(
+      from: noAttachURL,
+      strategy: .replaceExisting,
+      selection: promptsOnlySelection
+    )
+    #expect(promptsSummary.restoredPrompts)
+    #expect(promptsSummary.defaultSystemPrompt == "Exported Prompt")
+    #expect(promptsSummary.conversationCount == 0)
+    #expect(await destination.providers.allAccounts().map(\.id) == [localAccount.id])
+    #expect(await destination.conversations.allConversations().count == 1)
+
+    // Restoring chats from the no-attachment archive succeeds using omitted fallback text.
+    let fullSummary = try await destination.service.importBackupArchive(
+      from: noAttachURL,
+      strategy: .replaceExisting
+    )
+    #expect(fullSummary.conversationCount == 1)
+    let restoredChat = try #require(await destination.conversations.allConversations().first)
+    #expect(restoredChat.messages[0].content == ConversationStore.omittedAttachmentFallbackContent)
+    #expect(restoredChat.messages[0].attachments == nil)
+  }
+
+  @Test("Corrupt non-archive file is rejected cleanly on inspection")
+  func corruptArchiveRejectedOnInspect() async throws {
+    let fixture = try await makePortabilityFixture()
+    let badURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: badURL) }
+    try Data("not a zip archive".utf8).write(to: badURL, options: .atomic)
+
+    var failed = false
+    do {
+      _ = try await fixture.service.inspectBackupArchive(at: badURL)
+    } catch {
+      failed = true
+    }
+    #expect(failed)
+  }
+}
+
+private func makeTempBackupURL() -> URL {
+  FileManager.default.temporaryDirectory
+    .appendingPathComponent("byok-test-\(UUID().uuidString).\(BYOKBackupPolicy.fileExtension)")
 }
 
 private struct PortabilityFixture {
@@ -573,6 +722,7 @@ private struct PortabilityFixture {
   let projects: ProjectWorkspaceStore
   let library: LibraryStore
   let mcp: MCPWorkspaceStore
+  let blobs: InMemoryAttachmentBlobStore
   let accountManager: ProviderAccountManager
   let credentialVault: InMemoryCredentialVault
   let service: ProjectAwareDataPortabilityService
@@ -619,7 +769,8 @@ private func makePortabilityFixture(
     base: base,
     projects: projects,
     conversations: conversations,
-    library: library
+    library: library,
+    blobs: blobs
   )
 
   return PortabilityFixture(
@@ -628,6 +779,7 @@ private func makePortabilityFixture(
     projects: projects,
     library: library,
     mcp: mcp,
+    blobs: blobs,
     accountManager: accountManager,
     credentialVault: credentialVault,
     service: service

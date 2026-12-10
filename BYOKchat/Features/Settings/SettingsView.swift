@@ -8,15 +8,18 @@ struct SettingsView: View {
   let purchases: BYOKPurchaseStore
   var restartApp: () -> Void = {}
 
+  private struct PendingBackupRestore: Identifiable {
+    let id = UUID()
+    let url: URL
+  }
+
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.dismiss) private var dismiss
   @State private var confirmDeleteConversations = false
   @State private var confirmDeleteCredentials = false
-  @State private var exportDocument: JSONExportDocument?
-  @State private var exportFilename = BYOKBackupPolicy.suggestedFilename()
-  @State private var showBackupExporter = false
+  @State private var showExportWizard = false
   @State private var showBackupImporter = false
-  @State private var pendingImportURL: URL?
+  @State private var pendingRestore: PendingBackupRestore?
   @State private var showThemeUpsell = false
   @State private var showPaywall = false
   @State private var toastCenter = BYOKToastCenter()
@@ -92,34 +95,24 @@ struct SettingsView: View {
           "Connections and MCP servers remain configured, but every API key and MCP credential must be entered again."
         )
       }
-      .fileExporter(
-        isPresented: $showBackupExporter,
-        document: exportDocument,
-        contentType: .json,
-        defaultFilename: exportFilename
-      ) { result in
-        exportDocument = nil
-        switch result {
-        case .success(let url):
-          model.dataPortability.statusMessage = "Exported \(url.lastPathComponent)"
-        case .failure(let error):
-          if (error as? CocoaError)?.code != .userCancelled {
-            BYOKAppAnalytics.reportError(
-              operation: "data_export_write",
-              component: "data",
-              error: error
-            )
-            model.dataPortability.errorMessage = error.localizedDescription
-          }
+      .sheet(isPresented: $showExportWizard) {
+        BackupExportWizardSheet(dataPortability: model.dataPortability) { filename in
+          toastCenter.success("Exported \(filename)")
         }
+      }
+      .sheet(item: $pendingRestore) { pending in
+        BackupRestoreWizardSheet(
+          archiveURL: pending.url,
+          dataPortability: model.dataPortability
+        )
       }
       .fileImporter(
         isPresented: $showBackupImporter,
-        allowedContentTypes: [.json]
+        allowedContentTypes: [.byokBackupArchive]
       ) { result in
         switch result {
         case .success(let url):
-          pendingImportURL = url
+          pendingRestore = PendingBackupRestore(url: url)
         case .failure(let error):
           if (error as? CocoaError)?.code != .userCancelled {
             BYOKAppAnalytics.reportError(
@@ -130,28 +123,6 @@ struct SettingsView: View {
             model.dataPortability.errorMessage = error.localizedDescription
           }
         }
-      }
-      .confirmationDialog(
-        "Import Backup",
-        isPresented: Binding(
-          get: { pendingImportURL != nil },
-          set: { if !$0 { pendingImportURL = nil } }
-        ),
-        titleVisibility: .visible
-      ) {
-        Button("Merge with Existing") {
-          runPendingImport(strategy: .keepExisting)
-        }
-        Button("Replace Existing", role: .destructive) {
-          runPendingImport(strategy: .replaceExisting)
-        }
-        Button("Cancel", role: .cancel) {
-          pendingImportURL = nil
-        }
-      } message: {
-        Text(
-          "Merge keeps existing local data where possible. Replace uses the backup as the authoritative state. Credentials are never imported."
-        )
       }
   }
 
@@ -233,10 +204,10 @@ struct SettingsView: View {
           }
         }
 
-        Button("Export Backup", systemImage: "square.and.arrow.up") {
-          exportBackup()
+        Button("Export Backup…", systemImage: "square.and.arrow.up") {
+          showExportWizard = true
         }
-        Button("Import Backup", systemImage: "square.and.arrow.down") {
+        Button("Import Backup…", systemImage: "square.and.arrow.down") {
           showBackupImporter = true
         }
 
@@ -325,23 +296,6 @@ struct SettingsView: View {
     .scrollContentBackground(.hidden)
     .foregroundStyle(theme.primaryForegroundColor)
     .background(AppThemeBackground(theme: theme))
-  }
-
-  private func exportBackup() {
-    Task { @MainActor in
-      guard let document = await model.dataPortability.makeBackupDocument() else { return }
-      exportDocument = document
-      exportFilename = BYOKBackupPolicy.suggestedFilename()
-      showBackupExporter = true
-    }
-  }
-
-  private func runPendingImport(strategy: ProviderImportStrategy) {
-    guard let url = pendingImportURL else { return }
-    pendingImportURL = nil
-    Task { @MainActor in
-      await model.dataPortability.importBackup(from: url, strategy: strategy)
-    }
   }
 
   private var promptsSummaryText: String {

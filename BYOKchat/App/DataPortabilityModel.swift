@@ -6,6 +6,8 @@ import UniformTypeIdentifiers
 
 extension UTType {
   static let byokMarkdown = UTType(filenameExtension: "md") ?? .plainText
+  static let byokBackupArchive =
+    UTType(exportedAs: BYOKBackupPolicy.utiIdentifier, conformingTo: .zip)
 }
 
 struct JSONExportDocument: FileDocument, Sendable {
@@ -20,6 +22,27 @@ struct JSONExportDocument: FileDocument, Sendable {
 
   func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
     FileWrapper(regularFileWithContents: data)
+  }
+}
+
+struct BackupArchiveDocument: FileDocument, Sendable {
+  static var readableContentTypes: [UTType] { [.byokBackupArchive] }
+  var fileURL: URL
+
+  init(fileURL: URL) {
+    self.fileURL = fileURL
+  }
+
+  init(configuration: ReadConfiguration) throws {
+    let tempURL = FileManager.default.temporaryDirectory
+      .appendingPathComponent("byok-doc-\(UUID().uuidString).\(BYOKBackupPolicy.fileExtension)")
+    let contents = configuration.file.regularFileContents ?? Data()
+    try contents.write(to: tempURL, options: .atomic)
+    self.fileURL = tempURL
+  }
+
+  func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+    try FileWrapper(url: fileURL, options: .withoutMapping)
   }
 }
 
@@ -48,6 +71,25 @@ private enum DataManagementError: LocalizedError {
   }
 }
 
+struct BackupArchiveInspection: Sendable, Equatable {
+  let manifest: BYOKBackupManifest
+  let requiresProvidersForChatsMerge: Bool
+  let requiresProvidersForChatsReplace: Bool
+
+  func requiresProvidersForChats(strategy: ProviderImportStrategy) -> Bool {
+    switch strategy {
+    case .keepExisting: requiresProvidersForChatsMerge
+    case .replaceExisting: requiresProvidersForChatsReplace
+    }
+  }
+}
+
+struct ExportedBackupArchiveResult: Sendable {
+  let document: BackupArchiveDocument
+  let manifest: BYOKBackupManifest
+  let tempURL: URL
+}
+
 @MainActor
 @Observable
 final class DataPortabilityModel {
@@ -67,6 +109,7 @@ final class DataPortabilityModel {
   var isBusy = false
   var isMeasuringStorage = false
   var storageReport: BYOKStorageUsageReport?
+  private(set) var progress: BYOKBackupProgress?
   var statusMessage: String?
   var errorMessage: String?
 
@@ -108,32 +151,102 @@ final class DataPortabilityModel {
     storageReport = report
   }
 
-  func makeBackupDocument() async -> JSONExportDocument? {
+  func loadExportPreview() async -> BYOKBackupExportPreview {
+    await service.inspectExportPreview(
+      defaultSystemPrompt: preferences.defaultSystemPrompt,
+      globalPromptPresets: preferences.globalPromptPresets
+    )
+  }
+
+  func hasLocalDataAffectedByReplace(selection: BYOKBackupSelection) -> Bool {
+    if selection.includeProviders && !providersModel.accounts.isEmpty { return true }
+    if selection.includeChats && !chatsModel.historyConversations.isEmpty { return true }
+    if selection.includeProjects && !projectsModel.projects.isEmpty { return true }
+    if selection.includeLibrary && !libraryModel.entries.isEmpty { return true }
+    if selection.includeMCP && !mcpModel.servers.isEmpty { return true }
+    if selection.includePrompts
+      && (preferences.hasDefaultSystemPrompt || !preferences.globalPromptPresets.isEmpty)
+    {
+      return true
+    }
+    return false
+  }
+
+  func exportBackupArchive(selection: BYOKBackupSelection) async -> ExportedBackupArchiveResult? {
     await performResult(errorCode: "backup_export") {
       if chatsModel.hasActiveGenerations {
         throw ProviderError.invalidRequest(BYOKBackupPolicy.exportActiveGenerationErrorMessage)
       }
       await chatsModel.persistActiveMessages()
-      let data = try await service.exportBackup(
-        defaultSystemPrompt: preferences.defaultSystemPrompt,
-        globalPromptPresets: preferences.globalPromptPresets
-      )
-      return JSONExportDocument(data: data)
+      let tempURL = FileManager.default.temporaryDirectory
+        .appendingPathComponent("byok-export-\(UUID().uuidString).\(BYOKBackupPolicy.fileExtension)")
+      do {
+        let manifest = try await service.exportBackupArchive(
+          to: tempURL,
+          selection: selection,
+          metadata: Self.sourceMetadata,
+          defaultSystemPrompt: preferences.defaultSystemPrompt,
+          globalPromptPresets: preferences.globalPromptPresets,
+          onProgress: { [weak self] update in
+            Task { @MainActor [weak self] in
+              self?.progress = update
+            }
+          }
+        )
+        return ExportedBackupArchiveResult(
+          document: BackupArchiveDocument(fileURL: tempURL),
+          manifest: manifest,
+          tempURL: tempURL
+        )
+      } catch {
+        try? FileManager.default.removeItem(at: tempURL)
+        throw error
+      }
     }
   }
 
-  func importBackup(from url: URL, strategy: ProviderImportStrategy) async {
+  func inspectBackupArchive(from url: URL) async throws -> BackupArchiveInspection {
+    let manifest = try await service.inspectBackupArchive(at: url)
+    let requiresMerge = await service.requiresProvidersForChatsImport(
+      manifest: manifest,
+      strategy: .keepExisting
+    )
+    let requiresReplace = await service.requiresProvidersForChatsImport(
+      manifest: manifest,
+      strategy: .replaceExisting
+    )
+    return BackupArchiveInspection(
+      manifest: manifest,
+      requiresProvidersForChatsMerge: requiresMerge,
+      requiresProvidersForChatsReplace: requiresReplace
+    )
+  }
+
+  @discardableResult
+  func importBackupArchive(
+    from url: URL,
+    strategy: ProviderImportStrategy,
+    selection: BYOKBackupSelection
+  ) async -> BYOKchatImportSummary? {
     var shouldSweepOrphans = false
-    await perform(BYOKBackupPolicy.importSuccessMessage, errorCode: "backup_import") {
-      let data = try await BYOKBackupPolicy.readSecurityScopedData(from: url)
+    let importedSummary: BYOKchatImportSummary? = await performResult(errorCode: "backup_import") {
       let existingDefaultPrompt = preferences.defaultSystemPrompt
       await chatsModel.stopAllGenerations()
 
       let summary: BYOKchatImportSummary
       do {
-        summary = try await service.importBackup(data, strategy: strategy)
+        summary = try await service.importBackupArchive(
+          from: url,
+          strategy: strategy,
+          selection: selection,
+          onProgress: { [weak self] update in
+            Task { @MainActor [weak self] in
+              self?.progress = update
+            }
+          }
+        )
       } catch {
-        // A failed full-backup import rolls persistent workspaces back as one logical
+        // A failed backup import rolls persistent workspaces back as one logical
         // transaction. Reload best-effort so the presentation reflects that restored state.
         _ = await reloadAfterDataMutation()
         await refreshStorageUsage()
@@ -141,15 +254,17 @@ final class DataPortabilityModel {
       }
 
       shouldSweepOrphans = true
-      preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
-        existing: existingDefaultPrompt,
-        imported: summary.defaultSystemPrompt,
-        strategy: strategy
-      )
-      preferences.applyImportedGlobalPromptPresets(
-        summary.globalPromptPresets,
-        strategy: strategy
-      )
+      if summary.restoredPrompts {
+        preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
+          existing: existingDefaultPrompt,
+          imported: summary.defaultSystemPrompt,
+          strategy: strategy
+        )
+        preferences.applyImportedGlobalPromptPresets(
+          summary.globalPromptPresets,
+          strategy: strategy
+        )
+      }
 
       if let refreshError = await reloadAfterDataMutation() {
         BYOKAppAnalytics.reportError(
@@ -161,6 +276,8 @@ final class DataPortabilityModel {
         // the user the backup failed and invite a dangerous retry of an already-committed import.
         statusMessage =
           "Backup imported, but the app could not refresh its views: \(refreshError)"
+      } else {
+        statusMessage = BYOKBackupPolicy.importSuccessMessage
       }
 
       if let cleanupWarning = BYOKBackupPolicy.credentialCleanupWarningMessage(
@@ -169,12 +286,14 @@ final class DataPortabilityModel {
       ) {
         errorMessage = cleanupWarning
       }
+      return summary
     }
 
     if shouldSweepOrphans {
       await onConversationsDeleted?()
       await refreshStorageUsage()
     }
+    return importedSummary
   }
 
   func clearThumbnailCache() async {
@@ -251,6 +370,13 @@ final class DataPortabilityModel {
     }
   }
 
+  private static var sourceMetadata: BYOKBackupSourceMetadata {
+    let version =
+      Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+    return BYOKBackupSourceMetadata(platform: .ios, appVersion: version, buildVersion: build)
+  }
+
   private func reloadAfterDataMutation() async -> String? {
     providersModel.errorMessage = nil
     projectsModel.errorMessage = nil
@@ -283,9 +409,13 @@ final class DataPortabilityModel {
   ) async {
     guard !isBusy else { return }
     isBusy = true
+    progress = nil
     errorMessage = nil
     statusMessage = nil
-    defer { isBusy = false }
+    defer {
+      isBusy = false
+      progress = nil
+    }
     do {
       try await operation()
       if errorMessage == nil, statusMessage == nil {
@@ -305,9 +435,13 @@ final class DataPortabilityModel {
   ) async -> Value? {
     guard !isBusy else { return nil }
     isBusy = true
+    progress = nil
     errorMessage = nil
     statusMessage = nil
-    defer { isBusy = false }
+    defer {
+      isBusy = false
+      progress = nil
+    }
     do {
       return try await operation()
     } catch {

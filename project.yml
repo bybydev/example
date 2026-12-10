@@ -50,6 +50,15 @@ targets:
           NSAllowsLocalNetworking: true
         UILaunchScreen:
           UIColorName: BrandBackground
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.hoangbkit.byokchat.backup
+            UTTypeDescription: BYOK Chat Backup
+            UTTypeConformsTo:
+              - public.zip-archive
+              - public.data
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - byokchat
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hoangbkit.byokchat
@@ -99,6 +108,15 @@ targets:
         NSLocalNetworkUsageDescription: BYOK Chat uses your local network to connect to local AI servers such as Ollama or LM Studio on your network.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.hoangbkit.byokchat.backup
+            UTTypeDescription: BYOK Chat Backup
+            UTTypeConformsTo:
+              - public.zip-archive
+              - public.data
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - byokchat
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hoangbkit.byokchat

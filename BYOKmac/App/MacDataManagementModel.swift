@@ -1,6 +1,25 @@
 import BYOKchatProviderCore
 import Foundation
 import Observation
+import UniformTypeIdentifiers
+
+extension UTType {
+  static let byokBackupArchive =
+    UTType(exportedAs: BYOKBackupPolicy.utiIdentifier, conformingTo: .zip)
+}
+
+struct MacBackupArchiveInspection: Sendable, Equatable {
+  let manifest: BYOKBackupManifest
+  let requiresProvidersForChatsMerge: Bool
+  let requiresProvidersForChatsReplace: Bool
+
+  func requiresProvidersForChats(strategy: ProviderImportStrategy) -> Bool {
+    switch strategy {
+    case .keepExisting: requiresProvidersForChatsMerge
+    case .replaceExisting: requiresProvidersForChatsReplace
+    }
+  }
+}
 
 @MainActor
 @Observable
@@ -9,6 +28,7 @@ final class MacDataManagementModel {
   private(set) var isMeasuringStorage = false
   private(set) var storageReport: BYOKStorageUsageReport?
   private(set) var quarantinedShardCount = 0
+  private(set) var progress: BYOKBackupProgress?
   var statusMessage: String?
   var errorMessage: String?
 
@@ -93,17 +113,69 @@ final class MacDataManagementModel {
     }
   }
 
-  func makeBackupData() async -> Data? {
+  func loadExportPreview() async -> BYOKBackupExportPreview {
+    await service.inspectExportPreview(
+      defaultSystemPrompt: app.preferences.defaultSystemPrompt,
+      globalPromptPresets: app.preferences.globalPromptPresets
+    )
+  }
+
+  func hasLocalDataAffectedByReplace(selection: BYOKBackupSelection) -> Bool {
+    if selection.includeProviders && !(app.providers?.accounts.isEmpty ?? true) { return true }
+    if selection.includeChats && !(app.chats?.conversationSummaries.isEmpty ?? true) { return true }
+    if selection.includeProjects && !(app.workspace?.projects.isEmpty ?? true) { return true }
+    if selection.includeLibrary && !(app.workspace?.libraryEntries.isEmpty ?? true) { return true }
+    if selection.includeMCP && !(app.mcp?.servers.isEmpty ?? true) { return true }
+    if selection.includePrompts
+      && (app.preferences.hasDefaultSystemPrompt || !app.preferences.globalPromptPresets.isEmpty)
+    {
+      return true
+    }
+    return false
+  }
+
+  @discardableResult
+  func exportBackupArchive(
+    to destinationURL: URL,
+    selection: BYOKBackupSelection
+  ) async -> BYOKBackupManifest? {
     await performResult(errorCode: "backup_export") {
       if app.chats?.activeConversationIDs.isEmpty == false {
         throw ProviderError.invalidRequest(BYOKBackupPolicy.exportActiveGenerationErrorMessage)
       }
       await app.flushPendingState()
-      return try await service.exportBackup(
+      let manifest = try await service.exportBackupArchive(
+        to: destinationURL,
+        selection: selection,
+        metadata: Self.sourceMetadata,
         defaultSystemPrompt: app.preferences.defaultSystemPrompt,
-        globalPromptPresets: app.preferences.globalPromptPresets
+        globalPromptPresets: app.preferences.globalPromptPresets,
+        onProgress: { [weak self] update in
+          Task { @MainActor [weak self] in
+            self?.progress = update
+          }
+        }
       )
+      statusMessage = "Exported \(destinationURL.lastPathComponent)"
+      return manifest
     }
+  }
+
+  func inspectBackupArchive(at url: URL) async throws -> MacBackupArchiveInspection {
+    let manifest = try await service.inspectBackupArchive(at: url)
+    let requiresMerge = await service.requiresProvidersForChatsImport(
+      manifest: manifest,
+      strategy: .keepExisting
+    )
+    let requiresReplace = await service.requiresProvidersForChatsImport(
+      manifest: manifest,
+      strategy: .replaceExisting
+    )
+    return MacBackupArchiveInspection(
+      manifest: manifest,
+      requiresProvidersForChatsMerge: requiresMerge,
+      requiresProvidersForChatsReplace: requiresReplace
+    )
   }
 
   func makeProviderConfigurationData() async -> Data? {
@@ -112,38 +184,51 @@ final class MacDataManagementModel {
     }
   }
 
-  func importBackup(from url: URL, strategy: ProviderImportStrategy) async {
-    await perform(
-      BYOKBackupPolicy.importSuccessMessage,
-      errorCode: "backup_import"
-    ) {
-      let data = try await BYOKBackupPolicy.readSecurityScopedData(from: url)
+  @discardableResult
+  func importBackupArchive(
+    from url: URL,
+    strategy: ProviderImportStrategy,
+    selection: BYOKBackupSelection
+  ) async -> BYOKchatImportSummary? {
+    await performResult(errorCode: "backup_import") {
       let existingDefaultPrompt = app.preferences.defaultSystemPrompt
       await app.stopAllGenerations()
 
       let summary: BYOKchatImportSummary
       do {
-        summary = try await service.importBackup(data, strategy: strategy)
+        summary = try await service.importBackupArchive(
+          from: url,
+          strategy: strategy,
+          selection: selection,
+          onProgress: { [weak self] update in
+            Task { @MainActor [weak self] in
+              self?.progress = update
+            }
+          }
+        )
       } catch {
-        // A failed full-backup import now rolls persistent workspaces back as one logical
+        // A failed backup import rolls persistent workspaces back as one logical
         // transaction. Reload best-effort so the presentation reflects that restored state.
         try? await app.reloadAfterDataMutation()
         await refreshStorageUsage()
         throw error
       }
 
-      app.preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
-        existing: existingDefaultPrompt,
-        imported: summary.defaultSystemPrompt,
-        strategy: strategy
-      )
-      app.preferences.applyImportedGlobalPromptPresets(
-        summary.globalPromptPresets,
-        strategy: strategy
-      )
+      if summary.restoredPrompts {
+        app.preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
+          existing: existingDefaultPrompt,
+          imported: summary.defaultSystemPrompt,
+          strategy: strategy
+        )
+        app.preferences.applyImportedGlobalPromptPresets(
+          summary.globalPromptPresets,
+          strategy: strategy
+        )
+      }
 
       do {
         try await app.reloadAfterDataMutation()
+        statusMessage = BYOKBackupPolicy.importSuccessMessage
       } catch {
         MacAppAnalytics.reportError(
           operation: "post_import_refresh",
@@ -163,6 +248,7 @@ final class MacDataManagementModel {
       ) {
         errorMessage = cleanupWarning
       }
+      return summary
     }
   }
 
@@ -330,6 +416,13 @@ final class MacDataManagementModel {
     }
   }
 
+  private static var sourceMetadata: BYOKBackupSourceMetadata {
+    let version =
+      Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+    return BYOKBackupSourceMetadata(platform: .macos, appVersion: version, buildVersion: build)
+  }
+
   private func perform(
     _ success: String?,
     errorCode: String?,
@@ -337,9 +430,13 @@ final class MacDataManagementModel {
   ) async {
     guard !isBusy else { return }
     isBusy = true
+    progress = nil
     errorMessage = nil
     statusMessage = nil
-    defer { isBusy = false }
+    defer {
+      isBusy = false
+      progress = nil
+    }
     do {
       try await operation()
       if errorMessage == nil, statusMessage == nil, let success { statusMessage = success }
@@ -357,9 +454,13 @@ final class MacDataManagementModel {
   ) async -> Value? {
     guard !isBusy else { return nil }
     isBusy = true
+    progress = nil
     errorMessage = nil
     statusMessage = nil
-    defer { isBusy = false }
+    defer {
+      isBusy = false
+      progress = nil
+    }
     do {
       return try await operation()
     } catch {

@@ -183,7 +183,8 @@ public struct BYOKCoreServices {
       base: baseDataPortability,
       projects: projectWorkspace,
       conversations: conversationStore,
-      library: libraryStore
+      library: libraryStore,
+      blobs: fileBlobStore
     )
   }
 

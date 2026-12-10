@@ -317,6 +317,79 @@ public actor LibraryStore {
     try await commit(candidate)
   }
 
+  /// Metadata-only export for `.byokchat` archives; omits entries whose blobs are gone.
+  func exportMetadataEntries() async -> (entries: [LibraryEntry], blobs: [BYOKBackupBlobRecord]) {
+    let storedIDs = (try? await blobs.storedIDs()) ?? []
+    var keptEntries: [LibraryEntry] = []
+    var blobRecords: [BYOKBackupBlobRecord] = []
+    for entry in state.entries where storedIDs.contains(entry.id.rawValue) {
+      let byteCount: Int
+      if entry.byteCount > 0 {
+        byteCount = entry.byteCount
+      } else if let meta = try? await blobs.metadata(for: entry.id.rawValue), meta.byteCount > 0 {
+        byteCount = meta.byteCount
+      } else {
+        continue
+      }
+      var normalized = entry
+      normalized.byteCount = byteCount
+      keptEntries.append(normalized)
+      blobRecords.append(
+        BYOKBackupBlobRecord(
+          id: entry.id.rawValue,
+          filename: entry.filename,
+          mimeType: entry.mimeType,
+          byteCount: byteCount,
+          createdAt: entry.createdAt
+        )
+      )
+    }
+    return (keptEntries, blobRecords)
+  }
+
+  /// Restores Library metadata rows after their blobs have already been streamed
+  /// into `blobs` from a `.byokchat` archive.
+  func restoreMetadataEntries(
+    _ values: [LibraryEntry],
+    strategy: ProviderImportStrategy
+  ) async throws {
+    await beginMutation()
+    defer { endMutation() }
+
+    let storedIDs = (try? await blobs.storedIDs()) ?? []
+    var candidate = state
+    if case .replaceExisting = strategy {
+      for entry in candidate.entries {
+        candidate.tombstones[entry.id.rawValue] = .now
+      }
+      candidate.entries.removeAll()
+    }
+    var existing = Set(candidate.entries.map(\.id))
+
+    for value in values where !existing.contains(value.id) {
+      guard storedIDs.contains(value.id.rawValue),
+        value.byteCount > 0,
+        value.byteCount <= Self.maxByteCount
+      else { continue }
+      let safeFilename = Self.sanitizedImportFilename(value.filename) ?? "file"
+      candidate.entries.append(
+        LibraryEntry(
+          id: value.id,
+          filename: safeFilename,
+          kind: value.kind,
+          mimeType: value.mimeType,
+          byteCount: value.byteCount,
+          createdAt: value.createdAt,
+          updatedAt: value.updatedAt,
+          source: value.source
+        )
+      )
+      candidate.tombstones.removeValue(forKey: value.id.rawValue)
+      existing.insert(value.id)
+    }
+    try await commit(candidate)
+  }
+
   private struct LibraryPendingItem {
     let filename: String
     let mimeType: String

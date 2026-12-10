@@ -452,14 +452,25 @@ struct MacDataAndSettingsTests {
       ) == nil
     )
 
-    let backupData = try #require(await dataManagement.makeBackupData())
-    let backupURL = context.parent.appendingPathComponent("global-prompts-backup.json")
-    try backupData.write(to: backupURL, options: .atomic)
+    let backupURL = context.parent.appendingPathComponent("global-prompts-backup.byokchat")
+    let preview = await dataManagement.loadExportPreview()
+    let exportSelection = BYOKBackupSelection.allAvailable(for: preview.availability)
+    let manifest = try #require(
+      await dataManagement.exportBackupArchive(to: backupURL, selection: exportSelection)
+    )
+    #expect(manifest.sourcePlatform == .macos)
+    #expect(manifest.availability.isAvailable(.prompts))
 
     app.preferences.deleteGlobalPromptPreset("g3")
     #expect(app.preferences.globalPromptPresets.map(\.id) == ["g1"])
 
-    await dataManagement.importBackup(from: backupURL, strategy: .keepExisting)
+    let inspection = try await dataManagement.inspectBackupArchive(at: backupURL)
+    let restoreSelection = BYOKBackupSelection.allAvailable(for: inspection.manifest.availability)
+    _ = await dataManagement.importBackupArchive(
+      from: backupURL,
+      strategy: .keepExisting,
+      selection: restoreSelection
+    )
     #expect(Set(app.preferences.globalPromptPresets.map(\.id)) == ["g1", "g3"])
 
     #expect(
@@ -467,7 +478,11 @@ struct MacDataAndSettingsTests {
         ProjectPromptPreset(id: "g4", name: "Local Only", prompt: "Only before replace.")
       ) == nil
     )
-    await dataManagement.importBackup(from: backupURL, strategy: .replaceExisting)
+    _ = await dataManagement.importBackupArchive(
+      from: backupURL,
+      strategy: .replaceExisting,
+      selection: restoreSelection
+    )
     #expect(Set(app.preferences.globalPromptPresets.map(\.id)) == ["g1", "g3"])
 
     app.preferences.reset()
@@ -519,9 +534,10 @@ struct MacDataAndSettingsTests {
       )
     )
 
-    let backupData = try #require(await dataManagement.makeBackupData())
-    let backupURL = context.parent.appendingPathComponent("replace-cleanup-backup.json")
-    try backupData.write(to: backupURL, options: .atomic)
+    let backupURL = context.parent.appendingPathComponent("replace-cleanup-backup.byokchat")
+    let preview = await dataManagement.loadExportPreview()
+    let selection = BYOKBackupSelection.allAvailable(for: preview.availability)
+    _ = try #require(await dataManagement.exportBackupArchive(to: backupURL, selection: selection))
 
     let staleAttachment = ChatAttachment(
       id: "pending-stale-1",
@@ -534,7 +550,13 @@ struct MacDataAndSettingsTests {
     app.quickChat.conversationID = conversation.id
     app.quickChat.pendingAttachments = [staleAttachment]
 
-    await dataManagement.importBackup(from: backupURL, strategy: .replaceExisting)
+    let inspection = try await dataManagement.inspectBackupArchive(at: backupURL)
+    let restoreSelection = BYOKBackupSelection.allAvailable(for: inspection.manifest.availability)
+    _ = await dataManagement.importBackupArchive(
+      from: backupURL,
+      strategy: .replaceExisting,
+      selection: restoreSelection
+    )
 
     let refreshedPendingStore = try #require(app.pendingAttachmentStore)
     #expect(await refreshedPendingStore.attachments(for: MacPendingAttachmentStore.key(for: conversation.id)).isEmpty)

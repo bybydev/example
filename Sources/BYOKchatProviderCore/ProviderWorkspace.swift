@@ -86,7 +86,7 @@ public actor JSONFileProviderWorkspacePersistence: ProviderWorkspacePersistence 
   }
 }
 
-public enum ProviderImportStrategy: Sendable {
+public enum ProviderImportStrategy: Sendable, Equatable, Hashable {
   case keepExisting
   case replaceExisting
 }

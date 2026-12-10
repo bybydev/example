@@ -804,7 +804,8 @@ struct DataManagementModelTests {
       base: basePortability,
       projects: projectWorkspace,
       conversations: conversationStore,
-      library: libraryStore
+      library: libraryStore,
+      blobs: blobs
     )
 
     let suiteName = "byokchat.tests.dataManagement.\(UUID().uuidString)"
@@ -1106,11 +1107,20 @@ struct DataManagementModelTests {
       ) == nil
     )
 
-    let document = try #require(await source.model.makeBackupDocument())
-    let backupURL = FileManager.default.temporaryDirectory
-      .appendingPathComponent("ios-backup-\(UUID().uuidString).json")
-    defer { try? FileManager.default.removeItem(at: backupURL) }
-    try document.data.write(to: backupURL, options: .atomic)
+    let preview = await source.model.loadExportPreview()
+    #expect(preview.availability.isAvailable(.providers))
+    #expect(preview.availability.isAvailable(.chats))
+    #expect(preview.availability.isAvailable(.attachments))
+    #expect(preview.availability.isAvailable(.projects))
+    #expect(preview.availability.isAvailable(.library))
+    #expect(preview.availability.isAvailable(.mcp))
+    #expect(preview.availability.isAvailable(.prompts))
+
+    let exportSelection = BYOKBackupSelection.allAvailable(for: preview.availability)
+    let exported = try #require(await source.model.exportBackupArchive(selection: exportSelection))
+    defer { try? FileManager.default.removeItem(at: exported.tempURL) }
+    #expect(exported.manifest.sourcePlatform == .ios)
+    #expect(exported.manifest.includesAttachments)
 
     let destination = try await makeHarness()
     defer { destination.defaults.removePersistentDomain(forName: destination.defaultsSuiteName) }
@@ -1134,9 +1144,20 @@ struct DataManagementModelTests {
       ) == nil
     )
 
-    await destination.model.importBackup(from: backupURL, strategy: .keepExisting)
+    let inspection = try await destination.model.inspectBackupArchive(from: exported.tempURL)
+    #expect(inspection.requiresProvidersForChats(strategy: .keepExisting))
+    let restoreSelection = BYOKBackupSelection.allAvailable(for: inspection.manifest.availability)
+
+    let mergeSummary = try #require(
+      await destination.model.importBackupArchive(
+        from: exported.tempURL,
+        strategy: .keepExisting,
+        selection: restoreSelection
+      )
+    )
     #expect(destination.model.errorMessage == nil)
     #expect(destination.model.statusMessage == BYOKBackupPolicy.importSuccessMessage)
+    #expect(mergeSummary.importedAccountLabels == ["OpenAI"])
     #expect(sweepObservedIdle.called)
     #expect(destination.providersModel.accounts.map(\.id) == [account.id])
     #expect(!destination.providersModel.credentialAccountIDs.contains(account.id))
@@ -1148,11 +1169,23 @@ struct DataManagementModelTests {
     #expect(Set(destination.preferences.globalPromptPresets.map(\.id)) == ["g-local", "g-ios"])
 
     // Re-importing with Merge is idempotent even with attachments.
-    await destination.model.importBackup(from: backupURL, strategy: .keepExisting)
+    _ = try #require(
+      await destination.model.importBackupArchive(
+        from: exported.tempURL,
+        strategy: .keepExisting,
+        selection: restoreSelection
+      )
+    )
     #expect(destination.chatsModel.conversations.count == 1)
 
     // Replace overwrites default system prompt and global prompts with backup state.
-    await destination.model.importBackup(from: backupURL, strategy: .replaceExisting)
+    _ = try #require(
+      await destination.model.importBackupArchive(
+        from: exported.tempURL,
+        strategy: .replaceExisting,
+        selection: restoreSelection
+      )
+    )
     #expect(destination.model.errorMessage == nil)
     #expect(destination.preferences.defaultSystemPrompt == "Be concise on iOS.")
     #expect(destination.preferences.globalPromptPresets.map(\.id) == ["g-ios"])

@@ -11,9 +11,15 @@ struct MacDataManagementView: View {
   let measuredHeight: CGFloat?
   let onHeightChange: (CGFloat) -> Void
 
+  private struct PendingRestoreArchive: Identifiable {
+    let id = UUID()
+    let url: URL
+  }
+
   @Environment(\.macAppTheme) private var theme
   @State private var toastCenter = MacToastCenter()
-  @State private var pendingImportURL: URL?
+  @State private var showExportWizard = false
+  @State private var pendingRestoreArchive: PendingRestoreArchive?
   @State private var didClearCache = false
   @State private var clearCacheFeedbackTask: Task<Void, Never>?
   @State private var confirmPurgeQuarantined = false
@@ -89,23 +95,11 @@ struct MacDataManagementView: View {
     .task {
       await data.refreshStorageUsage()
     }
-    .confirmationDialog(
-      "Import Backup",
-      isPresented: Binding(
-        get: { pendingImportURL != nil },
-        set: { if !$0 { pendingImportURL = nil } }
-      ),
-      titleVisibility: .visible
-    ) {
-      Button("Merge with Existing") {
-        runPendingImport(strategy: .keepExisting)
-      }
-      Button("Replace Existing", role: .destructive) {
-        runPendingImport(strategy: .replaceExisting)
-      }
-      Button("Cancel", role: .cancel) { pendingImportURL = nil }
-    } message: {
-      Text("Merge keeps existing local data where possible. Replace uses the backup as the authoritative state. Credentials are never imported.")
+    .sheet(isPresented: $showExportWizard) {
+      MacBackupExportWizardSheet(data: data)
+    }
+    .sheet(item: $pendingRestoreArchive) { pending in
+      MacBackupRestoreWizardSheet(archiveURL: pending.url, app: app, data: data)
     }
     .confirmationDialog(
       "Remove corrupted chat files?",
@@ -266,7 +260,7 @@ struct MacDataManagementView: View {
 
         HStack(spacing: 6) {
           Button("Export…") {
-            exportBackup()
+            showExportWizard = true
           }
           .buttonStyle(MacSettingsButtonStyle())
 
@@ -374,43 +368,16 @@ struct MacDataManagementView: View {
     }
   }
 
-  private func exportBackup() {
-    Task { @MainActor in
-      guard let bytes = await data.makeBackupData() else { return }
-      await saveJSON(bytes, suggestedName: "BYOKchat-backup")
-    }
-  }
-
-  private func saveJSON(_ dataBytes: Data, suggestedName: String) async {
-    let panel = NSSavePanel()
-    panel.allowedContentTypes = [.json]
-    panel.canCreateDirectories = true
-    panel.nameFieldStringValue = BYOKBackupPolicy.suggestedFilename(prefix: suggestedName)
-    let response = await presentPanel(panel)
-    guard response == .OK, let url = panel.url else { return }
-    do {
-      try dataBytes.write(to: url, options: .atomic)
-      data.statusMessage = "Exported \(url.lastPathComponent)"
-    } catch {
-      MacAppAnalytics.reportError(
-        operation: "data_export_write",
-        component: "data",
-        error: error
-      )
-      data.errorMessage = error.localizedDescription
-    }
-  }
-
   private func chooseImport() {
     Task { @MainActor in
       let panel = NSOpenPanel()
-      panel.allowedContentTypes = [.json]
+      panel.allowedContentTypes = [.byokBackupArchive]
       panel.allowsMultipleSelection = false
       panel.canChooseFiles = true
       panel.canChooseDirectories = false
       let response = await presentPanel(panel)
       guard response == .OK, let url = panel.url else { return }
-      pendingImportURL = url
+      pendingRestoreArchive = PendingRestoreArchive(url: url)
     }
   }
 
@@ -419,13 +386,5 @@ struct MacDataManagementView: View {
       return await panel.beginSheetModal(for: window)
     }
     return await panel.begin()
-  }
-
-  private func runPendingImport(strategy: ProviderImportStrategy) {
-    guard let url = pendingImportURL else { return }
-    pendingImportURL = nil
-    Task { @MainActor in
-      await data.importBackup(from: url, strategy: strategy)
-    }
   }
 }

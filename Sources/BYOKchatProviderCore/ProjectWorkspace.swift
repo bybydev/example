@@ -852,6 +852,76 @@ public actor ProjectWorkspaceStore {
     return exported
   }
 
+  /// Metadata-only snapshot for streaming `.byokchat` archive exports.
+  /// Keeps `file.data` empty and returns deduplicated blob records for files
+  /// present in `blobs`.
+  func exportMetadataSnapshot(
+    includeFiles: Bool = true
+  ) async -> (workspace: ProjectWorkspaceState, blobs: [BYOKBackupBlobRecord]) {
+    var exported = state
+    let storedIDs = includeFiles ? ((try? await blobs.storedIDs()) ?? []) : []
+    var blobRecordsByID: [String: BYOKBackupBlobRecord] = [:]
+
+    for projectIndex in exported.projects.indices {
+      guard let files = exported.projects[projectIndex].files, !files.isEmpty else { continue }
+      if !includeFiles {
+        exported.projects[projectIndex].files = nil
+        continue
+      }
+      var kept: [ProjectFile] = []
+      kept.reserveCapacity(files.count)
+      for var file in files {
+        let byteCount: Int
+        if !file.data.isEmpty {
+          byteCount = file.data.count
+        } else if storedIDs.contains(file.id) {
+          if let existingCount = file.declaredByteCount, existingCount > 0 {
+            byteCount = existingCount
+          } else if let metadata = try? await blobs.metadata(for: file.id), metadata.byteCount > 0 {
+            byteCount = metadata.byteCount
+          } else if let loaded = try? await blobs.loadData(file.id), !loaded.isEmpty {
+            byteCount = loaded.count
+          } else {
+            continue
+          }
+        } else {
+          continue
+        }
+        file.data = Data()
+        file.declaredByteCount = byteCount
+        kept.append(file)
+        if blobRecordsByID[file.id] == nil {
+          blobRecordsByID[file.id] = BYOKBackupBlobRecord(
+            id: file.id,
+            filename: file.filename,
+            mimeType: file.mimeType,
+            byteCount: byteCount,
+            createdAt: file.createdAt
+          )
+        }
+      }
+      exported.projects[projectIndex].files = kept.isEmpty ? nil : kept
+    }
+
+    return (exported, blobRecordsByID.values.sorted { $0.id < $1.id })
+  }
+
+  func backupExportMetrics() async -> (projectCount: Int, blobIDs: [String: Int]) {
+    let storedIDs = (try? await blobs.storedIDs()) ?? []
+    var bytesByID: [String: Int] = [:]
+    for project in state.projects {
+      for file in project.projectFiles where storedIDs.contains(file.id) {
+        if bytesByID[file.id] != nil { continue }
+        if file.byteCount > 0 {
+          bytesByID[file.id] = file.byteCount
+        } else if let meta = try? await blobs.metadata(for: file.id), meta.byteCount > 0 {
+          bytesByID[file.id] = meta.byteCount
+        }
+      }
+    }
+    return (state.projects.count, bytesByID)
+  }
+
   /// Portability-only atomic state replacement. The caller validates and builds the
   /// complete candidate first; every imported reference-file payload is offloaded before
   /// one JSON commit, and live state changes only after that commit succeeds.
