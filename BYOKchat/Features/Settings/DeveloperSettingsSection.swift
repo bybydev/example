@@ -62,10 +62,14 @@ struct BYOKDeveloperToolsView: View {
           systemImage: "rectangle.stack.fill",
           presentation: .fullScreen
         ) { close in
-          BYOKOnboardingView {
+          BYOKOnboardingView(
+            purchases: purchases,
+            alwaysShowSoftPaywall: true
+          ) {
             close()
           }
           .appFoundationTheme(model.themeManager)
+          .environment(purchases.manager)
         },
       ],
       resetOnboarding: FoundationDeveloperAction(

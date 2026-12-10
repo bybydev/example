@@ -2,9 +2,14 @@ import AppFoundation
 import SwiftUI
 
 struct BYOKOnboardingView: View {
+  let purchases: BYOKPurchaseStore
+  var alwaysShowSoftPaywall = false
+  var onSoftPaywallShown: (@MainActor () -> Void)? = nil
   let onCompletion: @MainActor () -> Void
 
   @Environment(\.appFoundationTheme) private var theme
+  @State private var showsSoftPaywall = false
+  @State private var didFinish = false
 
   private enum Page: String, CaseIterable, Identifiable, FoundationOnboardingHeaderProviding {
     case chat
@@ -37,26 +42,63 @@ struct BYOKOnboardingView: View {
   }
 
   var body: some View {
-    FoundationOnboardingView(
-      pages: Page.allCases,
-      configuration: FoundationOnboardingConfiguration(
-        headerTitle: nil,
-        headerSystemImage: nil,
-        showsSkipButton: true,
-        skipTitle: "Skip",
-        continueTitle: "Continue",
-        completionTitle: "Get Started",
-        showsPageIndicator: true,
-        centersPageContent: false,
-        contentHorizontalPadding: 20,
-        contentVerticalPadding: 0,
-        buttonAppearance: .themed
-      )
-    ) { page, context in
-      pageContent(page, context: context)
-    } onCompletion: {
-      onCompletion()
+    ZStack {
+      AppThemeBackground(theme: theme)
+
+      if showsSoftPaywall {
+        ProPaywallView(
+          purchases: purchases.manager,
+          configuration: BYOKPurchaseStore.paywallConfiguration,
+          initialSelectedProductID: BYOKPurchaseStore.yearlyProductID,
+          onPurchased: { _ in finishOnboarding() },
+          onRestored: { finishOnboarding() },
+          onClose: { finishOnboarding() }
+        )
+        .environment(purchases.manager)
+        .transition(.move(edge: .trailing).combined(with: .opacity))
+      } else {
+        FoundationOnboardingView(
+          pages: Page.allCases,
+          configuration: FoundationOnboardingConfiguration(
+            headerTitle: nil,
+            headerSystemImage: nil,
+            showsSkipButton: true,
+            skipTitle: "Skip",
+            continueTitle: "Continue",
+            completionTitle: "Get Started",
+            showsPageIndicator: true,
+            centersPageContent: false,
+            contentHorizontalPadding: 20,
+            contentVerticalPadding: 0,
+            buttonAppearance: .themed
+          )
+        ) { page, context in
+          pageContent(page, context: context)
+        } onCompletion: {
+          advanceFromOnboarding()
+        }
+        .transition(.move(edge: .leading).combined(with: .opacity))
+      }
     }
+    .preferredColorScheme(theme.appearance.preferredColorScheme.colorScheme)
+  }
+
+  private func advanceFromOnboarding() {
+    if !alwaysShowSoftPaywall && purchases.hasPro {
+      finishOnboarding()
+      return
+    }
+    guard !showsSoftPaywall else { return }
+    onSoftPaywallShown?()
+    withAnimation(.snappy) {
+      showsSoftPaywall = true
+    }
+  }
+
+  private func finishOnboarding() {
+    guard !didFinish else { return }
+    didFinish = true
+    onCompletion()
   }
 
   private func pageContent(

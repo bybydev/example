@@ -302,12 +302,18 @@ struct AppRootView: View {
         }
       )
     ) {
-      BYOKOnboardingView {
+      BYOKOnboardingView(
+        purchases: purchases,
+        onSoftPaywallShown: {
+          model.reviewPrompt.recordPaywallShown()
+        }
+      ) {
         guard !hasCompletedOnboarding else { return }
         hasCompletedOnboarding = true
         BYOKAppAnalytics.track(.onboardingCompleted)
       }
       .appFoundationTheme(model.themeManager)
+      .environment(purchases.manager)
       .interactiveDismissDisabled()
     }
     .overlay(alignment: .top) {
