@@ -209,17 +209,15 @@ struct MCPServerListView: View {
     } label: {
       serverRow(server)
     }
-    .swipeActions(edge: .leading) {
+    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+      Button("Delete", systemImage: "trash", role: .destructive) {
+        pendingDelete = server
+      }
       if server.isEnabled {
         Button("Refresh", systemImage: "arrow.clockwise") {
           Task { await model.refresh(server.id) }
         }
         .tint(theme.accentColor)
-      }
-    }
-    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-      Button("Delete", systemImage: "trash", role: .destructive) {
-        pendingDelete = server
       }
     }
     .contextMenu {

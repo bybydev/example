@@ -43,6 +43,32 @@ struct CopyButton: View {
   @State private var feedbackRevision = 0
 
   var body: some View {
+    Group {
+      if size == .toolbar {
+        copyButton
+      } else {
+        // Inline copy buttons often sit inside SwiftUI `List` rows (chat transcript),
+        // where the default button style loses independent tap hit-testing.
+        copyButton
+          .buttonStyle(.plain)
+      }
+    }
+    .task(id: feedbackRevision) {
+      guard isCopied else { return }
+      try? await Task.sleep(for: .seconds(1.5))
+      guard !Task.isCancelled else { return }
+      withAnimation(.snappy(duration: 0.2)) {
+        isCopied = false
+      }
+    }
+    .onChange(of: text) { _, _ in
+      // Don't show confirmation of a previous version of the content.
+      isCopied = false
+      feedbackRevision += 1
+    }
+  }
+
+  private var copyButton: some View {
     Button {
       UIPasteboard.general.string = text
       UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -68,18 +94,5 @@ struct CopyButton: View {
     .disabled(text.isEmpty)
     .opacity(text.isEmpty ? 0.35 : 1)
     .accessibilityLabel(isCopied ? "Copied" : accessibilityTitle)
-    .task(id: feedbackRevision) {
-      guard isCopied else { return }
-      try? await Task.sleep(for: .seconds(1.5))
-      guard !Task.isCancelled else { return }
-      withAnimation(.snappy(duration: 0.2)) {
-        isCopied = false
-      }
-    }
-    .onChange(of: text) { _, _ in
-      // Don't show confirmation of a previous version of the content.
-      isCopied = false
-      feedbackRevision += 1
-    }
   }
 }

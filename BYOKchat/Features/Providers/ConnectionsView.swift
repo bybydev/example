@@ -289,7 +289,10 @@ struct ProvidersView: View {
       )
     }
     .accessibilityHint("Edit connection.")
-    .swipeActions(edge: .leading, allowsFullSwipe: true) {
+    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+      Button("Delete", systemImage: "trash", role: .destructive) {
+        pendingDelete = account
+      }
       if canMakeDefault {
         Button("Default", systemImage: "star.fill") {
           Task { @MainActor in
@@ -297,11 +300,6 @@ struct ProvidersView: View {
           }
         }
         .tint(theme.accentColor)
-      }
-    }
-    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-      Button("Delete", systemImage: "trash", role: .destructive) {
-        pendingDelete = account
       }
     }
     .contextMenu {

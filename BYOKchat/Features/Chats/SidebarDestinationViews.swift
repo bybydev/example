@@ -52,16 +52,14 @@ struct SidebarProjectsView: View {
                 .padding(.vertical, 2)
                 .contentShape(Rectangle())
               }
-              .swipeActions(edge: .leading) {
-                Button("New Chat", systemImage: "square.and.pencil") {
-                  newChat(project.id)
-                }
-                .tint(theme.accentColor)
-              }
               .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                 Button("Delete", systemImage: "trash", role: .destructive) {
                   pendingDelete = project
                 }
+                Button("New Chat", systemImage: "square.and.pencil") {
+                  newChat(project.id)
+                }
+                .tint(theme.accentColor)
               }
               .contextMenu {
                 Button("New Chat", systemImage: "square.and.pencil") {
