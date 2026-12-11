@@ -1,0 +1,1200 @@
+{
+  "audio": "005.openai-proved-how.mp3",
+  "paragraph": 5,
+  "text": "OpenAI proved how far this outer harness scales in February twenty twenty six, when a small team grew from three to seven engineers and shipped roughly one million lines of Codex generated code across fifteen hundred merged pull requests in about a tenth of the usual time. Their sharpest lesson surprised many developers. A giant instruction file breaks down fast. Massive Markdown manuals crowd out useful context, go stale quietly, and cannot be verified mechanically. Instead, OpenAI kept their top level agent file around one hundred lines as a concise map pointing to indexed architecture docs, versioned plans, and a background doc gardening agent that flags drift.",
+  "transcript": "OpenAI proved how far this outer harness scales in February 2026, when a small team grew from three to seven engineers and shipped roughly one million lines of codex-generated code across 1,500 merged pull requests in about a tenth of the usual time. Their sharpest lesson surprised many developers. A giant instruction file breaks down fast. Massive markdown manuals crowd out useful context, go stale quietly, and cannot be verified mechanically. Instead, OpenAI kept their top-level agent file around 100 lines as a concise map pointing to index architecture docs, version plans, and a background doc. Gardening agent that flags drift.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 36.84,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 93,
+      "word": "indexed",
+      "match": "approx",
+      "heard": "index",
+      "start": 31.3
+    },
+    {
+      "index": 96,
+      "word": "versioned",
+      "match": "approx",
+      "heard": "version",
+      "start": 32.62
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "OpenAI",
+      "start": 0.0,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "proved",
+      "start": 0.76,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 1.04,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "far",
+      "start": 1.32,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 1.54,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "outer",
+      "start": 1.72,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 1.92,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "scales",
+      "start": 2.18,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.52,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "February",
+      "start": 2.82,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 3.08,
+      "end": 3.376,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 3.376,
+      "end": 3.672,
+      "match": "exact"
+    },
+    {
+      "word": "six,",
+      "start": 3.672,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 4.18,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.68,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 4.78,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 4.96,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "grew",
+      "start": 5.22,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 5.46,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 5.7,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.94,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "seven",
+      "start": 6.04,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 6.24,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.64,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "shipped",
+      "start": 7.14,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 7.36,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 7.58,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "million",
+      "start": 7.9,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 8.16,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.56,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "Codex",
+      "start": 8.78,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "generated",
+      "start": 9.18,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 9.48,
+      "end": 9.76,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 9.76,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "fifteen",
+      "start": 10.08,
+      "end": 10.222,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 10.222,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "merged",
+      "start": 10.72,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 11.28,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 11.54,
+      "end": 11.92,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 11.92,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 12.32,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.48,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "tenth",
+      "start": 12.6,
+      "end": 12.8,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 12.8,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.98,
+      "end": 13.04,
+      "match": "exact"
+    },
+    {
+      "word": "usual",
+      "start": 13.04,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "time.",
+      "start": 13.26,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "Their",
+      "start": 14.42,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "sharpest",
+      "start": 14.98,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "lesson",
+      "start": 15.38,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "surprised",
+      "start": 15.58,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "many",
+      "start": 15.9,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "developers.",
+      "start": 16.3,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 17.08,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 17.58,
+      "end": 17.86,
+      "match": "exact"
+    },
+    {
+      "word": "instruction",
+      "start": 17.86,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 18.12,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "breaks",
+      "start": 18.5,
+      "end": 18.76,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 18.76,
+      "end": 19.0,
+      "match": "exact"
+    },
+    {
+      "word": "fast.",
+      "start": 19.0,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "Massive",
+      "start": 19.96,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "Markdown",
+      "start": 20.52,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "manuals",
+      "start": 20.82,
+      "end": 21.42,
+      "match": "exact"
+    },
+    {
+      "word": "crowd",
+      "start": 21.42,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 21.56,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "useful",
+      "start": 21.76,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "context,",
+      "start": 21.98,
+      "end": 22.44,
+      "match": "exact"
+    },
+    {
+      "word": "go",
+      "start": 22.74,
+      "end": 22.88,
+      "match": "exact"
+    },
+    {
+      "word": "stale",
+      "start": 22.88,
+      "end": 23.18,
+      "match": "exact"
+    },
+    {
+      "word": "quietly,",
+      "start": 23.18,
+      "end": 23.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 24.06,
+      "end": 24.2,
+      "match": "exact"
+    },
+    {
+      "word": "be",
+      "start": 24.2,
+      "end": 24.38,
+      "match": "exact"
+    },
+    {
+      "word": "verified",
+      "start": 24.38,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "mechanically.",
+      "start": 24.62,
+      "end": 25.28,
+      "match": "exact"
+    },
+    {
+      "word": "Instead,",
+      "start": 25.28,
+      "end": 26.12,
+      "match": "exact"
+    },
+    {
+      "word": "OpenAI",
+      "start": 26.5,
+      "end": 26.98,
+      "match": "exact"
+    },
+    {
+      "word": "kept",
+      "start": 26.98,
+      "end": 27.26,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 27.26,
+      "end": 27.46,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 27.46,
+      "end": 27.7,
+      "match": "exact"
+    },
+    {
+      "word": "level",
+      "start": 27.7,
+      "end": 27.94,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 27.94,
+      "end": 28.18,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 28.18,
+      "end": 28.48,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 28.48,
+      "end": 28.78,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 28.78,
+      "end": 28.825,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 28.825,
+      "end": 29.14,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 29.14,
+      "end": 29.58,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 29.58,
+      "end": 29.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 29.98,
+      "end": 30.06,
+      "match": "exact"
+    },
+    {
+      "word": "concise",
+      "start": 30.06,
+      "end": 30.32,
+      "match": "exact"
+    },
+    {
+      "word": "map",
+      "start": 30.32,
+      "end": 30.7,
+      "match": "exact"
+    },
+    {
+      "word": "pointing",
+      "start": 30.7,
+      "end": 31.08,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 31.08,
+      "end": 31.3,
+      "match": "exact"
+    },
+    {
+      "word": "indexed",
+      "start": 31.3,
+      "end": 31.58,
+      "match": "approx",
+      "heard": "index"
+    },
+    {
+      "word": "architecture",
+      "start": 31.58,
+      "end": 31.94,
+      "match": "exact"
+    },
+    {
+      "word": "docs,",
+      "start": 31.94,
+      "end": 32.38,
+      "match": "exact"
+    },
+    {
+      "word": "versioned",
+      "start": 32.62,
+      "end": 32.94,
+      "match": "approx",
+      "heard": "version"
+    },
+    {
+      "word": "plans,",
+      "start": 32.94,
+      "end": 33.22,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 33.52,
+      "end": 33.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 33.62,
+      "end": 33.7,
+      "match": "exact"
+    },
+    {
+      "word": "background",
+      "start": 33.7,
+      "end": 34.0,
+      "match": "exact"
+    },
+    {
+      "word": "doc",
+      "start": 34.0,
+      "end": 34.32,
+      "match": "exact"
+    },
+    {
+      "word": "gardening",
+      "start": 34.8,
+      "end": 35.38,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 35.38,
+      "end": 35.64,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 35.64,
+      "end": 35.84,
+      "match": "exact"
+    },
+    {
+      "word": "flags",
+      "start": 35.84,
+      "end": 36.06,
+      "match": "exact"
+    },
+    {
+      "word": "drift.",
+      "start": 36.06,
+      "end": 36.4,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "OpenAI",
+      "start": 0.0,
+      "end": 0.76
+    },
+    {
+      "word": "proved",
+      "start": 0.76,
+      "end": 1.04
+    },
+    {
+      "word": "how",
+      "start": 1.04,
+      "end": 1.32
+    },
+    {
+      "word": "far",
+      "start": 1.32,
+      "end": 1.54
+    },
+    {
+      "word": "this",
+      "start": 1.54,
+      "end": 1.72
+    },
+    {
+      "word": "outer",
+      "start": 1.72,
+      "end": 1.92
+    },
+    {
+      "word": "harness",
+      "start": 1.92,
+      "end": 2.18
+    },
+    {
+      "word": "scales",
+      "start": 2.18,
+      "end": 2.52
+    },
+    {
+      "word": "in",
+      "start": 2.52,
+      "end": 2.82
+    },
+    {
+      "word": "February",
+      "start": 2.82,
+      "end": 3.08
+    },
+    {
+      "word": "2026,",
+      "start": 3.08,
+      "end": 3.82
+    },
+    {
+      "word": "when",
+      "start": 4.18,
+      "end": 4.68
+    },
+    {
+      "word": "a",
+      "start": 4.68,
+      "end": 4.78
+    },
+    {
+      "word": "small",
+      "start": 4.78,
+      "end": 4.96
+    },
+    {
+      "word": "team",
+      "start": 4.96,
+      "end": 5.22
+    },
+    {
+      "word": "grew",
+      "start": 5.22,
+      "end": 5.46
+    },
+    {
+      "word": "from",
+      "start": 5.46,
+      "end": 5.7
+    },
+    {
+      "word": "three",
+      "start": 5.7,
+      "end": 5.94
+    },
+    {
+      "word": "to",
+      "start": 5.94,
+      "end": 6.04
+    },
+    {
+      "word": "seven",
+      "start": 6.04,
+      "end": 6.24
+    },
+    {
+      "word": "engineers",
+      "start": 6.24,
+      "end": 6.64
+    },
+    {
+      "word": "and",
+      "start": 6.64,
+      "end": 7.14
+    },
+    {
+      "word": "shipped",
+      "start": 7.14,
+      "end": 7.36
+    },
+    {
+      "word": "roughly",
+      "start": 7.36,
+      "end": 7.58
+    },
+    {
+      "word": "one",
+      "start": 7.58,
+      "end": 7.9
+    },
+    {
+      "word": "million",
+      "start": 7.9,
+      "end": 8.16
+    },
+    {
+      "word": "lines",
+      "start": 8.16,
+      "end": 8.56
+    },
+    {
+      "word": "of",
+      "start": 8.56,
+      "end": 8.78
+    },
+    {
+      "word": "codex",
+      "start": 8.78,
+      "end": 9.18
+    },
+    {
+      "word": "-generated",
+      "start": 9.18,
+      "end": 9.48
+    },
+    {
+      "word": "code",
+      "start": 9.48,
+      "end": 9.76
+    },
+    {
+      "word": "across",
+      "start": 9.76,
+      "end": 10.08
+    },
+    {
+      "word": "1",
+      "start": 10.08,
+      "end": 10.28
+    },
+    {
+      "word": ",500",
+      "start": 10.28,
+      "end": 10.72
+    },
+    {
+      "word": "merged",
+      "start": 10.72,
+      "end": 11.28
+    },
+    {
+      "word": "pull",
+      "start": 11.28,
+      "end": 11.54
+    },
+    {
+      "word": "requests",
+      "start": 11.54,
+      "end": 11.92
+    },
+    {
+      "word": "in",
+      "start": 11.92,
+      "end": 12.32
+    },
+    {
+      "word": "about",
+      "start": 12.32,
+      "end": 12.48
+    },
+    {
+      "word": "a",
+      "start": 12.48,
+      "end": 12.6
+    },
+    {
+      "word": "tenth",
+      "start": 12.6,
+      "end": 12.8
+    },
+    {
+      "word": "of",
+      "start": 12.8,
+      "end": 12.98
+    },
+    {
+      "word": "the",
+      "start": 12.98,
+      "end": 13.04
+    },
+    {
+      "word": "usual",
+      "start": 13.04,
+      "end": 13.26
+    },
+    {
+      "word": "time.",
+      "start": 13.26,
+      "end": 13.64
+    },
+    {
+      "word": "Their",
+      "start": 14.42,
+      "end": 14.98
+    },
+    {
+      "word": "sharpest",
+      "start": 14.98,
+      "end": 15.38
+    },
+    {
+      "word": "lesson",
+      "start": 15.38,
+      "end": 15.58
+    },
+    {
+      "word": "surprised",
+      "start": 15.58,
+      "end": 15.9
+    },
+    {
+      "word": "many",
+      "start": 15.9,
+      "end": 16.3
+    },
+    {
+      "word": "developers.",
+      "start": 16.3,
+      "end": 16.74
+    },
+    {
+      "word": "A",
+      "start": 17.08,
+      "end": 17.58
+    },
+    {
+      "word": "giant",
+      "start": 17.58,
+      "end": 17.86
+    },
+    {
+      "word": "instruction",
+      "start": 17.86,
+      "end": 18.12
+    },
+    {
+      "word": "file",
+      "start": 18.12,
+      "end": 18.5
+    },
+    {
+      "word": "breaks",
+      "start": 18.5,
+      "end": 18.76
+    },
+    {
+      "word": "down",
+      "start": 18.76,
+      "end": 19.0
+    },
+    {
+      "word": "fast.",
+      "start": 19.0,
+      "end": 19.34
+    },
+    {
+      "word": "Massive",
+      "start": 19.96,
+      "end": 20.52
+    },
+    {
+      "word": "markdown",
+      "start": 20.52,
+      "end": 20.82
+    },
+    {
+      "word": "manuals",
+      "start": 20.82,
+      "end": 21.42
+    },
+    {
+      "word": "crowd",
+      "start": 21.42,
+      "end": 21.56
+    },
+    {
+      "word": "out",
+      "start": 21.56,
+      "end": 21.76
+    },
+    {
+      "word": "useful",
+      "start": 21.76,
+      "end": 21.98
+    },
+    {
+      "word": "context,",
+      "start": 21.98,
+      "end": 22.44
+    },
+    {
+      "word": "go",
+      "start": 22.74,
+      "end": 22.88
+    },
+    {
+      "word": "stale",
+      "start": 22.88,
+      "end": 23.18
+    },
+    {
+      "word": "quietly,",
+      "start": 23.18,
+      "end": 23.5
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 24.06
+    },
+    {
+      "word": "cannot",
+      "start": 24.06,
+      "end": 24.2
+    },
+    {
+      "word": "be",
+      "start": 24.2,
+      "end": 24.38
+    },
+    {
+      "word": "verified",
+      "start": 24.38,
+      "end": 24.62
+    },
+    {
+      "word": "mechanically.",
+      "start": 24.62,
+      "end": 25.28
+    },
+    {
+      "word": "Instead,",
+      "start": 25.28,
+      "end": 26.12
+    },
+    {
+      "word": "OpenAI",
+      "start": 26.5,
+      "end": 26.98
+    },
+    {
+      "word": "kept",
+      "start": 26.98,
+      "end": 27.26
+    },
+    {
+      "word": "their",
+      "start": 27.26,
+      "end": 27.46
+    },
+    {
+      "word": "top",
+      "start": 27.46,
+      "end": 27.7
+    },
+    {
+      "word": "-level",
+      "start": 27.7,
+      "end": 27.94
+    },
+    {
+      "word": "agent",
+      "start": 27.94,
+      "end": 28.18
+    },
+    {
+      "word": "file",
+      "start": 28.18,
+      "end": 28.48
+    },
+    {
+      "word": "around",
+      "start": 28.48,
+      "end": 28.78
+    },
+    {
+      "word": "100",
+      "start": 28.78,
+      "end": 29.14
+    },
+    {
+      "word": "lines",
+      "start": 29.14,
+      "end": 29.58
+    },
+    {
+      "word": "as",
+      "start": 29.58,
+      "end": 29.98
+    },
+    {
+      "word": "a",
+      "start": 29.98,
+      "end": 30.06
+    },
+    {
+      "word": "concise",
+      "start": 30.06,
+      "end": 30.32
+    },
+    {
+      "word": "map",
+      "start": 30.32,
+      "end": 30.7
+    },
+    {
+      "word": "pointing",
+      "start": 30.7,
+      "end": 31.08
+    },
+    {
+      "word": "to",
+      "start": 31.08,
+      "end": 31.3
+    },
+    {
+      "word": "index",
+      "start": 31.3,
+      "end": 31.58
+    },
+    {
+      "word": "architecture",
+      "start": 31.58,
+      "end": 31.94
+    },
+    {
+      "word": "docs,",
+      "start": 31.94,
+      "end": 32.38
+    },
+    {
+      "word": "version",
+      "start": 32.62,
+      "end": 32.94
+    },
+    {
+      "word": "plans,",
+      "start": 32.94,
+      "end": 33.22
+    },
+    {
+      "word": "and",
+      "start": 33.52,
+      "end": 33.62
+    },
+    {
+      "word": "a",
+      "start": 33.62,
+      "end": 33.7
+    },
+    {
+      "word": "background",
+      "start": 33.7,
+      "end": 34.0
+    },
+    {
+      "word": "doc.",
+      "start": 34.0,
+      "end": 34.32
+    },
+    {
+      "word": "Gardening",
+      "start": 34.8,
+      "end": 35.38
+    },
+    {
+      "word": "agent",
+      "start": 35.38,
+      "end": 35.64
+    },
+    {
+      "word": "that",
+      "start": 35.64,
+      "end": 35.84
+    },
+    {
+      "word": "flags",
+      "start": 35.84,
+      "end": 36.06
+    },
+    {
+      "word": "drift.",
+      "start": 36.06,
+      "end": 36.4
+    }
+  ]
+}

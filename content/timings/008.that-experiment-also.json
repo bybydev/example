@@ -1,0 +1,1049 @@
+{
+  "audio": "008.that-experiment-also.mp3",
+  "paragraph": 8,
+  "text": "That experiment also uncovered a surprising rule called the constraint paradox. Engineers added a loop detector that watches for repeated edits to the same file and interrupts the agent to reconsider its plan before wasting tokens. Then they tested reasoning compute budgets. Surprisingly, setting the model to maximum reasoning effort actually scored worse at 53.9 percent because long thinking chains triggered task timeouts. Pairing disciplined reasoning budgets with tight verification constraints lifted the exact same model to 66.5 percent. Giving an autonomous agent unlimited freedom hurts reliability, whereas well placed guardrails sharpen focus.",
+  "transcript": "That experiment also uncovered a surprising rule called the constraint paradox. Engineers added a loop detector that watches for repeated edits to the same file and interrupts the agent to reconsider its plan before wasting tokens. Then, they tested reasoning compute budgets. Surprisingly, setting the model to maximum reasoning effort actually scored worse at 53.9% because long thinking chains triggered task timeouts. Pairing disciplined reasoning budgets with tight verification constraints lifted the exact same model to 66.5%, Giving an autonomous agent unlimited freedom hurts reliability, whereas well-placed guardrails sharpen focus.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 32.92,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "experiment",
+      "start": 0.28,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 0.66,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "uncovered",
+      "start": 0.96,
+      "end": 1.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.3,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "surprising",
+      "start": 1.48,
+      "end": 1.74,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 1.74,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 2.1,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.42,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "constraint",
+      "start": 2.52,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "paradox.",
+      "start": 2.84,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "Engineers",
+      "start": 4.0,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "added",
+      "start": 4.6,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.92,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 5.1,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "detector",
+      "start": 5.22,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 5.52,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "watches",
+      "start": 5.82,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 6.1,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 6.28,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "edits",
+      "start": 6.58,
+      "end": 6.94,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 6.94,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.14,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 7.18,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 7.4,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.78,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "interrupts",
+      "start": 8.06,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.54,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.56,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.84,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "reconsider",
+      "start": 9.0,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 9.26,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "plan",
+      "start": 9.62,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 9.82,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "wasting",
+      "start": 10.1,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "tokens.",
+      "start": 10.38,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "Then",
+      "start": 11.14,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 11.68,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "tested",
+      "start": 11.78,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 12.08,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "compute",
+      "start": 12.52,
+      "end": 12.74,
+      "match": "exact"
+    },
+    {
+      "word": "budgets.",
+      "start": 12.74,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "Surprisingly,",
+      "start": 13.52,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "setting",
+      "start": 14.34,
+      "end": 14.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.58,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 14.72,
+      "end": 14.94,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.94,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "maximum",
+      "start": 15.04,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 15.34,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "effort",
+      "start": 15.7,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 15.96,
+      "end": 16.32,
+      "match": "exact"
+    },
+    {
+      "word": "scored",
+      "start": 16.32,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "worse",
+      "start": 16.62,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 16.9,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "53.9",
+      "start": 17.08,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 17.84,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 18.04,
+      "end": 18.64,
+      "match": "exact"
+    },
+    {
+      "word": "long",
+      "start": 18.64,
+      "end": 18.94,
+      "match": "exact"
+    },
+    {
+      "word": "thinking",
+      "start": 18.94,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "chains",
+      "start": 19.2,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "triggered",
+      "start": 19.54,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 19.86,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "timeouts.",
+      "start": 20.14,
+      "end": 20.68,
+      "match": "exact"
+    },
+    {
+      "word": "Pairing",
+      "start": 21.12,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "disciplined",
+      "start": 21.72,
+      "end": 22.0,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 22.0,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "budgets",
+      "start": 22.34,
+      "end": 22.7,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 22.7,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "tight",
+      "start": 22.96,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 23.1,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "constraints",
+      "start": 23.4,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "lifted",
+      "start": 24.06,
+      "end": 24.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.42,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 24.62,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 24.86,
+      "end": 25.12,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 25.12,
+      "end": 25.46,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 25.46,
+      "end": 25.62,
+      "match": "exact"
+    },
+    {
+      "word": "66.5",
+      "start": 25.62,
+      "end": 26.26,
+      "match": "exact"
+    },
+    {
+      "word": "percent.",
+      "start": 26.26,
+      "end": 26.9,
+      "match": "exact"
+    },
+    {
+      "word": "Giving",
+      "start": 26.9,
+      "end": 27.58,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 27.58,
+      "end": 27.78,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 27.78,
+      "end": 28.12,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 28.12,
+      "end": 28.46,
+      "match": "exact"
+    },
+    {
+      "word": "unlimited",
+      "start": 28.46,
+      "end": 28.78,
+      "match": "exact"
+    },
+    {
+      "word": "freedom",
+      "start": 28.78,
+      "end": 29.2,
+      "match": "exact"
+    },
+    {
+      "word": "hurts",
+      "start": 29.2,
+      "end": 29.5,
+      "match": "exact"
+    },
+    {
+      "word": "reliability,",
+      "start": 29.5,
+      "end": 29.96,
+      "match": "exact"
+    },
+    {
+      "word": "whereas",
+      "start": 30.32,
+      "end": 30.76,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 30.76,
+      "end": 31.02,
+      "match": "exact"
+    },
+    {
+      "word": "placed",
+      "start": 31.02,
+      "end": 31.36,
+      "match": "exact"
+    },
+    {
+      "word": "guardrails",
+      "start": 31.36,
+      "end": 31.82,
+      "match": "exact"
+    },
+    {
+      "word": "sharpen",
+      "start": 31.82,
+      "end": 32.06,
+      "match": "exact"
+    },
+    {
+      "word": "focus.",
+      "start": 32.06,
+      "end": 32.28,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "experiment",
+      "start": 0.28,
+      "end": 0.66
+    },
+    {
+      "word": "also",
+      "start": 0.66,
+      "end": 0.96
+    },
+    {
+      "word": "uncovered",
+      "start": 0.96,
+      "end": 1.3
+    },
+    {
+      "word": "a",
+      "start": 1.3,
+      "end": 1.48
+    },
+    {
+      "word": "surprising",
+      "start": 1.48,
+      "end": 1.74
+    },
+    {
+      "word": "rule",
+      "start": 1.74,
+      "end": 2.1
+    },
+    {
+      "word": "called",
+      "start": 2.1,
+      "end": 2.42
+    },
+    {
+      "word": "the",
+      "start": 2.42,
+      "end": 2.52
+    },
+    {
+      "word": "constraint",
+      "start": 2.52,
+      "end": 2.84
+    },
+    {
+      "word": "paradox.",
+      "start": 2.84,
+      "end": 3.28
+    },
+    {
+      "word": "Engineers",
+      "start": 4.0,
+      "end": 4.6
+    },
+    {
+      "word": "added",
+      "start": 4.6,
+      "end": 4.92
+    },
+    {
+      "word": "a",
+      "start": 4.92,
+      "end": 5.1
+    },
+    {
+      "word": "loop",
+      "start": 5.1,
+      "end": 5.22
+    },
+    {
+      "word": "detector",
+      "start": 5.22,
+      "end": 5.52
+    },
+    {
+      "word": "that",
+      "start": 5.52,
+      "end": 5.82
+    },
+    {
+      "word": "watches",
+      "start": 5.82,
+      "end": 6.1
+    },
+    {
+      "word": "for",
+      "start": 6.1,
+      "end": 6.28
+    },
+    {
+      "word": "repeated",
+      "start": 6.28,
+      "end": 6.58
+    },
+    {
+      "word": "edits",
+      "start": 6.58,
+      "end": 6.94
+    },
+    {
+      "word": "to",
+      "start": 6.94,
+      "end": 7.14
+    },
+    {
+      "word": "the",
+      "start": 7.14,
+      "end": 7.18
+    },
+    {
+      "word": "same",
+      "start": 7.18,
+      "end": 7.4
+    },
+    {
+      "word": "file",
+      "start": 7.4,
+      "end": 7.78
+    },
+    {
+      "word": "and",
+      "start": 7.78,
+      "end": 8.06
+    },
+    {
+      "word": "interrupts",
+      "start": 8.06,
+      "end": 8.54
+    },
+    {
+      "word": "the",
+      "start": 8.54,
+      "end": 8.56
+    },
+    {
+      "word": "agent",
+      "start": 8.56,
+      "end": 8.84
+    },
+    {
+      "word": "to",
+      "start": 8.84,
+      "end": 9.0
+    },
+    {
+      "word": "reconsider",
+      "start": 9.0,
+      "end": 9.26
+    },
+    {
+      "word": "its",
+      "start": 9.26,
+      "end": 9.62
+    },
+    {
+      "word": "plan",
+      "start": 9.62,
+      "end": 9.82
+    },
+    {
+      "word": "before",
+      "start": 9.82,
+      "end": 10.1
+    },
+    {
+      "word": "wasting",
+      "start": 10.1,
+      "end": 10.38
+    },
+    {
+      "word": "tokens.",
+      "start": 10.38,
+      "end": 10.76
+    },
+    {
+      "word": "Then,",
+      "start": 11.14,
+      "end": 11.6
+    },
+    {
+      "word": "they",
+      "start": 11.68,
+      "end": 11.78
+    },
+    {
+      "word": "tested",
+      "start": 11.78,
+      "end": 12.08
+    },
+    {
+      "word": "reasoning",
+      "start": 12.08,
+      "end": 12.52
+    },
+    {
+      "word": "compute",
+      "start": 12.52,
+      "end": 12.74
+    },
+    {
+      "word": "budgets.",
+      "start": 12.74,
+      "end": 13.18
+    },
+    {
+      "word": "Surprisingly,",
+      "start": 13.52,
+      "end": 13.98
+    },
+    {
+      "word": "setting",
+      "start": 14.34,
+      "end": 14.58
+    },
+    {
+      "word": "the",
+      "start": 14.58,
+      "end": 14.72
+    },
+    {
+      "word": "model",
+      "start": 14.72,
+      "end": 14.94
+    },
+    {
+      "word": "to",
+      "start": 14.94,
+      "end": 15.04
+    },
+    {
+      "word": "maximum",
+      "start": 15.04,
+      "end": 15.34
+    },
+    {
+      "word": "reasoning",
+      "start": 15.34,
+      "end": 15.7
+    },
+    {
+      "word": "effort",
+      "start": 15.7,
+      "end": 15.96
+    },
+    {
+      "word": "actually",
+      "start": 15.96,
+      "end": 16.32
+    },
+    {
+      "word": "scored",
+      "start": 16.32,
+      "end": 16.62
+    },
+    {
+      "word": "worse",
+      "start": 16.62,
+      "end": 16.9
+    },
+    {
+      "word": "at",
+      "start": 16.9,
+      "end": 17.08
+    },
+    {
+      "word": "53",
+      "start": 17.08,
+      "end": 17.32
+    },
+    {
+      "word": ".9",
+      "start": 17.32,
+      "end": 17.84
+    },
+    {
+      "word": "%",
+      "start": 17.84,
+      "end": 18.04
+    },
+    {
+      "word": "because",
+      "start": 18.04,
+      "end": 18.64
+    },
+    {
+      "word": "long",
+      "start": 18.64,
+      "end": 18.94
+    },
+    {
+      "word": "thinking",
+      "start": 18.94,
+      "end": 19.2
+    },
+    {
+      "word": "chains",
+      "start": 19.2,
+      "end": 19.54
+    },
+    {
+      "word": "triggered",
+      "start": 19.54,
+      "end": 19.86
+    },
+    {
+      "word": "task",
+      "start": 19.86,
+      "end": 20.14
+    },
+    {
+      "word": "timeouts.",
+      "start": 20.14,
+      "end": 20.68
+    },
+    {
+      "word": "Pairing",
+      "start": 21.12,
+      "end": 21.72
+    },
+    {
+      "word": "disciplined",
+      "start": 21.72,
+      "end": 22.0
+    },
+    {
+      "word": "reasoning",
+      "start": 22.0,
+      "end": 22.34
+    },
+    {
+      "word": "budgets",
+      "start": 22.34,
+      "end": 22.7
+    },
+    {
+      "word": "with",
+      "start": 22.7,
+      "end": 22.96
+    },
+    {
+      "word": "tight",
+      "start": 22.96,
+      "end": 23.1
+    },
+    {
+      "word": "verification",
+      "start": 23.1,
+      "end": 23.4
+    },
+    {
+      "word": "constraints",
+      "start": 23.4,
+      "end": 24.06
+    },
+    {
+      "word": "lifted",
+      "start": 24.06,
+      "end": 24.42
+    },
+    {
+      "word": "the",
+      "start": 24.42,
+      "end": 24.62
+    },
+    {
+      "word": "exact",
+      "start": 24.62,
+      "end": 24.86
+    },
+    {
+      "word": "same",
+      "start": 24.86,
+      "end": 25.12
+    },
+    {
+      "word": "model",
+      "start": 25.12,
+      "end": 25.46
+    },
+    {
+      "word": "to",
+      "start": 25.46,
+      "end": 25.62
+    },
+    {
+      "word": "66",
+      "start": 25.62,
+      "end": 25.96
+    },
+    {
+      "word": ".5%,",
+      "start": 25.96,
+      "end": 26.9
+    },
+    {
+      "word": "Giving",
+      "start": 26.9,
+      "end": 27.58
+    },
+    {
+      "word": "an",
+      "start": 27.58,
+      "end": 27.78
+    },
+    {
+      "word": "autonomous",
+      "start": 27.78,
+      "end": 28.12
+    },
+    {
+      "word": "agent",
+      "start": 28.12,
+      "end": 28.46
+    },
+    {
+      "word": "unlimited",
+      "start": 28.46,
+      "end": 28.78
+    },
+    {
+      "word": "freedom",
+      "start": 28.78,
+      "end": 29.2
+    },
+    {
+      "word": "hurts",
+      "start": 29.2,
+      "end": 29.5
+    },
+    {
+      "word": "reliability,",
+      "start": 29.5,
+      "end": 29.96
+    },
+    {
+      "word": "whereas",
+      "start": 30.32,
+      "end": 30.76
+    },
+    {
+      "word": "well",
+      "start": 30.76,
+      "end": 31.02
+    },
+    {
+      "word": "-placed",
+      "start": 31.02,
+      "end": 31.36
+    },
+    {
+      "word": "guardrails",
+      "start": 31.36,
+      "end": 31.82
+    },
+    {
+      "word": "sharpen",
+      "start": 31.82,
+      "end": 32.06
+    },
+    {
+      "word": "focus.",
+      "start": 32.06,
+      "end": 32.28
+    }
+  ]
+}

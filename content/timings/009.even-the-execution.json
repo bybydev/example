@@ -1,0 +1,1128 @@
+{
+  "audio": "009.even-the-execution.mp3",
+  "paragraph": 9,
+  "text": "Even the execution container counts as part of your harness. In early twenty twenty six, Anthropic ran a controlled study on Terminal Bench keeping the model, scaffold, and tasks completely identical while changing only container resource limits. Moving from strict bare minimum allocations to generous memory and compute headroom swung benchmark accuracy by six full percentage points as infrastructure crash rates fell from nearly six percent to 0.5 percent. Tight container ceilings silently kill agents mid task with out of memory errors or premature timeouts. Setting stable resource floors and tracking environment failures separately prevents infrastructure noise from masquerading as model weakness.",
+  "transcript": "Even the execution container counts as part of your harness. In early 2026, Anthropic ran a controlled study on TerminalBench, keeping the model, scaffold, and tasks completely identical while changing only container resource limits. Moving from strict bare minimum allocations to generous memory and compute headroom swung benchmark accuracy by 6 full percentage points as infrastructure crash rates fell from nearly 6% to 0.5%. Tight container ceilings silently kill agents mid-task with out-of-memory errors or premature timeouts. Setting stable resource floors and tracking environment failures separately prevents infrastructure noise from masquerading as model weakness.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 35.36,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 0.5,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 0.76,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "counts",
+      "start": 1.2,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 1.54,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "part",
+      "start": 1.72,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.86,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 2.0,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "harness.",
+      "start": 2.1,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 2.66,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "early",
+      "start": 3.16,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 3.34,
+      "end": 3.58,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 3.58,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "six,",
+      "start": 3.82,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 4.32,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "ran",
+      "start": 4.84,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.1,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "controlled",
+      "start": 5.24,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "study",
+      "start": 5.52,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 5.78,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "Terminal",
+      "start": 5.98,
+      "end": 6.374,
+      "match": "exact"
+    },
+    {
+      "word": "Bench",
+      "start": 6.374,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "keeping",
+      "start": 6.74,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.12,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "model,",
+      "start": 7.3,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "scaffold,",
+      "start": 7.64,
+      "end": 8.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.2,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "tasks",
+      "start": 8.38,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "completely",
+      "start": 8.74,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "identical",
+      "start": 9.34,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 9.84,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "changing",
+      "start": 10.24,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 10.52,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 10.78,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "resource",
+      "start": 11.18,
+      "end": 11.44,
+      "match": "exact"
+    },
+    {
+      "word": "limits.",
+      "start": 11.44,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "Moving",
+      "start": 12.26,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 12.68,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 12.92,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "bare",
+      "start": 13.18,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "minimum",
+      "start": 13.44,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "allocations",
+      "start": 13.68,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.38,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "generous",
+      "start": 14.62,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 14.86,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.22,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "compute",
+      "start": 15.52,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "headroom",
+      "start": 15.72,
+      "end": 16.18,
+      "match": "exact"
+    },
+    {
+      "word": "swung",
+      "start": 16.18,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "benchmark",
+      "start": 16.74,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "accuracy",
+      "start": 17.08,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 17.5,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 17.9,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 18.14,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "percentage",
+      "start": 18.42,
+      "end": 18.74,
+      "match": "exact"
+    },
+    {
+      "word": "points",
+      "start": 18.74,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 19.06,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "infrastructure",
+      "start": 19.56,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "crash",
+      "start": 19.9,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "rates",
+      "start": 20.24,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "fell",
+      "start": 20.54,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 20.8,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 21.02,
+      "end": 21.18,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 21.18,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 21.48,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.72,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "0.5",
+      "start": 22.04,
+      "end": 22.352,
+      "match": "exact"
+    },
+    {
+      "word": "percent.",
+      "start": 22.352,
+      "end": 22.82,
+      "match": "exact"
+    },
+    {
+      "word": "Tight",
+      "start": 23.4,
+      "end": 23.7,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 23.7,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "ceilings",
+      "start": 23.96,
+      "end": 24.5,
+      "match": "exact"
+    },
+    {
+      "word": "silently",
+      "start": 24.5,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "kill",
+      "start": 24.86,
+      "end": 25.2,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 25.2,
+      "end": 25.54,
+      "match": "exact"
+    },
+    {
+      "word": "mid",
+      "start": 25.54,
+      "end": 25.84,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 25.84,
+      "end": 26.26,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 26.26,
+      "end": 26.44,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 26.44,
+      "end": 26.6,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 26.6,
+      "end": 26.72,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 26.72,
+      "end": 26.94,
+      "match": "exact"
+    },
+    {
+      "word": "errors",
+      "start": 26.94,
+      "end": 27.28,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 27.28,
+      "end": 27.52,
+      "match": "exact"
+    },
+    {
+      "word": "premature",
+      "start": 27.52,
+      "end": 27.78,
+      "match": "exact"
+    },
+    {
+      "word": "timeouts.",
+      "start": 27.78,
+      "end": 28.4,
+      "match": "exact"
+    },
+    {
+      "word": "Setting",
+      "start": 28.4,
+      "end": 29.04,
+      "match": "exact"
+    },
+    {
+      "word": "stable",
+      "start": 29.04,
+      "end": 29.46,
+      "match": "exact"
+    },
+    {
+      "word": "resource",
+      "start": 29.46,
+      "end": 29.76,
+      "match": "exact"
+    },
+    {
+      "word": "floors",
+      "start": 29.76,
+      "end": 30.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 30.2,
+      "end": 30.5,
+      "match": "exact"
+    },
+    {
+      "word": "tracking",
+      "start": 30.5,
+      "end": 30.74,
+      "match": "exact"
+    },
+    {
+      "word": "environment",
+      "start": 30.74,
+      "end": 31.06,
+      "match": "exact"
+    },
+    {
+      "word": "failures",
+      "start": 31.06,
+      "end": 31.52,
+      "match": "exact"
+    },
+    {
+      "word": "separately",
+      "start": 31.52,
+      "end": 31.94,
+      "match": "exact"
+    },
+    {
+      "word": "prevents",
+      "start": 31.94,
+      "end": 32.5,
+      "match": "exact"
+    },
+    {
+      "word": "infrastructure",
+      "start": 32.5,
+      "end": 33.0,
+      "match": "exact"
+    },
+    {
+      "word": "noise",
+      "start": 33.0,
+      "end": 33.4,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 33.4,
+      "end": 33.64,
+      "match": "exact"
+    },
+    {
+      "word": "masquerading",
+      "start": 33.64,
+      "end": 34.2,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 34.2,
+      "end": 34.32,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 34.32,
+      "end": 34.5,
+      "match": "exact"
+    },
+    {
+      "word": "weakness.",
+      "start": 34.5,
+      "end": 34.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.5
+    },
+    {
+      "word": "execution",
+      "start": 0.5,
+      "end": 0.76
+    },
+    {
+      "word": "container",
+      "start": 0.76,
+      "end": 1.2
+    },
+    {
+      "word": "counts",
+      "start": 1.2,
+      "end": 1.54
+    },
+    {
+      "word": "as",
+      "start": 1.54,
+      "end": 1.72
+    },
+    {
+      "word": "part",
+      "start": 1.72,
+      "end": 1.86
+    },
+    {
+      "word": "of",
+      "start": 1.86,
+      "end": 2.0
+    },
+    {
+      "word": "your",
+      "start": 2.0,
+      "end": 2.1
+    },
+    {
+      "word": "harness.",
+      "start": 2.1,
+      "end": 2.32
+    },
+    {
+      "word": "In",
+      "start": 2.66,
+      "end": 3.16
+    },
+    {
+      "word": "early",
+      "start": 3.16,
+      "end": 3.34
+    },
+    {
+      "word": "2026,",
+      "start": 3.34,
+      "end": 3.94
+    },
+    {
+      "word": "Anthropic",
+      "start": 4.32,
+      "end": 4.84
+    },
+    {
+      "word": "ran",
+      "start": 4.84,
+      "end": 5.1
+    },
+    {
+      "word": "a",
+      "start": 5.1,
+      "end": 5.24
+    },
+    {
+      "word": "controlled",
+      "start": 5.24,
+      "end": 5.52
+    },
+    {
+      "word": "study",
+      "start": 5.52,
+      "end": 5.78
+    },
+    {
+      "word": "on",
+      "start": 5.78,
+      "end": 5.98
+    },
+    {
+      "word": "TerminalBench,",
+      "start": 5.98,
+      "end": 6.62
+    },
+    {
+      "word": "keeping",
+      "start": 6.74,
+      "end": 7.12
+    },
+    {
+      "word": "the",
+      "start": 7.12,
+      "end": 7.3
+    },
+    {
+      "word": "model,",
+      "start": 7.3,
+      "end": 7.54
+    },
+    {
+      "word": "scaffold,",
+      "start": 7.64,
+      "end": 8.0
+    },
+    {
+      "word": "and",
+      "start": 8.2,
+      "end": 8.38
+    },
+    {
+      "word": "tasks",
+      "start": 8.38,
+      "end": 8.74
+    },
+    {
+      "word": "completely",
+      "start": 8.74,
+      "end": 9.34
+    },
+    {
+      "word": "identical",
+      "start": 9.34,
+      "end": 9.84
+    },
+    {
+      "word": "while",
+      "start": 9.84,
+      "end": 10.24
+    },
+    {
+      "word": "changing",
+      "start": 10.24,
+      "end": 10.52
+    },
+    {
+      "word": "only",
+      "start": 10.52,
+      "end": 10.78
+    },
+    {
+      "word": "container",
+      "start": 10.78,
+      "end": 11.18
+    },
+    {
+      "word": "resource",
+      "start": 11.18,
+      "end": 11.44
+    },
+    {
+      "word": "limits.",
+      "start": 11.44,
+      "end": 11.86
+    },
+    {
+      "word": "Moving",
+      "start": 12.26,
+      "end": 12.68
+    },
+    {
+      "word": "from",
+      "start": 12.68,
+      "end": 12.92
+    },
+    {
+      "word": "strict",
+      "start": 12.92,
+      "end": 13.18
+    },
+    {
+      "word": "bare",
+      "start": 13.18,
+      "end": 13.44
+    },
+    {
+      "word": "minimum",
+      "start": 13.44,
+      "end": 13.68
+    },
+    {
+      "word": "allocations",
+      "start": 13.68,
+      "end": 14.38
+    },
+    {
+      "word": "to",
+      "start": 14.38,
+      "end": 14.62
+    },
+    {
+      "word": "generous",
+      "start": 14.62,
+      "end": 14.86
+    },
+    {
+      "word": "memory",
+      "start": 14.86,
+      "end": 15.22
+    },
+    {
+      "word": "and",
+      "start": 15.22,
+      "end": 15.52
+    },
+    {
+      "word": "compute",
+      "start": 15.52,
+      "end": 15.72
+    },
+    {
+      "word": "headroom",
+      "start": 15.72,
+      "end": 16.18
+    },
+    {
+      "word": "swung",
+      "start": 16.18,
+      "end": 16.74
+    },
+    {
+      "word": "benchmark",
+      "start": 16.74,
+      "end": 17.08
+    },
+    {
+      "word": "accuracy",
+      "start": 17.08,
+      "end": 17.5
+    },
+    {
+      "word": "by",
+      "start": 17.5,
+      "end": 17.9
+    },
+    {
+      "word": "6",
+      "start": 17.9,
+      "end": 18.14
+    },
+    {
+      "word": "full",
+      "start": 18.14,
+      "end": 18.42
+    },
+    {
+      "word": "percentage",
+      "start": 18.42,
+      "end": 18.74
+    },
+    {
+      "word": "points",
+      "start": 18.74,
+      "end": 19.06
+    },
+    {
+      "word": "as",
+      "start": 19.06,
+      "end": 19.56
+    },
+    {
+      "word": "infrastructure",
+      "start": 19.56,
+      "end": 19.9
+    },
+    {
+      "word": "crash",
+      "start": 19.9,
+      "end": 20.24
+    },
+    {
+      "word": "rates",
+      "start": 20.24,
+      "end": 20.54
+    },
+    {
+      "word": "fell",
+      "start": 20.54,
+      "end": 20.8
+    },
+    {
+      "word": "from",
+      "start": 20.8,
+      "end": 21.02
+    },
+    {
+      "word": "nearly",
+      "start": 21.02,
+      "end": 21.18
+    },
+    {
+      "word": "6",
+      "start": 21.18,
+      "end": 21.48
+    },
+    {
+      "word": "%",
+      "start": 21.48,
+      "end": 21.72
+    },
+    {
+      "word": "to",
+      "start": 21.72,
+      "end": 22.04
+    },
+    {
+      "word": "0",
+      "start": 22.04,
+      "end": 22.14
+    },
+    {
+      "word": ".5%.",
+      "start": 22.14,
+      "end": 22.82
+    },
+    {
+      "word": "Tight",
+      "start": 23.4,
+      "end": 23.7
+    },
+    {
+      "word": "container",
+      "start": 23.7,
+      "end": 23.96
+    },
+    {
+      "word": "ceilings",
+      "start": 23.96,
+      "end": 24.5
+    },
+    {
+      "word": "silently",
+      "start": 24.5,
+      "end": 24.86
+    },
+    {
+      "word": "kill",
+      "start": 24.86,
+      "end": 25.2
+    },
+    {
+      "word": "agents",
+      "start": 25.2,
+      "end": 25.54
+    },
+    {
+      "word": "mid",
+      "start": 25.54,
+      "end": 25.84
+    },
+    {
+      "word": "-task",
+      "start": 25.84,
+      "end": 26.26
+    },
+    {
+      "word": "with",
+      "start": 26.26,
+      "end": 26.44
+    },
+    {
+      "word": "out",
+      "start": 26.44,
+      "end": 26.6
+    },
+    {
+      "word": "-of",
+      "start": 26.6,
+      "end": 26.72
+    },
+    {
+      "word": "-memory",
+      "start": 26.72,
+      "end": 26.94
+    },
+    {
+      "word": "errors",
+      "start": 26.94,
+      "end": 27.28
+    },
+    {
+      "word": "or",
+      "start": 27.28,
+      "end": 27.52
+    },
+    {
+      "word": "premature",
+      "start": 27.52,
+      "end": 27.78
+    },
+    {
+      "word": "timeouts.",
+      "start": 27.78,
+      "end": 28.4
+    },
+    {
+      "word": "Setting",
+      "start": 28.4,
+      "end": 29.04
+    },
+    {
+      "word": "stable",
+      "start": 29.04,
+      "end": 29.46
+    },
+    {
+      "word": "resource",
+      "start": 29.46,
+      "end": 29.76
+    },
+    {
+      "word": "floors",
+      "start": 29.76,
+      "end": 30.2
+    },
+    {
+      "word": "and",
+      "start": 30.2,
+      "end": 30.5
+    },
+    {
+      "word": "tracking",
+      "start": 30.5,
+      "end": 30.74
+    },
+    {
+      "word": "environment",
+      "start": 30.74,
+      "end": 31.06
+    },
+    {
+      "word": "failures",
+      "start": 31.06,
+      "end": 31.52
+    },
+    {
+      "word": "separately",
+      "start": 31.52,
+      "end": 31.94
+    },
+    {
+      "word": "prevents",
+      "start": 31.94,
+      "end": 32.5
+    },
+    {
+      "word": "infrastructure",
+      "start": 32.5,
+      "end": 33.0
+    },
+    {
+      "word": "noise",
+      "start": 33.0,
+      "end": 33.4
+    },
+    {
+      "word": "from",
+      "start": 33.4,
+      "end": 33.64
+    },
+    {
+      "word": "masquerading",
+      "start": 33.64,
+      "end": 34.2
+    },
+    {
+      "word": "as",
+      "start": 34.2,
+      "end": 34.32
+    },
+    {
+      "word": "model",
+      "start": 34.32,
+      "end": 34.5
+    },
+    {
+      "word": "weakness.",
+      "start": 34.5,
+      "end": 34.78
+    }
+  ]
+}

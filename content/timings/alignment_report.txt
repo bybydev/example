@@ -1,7 +1,43 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 1638   Failed: 27 (1.65%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.in-early-twenty.mp3: 0/101 failed   [large-v3 (0 failed)]
+002.to-understand-what.mp3: 0/100 failed   [large-v3 (0 failed)]
+003.thoughtworks-engineer-birgitta.mp3: 2/99 failed   [large-v3 (2 failed)]
+    words #2-3 (2) "Birgitta Boeckeler" @ 0.82s: heard "Brigitte Boeckler"
+    extra words heard, not in script: execute.
+004.the-cleanest-mental.mp3: 4/96 failed   [large-v3 (4 failed)]
+    words #11-13 (3) "two by two" @ 2.58s: heard "2x2"
+    word #37 "afterward" @ 10.52s: heard "afterwards"
+005.openai-proved-how.mp3: 2/107 failed   [large-v3 (2 failed)]
+    word #93 "indexed" @ 31.30s: heard "index"
+    word #96 "versioned" @ 32.62s: heard "version"
+006.documentation-alone-still.mp3: 2/100 failed   [large-v3 (2 failed)]
+    word #13 "Marmelab" @ 4.86s: heard "Marmalab"
+    word #29 "in" @ 10.00s: heard "and"
+    extra words heard, not in script: steps.
+007.langchain-s-fourteen-point.mp3: 1/98 failed   [large-v3 (1 failed)]
+    word #0 "LangChain's" @ 0.00s: heard "LengChain's"
+008.that-experiment-also.mp3: 0/93 failed   [large-v3 (0 failed)]
+009.even-the-execution.mp3: 0/102 failed   [large-v3 (0 failed)]
+010.so-how-do.mp3: 1/102 failed   [large-v3 (1 failed)]
+    word #54 "a" @ 16.22s: heard "the"
+011.marmelab-s-audit-of.mp3: 2/97 failed   [large-v3 (2 failed)]
+    word #0 "Marmelab's" @ 0.00s: heard "Marmalab's"
+    word #47 "prose" @ 18.12s: heard "pros'"
+012.harness-engineering-also.mp3: 5/109 failed   [large-v3 (5 failed)]
+    word #47 "dollars," @ 15.32s: not heard (timing estimated)
+    words #66-68 (3) "two hundred dollars," @ 21.06s: heard "$200,"
+    word #102 "that" @ 33.14s: heard "the"
+013.you-do-not.mp3: 2/97 failed   [large-v3 (2 failed)]
+    word #18 "focused" @ 5.32s: heard "focus"
+    word #33 "hundred" @ 11.04s: heard "100"
+014.once-your-map.mp3: 1/97 failed   [large-v3 (1 failed)]
+    word #59 "past" @ 21.48s: heard "pass"
+015.ultimately-harness-engineering.mp3: 3/90 failed   [large-v3 (3 failed)]
+    words #17-18 (2) "Birgitta Boeckeler" @ 6.76s: heard "Brigitte Bockeler"
+    word #61 "invariants," @ 23.18s: heard "invariance,"
+016.here-is-the.mp3: 2/101 failed   [large-v3 (2 failed)]
+    word #21 "hundred" @ 6.24s: heard "100"
+    word #89 "a" @ 30.30s: heard "the"
+017.if-this-breakdown.mp3: 0/49 failed   [large-v3 (0 failed)]

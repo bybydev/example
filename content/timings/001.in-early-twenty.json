@@ -1,0 +1,1102 @@
+{
+  "audio": "001.in-early-twenty.mp3",
+  "paragraph": 1,
+  "text": "In early twenty twenty six, engineers at LangChain ran a simple experiment on Terminal Bench. They kept the underlying AI model completely frozen and modified only the wrapper around it. Without changing a single weight, their coding agent jumped nearly fourteen points, climbing from outside the top thirty straight into the top five. Another benchmark ran the exact same model through eight different wrappers on identical coding tasks, and success rates swung from sixty eight percent to eighty eight percent. Same model, vastly different reliability. That gap explains why harness engineering just became the most important skill in AI software development.",
+  "transcript": "In early 2026, engineers at Langchain ran a simple experiment on TerminalBench. They kept the underlying AI model completely frozen and modified only the wrapper around it. Without changing a single weight, their coding agent jumped nearly 14 points, climbing from outside the top 30 straight into the top 5. Another benchmark ran the exact same model through 8 different wrappers on identical coding tasks, and success rates swung from 68% to 88%. Same model, vastly different reliability. That gap explains why harness engineering just became the most important skill in AI software development.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 34.08,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.22,
+      "match": "exact"
+    },
+    {
+      "word": "early",
+      "start": 0.22,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 0.4,
+      "end": 0.632,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 0.632,
+      "end": 0.864,
+      "match": "exact"
+    },
+    {
+      "word": "six,",
+      "start": 0.864,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 1.28,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 1.62,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "LangChain",
+      "start": 1.94,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "ran",
+      "start": 2.34,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.66,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "simple",
+      "start": 2.84,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "experiment",
+      "start": 3.08,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 3.56,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "Terminal",
+      "start": 3.82,
+      "end": 4.226,
+      "match": "exact"
+    },
+    {
+      "word": "Bench.",
+      "start": 4.226,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 4.62,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "kept",
+      "start": 5.22,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.38,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "underlying",
+      "start": 5.52,
+      "end": 5.84,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 5.84,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 6.28,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "completely",
+      "start": 6.6,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "frozen",
+      "start": 7.04,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.54,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "modified",
+      "start": 7.84,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 8.16,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.46,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "wrapper",
+      "start": 8.7,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 8.9,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 9.18,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "Without",
+      "start": 9.74,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "changing",
+      "start": 10.1,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.44,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 10.62,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "weight,",
+      "start": 10.84,
+      "end": 11.12,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 11.28,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 11.5,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 11.78,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "jumped",
+      "start": 12.08,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 12.36,
+      "end": 12.46,
+      "match": "exact"
+    },
+    {
+      "word": "fourteen",
+      "start": 12.46,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "points,",
+      "start": 12.82,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "climbing",
+      "start": 13.5,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 13.82,
+      "end": 14.02,
+      "match": "exact"
+    },
+    {
+      "word": "outside",
+      "start": 14.02,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.36,
+      "end": 14.58,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 14.58,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 14.72,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "straight",
+      "start": 15.04,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 15.38,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.64,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 15.78,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "five.",
+      "start": 15.96,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "Another",
+      "start": 16.52,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "benchmark",
+      "start": 17.08,
+      "end": 17.46,
+      "match": "exact"
+    },
+    {
+      "word": "ran",
+      "start": 17.46,
+      "end": 17.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.78,
+      "end": 17.92,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 17.92,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 18.14,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 18.42,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 18.72,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 18.98,
+      "end": 19.16,
+      "match": "exact"
+    },
+    {
+      "word": "different",
+      "start": 19.16,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "wrappers",
+      "start": 19.44,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 19.9,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "identical",
+      "start": 20.06,
+      "end": 20.32,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 20.32,
+      "end": 20.72,
+      "match": "exact"
+    },
+    {
+      "word": "tasks,",
+      "start": 20.72,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.34,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "success",
+      "start": 21.54,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "rates",
+      "start": 21.78,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "swung",
+      "start": 22.14,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 22.46,
+      "end": 22.62,
+      "match": "exact"
+    },
+    {
+      "word": "sixty",
+      "start": 22.62,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 22.9,
+      "end": 23.04,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 23.04,
+      "end": 23.32,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.32,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 23.66,
+      "end": 23.907,
+      "match": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 23.907,
+      "end": 24.03,
+      "match": "exact"
+    },
+    {
+      "word": "percent.",
+      "start": 24.03,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "Same",
+      "start": 26.06,
+      "end": 26.66,
+      "match": "exact"
+    },
+    {
+      "word": "model,",
+      "start": 26.66,
+      "end": 26.96,
+      "match": "exact"
+    },
+    {
+      "word": "vastly",
+      "start": 27.1,
+      "end": 27.54,
+      "match": "exact"
+    },
+    {
+      "word": "different",
+      "start": 27.54,
+      "end": 27.78,
+      "match": "exact"
+    },
+    {
+      "word": "reliability.",
+      "start": 27.78,
+      "end": 28.1,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 28.1,
+      "end": 29.08,
+      "match": "exact"
+    },
+    {
+      "word": "gap",
+      "start": 29.08,
+      "end": 29.34,
+      "match": "exact"
+    },
+    {
+      "word": "explains",
+      "start": 29.34,
+      "end": 29.68,
+      "match": "exact"
+    },
+    {
+      "word": "why",
+      "start": 29.68,
+      "end": 30.02,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 30.02,
+      "end": 30.28,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 30.28,
+      "end": 30.64,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 30.64,
+      "end": 31.04,
+      "match": "exact"
+    },
+    {
+      "word": "became",
+      "start": 31.04,
+      "end": 31.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 31.32,
+      "end": 31.6,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 31.6,
+      "end": 31.72,
+      "match": "exact"
+    },
+    {
+      "word": "important",
+      "start": 31.72,
+      "end": 32.1,
+      "match": "exact"
+    },
+    {
+      "word": "skill",
+      "start": 32.1,
+      "end": 32.44,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 32.44,
+      "end": 32.72,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 32.72,
+      "end": 32.92,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 32.92,
+      "end": 33.2,
+      "match": "exact"
+    },
+    {
+      "word": "development.",
+      "start": 33.2,
+      "end": 33.56,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "early",
+      "start": 0.22,
+      "end": 0.4
+    },
+    {
+      "word": "2026,",
+      "start": 0.4,
+      "end": 0.98
+    },
+    {
+      "word": "engineers",
+      "start": 1.28,
+      "end": 1.62
+    },
+    {
+      "word": "at",
+      "start": 1.62,
+      "end": 1.94
+    },
+    {
+      "word": "Langchain",
+      "start": 1.94,
+      "end": 2.34
+    },
+    {
+      "word": "ran",
+      "start": 2.34,
+      "end": 2.66
+    },
+    {
+      "word": "a",
+      "start": 2.66,
+      "end": 2.84
+    },
+    {
+      "word": "simple",
+      "start": 2.84,
+      "end": 3.08
+    },
+    {
+      "word": "experiment",
+      "start": 3.08,
+      "end": 3.56
+    },
+    {
+      "word": "on",
+      "start": 3.56,
+      "end": 3.82
+    },
+    {
+      "word": "TerminalBench.",
+      "start": 3.82,
+      "end": 4.48
+    },
+    {
+      "word": "They",
+      "start": 4.62,
+      "end": 5.22
+    },
+    {
+      "word": "kept",
+      "start": 5.22,
+      "end": 5.38
+    },
+    {
+      "word": "the",
+      "start": 5.38,
+      "end": 5.52
+    },
+    {
+      "word": "underlying",
+      "start": 5.52,
+      "end": 5.84
+    },
+    {
+      "word": "AI",
+      "start": 5.84,
+      "end": 6.28
+    },
+    {
+      "word": "model",
+      "start": 6.28,
+      "end": 6.6
+    },
+    {
+      "word": "completely",
+      "start": 6.6,
+      "end": 7.04
+    },
+    {
+      "word": "frozen",
+      "start": 7.04,
+      "end": 7.54
+    },
+    {
+      "word": "and",
+      "start": 7.54,
+      "end": 7.84
+    },
+    {
+      "word": "modified",
+      "start": 7.84,
+      "end": 8.16
+    },
+    {
+      "word": "only",
+      "start": 8.16,
+      "end": 8.46
+    },
+    {
+      "word": "the",
+      "start": 8.46,
+      "end": 8.7
+    },
+    {
+      "word": "wrapper",
+      "start": 8.7,
+      "end": 8.9
+    },
+    {
+      "word": "around",
+      "start": 8.9,
+      "end": 9.18
+    },
+    {
+      "word": "it.",
+      "start": 9.18,
+      "end": 9.48
+    },
+    {
+      "word": "Without",
+      "start": 9.74,
+      "end": 10.1
+    },
+    {
+      "word": "changing",
+      "start": 10.1,
+      "end": 10.44
+    },
+    {
+      "word": "a",
+      "start": 10.44,
+      "end": 10.62
+    },
+    {
+      "word": "single",
+      "start": 10.62,
+      "end": 10.84
+    },
+    {
+      "word": "weight,",
+      "start": 10.84,
+      "end": 11.12
+    },
+    {
+      "word": "their",
+      "start": 11.28,
+      "end": 11.5
+    },
+    {
+      "word": "coding",
+      "start": 11.5,
+      "end": 11.78
+    },
+    {
+      "word": "agent",
+      "start": 11.78,
+      "end": 12.08
+    },
+    {
+      "word": "jumped",
+      "start": 12.08,
+      "end": 12.36
+    },
+    {
+      "word": "nearly",
+      "start": 12.36,
+      "end": 12.46
+    },
+    {
+      "word": "14",
+      "start": 12.46,
+      "end": 12.82
+    },
+    {
+      "word": "points,",
+      "start": 12.82,
+      "end": 13.28
+    },
+    {
+      "word": "climbing",
+      "start": 13.5,
+      "end": 13.82
+    },
+    {
+      "word": "from",
+      "start": 13.82,
+      "end": 14.02
+    },
+    {
+      "word": "outside",
+      "start": 14.02,
+      "end": 14.36
+    },
+    {
+      "word": "the",
+      "start": 14.36,
+      "end": 14.58
+    },
+    {
+      "word": "top",
+      "start": 14.58,
+      "end": 14.72
+    },
+    {
+      "word": "30",
+      "start": 14.72,
+      "end": 15.04
+    },
+    {
+      "word": "straight",
+      "start": 15.04,
+      "end": 15.38
+    },
+    {
+      "word": "into",
+      "start": 15.38,
+      "end": 15.64
+    },
+    {
+      "word": "the",
+      "start": 15.64,
+      "end": 15.78
+    },
+    {
+      "word": "top",
+      "start": 15.78,
+      "end": 15.96
+    },
+    {
+      "word": "5.",
+      "start": 15.96,
+      "end": 16.24
+    },
+    {
+      "word": "Another",
+      "start": 16.52,
+      "end": 17.08
+    },
+    {
+      "word": "benchmark",
+      "start": 17.08,
+      "end": 17.46
+    },
+    {
+      "word": "ran",
+      "start": 17.46,
+      "end": 17.78
+    },
+    {
+      "word": "the",
+      "start": 17.78,
+      "end": 17.92
+    },
+    {
+      "word": "exact",
+      "start": 17.92,
+      "end": 18.14
+    },
+    {
+      "word": "same",
+      "start": 18.14,
+      "end": 18.42
+    },
+    {
+      "word": "model",
+      "start": 18.42,
+      "end": 18.72
+    },
+    {
+      "word": "through",
+      "start": 18.72,
+      "end": 18.98
+    },
+    {
+      "word": "8",
+      "start": 18.98,
+      "end": 19.16
+    },
+    {
+      "word": "different",
+      "start": 19.16,
+      "end": 19.44
+    },
+    {
+      "word": "wrappers",
+      "start": 19.44,
+      "end": 19.9
+    },
+    {
+      "word": "on",
+      "start": 19.9,
+      "end": 20.06
+    },
+    {
+      "word": "identical",
+      "start": 20.06,
+      "end": 20.32
+    },
+    {
+      "word": "coding",
+      "start": 20.32,
+      "end": 20.72
+    },
+    {
+      "word": "tasks,",
+      "start": 20.72,
+      "end": 21.02
+    },
+    {
+      "word": "and",
+      "start": 21.34,
+      "end": 21.54
+    },
+    {
+      "word": "success",
+      "start": 21.54,
+      "end": 21.78
+    },
+    {
+      "word": "rates",
+      "start": 21.78,
+      "end": 22.14
+    },
+    {
+      "word": "swung",
+      "start": 22.14,
+      "end": 22.46
+    },
+    {
+      "word": "from",
+      "start": 22.46,
+      "end": 22.62
+    },
+    {
+      "word": "68",
+      "start": 22.62,
+      "end": 23.04
+    },
+    {
+      "word": "%",
+      "start": 23.04,
+      "end": 23.32
+    },
+    {
+      "word": "to",
+      "start": 23.32,
+      "end": 23.66
+    },
+    {
+      "word": "88%.",
+      "start": 23.66,
+      "end": 24.4
+    },
+    {
+      "word": "Same",
+      "start": 26.06,
+      "end": 26.66
+    },
+    {
+      "word": "model,",
+      "start": 26.66,
+      "end": 26.96
+    },
+    {
+      "word": "vastly",
+      "start": 27.1,
+      "end": 27.54
+    },
+    {
+      "word": "different",
+      "start": 27.54,
+      "end": 27.78
+    },
+    {
+      "word": "reliability.",
+      "start": 27.78,
+      "end": 28.1
+    },
+    {
+      "word": "That",
+      "start": 28.1,
+      "end": 29.08
+    },
+    {
+      "word": "gap",
+      "start": 29.08,
+      "end": 29.34
+    },
+    {
+      "word": "explains",
+      "start": 29.34,
+      "end": 29.68
+    },
+    {
+      "word": "why",
+      "start": 29.68,
+      "end": 30.02
+    },
+    {
+      "word": "harness",
+      "start": 30.02,
+      "end": 30.28
+    },
+    {
+      "word": "engineering",
+      "start": 30.28,
+      "end": 30.64
+    },
+    {
+      "word": "just",
+      "start": 30.64,
+      "end": 31.04
+    },
+    {
+      "word": "became",
+      "start": 31.04,
+      "end": 31.32
+    },
+    {
+      "word": "the",
+      "start": 31.32,
+      "end": 31.6
+    },
+    {
+      "word": "most",
+      "start": 31.6,
+      "end": 31.72
+    },
+    {
+      "word": "important",
+      "start": 31.72,
+      "end": 32.1
+    },
+    {
+      "word": "skill",
+      "start": 32.1,
+      "end": 32.44
+    },
+    {
+      "word": "in",
+      "start": 32.44,
+      "end": 32.72
+    },
+    {
+      "word": "AI",
+      "start": 32.72,
+      "end": 32.92
+    },
+    {
+      "word": "software",
+      "start": 32.92,
+      "end": 33.2
+    },
+    {
+      "word": "development.",
+      "start": 33.2,
+      "end": 33.56
+    }
+  ]
+}

@@ -1,0 +1,1149 @@
+{
+  "audio": "016.here-is-the.mp3",
+  "paragraph": 16,
+  "text": "Here is the five part harness engineering playbook to remember. First, treat your repository as the outer harness using a thin hundred line map instead of a giant manual. Second, pair upfront guides with fast deterministic sensors that teach agents how to self correct. Third, inspect real execution traces and turn repeated failures into scripts or actionable linters. Fourth, pin clean container resources and let agents verify against the live application. Finally, measure harness cost and delete outdated scaffolding whenever newer models outgrow it. A strong model trapped inside a sloppy wrapper will lose to a well harnessed agent every time.",
+  "transcript": "Here is the five-part harness engineering playbook to remember. First, treat your repository as the outer harness using a thin 100-line map instead of a giant manual. Second, pair upfront guides with fast deterministic sensors that teach agents how to self-correct. Third, inspect real execution traces and turn repeated failures into scripts or actionable linters. Fourth, pin clean container resources and let agents verify against the live application. Finally, measure harness cost and delete outdated scaffolding whenever newer models outgrow it. A strong model trapped inside the sloppy wrapper will lose to a well-harnessed agent every time.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 33.4,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 21,
+      "word": "hundred",
+      "match": "approx",
+      "heard": "100",
+      "start": 6.24
+    },
+    {
+      "index": 89,
+      "word": "a",
+      "match": "approx",
+      "heard": "the",
+      "start": 30.3
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Here",
+      "start": 0.0,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.48,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.62,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 0.72,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "part",
+      "start": 0.96,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 1.16,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 1.42,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "playbook",
+      "start": 1.76,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.22,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "remember.",
+      "start": 2.36,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 2.92,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "treat",
+      "start": 3.72,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.02,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 4.2,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 4.6,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.94,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "outer",
+      "start": 5.04,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 5.26,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "using",
+      "start": 5.52,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.78,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "thin",
+      "start": 6.0,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 6.24,
+      "end": 6.5,
+      "match": "approx",
+      "heard": "100"
+    },
+    {
+      "word": "line",
+      "start": 6.5,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "map",
+      "start": 6.72,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 6.96,
+      "end": 7.26,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 7.26,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.44,
+      "end": 7.52,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 7.52,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "manual.",
+      "start": 7.7,
+      "end": 7.96,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 8.44,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "pair",
+      "start": 9.14,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "upfront",
+      "start": 9.44,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "guides",
+      "start": 9.72,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 10.08,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 10.3,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 10.58,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "sensors",
+      "start": 11.1,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.46,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "teach",
+      "start": 11.76,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 11.94,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 12.26,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.44,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "self",
+      "start": 12.54,
+      "end": 12.7,
+      "match": "exact"
+    },
+    {
+      "word": "correct.",
+      "start": 12.7,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "Third,",
+      "start": 13.3,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 14.08,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 14.56,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 14.86,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "traces",
+      "start": 15.22,
+      "end": 15.66,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.66,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 16.06,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 16.22,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "failures",
+      "start": 16.52,
+      "end": 16.88,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 16.88,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 17.22,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 17.52,
+      "end": 17.8,
+      "match": "exact"
+    },
+    {
+      "word": "actionable",
+      "start": 17.8,
+      "end": 18.18,
+      "match": "exact"
+    },
+    {
+      "word": "linters.",
+      "start": 18.18,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "Fourth,",
+      "start": 18.94,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "pin",
+      "start": 19.88,
+      "end": 20.16,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 20.16,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 20.42,
+      "end": 20.7,
+      "match": "exact"
+    },
+    {
+      "word": "resources",
+      "start": 20.7,
+      "end": 21.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.12,
+      "end": 21.64,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 21.64,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 21.78,
+      "end": 22.08,
+      "match": "exact"
+    },
+    {
+      "word": "verify",
+      "start": 22.08,
+      "end": 22.38,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 22.38,
+      "end": 22.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.7,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 22.9,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "application.",
+      "start": 23.02,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "Finally,",
+      "start": 23.94,
+      "end": 24.5,
+      "match": "exact"
+    },
+    {
+      "word": "measure",
+      "start": 24.7,
+      "end": 24.98,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 24.98,
+      "end": 25.28,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 25.28,
+      "end": 25.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.5,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "delete",
+      "start": 25.82,
+      "end": 26.0,
+      "match": "exact"
+    },
+    {
+      "word": "outdated",
+      "start": 26.0,
+      "end": 26.36,
+      "match": "exact"
+    },
+    {
+      "word": "scaffolding",
+      "start": 26.36,
+      "end": 27.02,
+      "match": "exact"
+    },
+    {
+      "word": "whenever",
+      "start": 27.02,
+      "end": 27.24,
+      "match": "exact"
+    },
+    {
+      "word": "newer",
+      "start": 27.24,
+      "end": 27.54,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 27.54,
+      "end": 27.88,
+      "match": "exact"
+    },
+    {
+      "word": "outgrow",
+      "start": 27.88,
+      "end": 28.24,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 28.24,
+      "end": 28.44,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 28.44,
+      "end": 29.2,
+      "match": "exact"
+    },
+    {
+      "word": "strong",
+      "start": 29.2,
+      "end": 29.48,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 29.48,
+      "end": 29.72,
+      "match": "exact"
+    },
+    {
+      "word": "trapped",
+      "start": 29.72,
+      "end": 29.98,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 29.98,
+      "end": 30.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 30.3,
+      "end": 30.48,
+      "match": "approx",
+      "heard": "the"
+    },
+    {
+      "word": "sloppy",
+      "start": 30.48,
+      "end": 30.72,
+      "match": "exact"
+    },
+    {
+      "word": "wrapper",
+      "start": 30.72,
+      "end": 30.98,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 30.98,
+      "end": 31.26,
+      "match": "exact"
+    },
+    {
+      "word": "lose",
+      "start": 31.26,
+      "end": 31.5,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 31.5,
+      "end": 31.64,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 31.64,
+      "end": 31.76,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 31.76,
+      "end": 31.88,
+      "match": "exact"
+    },
+    {
+      "word": "harnessed",
+      "start": 31.88,
+      "end": 32.2,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 32.2,
+      "end": 32.42,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 32.42,
+      "end": 32.7,
+      "match": "exact"
+    },
+    {
+      "word": "time.",
+      "start": 32.7,
+      "end": 32.96,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Here",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": "is",
+      "start": 0.48,
+      "end": 0.62
+    },
+    {
+      "word": "the",
+      "start": 0.62,
+      "end": 0.72
+    },
+    {
+      "word": "five",
+      "start": 0.72,
+      "end": 0.96
+    },
+    {
+      "word": "-part",
+      "start": 0.96,
+      "end": 1.16
+    },
+    {
+      "word": "harness",
+      "start": 1.16,
+      "end": 1.42
+    },
+    {
+      "word": "engineering",
+      "start": 1.42,
+      "end": 1.76
+    },
+    {
+      "word": "playbook",
+      "start": 1.76,
+      "end": 2.22
+    },
+    {
+      "word": "to",
+      "start": 2.22,
+      "end": 2.36
+    },
+    {
+      "word": "remember.",
+      "start": 2.36,
+      "end": 2.54
+    },
+    {
+      "word": "First,",
+      "start": 2.92,
+      "end": 3.48
+    },
+    {
+      "word": "treat",
+      "start": 3.72,
+      "end": 4.02
+    },
+    {
+      "word": "your",
+      "start": 4.02,
+      "end": 4.2
+    },
+    {
+      "word": "repository",
+      "start": 4.2,
+      "end": 4.6
+    },
+    {
+      "word": "as",
+      "start": 4.6,
+      "end": 4.94
+    },
+    {
+      "word": "the",
+      "start": 4.94,
+      "end": 5.04
+    },
+    {
+      "word": "outer",
+      "start": 5.04,
+      "end": 5.26
+    },
+    {
+      "word": "harness",
+      "start": 5.26,
+      "end": 5.52
+    },
+    {
+      "word": "using",
+      "start": 5.52,
+      "end": 5.78
+    },
+    {
+      "word": "a",
+      "start": 5.78,
+      "end": 6.0
+    },
+    {
+      "word": "thin",
+      "start": 6.0,
+      "end": 6.24
+    },
+    {
+      "word": "100",
+      "start": 6.24,
+      "end": 6.5
+    },
+    {
+      "word": "-line",
+      "start": 6.5,
+      "end": 6.72
+    },
+    {
+      "word": "map",
+      "start": 6.72,
+      "end": 6.96
+    },
+    {
+      "word": "instead",
+      "start": 6.96,
+      "end": 7.26
+    },
+    {
+      "word": "of",
+      "start": 7.26,
+      "end": 7.44
+    },
+    {
+      "word": "a",
+      "start": 7.44,
+      "end": 7.52
+    },
+    {
+      "word": "giant",
+      "start": 7.52,
+      "end": 7.7
+    },
+    {
+      "word": "manual.",
+      "start": 7.7,
+      "end": 7.96
+    },
+    {
+      "word": "Second,",
+      "start": 8.44,
+      "end": 8.86
+    },
+    {
+      "word": "pair",
+      "start": 9.14,
+      "end": 9.44
+    },
+    {
+      "word": "upfront",
+      "start": 9.44,
+      "end": 9.72
+    },
+    {
+      "word": "guides",
+      "start": 9.72,
+      "end": 10.08
+    },
+    {
+      "word": "with",
+      "start": 10.08,
+      "end": 10.3
+    },
+    {
+      "word": "fast",
+      "start": 10.3,
+      "end": 10.58
+    },
+    {
+      "word": "deterministic",
+      "start": 10.58,
+      "end": 11.1
+    },
+    {
+      "word": "sensors",
+      "start": 11.1,
+      "end": 11.46
+    },
+    {
+      "word": "that",
+      "start": 11.46,
+      "end": 11.76
+    },
+    {
+      "word": "teach",
+      "start": 11.76,
+      "end": 11.94
+    },
+    {
+      "word": "agents",
+      "start": 11.94,
+      "end": 12.26
+    },
+    {
+      "word": "how",
+      "start": 12.26,
+      "end": 12.44
+    },
+    {
+      "word": "to",
+      "start": 12.44,
+      "end": 12.54
+    },
+    {
+      "word": "self",
+      "start": 12.54,
+      "end": 12.7
+    },
+    {
+      "word": "-correct.",
+      "start": 12.7,
+      "end": 12.98
+    },
+    {
+      "word": "Third,",
+      "start": 13.3,
+      "end": 13.86
+    },
+    {
+      "word": "inspect",
+      "start": 14.08,
+      "end": 14.56
+    },
+    {
+      "word": "real",
+      "start": 14.56,
+      "end": 14.86
+    },
+    {
+      "word": "execution",
+      "start": 14.86,
+      "end": 15.22
+    },
+    {
+      "word": "traces",
+      "start": 15.22,
+      "end": 15.66
+    },
+    {
+      "word": "and",
+      "start": 15.66,
+      "end": 16.06
+    },
+    {
+      "word": "turn",
+      "start": 16.06,
+      "end": 16.22
+    },
+    {
+      "word": "repeated",
+      "start": 16.22,
+      "end": 16.52
+    },
+    {
+      "word": "failures",
+      "start": 16.52,
+      "end": 16.88
+    },
+    {
+      "word": "into",
+      "start": 16.88,
+      "end": 17.22
+    },
+    {
+      "word": "scripts",
+      "start": 17.22,
+      "end": 17.52
+    },
+    {
+      "word": "or",
+      "start": 17.52,
+      "end": 17.8
+    },
+    {
+      "word": "actionable",
+      "start": 17.8,
+      "end": 18.18
+    },
+    {
+      "word": "linters.",
+      "start": 18.18,
+      "end": 18.5
+    },
+    {
+      "word": "Fourth,",
+      "start": 18.94,
+      "end": 19.5
+    },
+    {
+      "word": "pin",
+      "start": 19.88,
+      "end": 20.16
+    },
+    {
+      "word": "clean",
+      "start": 20.16,
+      "end": 20.42
+    },
+    {
+      "word": "container",
+      "start": 20.42,
+      "end": 20.7
+    },
+    {
+      "word": "resources",
+      "start": 20.7,
+      "end": 21.12
+    },
+    {
+      "word": "and",
+      "start": 21.12,
+      "end": 21.64
+    },
+    {
+      "word": "let",
+      "start": 21.64,
+      "end": 21.78
+    },
+    {
+      "word": "agents",
+      "start": 21.78,
+      "end": 22.08
+    },
+    {
+      "word": "verify",
+      "start": 22.08,
+      "end": 22.38
+    },
+    {
+      "word": "against",
+      "start": 22.38,
+      "end": 22.7
+    },
+    {
+      "word": "the",
+      "start": 22.7,
+      "end": 22.9
+    },
+    {
+      "word": "live",
+      "start": 22.9,
+      "end": 23.02
+    },
+    {
+      "word": "application.",
+      "start": 23.02,
+      "end": 23.4
+    },
+    {
+      "word": "Finally,",
+      "start": 23.94,
+      "end": 24.5
+    },
+    {
+      "word": "measure",
+      "start": 24.7,
+      "end": 24.98
+    },
+    {
+      "word": "harness",
+      "start": 24.98,
+      "end": 25.28
+    },
+    {
+      "word": "cost",
+      "start": 25.28,
+      "end": 25.5
+    },
+    {
+      "word": "and",
+      "start": 25.5,
+      "end": 25.82
+    },
+    {
+      "word": "delete",
+      "start": 25.82,
+      "end": 26.0
+    },
+    {
+      "word": "outdated",
+      "start": 26.0,
+      "end": 26.36
+    },
+    {
+      "word": "scaffolding",
+      "start": 26.36,
+      "end": 27.02
+    },
+    {
+      "word": "whenever",
+      "start": 27.02,
+      "end": 27.24
+    },
+    {
+      "word": "newer",
+      "start": 27.24,
+      "end": 27.54
+    },
+    {
+      "word": "models",
+      "start": 27.54,
+      "end": 27.88
+    },
+    {
+      "word": "outgrow",
+      "start": 27.88,
+      "end": 28.24
+    },
+    {
+      "word": "it.",
+      "start": 28.24,
+      "end": 28.44
+    },
+    {
+      "word": "A",
+      "start": 28.44,
+      "end": 29.2
+    },
+    {
+      "word": "strong",
+      "start": 29.2,
+      "end": 29.48
+    },
+    {
+      "word": "model",
+      "start": 29.48,
+      "end": 29.72
+    },
+    {
+      "word": "trapped",
+      "start": 29.72,
+      "end": 29.98
+    },
+    {
+      "word": "inside",
+      "start": 29.98,
+      "end": 30.3
+    },
+    {
+      "word": "the",
+      "start": 30.3,
+      "end": 30.48
+    },
+    {
+      "word": "sloppy",
+      "start": 30.48,
+      "end": 30.72
+    },
+    {
+      "word": "wrapper",
+      "start": 30.72,
+      "end": 30.98
+    },
+    {
+      "word": "will",
+      "start": 30.98,
+      "end": 31.26
+    },
+    {
+      "word": "lose",
+      "start": 31.26,
+      "end": 31.5
+    },
+    {
+      "word": "to",
+      "start": 31.5,
+      "end": 31.64
+    },
+    {
+      "word": "a",
+      "start": 31.64,
+      "end": 31.76
+    },
+    {
+      "word": "well",
+      "start": 31.76,
+      "end": 31.88
+    },
+    {
+      "word": "-harnessed",
+      "start": 31.88,
+      "end": 32.2
+    },
+    {
+      "word": "agent",
+      "start": 32.2,
+      "end": 32.42
+    },
+    {
+      "word": "every",
+      "start": 32.42,
+      "end": 32.7
+    },
+    {
+      "word": "time.",
+      "start": 32.7,
+      "end": 32.96
+    }
+  ]
+}

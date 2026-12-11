@@ -1,0 +1,1100 @@
+{
+  "audio": "004.the-cleanest-mental.mp3",
+  "paragraph": 4,
+  "text": "The cleanest mental model for designing an outer harness is a two by two control grid published on Martin Fowler's site. Along the first axis, guides provide upfront steering before an agent acts, while sensors deliver feedback afterward so the model can inspect failures and repair them. Using feedback alone leaves agents repeating identical mistakes, while relying only on upfront guides never proves whether rules actually worked. Along the second axis, controls split between deterministic scripts like type checkers and inferential tools powered by language models. Strong harnesses pair cheap deterministic checks with focused model judgment.",
+  "transcript": "The cleanest mental model for designing an outer harness is a 2x2 control grid published on Martin Fowler's site. Along the first axis, guides provide upfront steering before an agent acts, while sensors deliver feedback afterwards so the model can inspect failures and repair them. Using feedback alone leaves agents repeating identical mistakes, while relying only on upfront guides never proves whether rules actually worked. Along the second axis, controls split between deterministic scripts like type checkers and inferential tools powered by language models. Strong harnesses pair cheap deterministic checks with focused model judgment.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 4
+    }
+  ],
+  "duration": 31.24,
+  "failed_words": 4,
+  "failures": [
+    {
+      "index": 11,
+      "word": "two",
+      "match": "approx",
+      "heard": "2x2",
+      "start": 2.58
+    },
+    {
+      "index": 12,
+      "word": "by",
+      "match": "approx",
+      "heard": "2x2",
+      "start": 2.705
+    },
+    {
+      "index": 13,
+      "word": "two",
+      "match": "approx",
+      "heard": "2x2",
+      "start": 2.955
+    },
+    {
+      "index": 37,
+      "word": "afterward",
+      "match": "approx",
+      "heard": "afterwards",
+      "start": 10.52
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.22,
+      "match": "exact"
+    },
+    {
+      "word": "cleanest",
+      "start": 0.22,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "mental",
+      "start": 0.58,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 0.74,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 1.06,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "designing",
+      "start": 1.24,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 1.5,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "outer",
+      "start": 1.68,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 1.86,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 2.16,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.44,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 2.58,
+      "end": 2.705,
+      "match": "approx",
+      "heard": "2x2"
+    },
+    {
+      "word": "by",
+      "start": 2.705,
+      "end": 2.955,
+      "match": "approx",
+      "heard": "2x2"
+    },
+    {
+      "word": "two",
+      "start": 2.955,
+      "end": 3.08,
+      "match": "approx",
+      "heard": "2x2"
+    },
+    {
+      "word": "control",
+      "start": 3.08,
+      "end": 3.32,
+      "match": "exact"
+    },
+    {
+      "word": "grid",
+      "start": 3.32,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "published",
+      "start": 3.64,
+      "end": 4.0,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 4.0,
+      "end": 4.22,
+      "match": "exact"
+    },
+    {
+      "word": "Martin",
+      "start": 4.22,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "Fowler's",
+      "start": 4.44,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "site.",
+      "start": 4.88,
+      "end": 5.06,
+      "match": "exact"
+    },
+    {
+      "word": "Along",
+      "start": 5.44,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.82,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 5.98,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "axis,",
+      "start": 6.16,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "guides",
+      "start": 6.74,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "provide",
+      "start": 7.12,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "upfront",
+      "start": 7.32,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "steering",
+      "start": 7.72,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 8.1,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 8.4,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.62,
+      "end": 8.84,
+      "match": "exact"
+    },
+    {
+      "word": "acts,",
+      "start": 8.84,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 9.26,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "sensors",
+      "start": 9.58,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "deliver",
+      "start": 9.88,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "feedback",
+      "start": 10.14,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "afterward",
+      "start": 10.52,
+      "end": 10.98,
+      "match": "approx",
+      "heard": "afterwards"
+    },
+    {
+      "word": "so",
+      "start": 10.98,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.24,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 11.36,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 11.6,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 11.72,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "failures",
+      "start": 11.98,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.44,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "repair",
+      "start": 12.68,
+      "end": 12.9,
+      "match": "exact"
+    },
+    {
+      "word": "them.",
+      "start": 12.9,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "Using",
+      "start": 13.4,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "feedback",
+      "start": 13.92,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "alone",
+      "start": 14.28,
+      "end": 14.58,
+      "match": "exact"
+    },
+    {
+      "word": "leaves",
+      "start": 14.58,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 14.9,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "repeating",
+      "start": 15.26,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "identical",
+      "start": 15.52,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "mistakes,",
+      "start": 15.88,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 16.66,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "relying",
+      "start": 16.98,
+      "end": 17.24,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 17.24,
+      "end": 17.56,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 17.56,
+      "end": 17.8,
+      "match": "exact"
+    },
+    {
+      "word": "upfront",
+      "start": 17.8,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "guides",
+      "start": 18.04,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 18.42,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "proves",
+      "start": 18.7,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "whether",
+      "start": 19.04,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 19.24,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 19.5,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "worked.",
+      "start": 19.84,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "Along",
+      "start": 20.84,
+      "end": 21.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.08,
+      "end": 21.24,
+      "match": "exact"
+    },
+    {
+      "word": "second",
+      "start": 21.24,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "axis,",
+      "start": 21.48,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "controls",
+      "start": 22.08,
+      "end": 22.56,
+      "match": "exact"
+    },
+    {
+      "word": "split",
+      "start": 22.56,
+      "end": 22.78,
+      "match": "exact"
+    },
+    {
+      "word": "between",
+      "start": 22.78,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 23.08,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 23.66,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 23.96,
+      "end": 24.24,
+      "match": "exact"
+    },
+    {
+      "word": "type",
+      "start": 24.24,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "checkers",
+      "start": 24.48,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 24.86,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "inferential",
+      "start": 25.06,
+      "end": 25.46,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 25.46,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "powered",
+      "start": 25.78,
+      "end": 26.12,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 26.12,
+      "end": 26.3,
+      "match": "exact"
+    },
+    {
+      "word": "language",
+      "start": 26.3,
+      "end": 26.58,
+      "match": "exact"
+    },
+    {
+      "word": "models.",
+      "start": 26.58,
+      "end": 26.86,
+      "match": "exact"
+    },
+    {
+      "word": "Strong",
+      "start": 26.86,
+      "end": 27.66,
+      "match": "exact"
+    },
+    {
+      "word": "harnesses",
+      "start": 27.66,
+      "end": 28.38,
+      "match": "exact"
+    },
+    {
+      "word": "pair",
+      "start": 28.38,
+      "end": 28.5,
+      "match": "exact"
+    },
+    {
+      "word": "cheap",
+      "start": 28.5,
+      "end": 28.8,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 28.8,
+      "end": 29.38,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 29.38,
+      "end": 29.66,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 29.66,
+      "end": 29.92,
+      "match": "exact"
+    },
+    {
+      "word": "focused",
+      "start": 29.92,
+      "end": 30.24,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 30.24,
+      "end": 30.52,
+      "match": "exact"
+    },
+    {
+      "word": "judgment.",
+      "start": 30.52,
+      "end": 30.86,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "cleanest",
+      "start": 0.22,
+      "end": 0.58
+    },
+    {
+      "word": "mental",
+      "start": 0.58,
+      "end": 0.74
+    },
+    {
+      "word": "model",
+      "start": 0.74,
+      "end": 1.06
+    },
+    {
+      "word": "for",
+      "start": 1.06,
+      "end": 1.24
+    },
+    {
+      "word": "designing",
+      "start": 1.24,
+      "end": 1.5
+    },
+    {
+      "word": "an",
+      "start": 1.5,
+      "end": 1.68
+    },
+    {
+      "word": "outer",
+      "start": 1.68,
+      "end": 1.86
+    },
+    {
+      "word": "harness",
+      "start": 1.86,
+      "end": 2.16
+    },
+    {
+      "word": "is",
+      "start": 2.16,
+      "end": 2.44
+    },
+    {
+      "word": "a",
+      "start": 2.44,
+      "end": 2.58
+    },
+    {
+      "word": "2x2",
+      "start": 2.58,
+      "end": 3.08
+    },
+    {
+      "word": "control",
+      "start": 3.08,
+      "end": 3.32
+    },
+    {
+      "word": "grid",
+      "start": 3.32,
+      "end": 3.64
+    },
+    {
+      "word": "published",
+      "start": 3.64,
+      "end": 4.0
+    },
+    {
+      "word": "on",
+      "start": 4.0,
+      "end": 4.22
+    },
+    {
+      "word": "Martin",
+      "start": 4.22,
+      "end": 4.44
+    },
+    {
+      "word": "Fowler's",
+      "start": 4.44,
+      "end": 4.88
+    },
+    {
+      "word": "site.",
+      "start": 4.88,
+      "end": 5.06
+    },
+    {
+      "word": "Along",
+      "start": 5.44,
+      "end": 5.82
+    },
+    {
+      "word": "the",
+      "start": 5.82,
+      "end": 5.98
+    },
+    {
+      "word": "first",
+      "start": 5.98,
+      "end": 6.16
+    },
+    {
+      "word": "axis,",
+      "start": 6.16,
+      "end": 6.48
+    },
+    {
+      "word": "guides",
+      "start": 6.74,
+      "end": 7.12
+    },
+    {
+      "word": "provide",
+      "start": 7.12,
+      "end": 7.32
+    },
+    {
+      "word": "upfront",
+      "start": 7.32,
+      "end": 7.72
+    },
+    {
+      "word": "steering",
+      "start": 7.72,
+      "end": 8.1
+    },
+    {
+      "word": "before",
+      "start": 8.1,
+      "end": 8.4
+    },
+    {
+      "word": "an",
+      "start": 8.4,
+      "end": 8.62
+    },
+    {
+      "word": "agent",
+      "start": 8.62,
+      "end": 8.84
+    },
+    {
+      "word": "acts,",
+      "start": 8.84,
+      "end": 9.1
+    },
+    {
+      "word": "while",
+      "start": 9.26,
+      "end": 9.58
+    },
+    {
+      "word": "sensors",
+      "start": 9.58,
+      "end": 9.88
+    },
+    {
+      "word": "deliver",
+      "start": 9.88,
+      "end": 10.14
+    },
+    {
+      "word": "feedback",
+      "start": 10.14,
+      "end": 10.52
+    },
+    {
+      "word": "afterwards",
+      "start": 10.52,
+      "end": 10.98
+    },
+    {
+      "word": "so",
+      "start": 10.98,
+      "end": 11.24
+    },
+    {
+      "word": "the",
+      "start": 11.24,
+      "end": 11.36
+    },
+    {
+      "word": "model",
+      "start": 11.36,
+      "end": 11.6
+    },
+    {
+      "word": "can",
+      "start": 11.6,
+      "end": 11.72
+    },
+    {
+      "word": "inspect",
+      "start": 11.72,
+      "end": 11.98
+    },
+    {
+      "word": "failures",
+      "start": 11.98,
+      "end": 12.44
+    },
+    {
+      "word": "and",
+      "start": 12.44,
+      "end": 12.68
+    },
+    {
+      "word": "repair",
+      "start": 12.68,
+      "end": 12.9
+    },
+    {
+      "word": "them.",
+      "start": 12.9,
+      "end": 13.16
+    },
+    {
+      "word": "Using",
+      "start": 13.4,
+      "end": 13.92
+    },
+    {
+      "word": "feedback",
+      "start": 13.92,
+      "end": 14.28
+    },
+    {
+      "word": "alone",
+      "start": 14.28,
+      "end": 14.58
+    },
+    {
+      "word": "leaves",
+      "start": 14.58,
+      "end": 14.9
+    },
+    {
+      "word": "agents",
+      "start": 14.9,
+      "end": 15.26
+    },
+    {
+      "word": "repeating",
+      "start": 15.26,
+      "end": 15.52
+    },
+    {
+      "word": "identical",
+      "start": 15.52,
+      "end": 15.88
+    },
+    {
+      "word": "mistakes,",
+      "start": 15.88,
+      "end": 16.4
+    },
+    {
+      "word": "while",
+      "start": 16.66,
+      "end": 16.98
+    },
+    {
+      "word": "relying",
+      "start": 16.98,
+      "end": 17.24
+    },
+    {
+      "word": "only",
+      "start": 17.24,
+      "end": 17.56
+    },
+    {
+      "word": "on",
+      "start": 17.56,
+      "end": 17.8
+    },
+    {
+      "word": "upfront",
+      "start": 17.8,
+      "end": 18.04
+    },
+    {
+      "word": "guides",
+      "start": 18.04,
+      "end": 18.42
+    },
+    {
+      "word": "never",
+      "start": 18.42,
+      "end": 18.7
+    },
+    {
+      "word": "proves",
+      "start": 18.7,
+      "end": 19.04
+    },
+    {
+      "word": "whether",
+      "start": 19.04,
+      "end": 19.24
+    },
+    {
+      "word": "rules",
+      "start": 19.24,
+      "end": 19.5
+    },
+    {
+      "word": "actually",
+      "start": 19.5,
+      "end": 19.84
+    },
+    {
+      "word": "worked.",
+      "start": 19.84,
+      "end": 20.26
+    },
+    {
+      "word": "Along",
+      "start": 20.84,
+      "end": 21.08
+    },
+    {
+      "word": "the",
+      "start": 21.08,
+      "end": 21.24
+    },
+    {
+      "word": "second",
+      "start": 21.24,
+      "end": 21.48
+    },
+    {
+      "word": "axis,",
+      "start": 21.48,
+      "end": 21.78
+    },
+    {
+      "word": "controls",
+      "start": 22.08,
+      "end": 22.56
+    },
+    {
+      "word": "split",
+      "start": 22.56,
+      "end": 22.78
+    },
+    {
+      "word": "between",
+      "start": 22.78,
+      "end": 23.08
+    },
+    {
+      "word": "deterministic",
+      "start": 23.08,
+      "end": 23.66
+    },
+    {
+      "word": "scripts",
+      "start": 23.66,
+      "end": 23.96
+    },
+    {
+      "word": "like",
+      "start": 23.96,
+      "end": 24.24
+    },
+    {
+      "word": "type",
+      "start": 24.24,
+      "end": 24.48
+    },
+    {
+      "word": "checkers",
+      "start": 24.48,
+      "end": 24.86
+    },
+    {
+      "word": "and",
+      "start": 24.86,
+      "end": 25.06
+    },
+    {
+      "word": "inferential",
+      "start": 25.06,
+      "end": 25.46
+    },
+    {
+      "word": "tools",
+      "start": 25.46,
+      "end": 25.78
+    },
+    {
+      "word": "powered",
+      "start": 25.78,
+      "end": 26.12
+    },
+    {
+      "word": "by",
+      "start": 26.12,
+      "end": 26.3
+    },
+    {
+      "word": "language",
+      "start": 26.3,
+      "end": 26.58
+    },
+    {
+      "word": "models.",
+      "start": 26.58,
+      "end": 26.86
+    },
+    {
+      "word": "Strong",
+      "start": 26.86,
+      "end": 27.66
+    },
+    {
+      "word": "harnesses",
+      "start": 27.66,
+      "end": 28.38
+    },
+    {
+      "word": "pair",
+      "start": 28.38,
+      "end": 28.5
+    },
+    {
+      "word": "cheap",
+      "start": 28.5,
+      "end": 28.8
+    },
+    {
+      "word": "deterministic",
+      "start": 28.8,
+      "end": 29.38
+    },
+    {
+      "word": "checks",
+      "start": 29.38,
+      "end": 29.66
+    },
+    {
+      "word": "with",
+      "start": 29.66,
+      "end": 29.92
+    },
+    {
+      "word": "focused",
+      "start": 29.92,
+      "end": 30.24
+    },
+    {
+      "word": "model",
+      "start": 30.24,
+      "end": 30.52
+    },
+    {
+      "word": "judgment.",
+      "start": 30.52,
+      "end": 30.86
+    }
+  ]
+}

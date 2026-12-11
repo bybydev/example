@@ -1,0 +1,1121 @@
+{
+  "audio": "002.to-understand-what.mp3",
+  "paragraph": 2,
+  "text": "To understand what harness engineering actually means, trace how working with models evolved across three layers. Prompt engineering focused on wording a single request clearly. Context engineering zoomed out to curate which files, memories, and tool outputs enter the active window. Harness engineering steps back even further. It treats the entire system surrounding the model as an engineered product, including system instructions, tool interfaces, execution sandboxes, verification hooks, and recovery loops. LangChain captured this in a crisp formula: an agent equals a model plus its harness. Raw intelligence provides the horsepower, while the harness channels that energy into dependable work.",
+  "transcript": "To understand what harness engineering actually means, trace how working with models evolved across three layers. Prompt engineering focused on wording a single request clearly. Context engineering zoomed out to curate which files, memories, and tool outputs enter the active window. Harness engineering steps back even further. It treats the entire system surrounding the model as an engineered product, including system instructions, tool interfaces, execution sandboxes, verification hooks, and recovery loops. Langchain captured this in a crisp formula, an agent equals a model plus its harness. Raw intelligence provides the horsepower, while the harness channels that energy into dependable work.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 36.56,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "understand",
+      "start": 0.24,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 0.58,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 0.86,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 1.14,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 1.52,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "means,",
+      "start": 1.96,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "trace",
+      "start": 2.6,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 3.12,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "working",
+      "start": 3.36,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 3.66,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 3.82,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "evolved",
+      "start": 4.16,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 4.42,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 4.76,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "layers.",
+      "start": 5.14,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "Prompt",
+      "start": 6.04,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 6.44,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "focused",
+      "start": 6.7,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 7.18,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "wording",
+      "start": 7.5,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.74,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 7.94,
+      "end": 8.2,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 8.2,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "clearly.",
+      "start": 8.54,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "Context",
+      "start": 9.38,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 10.02,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "zoomed",
+      "start": 10.36,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 10.92,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.1,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "curate",
+      "start": 11.24,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 11.6,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "files,",
+      "start": 11.78,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "memories,",
+      "start": 12.4,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.94,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 13.1,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "outputs",
+      "start": 13.28,
+      "end": 13.56,
+      "match": "exact"
+    },
+    {
+      "word": "enter",
+      "start": 13.56,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.98,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "active",
+      "start": 14.16,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "window.",
+      "start": 14.38,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "Harness",
+      "start": 14.98,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 15.54,
+      "end": 15.98,
+      "match": "exact"
+    },
+    {
+      "word": "steps",
+      "start": 15.98,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 16.34,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 16.66,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "further.",
+      "start": 16.94,
+      "end": 17.28,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 17.5,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "treats",
+      "start": 17.84,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.04,
+      "end": 18.2,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 18.2,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 18.42,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "surrounding",
+      "start": 18.9,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.24,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 19.54,
+      "end": 19.76,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 19.76,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 19.96,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "engineered",
+      "start": 20.06,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "product,",
+      "start": 20.36,
+      "end": 20.74,
+      "match": "exact"
+    },
+    {
+      "word": "including",
+      "start": 20.96,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 21.26,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "instructions,",
+      "start": 21.68,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 22.46,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "interfaces,",
+      "start": 22.64,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 23.48,
+      "end": 23.88,
+      "match": "exact"
+    },
+    {
+      "word": "sandboxes,",
+      "start": 23.88,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 24.86,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "hooks,",
+      "start": 25.24,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.92,
+      "end": 26.06,
+      "match": "exact"
+    },
+    {
+      "word": "recovery",
+      "start": 26.06,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "loops.",
+      "start": 26.28,
+      "end": 26.68,
+      "match": "exact"
+    },
+    {
+      "word": "LangChain",
+      "start": 26.68,
+      "end": 27.64,
+      "match": "exact"
+    },
+    {
+      "word": "captured",
+      "start": 27.64,
+      "end": 27.96,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 27.96,
+      "end": 28.26,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 28.26,
+      "end": 28.42,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 28.42,
+      "end": 28.5,
+      "match": "exact"
+    },
+    {
+      "word": "crisp",
+      "start": 28.5,
+      "end": 28.7,
+      "match": "exact"
+    },
+    {
+      "word": "formula:",
+      "start": 28.7,
+      "end": 29.08,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 29.28,
+      "end": 29.6,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 29.6,
+      "end": 29.9,
+      "match": "exact"
+    },
+    {
+      "word": "equals",
+      "start": 29.9,
+      "end": 30.14,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 30.14,
+      "end": 30.3,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 30.3,
+      "end": 30.54,
+      "match": "exact"
+    },
+    {
+      "word": "plus",
+      "start": 30.54,
+      "end": 30.78,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 30.78,
+      "end": 30.96,
+      "match": "exact"
+    },
+    {
+      "word": "harness.",
+      "start": 30.96,
+      "end": 31.2,
+      "match": "exact"
+    },
+    {
+      "word": "Raw",
+      "start": 31.58,
+      "end": 32.1,
+      "match": "exact"
+    },
+    {
+      "word": "intelligence",
+      "start": 32.1,
+      "end": 32.44,
+      "match": "exact"
+    },
+    {
+      "word": "provides",
+      "start": 32.44,
+      "end": 32.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 32.92,
+      "end": 33.24,
+      "match": "exact"
+    },
+    {
+      "word": "horsepower,",
+      "start": 33.24,
+      "end": 33.52,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 33.82,
+      "end": 34.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 34.04,
+      "end": 34.14,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 34.14,
+      "end": 34.4,
+      "match": "exact"
+    },
+    {
+      "word": "channels",
+      "start": 34.4,
+      "end": 34.78,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 34.78,
+      "end": 34.94,
+      "match": "exact"
+    },
+    {
+      "word": "energy",
+      "start": 34.94,
+      "end": 35.26,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 35.26,
+      "end": 35.54,
+      "match": "exact"
+    },
+    {
+      "word": "dependable",
+      "start": 35.54,
+      "end": 35.98,
+      "match": "exact"
+    },
+    {
+      "word": "work.",
+      "start": 35.98,
+      "end": 36.2,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "understand",
+      "start": 0.24,
+      "end": 0.58
+    },
+    {
+      "word": "what",
+      "start": 0.58,
+      "end": 0.86
+    },
+    {
+      "word": "harness",
+      "start": 0.86,
+      "end": 1.14
+    },
+    {
+      "word": "engineering",
+      "start": 1.14,
+      "end": 1.52
+    },
+    {
+      "word": "actually",
+      "start": 1.52,
+      "end": 1.96
+    },
+    {
+      "word": "means,",
+      "start": 1.96,
+      "end": 2.34
+    },
+    {
+      "word": "trace",
+      "start": 2.6,
+      "end": 3.12
+    },
+    {
+      "word": "how",
+      "start": 3.12,
+      "end": 3.36
+    },
+    {
+      "word": "working",
+      "start": 3.36,
+      "end": 3.66
+    },
+    {
+      "word": "with",
+      "start": 3.66,
+      "end": 3.82
+    },
+    {
+      "word": "models",
+      "start": 3.82,
+      "end": 4.16
+    },
+    {
+      "word": "evolved",
+      "start": 4.16,
+      "end": 4.42
+    },
+    {
+      "word": "across",
+      "start": 4.42,
+      "end": 4.76
+    },
+    {
+      "word": "three",
+      "start": 4.76,
+      "end": 5.14
+    },
+    {
+      "word": "layers.",
+      "start": 5.14,
+      "end": 5.48
+    },
+    {
+      "word": "Prompt",
+      "start": 6.04,
+      "end": 6.44
+    },
+    {
+      "word": "engineering",
+      "start": 6.44,
+      "end": 6.7
+    },
+    {
+      "word": "focused",
+      "start": 6.7,
+      "end": 7.18
+    },
+    {
+      "word": "on",
+      "start": 7.18,
+      "end": 7.5
+    },
+    {
+      "word": "wording",
+      "start": 7.5,
+      "end": 7.74
+    },
+    {
+      "word": "a",
+      "start": 7.74,
+      "end": 7.94
+    },
+    {
+      "word": "single",
+      "start": 7.94,
+      "end": 8.2
+    },
+    {
+      "word": "request",
+      "start": 8.2,
+      "end": 8.54
+    },
+    {
+      "word": "clearly.",
+      "start": 8.54,
+      "end": 9.0
+    },
+    {
+      "word": "Context",
+      "start": 9.38,
+      "end": 10.02
+    },
+    {
+      "word": "engineering",
+      "start": 10.02,
+      "end": 10.36
+    },
+    {
+      "word": "zoomed",
+      "start": 10.36,
+      "end": 10.92
+    },
+    {
+      "word": "out",
+      "start": 10.92,
+      "end": 11.1
+    },
+    {
+      "word": "to",
+      "start": 11.1,
+      "end": 11.24
+    },
+    {
+      "word": "curate",
+      "start": 11.24,
+      "end": 11.6
+    },
+    {
+      "word": "which",
+      "start": 11.6,
+      "end": 11.78
+    },
+    {
+      "word": "files,",
+      "start": 11.78,
+      "end": 12.28
+    },
+    {
+      "word": "memories,",
+      "start": 12.4,
+      "end": 12.76
+    },
+    {
+      "word": "and",
+      "start": 12.94,
+      "end": 13.1
+    },
+    {
+      "word": "tool",
+      "start": 13.1,
+      "end": 13.28
+    },
+    {
+      "word": "outputs",
+      "start": 13.28,
+      "end": 13.56
+    },
+    {
+      "word": "enter",
+      "start": 13.56,
+      "end": 13.98
+    },
+    {
+      "word": "the",
+      "start": 13.98,
+      "end": 14.16
+    },
+    {
+      "word": "active",
+      "start": 14.16,
+      "end": 14.38
+    },
+    {
+      "word": "window.",
+      "start": 14.38,
+      "end": 14.66
+    },
+    {
+      "word": "Harness",
+      "start": 14.98,
+      "end": 15.54
+    },
+    {
+      "word": "engineering",
+      "start": 15.54,
+      "end": 15.98
+    },
+    {
+      "word": "steps",
+      "start": 15.98,
+      "end": 16.34
+    },
+    {
+      "word": "back",
+      "start": 16.34,
+      "end": 16.66
+    },
+    {
+      "word": "even",
+      "start": 16.66,
+      "end": 16.94
+    },
+    {
+      "word": "further.",
+      "start": 16.94,
+      "end": 17.28
+    },
+    {
+      "word": "It",
+      "start": 17.5,
+      "end": 17.84
+    },
+    {
+      "word": "treats",
+      "start": 17.84,
+      "end": 18.04
+    },
+    {
+      "word": "the",
+      "start": 18.04,
+      "end": 18.2
+    },
+    {
+      "word": "entire",
+      "start": 18.2,
+      "end": 18.42
+    },
+    {
+      "word": "system",
+      "start": 18.42,
+      "end": 18.9
+    },
+    {
+      "word": "surrounding",
+      "start": 18.9,
+      "end": 19.24
+    },
+    {
+      "word": "the",
+      "start": 19.24,
+      "end": 19.54
+    },
+    {
+      "word": "model",
+      "start": 19.54,
+      "end": 19.76
+    },
+    {
+      "word": "as",
+      "start": 19.76,
+      "end": 19.96
+    },
+    {
+      "word": "an",
+      "start": 19.96,
+      "end": 20.06
+    },
+    {
+      "word": "engineered",
+      "start": 20.06,
+      "end": 20.36
+    },
+    {
+      "word": "product,",
+      "start": 20.36,
+      "end": 20.74
+    },
+    {
+      "word": "including",
+      "start": 20.96,
+      "end": 21.26
+    },
+    {
+      "word": "system",
+      "start": 21.26,
+      "end": 21.68
+    },
+    {
+      "word": "instructions,",
+      "start": 21.68,
+      "end": 22.12
+    },
+    {
+      "word": "tool",
+      "start": 22.46,
+      "end": 22.64
+    },
+    {
+      "word": "interfaces,",
+      "start": 22.64,
+      "end": 23.1
+    },
+    {
+      "word": "execution",
+      "start": 23.48,
+      "end": 23.88
+    },
+    {
+      "word": "sandboxes,",
+      "start": 23.88,
+      "end": 24.84
+    },
+    {
+      "word": "verification",
+      "start": 24.86,
+      "end": 25.24
+    },
+    {
+      "word": "hooks,",
+      "start": 25.24,
+      "end": 25.78
+    },
+    {
+      "word": "and",
+      "start": 25.92,
+      "end": 26.06
+    },
+    {
+      "word": "recovery",
+      "start": 26.06,
+      "end": 26.28
+    },
+    {
+      "word": "loops.",
+      "start": 26.28,
+      "end": 26.68
+    },
+    {
+      "word": "Langchain",
+      "start": 26.68,
+      "end": 27.64
+    },
+    {
+      "word": "captured",
+      "start": 27.64,
+      "end": 27.96
+    },
+    {
+      "word": "this",
+      "start": 27.96,
+      "end": 28.26
+    },
+    {
+      "word": "in",
+      "start": 28.26,
+      "end": 28.42
+    },
+    {
+      "word": "a",
+      "start": 28.42,
+      "end": 28.5
+    },
+    {
+      "word": "crisp",
+      "start": 28.5,
+      "end": 28.7
+    },
+    {
+      "word": "formula,",
+      "start": 28.7,
+      "end": 29.08
+    },
+    {
+      "word": "an",
+      "start": 29.28,
+      "end": 29.6
+    },
+    {
+      "word": "agent",
+      "start": 29.6,
+      "end": 29.9
+    },
+    {
+      "word": "equals",
+      "start": 29.9,
+      "end": 30.14
+    },
+    {
+      "word": "a",
+      "start": 30.14,
+      "end": 30.3
+    },
+    {
+      "word": "model",
+      "start": 30.3,
+      "end": 30.54
+    },
+    {
+      "word": "plus",
+      "start": 30.54,
+      "end": 30.78
+    },
+    {
+      "word": "its",
+      "start": 30.78,
+      "end": 30.96
+    },
+    {
+      "word": "harness.",
+      "start": 30.96,
+      "end": 31.2
+    },
+    {
+      "word": "Raw",
+      "start": 31.58,
+      "end": 32.1
+    },
+    {
+      "word": "intelligence",
+      "start": 32.1,
+      "end": 32.44
+    },
+    {
+      "word": "provides",
+      "start": 32.44,
+      "end": 32.92
+    },
+    {
+      "word": "the",
+      "start": 32.92,
+      "end": 33.24
+    },
+    {
+      "word": "horsepower,",
+      "start": 33.24,
+      "end": 33.52
+    },
+    {
+      "word": "while",
+      "start": 33.82,
+      "end": 34.04
+    },
+    {
+      "word": "the",
+      "start": 34.04,
+      "end": 34.14
+    },
+    {
+      "word": "harness",
+      "start": 34.14,
+      "end": 34.4
+    },
+    {
+      "word": "channels",
+      "start": 34.4,
+      "end": 34.78
+    },
+    {
+      "word": "that",
+      "start": 34.78,
+      "end": 34.94
+    },
+    {
+      "word": "energy",
+      "start": 34.94,
+      "end": 35.26
+    },
+    {
+      "word": "into",
+      "start": 35.26,
+      "end": 35.54
+    },
+    {
+      "word": "dependable",
+      "start": 35.54,
+      "end": 35.98
+    },
+    {
+      "word": "work.",
+      "start": 35.98,
+      "end": 36.2
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "slug": "harness-engineering-explained-why-the-wrapper-beats-the-model",
+  "slug": "harness-engineering-explained-wrapper-beats-model",
   "title": "Harness Engineering Explained: Why the Wrapper Beats the Model",
   "fps": 30,
   "width": 1920,
@@ -30,23 +30,61 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The Wrapper Beat the Model",
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-from-prompts-to-harnesses",
+      "title": "From Prompting to Harness Engineering",
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "03-guides-and-sensors",
+      "title": "The 2x2 Matrix: Guides vs. Sensors",
       "paragraphs": [
-        3
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "04-anatomy-of-a-14-point-gain",
+      "title": "How LangChain Gained 13.7 Points",
+      "paragraphs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-the-steering-loop",
+      "title": "The Steering Loop & The 20x Cost Trap",
+      "paragraphs": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "06-your-first-outer-harness",
+      "title": "Building a High-Leverage Outer Harness",
+      "paragraphs": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "07-recap-and-outro",
+      "title": "The Harness Playbook, Recap & Outro",
+      "paragraphs": [
+        16,
+        17
       ]
     }
   ]

@@ -1,3 +1,7 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The Wrapper Beat the Model
+00:36 From Prompting to Harness Engineering
+01:50 The 2x2 Matrix: Guides vs. Sensors
+03:37 How LangChain Gained 13.7 Points
+05:24 The Steering Loop & The 20x Cost Trap
+07:09 Building a High-Leverage Outer Harness
+08:55 The Harness Playbook, Recap & Outro

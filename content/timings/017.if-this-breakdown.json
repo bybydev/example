@@ -1,0 +1,560 @@
+{
+  "audio": "017.if-this-breakdown.mp3",
+  "paragraph": 17,
+  "text": "If this breakdown helped clarify how harness engineering boosts agent reliability, hit like, subscribe to the channel, and drop a comment sharing the single guardrail or script that improved your own coding agents the most. Thanks so much for watching, and I will see you in the next one.",
+  "transcript": "If this breakdown helped clarify how Harness Engineering boosts agent reliability, hit like, subscribe to the channel, and drop a comment sharing the single guardrail or script that improved your own coding agents the most. Thanks so much for watching, and I will see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 13.64,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.32,
+      "end": 0.44,
+      "match": "exact"
+    },
+    {
+      "word": "breakdown",
+      "start": 0.44,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 0.78,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "clarify",
+      "start": 1.1,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 1.5,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 1.84,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 2.12,
+      "end": 2.48,
+      "match": "exact"
+    },
+    {
+      "word": "boosts",
+      "start": 2.48,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 3.14,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "reliability,",
+      "start": 3.28,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 4.12,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "like,",
+      "start": 4.42,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 4.86,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.18,
+      "end": 5.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.5,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "channel,",
+      "start": 5.56,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.0,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "drop",
+      "start": 6.28,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.46,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 6.58,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "sharing",
+      "start": 6.88,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.18,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 7.38,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "guardrail",
+      "start": 7.64,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 8.16,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "script",
+      "start": 8.28,
+      "end": 8.58,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.58,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "improved",
+      "start": 8.76,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 9.06,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 9.28,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 9.44,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 9.68,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.02,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "most.",
+      "start": 10.2,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 10.72,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 11.16,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 11.28,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 11.48,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 11.62,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.06,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "I",
+      "start": 12.2,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 12.28,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 12.38,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 12.54,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 12.72,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.88,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 12.94,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 13.14,
+      "end": 13.34,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "this",
+      "start": 0.32,
+      "end": 0.44
+    },
+    {
+      "word": "breakdown",
+      "start": 0.44,
+      "end": 0.78
+    },
+    {
+      "word": "helped",
+      "start": 0.78,
+      "end": 1.1
+    },
+    {
+      "word": "clarify",
+      "start": 1.1,
+      "end": 1.5
+    },
+    {
+      "word": "how",
+      "start": 1.5,
+      "end": 1.84
+    },
+    {
+      "word": "Harness",
+      "start": 1.84,
+      "end": 2.12
+    },
+    {
+      "word": "Engineering",
+      "start": 2.12,
+      "end": 2.48
+    },
+    {
+      "word": "boosts",
+      "start": 2.48,
+      "end": 3.14
+    },
+    {
+      "word": "agent",
+      "start": 3.14,
+      "end": 3.28
+    },
+    {
+      "word": "reliability,",
+      "start": 3.28,
+      "end": 3.72
+    },
+    {
+      "word": "hit",
+      "start": 4.12,
+      "end": 4.42
+    },
+    {
+      "word": "like,",
+      "start": 4.42,
+      "end": 4.7
+    },
+    {
+      "word": "subscribe",
+      "start": 4.86,
+      "end": 5.18
+    },
+    {
+      "word": "to",
+      "start": 5.18,
+      "end": 5.5
+    },
+    {
+      "word": "the",
+      "start": 5.5,
+      "end": 5.56
+    },
+    {
+      "word": "channel,",
+      "start": 5.56,
+      "end": 5.86
+    },
+    {
+      "word": "and",
+      "start": 6.0,
+      "end": 6.28
+    },
+    {
+      "word": "drop",
+      "start": 6.28,
+      "end": 6.46
+    },
+    {
+      "word": "a",
+      "start": 6.46,
+      "end": 6.58
+    },
+    {
+      "word": "comment",
+      "start": 6.58,
+      "end": 6.88
+    },
+    {
+      "word": "sharing",
+      "start": 6.88,
+      "end": 7.18
+    },
+    {
+      "word": "the",
+      "start": 7.18,
+      "end": 7.38
+    },
+    {
+      "word": "single",
+      "start": 7.38,
+      "end": 7.64
+    },
+    {
+      "word": "guardrail",
+      "start": 7.64,
+      "end": 8.16
+    },
+    {
+      "word": "or",
+      "start": 8.16,
+      "end": 8.28
+    },
+    {
+      "word": "script",
+      "start": 8.28,
+      "end": 8.58
+    },
+    {
+      "word": "that",
+      "start": 8.58,
+      "end": 8.76
+    },
+    {
+      "word": "improved",
+      "start": 8.76,
+      "end": 9.06
+    },
+    {
+      "word": "your",
+      "start": 9.06,
+      "end": 9.28
+    },
+    {
+      "word": "own",
+      "start": 9.28,
+      "end": 9.44
+    },
+    {
+      "word": "coding",
+      "start": 9.44,
+      "end": 9.68
+    },
+    {
+      "word": "agents",
+      "start": 9.68,
+      "end": 10.02
+    },
+    {
+      "word": "the",
+      "start": 10.02,
+      "end": 10.2
+    },
+    {
+      "word": "most.",
+      "start": 10.2,
+      "end": 10.42
+    },
+    {
+      "word": "Thanks",
+      "start": 10.72,
+      "end": 11.16
+    },
+    {
+      "word": "so",
+      "start": 11.16,
+      "end": 11.28
+    },
+    {
+      "word": "much",
+      "start": 11.28,
+      "end": 11.48
+    },
+    {
+      "word": "for",
+      "start": 11.48,
+      "end": 11.62
+    },
+    {
+      "word": "watching,",
+      "start": 11.62,
+      "end": 11.94
+    },
+    {
+      "word": "and",
+      "start": 12.06,
+      "end": 12.2
+    },
+    {
+      "word": "I",
+      "start": 12.2,
+      "end": 12.28
+    },
+    {
+      "word": "will",
+      "start": 12.28,
+      "end": 12.38
+    },
+    {
+      "word": "see",
+      "start": 12.38,
+      "end": 12.54
+    },
+    {
+      "word": "you",
+      "start": 12.54,
+      "end": 12.72
+    },
+    {
+      "word": "in",
+      "start": 12.72,
+      "end": 12.88
+    },
+    {
+      "word": "the",
+      "start": 12.88,
+      "end": 12.94
+    },
+    {
+      "word": "next",
+      "start": 12.94,
+      "end": 13.14
+    },
+    {
+      "word": "one.",
+      "start": 13.14,
+      "end": 13.34
+    }
+  ]
+}

@@ -1,0 +1,1236 @@
+{
+  "audio": "012.harness-engineering-also.mp3",
+  "paragraph": 12,
+  "text": "Harness engineering also comes with two sharp traps: runaway cost and scaffolding rot. In March twenty twenty six, Anthropic tested the same product prompt on a solo agent versus a full three agent planner, generator, and evaluator harness. The solo run took twenty minutes and cost nine dollars, leaving an unplayable app. The full harness delivered sixteen working features, yet ran for six hours and spent two hundred dollars, over twenty times more. Even more important, Anthropic noted that every harness component encodes an assumption about what today's model cannot do alone. As frontier models improve, yesterday's clever scaffolding becomes dead weight that teams must regularly benchmark and delete.",
+  "transcript": "Harness engineering also comes with two sharp traps, runaway cost and scaffolding rot. In March 2026, Anthropic tested the same product prompt on a solo agent versus a full three-agent planner, generator, and evaluator harness. The solo run took 20 minutes and cost $9, leaving an unplayable app. The full harness delivered 16 working features, yet ran for six hours and spent $200, over 20 times more. Even more important, Anthropic noted that every harness component encodes an assumption about what today's model cannot do alone. As frontier models improve, yesterday's clever scaffolding becomes dead weight the teams must regularly benchmark and delete.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 5
+    }
+  ],
+  "duration": 35.64,
+  "failed_words": 5,
+  "failures": [
+    {
+      "index": 47,
+      "word": "dollars,",
+      "match": "interpolated",
+      "heard": "",
+      "start": 15.32
+    },
+    {
+      "index": 66,
+      "word": "two",
+      "match": "approx",
+      "heard": "$200,",
+      "start": 21.06
+    },
+    {
+      "index": 67,
+      "word": "hundred",
+      "match": "approx",
+      "heard": "$200,",
+      "start": 21.103
+    },
+    {
+      "index": 68,
+      "word": "dollars,",
+      "match": "approx",
+      "heard": "$200,",
+      "start": 21.401
+    },
+    {
+      "index": 102,
+      "word": "that",
+      "match": "approx",
+      "heard": "the",
+      "start": 33.14
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Harness",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 0.38,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 0.7,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "comes",
+      "start": 1.14,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 1.46,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 1.7,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "sharp",
+      "start": 1.9,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "traps:",
+      "start": 2.24,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "runaway",
+      "start": 2.84,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 3.42,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.74,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "scaffolding",
+      "start": 4.04,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "rot.",
+      "start": 4.58,
+      "end": 4.74,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 4.94,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "March",
+      "start": 5.46,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 5.64,
+      "end": 5.864,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 5.864,
+      "end": 6.088,
+      "match": "exact"
+    },
+    {
+      "word": "six,",
+      "start": 6.088,
+      "end": 6.2,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 6.54,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "tested",
+      "start": 6.86,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.16,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 7.44,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "product",
+      "start": 7.66,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 7.92,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 8.22,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.42,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "solo",
+      "start": 8.5,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.7,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "versus",
+      "start": 9.0,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.4,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 9.58,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 9.7,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 10.0,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "planner,",
+      "start": 10.36,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "generator,",
+      "start": 10.84,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.5,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "evaluator",
+      "start": 11.64,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "harness.",
+      "start": 12.08,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 12.64,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "solo",
+      "start": 13.2,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 13.42,
+      "end": 13.66,
+      "match": "exact"
+    },
+    {
+      "word": "took",
+      "start": 13.66,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 13.82,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "minutes",
+      "start": 14.08,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.38,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 14.54,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "nine",
+      "start": 14.76,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "dollars,",
+      "start": 15.32,
+      "end": 15.38,
+      "match": "interpolated",
+      "heard": ""
+    },
+    {
+      "word": "leaving",
+      "start": 15.38,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 15.68,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "unplayable",
+      "start": 15.88,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "app.",
+      "start": 16.4,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 16.92,
+      "end": 17.32,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 17.32,
+      "end": 17.46,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 17.46,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "delivered",
+      "start": 17.72,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "sixteen",
+      "start": 18.02,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "working",
+      "start": 18.46,
+      "end": 18.8,
+      "match": "exact"
+    },
+    {
+      "word": "features,",
+      "start": 18.8,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "yet",
+      "start": 19.44,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "ran",
+      "start": 19.72,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 19.84,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 20.06,
+      "end": 20.28,
+      "match": "exact"
+    },
+    {
+      "word": "hours",
+      "start": 20.28,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.62,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "spent",
+      "start": 20.9,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 21.06,
+      "end": 21.103,
+      "match": "approx",
+      "heard": "$200,"
+    },
+    {
+      "word": "hundred",
+      "start": 21.103,
+      "end": 21.401,
+      "match": "approx",
+      "heard": "$200,"
+    },
+    {
+      "word": "dollars,",
+      "start": 21.401,
+      "end": 21.7,
+      "match": "approx",
+      "heard": "$200,"
+    },
+    {
+      "word": "over",
+      "start": 21.88,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 22.4,
+      "end": 22.7,
+      "match": "exact"
+    },
+    {
+      "word": "times",
+      "start": 22.7,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "more.",
+      "start": 22.98,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 23.52,
+      "end": 24.02,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 24.02,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "important,",
+      "start": 24.18,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 24.7,
+      "end": 25.04,
+      "match": "exact"
+    },
+    {
+      "word": "noted",
+      "start": 25.04,
+      "end": 25.36,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 25.36,
+      "end": 25.58,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 25.58,
+      "end": 25.8,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 25.8,
+      "end": 26.1,
+      "match": "exact"
+    },
+    {
+      "word": "component",
+      "start": 26.1,
+      "end": 26.42,
+      "match": "exact"
+    },
+    {
+      "word": "encodes",
+      "start": 26.42,
+      "end": 26.98,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 26.98,
+      "end": 27.08,
+      "match": "exact"
+    },
+    {
+      "word": "assumption",
+      "start": 27.08,
+      "end": 27.32,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 27.32,
+      "end": 27.64,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 27.64,
+      "end": 27.8,
+      "match": "exact"
+    },
+    {
+      "word": "today's",
+      "start": 27.8,
+      "end": 28.16,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 28.16,
+      "end": 28.34,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 28.34,
+      "end": 28.64,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 28.64,
+      "end": 28.88,
+      "match": "exact"
+    },
+    {
+      "word": "alone.",
+      "start": 28.88,
+      "end": 29.1,
+      "match": "exact"
+    },
+    {
+      "word": "As",
+      "start": 29.1,
+      "end": 29.8,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 29.8,
+      "end": 30.18,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 30.18,
+      "end": 30.46,
+      "match": "exact"
+    },
+    {
+      "word": "improve,",
+      "start": 30.46,
+      "end": 30.82,
+      "match": "exact"
+    },
+    {
+      "word": "yesterday's",
+      "start": 31.12,
+      "end": 31.6,
+      "match": "exact"
+    },
+    {
+      "word": "clever",
+      "start": 31.6,
+      "end": 31.78,
+      "match": "exact"
+    },
+    {
+      "word": "scaffolding",
+      "start": 31.78,
+      "end": 32.38,
+      "match": "exact"
+    },
+    {
+      "word": "becomes",
+      "start": 32.38,
+      "end": 32.56,
+      "match": "exact"
+    },
+    {
+      "word": "dead",
+      "start": 32.56,
+      "end": 32.88,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 32.88,
+      "end": 33.14,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 33.14,
+      "end": 33.34,
+      "match": "approx",
+      "heard": "the"
+    },
+    {
+      "word": "teams",
+      "start": 33.34,
+      "end": 33.6,
+      "match": "exact"
+    },
+    {
+      "word": "must",
+      "start": 33.6,
+      "end": 33.78,
+      "match": "exact"
+    },
+    {
+      "word": "regularly",
+      "start": 33.78,
+      "end": 34.08,
+      "match": "exact"
+    },
+    {
+      "word": "benchmark",
+      "start": 34.08,
+      "end": 34.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 34.5,
+      "end": 34.9,
+      "match": "exact"
+    },
+    {
+      "word": "delete.",
+      "start": 34.9,
+      "end": 35.12,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Harness",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "engineering",
+      "start": 0.38,
+      "end": 0.7
+    },
+    {
+      "word": "also",
+      "start": 0.7,
+      "end": 1.14
+    },
+    {
+      "word": "comes",
+      "start": 1.14,
+      "end": 1.46
+    },
+    {
+      "word": "with",
+      "start": 1.46,
+      "end": 1.7
+    },
+    {
+      "word": "two",
+      "start": 1.7,
+      "end": 1.9
+    },
+    {
+      "word": "sharp",
+      "start": 1.9,
+      "end": 2.24
+    },
+    {
+      "word": "traps,",
+      "start": 2.24,
+      "end": 2.52
+    },
+    {
+      "word": "runaway",
+      "start": 2.84,
+      "end": 3.42
+    },
+    {
+      "word": "cost",
+      "start": 3.42,
+      "end": 3.74
+    },
+    {
+      "word": "and",
+      "start": 3.74,
+      "end": 4.04
+    },
+    {
+      "word": "scaffolding",
+      "start": 4.04,
+      "end": 4.58
+    },
+    {
+      "word": "rot.",
+      "start": 4.58,
+      "end": 4.74
+    },
+    {
+      "word": "In",
+      "start": 4.94,
+      "end": 5.46
+    },
+    {
+      "word": "March",
+      "start": 5.46,
+      "end": 5.64
+    },
+    {
+      "word": "2026,",
+      "start": 5.64,
+      "end": 6.2
+    },
+    {
+      "word": "Anthropic",
+      "start": 6.54,
+      "end": 6.86
+    },
+    {
+      "word": "tested",
+      "start": 6.86,
+      "end": 7.16
+    },
+    {
+      "word": "the",
+      "start": 7.16,
+      "end": 7.44
+    },
+    {
+      "word": "same",
+      "start": 7.44,
+      "end": 7.66
+    },
+    {
+      "word": "product",
+      "start": 7.66,
+      "end": 7.92
+    },
+    {
+      "word": "prompt",
+      "start": 7.92,
+      "end": 8.22
+    },
+    {
+      "word": "on",
+      "start": 8.22,
+      "end": 8.42
+    },
+    {
+      "word": "a",
+      "start": 8.42,
+      "end": 8.5
+    },
+    {
+      "word": "solo",
+      "start": 8.5,
+      "end": 8.7
+    },
+    {
+      "word": "agent",
+      "start": 8.7,
+      "end": 9.0
+    },
+    {
+      "word": "versus",
+      "start": 9.0,
+      "end": 9.4
+    },
+    {
+      "word": "a",
+      "start": 9.4,
+      "end": 9.58
+    },
+    {
+      "word": "full",
+      "start": 9.58,
+      "end": 9.7
+    },
+    {
+      "word": "three",
+      "start": 9.7,
+      "end": 10.0
+    },
+    {
+      "word": "-agent",
+      "start": 10.0,
+      "end": 10.36
+    },
+    {
+      "word": "planner,",
+      "start": 10.36,
+      "end": 10.58
+    },
+    {
+      "word": "generator,",
+      "start": 10.84,
+      "end": 11.28
+    },
+    {
+      "word": "and",
+      "start": 11.5,
+      "end": 11.64
+    },
+    {
+      "word": "evaluator",
+      "start": 11.64,
+      "end": 12.08
+    },
+    {
+      "word": "harness.",
+      "start": 12.08,
+      "end": 12.3
+    },
+    {
+      "word": "The",
+      "start": 12.64,
+      "end": 13.2
+    },
+    {
+      "word": "solo",
+      "start": 13.2,
+      "end": 13.42
+    },
+    {
+      "word": "run",
+      "start": 13.42,
+      "end": 13.66
+    },
+    {
+      "word": "took",
+      "start": 13.66,
+      "end": 13.82
+    },
+    {
+      "word": "20",
+      "start": 13.82,
+      "end": 14.08
+    },
+    {
+      "word": "minutes",
+      "start": 14.08,
+      "end": 14.38
+    },
+    {
+      "word": "and",
+      "start": 14.38,
+      "end": 14.54
+    },
+    {
+      "word": "cost",
+      "start": 14.54,
+      "end": 14.76
+    },
+    {
+      "word": "$9,",
+      "start": 14.76,
+      "end": 15.32
+    },
+    {
+      "word": "leaving",
+      "start": 15.38,
+      "end": 15.68
+    },
+    {
+      "word": "an",
+      "start": 15.68,
+      "end": 15.88
+    },
+    {
+      "word": "unplayable",
+      "start": 15.88,
+      "end": 16.4
+    },
+    {
+      "word": "app.",
+      "start": 16.4,
+      "end": 16.6
+    },
+    {
+      "word": "The",
+      "start": 16.92,
+      "end": 17.32
+    },
+    {
+      "word": "full",
+      "start": 17.32,
+      "end": 17.46
+    },
+    {
+      "word": "harness",
+      "start": 17.46,
+      "end": 17.72
+    },
+    {
+      "word": "delivered",
+      "start": 17.72,
+      "end": 18.02
+    },
+    {
+      "word": "16",
+      "start": 18.02,
+      "end": 18.46
+    },
+    {
+      "word": "working",
+      "start": 18.46,
+      "end": 18.8
+    },
+    {
+      "word": "features,",
+      "start": 18.8,
+      "end": 19.26
+    },
+    {
+      "word": "yet",
+      "start": 19.44,
+      "end": 19.72
+    },
+    {
+      "word": "ran",
+      "start": 19.72,
+      "end": 19.84
+    },
+    {
+      "word": "for",
+      "start": 19.84,
+      "end": 20.06
+    },
+    {
+      "word": "six",
+      "start": 20.06,
+      "end": 20.28
+    },
+    {
+      "word": "hours",
+      "start": 20.28,
+      "end": 20.62
+    },
+    {
+      "word": "and",
+      "start": 20.62,
+      "end": 20.9
+    },
+    {
+      "word": "spent",
+      "start": 20.9,
+      "end": 21.06
+    },
+    {
+      "word": "$200,",
+      "start": 21.06,
+      "end": 21.7
+    },
+    {
+      "word": "over",
+      "start": 21.88,
+      "end": 22.4
+    },
+    {
+      "word": "20",
+      "start": 22.4,
+      "end": 22.7
+    },
+    {
+      "word": "times",
+      "start": 22.7,
+      "end": 22.98
+    },
+    {
+      "word": "more.",
+      "start": 22.98,
+      "end": 23.26
+    },
+    {
+      "word": "Even",
+      "start": 23.52,
+      "end": 24.02
+    },
+    {
+      "word": "more",
+      "start": 24.02,
+      "end": 24.18
+    },
+    {
+      "word": "important,",
+      "start": 24.18,
+      "end": 24.54
+    },
+    {
+      "word": "Anthropic",
+      "start": 24.7,
+      "end": 25.04
+    },
+    {
+      "word": "noted",
+      "start": 25.04,
+      "end": 25.36
+    },
+    {
+      "word": "that",
+      "start": 25.36,
+      "end": 25.58
+    },
+    {
+      "word": "every",
+      "start": 25.58,
+      "end": 25.8
+    },
+    {
+      "word": "harness",
+      "start": 25.8,
+      "end": 26.1
+    },
+    {
+      "word": "component",
+      "start": 26.1,
+      "end": 26.42
+    },
+    {
+      "word": "encodes",
+      "start": 26.42,
+      "end": 26.98
+    },
+    {
+      "word": "an",
+      "start": 26.98,
+      "end": 27.08
+    },
+    {
+      "word": "assumption",
+      "start": 27.08,
+      "end": 27.32
+    },
+    {
+      "word": "about",
+      "start": 27.32,
+      "end": 27.64
+    },
+    {
+      "word": "what",
+      "start": 27.64,
+      "end": 27.8
+    },
+    {
+      "word": "today's",
+      "start": 27.8,
+      "end": 28.16
+    },
+    {
+      "word": "model",
+      "start": 28.16,
+      "end": 28.34
+    },
+    {
+      "word": "cannot",
+      "start": 28.34,
+      "end": 28.64
+    },
+    {
+      "word": "do",
+      "start": 28.64,
+      "end": 28.88
+    },
+    {
+      "word": "alone.",
+      "start": 28.88,
+      "end": 29.1
+    },
+    {
+      "word": "As",
+      "start": 29.1,
+      "end": 29.8
+    },
+    {
+      "word": "frontier",
+      "start": 29.8,
+      "end": 30.18
+    },
+    {
+      "word": "models",
+      "start": 30.18,
+      "end": 30.46
+    },
+    {
+      "word": "improve,",
+      "start": 30.46,
+      "end": 30.82
+    },
+    {
+      "word": "yesterday's",
+      "start": 31.12,
+      "end": 31.6
+    },
+    {
+      "word": "clever",
+      "start": 31.6,
+      "end": 31.78
+    },
+    {
+      "word": "scaffolding",
+      "start": 31.78,
+      "end": 32.38
+    },
+    {
+      "word": "becomes",
+      "start": 32.38,
+      "end": 32.56
+    },
+    {
+      "word": "dead",
+      "start": 32.56,
+      "end": 32.88
+    },
+    {
+      "word": "weight",
+      "start": 32.88,
+      "end": 33.14
+    },
+    {
+      "word": "the",
+      "start": 33.14,
+      "end": 33.34
+    },
+    {
+      "word": "teams",
+      "start": 33.34,
+      "end": 33.6
+    },
+    {
+      "word": "must",
+      "start": 33.6,
+      "end": 33.78
+    },
+    {
+      "word": "regularly",
+      "start": 33.78,
+      "end": 34.08
+    },
+    {
+      "word": "benchmark",
+      "start": 34.08,
+      "end": 34.5
+    },
+    {
+      "word": "and",
+      "start": 34.5,
+      "end": 34.9
+    },
+    {
+      "word": "delete.",
+      "start": 34.9,
+      "end": 35.12
+    }
+  ]
+}

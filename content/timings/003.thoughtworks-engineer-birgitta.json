@@ -1,0 +1,1134 @@
+{
+  "audio": "003.thoughtworks-engineer-birgitta.mp3",
+  "paragraph": 3,
+  "text": "Thoughtworks engineer Birgitta Boeckeler drew a crucial line that clarifies what teams actually control. Every modern coding tool ships with an inner harness built by its vendor, handling the core loop, tool routing, and history compaction. Your real leverage lives in the outer harness that you build directly inside your own repository. That outer layer includes project maps, custom linters, pre commit hooks, isolated test environments, and automated evaluators. OpenAI summarized this operating model in four memorable words: humans steer, agents execute. Your primary output shifts from typing application code to engineering the constraint system that guides agents reliably.",
+  "transcript": "ThoughtWorks engineer Brigitte Boeckler drew a crucial line that clarifies what teams actually control. Every modern coding tool ships with an inner harness built by its vendor, handling the core loop, tool routing, and history compaction. Your real leverage lives in the outer harness that you build directly inside your own repository. That outer layer includes project maps, custom linters, pre-commit hooks, isolated test environments, and automated evaluators. OpenAI summarized this operating model in four memorable words. Humans steer. Agents execute. execute. Your primary output shifts from typing application code to engineering the constraint system that guides agents reliably.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 34.76,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 2,
+      "word": "Birgitta",
+      "match": "approx",
+      "heard": "Brigitte Boeckler",
+      "start": 0.82
+    },
+    {
+      "index": 3,
+      "word": "Boeckeler",
+      "match": "approx",
+      "heard": "Brigitte Boeckler",
+      "start": 1.262
+    }
+  ],
+  "extra_heard": [
+    "execute."
+  ],
+  "words": [
+    {
+      "word": "Thoughtworks",
+      "start": 0.0,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "engineer",
+      "start": 0.56,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "Birgitta",
+      "start": 0.82,
+      "end": 1.262,
+      "match": "approx",
+      "heard": "Brigitte Boeckler"
+    },
+    {
+      "word": "Boeckeler",
+      "start": 1.262,
+      "end": 1.76,
+      "match": "approx",
+      "heard": "Brigitte Boeckler"
+    },
+    {
+      "word": "drew",
+      "start": 1.76,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.02,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "crucial",
+      "start": 2.18,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 2.38,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.74,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "clarifies",
+      "start": 2.94,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 3.36,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 3.66,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 3.94,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "control.",
+      "start": 4.26,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 5.0,
+      "end": 5.54,
+      "match": "exact"
+    },
+    {
+      "word": "modern",
+      "start": 5.54,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 5.88,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 6.14,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "ships",
+      "start": 6.42,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 6.7,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 6.96,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "inner",
+      "start": 7.06,
+      "end": 7.24,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 7.24,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 7.48,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 7.72,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 7.92,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "vendor,",
+      "start": 8.1,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "handling",
+      "start": 8.5,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.98,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "core",
+      "start": 9.16,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "loop,",
+      "start": 9.36,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 9.78,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "routing,",
+      "start": 9.98,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.44,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "history",
+      "start": 10.62,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "compaction.",
+      "start": 10.84,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "Your",
+      "start": 11.52,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 12.06,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "leverage",
+      "start": 12.3,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "lives",
+      "start": 12.66,
+      "end": 13.0,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 13.0,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.16,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "outer",
+      "start": 13.24,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 13.44,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 13.78,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 13.98,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 14.14,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 14.38,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 14.7,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 15.04,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 15.38,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "repository.",
+      "start": 15.52,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 16.32,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "outer",
+      "start": 16.82,
+      "end": 17.06,
+      "match": "exact"
+    },
+    {
+      "word": "layer",
+      "start": 17.06,
+      "end": 17.28,
+      "match": "exact"
+    },
+    {
+      "word": "includes",
+      "start": 17.28,
+      "end": 17.68,
+      "match": "exact"
+    },
+    {
+      "word": "project",
+      "start": 17.68,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "maps,",
+      "start": 18.06,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "custom",
+      "start": 18.62,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "linters,",
+      "start": 18.9,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "pre",
+      "start": 19.52,
+      "end": 19.74,
+      "match": "exact"
+    },
+    {
+      "word": "commit",
+      "start": 19.74,
+      "end": 20.04,
+      "match": "exact"
+    },
+    {
+      "word": "hooks,",
+      "start": 20.04,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 20.54,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 21.0,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "environments,",
+      "start": 21.3,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.04,
+      "end": 22.2,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 22.2,
+      "end": 22.48,
+      "match": "exact"
+    },
+    {
+      "word": "evaluators.",
+      "start": 22.48,
+      "end": 23.12,
+      "match": "exact"
+    },
+    {
+      "word": "OpenAI",
+      "start": 23.62,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "summarized",
+      "start": 24.18,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 24.84,
+      "end": 25.0,
+      "match": "exact"
+    },
+    {
+      "word": "operating",
+      "start": 25.0,
+      "end": 25.3,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 25.3,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 25.6,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 25.82,
+      "end": 25.98,
+      "match": "exact"
+    },
+    {
+      "word": "memorable",
+      "start": 25.98,
+      "end": 26.34,
+      "match": "exact"
+    },
+    {
+      "word": "words:",
+      "start": 26.34,
+      "end": 26.72,
+      "match": "exact"
+    },
+    {
+      "word": "humans",
+      "start": 26.94,
+      "end": 27.28,
+      "match": "exact"
+    },
+    {
+      "word": "steer,",
+      "start": 27.28,
+      "end": 27.62,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 27.84,
+      "end": 28.32,
+      "match": "exact"
+    },
+    {
+      "word": "execute.",
+      "start": 28.32,
+      "end": 28.68,
+      "match": "exact"
+    },
+    {
+      "word": "Your",
+      "start": 28.94,
+      "end": 29.5,
+      "match": "exact"
+    },
+    {
+      "word": "primary",
+      "start": 29.5,
+      "end": 29.82,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 29.82,
+      "end": 30.14,
+      "match": "exact"
+    },
+    {
+      "word": "shifts",
+      "start": 30.14,
+      "end": 30.54,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 30.54,
+      "end": 30.74,
+      "match": "exact"
+    },
+    {
+      "word": "typing",
+      "start": 30.74,
+      "end": 31.02,
+      "match": "exact"
+    },
+    {
+      "word": "application",
+      "start": 31.02,
+      "end": 31.36,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 31.36,
+      "end": 31.78,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 31.78,
+      "end": 32.02,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 32.02,
+      "end": 32.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 32.4,
+      "end": 32.62,
+      "match": "exact"
+    },
+    {
+      "word": "constraint",
+      "start": 32.62,
+      "end": 32.88,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 32.88,
+      "end": 33.26,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 33.26,
+      "end": 33.46,
+      "match": "exact"
+    },
+    {
+      "word": "guides",
+      "start": 33.46,
+      "end": 33.72,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 33.72,
+      "end": 34.0,
+      "match": "exact"
+    },
+    {
+      "word": "reliably.",
+      "start": 34.0,
+      "end": 34.32,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "ThoughtWorks",
+      "start": 0.0,
+      "end": 0.56
+    },
+    {
+      "word": "engineer",
+      "start": 0.56,
+      "end": 0.82
+    },
+    {
+      "word": "Brigitte",
+      "start": 0.82,
+      "end": 1.36
+    },
+    {
+      "word": "Boeckler",
+      "start": 1.36,
+      "end": 1.76
+    },
+    {
+      "word": "drew",
+      "start": 1.76,
+      "end": 2.02
+    },
+    {
+      "word": "a",
+      "start": 2.02,
+      "end": 2.18
+    },
+    {
+      "word": "crucial",
+      "start": 2.18,
+      "end": 2.38
+    },
+    {
+      "word": "line",
+      "start": 2.38,
+      "end": 2.74
+    },
+    {
+      "word": "that",
+      "start": 2.74,
+      "end": 2.94
+    },
+    {
+      "word": "clarifies",
+      "start": 2.94,
+      "end": 3.36
+    },
+    {
+      "word": "what",
+      "start": 3.36,
+      "end": 3.66
+    },
+    {
+      "word": "teams",
+      "start": 3.66,
+      "end": 3.94
+    },
+    {
+      "word": "actually",
+      "start": 3.94,
+      "end": 4.26
+    },
+    {
+      "word": "control.",
+      "start": 4.26,
+      "end": 4.68
+    },
+    {
+      "word": "Every",
+      "start": 5.0,
+      "end": 5.54
+    },
+    {
+      "word": "modern",
+      "start": 5.54,
+      "end": 5.88
+    },
+    {
+      "word": "coding",
+      "start": 5.88,
+      "end": 6.14
+    },
+    {
+      "word": "tool",
+      "start": 6.14,
+      "end": 6.42
+    },
+    {
+      "word": "ships",
+      "start": 6.42,
+      "end": 6.7
+    },
+    {
+      "word": "with",
+      "start": 6.7,
+      "end": 6.96
+    },
+    {
+      "word": "an",
+      "start": 6.96,
+      "end": 7.06
+    },
+    {
+      "word": "inner",
+      "start": 7.06,
+      "end": 7.24
+    },
+    {
+      "word": "harness",
+      "start": 7.24,
+      "end": 7.48
+    },
+    {
+      "word": "built",
+      "start": 7.48,
+      "end": 7.72
+    },
+    {
+      "word": "by",
+      "start": 7.72,
+      "end": 7.92
+    },
+    {
+      "word": "its",
+      "start": 7.92,
+      "end": 8.1
+    },
+    {
+      "word": "vendor,",
+      "start": 8.1,
+      "end": 8.34
+    },
+    {
+      "word": "handling",
+      "start": 8.5,
+      "end": 8.98
+    },
+    {
+      "word": "the",
+      "start": 8.98,
+      "end": 9.16
+    },
+    {
+      "word": "core",
+      "start": 9.16,
+      "end": 9.36
+    },
+    {
+      "word": "loop,",
+      "start": 9.36,
+      "end": 9.6
+    },
+    {
+      "word": "tool",
+      "start": 9.78,
+      "end": 9.98
+    },
+    {
+      "word": "routing,",
+      "start": 9.98,
+      "end": 10.3
+    },
+    {
+      "word": "and",
+      "start": 10.44,
+      "end": 10.62
+    },
+    {
+      "word": "history",
+      "start": 10.62,
+      "end": 10.84
+    },
+    {
+      "word": "compaction.",
+      "start": 10.84,
+      "end": 11.24
+    },
+    {
+      "word": "Your",
+      "start": 11.52,
+      "end": 12.06
+    },
+    {
+      "word": "real",
+      "start": 12.06,
+      "end": 12.3
+    },
+    {
+      "word": "leverage",
+      "start": 12.3,
+      "end": 12.66
+    },
+    {
+      "word": "lives",
+      "start": 12.66,
+      "end": 13.0
+    },
+    {
+      "word": "in",
+      "start": 13.0,
+      "end": 13.16
+    },
+    {
+      "word": "the",
+      "start": 13.16,
+      "end": 13.24
+    },
+    {
+      "word": "outer",
+      "start": 13.24,
+      "end": 13.44
+    },
+    {
+      "word": "harness",
+      "start": 13.44,
+      "end": 13.78
+    },
+    {
+      "word": "that",
+      "start": 13.78,
+      "end": 13.98
+    },
+    {
+      "word": "you",
+      "start": 13.98,
+      "end": 14.14
+    },
+    {
+      "word": "build",
+      "start": 14.14,
+      "end": 14.38
+    },
+    {
+      "word": "directly",
+      "start": 14.38,
+      "end": 14.7
+    },
+    {
+      "word": "inside",
+      "start": 14.7,
+      "end": 15.04
+    },
+    {
+      "word": "your",
+      "start": 15.04,
+      "end": 15.38
+    },
+    {
+      "word": "own",
+      "start": 15.38,
+      "end": 15.52
+    },
+    {
+      "word": "repository.",
+      "start": 15.52,
+      "end": 15.92
+    },
+    {
+      "word": "That",
+      "start": 16.32,
+      "end": 16.82
+    },
+    {
+      "word": "outer",
+      "start": 16.82,
+      "end": 17.06
+    },
+    {
+      "word": "layer",
+      "start": 17.06,
+      "end": 17.28
+    },
+    {
+      "word": "includes",
+      "start": 17.28,
+      "end": 17.68
+    },
+    {
+      "word": "project",
+      "start": 17.68,
+      "end": 18.06
+    },
+    {
+      "word": "maps,",
+      "start": 18.06,
+      "end": 18.34
+    },
+    {
+      "word": "custom",
+      "start": 18.62,
+      "end": 18.9
+    },
+    {
+      "word": "linters,",
+      "start": 18.9,
+      "end": 19.26
+    },
+    {
+      "word": "pre",
+      "start": 19.52,
+      "end": 19.74
+    },
+    {
+      "word": "-commit",
+      "start": 19.74,
+      "end": 20.04
+    },
+    {
+      "word": "hooks,",
+      "start": 20.04,
+      "end": 20.24
+    },
+    {
+      "word": "isolated",
+      "start": 20.54,
+      "end": 21.0
+    },
+    {
+      "word": "test",
+      "start": 21.0,
+      "end": 21.3
+    },
+    {
+      "word": "environments,",
+      "start": 21.3,
+      "end": 21.76
+    },
+    {
+      "word": "and",
+      "start": 22.04,
+      "end": 22.2
+    },
+    {
+      "word": "automated",
+      "start": 22.2,
+      "end": 22.48
+    },
+    {
+      "word": "evaluators.",
+      "start": 22.48,
+      "end": 23.12
+    },
+    {
+      "word": "OpenAI",
+      "start": 23.62,
+      "end": 24.18
+    },
+    {
+      "word": "summarized",
+      "start": 24.18,
+      "end": 24.84
+    },
+    {
+      "word": "this",
+      "start": 24.84,
+      "end": 25.0
+    },
+    {
+      "word": "operating",
+      "start": 25.0,
+      "end": 25.3
+    },
+    {
+      "word": "model",
+      "start": 25.3,
+      "end": 25.6
+    },
+    {
+      "word": "in",
+      "start": 25.6,
+      "end": 25.82
+    },
+    {
+      "word": "four",
+      "start": 25.82,
+      "end": 25.98
+    },
+    {
+      "word": "memorable",
+      "start": 25.98,
+      "end": 26.34
+    },
+    {
+      "word": "words.",
+      "start": 26.34,
+      "end": 26.72
+    },
+    {
+      "word": "Humans",
+      "start": 26.94,
+      "end": 27.28
+    },
+    {
+      "word": "steer.",
+      "start": 27.28,
+      "end": 27.62
+    },
+    {
+      "word": "Agents",
+      "start": 27.84,
+      "end": 28.32
+    },
+    {
+      "word": "execute.",
+      "start": 28.32,
+      "end": 28.68
+    },
+    {
+      "word": "execute.",
+      "start": 28.68,
+      "end": 28.9
+    },
+    {
+      "word": "Your",
+      "start": 28.94,
+      "end": 29.5
+    },
+    {
+      "word": "primary",
+      "start": 29.5,
+      "end": 29.82
+    },
+    {
+      "word": "output",
+      "start": 29.82,
+      "end": 30.14
+    },
+    {
+      "word": "shifts",
+      "start": 30.14,
+      "end": 30.54
+    },
+    {
+      "word": "from",
+      "start": 30.54,
+      "end": 30.74
+    },
+    {
+      "word": "typing",
+      "start": 30.74,
+      "end": 31.02
+    },
+    {
+      "word": "application",
+      "start": 31.02,
+      "end": 31.36
+    },
+    {
+      "word": "code",
+      "start": 31.36,
+      "end": 31.78
+    },
+    {
+      "word": "to",
+      "start": 31.78,
+      "end": 32.02
+    },
+    {
+      "word": "engineering",
+      "start": 32.02,
+      "end": 32.4
+    },
+    {
+      "word": "the",
+      "start": 32.4,
+      "end": 32.62
+    },
+    {
+      "word": "constraint",
+      "start": 32.62,
+      "end": 32.88
+    },
+    {
+      "word": "system",
+      "start": 32.88,
+      "end": 33.26
+    },
+    {
+      "word": "that",
+      "start": 33.26,
+      "end": 33.46
+    },
+    {
+      "word": "guides",
+      "start": 33.46,
+      "end": 33.72
+    },
+    {
+      "word": "agents",
+      "start": 33.72,
+      "end": 34.0
+    },
+    {
+      "word": "reliably.",
+      "start": 34.0,
+      "end": 34.32
+    }
+  ]
+}

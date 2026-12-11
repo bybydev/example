@@ -1,0 +1,1105 @@
+{
+  "audio": "013.you-do-not.mp3",
+  "paragraph": 13,
+  "text": "You do not need a sprawling multi agent framework to start applying harness engineering today. Begin with two focused changes inside your repository. First, trim any bloated instruction file down to a concise hundred line map that points to versioned architecture documents, coding conventions, and active execution plans. Second, turn your top five recurring review comments into fast deterministic checks wired into local pre commit hooks, complete with clear remediation guidance inside every failure message. Those two upgrades take an afternoon to set up and immediately eliminate entire classes of repeated agent mistakes across every future session.",
+  "transcript": "You do not need a sprawling multi-agent framework to start applying Harness engineering today. Begin with two focus changes inside your repository. First, trim any bloated instruction file down to a concise 100-line map that points to versioned architecture documents, coding conventions, and active execution plans. Second, turn your top five recurring review comments into fast deterministic checks wired into local pre-commit hooks, complete with clear remediation guidance inside every failure message. Those two upgrades take an afternoon to set up and immediately eliminate entire classes of repeated agent mistakes across every future session.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 33.8,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 18,
+      "word": "focused",
+      "match": "approx",
+      "heard": "focus",
+      "start": 5.32
+    },
+    {
+      "index": 33,
+      "word": "hundred",
+      "match": "approx",
+      "heard": "100",
+      "start": 11.04
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.22,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 0.22,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 0.32,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 0.52,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.76,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "sprawling",
+      "start": 0.92,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "multi",
+      "start": 1.38,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 1.64,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "framework",
+      "start": 2.0,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.28,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "start",
+      "start": 2.6,
+      "end": 2.76,
+      "match": "exact"
+    },
+    {
+      "word": "applying",
+      "start": 2.76,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 3.1,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 3.42,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "today.",
+      "start": 3.7,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "Begin",
+      "start": 4.38,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 4.88,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 5.08,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "focused",
+      "start": 5.32,
+      "end": 5.64,
+      "match": "approx",
+      "heard": "focus"
+    },
+    {
+      "word": "changes",
+      "start": 5.64,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 5.96,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.48,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "repository.",
+      "start": 6.76,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 7.68,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "trim",
+      "start": 8.44,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 8.74,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "bloated",
+      "start": 8.98,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "instruction",
+      "start": 9.36,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 9.58,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 9.98,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.4,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.58,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "concise",
+      "start": 10.72,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 11.04,
+      "end": 11.44,
+      "match": "approx",
+      "heard": "100"
+    },
+    {
+      "word": "line",
+      "start": 11.44,
+      "end": 11.7,
+      "match": "exact"
+    },
+    {
+      "word": "map",
+      "start": 11.7,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 12.0,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "points",
+      "start": 12.22,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.48,
+      "end": 12.62,
+      "match": "exact"
+    },
+    {
+      "word": "versioned",
+      "start": 12.62,
+      "end": 13.04,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 13.04,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "documents,",
+      "start": 13.18,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 14.14,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "conventions,",
+      "start": 14.4,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.08,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "active",
+      "start": 15.22,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 15.5,
+      "end": 15.82,
+      "match": "exact"
+    },
+    {
+      "word": "plans.",
+      "start": 15.82,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 16.86,
+      "end": 17.3,
+      "match": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 17.52,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 17.98,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 18.12,
+      "end": 18.28,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 18.28,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "recurring",
+      "start": 18.6,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 18.9,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "comments",
+      "start": 19.26,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 19.66,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 19.96,
+      "end": 20.28,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 20.28,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 20.86,
+      "end": 21.2,
+      "match": "exact"
+    },
+    {
+      "word": "wired",
+      "start": 21.2,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 21.68,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 21.92,
+      "end": 22.26,
+      "match": "exact"
+    },
+    {
+      "word": "pre",
+      "start": 22.26,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "commit",
+      "start": 22.5,
+      "end": 22.74,
+      "match": "exact"
+    },
+    {
+      "word": "hooks,",
+      "start": 22.74,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "complete",
+      "start": 23.16,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 23.6,
+      "end": 23.8,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 23.8,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "remediation",
+      "start": 24.06,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "guidance",
+      "start": 24.54,
+      "end": 24.9,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 24.9,
+      "end": 25.26,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 25.26,
+      "end": 25.64,
+      "match": "exact"
+    },
+    {
+      "word": "failure",
+      "start": 25.64,
+      "end": 25.92,
+      "match": "exact"
+    },
+    {
+      "word": "message.",
+      "start": 25.92,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "Those",
+      "start": 26.62,
+      "end": 27.26,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 27.26,
+      "end": 27.44,
+      "match": "exact"
+    },
+    {
+      "word": "upgrades",
+      "start": 27.44,
+      "end": 27.82,
+      "match": "exact"
+    },
+    {
+      "word": "take",
+      "start": 27.82,
+      "end": 28.06,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 28.06,
+      "end": 28.2,
+      "match": "exact"
+    },
+    {
+      "word": "afternoon",
+      "start": 28.2,
+      "end": 28.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 28.48,
+      "end": 28.74,
+      "match": "exact"
+    },
+    {
+      "word": "set",
+      "start": 28.74,
+      "end": 28.92,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 28.92,
+      "end": 29.06,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 29.06,
+      "end": 29.22,
+      "match": "exact"
+    },
+    {
+      "word": "immediately",
+      "start": 29.22,
+      "end": 29.46,
+      "match": "exact"
+    },
+    {
+      "word": "eliminate",
+      "start": 29.46,
+      "end": 29.88,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 29.88,
+      "end": 30.32,
+      "match": "exact"
+    },
+    {
+      "word": "classes",
+      "start": 30.32,
+      "end": 30.82,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 30.82,
+      "end": 30.98,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 30.98,
+      "end": 31.18,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 31.18,
+      "end": 31.54,
+      "match": "exact"
+    },
+    {
+      "word": "mistakes",
+      "start": 31.54,
+      "end": 31.84,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 31.84,
+      "end": 32.22,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 32.22,
+      "end": 32.54,
+      "match": "exact"
+    },
+    {
+      "word": "future",
+      "start": 32.54,
+      "end": 32.8,
+      "match": "exact"
+    },
+    {
+      "word": "session.",
+      "start": 32.8,
+      "end": 33.08,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "do",
+      "start": 0.22,
+      "end": 0.32
+    },
+    {
+      "word": "not",
+      "start": 0.32,
+      "end": 0.52
+    },
+    {
+      "word": "need",
+      "start": 0.52,
+      "end": 0.76
+    },
+    {
+      "word": "a",
+      "start": 0.76,
+      "end": 0.92
+    },
+    {
+      "word": "sprawling",
+      "start": 0.92,
+      "end": 1.38
+    },
+    {
+      "word": "multi",
+      "start": 1.38,
+      "end": 1.64
+    },
+    {
+      "word": "-agent",
+      "start": 1.64,
+      "end": 2.0
+    },
+    {
+      "word": "framework",
+      "start": 2.0,
+      "end": 2.28
+    },
+    {
+      "word": "to",
+      "start": 2.28,
+      "end": 2.6
+    },
+    {
+      "word": "start",
+      "start": 2.6,
+      "end": 2.76
+    },
+    {
+      "word": "applying",
+      "start": 2.76,
+      "end": 3.1
+    },
+    {
+      "word": "Harness",
+      "start": 3.1,
+      "end": 3.42
+    },
+    {
+      "word": "engineering",
+      "start": 3.42,
+      "end": 3.7
+    },
+    {
+      "word": "today.",
+      "start": 3.7,
+      "end": 4.14
+    },
+    {
+      "word": "Begin",
+      "start": 4.38,
+      "end": 4.88
+    },
+    {
+      "word": "with",
+      "start": 4.88,
+      "end": 5.08
+    },
+    {
+      "word": "two",
+      "start": 5.08,
+      "end": 5.32
+    },
+    {
+      "word": "focus",
+      "start": 5.32,
+      "end": 5.64
+    },
+    {
+      "word": "changes",
+      "start": 5.64,
+      "end": 5.96
+    },
+    {
+      "word": "inside",
+      "start": 5.96,
+      "end": 6.48
+    },
+    {
+      "word": "your",
+      "start": 6.48,
+      "end": 6.76
+    },
+    {
+      "word": "repository.",
+      "start": 6.76,
+      "end": 7.06
+    },
+    {
+      "word": "First,",
+      "start": 7.68,
+      "end": 8.18
+    },
+    {
+      "word": "trim",
+      "start": 8.44,
+      "end": 8.74
+    },
+    {
+      "word": "any",
+      "start": 8.74,
+      "end": 8.98
+    },
+    {
+      "word": "bloated",
+      "start": 8.98,
+      "end": 9.36
+    },
+    {
+      "word": "instruction",
+      "start": 9.36,
+      "end": 9.58
+    },
+    {
+      "word": "file",
+      "start": 9.58,
+      "end": 9.98
+    },
+    {
+      "word": "down",
+      "start": 9.98,
+      "end": 10.4
+    },
+    {
+      "word": "to",
+      "start": 10.4,
+      "end": 10.58
+    },
+    {
+      "word": "a",
+      "start": 10.58,
+      "end": 10.72
+    },
+    {
+      "word": "concise",
+      "start": 10.72,
+      "end": 11.04
+    },
+    {
+      "word": "100",
+      "start": 11.04,
+      "end": 11.44
+    },
+    {
+      "word": "-line",
+      "start": 11.44,
+      "end": 11.7
+    },
+    {
+      "word": "map",
+      "start": 11.7,
+      "end": 12.0
+    },
+    {
+      "word": "that",
+      "start": 12.0,
+      "end": 12.22
+    },
+    {
+      "word": "points",
+      "start": 12.22,
+      "end": 12.48
+    },
+    {
+      "word": "to",
+      "start": 12.48,
+      "end": 12.62
+    },
+    {
+      "word": "versioned",
+      "start": 12.62,
+      "end": 13.04
+    },
+    {
+      "word": "architecture",
+      "start": 13.04,
+      "end": 13.18
+    },
+    {
+      "word": "documents,",
+      "start": 13.18,
+      "end": 13.82
+    },
+    {
+      "word": "coding",
+      "start": 14.14,
+      "end": 14.4
+    },
+    {
+      "word": "conventions,",
+      "start": 14.4,
+      "end": 14.76
+    },
+    {
+      "word": "and",
+      "start": 15.08,
+      "end": 15.22
+    },
+    {
+      "word": "active",
+      "start": 15.22,
+      "end": 15.5
+    },
+    {
+      "word": "execution",
+      "start": 15.5,
+      "end": 15.82
+    },
+    {
+      "word": "plans.",
+      "start": 15.82,
+      "end": 16.24
+    },
+    {
+      "word": "Second,",
+      "start": 16.86,
+      "end": 17.3
+    },
+    {
+      "word": "turn",
+      "start": 17.52,
+      "end": 17.98
+    },
+    {
+      "word": "your",
+      "start": 17.98,
+      "end": 18.12
+    },
+    {
+      "word": "top",
+      "start": 18.12,
+      "end": 18.28
+    },
+    {
+      "word": "five",
+      "start": 18.28,
+      "end": 18.6
+    },
+    {
+      "word": "recurring",
+      "start": 18.6,
+      "end": 18.9
+    },
+    {
+      "word": "review",
+      "start": 18.9,
+      "end": 19.26
+    },
+    {
+      "word": "comments",
+      "start": 19.26,
+      "end": 19.66
+    },
+    {
+      "word": "into",
+      "start": 19.66,
+      "end": 19.96
+    },
+    {
+      "word": "fast",
+      "start": 19.96,
+      "end": 20.28
+    },
+    {
+      "word": "deterministic",
+      "start": 20.28,
+      "end": 20.86
+    },
+    {
+      "word": "checks",
+      "start": 20.86,
+      "end": 21.2
+    },
+    {
+      "word": "wired",
+      "start": 21.2,
+      "end": 21.68
+    },
+    {
+      "word": "into",
+      "start": 21.68,
+      "end": 21.92
+    },
+    {
+      "word": "local",
+      "start": 21.92,
+      "end": 22.26
+    },
+    {
+      "word": "pre",
+      "start": 22.26,
+      "end": 22.5
+    },
+    {
+      "word": "-commit",
+      "start": 22.5,
+      "end": 22.74
+    },
+    {
+      "word": "hooks,",
+      "start": 22.74,
+      "end": 22.96
+    },
+    {
+      "word": "complete",
+      "start": 23.16,
+      "end": 23.6
+    },
+    {
+      "word": "with",
+      "start": 23.6,
+      "end": 23.8
+    },
+    {
+      "word": "clear",
+      "start": 23.8,
+      "end": 24.06
+    },
+    {
+      "word": "remediation",
+      "start": 24.06,
+      "end": 24.54
+    },
+    {
+      "word": "guidance",
+      "start": 24.54,
+      "end": 24.9
+    },
+    {
+      "word": "inside",
+      "start": 24.9,
+      "end": 25.26
+    },
+    {
+      "word": "every",
+      "start": 25.26,
+      "end": 25.64
+    },
+    {
+      "word": "failure",
+      "start": 25.64,
+      "end": 25.92
+    },
+    {
+      "word": "message.",
+      "start": 25.92,
+      "end": 26.24
+    },
+    {
+      "word": "Those",
+      "start": 26.62,
+      "end": 27.26
+    },
+    {
+      "word": "two",
+      "start": 27.26,
+      "end": 27.44
+    },
+    {
+      "word": "upgrades",
+      "start": 27.44,
+      "end": 27.82
+    },
+    {
+      "word": "take",
+      "start": 27.82,
+      "end": 28.06
+    },
+    {
+      "word": "an",
+      "start": 28.06,
+      "end": 28.2
+    },
+    {
+      "word": "afternoon",
+      "start": 28.2,
+      "end": 28.48
+    },
+    {
+      "word": "to",
+      "start": 28.48,
+      "end": 28.74
+    },
+    {
+      "word": "set",
+      "start": 28.74,
+      "end": 28.92
+    },
+    {
+      "word": "up",
+      "start": 28.92,
+      "end": 29.06
+    },
+    {
+      "word": "and",
+      "start": 29.06,
+      "end": 29.22
+    },
+    {
+      "word": "immediately",
+      "start": 29.22,
+      "end": 29.46
+    },
+    {
+      "word": "eliminate",
+      "start": 29.46,
+      "end": 29.88
+    },
+    {
+      "word": "entire",
+      "start": 29.88,
+      "end": 30.32
+    },
+    {
+      "word": "classes",
+      "start": 30.32,
+      "end": 30.82
+    },
+    {
+      "word": "of",
+      "start": 30.82,
+      "end": 30.98
+    },
+    {
+      "word": "repeated",
+      "start": 30.98,
+      "end": 31.18
+    },
+    {
+      "word": "agent",
+      "start": 31.18,
+      "end": 31.54
+    },
+    {
+      "word": "mistakes",
+      "start": 31.54,
+      "end": 31.84
+    },
+    {
+      "word": "across",
+      "start": 31.84,
+      "end": 32.22
+    },
+    {
+      "word": "every",
+      "start": 32.22,
+      "end": 32.54
+    },
+    {
+      "word": "future",
+      "start": 32.54,
+      "end": 32.8
+    },
+    {
+      "word": "session.",
+      "start": 32.8,
+      "end": 33.08
+    }
+  ]
+}

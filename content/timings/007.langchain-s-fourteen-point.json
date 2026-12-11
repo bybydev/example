@@ -1,0 +1,1113 @@
+{
+  "audio": "007.langchain-s-fourteen-point.mp3",
+  "paragraph": 7,
+  "text": "LangChain's fourteen point leap on Terminal Bench reveals how targeted middleware unlocks hidden capability inside an existing model. The baseline agent scored 52.8 percent with default prompts and standard tools. Adding a startup context hook that maps local directories and installed runtimes immediately cut wasted exploration turns and path hallucinations. Next, adding a pre completion checklist forced the agent to pause before finishing, run programmatic verification against edge cases, and refine fragile patches instead of accepting its first plausible guess. Two lightweight wrappers around environment onboarding and self checking delivered massive reliability gains with zero model fine tuning.",
+  "transcript": "LengChain's 14-point leap on Terminal Bench reveals how targeted middleware unlocks hidden capability inside an existing model. The baseline agent scored 52.8% with default prompts and standard tools. Adding a startup context hook that maps local directories and installed runtimes immediately cut wasted exploration turns and path hallucinations. Next, adding a pre-completion checklist forced the agent to pause before finishing, run programmatic verification against edge cases, and refine fragile patches instead of accepting its first plausible guess. Two lightweight wrappers around environment onboarding and self-checking delivered massive reliability gains with zero model fine-tuning.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 35.72,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 0,
+      "word": "LangChain's",
+      "match": "approx",
+      "heard": "LengChain's",
+      "start": 0.0
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "LangChain's",
+      "start": 0.0,
+      "end": 0.7,
+      "match": "approx",
+      "heard": "LengChain's"
+    },
+    {
+      "word": "fourteen",
+      "start": 0.7,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "point",
+      "start": 0.9,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "leap",
+      "start": 1.26,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 1.52,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "Terminal",
+      "start": 1.7,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "Bench",
+      "start": 2.04,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "reveals",
+      "start": 2.34,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 2.56,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "targeted",
+      "start": 2.82,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "middleware",
+      "start": 3.24,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "unlocks",
+      "start": 3.68,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 4.08,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "capability",
+      "start": 4.28,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 4.7,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 5.22,
+      "end": 5.5,
+      "match": "exact"
+    },
+    {
+      "word": "existing",
+      "start": 5.5,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "model.",
+      "start": 5.7,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 6.58,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "baseline",
+      "start": 6.86,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 7.16,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "scored",
+      "start": 7.44,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "52.8",
+      "start": 7.66,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 8.5,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 8.7,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "default",
+      "start": 8.98,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "prompts",
+      "start": 9.26,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.64,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 9.88,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "tools.",
+      "start": 10.14,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "Adding",
+      "start": 10.8,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.28,
+      "end": 11.44,
+      "match": "exact"
+    },
+    {
+      "word": "startup",
+      "start": 11.44,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 11.68,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "hook",
+      "start": 12.02,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 12.4,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "maps",
+      "start": 12.6,
+      "end": 12.8,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 12.8,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "directories",
+      "start": 13.02,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.64,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "installed",
+      "start": 13.76,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "runtimes",
+      "start": 14.04,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "immediately",
+      "start": 14.62,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "cut",
+      "start": 14.96,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "wasted",
+      "start": 15.44,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "exploration",
+      "start": 15.76,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 16.1,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.64,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 16.9,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "hallucinations.",
+      "start": 17.1,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "Next,",
+      "start": 18.44,
+      "end": 19.0,
+      "match": "exact"
+    },
+    {
+      "word": "adding",
+      "start": 19.16,
+      "end": 19.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.38,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "pre",
+      "start": 19.54,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "completion",
+      "start": 19.72,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "checklist",
+      "start": 20.1,
+      "end": 20.32,
+      "match": "exact"
+    },
+    {
+      "word": "forced",
+      "start": 20.32,
+      "end": 20.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.76,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 20.92,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.14,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "pause",
+      "start": 21.32,
+      "end": 21.58,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 21.58,
+      "end": 21.8,
+      "match": "exact"
+    },
+    {
+      "word": "finishing,",
+      "start": 21.8,
+      "end": 22.22,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 22.46,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "programmatic",
+      "start": 22.8,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 23.4,
+      "end": 23.72,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 23.72,
+      "end": 24.26,
+      "match": "exact"
+    },
+    {
+      "word": "edge",
+      "start": 24.26,
+      "end": 24.52,
+      "match": "exact"
+    },
+    {
+      "word": "cases,",
+      "start": 24.52,
+      "end": 24.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.06,
+      "end": 25.2,
+      "match": "exact"
+    },
+    {
+      "word": "refine",
+      "start": 25.2,
+      "end": 25.44,
+      "match": "exact"
+    },
+    {
+      "word": "fragile",
+      "start": 25.44,
+      "end": 25.76,
+      "match": "exact"
+    },
+    {
+      "word": "patches",
+      "start": 25.76,
+      "end": 26.16,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 26.16,
+      "end": 26.54,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 26.54,
+      "end": 26.7,
+      "match": "exact"
+    },
+    {
+      "word": "accepting",
+      "start": 26.7,
+      "end": 27.02,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 27.02,
+      "end": 27.24,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 27.24,
+      "end": 27.42,
+      "match": "exact"
+    },
+    {
+      "word": "plausible",
+      "start": 27.42,
+      "end": 27.8,
+      "match": "exact"
+    },
+    {
+      "word": "guess.",
+      "start": 27.8,
+      "end": 28.16,
+      "match": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 28.16,
+      "end": 29.38,
+      "match": "exact"
+    },
+    {
+      "word": "lightweight",
+      "start": 29.38,
+      "end": 29.74,
+      "match": "exact"
+    },
+    {
+      "word": "wrappers",
+      "start": 29.74,
+      "end": 30.16,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 30.16,
+      "end": 30.36,
+      "match": "exact"
+    },
+    {
+      "word": "environment",
+      "start": 30.36,
+      "end": 30.74,
+      "match": "exact"
+    },
+    {
+      "word": "onboarding",
+      "start": 30.74,
+      "end": 31.42,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 31.42,
+      "end": 31.52,
+      "match": "exact"
+    },
+    {
+      "word": "self",
+      "start": 31.52,
+      "end": 31.74,
+      "match": "exact"
+    },
+    {
+      "word": "checking",
+      "start": 31.74,
+      "end": 32.12,
+      "match": "exact"
+    },
+    {
+      "word": "delivered",
+      "start": 32.12,
+      "end": 32.32,
+      "match": "exact"
+    },
+    {
+      "word": "massive",
+      "start": 32.32,
+      "end": 32.78,
+      "match": "exact"
+    },
+    {
+      "word": "reliability",
+      "start": 32.78,
+      "end": 33.18,
+      "match": "exact"
+    },
+    {
+      "word": "gains",
+      "start": 33.18,
+      "end": 33.78,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 33.78,
+      "end": 34.04,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 34.04,
+      "end": 34.26,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 34.26,
+      "end": 34.52,
+      "match": "exact"
+    },
+    {
+      "word": "fine",
+      "start": 34.52,
+      "end": 34.8,
+      "match": "exact"
+    },
+    {
+      "word": "tuning.",
+      "start": 34.8,
+      "end": 35.12,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "LengChain's",
+      "start": 0.0,
+      "end": 0.7
+    },
+    {
+      "word": "14",
+      "start": 0.7,
+      "end": 0.9
+    },
+    {
+      "word": "-point",
+      "start": 0.9,
+      "end": 1.26
+    },
+    {
+      "word": "leap",
+      "start": 1.26,
+      "end": 1.52
+    },
+    {
+      "word": "on",
+      "start": 1.52,
+      "end": 1.7
+    },
+    {
+      "word": "Terminal",
+      "start": 1.7,
+      "end": 2.04
+    },
+    {
+      "word": "Bench",
+      "start": 2.04,
+      "end": 2.34
+    },
+    {
+      "word": "reveals",
+      "start": 2.34,
+      "end": 2.56
+    },
+    {
+      "word": "how",
+      "start": 2.56,
+      "end": 2.82
+    },
+    {
+      "word": "targeted",
+      "start": 2.82,
+      "end": 3.24
+    },
+    {
+      "word": "middleware",
+      "start": 3.24,
+      "end": 3.68
+    },
+    {
+      "word": "unlocks",
+      "start": 3.68,
+      "end": 4.08
+    },
+    {
+      "word": "hidden",
+      "start": 4.08,
+      "end": 4.28
+    },
+    {
+      "word": "capability",
+      "start": 4.28,
+      "end": 4.7
+    },
+    {
+      "word": "inside",
+      "start": 4.7,
+      "end": 5.22
+    },
+    {
+      "word": "an",
+      "start": 5.22,
+      "end": 5.5
+    },
+    {
+      "word": "existing",
+      "start": 5.5,
+      "end": 5.7
+    },
+    {
+      "word": "model.",
+      "start": 5.7,
+      "end": 6.12
+    },
+    {
+      "word": "The",
+      "start": 6.58,
+      "end": 6.86
+    },
+    {
+      "word": "baseline",
+      "start": 6.86,
+      "end": 7.16
+    },
+    {
+      "word": "agent",
+      "start": 7.16,
+      "end": 7.44
+    },
+    {
+      "word": "scored",
+      "start": 7.44,
+      "end": 7.66
+    },
+    {
+      "word": "52",
+      "start": 7.66,
+      "end": 8.02
+    },
+    {
+      "word": ".8",
+      "start": 8.02,
+      "end": 8.5
+    },
+    {
+      "word": "%",
+      "start": 8.5,
+      "end": 8.7
+    },
+    {
+      "word": "with",
+      "start": 8.7,
+      "end": 8.98
+    },
+    {
+      "word": "default",
+      "start": 8.98,
+      "end": 9.26
+    },
+    {
+      "word": "prompts",
+      "start": 9.26,
+      "end": 9.64
+    },
+    {
+      "word": "and",
+      "start": 9.64,
+      "end": 9.88
+    },
+    {
+      "word": "standard",
+      "start": 9.88,
+      "end": 10.14
+    },
+    {
+      "word": "tools.",
+      "start": 10.14,
+      "end": 10.42
+    },
+    {
+      "word": "Adding",
+      "start": 10.8,
+      "end": 11.28
+    },
+    {
+      "word": "a",
+      "start": 11.28,
+      "end": 11.44
+    },
+    {
+      "word": "startup",
+      "start": 11.44,
+      "end": 11.68
+    },
+    {
+      "word": "context",
+      "start": 11.68,
+      "end": 12.02
+    },
+    {
+      "word": "hook",
+      "start": 12.02,
+      "end": 12.4
+    },
+    {
+      "word": "that",
+      "start": 12.4,
+      "end": 12.6
+    },
+    {
+      "word": "maps",
+      "start": 12.6,
+      "end": 12.8
+    },
+    {
+      "word": "local",
+      "start": 12.8,
+      "end": 13.02
+    },
+    {
+      "word": "directories",
+      "start": 13.02,
+      "end": 13.64
+    },
+    {
+      "word": "and",
+      "start": 13.64,
+      "end": 13.76
+    },
+    {
+      "word": "installed",
+      "start": 13.76,
+      "end": 14.04
+    },
+    {
+      "word": "runtimes",
+      "start": 14.04,
+      "end": 14.62
+    },
+    {
+      "word": "immediately",
+      "start": 14.62,
+      "end": 14.96
+    },
+    {
+      "word": "cut",
+      "start": 14.96,
+      "end": 15.44
+    },
+    {
+      "word": "wasted",
+      "start": 15.44,
+      "end": 15.76
+    },
+    {
+      "word": "exploration",
+      "start": 15.76,
+      "end": 16.1
+    },
+    {
+      "word": "turns",
+      "start": 16.1,
+      "end": 16.64
+    },
+    {
+      "word": "and",
+      "start": 16.64,
+      "end": 16.9
+    },
+    {
+      "word": "path",
+      "start": 16.9,
+      "end": 17.1
+    },
+    {
+      "word": "hallucinations.",
+      "start": 17.1,
+      "end": 17.76
+    },
+    {
+      "word": "Next,",
+      "start": 18.44,
+      "end": 19.0
+    },
+    {
+      "word": "adding",
+      "start": 19.16,
+      "end": 19.38
+    },
+    {
+      "word": "a",
+      "start": 19.38,
+      "end": 19.54
+    },
+    {
+      "word": "pre",
+      "start": 19.54,
+      "end": 19.72
+    },
+    {
+      "word": "-completion",
+      "start": 19.72,
+      "end": 20.1
+    },
+    {
+      "word": "checklist",
+      "start": 20.1,
+      "end": 20.32
+    },
+    {
+      "word": "forced",
+      "start": 20.32,
+      "end": 20.76
+    },
+    {
+      "word": "the",
+      "start": 20.76,
+      "end": 20.92
+    },
+    {
+      "word": "agent",
+      "start": 20.92,
+      "end": 21.14
+    },
+    {
+      "word": "to",
+      "start": 21.14,
+      "end": 21.32
+    },
+    {
+      "word": "pause",
+      "start": 21.32,
+      "end": 21.58
+    },
+    {
+      "word": "before",
+      "start": 21.58,
+      "end": 21.8
+    },
+    {
+      "word": "finishing,",
+      "start": 21.8,
+      "end": 22.22
+    },
+    {
+      "word": "run",
+      "start": 22.46,
+      "end": 22.8
+    },
+    {
+      "word": "programmatic",
+      "start": 22.8,
+      "end": 23.4
+    },
+    {
+      "word": "verification",
+      "start": 23.4,
+      "end": 23.72
+    },
+    {
+      "word": "against",
+      "start": 23.72,
+      "end": 24.26
+    },
+    {
+      "word": "edge",
+      "start": 24.26,
+      "end": 24.52
+    },
+    {
+      "word": "cases,",
+      "start": 24.52,
+      "end": 24.82
+    },
+    {
+      "word": "and",
+      "start": 25.06,
+      "end": 25.2
+    },
+    {
+      "word": "refine",
+      "start": 25.2,
+      "end": 25.44
+    },
+    {
+      "word": "fragile",
+      "start": 25.44,
+      "end": 25.76
+    },
+    {
+      "word": "patches",
+      "start": 25.76,
+      "end": 26.16
+    },
+    {
+      "word": "instead",
+      "start": 26.16,
+      "end": 26.54
+    },
+    {
+      "word": "of",
+      "start": 26.54,
+      "end": 26.7
+    },
+    {
+      "word": "accepting",
+      "start": 26.7,
+      "end": 27.02
+    },
+    {
+      "word": "its",
+      "start": 27.02,
+      "end": 27.24
+    },
+    {
+      "word": "first",
+      "start": 27.24,
+      "end": 27.42
+    },
+    {
+      "word": "plausible",
+      "start": 27.42,
+      "end": 27.8
+    },
+    {
+      "word": "guess.",
+      "start": 27.8,
+      "end": 28.16
+    },
+    {
+      "word": "Two",
+      "start": 28.16,
+      "end": 29.38
+    },
+    {
+      "word": "lightweight",
+      "start": 29.38,
+      "end": 29.74
+    },
+    {
+      "word": "wrappers",
+      "start": 29.74,
+      "end": 30.16
+    },
+    {
+      "word": "around",
+      "start": 30.16,
+      "end": 30.36
+    },
+    {
+      "word": "environment",
+      "start": 30.36,
+      "end": 30.74
+    },
+    {
+      "word": "onboarding",
+      "start": 30.74,
+      "end": 31.42
+    },
+    {
+      "word": "and",
+      "start": 31.42,
+      "end": 31.52
+    },
+    {
+      "word": "self",
+      "start": 31.52,
+      "end": 31.74
+    },
+    {
+      "word": "-checking",
+      "start": 31.74,
+      "end": 32.12
+    },
+    {
+      "word": "delivered",
+      "start": 32.12,
+      "end": 32.32
+    },
+    {
+      "word": "massive",
+      "start": 32.32,
+      "end": 32.78
+    },
+    {
+      "word": "reliability",
+      "start": 32.78,
+      "end": 33.18
+    },
+    {
+      "word": "gains",
+      "start": 33.18,
+      "end": 33.78
+    },
+    {
+      "word": "with",
+      "start": 33.78,
+      "end": 34.04
+    },
+    {
+      "word": "zero",
+      "start": 34.04,
+      "end": 34.26
+    },
+    {
+      "word": "model",
+      "start": 34.26,
+      "end": 34.52
+    },
+    {
+      "word": "fine",
+      "start": 34.52,
+      "end": 34.8
+    },
+    {
+      "word": "-tuning.",
+      "start": 34.8,
+      "end": 35.12
+    }
+  ]
+}
