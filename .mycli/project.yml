@@ -1,0 +1,13 @@
+schemaVersion: 1
+template:
+  name: remotion-youtube-template
+  repository: https://github.com/hoangbkit/remotion-youtube-template.git
+  source: /Users/hoangbkit/Developer/remotion/remotion-youtube-template
+  ref: master
+  version: 0.3.0
+project:
+  slug: why-ai-made-code-review-the-biggest-bottleneck-in-software
+  title: Why AI Made Code Review the Biggest Bottleneck in Software
+  fps: 30
+  width: 1920
+  height: 1080
