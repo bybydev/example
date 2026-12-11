@@ -1,12 +1,11 @@
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "../../lib/audio";
 import { TOKENS, TONE_STYLES } from "../../theme/tokens";
 import { clipRange, cueFrame, fadeIn, progressBetween, sceneWindow, slideUpStyle, springAt } from "../../ui/motion";
 import { CodePanel } from "../../ui/diagrams";
 import type { CodeLine } from "../../ui/diagrams";
-import { Pill, SceneBeat, SectionTitle } from "../../ui/primitives";
+import { AnimatedNumber, MeterBar, Pill, SceneBeat, SectionTitle } from "../../ui/primitives";
 import { Stage } from "../../ui/Stage";
 import type { ChapterComponentProps } from "../index";
 
@@ -140,7 +139,8 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
   const performanceCue = cueFrame(clip5, "performance", 1012, chapter.startFrame);
 
   const reconstructCue = cueFrame(clip6, "reconstruct", 555, chapter.startFrame);
-  const blurredCue = cueFrame(clip6, "blurred", 746, chapter.startFrame);
+  const blurredCue = cueFrame(clip6, "trust", 668, chapter.startFrame);
+  const spotlessCue = cueFrame(clip5, "spotless", 407, chapter.startFrame);
   const hesitateCue = cueFrame(clip6, "hesitate", 777, chapter.startFrame);
 
   const window4 = sceneWindow(frame, beat4.start, beat4.end, {});
@@ -161,7 +161,7 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
   const swapped = frame >= reconstructCue;
   const blurredP = springAt(frame, fps, blurredCue);
   const hesitateP = springAt(frame, fps, hesitateCue);
-  const packetP = swapped ? ((frame - reconstructCue) % 80) / 80 : 0;
+  const packetP = frame >= beat6.start + 120 ? ((frame - beat6.start - 120) % 90) / 90 : 0;
 
   return (
     <Stage chapterIndex="03" chapterTitle={chapter.title} tone="rose">
@@ -172,8 +172,9 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
       <Sfx name="glitch-short" from={illusionCue} volume={0.3} />
       <Sfx name="slide" from={auditedCue} volume={0.26} />
       <Sfx name="pop-in" from={logicCue} volume={0.3} />
-      <Sfx name="pop-in" from={logicCue + 12} volume={0.22} />
-      <Sfx name="pop-in" from={logicCue + 24} volume={0.22} />
+      <Sfx name="pop-in" from={logicCue + 70} volume={0.22} />
+      <Sfx name="pop-in" from={logicCue + 140} volume={0.22} />
+      <Sfx name="pop-in" from={logicCue + 210} volume={0.22} />
       <Sfx name="thud-low" from={performanceCue} volume={0.32} />
       <Sfx name="slide" from={reconstructCue} volume={0.26} />
       <Sfx name="pop-in" from={blurredCue} volume={0.3} />
@@ -210,9 +211,13 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
             </div>
             <div style={{ minHeight: 128, marginTop: 20 }}>
               {illusionP > 0.01 ? (
-                <div style={{ opacity: illusionP, display: "flex", flexDirection: "column", gap: 12 }}>
-                  <Pill tone="rose" size="md">Hidden: logic flaw in total calculation</Pill>
-                  <Pill tone="rose" size="md">Hidden: missing null check on user</Pill>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  <div style={{ opacity: illusionP }}>
+                    <Pill tone="rose" size="md">Hidden: logic flaw in total calculation</Pill>
+                  </div>
+                  <div style={{ opacity: springAt(frame, fps, spotlessCue) }}>
+                    <Pill tone="rose" size="md">Hidden: missing null check on user</Pill>
+                  </div>
                 </div>
               ) : null}
             </div>
@@ -241,13 +246,13 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
                   CODERABBIT · 470 PR AUDIT
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginBottom: 24 }}>
-                  <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 52, fontWeight: 800, color: TOKENS.colors.textPrimary }}>10.83</span>
+                  <AnimatedNumber from={0} to={10.83} decimals={2} progress={progressBetween(frame, auditedCue, auditedCue + 180)} tone="neutral" size={52} />
                   <span style={{ fontSize: 22, color: TOKENS.colors.textSecondary }}>vs 6.45 issues/PR</span>
-                  <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 30, fontWeight: 800, color: TOKENS.colors.accentWarm }}>~1.7x</span>
+                  <span style={{ opacity: springAt(frame, fps, logicCue), fontFamily: TOKENS.fonts.mono, fontSize: 30, fontWeight: 800, color: TOKENS.colors.accentWarm }}>~1.7x</span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
                   {defectBars.map((bar, idx) => {
-                    const p = progressBetween(frame, logicCue + idx * 12, logicCue + idx * 12 + 44);
+                    const p = progressBetween(frame, logicCue + idx * 70, logicCue + idx * 70 + 44);
                     const t = TONE_STYLES[bar.tone];
                     return (
                       <div key={bar.label}>
@@ -305,8 +310,8 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
                 <div style={{ backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.emerald.border}`, borderRadius: 24, padding: "28px 30px", minHeight: 220 }}>
                   <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 800, color: TOKENS.colors.accentEmerald, marginBottom: 10 }}>HUMAN AUTHOR</div>
                   <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 38, fontWeight: 800, color: TOKENS.colors.textPrimary }}>Writes from scratch</div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 14, color: TOKENS.colors.accentEmerald, fontSize: 24 }}>
-                    <CheckCircle2 size={26} /> Mental model 100%
+                  <div style={{ marginTop: 16 }}>
+                    <MeterBar label="Mental model" percent={100 * progressBetween(frame, beat6.start + 40, reconstructCue - 180)} tone="emerald" height={18} />
                   </div>
                 </div>
               </div>
@@ -323,10 +328,10 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
             <svg width="300" height="220" viewBox="0 0 300 220" style={{ overflow: "visible" }}>
               <line x1="10" x2="290" y1="110" y2="110" stroke={swapped ? TOKENS.colors.accentRose : TOKENS.colors.accent} strokeWidth={swapped ? 7 : 4} strokeLinecap="round" />
               <polygon points="290,110 268,98 268,122" fill={swapped ? TOKENS.colors.accentRose : TOKENS.colors.accent} />
-              {swapped ? (
+              {frame >= beat6.start + 120 ? (
                 <g>
-                  <circle cx={interpolate(packetP, [0, 1], [20, 270])} cy="110" r="26" fill={TONE_STYLES.rose.glow} />
-                  <circle cx={interpolate(packetP, [0, 1], [20, 270])} cy="110" r="11" fill={TOKENS.colors.accentRose} stroke="#fff" strokeWidth="2" />
+                  <circle cx={interpolate(packetP, [0, 1], [20, 270])} cy="110" r="26" fill={swapped ? TONE_STYLES.rose.glow : TONE_STYLES.cyan.glow} />
+                  <circle cx={interpolate(packetP, [0, 1], [20, 270])} cy="110" r="11" fill={swapped ? TOKENS.colors.accentRose : TOKENS.colors.accent} stroke="#fff" strokeWidth="2" />
                 </g>
               ) : null}
               <text x="150" y="175" textAnchor="middle" fill={swapped ? TOKENS.colors.accentRose : TOKENS.colors.textSecondary} fontFamily={TOKENS.fonts.mono} fontSize="19" fontWeight="700">

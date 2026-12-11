@@ -36,7 +36,9 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
 
   const floodCue = cueFrame(clip7, "flood", 422, chapter.startFrame);
   const collapseCue = cueFrame(clip7, "collapse", 584, chapter.startFrame);
-  const maskingCue = cueFrame(clip7, "masking", 787, chapter.startFrame);
+  const maskingCue = cueFrame(clip7, "dashboards", 745, chapter.startFrame);
+  const quicklyCue = cueFrame(clip8, "quickly", 718, chapter.startFrame);
+  const automaticallyCue = cueFrame(clip9, "automatically", 179, chapter.startFrame);
 
   const boundariesCue = cueFrame(clip8, "boundaries", 285, chapter.startFrame);
   const standardsCue = cueFrame(clip8, "standards", 581, chapter.startFrame);
@@ -65,8 +67,8 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
   const trap2P = springAt(frame, fps, staleCue + 34);
   const filtersP = springAt(frame, fps, filtersCue);
   const rounds = frame >= bounceCue ? Math.min(9, 1 + Math.floor((frame - bounceCue) / 42)) : 1;
-  const packetFwd = frame >= bounceCue ? ((frame - bounceCue) % 56) / 56 : 0;
-  const packetRet = frame >= bounceCue ? (((frame - bounceCue) + 28) % 56) / 56 : 0;
+  const packetFwd = frame >= automaticallyCue ? ((frame - automaticallyCue) % 56) / 56 : 0;
+  const packetRet = frame >= automaticallyCue ? (((frame - automaticallyCue) + 28) % 56) / 56 : 0;
 
   const outerBoxes = [
     { label: "Auth Service", x: 40, y: 30, key: "auth" },
@@ -205,7 +207,7 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
             style={{
               position: "relative",
               height: 600,
-              transform: `scale(${interpolate(zoomP, [0, 1], [1.06, 0.94])})`,
+              transform: `scale(${interpolate(zoomP, [0, 1], [1.06, 0.94]) + interpolate(progressBetween(frame, boundariesCue + 52, standardsCue), [0, 1], [0, -0.04])})`,
               transformOrigin: "center center",
             }}
           >
@@ -243,7 +245,7 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                 </div>
               );
             })}
-            <div style={{ position: "absolute", left: "50%", top: 150, width: 640, marginLeft: -320 }}>
+            <div style={{ position: "absolute", left: "50%", top: 150, width: 640, marginLeft: -320, borderRadius: 18, boxShadow: frame >= quicklyCue ? `0 0 38px ${TONE_STYLES.emerald.glow}` : "none" }}>
               <CodePanel title="diff-window.ts" badge="CAUGHT ✓" tone="emerald" lines={DIFF_LINES} revealProgress={progressBetween(frame, beat8.start + 10, boundariesCue)} fontSize={21} />
               <div style={{ textAlign: "center", marginTop: 14, fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 800, color: TOKENS.colors.accentEmerald }}>
                 Missing null check → caught
@@ -334,7 +336,7 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                     <polygon points="412,55 390,44 390,66" fill={TOKENS.colors.accent} />
                     <line x1="412" x2="8" y1="118" y2="118" stroke={TOKENS.colors.accentWarm} strokeWidth="4" strokeLinecap="round" />
                     <polygon points="8,118 30,107 30,129" fill={TOKENS.colors.accentWarm} />
-                    {frame >= bounceCue ? (
+                    {frame >= automaticallyCue ? (
                       <g>
                         <circle cx={interpolate(packetFwd, [0, 1], [16, 400])} cy="55" r="24" fill={TONE_STYLES.cyan.glow} />
                         <circle cx={interpolate(packetFwd, [0, 1], [16, 400])} cy="55" r="10" fill={TOKENS.colors.accent} stroke="#fff" strokeWidth="2" />

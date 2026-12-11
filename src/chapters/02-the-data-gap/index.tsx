@@ -4,7 +4,7 @@ import { Sfx } from "../../lib/audio";
 import { TOKENS, TONE_STYLES } from "../../theme/tokens";
 import type { SemanticTone } from "../../theme/tokens";
 import { clipRange, cueFrame, progressBetween, sceneWindow, slideUpStyle, springAt } from "../../ui/motion";
-import { GaugeRing, MeterBar, Pill, SceneBeat, SectionTitle } from "../../ui/primitives";
+import { AnimatedNumber, GaugeRing, MeterBar, Pill, SceneBeat, SectionTitle } from "../../ui/primitives";
 import { Stage } from "../../ui/Stage";
 import type { ChapterComponentProps } from "../index";
 
@@ -49,7 +49,9 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
   const stretchedCue = cueFrame(clip2, "stretched", 887, chapter.startFrame);
 
   const rankingCue = cueFrame(clip3, "ranking", 431, chapter.startFrame);
-  const paceCue = cueFrame(clip3, "pace", 740, chapter.startFrame);
+  const paceCue = cueFrame(clip3, "four", 661, chapter.startFrame);
+  const fortyCue = cueFrame(clip2, "forty", 739, chapter.startFrame);
+  const thirtyCue = cueFrame(clip2, "thirty", 776, chapter.startFrame);
   const manualCue = cueFrame(clip3, "manual", 918, chapter.startFrame);
 
   const window2 = sceneWindow(frame, beat2.start, beat2.end, {});
@@ -74,8 +76,8 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
       <Sfx name="slide" from={harvardCue} volume={0.26} />
       <Sfx name="thud-low" from={stretchedCue} volume={0.34} />
       <Sfx name="data-blip" from={rankingCue} volume={0.3} />
-      <Sfx name="data-blip" from={rankingCue + 10} volume={0.22} />
-      <Sfx name="data-blip" from={rankingCue + 20} volume={0.22} />
+      <Sfx name="data-blip" from={rankingCue + 28} volume={0.22} />
+      <Sfx name="data-blip" from={rankingCue + 56} volume={0.22} />
       <Sfx name="scale-down" from={paceCue} volume={0.3} />
       <Sfx name="thud-low" from={manualCue} volume={0.34} />
 
@@ -163,11 +165,11 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                 <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                   <div>
                     <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 20, color: TOKENS.colors.textSecondary }}>LINES OF CODE</div>
-                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 56, fontWeight: 800, color: TOKENS.colors.textPrimary }}>+44%</div>
+                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 56, fontWeight: 800, color: frame >= fortyCue ? TOKENS.colors.accentEmerald : TOKENS.colors.textPrimary }}>+44%</div>
                   </div>
                   <div>
                     <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 20, color: TOKENS.colors.textSecondary }}>PRs OPENED</div>
-                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 56, fontWeight: 800, color: TOKENS.colors.textPrimary }}>+35.7%</div>
+                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 56, fontWeight: 800, color: frame >= thirtyCue ? TOKENS.colors.accentWarm : TOKENS.colors.textPrimary }}>+35.7%</div>
                   </div>
                   <div
                     style={{
@@ -220,11 +222,13 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center" }}>
                   <div style={{ textAlign: "center" }}>
-                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 64, fontWeight: 800, color: TOKENS.colors.accent }}>26%</div>
+                    <AnimatedNumber from={0} to={26} suffix="%" progress={progressBetween(frame, beat3.start + 40, rankingCue - 30)} tone="cyan" size={64} />
                     <div style={{ fontSize: 22, color: TOKENS.colors.textSecondary }}>Developers</div>
                   </div>
                   <div
                     style={{
+                      opacity: springAt(frame, fps, rankingCue),
+                      transform: `scale(${interpolate(springAt(frame, fps, rankingCue), [0, 1], [0.85, 1])})`,
                       padding: "16px 26px",
                       borderRadius: 18,
                       backgroundColor: TONE_STYLES.cyan.bg,
@@ -241,13 +245,13 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                     &amp; Validation
                   </div>
                   <div style={{ textAlign: "center" }}>
-                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 64, fontWeight: 800, color: TOKENS.colors.accent }}>26%</div>
+                    <AnimatedNumber from={0} to={26} suffix="%" progress={progressBetween(frame, beat3.start + 40, rankingCue - 30)} tone="cyan" size={64} />
                     <div style={{ fontSize: 22, color: TOKENS.colors.textSecondary }}>Leaders</div>
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 14, justifyContent: "center", marginTop: 26, minHeight: 48, flexWrap: "wrap" }}>
                   {chipsLabels.map((label, idx) => {
-                    const chipP = springAt(frame, fps, rankingCue + idx * 10);
+                    const chipP = springAt(frame, fps, rankingCue + idx * 28);
                     return (
                       <span
                         key={label}

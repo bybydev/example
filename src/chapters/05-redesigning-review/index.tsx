@@ -18,8 +18,10 @@ const Lane: React.FC<{
   outcome: string;
   tone: SemanticTone;
   lit: boolean;
+  prelit?: boolean;
+  pathsHot?: boolean;
   delayP: number;
-}> = ({ tier, title, paths, outcome, tone, lit, delayP }) => {
+}> = ({ tier, title, paths, outcome, tone, lit, prelit = false, pathsHot = false, delayP }) => {
   const t = TONE_STYLES[tone];
   return (
     <div
@@ -29,8 +31,8 @@ const Lane: React.FC<{
         height: 150,
         borderRadius: 22,
         backgroundColor: lit ? t.bg : TOKENS.colors.surface,
-        border: `2px solid ${lit ? t.main : TOKENS.colors.border}`,
-        boxShadow: lit ? `0 0 36px ${t.glow}` : "none",
+        border: `2px solid ${lit || prelit ? t.main : TOKENS.colors.border}`,
+        boxShadow: lit ? `0 0 36px ${t.glow}` : prelit ? `0 0 18px ${t.glow}` : "none",
         padding: "22px 28px",
         display: "grid",
         gridTemplateColumns: "300px 1fr auto",
@@ -42,7 +44,7 @@ const Lane: React.FC<{
         <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, fontWeight: 800, letterSpacing: "0.08em", color: t.main }}>{tier}</div>
         <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 32, fontWeight: 800, color: TOKENS.colors.textPrimary, marginTop: 6 }}>{title}</div>
       </div>
-      <div style={{ fontSize: 24, color: TOKENS.colors.textSecondary, lineHeight: 1.35 }}>{paths}</div>
+      <div style={{ fontSize: 24, color: pathsHot ? TOKENS.colors.textPrimary : TOKENS.colors.textSecondary, lineHeight: 1.35 }}>{paths}</div>
       <div style={{ minWidth: 340, textAlign: "right" }}>
         {lit ? (
           <span
@@ -87,12 +89,16 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
   const beat13 = clipRange(clip13, chapter.startFrame, 0, chapter.durationInFrames);
 
   const routingCue = cueFrame(clip10, "routing", 248, chapter.startFrame);
-  const disabledCue = cueFrame(clip10, "disabled", 694, chapter.startFrame);
+  const disabledCue = cueFrame(clip10, "Low", 566, chapter.startFrame);
+  const flagCue = cueFrame(clip10, "flag", 710, chapter.startFrame);
+  const highCue = cueFrame(clip10, "High", 925, chapter.startFrame);
   const standardCue = cueFrame(clip10, "standard", 788, chapter.startFrame);
   const mandatoryCue = cueFrame(clip10, "mandatory", 1075, chapter.startFrame);
 
   const twiceCue = cueFrame(clip11, "twice", 101, chapter.startFrame);
   const specializedCue = cueFrame(clip11, "specialized", 487, chapter.startFrame);
+  const mergesCue = cueFrame(clip11, "merges", 614, chapter.startFrame);
+  const arrivesCue = cueFrame(clip13, "arrives", 467, chapter.startFrame);
   const policyCue = cueFrame(clip11, "policy", 796, chapter.startFrame);
   const baseCue = cueFrame(clip11, "base", 850, chapter.startFrame);
 
@@ -103,7 +109,7 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
 
   const flipsCue = cueFrame(clip13, "flips", 38, chapter.startFrame);
   const assertionCue = cueFrame(clip13, "assertion", 592, chapter.startFrame);
-  const requirementCue = cueFrame(clip13, "requirement", 796, chapter.startFrame);
+  const requirementCue = cueFrame(clip13, "skipped", 622, chapter.startFrame);
   const catchesCue = cueFrame(clip13, "catches", 889, chapter.startFrame);
 
   const window10 = sceneWindow(frame, beat10.start, beat10.end, {});
@@ -137,6 +143,8 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
     <Stage chapterIndex="05" chapterTitle={chapter.title} tone="emerald">
       <Sfx name="scale-up" from={routingCue} volume={0.3} />
       <Sfx name="pop-in" from={disabledCue} volume={0.3} />
+      <Sfx name="click-subtle" from={flagCue} volume={0.24} />
+      <Sfx name="click-subtle" from={highCue} volume={0.24} />
       <Sfx name="pop-in" from={standardCue} volume={0.3} />
       <Sfx name="magnetic-snap" from={mandatoryCue} volume={0.34} />
       <Sfx name="pop-in" from={twiceCue} volume={0.3} />
@@ -182,9 +190,9 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
             </div>
           ) : null}
           <div style={{ display: "flex", flexDirection: "column", gap: 24, paddingTop: 60 }}>
-            <Lane tier="TIER 0 · LOW RISK" title="Express Lane" paths="Documentation · copy changes · additive code behind a disabled feature flag" outcome="Green CI + AI review → merge" tone="emerald" lit={frame >= disabledCue} delayP={lane0P} />
+            <Lane tier="TIER 0 · LOW RISK" title="Express Lane" paths="Documentation · copy changes · additive code behind a disabled feature flag" outcome="Green CI + AI review → merge" tone="emerald" lit={frame >= disabledCue} pathsHot={frame >= flagCue} delayP={lane0P} />
             <Lane tier="TIER 1 · STANDARD RISK" title="Standard Lane" paths="Product features and everyday changes" outcome="AI pre-review + 1 accountable human" tone="cyan" lit={frame >= standardCue} delayP={lane1P} />
-            <Lane tier="TIER 2 · HIGH RISK" title="Guarded Lane" paths="Authentication · payments · data access · release pipelines" outcome="Mandatory CODEOWNERS + rollback" tone="rose" lit={frame >= mandatoryCue} delayP={lane2P} />
+            <Lane tier="TIER 2 · HIGH RISK" title="Guarded Lane" paths="Authentication · payments · data access · release pipelines" outcome="Mandatory CODEOWNERS + rollback" tone="rose" lit={frame >= mandatoryCue} prelit={frame >= highCue} delayP={lane2P} />
           </div>
           <div style={{ textAlign: "center", marginTop: 26, fontFamily: TOKENS.fonts.handwritten, fontSize: 38, color: TOKENS.colors.accentEmerald, opacity: fadeIn(frame, mandatoryCue, 14) }}>
             classify by blast radius + reversibility
@@ -194,8 +202,13 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
 
       <SceneBeat window={window11}>
         <div style={{ width: "100%", maxWidth: 1500, margin: "0 auto" }}>
-          <div style={{ height: 128, display: "flex", justifyContent: "center" }}>
-            {policyP > 0.01 ? (
+          <div style={{ height: 128, display: "flex", justifyContent: "center", alignItems: "center" }}>
+            {frame < policyCue ? (
+              <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "20px 30px", borderRadius: 20, border: "2px dashed rgba(255,255,255,0.22)" }}>
+                <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 30, fontWeight: 800, color: TOKENS.colors.textMuted }}>REVIEW.md</span>
+                <span style={{ fontSize: 21, color: TOKENS.colors.textMuted }}>policy file · base branch</span>
+              </div>
+            ) : policyP > 0.01 ? (
               <div
                 style={{
                   opacity: policyP,
@@ -258,13 +271,13 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
           </svg>
 
           <div style={{ minHeight: 210 }}>
-            {frame >= specializedCue ? (
-              <div style={slideUpStyle(frame, fps, specializedCue, 20)}>
-                <div style={{ backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.emerald.border}`, borderRadius: 24, padding: "24px 30px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-                    <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 32, fontWeight: 800, color: TOKENS.colors.textPrimary }}>Pass 2 · PR Review</span>
-                    <Pill tone="emerald" size="md">specialists → ranked judge</Pill>
-                  </div>
+            <div style={{ backgroundColor: TOKENS.colors.surface, border: `2px solid ${frame >= specializedCue ? TONE_STYLES.emerald.border : TOKENS.colors.border}`, borderRadius: 24, padding: "24px 30px", minHeight: 210 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
+                <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 32, fontWeight: 800, color: TOKENS.colors.textPrimary }}>Pass 2 · PR Review</span>
+                {frame >= specializedCue ? <Pill tone="emerald" size="md">specialists → ranked judge</Pill> : null}
+              </div>
+              {frame >= specializedCue ? (
+                <div style={slideUpStyle(frame, fps, specializedCue, 18)}>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr) 60px 1.2fr", gap: 16, alignItems: "center" }}>
                     {specialists.map((label, idx) => {
                       const p = springAt(frame, fps, specializedCue + idx * 14);
@@ -276,14 +289,24 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
                       );
                     })}
                     <ArrowRight size={36} color={TOKENS.colors.accentEmerald} />
-                    <div style={{ textAlign: "center", padding: "18px 12px", borderRadius: 16, backgroundColor: TONE_STYLES.emerald.bg, border: `2px solid ${TONE_STYLES.emerald.main}` }}>
+                    <div
+                      style={{
+                        opacity: springAt(frame, fps, specializedCue + 42),
+                        textAlign: "center",
+                        padding: "18px 12px",
+                        borderRadius: 16,
+                        backgroundColor: TONE_STYLES.emerald.bg,
+                        border: `2px solid ${TONE_STYLES.emerald.main}`,
+                        boxShadow: frame >= mergesCue ? `0 0 30px ${TONE_STYLES.emerald.glow}` : "none",
+                      }}
+                    >
                       <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 25, fontWeight: 800, color: TOKENS.colors.accentEmerald }}>Ranked Judge</div>
                       <div style={{ fontSize: 18, color: TOKENS.colors.textSecondary }}>high-signal findings only</div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ) : null}
+              ) : null}
+            </div>
           </div>
         </div>
       </SceneBeat>
@@ -427,7 +450,7 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
             </div>
             <div style={{ alignSelf: "center", textAlign: "center", opacity: fadeIn(frame, step2Cue, 14) }}><ArrowRight size={32} color={TOKENS.colors.accentEmerald} /></div>
             <div style={slideUpStyle(frame, fps, frame >= step2Cue ? step2Cue : Number.POSITIVE_INFINITY, 20)}>
-              <div style={{ height: 190, borderRadius: 22, backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.emerald.border}`, padding: "22px 24px" }}>
+              <div style={{ height: 190, borderRadius: 22, backgroundColor: TOKENS.colors.surface, border: `2px solid ${frame >= arrivesCue ? TONE_STYLES.emerald.main : TONE_STYLES.emerald.border}`, boxShadow: frame >= arrivesCue ? `0 0 30px ${TONE_STYLES.emerald.glow}` : "none", padding: "22px 24px" }}>
                 <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, fontWeight: 800, color: TOKENS.colors.accentEmerald }}>STEP 2</div>
                 <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 31, fontWeight: 800, color: TOKENS.colors.textPrimary, marginTop: 8 }}>Test Diff First</div>
                 <div style={{ fontSize: 20, color: TOKENS.colors.textSecondary, marginTop: 6 }}>before implementation files</div>

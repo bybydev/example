@@ -66,10 +66,10 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
   const { fps } = useVideoConfig();
   const clip = clips[0];
   const beat = clipRange(clip, chapter.startFrame, 0, chapter.durationInFrames);
-  const pickupCue = cueFrame(clip, "pickup", 291, chapter.startFrame);
-  const eighteenCue = cueFrame(clip, "eighteen", 454, chapter.startFrame);
-  const acceptedCue = cueFrame(clip, "accepted", 575, chapter.startFrame);
-  const bottleneckCue = cueFrame(clip, "bottleneck", 845, chapter.startFrame);
+  const pickupCue = cueFrame(clip, "pickup", 277, chapter.startFrame);
+  const eighteenCue = cueFrame(clip, "eighteen", 425, chapter.startFrame);
+  const acceptedCue = cueFrame(clip, "accepted", 542, chapter.startFrame);
+  const bottleneckCue = cueFrame(clip, "bottleneck", 806, chapter.startFrame);
 
   const window = sceneWindow(frame, beat.start, beat.end, { fadeInFrames: 0, keepAtEnd: true });
   const badgeP = springAt(frame, fps, beat.start + 4);
@@ -78,6 +78,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
   const agenticProgress = progressBetween(frame, eighteenCue, eighteenCue + 52);
   const acceptProgress = progressBetween(frame, acceptedCue, acceptedCue + 38);
   const gateP = springAt(frame, fps, bottleneckCue);
+  const fixedCue = cueFrame(clip, "fixed", 721, chapter.startFrame);
   const chipsP = springAt(frame, fps, pickupCue + 8);
   const agenticChipsP = springAt(frame, fps, eighteenCue + 30);
 
@@ -122,7 +123,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                 color: TOKENS.colors.textPrimary,
               }}
             >
-              LinearB 2026 · <AnimatedNumber from={0} to={8.1} decimals={1} suffix="M" progress={Math.min(1, frame / 90)} tone="cyan" size={24} /> Pull Requests
+              LinearB 2026 · <AnimatedNumber from={0} to={8.1} decimals={1} suffix="M" progress={Math.min(1, frame / 240)} tone="cyan" size={24} /> Pull Requests
             </span>
           </div>
 
@@ -210,7 +211,24 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
             )}
           </div>
 
-          <div style={{ width: "100%", minHeight: 92 }}>
+          <div style={{ width: "100%", minHeight: 92, position: "relative" }}>
+            {frame >= fixedCue && gateP < 0.98 ? (
+              <div
+                style={{
+                  position: "absolute",
+                  left: "50%",
+                  top: 22,
+                  transform: "translateX(-50%)",
+                  opacity: springAt(frame, fps, fixedCue) * (1 - progressBetween(frame, bottleneckCue - 18, bottleneckCue)),
+                  fontFamily: TOKENS.fonts.handwritten,
+                  fontSize: 42,
+                  color: TOKENS.colors.accentWarm,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                — human attention stayed fixed
+              </div>
+            ) : null}
             {gateP > 0.01 ? (
               <div
                 style={{

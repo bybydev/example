@@ -70,11 +70,13 @@ export const MeasuringChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
   const beat16 = clipRange(clip16, chapter.startFrame, 0, chapter.durationInFrames);
 
   const formallyCue = cueFrame(clip14, "formally", 225, chapter.startFrame);
-  const completionsCue = cueFrame(clip14, "completions", 505, chapter.startFrame);
+  const completionsCue = cueFrame(clip14, "Counting", 470, chapter.startFrame);
+  const yetCue = cueFrame(clip14, "yet", 340, chapter.startFrame);
   const speedCue = cueFrame(clip14, "speed", 802, chapter.startFrame);
 
   const segmentCue = cueFrame(clip15, "segment", 53, chapter.startFrame);
   const separatelyCue = cueFrame(clip15, "separately", 415, chapter.startFrame);
+  const togetherCue = cueFrame(clip15, "together", 322, chapter.startFrame);
   const abandonedCue = cueFrame(clip15, "abandoned", 674, chapter.startFrame);
   const watchCue = cueFrame(clip15, "watch", 731, chapter.startFrame);
   const escapedCue = cueFrame(clip15, "escaped", 883, chapter.startFrame);
@@ -126,8 +128,10 @@ export const MeasuringChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
           <div style={{ minHeight: 230 }}>
             {frame < formallyCue ? (
               <div style={{ display: "flex", justifyContent: "center", paddingTop: 60 }}>
-                <div style={{ padding: "26px 36px", borderRadius: 999, backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.amber.border}`, fontFamily: TOKENS.fonts.display, fontSize: 36, fontWeight: 800, color: TOKENS.colors.textPrimary }}>
-                  Are we measuring flow — or inventory?
+                <div style={slideUpStyle(frame, fps, beat14.start + 14, 18)}>
+                  <div style={{ padding: "26px 36px", borderRadius: 999, backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.amber.border}`, fontFamily: TOKENS.fonts.display, fontSize: 36, fontWeight: 800, color: TOKENS.colors.textPrimary }}>
+                    Are we measuring flow — or inventory?
+                  </div>
                 </div>
               </div>
             ) : (
@@ -136,7 +140,7 @@ export const MeasuringChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
                   <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 64, fontWeight: 800, color: TOKENS.colors.accentWarm }}>44.7%</div>
                   <div style={{ fontSize: 24, color: TOKENS.colors.textSecondary, marginTop: 8 }}>of organizations don&apos;t formally measure AI delivery impact</div>
                 </div>
-                <div style={{ backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.rose.border}`, borderRadius: 24, padding: "26px 30px" }}>
+                <div style={{ backgroundColor: TOKENS.colors.surface, border: `2px solid ${frame >= yetCue ? TOKENS.colors.accentRose : TONE_STYLES.rose.border}`, borderRadius: 24, padding: "26px 30px", boxShadow: frame >= yetCue ? `0 0 30px ${TONE_STYLES.rose.glow}` : "none" }}>
                   <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 64, fontWeight: 800, color: TOKENS.colors.accentRose }}>76.1%</div>
                   <div style={{ fontSize: 24, color: TOKENS.colors.textSecondary, marginTop: 8 }}>of leaders claim gains — from adoption signals alone</div>
                 </div>
@@ -249,7 +253,7 @@ export const MeasuringChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
                 );
               })}
             </div>
-            <span style={{ opacity: fadeIn(frame, segmentCue + 150, 16), fontFamily: TOKENS.fonts.handwritten, fontSize: 32, color: TOKENS.colors.accent }}>
+            <span style={{ opacity: fadeIn(frame, togetherCue, 16), fontFamily: TOKENS.fonts.handwritten, fontSize: 32, color: TOKENS.colors.accent }}>
               four signals together
             </span>
           </div>
@@ -306,7 +310,7 @@ export const MeasuringChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                   {["Formatting", "Boilerplate", "Routine syntax slips"].map((label, idx) => {
-                    const p = automated ? 1 : springAt(frame, fps, beat16.start + 24 + idx * 60);
+                    const p = automated ? 1 : springAt(frame, fps, beat16.start + 24 + idx * 110);
                     return (
                       <div key={label} style={{ opacity: p, display: "flex", alignItems: "center", gap: 12, fontSize: 27, color: automated ? TOKENS.colors.textPrimary : TOKENS.colors.textSecondary }}>
                         <CheckCircle2 size={26} color={automated ? TOKENS.colors.accent : TOKENS.colors.textMuted} />
