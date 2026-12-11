@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "slug": "harness-engineering-explained-why-the-wrapper-beats-the-model",
+  "title": "Harness Engineering Explained: Why the Wrapper Beats the Model",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audio": {
+    "format": "mp3",
+    "dir": "public/voiceover",
+    "rawDir": "work/voiceover-raw",
+    "script": "content/voiceover.md",
+    "timingsDir": "content/timings",
+    "loudnorm": "I=-14:TP=-1.5:LRA=11",
+    "bitrate": "192k"
+  },
+  "timing": {
+    "defaultLeadSeconds": 0.5,
+    "defaultTailSeconds": 0.3,
+    "defaultMinSeconds": 2.0,
+    "chapterGapSeconds": 0.6
+  },
+  "brandSting": {
+    "enabled": true,
+    "afterChapter": "01-hook",
+    "seconds": 2.0,
+    "sound": "bass",
+    "volume": 0.32
+  },
+  "chapters": [
+    {
+      "id": "01-hook",
+      "title": "Hook",
+      "paragraphs": [
+        1
+      ]
+    },
+    {
+      "id": "02-main-point",
+      "title": "Main Point",
+      "paragraphs": [
+        2
+      ]
+    },
+    {
+      "id": "03-outro",
+      "title": "Outro",
+      "paragraphs": [
+        3
+      ]
+    }
+  ]
+}
