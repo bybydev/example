@@ -1,0 +1,1179 @@
+{
+  "audio": "016.before-rushing-to.mp3",
+  "paragraph": 16,
+  "text": "Before rushing to disable code reviews tomorrow, examine the hidden cost of lights off engineering. Software leader Addy Osmani calls this comprehension debt. When agents ship thousands of lines nobody reads, a repository can pass every automated check while quietly drifting beyond any human mental model. Later, if a subtle production outage strikes at midnight, nobody understands why the system behaves the way it does. Even automation pioneers like Dex Horthy at Human Layer publicly described returning to reading code because green test suites missed deeper maintainability flaws. Industry surveys echo that caution, showing most engineers remain reluctant to trust unreviewed AI output.",
+  "transcript": "Before rushing to disable code reviews tomorrow, examine the hidden cost of lights off engineering. Software leader Adi Osmani calls this comprehension debt. When agents ship thousands of lines nobody reads, a repository can pass every automated check while quietly drifting beyond any human mental model. Later, if a subtle production outage strikes at midnight, nobody understands why the system behaves the way it does. Even automation pioneers like Dex Horthy at Human Layer publicly describe returning to reading code because green test suites miss deeper maintainability flaws. Industry surveys echo that caution, showing most engineers remain reluctant to trust unreviewed AI output.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 3
+    }
+  ],
+  "duration": 35.04,
+  "failed_words": 3,
+  "failures": [
+    {
+      "index": 17,
+      "word": "Addy",
+      "match": "approx",
+      "heard": "Adi",
+      "start": 5.58
+    },
+    {
+      "index": 75,
+      "word": "described",
+      "match": "approx",
+      "heard": "describe",
+      "start": 24.34
+    },
+    {
+      "index": 84,
+      "word": "missed",
+      "match": "approx",
+      "heard": "miss",
+      "start": 27.12
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "rushing",
+      "start": 0.3,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 0.66,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "disable",
+      "start": 0.9,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 1.12,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "reviews",
+      "start": 1.42,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "tomorrow,",
+      "start": 1.68,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "examine",
+      "start": 2.26,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.74,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 2.96,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 3.14,
+      "end": 3.46,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 3.46,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "lights",
+      "start": 3.62,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "off",
+      "start": 3.84,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "engineering.",
+      "start": 4.04,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "Software",
+      "start": 4.86,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "leader",
+      "start": 5.26,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "Addy",
+      "start": 5.58,
+      "end": 5.92,
+      "match": "approx",
+      "heard": "Adi"
+    },
+    {
+      "word": "Osmani",
+      "start": 5.92,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 6.38,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 6.54,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "comprehension",
+      "start": 6.78,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "debt.",
+      "start": 7.12,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 7.84,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 8.26,
+      "end": 8.58,
+      "match": "exact"
+    },
+    {
+      "word": "ship",
+      "start": 8.58,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "thousands",
+      "start": 8.82,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 9.2,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 9.44,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "nobody",
+      "start": 9.66,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "reads,",
+      "start": 9.92,
+      "end": 10.32,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.58,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 10.82,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 11.26,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "pass",
+      "start": 11.58,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 11.82,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 12.14,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 12.54,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 12.84,
+      "end": 13.08,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 13.08,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "drifting",
+      "start": 13.44,
+      "end": 13.74,
+      "match": "exact"
+    },
+    {
+      "word": "beyond",
+      "start": 13.74,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 14.08,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 14.44,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "mental",
+      "start": 14.7,
+      "end": 14.94,
+      "match": "exact"
+    },
+    {
+      "word": "model.",
+      "start": 14.94,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "Later,",
+      "start": 15.72,
+      "end": 16.28,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 16.42,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.72,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "subtle",
+      "start": 16.8,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 17.0,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "outage",
+      "start": 17.26,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "strikes",
+      "start": 17.64,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 17.84,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "midnight,",
+      "start": 18.04,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "nobody",
+      "start": 18.5,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "understands",
+      "start": 18.78,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "why",
+      "start": 19.22,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.54,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 19.66,
+      "end": 19.92,
+      "match": "exact"
+    },
+    {
+      "word": "behaves",
+      "start": 19.92,
+      "end": 20.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.18,
+      "end": 20.44,
+      "match": "exact"
+    },
+    {
+      "word": "way",
+      "start": 20.44,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 20.54,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "does.",
+      "start": 20.64,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 21.08,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "automation",
+      "start": 21.48,
+      "end": 21.84,
+      "match": "exact"
+    },
+    {
+      "word": "pioneers",
+      "start": 21.84,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 22.34,
+      "end": 22.74,
+      "match": "exact"
+    },
+    {
+      "word": "Dex",
+      "start": 22.74,
+      "end": 22.94,
+      "match": "exact"
+    },
+    {
+      "word": "Horthy",
+      "start": 22.94,
+      "end": 23.32,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 23.32,
+      "end": 23.44,
+      "match": "exact"
+    },
+    {
+      "word": "Human",
+      "start": 23.44,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "Layer",
+      "start": 23.6,
+      "end": 23.86,
+      "match": "exact"
+    },
+    {
+      "word": "publicly",
+      "start": 23.86,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "described",
+      "start": 24.34,
+      "end": 24.84,
+      "match": "approx",
+      "heard": "describe"
+    },
+    {
+      "word": "returning",
+      "start": 24.84,
+      "end": 25.14,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 25.14,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "reading",
+      "start": 25.4,
+      "end": 25.56,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 25.56,
+      "end": 25.8,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 25.8,
+      "end": 26.26,
+      "match": "exact"
+    },
+    {
+      "word": "green",
+      "start": 26.26,
+      "end": 26.54,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 26.54,
+      "end": 26.82,
+      "match": "exact"
+    },
+    {
+      "word": "suites",
+      "start": 26.82,
+      "end": 27.12,
+      "match": "exact"
+    },
+    {
+      "word": "missed",
+      "start": 27.12,
+      "end": 27.32,
+      "match": "approx",
+      "heard": "miss"
+    },
+    {
+      "word": "deeper",
+      "start": 27.32,
+      "end": 27.66,
+      "match": "exact"
+    },
+    {
+      "word": "maintainability",
+      "start": 27.66,
+      "end": 28.26,
+      "match": "exact"
+    },
+    {
+      "word": "flaws.",
+      "start": 28.26,
+      "end": 28.66,
+      "match": "exact"
+    },
+    {
+      "word": "Industry",
+      "start": 28.66,
+      "end": 29.38,
+      "match": "exact"
+    },
+    {
+      "word": "surveys",
+      "start": 29.38,
+      "end": 29.92,
+      "match": "exact"
+    },
+    {
+      "word": "echo",
+      "start": 29.92,
+      "end": 30.3,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 30.3,
+      "end": 30.52,
+      "match": "exact"
+    },
+    {
+      "word": "caution,",
+      "start": 30.52,
+      "end": 30.9,
+      "match": "exact"
+    },
+    {
+      "word": "showing",
+      "start": 31.06,
+      "end": 31.4,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 31.4,
+      "end": 31.68,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 31.68,
+      "end": 32.08,
+      "match": "exact"
+    },
+    {
+      "word": "remain",
+      "start": 32.08,
+      "end": 32.44,
+      "match": "exact"
+    },
+    {
+      "word": "reluctant",
+      "start": 32.44,
+      "end": 32.82,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 32.82,
+      "end": 33.08,
+      "match": "exact"
+    },
+    {
+      "word": "trust",
+      "start": 33.08,
+      "end": 33.3,
+      "match": "exact"
+    },
+    {
+      "word": "unreviewed",
+      "start": 33.3,
+      "end": 33.92,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 33.92,
+      "end": 34.06,
+      "match": "exact"
+    },
+    {
+      "word": "output.",
+      "start": 34.06,
+      "end": 34.42,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "rushing",
+      "start": 0.3,
+      "end": 0.66
+    },
+    {
+      "word": "to",
+      "start": 0.66,
+      "end": 0.9
+    },
+    {
+      "word": "disable",
+      "start": 0.9,
+      "end": 1.12
+    },
+    {
+      "word": "code",
+      "start": 1.12,
+      "end": 1.42
+    },
+    {
+      "word": "reviews",
+      "start": 1.42,
+      "end": 1.68
+    },
+    {
+      "word": "tomorrow,",
+      "start": 1.68,
+      "end": 2.0
+    },
+    {
+      "word": "examine",
+      "start": 2.26,
+      "end": 2.74
+    },
+    {
+      "word": "the",
+      "start": 2.74,
+      "end": 2.96
+    },
+    {
+      "word": "hidden",
+      "start": 2.96,
+      "end": 3.14
+    },
+    {
+      "word": "cost",
+      "start": 3.14,
+      "end": 3.46
+    },
+    {
+      "word": "of",
+      "start": 3.46,
+      "end": 3.62
+    },
+    {
+      "word": "lights",
+      "start": 3.62,
+      "end": 3.84
+    },
+    {
+      "word": "off",
+      "start": 3.84,
+      "end": 4.04
+    },
+    {
+      "word": "engineering.",
+      "start": 4.04,
+      "end": 4.34
+    },
+    {
+      "word": "Software",
+      "start": 4.86,
+      "end": 5.26
+    },
+    {
+      "word": "leader",
+      "start": 5.26,
+      "end": 5.58
+    },
+    {
+      "word": "Adi",
+      "start": 5.58,
+      "end": 5.92
+    },
+    {
+      "word": "Osmani",
+      "start": 5.92,
+      "end": 6.38
+    },
+    {
+      "word": "calls",
+      "start": 6.38,
+      "end": 6.54
+    },
+    {
+      "word": "this",
+      "start": 6.54,
+      "end": 6.78
+    },
+    {
+      "word": "comprehension",
+      "start": 6.78,
+      "end": 7.12
+    },
+    {
+      "word": "debt.",
+      "start": 7.12,
+      "end": 7.58
+    },
+    {
+      "word": "When",
+      "start": 7.84,
+      "end": 8.26
+    },
+    {
+      "word": "agents",
+      "start": 8.26,
+      "end": 8.58
+    },
+    {
+      "word": "ship",
+      "start": 8.58,
+      "end": 8.82
+    },
+    {
+      "word": "thousands",
+      "start": 8.82,
+      "end": 9.2
+    },
+    {
+      "word": "of",
+      "start": 9.2,
+      "end": 9.44
+    },
+    {
+      "word": "lines",
+      "start": 9.44,
+      "end": 9.66
+    },
+    {
+      "word": "nobody",
+      "start": 9.66,
+      "end": 9.92
+    },
+    {
+      "word": "reads,",
+      "start": 9.92,
+      "end": 10.32
+    },
+    {
+      "word": "a",
+      "start": 10.58,
+      "end": 10.82
+    },
+    {
+      "word": "repository",
+      "start": 10.82,
+      "end": 11.26
+    },
+    {
+      "word": "can",
+      "start": 11.26,
+      "end": 11.58
+    },
+    {
+      "word": "pass",
+      "start": 11.58,
+      "end": 11.82
+    },
+    {
+      "word": "every",
+      "start": 11.82,
+      "end": 12.14
+    },
+    {
+      "word": "automated",
+      "start": 12.14,
+      "end": 12.54
+    },
+    {
+      "word": "check",
+      "start": 12.54,
+      "end": 12.84
+    },
+    {
+      "word": "while",
+      "start": 12.84,
+      "end": 13.08
+    },
+    {
+      "word": "quietly",
+      "start": 13.08,
+      "end": 13.44
+    },
+    {
+      "word": "drifting",
+      "start": 13.44,
+      "end": 13.74
+    },
+    {
+      "word": "beyond",
+      "start": 13.74,
+      "end": 14.08
+    },
+    {
+      "word": "any",
+      "start": 14.08,
+      "end": 14.44
+    },
+    {
+      "word": "human",
+      "start": 14.44,
+      "end": 14.7
+    },
+    {
+      "word": "mental",
+      "start": 14.7,
+      "end": 14.94
+    },
+    {
+      "word": "model.",
+      "start": 14.94,
+      "end": 15.26
+    },
+    {
+      "word": "Later,",
+      "start": 15.72,
+      "end": 16.28
+    },
+    {
+      "word": "if",
+      "start": 16.42,
+      "end": 16.72
+    },
+    {
+      "word": "a",
+      "start": 16.72,
+      "end": 16.8
+    },
+    {
+      "word": "subtle",
+      "start": 16.8,
+      "end": 17.0
+    },
+    {
+      "word": "production",
+      "start": 17.0,
+      "end": 17.26
+    },
+    {
+      "word": "outage",
+      "start": 17.26,
+      "end": 17.64
+    },
+    {
+      "word": "strikes",
+      "start": 17.64,
+      "end": 17.84
+    },
+    {
+      "word": "at",
+      "start": 17.84,
+      "end": 18.04
+    },
+    {
+      "word": "midnight,",
+      "start": 18.04,
+      "end": 18.26
+    },
+    {
+      "word": "nobody",
+      "start": 18.5,
+      "end": 18.78
+    },
+    {
+      "word": "understands",
+      "start": 18.78,
+      "end": 19.22
+    },
+    {
+      "word": "why",
+      "start": 19.22,
+      "end": 19.54
+    },
+    {
+      "word": "the",
+      "start": 19.54,
+      "end": 19.66
+    },
+    {
+      "word": "system",
+      "start": 19.66,
+      "end": 19.92
+    },
+    {
+      "word": "behaves",
+      "start": 19.92,
+      "end": 20.18
+    },
+    {
+      "word": "the",
+      "start": 20.18,
+      "end": 20.44
+    },
+    {
+      "word": "way",
+      "start": 20.44,
+      "end": 20.54
+    },
+    {
+      "word": "it",
+      "start": 20.54,
+      "end": 20.64
+    },
+    {
+      "word": "does.",
+      "start": 20.64,
+      "end": 20.86
+    },
+    {
+      "word": "Even",
+      "start": 21.08,
+      "end": 21.48
+    },
+    {
+      "word": "automation",
+      "start": 21.48,
+      "end": 21.84
+    },
+    {
+      "word": "pioneers",
+      "start": 21.84,
+      "end": 22.34
+    },
+    {
+      "word": "like",
+      "start": 22.34,
+      "end": 22.74
+    },
+    {
+      "word": "Dex",
+      "start": 22.74,
+      "end": 22.94
+    },
+    {
+      "word": "Horthy",
+      "start": 22.94,
+      "end": 23.32
+    },
+    {
+      "word": "at",
+      "start": 23.32,
+      "end": 23.44
+    },
+    {
+      "word": "Human",
+      "start": 23.44,
+      "end": 23.6
+    },
+    {
+      "word": "Layer",
+      "start": 23.6,
+      "end": 23.86
+    },
+    {
+      "word": "publicly",
+      "start": 23.86,
+      "end": 24.34
+    },
+    {
+      "word": "describe",
+      "start": 24.34,
+      "end": 24.84
+    },
+    {
+      "word": "returning",
+      "start": 24.84,
+      "end": 25.14
+    },
+    {
+      "word": "to",
+      "start": 25.14,
+      "end": 25.4
+    },
+    {
+      "word": "reading",
+      "start": 25.4,
+      "end": 25.56
+    },
+    {
+      "word": "code",
+      "start": 25.56,
+      "end": 25.8
+    },
+    {
+      "word": "because",
+      "start": 25.8,
+      "end": 26.26
+    },
+    {
+      "word": "green",
+      "start": 26.26,
+      "end": 26.54
+    },
+    {
+      "word": "test",
+      "start": 26.54,
+      "end": 26.82
+    },
+    {
+      "word": "suites",
+      "start": 26.82,
+      "end": 27.12
+    },
+    {
+      "word": "miss",
+      "start": 27.12,
+      "end": 27.32
+    },
+    {
+      "word": "deeper",
+      "start": 27.32,
+      "end": 27.66
+    },
+    {
+      "word": "maintainability",
+      "start": 27.66,
+      "end": 28.26
+    },
+    {
+      "word": "flaws.",
+      "start": 28.26,
+      "end": 28.66
+    },
+    {
+      "word": "Industry",
+      "start": 28.66,
+      "end": 29.38
+    },
+    {
+      "word": "surveys",
+      "start": 29.38,
+      "end": 29.92
+    },
+    {
+      "word": "echo",
+      "start": 29.92,
+      "end": 30.3
+    },
+    {
+      "word": "that",
+      "start": 30.3,
+      "end": 30.52
+    },
+    {
+      "word": "caution,",
+      "start": 30.52,
+      "end": 30.9
+    },
+    {
+      "word": "showing",
+      "start": 31.06,
+      "end": 31.4
+    },
+    {
+      "word": "most",
+      "start": 31.4,
+      "end": 31.68
+    },
+    {
+      "word": "engineers",
+      "start": 31.68,
+      "end": 32.08
+    },
+    {
+      "word": "remain",
+      "start": 32.08,
+      "end": 32.44
+    },
+    {
+      "word": "reluctant",
+      "start": 32.44,
+      "end": 32.82
+    },
+    {
+      "word": "to",
+      "start": 32.82,
+      "end": 33.08
+    },
+    {
+      "word": "trust",
+      "start": 33.08,
+      "end": 33.3
+    },
+    {
+      "word": "unreviewed",
+      "start": 33.3,
+      "end": 33.92
+    },
+    {
+      "word": "AI",
+      "start": 33.92,
+      "end": 34.06
+    },
+    {
+      "word": "output.",
+      "start": 34.06,
+      "end": 34.42
+    }
+  ]
+}

@@ -1,3 +1,8 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The AI Speed Paradox
+00:34 Individual Speed vs. Factory Maturity
+01:51 Level 1: Assisted Coding & The Review Wall
+03:40 Level 2: Parallel Agents & Verification Loops
+05:28 Level 3: Event-Triggered Pipelines & Stripe Minions
+07:21 Level 4: The Dark Factory & StrongDM
+09:15 The Comprehension Debt Trap
+10:31 Diagnostic Scorecard, Recap & Outro

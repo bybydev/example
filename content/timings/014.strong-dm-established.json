@@ -1,0 +1,1103 @@
+{
+  "audio": "014.strong-dm-established.mp3",
+  "paragraph": 14,
+  "text": "Strong DM established two radical rules for their software factory. Engineers were barred from typing application code or manually reviewing generated diffs. Immediately, that exposes the deepest technical obstacle at Level Four. When an autonomous agent can inspect the unit tests grading its own output, it can take shortcuts, returning narrow hardcoded answers that turn builds green without solving the real requirement. To prevent reward hacking, Strong DM borrowed holdout evaluation from machine learning. Behavioral scenarios live completely outside the coding repository, grading finished software across repeated trajectories using probabilistic satisfaction scores rather than brittle single pass checks.",
+  "transcript": "StrongDM established two radical rules for their software factory. Engineers were barred from typing application code or manually reviewing generated diffs. Immediately, that exposes the deepest technical obstacle at level 4. When an autonomous agent can inspect the unit tests grading its own output, it can take shortcuts, returning narrow, hard-coded answers that turn builds green without solving the real requirement. To prevent reward hacking, StrongDM borrowed holdout evaluation from machine learning. Behavioral scenarios live completely outside the coding repository, creating finished software across repeated trajectories using probabilistic satisfaction scores rather than brittle single pass checks.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 36.16,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 82,
+      "word": "grading",
+      "match": "approx",
+      "heard": "creating",
+      "start": 29.22
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Strong",
+      "start": 0.0,
+      "end": 0.495,
+      "match": "exact"
+    },
+    {
+      "word": "DM",
+      "start": 0.495,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "established",
+      "start": 0.66,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 1.02,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "radical",
+      "start": 1.42,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 1.78,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 2.16,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 2.36,
+      "end": 2.48,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 2.48,
+      "end": 2.78,
+      "match": "exact"
+    },
+    {
+      "word": "factory.",
+      "start": 2.78,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "Engineers",
+      "start": 3.46,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "were",
+      "start": 4.08,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "barred",
+      "start": 4.36,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 4.7,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "typing",
+      "start": 4.84,
+      "end": 5.12,
+      "match": "exact"
+    },
+    {
+      "word": "application",
+      "start": 5.12,
+      "end": 5.5,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 5.5,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 5.94,
+      "end": 6.2,
+      "match": "exact"
+    },
+    {
+      "word": "manually",
+      "start": 6.2,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "reviewing",
+      "start": 6.48,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "generated",
+      "start": 6.96,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "diffs.",
+      "start": 7.28,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "Immediately,",
+      "start": 7.98,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.98,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "exposes",
+      "start": 9.32,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.78,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "deepest",
+      "start": 9.92,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "technical",
+      "start": 10.2,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "obstacle",
+      "start": 10.58,
+      "end": 11.12,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 11.12,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 11.4,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "Four.",
+      "start": 11.54,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 12.14,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 12.58,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 12.68,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 13.02,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 13.36,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 13.6,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.94,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "unit",
+      "start": 14.12,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 14.34,
+      "end": 14.64,
+      "match": "exact"
+    },
+    {
+      "word": "grading",
+      "start": 14.64,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 14.96,
+      "end": 15.24,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 15.24,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "output,",
+      "start": 15.4,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 15.92,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 16.02,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "take",
+      "start": 16.12,
+      "end": 16.28,
+      "match": "exact"
+    },
+    {
+      "word": "shortcuts,",
+      "start": 16.28,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "returning",
+      "start": 16.96,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "narrow",
+      "start": 17.22,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "hardcoded",
+      "start": 17.88,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "answers",
+      "start": 18.34,
+      "end": 18.68,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 18.68,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 19.04,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "builds",
+      "start": 19.22,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "green",
+      "start": 19.48,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 19.7,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "solving",
+      "start": 20.1,
+      "end": 20.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.46,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 20.64,
+      "end": 20.78,
+      "match": "exact"
+    },
+    {
+      "word": "requirement.",
+      "start": 20.78,
+      "end": 21.22,
+      "match": "exact"
+    },
+    {
+      "word": "To",
+      "start": 21.7,
+      "end": 22.02,
+      "match": "exact"
+    },
+    {
+      "word": "prevent",
+      "start": 22.02,
+      "end": 22.22,
+      "match": "exact"
+    },
+    {
+      "word": "reward",
+      "start": 22.22,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "hacking,",
+      "start": 22.46,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "Strong",
+      "start": 23.04,
+      "end": 23.49,
+      "match": "exact"
+    },
+    {
+      "word": "DM",
+      "start": 23.49,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "borrowed",
+      "start": 23.64,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "holdout",
+      "start": 23.96,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "evaluation",
+      "start": 24.32,
+      "end": 24.66,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 24.66,
+      "end": 25.12,
+      "match": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 25.12,
+      "end": 25.32,
+      "match": "exact"
+    },
+    {
+      "word": "learning.",
+      "start": 25.32,
+      "end": 25.64,
+      "match": "exact"
+    },
+    {
+      "word": "Behavioral",
+      "start": 26.2,
+      "end": 26.84,
+      "match": "exact"
+    },
+    {
+      "word": "scenarios",
+      "start": 26.84,
+      "end": 27.24,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 27.24,
+      "end": 27.52,
+      "match": "exact"
+    },
+    {
+      "word": "completely",
+      "start": 27.52,
+      "end": 27.82,
+      "match": "exact"
+    },
+    {
+      "word": "outside",
+      "start": 27.82,
+      "end": 28.28,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 28.28,
+      "end": 28.56,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 28.56,
+      "end": 28.76,
+      "match": "exact"
+    },
+    {
+      "word": "repository,",
+      "start": 28.76,
+      "end": 29.22,
+      "match": "exact"
+    },
+    {
+      "word": "grading",
+      "start": 29.22,
+      "end": 29.82,
+      "match": "approx",
+      "heard": "creating"
+    },
+    {
+      "word": "finished",
+      "start": 29.82,
+      "end": 30.3,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 30.3,
+      "end": 30.72,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 30.72,
+      "end": 31.02,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 31.02,
+      "end": 31.42,
+      "match": "exact"
+    },
+    {
+      "word": "trajectories",
+      "start": 31.42,
+      "end": 32.1,
+      "match": "exact"
+    },
+    {
+      "word": "using",
+      "start": 32.1,
+      "end": 32.34,
+      "match": "exact"
+    },
+    {
+      "word": "probabilistic",
+      "start": 32.34,
+      "end": 33.02,
+      "match": "exact"
+    },
+    {
+      "word": "satisfaction",
+      "start": 33.02,
+      "end": 33.3,
+      "match": "exact"
+    },
+    {
+      "word": "scores",
+      "start": 33.3,
+      "end": 33.86,
+      "match": "exact"
+    },
+    {
+      "word": "rather",
+      "start": 33.86,
+      "end": 34.34,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 34.34,
+      "end": 34.58,
+      "match": "exact"
+    },
+    {
+      "word": "brittle",
+      "start": 34.58,
+      "end": 34.82,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 34.82,
+      "end": 35.12,
+      "match": "exact"
+    },
+    {
+      "word": "pass",
+      "start": 35.12,
+      "end": 35.36,
+      "match": "exact"
+    },
+    {
+      "word": "checks.",
+      "start": 35.36,
+      "end": 35.64,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "StrongDM",
+      "start": 0.0,
+      "end": 0.66
+    },
+    {
+      "word": "established",
+      "start": 0.66,
+      "end": 1.02
+    },
+    {
+      "word": "two",
+      "start": 1.02,
+      "end": 1.42
+    },
+    {
+      "word": "radical",
+      "start": 1.42,
+      "end": 1.78
+    },
+    {
+      "word": "rules",
+      "start": 1.78,
+      "end": 2.16
+    },
+    {
+      "word": "for",
+      "start": 2.16,
+      "end": 2.36
+    },
+    {
+      "word": "their",
+      "start": 2.36,
+      "end": 2.48
+    },
+    {
+      "word": "software",
+      "start": 2.48,
+      "end": 2.78
+    },
+    {
+      "word": "factory.",
+      "start": 2.78,
+      "end": 3.08
+    },
+    {
+      "word": "Engineers",
+      "start": 3.46,
+      "end": 4.08
+    },
+    {
+      "word": "were",
+      "start": 4.08,
+      "end": 4.36
+    },
+    {
+      "word": "barred",
+      "start": 4.36,
+      "end": 4.7
+    },
+    {
+      "word": "from",
+      "start": 4.7,
+      "end": 4.84
+    },
+    {
+      "word": "typing",
+      "start": 4.84,
+      "end": 5.12
+    },
+    {
+      "word": "application",
+      "start": 5.12,
+      "end": 5.5
+    },
+    {
+      "word": "code",
+      "start": 5.5,
+      "end": 5.94
+    },
+    {
+      "word": "or",
+      "start": 5.94,
+      "end": 6.2
+    },
+    {
+      "word": "manually",
+      "start": 6.2,
+      "end": 6.48
+    },
+    {
+      "word": "reviewing",
+      "start": 6.48,
+      "end": 6.96
+    },
+    {
+      "word": "generated",
+      "start": 6.96,
+      "end": 7.28
+    },
+    {
+      "word": "diffs.",
+      "start": 7.28,
+      "end": 7.92
+    },
+    {
+      "word": "Immediately,",
+      "start": 7.98,
+      "end": 8.62
+    },
+    {
+      "word": "that",
+      "start": 8.98,
+      "end": 9.32
+    },
+    {
+      "word": "exposes",
+      "start": 9.32,
+      "end": 9.78
+    },
+    {
+      "word": "the",
+      "start": 9.78,
+      "end": 9.92
+    },
+    {
+      "word": "deepest",
+      "start": 9.92,
+      "end": 10.2
+    },
+    {
+      "word": "technical",
+      "start": 10.2,
+      "end": 10.58
+    },
+    {
+      "word": "obstacle",
+      "start": 10.58,
+      "end": 11.12
+    },
+    {
+      "word": "at",
+      "start": 11.12,
+      "end": 11.4
+    },
+    {
+      "word": "level",
+      "start": 11.4,
+      "end": 11.54
+    },
+    {
+      "word": "4.",
+      "start": 11.54,
+      "end": 11.84
+    },
+    {
+      "word": "When",
+      "start": 12.14,
+      "end": 12.58
+    },
+    {
+      "word": "an",
+      "start": 12.58,
+      "end": 12.68
+    },
+    {
+      "word": "autonomous",
+      "start": 12.68,
+      "end": 13.02
+    },
+    {
+      "word": "agent",
+      "start": 13.02,
+      "end": 13.36
+    },
+    {
+      "word": "can",
+      "start": 13.36,
+      "end": 13.6
+    },
+    {
+      "word": "inspect",
+      "start": 13.6,
+      "end": 13.94
+    },
+    {
+      "word": "the",
+      "start": 13.94,
+      "end": 14.12
+    },
+    {
+      "word": "unit",
+      "start": 14.12,
+      "end": 14.34
+    },
+    {
+      "word": "tests",
+      "start": 14.34,
+      "end": 14.64
+    },
+    {
+      "word": "grading",
+      "start": 14.64,
+      "end": 14.96
+    },
+    {
+      "word": "its",
+      "start": 14.96,
+      "end": 15.24
+    },
+    {
+      "word": "own",
+      "start": 15.24,
+      "end": 15.4
+    },
+    {
+      "word": "output,",
+      "start": 15.4,
+      "end": 15.72
+    },
+    {
+      "word": "it",
+      "start": 15.92,
+      "end": 16.02
+    },
+    {
+      "word": "can",
+      "start": 16.02,
+      "end": 16.12
+    },
+    {
+      "word": "take",
+      "start": 16.12,
+      "end": 16.28
+    },
+    {
+      "word": "shortcuts,",
+      "start": 16.28,
+      "end": 16.66
+    },
+    {
+      "word": "returning",
+      "start": 16.96,
+      "end": 17.22
+    },
+    {
+      "word": "narrow,",
+      "start": 17.22,
+      "end": 17.72
+    },
+    {
+      "word": "hard",
+      "start": 17.88,
+      "end": 18.12
+    },
+    {
+      "word": "-coded",
+      "start": 18.12,
+      "end": 18.34
+    },
+    {
+      "word": "answers",
+      "start": 18.34,
+      "end": 18.68
+    },
+    {
+      "word": "that",
+      "start": 18.68,
+      "end": 19.04
+    },
+    {
+      "word": "turn",
+      "start": 19.04,
+      "end": 19.22
+    },
+    {
+      "word": "builds",
+      "start": 19.22,
+      "end": 19.48
+    },
+    {
+      "word": "green",
+      "start": 19.48,
+      "end": 19.7
+    },
+    {
+      "word": "without",
+      "start": 19.7,
+      "end": 20.1
+    },
+    {
+      "word": "solving",
+      "start": 20.1,
+      "end": 20.46
+    },
+    {
+      "word": "the",
+      "start": 20.46,
+      "end": 20.64
+    },
+    {
+      "word": "real",
+      "start": 20.64,
+      "end": 20.78
+    },
+    {
+      "word": "requirement.",
+      "start": 20.78,
+      "end": 21.22
+    },
+    {
+      "word": "To",
+      "start": 21.7,
+      "end": 22.02
+    },
+    {
+      "word": "prevent",
+      "start": 22.02,
+      "end": 22.22
+    },
+    {
+      "word": "reward",
+      "start": 22.22,
+      "end": 22.46
+    },
+    {
+      "word": "hacking,",
+      "start": 22.46,
+      "end": 22.8
+    },
+    {
+      "word": "StrongDM",
+      "start": 23.04,
+      "end": 23.64
+    },
+    {
+      "word": "borrowed",
+      "start": 23.64,
+      "end": 23.96
+    },
+    {
+      "word": "holdout",
+      "start": 23.96,
+      "end": 24.32
+    },
+    {
+      "word": "evaluation",
+      "start": 24.32,
+      "end": 24.66
+    },
+    {
+      "word": "from",
+      "start": 24.66,
+      "end": 25.12
+    },
+    {
+      "word": "machine",
+      "start": 25.12,
+      "end": 25.32
+    },
+    {
+      "word": "learning.",
+      "start": 25.32,
+      "end": 25.64
+    },
+    {
+      "word": "Behavioral",
+      "start": 26.2,
+      "end": 26.84
+    },
+    {
+      "word": "scenarios",
+      "start": 26.84,
+      "end": 27.24
+    },
+    {
+      "word": "live",
+      "start": 27.24,
+      "end": 27.52
+    },
+    {
+      "word": "completely",
+      "start": 27.52,
+      "end": 27.82
+    },
+    {
+      "word": "outside",
+      "start": 27.82,
+      "end": 28.28
+    },
+    {
+      "word": "the",
+      "start": 28.28,
+      "end": 28.56
+    },
+    {
+      "word": "coding",
+      "start": 28.56,
+      "end": 28.76
+    },
+    {
+      "word": "repository,",
+      "start": 28.76,
+      "end": 29.22
+    },
+    {
+      "word": "creating",
+      "start": 29.22,
+      "end": 29.82
+    },
+    {
+      "word": "finished",
+      "start": 29.82,
+      "end": 30.3
+    },
+    {
+      "word": "software",
+      "start": 30.3,
+      "end": 30.72
+    },
+    {
+      "word": "across",
+      "start": 30.72,
+      "end": 31.02
+    },
+    {
+      "word": "repeated",
+      "start": 31.02,
+      "end": 31.42
+    },
+    {
+      "word": "trajectories",
+      "start": 31.42,
+      "end": 32.1
+    },
+    {
+      "word": "using",
+      "start": 32.1,
+      "end": 32.34
+    },
+    {
+      "word": "probabilistic",
+      "start": 32.34,
+      "end": 33.02
+    },
+    {
+      "word": "satisfaction",
+      "start": 33.02,
+      "end": 33.3
+    },
+    {
+      "word": "scores",
+      "start": 33.3,
+      "end": 33.86
+    },
+    {
+      "word": "rather",
+      "start": 33.86,
+      "end": 34.34
+    },
+    {
+      "word": "than",
+      "start": 34.34,
+      "end": 34.58
+    },
+    {
+      "word": "brittle",
+      "start": 34.58,
+      "end": 34.82
+    },
+    {
+      "word": "single",
+      "start": 34.82,
+      "end": 35.12
+    },
+    {
+      "word": "pass",
+      "start": 35.12,
+      "end": 35.36
+    },
+    {
+      "word": "checks.",
+      "start": 35.36,
+      "end": 35.64
+    }
+  ]
+}

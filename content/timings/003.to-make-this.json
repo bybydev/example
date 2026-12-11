@@ -1,0 +1,1154 @@
+{
+  "audio": "003.to-make-this.mp3",
+  "paragraph": 3,
+  "text": "To make this practical, picture an AI software factory across four organizational stages adapted from platform engineering frameworks. Level One keeps humans as the execution engine, prompting tools locally and approving every single diff. Moving to Level Two introduces parallel agents inside automated verification loops while engineers focus on reviewing outcomes. Level Three goes further by letting system events trigger agents automatically, turning developers into orchestrators who step in for exceptions. Reaching Level Four creates an autonomous dark factory where specifications compile into verified software, and engineers operate as system designers. Each leap moves human leverage upstream, from typing syntax to shaping constraints.",
+  "transcript": "To make this practical, picture an AI software factory across four organizational stages adapted from platform engineering frameworks. Level 1 keeps humans as the execution engine, prompting tools locally and approving every single diff. Moving to Level 2 introduces parallel agents inside automated verification loops while engineers focus on reviewing outcomes. Level 3 goes further by letting system events trigger agents automatically, turning developers into orchestrators who step in for exceptions. Reaching level 4 creates an autonomous dark factory where specifications compile into verified software, and engineers operate as system designers. Each leap moves human leverage upstream, from typing syntax to shaping constraints.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 40.0,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "make",
+      "start": 0.24,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.36,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "practical,",
+      "start": 0.52,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "picture",
+      "start": 1.08,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 1.62,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 1.84,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 2.04,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 2.42,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 2.9,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 3.28,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "organizational",
+      "start": 3.64,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "stages",
+      "start": 4.06,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "adapted",
+      "start": 4.58,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 5.14,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "platform",
+      "start": 5.56,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 5.86,
+      "end": 6.2,
+      "match": "exact"
+    },
+    {
+      "word": "frameworks.",
+      "start": 6.2,
+      "end": 6.74,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 7.3,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 7.86,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 8.08,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "humans",
+      "start": 8.38,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 8.8,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.02,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "execution",
+      "start": 9.1,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "engine,",
+      "start": 9.44,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "prompting",
+      "start": 10.04,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 10.6,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "locally",
+      "start": 10.8,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.22,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "approving",
+      "start": 11.52,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 11.9,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 12.14,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "diff.",
+      "start": 12.52,
+      "end": 12.8,
+      "match": "exact"
+    },
+    {
+      "word": "Moving",
+      "start": 13.22,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.9,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 14.06,
+      "end": 14.24,
+      "match": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 14.24,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "introduces",
+      "start": 14.48,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "parallel",
+      "start": 14.92,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 15.42,
+      "end": 15.86,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 15.86,
+      "end": 16.16,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 16.16,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 16.54,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "loops",
+      "start": 16.94,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 17.5,
+      "end": 17.78,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 17.78,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "focus",
+      "start": 18.12,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 18.44,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "reviewing",
+      "start": 18.7,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "outcomes.",
+      "start": 18.92,
+      "end": 19.38,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 19.9,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "Three",
+      "start": 20.5,
+      "end": 20.74,
+      "match": "exact"
+    },
+    {
+      "word": "goes",
+      "start": 20.74,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "further",
+      "start": 20.94,
+      "end": 21.36,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 21.36,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "letting",
+      "start": 21.56,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 21.74,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "events",
+      "start": 22.06,
+      "end": 22.36,
+      "match": "exact"
+    },
+    {
+      "word": "trigger",
+      "start": 22.36,
+      "end": 22.72,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 22.72,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "automatically,",
+      "start": 23.08,
+      "end": 23.56,
+      "match": "exact"
+    },
+    {
+      "word": "turning",
+      "start": 23.88,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "developers",
+      "start": 24.34,
+      "end": 24.78,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 24.78,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "orchestrators",
+      "start": 25.1,
+      "end": 25.72,
+      "match": "exact"
+    },
+    {
+      "word": "who",
+      "start": 25.72,
+      "end": 25.92,
+      "match": "exact"
+    },
+    {
+      "word": "step",
+      "start": 25.92,
+      "end": 26.12,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 26.12,
+      "end": 26.34,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 26.34,
+      "end": 26.48,
+      "match": "exact"
+    },
+    {
+      "word": "exceptions.",
+      "start": 26.48,
+      "end": 26.78,
+      "match": "exact"
+    },
+    {
+      "word": "Reaching",
+      "start": 27.46,
+      "end": 28.12,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 28.12,
+      "end": 28.3,
+      "match": "exact"
+    },
+    {
+      "word": "Four",
+      "start": 28.3,
+      "end": 28.58,
+      "match": "exact"
+    },
+    {
+      "word": "creates",
+      "start": 28.58,
+      "end": 28.94,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 28.94,
+      "end": 29.12,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 29.12,
+      "end": 29.54,
+      "match": "exact"
+    },
+    {
+      "word": "dark",
+      "start": 29.54,
+      "end": 29.84,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 29.84,
+      "end": 30.28,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 30.28,
+      "end": 30.66,
+      "match": "exact"
+    },
+    {
+      "word": "specifications",
+      "start": 30.66,
+      "end": 31.02,
+      "match": "exact"
+    },
+    {
+      "word": "compile",
+      "start": 31.02,
+      "end": 31.68,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 31.68,
+      "end": 32.12,
+      "match": "exact"
+    },
+    {
+      "word": "verified",
+      "start": 32.12,
+      "end": 32.38,
+      "match": "exact"
+    },
+    {
+      "word": "software,",
+      "start": 32.38,
+      "end": 32.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 33.1,
+      "end": 33.44,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 33.44,
+      "end": 33.78,
+      "match": "exact"
+    },
+    {
+      "word": "operate",
+      "start": 33.78,
+      "end": 34.28,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 34.28,
+      "end": 34.52,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 34.52,
+      "end": 34.78,
+      "match": "exact"
+    },
+    {
+      "word": "designers.",
+      "start": 34.78,
+      "end": 35.08,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 35.52,
+      "end": 36.18,
+      "match": "exact"
+    },
+    {
+      "word": "leap",
+      "start": 36.18,
+      "end": 36.4,
+      "match": "exact"
+    },
+    {
+      "word": "moves",
+      "start": 36.4,
+      "end": 36.62,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 36.62,
+      "end": 36.86,
+      "match": "exact"
+    },
+    {
+      "word": "leverage",
+      "start": 36.86,
+      "end": 37.18,
+      "match": "exact"
+    },
+    {
+      "word": "upstream,",
+      "start": 37.18,
+      "end": 37.58,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 37.84,
+      "end": 38.08,
+      "match": "exact"
+    },
+    {
+      "word": "typing",
+      "start": 38.08,
+      "end": 38.34,
+      "match": "exact"
+    },
+    {
+      "word": "syntax",
+      "start": 38.34,
+      "end": 38.68,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 38.68,
+      "end": 39.04,
+      "match": "exact"
+    },
+    {
+      "word": "shaping",
+      "start": 39.04,
+      "end": 39.28,
+      "match": "exact"
+    },
+    {
+      "word": "constraints.",
+      "start": 39.28,
+      "end": 39.62,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "make",
+      "start": 0.24,
+      "end": 0.36
+    },
+    {
+      "word": "this",
+      "start": 0.36,
+      "end": 0.52
+    },
+    {
+      "word": "practical,",
+      "start": 0.52,
+      "end": 0.9
+    },
+    {
+      "word": "picture",
+      "start": 1.08,
+      "end": 1.62
+    },
+    {
+      "word": "an",
+      "start": 1.62,
+      "end": 1.84
+    },
+    {
+      "word": "AI",
+      "start": 1.84,
+      "end": 2.04
+    },
+    {
+      "word": "software",
+      "start": 2.04,
+      "end": 2.42
+    },
+    {
+      "word": "factory",
+      "start": 2.42,
+      "end": 2.9
+    },
+    {
+      "word": "across",
+      "start": 2.9,
+      "end": 3.28
+    },
+    {
+      "word": "four",
+      "start": 3.28,
+      "end": 3.64
+    },
+    {
+      "word": "organizational",
+      "start": 3.64,
+      "end": 4.06
+    },
+    {
+      "word": "stages",
+      "start": 4.06,
+      "end": 4.58
+    },
+    {
+      "word": "adapted",
+      "start": 4.58,
+      "end": 5.14
+    },
+    {
+      "word": "from",
+      "start": 5.14,
+      "end": 5.56
+    },
+    {
+      "word": "platform",
+      "start": 5.56,
+      "end": 5.86
+    },
+    {
+      "word": "engineering",
+      "start": 5.86,
+      "end": 6.2
+    },
+    {
+      "word": "frameworks.",
+      "start": 6.2,
+      "end": 6.74
+    },
+    {
+      "word": "Level",
+      "start": 7.3,
+      "end": 7.86
+    },
+    {
+      "word": "1",
+      "start": 7.86,
+      "end": 8.08
+    },
+    {
+      "word": "keeps",
+      "start": 8.08,
+      "end": 8.38
+    },
+    {
+      "word": "humans",
+      "start": 8.38,
+      "end": 8.8
+    },
+    {
+      "word": "as",
+      "start": 8.8,
+      "end": 9.02
+    },
+    {
+      "word": "the",
+      "start": 9.02,
+      "end": 9.1
+    },
+    {
+      "word": "execution",
+      "start": 9.1,
+      "end": 9.44
+    },
+    {
+      "word": "engine,",
+      "start": 9.44,
+      "end": 9.84
+    },
+    {
+      "word": "prompting",
+      "start": 10.04,
+      "end": 10.6
+    },
+    {
+      "word": "tools",
+      "start": 10.6,
+      "end": 10.8
+    },
+    {
+      "word": "locally",
+      "start": 10.8,
+      "end": 11.22
+    },
+    {
+      "word": "and",
+      "start": 11.22,
+      "end": 11.52
+    },
+    {
+      "word": "approving",
+      "start": 11.52,
+      "end": 11.9
+    },
+    {
+      "word": "every",
+      "start": 11.9,
+      "end": 12.14
+    },
+    {
+      "word": "single",
+      "start": 12.14,
+      "end": 12.52
+    },
+    {
+      "word": "diff.",
+      "start": 12.52,
+      "end": 12.8
+    },
+    {
+      "word": "Moving",
+      "start": 13.22,
+      "end": 13.9
+    },
+    {
+      "word": "to",
+      "start": 13.9,
+      "end": 14.06
+    },
+    {
+      "word": "Level",
+      "start": 14.06,
+      "end": 14.24
+    },
+    {
+      "word": "2",
+      "start": 14.24,
+      "end": 14.48
+    },
+    {
+      "word": "introduces",
+      "start": 14.48,
+      "end": 14.92
+    },
+    {
+      "word": "parallel",
+      "start": 14.92,
+      "end": 15.42
+    },
+    {
+      "word": "agents",
+      "start": 15.42,
+      "end": 15.86
+    },
+    {
+      "word": "inside",
+      "start": 15.86,
+      "end": 16.16
+    },
+    {
+      "word": "automated",
+      "start": 16.16,
+      "end": 16.54
+    },
+    {
+      "word": "verification",
+      "start": 16.54,
+      "end": 16.94
+    },
+    {
+      "word": "loops",
+      "start": 16.94,
+      "end": 17.5
+    },
+    {
+      "word": "while",
+      "start": 17.5,
+      "end": 17.78
+    },
+    {
+      "word": "engineers",
+      "start": 17.78,
+      "end": 18.12
+    },
+    {
+      "word": "focus",
+      "start": 18.12,
+      "end": 18.44
+    },
+    {
+      "word": "on",
+      "start": 18.44,
+      "end": 18.7
+    },
+    {
+      "word": "reviewing",
+      "start": 18.7,
+      "end": 18.92
+    },
+    {
+      "word": "outcomes.",
+      "start": 18.92,
+      "end": 19.38
+    },
+    {
+      "word": "Level",
+      "start": 19.9,
+      "end": 20.5
+    },
+    {
+      "word": "3",
+      "start": 20.5,
+      "end": 20.74
+    },
+    {
+      "word": "goes",
+      "start": 20.74,
+      "end": 20.94
+    },
+    {
+      "word": "further",
+      "start": 20.94,
+      "end": 21.36
+    },
+    {
+      "word": "by",
+      "start": 21.36,
+      "end": 21.56
+    },
+    {
+      "word": "letting",
+      "start": 21.56,
+      "end": 21.74
+    },
+    {
+      "word": "system",
+      "start": 21.74,
+      "end": 22.06
+    },
+    {
+      "word": "events",
+      "start": 22.06,
+      "end": 22.36
+    },
+    {
+      "word": "trigger",
+      "start": 22.36,
+      "end": 22.72
+    },
+    {
+      "word": "agents",
+      "start": 22.72,
+      "end": 23.08
+    },
+    {
+      "word": "automatically,",
+      "start": 23.08,
+      "end": 23.56
+    },
+    {
+      "word": "turning",
+      "start": 23.88,
+      "end": 24.34
+    },
+    {
+      "word": "developers",
+      "start": 24.34,
+      "end": 24.78
+    },
+    {
+      "word": "into",
+      "start": 24.78,
+      "end": 25.1
+    },
+    {
+      "word": "orchestrators",
+      "start": 25.1,
+      "end": 25.72
+    },
+    {
+      "word": "who",
+      "start": 25.72,
+      "end": 25.92
+    },
+    {
+      "word": "step",
+      "start": 25.92,
+      "end": 26.12
+    },
+    {
+      "word": "in",
+      "start": 26.12,
+      "end": 26.34
+    },
+    {
+      "word": "for",
+      "start": 26.34,
+      "end": 26.48
+    },
+    {
+      "word": "exceptions.",
+      "start": 26.48,
+      "end": 26.78
+    },
+    {
+      "word": "Reaching",
+      "start": 27.46,
+      "end": 28.12
+    },
+    {
+      "word": "level",
+      "start": 28.12,
+      "end": 28.3
+    },
+    {
+      "word": "4",
+      "start": 28.3,
+      "end": 28.58
+    },
+    {
+      "word": "creates",
+      "start": 28.58,
+      "end": 28.94
+    },
+    {
+      "word": "an",
+      "start": 28.94,
+      "end": 29.12
+    },
+    {
+      "word": "autonomous",
+      "start": 29.12,
+      "end": 29.54
+    },
+    {
+      "word": "dark",
+      "start": 29.54,
+      "end": 29.84
+    },
+    {
+      "word": "factory",
+      "start": 29.84,
+      "end": 30.28
+    },
+    {
+      "word": "where",
+      "start": 30.28,
+      "end": 30.66
+    },
+    {
+      "word": "specifications",
+      "start": 30.66,
+      "end": 31.02
+    },
+    {
+      "word": "compile",
+      "start": 31.02,
+      "end": 31.68
+    },
+    {
+      "word": "into",
+      "start": 31.68,
+      "end": 32.12
+    },
+    {
+      "word": "verified",
+      "start": 32.12,
+      "end": 32.38
+    },
+    {
+      "word": "software,",
+      "start": 32.38,
+      "end": 32.9
+    },
+    {
+      "word": "and",
+      "start": 33.1,
+      "end": 33.44
+    },
+    {
+      "word": "engineers",
+      "start": 33.44,
+      "end": 33.78
+    },
+    {
+      "word": "operate",
+      "start": 33.78,
+      "end": 34.28
+    },
+    {
+      "word": "as",
+      "start": 34.28,
+      "end": 34.52
+    },
+    {
+      "word": "system",
+      "start": 34.52,
+      "end": 34.78
+    },
+    {
+      "word": "designers.",
+      "start": 34.78,
+      "end": 35.08
+    },
+    {
+      "word": "Each",
+      "start": 35.52,
+      "end": 36.18
+    },
+    {
+      "word": "leap",
+      "start": 36.18,
+      "end": 36.4
+    },
+    {
+      "word": "moves",
+      "start": 36.4,
+      "end": 36.62
+    },
+    {
+      "word": "human",
+      "start": 36.62,
+      "end": 36.86
+    },
+    {
+      "word": "leverage",
+      "start": 36.86,
+      "end": 37.18
+    },
+    {
+      "word": "upstream,",
+      "start": 37.18,
+      "end": 37.58
+    },
+    {
+      "word": "from",
+      "start": 37.84,
+      "end": 38.08
+    },
+    {
+      "word": "typing",
+      "start": 38.08,
+      "end": 38.34
+    },
+    {
+      "word": "syntax",
+      "start": 38.34,
+      "end": 38.68
+    },
+    {
+      "word": "to",
+      "start": 38.68,
+      "end": 39.04
+    },
+    {
+      "word": "shaping",
+      "start": 39.04,
+      "end": 39.28
+    },
+    {
+      "word": "constraints.",
+      "start": 39.28,
+      "end": 39.62
+    }
+  ]
+}

@@ -1,0 +1,1150 @@
+{
+  "audio": "013.level-four-is.mp3",
+  "paragraph": 13,
+  "text": "Level Four is the most controversial tier in software today, often called a dark factory after automated manufacturing plants that operate with the lights off. At this level, specifications or system signals enter the pipeline, and verified software ships with minimal or no routine human code review. Engineers stop acting as line by line inspectors and become true system designers. Their job shifts to authoring clear behavioral specifications, hardening security boundaries, and building evaluation harnesses strong enough to judge correctness automatically. In early twenty twenty six, a small three person team at Strong DM published one of the boldest public experiments in this model.",
+  "transcript": "Level 4 is the most controversial tier in software today, often called a dark factory after automated manufacturing plants that operate with the lights off. At this level, specifications or system signals enter the pipeline and verified software ships with minimal or no routine human code review. Engineers stop acting as line-by-line inspectors and become true system designers. Their job shifts to authoring clear behavioral specifications, hardening security boundaries, and building evaluation harnesses strong enough to judge correctness automatically. In early 2026, a small three-person team at StrongDM published one of the boldest public experiments in this model.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 35.92,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Level",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "Four",
+      "start": 0.32,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.58,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.92,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 1.06,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "controversial",
+      "start": 1.2,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "tier",
+      "start": 1.68,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.12,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 2.38,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "today,",
+      "start": 2.66,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "often",
+      "start": 3.24,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 3.86,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.16,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "dark",
+      "start": 4.36,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 4.58,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 5.0,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 5.38,
+      "end": 5.8,
+      "match": "exact"
+    },
+    {
+      "word": "manufacturing",
+      "start": 5.8,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "plants",
+      "start": 6.22,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 6.88,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "operate",
+      "start": 7.06,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 7.34,
+      "end": 7.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.56,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "lights",
+      "start": 7.66,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "off.",
+      "start": 7.84,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "At",
+      "start": 8.44,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 8.8,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "level,",
+      "start": 9.0,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "specifications",
+      "start": 9.42,
+      "end": 9.74,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 9.74,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 10.44,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "signals",
+      "start": 10.76,
+      "end": 11.12,
+      "match": "exact"
+    },
+    {
+      "word": "enter",
+      "start": 11.12,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.5,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline,",
+      "start": 11.64,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.98,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "verified",
+      "start": 12.48,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 12.84,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "ships",
+      "start": 13.28,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 13.6,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "minimal",
+      "start": 13.88,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 14.16,
+      "end": 14.46,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 14.46,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "routine",
+      "start": 14.62,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 15.0,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 15.26,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "review.",
+      "start": 15.52,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "Engineers",
+      "start": 16.16,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "stop",
+      "start": 16.8,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "acting",
+      "start": 17.14,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 17.52,
+      "end": 17.7,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 17.7,
+      "end": 17.96,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 17.96,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 18.04,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "inspectors",
+      "start": 18.26,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.84,
+      "end": 19.02,
+      "match": "exact"
+    },
+    {
+      "word": "become",
+      "start": 19.02,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "true",
+      "start": 19.2,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 19.48,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "designers.",
+      "start": 19.84,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "Their",
+      "start": 20.82,
+      "end": 21.16,
+      "match": "exact"
+    },
+    {
+      "word": "job",
+      "start": 21.16,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "shifts",
+      "start": 21.44,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.72,
+      "end": 21.94,
+      "match": "exact"
+    },
+    {
+      "word": "authoring",
+      "start": 21.94,
+      "end": 22.32,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 22.32,
+      "end": 22.48,
+      "match": "exact"
+    },
+    {
+      "word": "behavioral",
+      "start": 22.48,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "specifications,",
+      "start": 22.86,
+      "end": 23.42,
+      "match": "exact"
+    },
+    {
+      "word": "hardening",
+      "start": 23.96,
+      "end": 24.42,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 24.42,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries,",
+      "start": 24.7,
+      "end": 25.18,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.48,
+      "end": 25.8,
+      "match": "exact"
+    },
+    {
+      "word": "building",
+      "start": 25.8,
+      "end": 26.08,
+      "match": "exact"
+    },
+    {
+      "word": "evaluation",
+      "start": 26.08,
+      "end": 26.42,
+      "match": "exact"
+    },
+    {
+      "word": "harnesses",
+      "start": 26.42,
+      "end": 27.18,
+      "match": "exact"
+    },
+    {
+      "word": "strong",
+      "start": 27.18,
+      "end": 27.46,
+      "match": "exact"
+    },
+    {
+      "word": "enough",
+      "start": 27.46,
+      "end": 27.7,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 27.7,
+      "end": 27.88,
+      "match": "exact"
+    },
+    {
+      "word": "judge",
+      "start": 27.88,
+      "end": 28.08,
+      "match": "exact"
+    },
+    {
+      "word": "correctness",
+      "start": 28.08,
+      "end": 28.56,
+      "match": "exact"
+    },
+    {
+      "word": "automatically.",
+      "start": 28.56,
+      "end": 28.86,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 30.0,
+      "end": 30.12,
+      "match": "exact"
+    },
+    {
+      "word": "early",
+      "start": 30.12,
+      "end": 30.32,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 30.32,
+      "end": 30.56,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 30.56,
+      "end": 30.8,
+      "match": "exact"
+    },
+    {
+      "word": "six,",
+      "start": 30.8,
+      "end": 30.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 31.24,
+      "end": 31.4,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 31.4,
+      "end": 31.6,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 31.6,
+      "end": 31.86,
+      "match": "exact"
+    },
+    {
+      "word": "person",
+      "start": 31.86,
+      "end": 32.12,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 32.12,
+      "end": 32.4,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 32.4,
+      "end": 32.62,
+      "match": "exact"
+    },
+    {
+      "word": "Strong",
+      "start": 32.62,
+      "end": 33.01,
+      "match": "exact"
+    },
+    {
+      "word": "DM",
+      "start": 33.01,
+      "end": 33.14,
+      "match": "exact"
+    },
+    {
+      "word": "published",
+      "start": 33.14,
+      "end": 33.48,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 33.48,
+      "end": 33.76,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 33.76,
+      "end": 33.84,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 33.84,
+      "end": 33.94,
+      "match": "exact"
+    },
+    {
+      "word": "boldest",
+      "start": 33.94,
+      "end": 34.34,
+      "match": "exact"
+    },
+    {
+      "word": "public",
+      "start": 34.34,
+      "end": 34.52,
+      "match": "exact"
+    },
+    {
+      "word": "experiments",
+      "start": 34.52,
+      "end": 35.04,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 35.04,
+      "end": 35.26,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 35.26,
+      "end": 35.36,
+      "match": "exact"
+    },
+    {
+      "word": "model.",
+      "start": 35.36,
+      "end": 35.58,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Level",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "4",
+      "start": 0.32,
+      "end": 0.58
+    },
+    {
+      "word": "is",
+      "start": 0.58,
+      "end": 0.92
+    },
+    {
+      "word": "the",
+      "start": 0.92,
+      "end": 1.06
+    },
+    {
+      "word": "most",
+      "start": 1.06,
+      "end": 1.2
+    },
+    {
+      "word": "controversial",
+      "start": 1.2,
+      "end": 1.68
+    },
+    {
+      "word": "tier",
+      "start": 1.68,
+      "end": 2.12
+    },
+    {
+      "word": "in",
+      "start": 2.12,
+      "end": 2.38
+    },
+    {
+      "word": "software",
+      "start": 2.38,
+      "end": 2.66
+    },
+    {
+      "word": "today,",
+      "start": 2.66,
+      "end": 3.02
+    },
+    {
+      "word": "often",
+      "start": 3.24,
+      "end": 3.86
+    },
+    {
+      "word": "called",
+      "start": 3.86,
+      "end": 4.16
+    },
+    {
+      "word": "a",
+      "start": 4.16,
+      "end": 4.36
+    },
+    {
+      "word": "dark",
+      "start": 4.36,
+      "end": 4.58
+    },
+    {
+      "word": "factory",
+      "start": 4.58,
+      "end": 5.0
+    },
+    {
+      "word": "after",
+      "start": 5.0,
+      "end": 5.38
+    },
+    {
+      "word": "automated",
+      "start": 5.38,
+      "end": 5.8
+    },
+    {
+      "word": "manufacturing",
+      "start": 5.8,
+      "end": 6.22
+    },
+    {
+      "word": "plants",
+      "start": 6.22,
+      "end": 6.88
+    },
+    {
+      "word": "that",
+      "start": 6.88,
+      "end": 7.06
+    },
+    {
+      "word": "operate",
+      "start": 7.06,
+      "end": 7.34
+    },
+    {
+      "word": "with",
+      "start": 7.34,
+      "end": 7.56
+    },
+    {
+      "word": "the",
+      "start": 7.56,
+      "end": 7.66
+    },
+    {
+      "word": "lights",
+      "start": 7.66,
+      "end": 7.84
+    },
+    {
+      "word": "off.",
+      "start": 7.84,
+      "end": 8.08
+    },
+    {
+      "word": "At",
+      "start": 8.44,
+      "end": 8.8
+    },
+    {
+      "word": "this",
+      "start": 8.8,
+      "end": 9.0
+    },
+    {
+      "word": "level,",
+      "start": 9.0,
+      "end": 9.32
+    },
+    {
+      "word": "specifications",
+      "start": 9.42,
+      "end": 9.74
+    },
+    {
+      "word": "or",
+      "start": 9.74,
+      "end": 10.44
+    },
+    {
+      "word": "system",
+      "start": 10.44,
+      "end": 10.76
+    },
+    {
+      "word": "signals",
+      "start": 10.76,
+      "end": 11.12
+    },
+    {
+      "word": "enter",
+      "start": 11.12,
+      "end": 11.5
+    },
+    {
+      "word": "the",
+      "start": 11.5,
+      "end": 11.64
+    },
+    {
+      "word": "pipeline",
+      "start": 11.64,
+      "end": 11.98
+    },
+    {
+      "word": "and",
+      "start": 11.98,
+      "end": 12.48
+    },
+    {
+      "word": "verified",
+      "start": 12.48,
+      "end": 12.84
+    },
+    {
+      "word": "software",
+      "start": 12.84,
+      "end": 13.28
+    },
+    {
+      "word": "ships",
+      "start": 13.28,
+      "end": 13.6
+    },
+    {
+      "word": "with",
+      "start": 13.6,
+      "end": 13.88
+    },
+    {
+      "word": "minimal",
+      "start": 13.88,
+      "end": 14.16
+    },
+    {
+      "word": "or",
+      "start": 14.16,
+      "end": 14.46
+    },
+    {
+      "word": "no",
+      "start": 14.46,
+      "end": 14.62
+    },
+    {
+      "word": "routine",
+      "start": 14.62,
+      "end": 15.0
+    },
+    {
+      "word": "human",
+      "start": 15.0,
+      "end": 15.26
+    },
+    {
+      "word": "code",
+      "start": 15.26,
+      "end": 15.52
+    },
+    {
+      "word": "review.",
+      "start": 15.52,
+      "end": 15.76
+    },
+    {
+      "word": "Engineers",
+      "start": 16.16,
+      "end": 16.8
+    },
+    {
+      "word": "stop",
+      "start": 16.8,
+      "end": 17.14
+    },
+    {
+      "word": "acting",
+      "start": 17.14,
+      "end": 17.52
+    },
+    {
+      "word": "as",
+      "start": 17.52,
+      "end": 17.7
+    },
+    {
+      "word": "line",
+      "start": 17.7,
+      "end": 17.96
+    },
+    {
+      "word": "-by",
+      "start": 17.96,
+      "end": 18.04
+    },
+    {
+      "word": "-line",
+      "start": 18.04,
+      "end": 18.26
+    },
+    {
+      "word": "inspectors",
+      "start": 18.26,
+      "end": 18.84
+    },
+    {
+      "word": "and",
+      "start": 18.84,
+      "end": 19.02
+    },
+    {
+      "word": "become",
+      "start": 19.02,
+      "end": 19.2
+    },
+    {
+      "word": "true",
+      "start": 19.2,
+      "end": 19.48
+    },
+    {
+      "word": "system",
+      "start": 19.48,
+      "end": 19.84
+    },
+    {
+      "word": "designers.",
+      "start": 19.84,
+      "end": 20.22
+    },
+    {
+      "word": "Their",
+      "start": 20.82,
+      "end": 21.16
+    },
+    {
+      "word": "job",
+      "start": 21.16,
+      "end": 21.44
+    },
+    {
+      "word": "shifts",
+      "start": 21.44,
+      "end": 21.72
+    },
+    {
+      "word": "to",
+      "start": 21.72,
+      "end": 21.94
+    },
+    {
+      "word": "authoring",
+      "start": 21.94,
+      "end": 22.32
+    },
+    {
+      "word": "clear",
+      "start": 22.32,
+      "end": 22.48
+    },
+    {
+      "word": "behavioral",
+      "start": 22.48,
+      "end": 22.86
+    },
+    {
+      "word": "specifications,",
+      "start": 22.86,
+      "end": 23.42
+    },
+    {
+      "word": "hardening",
+      "start": 23.96,
+      "end": 24.42
+    },
+    {
+      "word": "security",
+      "start": 24.42,
+      "end": 24.7
+    },
+    {
+      "word": "boundaries,",
+      "start": 24.7,
+      "end": 25.18
+    },
+    {
+      "word": "and",
+      "start": 25.48,
+      "end": 25.8
+    },
+    {
+      "word": "building",
+      "start": 25.8,
+      "end": 26.08
+    },
+    {
+      "word": "evaluation",
+      "start": 26.08,
+      "end": 26.42
+    },
+    {
+      "word": "harnesses",
+      "start": 26.42,
+      "end": 27.18
+    },
+    {
+      "word": "strong",
+      "start": 27.18,
+      "end": 27.46
+    },
+    {
+      "word": "enough",
+      "start": 27.46,
+      "end": 27.7
+    },
+    {
+      "word": "to",
+      "start": 27.7,
+      "end": 27.88
+    },
+    {
+      "word": "judge",
+      "start": 27.88,
+      "end": 28.08
+    },
+    {
+      "word": "correctness",
+      "start": 28.08,
+      "end": 28.56
+    },
+    {
+      "word": "automatically.",
+      "start": 28.56,
+      "end": 28.86
+    },
+    {
+      "word": "In",
+      "start": 30.0,
+      "end": 30.12
+    },
+    {
+      "word": "early",
+      "start": 30.12,
+      "end": 30.32
+    },
+    {
+      "word": "2026,",
+      "start": 30.32,
+      "end": 30.92
+    },
+    {
+      "word": "a",
+      "start": 31.24,
+      "end": 31.4
+    },
+    {
+      "word": "small",
+      "start": 31.4,
+      "end": 31.6
+    },
+    {
+      "word": "three",
+      "start": 31.6,
+      "end": 31.86
+    },
+    {
+      "word": "-person",
+      "start": 31.86,
+      "end": 32.12
+    },
+    {
+      "word": "team",
+      "start": 32.12,
+      "end": 32.4
+    },
+    {
+      "word": "at",
+      "start": 32.4,
+      "end": 32.62
+    },
+    {
+      "word": "StrongDM",
+      "start": 32.62,
+      "end": 33.14
+    },
+    {
+      "word": "published",
+      "start": 33.14,
+      "end": 33.48
+    },
+    {
+      "word": "one",
+      "start": 33.48,
+      "end": 33.76
+    },
+    {
+      "word": "of",
+      "start": 33.76,
+      "end": 33.84
+    },
+    {
+      "word": "the",
+      "start": 33.84,
+      "end": 33.94
+    },
+    {
+      "word": "boldest",
+      "start": 33.94,
+      "end": 34.34
+    },
+    {
+      "word": "public",
+      "start": 34.34,
+      "end": 34.52
+    },
+    {
+      "word": "experiments",
+      "start": 34.52,
+      "end": 35.04
+    },
+    {
+      "word": "in",
+      "start": 35.04,
+      "end": 35.26
+    },
+    {
+      "word": "this",
+      "start": 35.26,
+      "end": 35.36
+    },
+    {
+      "word": "model.",
+      "start": 35.36,
+      "end": 35.58
+    }
+  ]
+}

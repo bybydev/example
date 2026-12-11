@@ -1,0 +1,1137 @@
+{
+  "audio": "009.the-smartest-level.mp3",
+  "paragraph": 9,
+  "text": "The smartest Level Two teams treat every repeated code review comment as a platform bug rather than a coaching moment. If senior engineers keep asking agents to avoid a deprecated helper or handle pagination timeouts, that feedback gets promoted into an automated linter rule or repository skill. Over weeks, the verification loop gets noticeably stricter while human reviewers shift from hunting syntax bugs to evaluating design tradeoffs. Your team still reviews outcomes before merging, so risk stays bounded. Yet because low level polish happens inside the loop, parallel agents stop clogging the review pipeline and finally start lifting real team throughput.",
+  "transcript": "The smartest level 2 teams treat every repeated code review comment as a platform bug rather than a coaching moment. If senior engineers keep asking agents to avoid a deprecated helper or handle pagination timeouts, that feedback gets promoted into an automated linter rule or repository skill. Over weeks, the verification loop gets noticeably stricter, while human reviewers shift from hunting syntax bugs to evaluating design trade-offs. Your team still reviews outcomes before merging, so risk stays bounded. Yet because low-level polish happens inside the loop, parallel agents stop clogging the review pipeline and finally start lifting real team throughput.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 32.64,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.22,
+      "match": "exact"
+    },
+    {
+      "word": "smartest",
+      "start": 0.22,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 0.5,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 0.74,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 0.92,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "treat",
+      "start": 1.24,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.48,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 1.82,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 2.26,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 2.46,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 2.64,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 3.02,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.28,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "platform",
+      "start": 3.36,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "bug",
+      "start": 3.66,
+      "end": 4.0,
+      "match": "exact"
+    },
+    {
+      "word": "rather",
+      "start": 4.0,
+      "end": 4.46,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 4.46,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.66,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "coaching",
+      "start": 4.76,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "moment.",
+      "start": 4.98,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 5.76,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "senior",
+      "start": 5.9,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 6.12,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 6.54,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "asking",
+      "start": 6.76,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 7.04,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 7.46,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "avoid",
+      "start": 7.64,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.86,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "deprecated",
+      "start": 8.04,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 8.5,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 8.72,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "handle",
+      "start": 9.04,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "pagination",
+      "start": 9.32,
+      "end": 9.76,
+      "match": "exact"
+    },
+    {
+      "word": "timeouts,",
+      "start": 9.76,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 10.5,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "feedback",
+      "start": 10.82,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 11.16,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "promoted",
+      "start": 11.46,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 11.76,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 12.06,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 12.2,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "linter",
+      "start": 12.52,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 12.86,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.12,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 13.38,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "skill.",
+      "start": 13.68,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "Over",
+      "start": 14.58,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "weeks,",
+      "start": 14.98,
+      "end": 15.3,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.38,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 15.46,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 15.76,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 16.22,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "noticeably",
+      "start": 16.38,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "stricter",
+      "start": 16.9,
+      "end": 17.32,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 17.42,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 17.72,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "reviewers",
+      "start": 17.94,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "shift",
+      "start": 18.24,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 18.62,
+      "end": 18.82,
+      "match": "exact"
+    },
+    {
+      "word": "hunting",
+      "start": 18.82,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "syntax",
+      "start": 19.12,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "bugs",
+      "start": 19.46,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 19.82,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "evaluating",
+      "start": 20.06,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "design",
+      "start": 20.5,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "tradeoffs.",
+      "start": 20.86,
+      "end": 21.46,
+      "match": "exact"
+    },
+    {
+      "word": "Your",
+      "start": 21.78,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 21.96,
+      "end": 22.18,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 22.18,
+      "end": 22.38,
+      "match": "exact"
+    },
+    {
+      "word": "reviews",
+      "start": 22.38,
+      "end": 22.72,
+      "match": "exact"
+    },
+    {
+      "word": "outcomes",
+      "start": 22.72,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 23.02,
+      "end": 23.44,
+      "match": "exact"
+    },
+    {
+      "word": "merging,",
+      "start": 23.44,
+      "end": 23.82,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 23.98,
+      "end": 24.2,
+      "match": "exact"
+    },
+    {
+      "word": "risk",
+      "start": 24.2,
+      "end": 24.44,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 24.44,
+      "end": 24.68,
+      "match": "exact"
+    },
+    {
+      "word": "bounded.",
+      "start": 24.68,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 25.36,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 25.78,
+      "end": 25.96,
+      "match": "exact"
+    },
+    {
+      "word": "low",
+      "start": 25.96,
+      "end": 26.3,
+      "match": "exact"
+    },
+    {
+      "word": "level",
+      "start": 26.3,
+      "end": 26.48,
+      "match": "exact"
+    },
+    {
+      "word": "polish",
+      "start": 26.48,
+      "end": 26.84,
+      "match": "exact"
+    },
+    {
+      "word": "happens",
+      "start": 26.84,
+      "end": 27.12,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 27.12,
+      "end": 27.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 27.48,
+      "end": 27.7,
+      "match": "exact"
+    },
+    {
+      "word": "loop,",
+      "start": 27.7,
+      "end": 27.88,
+      "match": "exact"
+    },
+    {
+      "word": "parallel",
+      "start": 27.88,
+      "end": 28.3,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 28.3,
+      "end": 28.9,
+      "match": "exact"
+    },
+    {
+      "word": "stop",
+      "start": 28.9,
+      "end": 29.14,
+      "match": "exact"
+    },
+    {
+      "word": "clogging",
+      "start": 29.14,
+      "end": 29.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 29.56,
+      "end": 29.64,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 29.64,
+      "end": 29.82,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline",
+      "start": 29.82,
+      "end": 30.22,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 30.22,
+      "end": 30.6,
+      "match": "exact"
+    },
+    {
+      "word": "finally",
+      "start": 30.6,
+      "end": 30.86,
+      "match": "exact"
+    },
+    {
+      "word": "start",
+      "start": 30.86,
+      "end": 31.08,
+      "match": "exact"
+    },
+    {
+      "word": "lifting",
+      "start": 31.08,
+      "end": 31.4,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 31.4,
+      "end": 31.64,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 31.64,
+      "end": 31.82,
+      "match": "exact"
+    },
+    {
+      "word": "throughput.",
+      "start": 31.82,
+      "end": 32.12,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "smartest",
+      "start": 0.22,
+      "end": 0.5
+    },
+    {
+      "word": "level",
+      "start": 0.5,
+      "end": 0.74
+    },
+    {
+      "word": "2",
+      "start": 0.74,
+      "end": 0.92
+    },
+    {
+      "word": "teams",
+      "start": 0.92,
+      "end": 1.24
+    },
+    {
+      "word": "treat",
+      "start": 1.24,
+      "end": 1.48
+    },
+    {
+      "word": "every",
+      "start": 1.48,
+      "end": 1.82
+    },
+    {
+      "word": "repeated",
+      "start": 1.82,
+      "end": 2.26
+    },
+    {
+      "word": "code",
+      "start": 2.26,
+      "end": 2.46
+    },
+    {
+      "word": "review",
+      "start": 2.46,
+      "end": 2.64
+    },
+    {
+      "word": "comment",
+      "start": 2.64,
+      "end": 3.02
+    },
+    {
+      "word": "as",
+      "start": 3.02,
+      "end": 3.28
+    },
+    {
+      "word": "a",
+      "start": 3.28,
+      "end": 3.36
+    },
+    {
+      "word": "platform",
+      "start": 3.36,
+      "end": 3.66
+    },
+    {
+      "word": "bug",
+      "start": 3.66,
+      "end": 4.0
+    },
+    {
+      "word": "rather",
+      "start": 4.0,
+      "end": 4.46
+    },
+    {
+      "word": "than",
+      "start": 4.46,
+      "end": 4.66
+    },
+    {
+      "word": "a",
+      "start": 4.66,
+      "end": 4.76
+    },
+    {
+      "word": "coaching",
+      "start": 4.76,
+      "end": 4.98
+    },
+    {
+      "word": "moment.",
+      "start": 4.98,
+      "end": 5.32
+    },
+    {
+      "word": "If",
+      "start": 5.76,
+      "end": 5.9
+    },
+    {
+      "word": "senior",
+      "start": 5.9,
+      "end": 6.12
+    },
+    {
+      "word": "engineers",
+      "start": 6.12,
+      "end": 6.54
+    },
+    {
+      "word": "keep",
+      "start": 6.54,
+      "end": 6.76
+    },
+    {
+      "word": "asking",
+      "start": 6.76,
+      "end": 7.04
+    },
+    {
+      "word": "agents",
+      "start": 7.04,
+      "end": 7.46
+    },
+    {
+      "word": "to",
+      "start": 7.46,
+      "end": 7.64
+    },
+    {
+      "word": "avoid",
+      "start": 7.64,
+      "end": 7.86
+    },
+    {
+      "word": "a",
+      "start": 7.86,
+      "end": 8.04
+    },
+    {
+      "word": "deprecated",
+      "start": 8.04,
+      "end": 8.5
+    },
+    {
+      "word": "helper",
+      "start": 8.5,
+      "end": 8.72
+    },
+    {
+      "word": "or",
+      "start": 8.72,
+      "end": 9.04
+    },
+    {
+      "word": "handle",
+      "start": 9.04,
+      "end": 9.32
+    },
+    {
+      "word": "pagination",
+      "start": 9.32,
+      "end": 9.76
+    },
+    {
+      "word": "timeouts,",
+      "start": 9.76,
+      "end": 10.3
+    },
+    {
+      "word": "that",
+      "start": 10.5,
+      "end": 10.82
+    },
+    {
+      "word": "feedback",
+      "start": 10.82,
+      "end": 11.16
+    },
+    {
+      "word": "gets",
+      "start": 11.16,
+      "end": 11.46
+    },
+    {
+      "word": "promoted",
+      "start": 11.46,
+      "end": 11.76
+    },
+    {
+      "word": "into",
+      "start": 11.76,
+      "end": 12.06
+    },
+    {
+      "word": "an",
+      "start": 12.06,
+      "end": 12.2
+    },
+    {
+      "word": "automated",
+      "start": 12.2,
+      "end": 12.52
+    },
+    {
+      "word": "linter",
+      "start": 12.52,
+      "end": 12.86
+    },
+    {
+      "word": "rule",
+      "start": 12.86,
+      "end": 13.12
+    },
+    {
+      "word": "or",
+      "start": 13.12,
+      "end": 13.38
+    },
+    {
+      "word": "repository",
+      "start": 13.38,
+      "end": 13.68
+    },
+    {
+      "word": "skill.",
+      "start": 13.68,
+      "end": 14.18
+    },
+    {
+      "word": "Over",
+      "start": 14.58,
+      "end": 14.98
+    },
+    {
+      "word": "weeks,",
+      "start": 14.98,
+      "end": 15.3
+    },
+    {
+      "word": "the",
+      "start": 15.38,
+      "end": 15.46
+    },
+    {
+      "word": "verification",
+      "start": 15.46,
+      "end": 15.76
+    },
+    {
+      "word": "loop",
+      "start": 15.76,
+      "end": 16.22
+    },
+    {
+      "word": "gets",
+      "start": 16.22,
+      "end": 16.38
+    },
+    {
+      "word": "noticeably",
+      "start": 16.38,
+      "end": 16.9
+    },
+    {
+      "word": "stricter,",
+      "start": 16.9,
+      "end": 17.32
+    },
+    {
+      "word": "while",
+      "start": 17.42,
+      "end": 17.72
+    },
+    {
+      "word": "human",
+      "start": 17.72,
+      "end": 17.94
+    },
+    {
+      "word": "reviewers",
+      "start": 17.94,
+      "end": 18.24
+    },
+    {
+      "word": "shift",
+      "start": 18.24,
+      "end": 18.62
+    },
+    {
+      "word": "from",
+      "start": 18.62,
+      "end": 18.82
+    },
+    {
+      "word": "hunting",
+      "start": 18.82,
+      "end": 19.12
+    },
+    {
+      "word": "syntax",
+      "start": 19.12,
+      "end": 19.46
+    },
+    {
+      "word": "bugs",
+      "start": 19.46,
+      "end": 19.82
+    },
+    {
+      "word": "to",
+      "start": 19.82,
+      "end": 20.06
+    },
+    {
+      "word": "evaluating",
+      "start": 20.06,
+      "end": 20.5
+    },
+    {
+      "word": "design",
+      "start": 20.5,
+      "end": 20.86
+    },
+    {
+      "word": "trade",
+      "start": 20.86,
+      "end": 21.16
+    },
+    {
+      "word": "-offs.",
+      "start": 21.16,
+      "end": 21.46
+    },
+    {
+      "word": "Your",
+      "start": 21.78,
+      "end": 21.96
+    },
+    {
+      "word": "team",
+      "start": 21.96,
+      "end": 22.18
+    },
+    {
+      "word": "still",
+      "start": 22.18,
+      "end": 22.38
+    },
+    {
+      "word": "reviews",
+      "start": 22.38,
+      "end": 22.72
+    },
+    {
+      "word": "outcomes",
+      "start": 22.72,
+      "end": 23.02
+    },
+    {
+      "word": "before",
+      "start": 23.02,
+      "end": 23.44
+    },
+    {
+      "word": "merging,",
+      "start": 23.44,
+      "end": 23.82
+    },
+    {
+      "word": "so",
+      "start": 23.98,
+      "end": 24.2
+    },
+    {
+      "word": "risk",
+      "start": 24.2,
+      "end": 24.44
+    },
+    {
+      "word": "stays",
+      "start": 24.44,
+      "end": 24.68
+    },
+    {
+      "word": "bounded.",
+      "start": 24.68,
+      "end": 25.06
+    },
+    {
+      "word": "Yet",
+      "start": 25.36,
+      "end": 25.78
+    },
+    {
+      "word": "because",
+      "start": 25.78,
+      "end": 25.96
+    },
+    {
+      "word": "low",
+      "start": 25.96,
+      "end": 26.3
+    },
+    {
+      "word": "-level",
+      "start": 26.3,
+      "end": 26.48
+    },
+    {
+      "word": "polish",
+      "start": 26.48,
+      "end": 26.84
+    },
+    {
+      "word": "happens",
+      "start": 26.84,
+      "end": 27.12
+    },
+    {
+      "word": "inside",
+      "start": 27.12,
+      "end": 27.48
+    },
+    {
+      "word": "the",
+      "start": 27.48,
+      "end": 27.7
+    },
+    {
+      "word": "loop,",
+      "start": 27.7,
+      "end": 27.88
+    },
+    {
+      "word": "parallel",
+      "start": 27.88,
+      "end": 28.3
+    },
+    {
+      "word": "agents",
+      "start": 28.3,
+      "end": 28.9
+    },
+    {
+      "word": "stop",
+      "start": 28.9,
+      "end": 29.14
+    },
+    {
+      "word": "clogging",
+      "start": 29.14,
+      "end": 29.56
+    },
+    {
+      "word": "the",
+      "start": 29.56,
+      "end": 29.64
+    },
+    {
+      "word": "review",
+      "start": 29.64,
+      "end": 29.82
+    },
+    {
+      "word": "pipeline",
+      "start": 29.82,
+      "end": 30.22
+    },
+    {
+      "word": "and",
+      "start": 30.22,
+      "end": 30.6
+    },
+    {
+      "word": "finally",
+      "start": 30.6,
+      "end": 30.86
+    },
+    {
+      "word": "start",
+      "start": 30.86,
+      "end": 31.08
+    },
+    {
+      "word": "lifting",
+      "start": 31.08,
+      "end": 31.4
+    },
+    {
+      "word": "real",
+      "start": 31.4,
+      "end": 31.64
+    },
+    {
+      "word": "team",
+      "start": 31.64,
+      "end": 31.82
+    },
+    {
+      "word": "throughput.",
+      "start": 31.82,
+      "end": 32.12
+    }
+  ]
+}

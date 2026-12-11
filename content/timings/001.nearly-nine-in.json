@@ -1,0 +1,1073 @@
+{
+  "audio": "001.nearly-nine-in.mp3",
+  "paragraph": 1,
+  "text": "Nearly nine in ten software engineers now use AI tools at work, and most report feeling noticeably faster. Yet telemetry across twenty two thousand developers revealed a strange contradiction. Pull requests grew fifty percent larger, median time waiting in review jumped more than four hundred percent, and weekly deployments actually slipped. That paradox happens because dropping fast coding agents into a traditional workflow does not build an AI software factory. It leaves your team trapped at Level One, generating code far quicker than humans can safely verify. So what separates Level One from a true autonomous factory?",
+  "transcript": "Nearly 9 in 10 software engineers now use AI tools at work, and most report feeling noticeably faster. Yet telemetry across 22,000 developers revealed a strange contradiction. Pull requests grew 50% larger, median time waiting in review jumped more than 400%, and weekly deployments actually slipped. That paradox happens because dropping fast coding agents into a traditional workflow does not build an AI software factory. It leaves your team trapped at level 1, generating code far quicker than humans can safely verify. So what separates Level 1 from a true autonomous factory?",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 31.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Nearly",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "nine",
+      "start": 0.34,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 0.64,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "ten",
+      "start": 0.84,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 1.04,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 1.44,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "now",
+      "start": 1.94,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 2.22,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 2.46,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 2.68,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 2.92,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "work,",
+      "start": 3.14,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.48,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 3.86,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "report",
+      "start": 4.02,
+      "end": 4.24,
+      "match": "exact"
+    },
+    {
+      "word": "feeling",
+      "start": 4.24,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "noticeably",
+      "start": 4.56,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "faster.",
+      "start": 5.14,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 5.82,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "telemetry",
+      "start": 6.36,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 6.96,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 7.22,
+      "end": 7.365,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 7.365,
+      "end": 7.438,
+      "match": "exact"
+    },
+    {
+      "word": "thousand",
+      "start": 7.438,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "developers",
+      "start": 8.02,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "revealed",
+      "start": 8.36,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.76,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "strange",
+      "start": 8.96,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "contradiction.",
+      "start": 9.18,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "Pull",
+      "start": 10.32,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 10.46,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "grew",
+      "start": 10.72,
+      "end": 11.12,
+      "match": "exact"
+    },
+    {
+      "word": "fifty",
+      "start": 11.12,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 11.36,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "larger,",
+      "start": 11.58,
+      "end": 11.92,
+      "match": "exact"
+    },
+    {
+      "word": "median",
+      "start": 12.26,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 12.66,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "waiting",
+      "start": 12.92,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 13.22,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 13.38,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "jumped",
+      "start": 13.6,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 13.92,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 14.14,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 14.3,
+      "end": 14.364,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 14.364,
+      "end": 14.809,
+      "match": "exact"
+    },
+    {
+      "word": "percent,",
+      "start": 14.809,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.0,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "weekly",
+      "start": 15.46,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "deployments",
+      "start": 15.72,
+      "end": 16.28,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 16.28,
+      "end": 16.58,
+      "match": "exact"
+    },
+    {
+      "word": "slipped.",
+      "start": 16.58,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 17.32,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "paradox",
+      "start": 17.9,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "happens",
+      "start": 18.24,
+      "end": 18.56,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 18.56,
+      "end": 18.94,
+      "match": "exact"
+    },
+    {
+      "word": "dropping",
+      "start": 18.94,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 19.28,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 19.6,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 19.88,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 20.26,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.54,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "traditional",
+      "start": 20.64,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 20.9,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 21.3,
+      "end": 21.8,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 21.8,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 21.98,
+      "end": 22.2,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 22.2,
+      "end": 22.38,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 22.38,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 22.54,
+      "end": 22.82,
+      "match": "exact"
+    },
+    {
+      "word": "factory.",
+      "start": 22.82,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 23.5,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "leaves",
+      "start": 23.92,
+      "end": 24.12,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 24.12,
+      "end": 24.26,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 24.26,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "trapped",
+      "start": 24.48,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 24.84,
+      "end": 25.04,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 25.04,
+      "end": 25.1,
+      "match": "exact"
+    },
+    {
+      "word": "One,",
+      "start": 25.1,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "generating",
+      "start": 25.56,
+      "end": 26.02,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 26.02,
+      "end": 26.42,
+      "match": "exact"
+    },
+    {
+      "word": "far",
+      "start": 26.42,
+      "end": 26.7,
+      "match": "exact"
+    },
+    {
+      "word": "quicker",
+      "start": 26.7,
+      "end": 27.0,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 27.0,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "humans",
+      "start": 27.2,
+      "end": 27.48,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 27.48,
+      "end": 27.68,
+      "match": "exact"
+    },
+    {
+      "word": "safely",
+      "start": 27.68,
+      "end": 27.98,
+      "match": "exact"
+    },
+    {
+      "word": "verify.",
+      "start": 27.98,
+      "end": 28.36,
+      "match": "exact"
+    },
+    {
+      "word": "So",
+      "start": 28.36,
+      "end": 29.14,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 29.14,
+      "end": 29.3,
+      "match": "exact"
+    },
+    {
+      "word": "separates",
+      "start": 29.3,
+      "end": 29.66,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 29.66,
+      "end": 29.94,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 29.94,
+      "end": 30.12,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 30.12,
+      "end": 30.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 30.34,
+      "end": 30.46,
+      "match": "exact"
+    },
+    {
+      "word": "true",
+      "start": 30.46,
+      "end": 30.64,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 30.64,
+      "end": 30.92,
+      "match": "exact"
+    },
+    {
+      "word": "factory?",
+      "start": 30.92,
+      "end": 31.44,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Nearly",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "9",
+      "start": 0.34,
+      "end": 0.64
+    },
+    {
+      "word": "in",
+      "start": 0.64,
+      "end": 0.84
+    },
+    {
+      "word": "10",
+      "start": 0.84,
+      "end": 1.04
+    },
+    {
+      "word": "software",
+      "start": 1.04,
+      "end": 1.44
+    },
+    {
+      "word": "engineers",
+      "start": 1.44,
+      "end": 1.94
+    },
+    {
+      "word": "now",
+      "start": 1.94,
+      "end": 2.22
+    },
+    {
+      "word": "use",
+      "start": 2.22,
+      "end": 2.46
+    },
+    {
+      "word": "AI",
+      "start": 2.46,
+      "end": 2.68
+    },
+    {
+      "word": "tools",
+      "start": 2.68,
+      "end": 2.92
+    },
+    {
+      "word": "at",
+      "start": 2.92,
+      "end": 3.14
+    },
+    {
+      "word": "work,",
+      "start": 3.14,
+      "end": 3.4
+    },
+    {
+      "word": "and",
+      "start": 3.48,
+      "end": 3.86
+    },
+    {
+      "word": "most",
+      "start": 3.86,
+      "end": 4.02
+    },
+    {
+      "word": "report",
+      "start": 4.02,
+      "end": 4.24
+    },
+    {
+      "word": "feeling",
+      "start": 4.24,
+      "end": 4.56
+    },
+    {
+      "word": "noticeably",
+      "start": 4.56,
+      "end": 5.14
+    },
+    {
+      "word": "faster.",
+      "start": 5.14,
+      "end": 5.44
+    },
+    {
+      "word": "Yet",
+      "start": 5.82,
+      "end": 6.36
+    },
+    {
+      "word": "telemetry",
+      "start": 6.36,
+      "end": 6.96
+    },
+    {
+      "word": "across",
+      "start": 6.96,
+      "end": 7.22
+    },
+    {
+      "word": "22",
+      "start": 7.22,
+      "end": 7.66
+    },
+    {
+      "word": ",000",
+      "start": 7.66,
+      "end": 8.02
+    },
+    {
+      "word": "developers",
+      "start": 8.02,
+      "end": 8.36
+    },
+    {
+      "word": "revealed",
+      "start": 8.36,
+      "end": 8.76
+    },
+    {
+      "word": "a",
+      "start": 8.76,
+      "end": 8.96
+    },
+    {
+      "word": "strange",
+      "start": 8.96,
+      "end": 9.18
+    },
+    {
+      "word": "contradiction.",
+      "start": 9.18,
+      "end": 9.62
+    },
+    {
+      "word": "Pull",
+      "start": 10.32,
+      "end": 10.46
+    },
+    {
+      "word": "requests",
+      "start": 10.46,
+      "end": 10.72
+    },
+    {
+      "word": "grew",
+      "start": 10.72,
+      "end": 11.12
+    },
+    {
+      "word": "50",
+      "start": 11.12,
+      "end": 11.36
+    },
+    {
+      "word": "%",
+      "start": 11.36,
+      "end": 11.58
+    },
+    {
+      "word": "larger,",
+      "start": 11.58,
+      "end": 11.92
+    },
+    {
+      "word": "median",
+      "start": 12.26,
+      "end": 12.66
+    },
+    {
+      "word": "time",
+      "start": 12.66,
+      "end": 12.92
+    },
+    {
+      "word": "waiting",
+      "start": 12.92,
+      "end": 13.22
+    },
+    {
+      "word": "in",
+      "start": 13.22,
+      "end": 13.38
+    },
+    {
+      "word": "review",
+      "start": 13.38,
+      "end": 13.6
+    },
+    {
+      "word": "jumped",
+      "start": 13.6,
+      "end": 13.92
+    },
+    {
+      "word": "more",
+      "start": 13.92,
+      "end": 14.14
+    },
+    {
+      "word": "than",
+      "start": 14.14,
+      "end": 14.3
+    },
+    {
+      "word": "400%,",
+      "start": 14.3,
+      "end": 15.0
+    },
+    {
+      "word": "and",
+      "start": 15.0,
+      "end": 15.46
+    },
+    {
+      "word": "weekly",
+      "start": 15.46,
+      "end": 15.72
+    },
+    {
+      "word": "deployments",
+      "start": 15.72,
+      "end": 16.28
+    },
+    {
+      "word": "actually",
+      "start": 16.28,
+      "end": 16.58
+    },
+    {
+      "word": "slipped.",
+      "start": 16.58,
+      "end": 17.02
+    },
+    {
+      "word": "That",
+      "start": 17.32,
+      "end": 17.9
+    },
+    {
+      "word": "paradox",
+      "start": 17.9,
+      "end": 18.24
+    },
+    {
+      "word": "happens",
+      "start": 18.24,
+      "end": 18.56
+    },
+    {
+      "word": "because",
+      "start": 18.56,
+      "end": 18.94
+    },
+    {
+      "word": "dropping",
+      "start": 18.94,
+      "end": 19.28
+    },
+    {
+      "word": "fast",
+      "start": 19.28,
+      "end": 19.6
+    },
+    {
+      "word": "coding",
+      "start": 19.6,
+      "end": 19.88
+    },
+    {
+      "word": "agents",
+      "start": 19.88,
+      "end": 20.26
+    },
+    {
+      "word": "into",
+      "start": 20.26,
+      "end": 20.54
+    },
+    {
+      "word": "a",
+      "start": 20.54,
+      "end": 20.64
+    },
+    {
+      "word": "traditional",
+      "start": 20.64,
+      "end": 20.9
+    },
+    {
+      "word": "workflow",
+      "start": 20.9,
+      "end": 21.3
+    },
+    {
+      "word": "does",
+      "start": 21.3,
+      "end": 21.8
+    },
+    {
+      "word": "not",
+      "start": 21.8,
+      "end": 21.98
+    },
+    {
+      "word": "build",
+      "start": 21.98,
+      "end": 22.2
+    },
+    {
+      "word": "an",
+      "start": 22.2,
+      "end": 22.38
+    },
+    {
+      "word": "AI",
+      "start": 22.38,
+      "end": 22.54
+    },
+    {
+      "word": "software",
+      "start": 22.54,
+      "end": 22.82
+    },
+    {
+      "word": "factory.",
+      "start": 22.82,
+      "end": 23.26
+    },
+    {
+      "word": "It",
+      "start": 23.5,
+      "end": 23.92
+    },
+    {
+      "word": "leaves",
+      "start": 23.92,
+      "end": 24.12
+    },
+    {
+      "word": "your",
+      "start": 24.12,
+      "end": 24.26
+    },
+    {
+      "word": "team",
+      "start": 24.26,
+      "end": 24.48
+    },
+    {
+      "word": "trapped",
+      "start": 24.48,
+      "end": 24.84
+    },
+    {
+      "word": "at",
+      "start": 24.84,
+      "end": 25.04
+    },
+    {
+      "word": "level",
+      "start": 25.04,
+      "end": 25.1
+    },
+    {
+      "word": "1,",
+      "start": 25.1,
+      "end": 25.4
+    },
+    {
+      "word": "generating",
+      "start": 25.56,
+      "end": 26.02
+    },
+    {
+      "word": "code",
+      "start": 26.02,
+      "end": 26.42
+    },
+    {
+      "word": "far",
+      "start": 26.42,
+      "end": 26.7
+    },
+    {
+      "word": "quicker",
+      "start": 26.7,
+      "end": 27.0
+    },
+    {
+      "word": "than",
+      "start": 27.0,
+      "end": 27.2
+    },
+    {
+      "word": "humans",
+      "start": 27.2,
+      "end": 27.48
+    },
+    {
+      "word": "can",
+      "start": 27.48,
+      "end": 27.68
+    },
+    {
+      "word": "safely",
+      "start": 27.68,
+      "end": 27.98
+    },
+    {
+      "word": "verify.",
+      "start": 27.98,
+      "end": 28.36
+    },
+    {
+      "word": "So",
+      "start": 28.36,
+      "end": 29.14
+    },
+    {
+      "word": "what",
+      "start": 29.14,
+      "end": 29.3
+    },
+    {
+      "word": "separates",
+      "start": 29.3,
+      "end": 29.66
+    },
+    {
+      "word": "Level",
+      "start": 29.66,
+      "end": 29.94
+    },
+    {
+      "word": "1",
+      "start": 29.94,
+      "end": 30.12
+    },
+    {
+      "word": "from",
+      "start": 30.12,
+      "end": 30.34
+    },
+    {
+      "word": "a",
+      "start": 30.34,
+      "end": 30.46
+    },
+    {
+      "word": "true",
+      "start": 30.46,
+      "end": 30.64
+    },
+    {
+      "word": "autonomous",
+      "start": 30.64,
+      "end": 30.92
+    },
+    {
+      "word": "factory?",
+      "start": 30.92,
+      "end": 31.44
+    }
+  ]
+}

@@ -5,43 +5,114 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 734,
-  "totalSeconds": 24.467,
+  "totalFrames": 20488,
+  "totalSeconds": 682.933,
   "chapters": [
     {
       "id": "01-hook",
       "compositionId": "Chapter01Hook",
-      "title": "Hook",
+      "title": "The AI Speed Paradox",
       "startFrame": 0,
-      "durationInFrames": 210,
+      "durationInFrames": 1029,
       "startSeconds": 0.0,
-      "durationSeconds": 7.0,
+      "durationSeconds": 34.3,
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "compositionId": "Chapter02MainPoint",
-      "title": "Main Point",
-      "startFrame": 210,
-      "durationInFrames": 299,
-      "startSeconds": 7.0,
-      "durationSeconds": 9.967,
+      "id": "02-org-vs-dev",
+      "compositionId": "Chapter02OrgVsDev",
+      "title": "Individual Speed vs. Factory Maturity",
+      "startFrame": 1029,
+      "durationInFrames": 2289,
+      "startSeconds": 34.3,
+      "durationSeconds": 76.3,
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
-      "compositionId": "Chapter03Outro",
-      "title": "Outro",
-      "startFrame": 509,
-      "durationInFrames": 225,
-      "startSeconds": 16.967,
-      "durationSeconds": 7.5,
+      "id": "03-level-1-wall",
+      "compositionId": "Chapter03Level1Wall",
+      "title": "Level 1: Assisted Coding & The Review Wall",
+      "startFrame": 3318,
+      "durationInFrames": 3270,
+      "startSeconds": 110.6,
+      "durationSeconds": 109.0,
       "paragraphs": [
-        3
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "04-level-2-loops",
+      "compositionId": "Chapter04Level2Loops",
+      "title": "Level 2: Parallel Agents & Verification Loops",
+      "startFrame": 6588,
+      "durationInFrames": 3241,
+      "startSeconds": 219.6,
+      "durationSeconds": 108.033,
+      "paragraphs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-level-3-pipelines",
+      "compositionId": "Chapter05Level3Pipelines",
+      "title": "Level 3: Event-Triggered Pipelines & Stripe Minions",
+      "startFrame": 9829,
+      "durationInFrames": 3409,
+      "startSeconds": 327.633,
+      "durationSeconds": 113.633,
+      "paragraphs": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "06-level-4-dark-factory",
+      "compositionId": "Chapter06Level4DarkFactory",
+      "title": "Level 4: The Dark Factory & StrongDM",
+      "startFrame": 13238,
+      "durationInFrames": 3403,
+      "startSeconds": 441.267,
+      "durationSeconds": 113.433,
+      "paragraphs": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "07-the-real-ceiling",
+      "compositionId": "Chapter07TheRealCeiling",
+      "title": "The Comprehension Debt Trap",
+      "startFrame": 16641,
+      "durationInFrames": 2278,
+      "startSeconds": 554.7,
+      "durationSeconds": 75.933,
+      "paragraphs": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "08-recap-and-outro",
+      "compositionId": "Chapter08RecapAndOutro",
+      "title": "Diagnostic Scorecard, Recap & Outro",
+      "startFrame": 18919,
+      "durationInFrames": 1569,
+      "startSeconds": 630.633,
+      "durationSeconds": 52.3,
+      "paragraphs": [
+        18,
+        19
       ]
     }
   ],
@@ -50,238 +121,9496 @@
       "paragraph": 1,
       "chapterId": "01-hook",
       "startFrame": 0,
-      "durationInFrames": 162,
+      "durationInFrames": 981,
       "leadFrames": 15,
-      "voiceFrames": 138,
-      "audioFile": "voiceover/001.welcome-to-this.mp3",
+      "voiceFrames": 957,
+      "audioFile": "voiceover/001.nearly-nine-in.mp3",
       "timingSource": "whisper",
-      "text": "Welcome to this video. Replace this hook paragraph with your real opening narration.",
+      "text": "Nearly nine in ten software engineers now use AI tools at work, and most report feeling noticeably faster. Yet telemetry across twenty two thousand developers revealed a strange contradiction. Pull requests grew fifty percent larger, median time waiting in review jumped more than four hundred percent, and weekly deployments actually slipped. That paradox happens because dropping fast coding agents into a traditional workflow does not build an AI software factory. It leaves your team trapped at Level One, generating code far quicker than humans can safely verify. So what separates Level One from a true autonomous factory?",
       "words": [
         {
-          "w": "Welcome",
+          "w": "Nearly",
           "s": 15,
-          "e": 26
+          "e": 25
         },
         {
-          "w": "to",
-          "s": 26,
-          "e": 31
-        },
-        {
-          "w": "this",
-          "s": 31,
+          "w": "nine",
+          "s": 25,
           "e": 34
         },
         {
-          "w": "video.",
+          "w": "in",
           "s": 34,
-          "e": 41
+          "e": 40
         },
         {
-          "w": "Replace",
-          "s": 59,
+          "w": "ten",
+          "s": 40,
+          "e": 46
+        },
+        {
+          "w": "software",
+          "s": 46,
+          "e": 58
+        },
+        {
+          "w": "engineers",
+          "s": 58,
           "e": 73
         },
         {
-          "w": "this",
+          "w": "now",
           "s": 73,
-          "e": 77
-        },
-        {
-          "w": "hook",
-          "s": 77,
           "e": 82
         },
         {
-          "w": "paragraph",
+          "w": "use",
           "s": 82,
-          "e": 92
+          "e": 89
         },
         {
-          "w": "with",
-          "s": 92,
-          "e": 104
+          "w": "AI",
+          "s": 89,
+          "e": 95
         },
         {
-          "w": "your",
-          "s": 104,
+          "w": "tools",
+          "s": 95,
+          "e": 103
+        },
+        {
+          "w": "at",
+          "s": 103,
           "e": 109
         },
         {
-          "w": "real",
+          "w": "work,",
           "s": 109,
-          "e": 116
+          "e": 117
         },
         {
-          "w": "opening",
-          "s": 116,
-          "e": 126
+          "w": "and",
+          "s": 119,
+          "e": 131
         },
         {
-          "w": "narration.",
-          "s": 126,
+          "w": "most",
+          "s": 131,
           "e": 136
+        },
+        {
+          "w": "report",
+          "s": 136,
+          "e": 142
+        },
+        {
+          "w": "feeling",
+          "s": 142,
+          "e": 152
+        },
+        {
+          "w": "noticeably",
+          "s": 152,
+          "e": 169
+        },
+        {
+          "w": "faster.",
+          "s": 169,
+          "e": 178
+        },
+        {
+          "w": "Yet",
+          "s": 190,
+          "e": 206
+        },
+        {
+          "w": "telemetry",
+          "s": 206,
+          "e": 224
+        },
+        {
+          "w": "across",
+          "s": 224,
+          "e": 232
+        },
+        {
+          "w": "twenty",
+          "s": 232,
+          "e": 236
+        },
+        {
+          "w": "two",
+          "s": 236,
+          "e": 238
+        },
+        {
+          "w": "thousand",
+          "s": 238,
+          "e": 256
+        },
+        {
+          "w": "developers",
+          "s": 256,
+          "e": 266
+        },
+        {
+          "w": "revealed",
+          "s": 266,
+          "e": 278
+        },
+        {
+          "w": "a",
+          "s": 278,
+          "e": 284
+        },
+        {
+          "w": "strange",
+          "s": 284,
+          "e": 290
+        },
+        {
+          "w": "contradiction.",
+          "s": 290,
+          "e": 304
+        },
+        {
+          "w": "Pull",
+          "s": 325,
+          "e": 329
+        },
+        {
+          "w": "requests",
+          "s": 329,
+          "e": 337
+        },
+        {
+          "w": "grew",
+          "s": 337,
+          "e": 349
+        },
+        {
+          "w": "fifty",
+          "s": 349,
+          "e": 356
+        },
+        {
+          "w": "percent",
+          "s": 356,
+          "e": 362
+        },
+        {
+          "w": "larger,",
+          "s": 362,
+          "e": 373
+        },
+        {
+          "w": "median",
+          "s": 383,
+          "e": 395
+        },
+        {
+          "w": "time",
+          "s": 395,
+          "e": 403
+        },
+        {
+          "w": "waiting",
+          "s": 403,
+          "e": 412
+        },
+        {
+          "w": "in",
+          "s": 412,
+          "e": 416
+        },
+        {
+          "w": "review",
+          "s": 416,
+          "e": 423
+        },
+        {
+          "w": "jumped",
+          "s": 423,
+          "e": 433
+        },
+        {
+          "w": "more",
+          "s": 433,
+          "e": 439
+        },
+        {
+          "w": "than",
+          "s": 439,
+          "e": 444
+        },
+        {
+          "w": "four",
+          "s": 444,
+          "e": 446
+        },
+        {
+          "w": "hundred",
+          "s": 446,
+          "e": 459
+        },
+        {
+          "w": "percent,",
+          "s": 459,
+          "e": 465
+        },
+        {
+          "w": "and",
+          "s": 465,
+          "e": 479
+        },
+        {
+          "w": "weekly",
+          "s": 479,
+          "e": 487
+        },
+        {
+          "w": "deployments",
+          "s": 487,
+          "e": 503
+        },
+        {
+          "w": "actually",
+          "s": 503,
+          "e": 512
+        },
+        {
+          "w": "slipped.",
+          "s": 512,
+          "e": 526
+        },
+        {
+          "w": "That",
+          "s": 535,
+          "e": 552
+        },
+        {
+          "w": "paradox",
+          "s": 552,
+          "e": 562
+        },
+        {
+          "w": "happens",
+          "s": 562,
+          "e": 572
+        },
+        {
+          "w": "because",
+          "s": 572,
+          "e": 583
+        },
+        {
+          "w": "dropping",
+          "s": 583,
+          "e": 593
+        },
+        {
+          "w": "fast",
+          "s": 593,
+          "e": 603
+        },
+        {
+          "w": "coding",
+          "s": 603,
+          "e": 611
+        },
+        {
+          "w": "agents",
+          "s": 611,
+          "e": 623
+        },
+        {
+          "w": "into",
+          "s": 623,
+          "e": 631
+        },
+        {
+          "w": "a",
+          "s": 631,
+          "e": 634
+        },
+        {
+          "w": "traditional",
+          "s": 634,
+          "e": 642
+        },
+        {
+          "w": "workflow",
+          "s": 642,
+          "e": 654
+        },
+        {
+          "w": "does",
+          "s": 654,
+          "e": 669
+        },
+        {
+          "w": "not",
+          "s": 669,
+          "e": 674
+        },
+        {
+          "w": "build",
+          "s": 674,
+          "e": 681
+        },
+        {
+          "w": "an",
+          "s": 681,
+          "e": 686
+        },
+        {
+          "w": "AI",
+          "s": 686,
+          "e": 691
+        },
+        {
+          "w": "software",
+          "s": 691,
+          "e": 700
+        },
+        {
+          "w": "factory.",
+          "s": 700,
+          "e": 713
+        },
+        {
+          "w": "It",
+          "s": 720,
+          "e": 733
+        },
+        {
+          "w": "leaves",
+          "s": 733,
+          "e": 739
+        },
+        {
+          "w": "your",
+          "s": 739,
+          "e": 743
+        },
+        {
+          "w": "team",
+          "s": 743,
+          "e": 749
+        },
+        {
+          "w": "trapped",
+          "s": 749,
+          "e": 760
+        },
+        {
+          "w": "at",
+          "s": 760,
+          "e": 766
+        },
+        {
+          "w": "Level",
+          "s": 766,
+          "e": 768
+        },
+        {
+          "w": "One,",
+          "s": 768,
+          "e": 777
+        },
+        {
+          "w": "generating",
+          "s": 782,
+          "e": 796
+        },
+        {
+          "w": "code",
+          "s": 796,
+          "e": 808
+        },
+        {
+          "w": "far",
+          "s": 808,
+          "e": 816
+        },
+        {
+          "w": "quicker",
+          "s": 816,
+          "e": 825
+        },
+        {
+          "w": "than",
+          "s": 825,
+          "e": 831
+        },
+        {
+          "w": "humans",
+          "s": 831,
+          "e": 839
+        },
+        {
+          "w": "can",
+          "s": 839,
+          "e": 845
+        },
+        {
+          "w": "safely",
+          "s": 845,
+          "e": 854
+        },
+        {
+          "w": "verify.",
+          "s": 854,
+          "e": 866
+        },
+        {
+          "w": "So",
+          "s": 866,
+          "e": 889
+        },
+        {
+          "w": "what",
+          "s": 889,
+          "e": 894
+        },
+        {
+          "w": "separates",
+          "s": 894,
+          "e": 905
+        },
+        {
+          "w": "Level",
+          "s": 905,
+          "e": 913
+        },
+        {
+          "w": "One",
+          "s": 913,
+          "e": 919
+        },
+        {
+          "w": "from",
+          "s": 919,
+          "e": 925
+        },
+        {
+          "w": "a",
+          "s": 925,
+          "e": 929
+        },
+        {
+          "w": "true",
+          "s": 929,
+          "e": 934
+        },
+        {
+          "w": "autonomous",
+          "s": 934,
+          "e": 943
+        },
+        {
+          "w": "factory?",
+          "s": 943,
+          "e": 958
         }
       ]
     },
     {
       "paragraph": 2,
-      "chapterId": "02-main-point",
-      "startFrame": 210,
-      "durationInFrames": 281,
+      "chapterId": "02-org-vs-dev",
+      "startFrame": 1029,
+      "durationInFrames": 1047,
       "leadFrames": 15,
-      "voiceFrames": 257,
-      "audioFile": "voiceover/002.here-is-the.mp3",
+      "voiceFrames": 1023,
+      "audioFile": "voiceover/002.before-mapping-the.mp3",
       "timingSource": "whisper",
-      "text": "Here is the main point. Split your script into one paragraph per blank line so each paragraph maps to one voiceover clip and one Whisper timing sidecar.",
+      "text": "Before mapping the four levels, it helps to clear up a common source of confusion. Several maturity models float around engineering circles, including Dan Shapiro's famous five levels of AI coding. Those tiers describe how an individual developer works at a laptop, from simple autocomplete up to running multiple local agents. An AI software factory measures something much bigger. It tracks your entire organization's delivery pipeline, including task intake, isolated environments, automated testing, and release governance. A senior engineer running five parallel agents on a machine can still belong to a Level One factory if the company pipeline stayed the same.",
       "words": [
         {
-          "w": "Here",
+          "w": "Before",
           "s": 15,
-          "e": 25
+          "e": 24
         },
         {
-          "w": "is",
-          "s": 25,
-          "e": 29
+          "w": "mapping",
+          "s": 24,
+          "e": 35
         },
         {
           "w": "the",
-          "s": 29,
-          "e": 32
+          "s": 35,
+          "e": 40
         },
         {
-          "w": "main",
-          "s": 32,
-          "e": 37
+          "w": "four",
+          "s": 40,
+          "e": 46
         },
         {
-          "w": "point.",
-          "s": 37,
-          "e": 44
+          "w": "levels,",
+          "s": 46,
+          "e": 57
         },
         {
-          "w": "Split",
-          "s": 52,
-          "e": 66
+          "w": "it",
+          "s": 62,
+          "e": 65
         },
         {
-          "w": "your",
-          "s": 66,
+          "w": "helps",
+          "s": 65,
           "e": 72
         },
         {
-          "w": "script",
+          "w": "to",
           "s": 72,
+          "e": 76
+        },
+        {
+          "w": "clear",
+          "s": 76,
           "e": 82
         },
         {
-          "w": "into",
+          "w": "up",
           "s": 82,
+          "e": 86
+        },
+        {
+          "w": "a",
+          "s": 86,
           "e": 88
         },
         {
-          "w": "one",
+          "w": "common",
           "s": 88,
-          "e": 95
+          "e": 96
         },
         {
-          "w": "paragraph",
-          "s": 95,
-          "e": 109
+          "w": "source",
+          "s": 96,
+          "e": 104
         },
         {
-          "w": "per",
-          "s": 109,
-          "e": 118
+          "w": "of",
+          "s": 104,
+          "e": 111
         },
         {
-          "w": "blank",
-          "s": 118,
-          "e": 125
+          "w": "confusion.",
+          "s": 111,
+          "e": 120
         },
         {
-          "w": "line",
-          "s": 125,
-          "e": 134
+          "w": "Several",
+          "s": 131,
+          "e": 146
         },
         {
-          "w": "so",
-          "s": 138,
-          "e": 143
+          "w": "maturity",
+          "s": 146,
+          "e": 157
         },
         {
-          "w": "each",
-          "s": 143,
-          "e": 149
+          "w": "models",
+          "s": 157,
+          "e": 166
         },
         {
-          "w": "paragraph",
-          "s": 149,
-          "e": 162
+          "w": "float",
+          "s": 166,
+          "e": 178
         },
         {
-          "w": "maps",
-          "s": 162,
-          "e": 173
+          "w": "around",
+          "s": 178,
+          "e": 186
+        },
+        {
+          "w": "engineering",
+          "s": 186,
+          "e": 197
+        },
+        {
+          "w": "circles,",
+          "s": 197,
+          "e": 212
+        },
+        {
+          "w": "including",
+          "s": 218,
+          "e": 226
+        },
+        {
+          "w": "Dan",
+          "s": 226,
+          "e": 236
+        },
+        {
+          "w": "Shapiro's",
+          "s": 236,
+          "e": 252
+        },
+        {
+          "w": "famous",
+          "s": 252,
+          "e": 259
+        },
+        {
+          "w": "five",
+          "s": 259,
+          "e": 268
+        },
+        {
+          "w": "levels",
+          "s": 268,
+          "e": 278
+        },
+        {
+          "w": "of",
+          "s": 278,
+          "e": 284
+        },
+        {
+          "w": "AI",
+          "s": 284,
+          "e": 290
+        },
+        {
+          "w": "coding.",
+          "s": 290,
+          "e": 301
+        },
+        {
+          "w": "Those",
+          "s": 310,
+          "e": 325
+        },
+        {
+          "w": "tiers",
+          "s": 325,
+          "e": 333
+        },
+        {
+          "w": "describe",
+          "s": 333,
+          "e": 344
+        },
+        {
+          "w": "how",
+          "s": 344,
+          "e": 353
+        },
+        {
+          "w": "an",
+          "s": 353,
+          "e": 357
+        },
+        {
+          "w": "individual",
+          "s": 357,
+          "e": 365
+        },
+        {
+          "w": "developer",
+          "s": 365,
+          "e": 380
+        },
+        {
+          "w": "works",
+          "s": 380,
+          "e": 393
+        },
+        {
+          "w": "at",
+          "s": 393,
+          "e": 398
+        },
+        {
+          "w": "a",
+          "s": 398,
+          "e": 400
+        },
+        {
+          "w": "laptop,",
+          "s": 399,
+          "e": 408
+        },
+        {
+          "w": "from",
+          "s": 415,
+          "e": 425
+        },
+        {
+          "w": "simple",
+          "s": 425,
+          "e": 435
+        },
+        {
+          "w": "autocomplete",
+          "s": 435,
+          "e": 455
+        },
+        {
+          "w": "up",
+          "s": 455,
+          "e": 462
         },
         {
           "w": "to",
-          "s": 173,
-          "e": 181
+          "s": 462,
+          "e": 465
         },
         {
-          "w": "one",
-          "s": 181,
-          "e": 188
+          "w": "running",
+          "s": 465,
+          "e": 471
         },
         {
-          "w": "voiceover",
-          "s": 188,
-          "e": 202
+          "w": "multiple",
+          "s": 471,
+          "e": 479
         },
         {
-          "w": "clip",
-          "s": 202,
-          "e": 209
+          "w": "local",
+          "s": 479,
+          "e": 490
+        },
+        {
+          "w": "agents.",
+          "s": 490,
+          "e": 504
+        },
+        {
+          "w": "An",
+          "s": 516,
+          "e": 529
+        },
+        {
+          "w": "AI",
+          "s": 529,
+          "e": 535
+        },
+        {
+          "w": "software",
+          "s": 535,
+          "e": 544
+        },
+        {
+          "w": "factory",
+          "s": 544,
+          "e": 556
+        },
+        {
+          "w": "measures",
+          "s": 556,
+          "e": 569
+        },
+        {
+          "w": "something",
+          "s": 569,
+          "e": 578
+        },
+        {
+          "w": "much",
+          "s": 578,
+          "e": 589
+        },
+        {
+          "w": "bigger.",
+          "s": 589,
+          "e": 599
+        },
+        {
+          "w": "It",
+          "s": 604,
+          "e": 621
+        },
+        {
+          "w": "tracks",
+          "s": 621,
+          "e": 628
+        },
+        {
+          "w": "your",
+          "s": 628,
+          "e": 634
+        },
+        {
+          "w": "entire",
+          "s": 634,
+          "e": 640
+        },
+        {
+          "w": "organization's",
+          "s": 640,
+          "e": 667
+        },
+        {
+          "w": "delivery",
+          "s": 667,
+          "e": 674
+        },
+        {
+          "w": "pipeline,",
+          "s": 674,
+          "e": 688
+        },
+        {
+          "w": "including",
+          "s": 695,
+          "e": 703
+        },
+        {
+          "w": "task",
+          "s": 703,
+          "e": 713
+        },
+        {
+          "w": "intake,",
+          "s": 713,
+          "e": 723
+        },
+        {
+          "w": "isolated",
+          "s": 733,
+          "e": 744
+        },
+        {
+          "w": "environments,",
+          "s": 744,
+          "e": 761
+        },
+        {
+          "w": "automated",
+          "s": 769,
+          "e": 777
+        },
+        {
+          "w": "testing,",
+          "s": 777,
+          "e": 792
         },
         {
           "w": "and",
-          "s": 209,
-          "e": 222
+          "s": 792,
+          "e": 802
         },
         {
-          "w": "one",
-          "s": 222,
-          "e": 229
+          "w": "release",
+          "s": 802,
+          "e": 809
         },
         {
-          "w": "Whisper",
-          "s": 229,
-          "e": 238
+          "w": "governance.",
+          "s": 809,
+          "e": 820
         },
         {
-          "w": "timing",
-          "s": 238,
-          "e": 248
+          "w": "A",
+          "s": 833,
+          "e": 848
         },
         {
-          "w": "sidecar.",
-          "s": 248,
-          "e": 263
+          "w": "senior",
+          "s": 848,
+          "e": 854
+        },
+        {
+          "w": "engineer",
+          "s": 854,
+          "e": 864
+        },
+        {
+          "w": "running",
+          "s": 864,
+          "e": 873
+        },
+        {
+          "w": "five",
+          "s": 873,
+          "e": 881
+        },
+        {
+          "w": "parallel",
+          "s": 881,
+          "e": 893
+        },
+        {
+          "w": "agents",
+          "s": 893,
+          "e": 904
+        },
+        {
+          "w": "on",
+          "s": 904,
+          "e": 910
+        },
+        {
+          "w": "a",
+          "s": 910,
+          "e": 912
+        },
+        {
+          "w": "machine",
+          "s": 912,
+          "e": 919
+        },
+        {
+          "w": "can",
+          "s": 919,
+          "e": 927
+        },
+        {
+          "w": "still",
+          "s": 927,
+          "e": 934
+        },
+        {
+          "w": "belong",
+          "s": 934,
+          "e": 941
+        },
+        {
+          "w": "to",
+          "s": 941,
+          "e": 947
+        },
+        {
+          "w": "a",
+          "s": 947,
+          "e": 950
+        },
+        {
+          "w": "Level",
+          "s": 950,
+          "e": 955
+        },
+        {
+          "w": "One",
+          "s": 955,
+          "e": 960
+        },
+        {
+          "w": "factory",
+          "s": 960,
+          "e": 970
+        },
+        {
+          "w": "if",
+          "s": 970,
+          "e": 979
+        },
+        {
+          "w": "the",
+          "s": 979,
+          "e": 981
+        },
+        {
+          "w": "company",
+          "s": 981,
+          "e": 988
+        },
+        {
+          "w": "pipeline",
+          "s": 988,
+          "e": 998
+        },
+        {
+          "w": "stayed",
+          "s": 998,
+          "e": 1007
+        },
+        {
+          "w": "the",
+          "s": 1007,
+          "e": 1014
+        },
+        {
+          "w": "same.",
+          "s": 1014,
+          "e": 1020
         }
       ]
     },
     {
       "paragraph": 3,
-      "chapterId": "03-outro",
-      "startFrame": 509,
-      "durationInFrames": 225,
+      "chapterId": "02-org-vs-dev",
+      "startFrame": 2076,
+      "durationInFrames": 1224,
       "leadFrames": 15,
-      "voiceFrames": 201,
-      "audioFile": "voiceover/003.if-this-helped.mp3",
+      "voiceFrames": 1200,
+      "audioFile": "voiceover/003.to-make-this.mp3",
       "timingSource": "whisper",
-      "text": "If this helped, hit like, subscribe to Spokio Studio, and drop a comment below. Thanks for watching, and see you in the next one.",
+      "text": "To make this practical, picture an AI software factory across four organizational stages adapted from platform engineering frameworks. Level One keeps humans as the execution engine, prompting tools locally and approving every single diff. Moving to Level Two introduces parallel agents inside automated verification loops while engineers focus on reviewing outcomes. Level Three goes further by letting system events trigger agents automatically, turning developers into orchestrators who step in for exceptions. Reaching Level Four creates an autonomous dark factory where specifications compile into verified software, and engineers operate as system designers. Each leap moves human leverage upstream, from typing syntax to shaping constraints.",
+      "words": [
+        {
+          "w": "To",
+          "s": 15,
+          "e": 22
+        },
+        {
+          "w": "make",
+          "s": 22,
+          "e": 26
+        },
+        {
+          "w": "this",
+          "s": 26,
+          "e": 31
+        },
+        {
+          "w": "practical,",
+          "s": 31,
+          "e": 42
+        },
+        {
+          "w": "picture",
+          "s": 47,
+          "e": 64
+        },
+        {
+          "w": "an",
+          "s": 64,
+          "e": 70
+        },
+        {
+          "w": "AI",
+          "s": 70,
+          "e": 76
+        },
+        {
+          "w": "software",
+          "s": 76,
+          "e": 88
+        },
+        {
+          "w": "factory",
+          "s": 88,
+          "e": 102
+        },
+        {
+          "w": "across",
+          "s": 102,
+          "e": 113
+        },
+        {
+          "w": "four",
+          "s": 113,
+          "e": 124
+        },
+        {
+          "w": "organizational",
+          "s": 124,
+          "e": 137
+        },
+        {
+          "w": "stages",
+          "s": 137,
+          "e": 152
+        },
+        {
+          "w": "adapted",
+          "s": 152,
+          "e": 169
+        },
+        {
+          "w": "from",
+          "s": 169,
+          "e": 182
+        },
+        {
+          "w": "platform",
+          "s": 182,
+          "e": 191
+        },
+        {
+          "w": "engineering",
+          "s": 191,
+          "e": 201
+        },
+        {
+          "w": "frameworks.",
+          "s": 201,
+          "e": 217
+        },
+        {
+          "w": "Level",
+          "s": 234,
+          "e": 251
+        },
+        {
+          "w": "One",
+          "s": 251,
+          "e": 257
+        },
+        {
+          "w": "keeps",
+          "s": 257,
+          "e": 266
+        },
+        {
+          "w": "humans",
+          "s": 266,
+          "e": 279
+        },
+        {
+          "w": "as",
+          "s": 279,
+          "e": 286
+        },
+        {
+          "w": "the",
+          "s": 286,
+          "e": 288
+        },
+        {
+          "w": "execution",
+          "s": 288,
+          "e": 298
+        },
+        {
+          "w": "engine,",
+          "s": 298,
+          "e": 310
+        },
+        {
+          "w": "prompting",
+          "s": 316,
+          "e": 333
+        },
+        {
+          "w": "tools",
+          "s": 333,
+          "e": 339
+        },
+        {
+          "w": "locally",
+          "s": 339,
+          "e": 352
+        },
+        {
+          "w": "and",
+          "s": 352,
+          "e": 361
+        },
+        {
+          "w": "approving",
+          "s": 361,
+          "e": 372
+        },
+        {
+          "w": "every",
+          "s": 372,
+          "e": 379
+        },
+        {
+          "w": "single",
+          "s": 379,
+          "e": 391
+        },
+        {
+          "w": "diff.",
+          "s": 391,
+          "e": 399
+        },
+        {
+          "w": "Moving",
+          "s": 412,
+          "e": 432
+        },
+        {
+          "w": "to",
+          "s": 432,
+          "e": 437
+        },
+        {
+          "w": "Level",
+          "s": 437,
+          "e": 442
+        },
+        {
+          "w": "Two",
+          "s": 442,
+          "e": 449
+        },
+        {
+          "w": "introduces",
+          "s": 449,
+          "e": 463
+        },
+        {
+          "w": "parallel",
+          "s": 463,
+          "e": 478
+        },
+        {
+          "w": "agents",
+          "s": 478,
+          "e": 491
+        },
+        {
+          "w": "inside",
+          "s": 491,
+          "e": 500
+        },
+        {
+          "w": "automated",
+          "s": 500,
+          "e": 511
+        },
+        {
+          "w": "verification",
+          "s": 511,
+          "e": 523
+        },
+        {
+          "w": "loops",
+          "s": 523,
+          "e": 540
+        },
+        {
+          "w": "while",
+          "s": 540,
+          "e": 548
+        },
+        {
+          "w": "engineers",
+          "s": 548,
+          "e": 559
+        },
+        {
+          "w": "focus",
+          "s": 559,
+          "e": 568
+        },
+        {
+          "w": "on",
+          "s": 568,
+          "e": 576
+        },
+        {
+          "w": "reviewing",
+          "s": 576,
+          "e": 583
+        },
+        {
+          "w": "outcomes.",
+          "s": 583,
+          "e": 596
+        },
+        {
+          "w": "Level",
+          "s": 612,
+          "e": 630
+        },
+        {
+          "w": "Three",
+          "s": 630,
+          "e": 637
+        },
+        {
+          "w": "goes",
+          "s": 637,
+          "e": 643
+        },
+        {
+          "w": "further",
+          "s": 643,
+          "e": 656
+        },
+        {
+          "w": "by",
+          "s": 656,
+          "e": 662
+        },
+        {
+          "w": "letting",
+          "s": 662,
+          "e": 667
+        },
+        {
+          "w": "system",
+          "s": 667,
+          "e": 677
+        },
+        {
+          "w": "events",
+          "s": 677,
+          "e": 686
+        },
+        {
+          "w": "trigger",
+          "s": 686,
+          "e": 697
+        },
+        {
+          "w": "agents",
+          "s": 697,
+          "e": 707
+        },
+        {
+          "w": "automatically,",
+          "s": 707,
+          "e": 722
+        },
+        {
+          "w": "turning",
+          "s": 731,
+          "e": 745
+        },
+        {
+          "w": "developers",
+          "s": 745,
+          "e": 758
+        },
+        {
+          "w": "into",
+          "s": 758,
+          "e": 768
+        },
+        {
+          "w": "orchestrators",
+          "s": 768,
+          "e": 787
+        },
+        {
+          "w": "who",
+          "s": 787,
+          "e": 793
+        },
+        {
+          "w": "step",
+          "s": 793,
+          "e": 799
+        },
+        {
+          "w": "in",
+          "s": 799,
+          "e": 805
+        },
+        {
+          "w": "for",
+          "s": 805,
+          "e": 809
+        },
+        {
+          "w": "exceptions.",
+          "s": 809,
+          "e": 818
+        },
+        {
+          "w": "Reaching",
+          "s": 839,
+          "e": 859
+        },
+        {
+          "w": "Level",
+          "s": 859,
+          "e": 864
+        },
+        {
+          "w": "Four",
+          "s": 864,
+          "e": 872
+        },
+        {
+          "w": "creates",
+          "s": 872,
+          "e": 883
+        },
+        {
+          "w": "an",
+          "s": 883,
+          "e": 889
+        },
+        {
+          "w": "autonomous",
+          "s": 889,
+          "e": 901
+        },
+        {
+          "w": "dark",
+          "s": 901,
+          "e": 910
+        },
+        {
+          "w": "factory",
+          "s": 910,
+          "e": 923
+        },
+        {
+          "w": "where",
+          "s": 923,
+          "e": 935
+        },
+        {
+          "w": "specifications",
+          "s": 935,
+          "e": 946
+        },
+        {
+          "w": "compile",
+          "s": 946,
+          "e": 965
+        },
+        {
+          "w": "into",
+          "s": 965,
+          "e": 979
+        },
+        {
+          "w": "verified",
+          "s": 979,
+          "e": 986
+        },
+        {
+          "w": "software,",
+          "s": 986,
+          "e": 1002
+        },
+        {
+          "w": "and",
+          "s": 1008,
+          "e": 1018
+        },
+        {
+          "w": "engineers",
+          "s": 1018,
+          "e": 1028
+        },
+        {
+          "w": "operate",
+          "s": 1028,
+          "e": 1043
+        },
+        {
+          "w": "as",
+          "s": 1043,
+          "e": 1051
+        },
+        {
+          "w": "system",
+          "s": 1051,
+          "e": 1058
+        },
+        {
+          "w": "designers.",
+          "s": 1058,
+          "e": 1067
+        },
+        {
+          "w": "Each",
+          "s": 1081,
+          "e": 1100
+        },
+        {
+          "w": "leap",
+          "s": 1100,
+          "e": 1107
+        },
+        {
+          "w": "moves",
+          "s": 1107,
+          "e": 1114
+        },
+        {
+          "w": "human",
+          "s": 1114,
+          "e": 1121
+        },
+        {
+          "w": "leverage",
+          "s": 1121,
+          "e": 1130
+        },
+        {
+          "w": "upstream,",
+          "s": 1130,
+          "e": 1142
+        },
+        {
+          "w": "from",
+          "s": 1150,
+          "e": 1157
+        },
+        {
+          "w": "typing",
+          "s": 1157,
+          "e": 1165
+        },
+        {
+          "w": "syntax",
+          "s": 1165,
+          "e": 1175
+        },
+        {
+          "w": "to",
+          "s": 1175,
+          "e": 1186
+        },
+        {
+          "w": "shaping",
+          "s": 1186,
+          "e": 1193
+        },
+        {
+          "w": "constraints.",
+          "s": 1193,
+          "e": 1204
+        }
+      ]
+    },
+    {
+      "paragraph": 4,
+      "chapterId": "03-level-1-wall",
+      "startFrame": 3318,
+      "durationInFrames": 1085,
+      "leadFrames": 15,
+      "voiceFrames": 1061,
+      "audioFile": "voiceover/004.most-engineering-organizations.mp3",
+      "timingSource": "whisper",
+      "text": "Most engineering organizations sit firmly at Level One today, even if they already pay for enterprise AI seats across every team. That happens because Level One requires almost zero infrastructure change. Leadership signs a license agreement, developers install an editor plugin or terminal agent, and everyone starts prompting locally on their own machine. The work still begins when a human opens a ticket, gathers tribal context by hand, nudges the model through edits, and opens a pull request. Because the surrounding delivery process stays untouched, individual coding feels dramatically faster while the organization remains built around manual handoffs.",
+      "words": [
+        {
+          "w": "Most",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "engineering",
+          "s": 25,
+          "e": 37
+        },
+        {
+          "w": "organizations",
+          "s": 37,
+          "e": 51
+        },
+        {
+          "w": "sit",
+          "s": 51,
+          "e": 70
+        },
+        {
+          "w": "firmly",
+          "s": 70,
+          "e": 80
+        },
+        {
+          "w": "at",
+          "s": 80,
+          "e": 87
+        },
+        {
+          "w": "Level",
+          "s": 87,
+          "e": 91
+        },
+        {
+          "w": "One",
+          "s": 91,
+          "e": 96
+        },
+        {
+          "w": "today,",
+          "s": 96,
+          "e": 103
+        },
+        {
+          "w": "even",
+          "s": 109,
+          "e": 124
+        },
+        {
+          "w": "if",
+          "s": 124,
+          "e": 128
+        },
+        {
+          "w": "they",
+          "s": 128,
+          "e": 131
+        },
+        {
+          "w": "already",
+          "s": 131,
+          "e": 139
+        },
+        {
+          "w": "pay",
+          "s": 139,
+          "e": 148
+        },
+        {
+          "w": "for",
+          "s": 148,
+          "e": 155
+        },
+        {
+          "w": "enterprise",
+          "s": 155,
+          "e": 165
+        },
+        {
+          "w": "AI",
+          "s": 165,
+          "e": 175
+        },
+        {
+          "w": "seats",
+          "s": 175,
+          "e": 184
+        },
+        {
+          "w": "across",
+          "s": 184,
+          "e": 193
+        },
+        {
+          "w": "every",
+          "s": 193,
+          "e": 203
+        },
+        {
+          "w": "team.",
+          "s": 203,
+          "e": 213
+        },
+        {
+          "w": "That",
+          "s": 221,
+          "e": 237
+        },
+        {
+          "w": "happens",
+          "s": 237,
+          "e": 247
+        },
+        {
+          "w": "because",
+          "s": 247,
+          "e": 256
+        },
+        {
+          "w": "Level",
+          "s": 256,
+          "e": 264
+        },
+        {
+          "w": "One",
+          "s": 264,
+          "e": 272
+        },
+        {
+          "w": "requires",
+          "s": 272,
+          "e": 280
+        },
+        {
+          "w": "almost",
+          "s": 280,
+          "e": 294
+        },
+        {
+          "w": "zero",
+          "s": 294,
+          "e": 304
+        },
+        {
+          "w": "infrastructure",
+          "s": 304,
+          "e": 318
+        },
+        {
+          "w": "change.",
+          "s": 318,
+          "e": 332
+        },
+        {
+          "w": "Leadership",
+          "s": 345,
+          "e": 363
+        },
+        {
+          "w": "signs",
+          "s": 363,
+          "e": 373
+        },
+        {
+          "w": "a",
+          "s": 373,
+          "e": 383
+        },
+        {
+          "w": "license",
+          "s": 383,
+          "e": 389
+        },
+        {
+          "w": "agreement,",
+          "s": 389,
+          "e": 400
+        },
+        {
+          "w": "developers",
+          "s": 407,
+          "e": 424
+        },
+        {
+          "w": "install",
+          "s": 424,
+          "e": 435
+        },
+        {
+          "w": "an",
+          "s": 435,
+          "e": 442
+        },
+        {
+          "w": "editor",
+          "s": 442,
+          "e": 448
+        },
+        {
+          "w": "plugin",
+          "s": 448,
+          "e": 457
+        },
+        {
+          "w": "or",
+          "s": 457,
+          "e": 466
+        },
+        {
+          "w": "terminal",
+          "s": 466,
+          "e": 475
+        },
+        {
+          "w": "agent,",
+          "s": 475,
+          "e": 486
+        },
+        {
+          "w": "and",
+          "s": 492,
+          "e": 503
+        },
+        {
+          "w": "everyone",
+          "s": 503,
+          "e": 511
+        },
+        {
+          "w": "starts",
+          "s": 511,
+          "e": 518
+        },
+        {
+          "w": "prompting",
+          "s": 518,
+          "e": 534
+        },
+        {
+          "w": "locally",
+          "s": 534,
+          "e": 541
+        },
+        {
+          "w": "on",
+          "s": 541,
+          "e": 548
+        },
+        {
+          "w": "their",
+          "s": 548,
+          "e": 551
+        },
+        {
+          "w": "own",
+          "s": 551,
+          "e": 556
+        },
+        {
+          "w": "machine.",
+          "s": 556,
+          "e": 564
+        },
+        {
+          "w": "The",
+          "s": 582,
+          "e": 600
+        },
+        {
+          "w": "work",
+          "s": 600,
+          "e": 606
+        },
+        {
+          "w": "still",
+          "s": 606,
+          "e": 611
+        },
+        {
+          "w": "begins",
+          "s": 611,
+          "e": 621
+        },
+        {
+          "w": "when",
+          "s": 621,
+          "e": 630
+        },
+        {
+          "w": "a",
+          "s": 630,
+          "e": 633
+        },
+        {
+          "w": "human",
+          "s": 633,
+          "e": 639
+        },
+        {
+          "w": "opens",
+          "s": 639,
+          "e": 648
+        },
+        {
+          "w": "a",
+          "s": 648,
+          "e": 653
+        },
+        {
+          "w": "ticket,",
+          "s": 653,
+          "e": 659
+        },
+        {
+          "w": "gathers",
+          "s": 665,
+          "e": 679
+        },
+        {
+          "w": "tribal",
+          "s": 679,
+          "e": 689
+        },
+        {
+          "w": "context",
+          "s": 689,
+          "e": 702
+        },
+        {
+          "w": "by",
+          "s": 702,
+          "e": 709
+        },
+        {
+          "w": "hand,",
+          "s": 709,
+          "e": 719
+        },
+        {
+          "w": "nudges",
+          "s": 727,
+          "e": 743
+        },
+        {
+          "w": "the",
+          "s": 743,
+          "e": 746
+        },
+        {
+          "w": "model",
+          "s": 746,
+          "e": 753
+        },
+        {
+          "w": "through",
+          "s": 753,
+          "e": 759
+        },
+        {
+          "w": "edits,",
+          "s": 759,
+          "e": 767
+        },
+        {
+          "w": "and",
+          "s": 772,
+          "e": 783
+        },
+        {
+          "w": "opens",
+          "s": 783,
+          "e": 791
+        },
+        {
+          "w": "a",
+          "s": 791,
+          "e": 796
+        },
+        {
+          "w": "pull",
+          "s": 796,
+          "e": 800
+        },
+        {
+          "w": "request.",
+          "s": 800,
+          "e": 809
+        },
+        {
+          "w": "Because",
+          "s": 809,
+          "e": 839
+        },
+        {
+          "w": "the",
+          "s": 839,
+          "e": 848
+        },
+        {
+          "w": "surrounding",
+          "s": 848,
+          "e": 856
+        },
+        {
+          "w": "delivery",
+          "s": 856,
+          "e": 866
+        },
+        {
+          "w": "process",
+          "s": 866,
+          "e": 879
+        },
+        {
+          "w": "stays",
+          "s": 879,
+          "e": 892
+        },
+        {
+          "w": "untouched,",
+          "s": 892,
+          "e": 910
+        },
+        {
+          "w": "individual",
+          "s": 914,
+          "e": 931
+        },
+        {
+          "w": "coding",
+          "s": 931,
+          "e": 944
+        },
+        {
+          "w": "feels",
+          "s": 944,
+          "e": 953
+        },
+        {
+          "w": "dramatically",
+          "s": 953,
+          "e": 964
+        },
+        {
+          "w": "faster",
+          "s": 964,
+          "e": 980
+        },
+        {
+          "w": "while",
+          "s": 980,
+          "e": 993
+        },
+        {
+          "w": "the",
+          "s": 993,
+          "e": 997
+        },
+        {
+          "w": "organization",
+          "s": 997,
+          "e": 1007
+        },
+        {
+          "w": "remains",
+          "s": 1007,
+          "e": 1021
+        },
+        {
+          "w": "built",
+          "s": 1021,
+          "e": 1031
+        },
+        {
+          "w": "around",
+          "s": 1031,
+          "e": 1039
+        },
+        {
+          "w": "manual",
+          "s": 1039,
+          "e": 1051
+        },
+        {
+          "w": "handoffs.",
+          "s": 1051,
+          "e": 1066
+        }
+      ]
+    },
+    {
+      "paragraph": 5,
+      "chapterId": "03-level-1-wall",
+      "startFrame": 4403,
+      "durationInFrames": 1136,
+      "leadFrames": 15,
+      "voiceFrames": 1112,
+      "audioFile": "voiceover/005.that-mismatch-quickly.mp3",
+      "timingSource": "whisper",
+      "text": "That mismatch quickly hits what engineers call the review wall. When every developer can generate large diffs in minutes, code volume surges while senior reviewer bandwidth stays fixed. Pull request backlogs balloon, context switching ruins deep focus, and rubber stamping creeps into approvals. That explains why telemetry from Faros found pull requests merged without review rose more than thirty percent alongside a fourfold jump in review wait times. Google's DORA research spotted a matching pattern across five thousand professionals. AI amplifies whatever delivery system already exists, so bolting speed onto a fragile pipeline tends to increase instability rather than shipping velocity.",
+      "words": [
+        {
+          "w": "That",
+          "s": 15,
+          "e": 24
+        },
+        {
+          "w": "mismatch",
+          "s": 24,
+          "e": 40
+        },
+        {
+          "w": "quickly",
+          "s": 40,
+          "e": 49
+        },
+        {
+          "w": "hits",
+          "s": 49,
+          "e": 58
+        },
+        {
+          "w": "what",
+          "s": 58,
+          "e": 64
+        },
+        {
+          "w": "engineers",
+          "s": 64,
+          "e": 73
+        },
+        {
+          "w": "call",
+          "s": 73,
+          "e": 85
+        },
+        {
+          "w": "the",
+          "s": 85,
+          "e": 94
+        },
+        {
+          "w": "review",
+          "s": 94,
+          "e": 102
+        },
+        {
+          "w": "wall.",
+          "s": 102,
+          "e": 110
+        },
+        {
+          "w": "When",
+          "s": 117,
+          "e": 131
+        },
+        {
+          "w": "every",
+          "s": 131,
+          "e": 136
+        },
+        {
+          "w": "developer",
+          "s": 136,
+          "e": 148
+        },
+        {
+          "w": "can",
+          "s": 148,
+          "e": 154
+        },
+        {
+          "w": "generate",
+          "s": 154,
+          "e": 163
+        },
+        {
+          "w": "large",
+          "s": 163,
+          "e": 173
+        },
+        {
+          "w": "diffs",
+          "s": 173,
+          "e": 185
+        },
+        {
+          "w": "in",
+          "s": 185,
+          "e": 187
+        },
+        {
+          "w": "minutes,",
+          "s": 187,
+          "e": 195
+        },
+        {
+          "w": "code",
+          "s": 203,
+          "e": 214
+        },
+        {
+          "w": "volume",
+          "s": 214,
+          "e": 222
+        },
+        {
+          "w": "surges",
+          "s": 222,
+          "e": 239
+        },
+        {
+          "w": "while",
+          "s": 239,
+          "e": 248
+        },
+        {
+          "w": "senior",
+          "s": 248,
+          "e": 257
+        },
+        {
+          "w": "reviewer",
+          "s": 257,
+          "e": 269
+        },
+        {
+          "w": "bandwidth",
+          "s": 269,
+          "e": 277
+        },
+        {
+          "w": "stays",
+          "s": 277,
+          "e": 287
+        },
+        {
+          "w": "fixed.",
+          "s": 287,
+          "e": 301
+        },
+        {
+          "w": "Pull",
+          "s": 320,
+          "e": 324
+        },
+        {
+          "w": "request",
+          "s": 324,
+          "e": 331
+        },
+        {
+          "w": "backlogs",
+          "s": 331,
+          "e": 353
+        },
+        {
+          "w": "balloon,",
+          "s": 353,
+          "e": 359
+        },
+        {
+          "w": "context",
+          "s": 372,
+          "e": 385
+        },
+        {
+          "w": "switching",
+          "s": 385,
+          "e": 392
+        },
+        {
+          "w": "ruins",
+          "s": 392,
+          "e": 404
+        },
+        {
+          "w": "deep",
+          "s": 404,
+          "e": 412
+        },
+        {
+          "w": "focus,",
+          "s": 412,
+          "e": 423
+        },
+        {
+          "w": "and",
+          "s": 430,
+          "e": 440
+        },
+        {
+          "w": "rubber",
+          "s": 440,
+          "e": 445
+        },
+        {
+          "w": "stamping",
+          "s": 445,
+          "e": 452
+        },
+        {
+          "w": "creeps",
+          "s": 452,
+          "e": 467
+        },
+        {
+          "w": "into",
+          "s": 467,
+          "e": 471
+        },
+        {
+          "w": "approvals.",
+          "s": 471,
+          "e": 485
+        },
+        {
+          "w": "That",
+          "s": 492,
+          "e": 506
+        },
+        {
+          "w": "explains",
+          "s": 506,
+          "e": 514
+        },
+        {
+          "w": "why",
+          "s": 514,
+          "e": 523
+        },
+        {
+          "w": "telemetry",
+          "s": 523,
+          "e": 537
+        },
+        {
+          "w": "from",
+          "s": 537,
+          "e": 542
+        },
+        {
+          "w": "Faros",
+          "s": 542,
+          "e": 553
+        },
+        {
+          "w": "found",
+          "s": 553,
+          "e": 560
+        },
+        {
+          "w": "pull",
+          "s": 560,
+          "e": 565
+        },
+        {
+          "w": "requests",
+          "s": 565,
+          "e": 576
+        },
+        {
+          "w": "merged",
+          "s": 576,
+          "e": 592
+        },
+        {
+          "w": "without",
+          "s": 592,
+          "e": 600
+        },
+        {
+          "w": "review",
+          "s": 600,
+          "e": 611
+        },
+        {
+          "w": "rose",
+          "s": 611,
+          "e": 627
+        },
+        {
+          "w": "more",
+          "s": 627,
+          "e": 634
+        },
+        {
+          "w": "than",
+          "s": 634,
+          "e": 638
+        },
+        {
+          "w": "thirty",
+          "s": 638,
+          "e": 647
+        },
+        {
+          "w": "percent",
+          "s": 647,
+          "e": 655
+        },
+        {
+          "w": "alongside",
+          "s": 655,
+          "e": 670
+        },
+        {
+          "w": "a",
+          "s": 670,
+          "e": 677
+        },
+        {
+          "w": "fourfold",
+          "s": 677,
+          "e": 692
+        },
+        {
+          "w": "jump",
+          "s": 692,
+          "e": 701
+        },
+        {
+          "w": "in",
+          "s": 701,
+          "e": 706
+        },
+        {
+          "w": "review",
+          "s": 706,
+          "e": 712
+        },
+        {
+          "w": "wait",
+          "s": 712,
+          "e": 720
+        },
+        {
+          "w": "times.",
+          "s": 720,
+          "e": 728
+        },
+        {
+          "w": "Google's",
+          "s": 744,
+          "e": 762
+        },
+        {
+          "w": "DORA",
+          "s": 762,
+          "e": 768
+        },
+        {
+          "w": "research",
+          "s": 768,
+          "e": 779
+        },
+        {
+          "w": "spotted",
+          "s": 779,
+          "e": 791
+        },
+        {
+          "w": "a",
+          "s": 791,
+          "e": 797
+        },
+        {
+          "w": "matching",
+          "s": 797,
+          "e": 805
+        },
+        {
+          "w": "pattern",
+          "s": 805,
+          "e": 815
+        },
+        {
+          "w": "across",
+          "s": 815,
+          "e": 823
+        },
+        {
+          "w": "five",
+          "s": 823,
+          "e": 834
+        },
+        {
+          "w": "thousand",
+          "s": 834,
+          "e": 845
+        },
+        {
+          "w": "professionals.",
+          "s": 845,
+          "e": 855
+        },
+        {
+          "w": "AI",
+          "s": 855,
+          "e": 878
+        },
+        {
+          "w": "amplifies",
+          "s": 878,
+          "e": 905
+        },
+        {
+          "w": "whatever",
+          "s": 905,
+          "e": 912
+        },
+        {
+          "w": "delivery",
+          "s": 912,
+          "e": 923
+        },
+        {
+          "w": "system",
+          "s": 923,
+          "e": 934
+        },
+        {
+          "w": "already",
+          "s": 934,
+          "e": 944
+        },
+        {
+          "w": "exists,",
+          "s": 944,
+          "e": 956
+        },
+        {
+          "w": "so",
+          "s": 965,
+          "e": 975
+        },
+        {
+          "w": "bolting",
+          "s": 975,
+          "e": 986
+        },
+        {
+          "w": "speed",
+          "s": 986,
+          "e": 992
+        },
+        {
+          "w": "onto",
+          "s": 992,
+          "e": 1001
+        },
+        {
+          "w": "a",
+          "s": 1001,
+          "e": 1006
+        },
+        {
+          "w": "fragile",
+          "s": 1006,
+          "e": 1013
+        },
+        {
+          "w": "pipeline",
+          "s": 1013,
+          "e": 1027
+        },
+        {
+          "w": "tends",
+          "s": 1027,
+          "e": 1042
+        },
+        {
+          "w": "to",
+          "s": 1042,
+          "e": 1048
+        },
+        {
+          "w": "increase",
+          "s": 1048,
+          "e": 1060
+        },
+        {
+          "w": "instability",
+          "s": 1060,
+          "e": 1070
+        },
+        {
+          "w": "rather",
+          "s": 1070,
+          "e": 1089
+        },
+        {
+          "w": "than",
+          "s": 1089,
+          "e": 1095
+        },
+        {
+          "w": "shipping",
+          "s": 1095,
+          "e": 1101
+        },
+        {
+          "w": "velocity.",
+          "s": 1101,
+          "e": 1111
+        }
+      ]
+    },
+    {
+      "paragraph": 6,
+      "chapterId": "03-level-1-wall",
+      "startFrame": 5539,
+      "durationInFrames": 1031,
+      "leadFrames": 15,
+      "voiceFrames": 1007,
+      "audioFile": "voiceover/006.teams-trying-to.mp3",
+      "timingSource": "whisper",
+      "text": "Teams trying to escape Level One often fall into a classic trap first. They tell engineers to spin up three or four local agents simultaneously without upgrading testing or sandbox environments. Output multiplies overnight, continuous integration builds saturate with flaky failures, and senior reviewers drown in unfamiliar diffs. Productivity frequently drops before recovering, creating a frustrating valley that convinces skeptical managers to scale back. Escaping Level One is not about prompting harder or swapping models. It requires rethinking how code gets isolated, validated, and merged before a human engineer ever opens the review screen.",
+      "words": [
+        {
+          "w": "Teams",
+          "s": 15,
+          "e": 26
+        },
+        {
+          "w": "trying",
+          "s": 26,
+          "e": 33
+        },
+        {
+          "w": "to",
+          "s": 33,
+          "e": 39
+        },
+        {
+          "w": "escape",
+          "s": 39,
+          "e": 46
+        },
+        {
+          "w": "Level",
+          "s": 46,
+          "e": 55
+        },
+        {
+          "w": "One",
+          "s": 55,
+          "e": 61
+        },
+        {
+          "w": "often",
+          "s": 61,
+          "e": 70
+        },
+        {
+          "w": "fall",
+          "s": 70,
+          "e": 79
+        },
+        {
+          "w": "into",
+          "s": 79,
+          "e": 83
+        },
+        {
+          "w": "a",
+          "s": 83,
+          "e": 88
+        },
+        {
+          "w": "classic",
+          "s": 88,
+          "e": 97
+        },
+        {
+          "w": "trap",
+          "s": 97,
+          "e": 105
+        },
+        {
+          "w": "first.",
+          "s": 105,
+          "e": 115
+        },
+        {
+          "w": "They",
+          "s": 124,
+          "e": 140
+        },
+        {
+          "w": "tell",
+          "s": 140,
+          "e": 145
+        },
+        {
+          "w": "engineers",
+          "s": 145,
+          "e": 155
+        },
+        {
+          "w": "to",
+          "s": 155,
+          "e": 164
+        },
+        {
+          "w": "spin",
+          "s": 164,
+          "e": 169
+        },
+        {
+          "w": "up",
+          "s": 169,
+          "e": 174
+        },
+        {
+          "w": "three",
+          "s": 174,
+          "e": 179
+        },
+        {
+          "w": "or",
+          "s": 179,
+          "e": 183
+        },
+        {
+          "w": "four",
+          "s": 183,
+          "e": 188
+        },
+        {
+          "w": "local",
+          "s": 188,
+          "e": 195
+        },
+        {
+          "w": "agents",
+          "s": 195,
+          "e": 206
+        },
+        {
+          "w": "simultaneously",
+          "s": 206,
+          "e": 218
+        },
+        {
+          "w": "without",
+          "s": 218,
+          "e": 239
+        },
+        {
+          "w": "upgrading",
+          "s": 239,
+          "e": 250
+        },
+        {
+          "w": "testing",
+          "s": 250,
+          "e": 263
+        },
+        {
+          "w": "or",
+          "s": 263,
+          "e": 271
+        },
+        {
+          "w": "sandbox",
+          "s": 271,
+          "e": 281
+        },
+        {
+          "w": "environments.",
+          "s": 281,
+          "e": 293
+        },
+        {
+          "w": "Output",
+          "s": 315,
+          "e": 333
+        },
+        {
+          "w": "multiplies",
+          "s": 333,
+          "e": 349
+        },
+        {
+          "w": "overnight,",
+          "s": 349,
+          "e": 358
+        },
+        {
+          "w": "continuous",
+          "s": 365,
+          "e": 376
+        },
+        {
+          "w": "integration",
+          "s": 376,
+          "e": 390
+        },
+        {
+          "w": "builds",
+          "s": 390,
+          "e": 404
+        },
+        {
+          "w": "saturate",
+          "s": 404,
+          "e": 420
+        },
+        {
+          "w": "with",
+          "s": 420,
+          "e": 424
+        },
+        {
+          "w": "flaky",
+          "s": 424,
+          "e": 433
+        },
+        {
+          "w": "failures,",
+          "s": 433,
+          "e": 442
+        },
+        {
+          "w": "and",
+          "s": 450,
+          "e": 460
+        },
+        {
+          "w": "senior",
+          "s": 460,
+          "e": 467
+        },
+        {
+          "w": "reviewers",
+          "s": 467,
+          "e": 475
+        },
+        {
+          "w": "drown",
+          "s": 475,
+          "e": 488
+        },
+        {
+          "w": "in",
+          "s": 488,
+          "e": 497
+        },
+        {
+          "w": "unfamiliar",
+          "s": 497,
+          "e": 507
+        },
+        {
+          "w": "diffs.",
+          "s": 507,
+          "e": 525
+        },
+        {
+          "w": "Productivity",
+          "s": 539,
+          "e": 557
+        },
+        {
+          "w": "frequently",
+          "s": 557,
+          "e": 567
+        },
+        {
+          "w": "drops",
+          "s": 567,
+          "e": 580
+        },
+        {
+          "w": "before",
+          "s": 580,
+          "e": 588
+        },
+        {
+          "w": "recovering,",
+          "s": 588,
+          "e": 600
+        },
+        {
+          "w": "creating",
+          "s": 607,
+          "e": 613
+        },
+        {
+          "w": "a",
+          "s": 613,
+          "e": 619
+        },
+        {
+          "w": "frustrating",
+          "s": 619,
+          "e": 628
+        },
+        {
+          "w": "valley",
+          "s": 628,
+          "e": 640
+        },
+        {
+          "w": "that",
+          "s": 640,
+          "e": 645
+        },
+        {
+          "w": "convinces",
+          "s": 645,
+          "e": 657
+        },
+        {
+          "w": "skeptical",
+          "s": 657,
+          "e": 667
+        },
+        {
+          "w": "managers",
+          "s": 667,
+          "e": 680
+        },
+        {
+          "w": "to",
+          "s": 680,
+          "e": 689
+        },
+        {
+          "w": "scale",
+          "s": 689,
+          "e": 696
+        },
+        {
+          "w": "back.",
+          "s": 696,
+          "e": 702
+        },
+        {
+          "w": "Escaping",
+          "s": 748,
+          "e": 766
+        },
+        {
+          "w": "Level",
+          "s": 766,
+          "e": 771
+        },
+        {
+          "w": "One",
+          "s": 771,
+          "e": 779
+        },
+        {
+          "w": "is",
+          "s": 779,
+          "e": 784
+        },
+        {
+          "w": "not",
+          "s": 784,
+          "e": 788
+        },
+        {
+          "w": "about",
+          "s": 788,
+          "e": 794
+        },
+        {
+          "w": "prompting",
+          "s": 794,
+          "e": 808
+        },
+        {
+          "w": "harder",
+          "s": 808,
+          "e": 814
+        },
+        {
+          "w": "or",
+          "s": 814,
+          "e": 820
+        },
+        {
+          "w": "swapping",
+          "s": 820,
+          "e": 829
+        },
+        {
+          "w": "models.",
+          "s": 829,
+          "e": 838
+        },
+        {
+          "w": "It",
+          "s": 838,
+          "e": 848
+        },
+        {
+          "w": "requires",
+          "s": 848,
+          "e": 856
+        },
+        {
+          "w": "rethinking",
+          "s": 856,
+          "e": 873
+        },
+        {
+          "w": "how",
+          "s": 873,
+          "e": 880
+        },
+        {
+          "w": "code",
+          "s": 880,
+          "e": 889
+        },
+        {
+          "w": "gets",
+          "s": 889,
+          "e": 894
+        },
+        {
+          "w": "isolated,",
+          "s": 894,
+          "e": 905
+        },
+        {
+          "w": "validated,",
+          "s": 913,
+          "e": 925
+        },
+        {
+          "w": "and",
+          "s": 932,
+          "e": 936
+        },
+        {
+          "w": "merged",
+          "s": 936,
+          "e": 944
+        },
+        {
+          "w": "before",
+          "s": 944,
+          "e": 955
+        },
+        {
+          "w": "a",
+          "s": 955,
+          "e": 959
+        },
+        {
+          "w": "human",
+          "s": 959,
+          "e": 965
+        },
+        {
+          "w": "engineer",
+          "s": 965,
+          "e": 975
+        },
+        {
+          "w": "ever",
+          "s": 975,
+          "e": 985
+        },
+        {
+          "w": "opens",
+          "s": 985,
+          "e": 995
+        },
+        {
+          "w": "the",
+          "s": 995,
+          "e": 1000
+        },
+        {
+          "w": "review",
+          "s": 1000,
+          "e": 1004
+        },
+        {
+          "w": "screen.",
+          "s": 1004,
+          "e": 1012
+        }
+      ]
+    },
+    {
+      "paragraph": 7,
+      "chapterId": "04-level-2-loops",
+      "startFrame": 6588,
+      "durationInFrames": 1016,
+      "leadFrames": 15,
+      "voiceFrames": 992,
+      "audioFile": "voiceover/007.the-jump-from.mp3",
+      "timingSource": "whisper",
+      "text": "The jump from Level One to Level Two is widely considered the hardest leap with the biggest practical payoff. Its core architectural shift replaces a manual validation gate with an automated verification loop. In a Level One workflow, a human sits at the end of a branch, catching lint errors, broken edge cases, and missing coverage by hand. Moving into that tier places coding agents inside a tight feedback cycle. Every generated edit immediately runs through linters, type checks, security scanners, and targeted test suites. Whenever something fails, the exact error trace feeds straight back to the agent so it repairs issues autonomously before notifying a reviewer.",
+      "words": [
+        {
+          "w": "The",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "jump",
+          "s": 23,
+          "e": 29
+        },
+        {
+          "w": "from",
+          "s": 29,
+          "e": 34
+        },
+        {
+          "w": "Level",
+          "s": 34,
+          "e": 40
+        },
+        {
+          "w": "One",
+          "s": 40,
+          "e": 46
+        },
+        {
+          "w": "to",
+          "s": 46,
+          "e": 51
+        },
+        {
+          "w": "Level",
+          "s": 51,
+          "e": 56
+        },
+        {
+          "w": "Two",
+          "s": 56,
+          "e": 65
+        },
+        {
+          "w": "is",
+          "s": 65,
+          "e": 74
+        },
+        {
+          "w": "widely",
+          "s": 74,
+          "e": 81
+        },
+        {
+          "w": "considered",
+          "s": 81,
+          "e": 94
+        },
+        {
+          "w": "the",
+          "s": 94,
+          "e": 101
+        },
+        {
+          "w": "hardest",
+          "s": 101,
+          "e": 110
+        },
+        {
+          "w": "leap",
+          "s": 110,
+          "e": 119
+        },
+        {
+          "w": "with",
+          "s": 119,
+          "e": 127
+        },
+        {
+          "w": "the",
+          "s": 127,
+          "e": 130
+        },
+        {
+          "w": "biggest",
+          "s": 130,
+          "e": 138
+        },
+        {
+          "w": "practical",
+          "s": 138,
+          "e": 148
+        },
+        {
+          "w": "payoff.",
+          "s": 148,
+          "e": 161
+        },
+        {
+          "w": "Its",
+          "s": 172,
+          "e": 185
+        },
+        {
+          "w": "core",
+          "s": 185,
+          "e": 191
+        },
+        {
+          "w": "architectural",
+          "s": 191,
+          "e": 202
+        },
+        {
+          "w": "shift",
+          "s": 202,
+          "e": 216
+        },
+        {
+          "w": "replaces",
+          "s": 216,
+          "e": 228
+        },
+        {
+          "w": "a",
+          "s": 228,
+          "e": 236
+        },
+        {
+          "w": "manual",
+          "s": 236,
+          "e": 244
+        },
+        {
+          "w": "validation",
+          "s": 244,
+          "e": 254
+        },
+        {
+          "w": "gate",
+          "s": 254,
+          "e": 265
+        },
+        {
+          "w": "with",
+          "s": 265,
+          "e": 272
+        },
+        {
+          "w": "an",
+          "s": 272,
+          "e": 276
+        },
+        {
+          "w": "automated",
+          "s": 276,
+          "e": 286
+        },
+        {
+          "w": "verification",
+          "s": 286,
+          "e": 298
+        },
+        {
+          "w": "loop.",
+          "s": 298,
+          "e": 313
+        },
+        {
+          "w": "In",
+          "s": 320,
+          "e": 334
+        },
+        {
+          "w": "a",
+          "s": 334,
+          "e": 336
+        },
+        {
+          "w": "Level",
+          "s": 336,
+          "e": 340
+        },
+        {
+          "w": "One",
+          "s": 340,
+          "e": 346
+        },
+        {
+          "w": "workflow,",
+          "s": 346,
+          "e": 355
+        },
+        {
+          "w": "a",
+          "s": 362,
+          "e": 365
+        },
+        {
+          "w": "human",
+          "s": 365,
+          "e": 371
+        },
+        {
+          "w": "sits",
+          "s": 371,
+          "e": 378
+        },
+        {
+          "w": "at",
+          "s": 378,
+          "e": 385
+        },
+        {
+          "w": "the",
+          "s": 385,
+          "e": 387
+        },
+        {
+          "w": "end",
+          "s": 386,
+          "e": 391
+        },
+        {
+          "w": "of",
+          "s": 391,
+          "e": 395
+        },
+        {
+          "w": "a",
+          "s": 395,
+          "e": 397
+        },
+        {
+          "w": "branch,",
+          "s": 395,
+          "e": 404
+        },
+        {
+          "w": "catching",
+          "s": 409,
+          "e": 418
+        },
+        {
+          "w": "lint",
+          "s": 418,
+          "e": 425
+        },
+        {
+          "w": "errors,",
+          "s": 425,
+          "e": 433
+        },
+        {
+          "w": "broken",
+          "s": 439,
+          "e": 446
+        },
+        {
+          "w": "edge",
+          "s": 446,
+          "e": 454
+        },
+        {
+          "w": "cases,",
+          "s": 454,
+          "e": 465
+        },
+        {
+          "w": "and",
+          "s": 470,
+          "e": 475
+        },
+        {
+          "w": "missing",
+          "s": 475,
+          "e": 480
+        },
+        {
+          "w": "coverage",
+          "s": 480,
+          "e": 487
+        },
+        {
+          "w": "by",
+          "s": 487,
+          "e": 496
+        },
+        {
+          "w": "hand.",
+          "s": 496,
+          "e": 504
+        },
+        {
+          "w": "Moving",
+          "s": 514,
+          "e": 530
+        },
+        {
+          "w": "into",
+          "s": 530,
+          "e": 536
+        },
+        {
+          "w": "that",
+          "s": 536,
+          "e": 542
+        },
+        {
+          "w": "tier",
+          "s": 542,
+          "e": 549
+        },
+        {
+          "w": "places",
+          "s": 549,
+          "e": 558
+        },
+        {
+          "w": "coding",
+          "s": 558,
+          "e": 569
+        },
+        {
+          "w": "agents",
+          "s": 569,
+          "e": 580
+        },
+        {
+          "w": "inside",
+          "s": 580,
+          "e": 590
+        },
+        {
+          "w": "a",
+          "s": 590,
+          "e": 596
+        },
+        {
+          "w": "tight",
+          "s": 596,
+          "e": 602
+        },
+        {
+          "w": "feedback",
+          "s": 602,
+          "e": 611
+        },
+        {
+          "w": "cycle.",
+          "s": 611,
+          "e": 623
+        },
+        {
+          "w": "Every",
+          "s": 639,
+          "e": 649
+        },
+        {
+          "w": "generated",
+          "s": 649,
+          "e": 661
+        },
+        {
+          "w": "edit",
+          "s": 661,
+          "e": 671
+        },
+        {
+          "w": "immediately",
+          "s": 671,
+          "e": 679
+        },
+        {
+          "w": "runs",
+          "s": 679,
+          "e": 693
+        },
+        {
+          "w": "through",
+          "s": 693,
+          "e": 701
+        },
+        {
+          "w": "linters,",
+          "s": 701,
+          "e": 710
+        },
+        {
+          "w": "type",
+          "s": 716,
+          "e": 723
+        },
+        {
+          "w": "checks,",
+          "s": 723,
+          "e": 731
+        },
+        {
+          "w": "security",
+          "s": 737,
+          "e": 747
+        },
+        {
+          "w": "scanners,",
+          "s": 747,
+          "e": 763
+        },
+        {
+          "w": "and",
+          "s": 766,
+          "e": 771
+        },
+        {
+          "w": "targeted",
+          "s": 771,
+          "e": 780
+        },
+        {
+          "w": "test",
+          "s": 780,
+          "e": 786
+        },
+        {
+          "w": "suites.",
+          "s": 786,
+          "e": 796
+        },
+        {
+          "w": "Whenever",
+          "s": 796,
+          "e": 814
+        },
+        {
+          "w": "something",
+          "s": 814,
+          "e": 824
+        },
+        {
+          "w": "fails,",
+          "s": 824,
+          "e": 837
+        },
+        {
+          "w": "the",
+          "s": 841,
+          "e": 843
+        },
+        {
+          "w": "exact",
+          "s": 843,
+          "e": 851
+        },
+        {
+          "w": "error",
+          "s": 851,
+          "e": 860
+        },
+        {
+          "w": "trace",
+          "s": 860,
+          "e": 869
+        },
+        {
+          "w": "feeds",
+          "s": 869,
+          "e": 877
+        },
+        {
+          "w": "straight",
+          "s": 877,
+          "e": 885
+        },
+        {
+          "w": "back",
+          "s": 885,
+          "e": 893
+        },
+        {
+          "w": "to",
+          "s": 893,
+          "e": 898
+        },
+        {
+          "w": "the",
+          "s": 898,
+          "e": 900
+        },
+        {
+          "w": "agent",
+          "s": 899,
+          "e": 908
+        },
+        {
+          "w": "so",
+          "s": 908,
+          "e": 914
+        },
+        {
+          "w": "it",
+          "s": 914,
+          "e": 917
+        },
+        {
+          "w": "repairs",
+          "s": 917,
+          "e": 925
+        },
+        {
+          "w": "issues",
+          "s": 925,
+          "e": 934
+        },
+        {
+          "w": "autonomously",
+          "s": 934,
+          "e": 957
+        },
+        {
+          "w": "before",
+          "s": 957,
+          "e": 967
+        },
+        {
+          "w": "notifying",
+          "s": 967,
+          "e": 985
+        },
+        {
+          "w": "a",
+          "s": 985,
+          "e": 988
+        },
+        {
+          "w": "reviewer.",
+          "s": 988,
+          "e": 1001
+        }
+      ]
+    },
+    {
+      "paragraph": 8,
+      "chapterId": "04-level-2-loops",
+      "startFrame": 7604,
+      "durationInFrames": 1203,
+      "leadFrames": 15,
+      "voiceFrames": 1179,
+      "audioFile": "voiceover/008.running-parallel-agents.mp3",
+      "timingSource": "whisper",
+      "text": "Running parallel agents safely also demands two platform foundations that most laptops cannot provide reliably. First, you need ephemeral sandboxed environments. If three agents modify databases, install dependencies, and spin up servers on a single developer machine, they collide constantly and risk leaking local credentials. Isolated cloud or container sandboxes let each branch run clean experiments without damaging shared infrastructure. Second, agents need versioned, curated repository context rather than improvised prompts. Encoding architecture rules, style guides, and recurring review feedback directly inside repository instructions turns tribal knowledge into guardrails that every agent obeys automatically on every task.",
+      "words": [
+        {
+          "w": "Running",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "parallel",
+          "s": 25,
+          "e": 37
+        },
+        {
+          "w": "agents",
+          "s": 37,
+          "e": 49
+        },
+        {
+          "w": "safely",
+          "s": 49,
+          "e": 58
+        },
+        {
+          "w": "also",
+          "s": 58,
+          "e": 71
+        },
+        {
+          "w": "demands",
+          "s": 71,
+          "e": 83
+        },
+        {
+          "w": "two",
+          "s": 83,
+          "e": 91
+        },
+        {
+          "w": "platform",
+          "s": 91,
+          "e": 103
+        },
+        {
+          "w": "foundations",
+          "s": 103,
+          "e": 115
+        },
+        {
+          "w": "that",
+          "s": 115,
+          "e": 128
+        },
+        {
+          "w": "most",
+          "s": 128,
+          "e": 134
+        },
+        {
+          "w": "laptops",
+          "s": 134,
+          "e": 146
+        },
+        {
+          "w": "cannot",
+          "s": 146,
+          "e": 157
+        },
+        {
+          "w": "provide",
+          "s": 157,
+          "e": 167
+        },
+        {
+          "w": "reliably.",
+          "s": 167,
+          "e": 178
+        },
+        {
+          "w": "First,",
+          "s": 193,
+          "e": 212
+        },
+        {
+          "w": "you",
+          "s": 220,
+          "e": 227
+        },
+        {
+          "w": "need",
+          "s": 227,
+          "e": 233
+        },
+        {
+          "w": "ephemeral",
+          "s": 233,
+          "e": 248
+        },
+        {
+          "w": "sandboxed",
+          "s": 248,
+          "e": 268
+        },
+        {
+          "w": "environments.",
+          "s": 268,
+          "e": 272
+        },
+        {
+          "w": "If",
+          "s": 291,
+          "e": 308
+        },
+        {
+          "w": "three",
+          "s": 308,
+          "e": 314
+        },
+        {
+          "w": "agents",
+          "s": 314,
+          "e": 324
+        },
+        {
+          "w": "modify",
+          "s": 324,
+          "e": 333
+        },
+        {
+          "w": "databases,",
+          "s": 333,
+          "e": 348
+        },
+        {
+          "w": "install",
+          "s": 359,
+          "e": 371
+        },
+        {
+          "w": "dependencies,",
+          "s": 371,
+          "e": 384
+        },
+        {
+          "w": "and",
+          "s": 396,
+          "e": 401
+        },
+        {
+          "w": "spin",
+          "s": 401,
+          "e": 407
+        },
+        {
+          "w": "up",
+          "s": 407,
+          "e": 411
+        },
+        {
+          "w": "servers",
+          "s": 411,
+          "e": 420
+        },
+        {
+          "w": "on",
+          "s": 420,
+          "e": 425
+        },
+        {
+          "w": "a",
+          "s": 425,
+          "e": 428
+        },
+        {
+          "w": "single",
+          "s": 428,
+          "e": 435
+        },
+        {
+          "w": "developer",
+          "s": 435,
+          "e": 445
+        },
+        {
+          "w": "machine,",
+          "s": 445,
+          "e": 454
+        },
+        {
+          "w": "they",
+          "s": 461,
+          "e": 470
+        },
+        {
+          "w": "collide",
+          "s": 470,
+          "e": 477
+        },
+        {
+          "w": "constantly",
+          "s": 477,
+          "e": 493
+        },
+        {
+          "w": "and",
+          "s": 493,
+          "e": 501
+        },
+        {
+          "w": "risk",
+          "s": 501,
+          "e": 507
+        },
+        {
+          "w": "leaking",
+          "s": 507,
+          "e": 515
+        },
+        {
+          "w": "local",
+          "s": 515,
+          "e": 522
+        },
+        {
+          "w": "credentials.",
+          "s": 522,
+          "e": 535
+        },
+        {
+          "w": "Isolated",
+          "s": 555,
+          "e": 574
+        },
+        {
+          "w": "cloud",
+          "s": 574,
+          "e": 580
+        },
+        {
+          "w": "or",
+          "s": 580,
+          "e": 589
+        },
+        {
+          "w": "container",
+          "s": 589,
+          "e": 596
+        },
+        {
+          "w": "sandboxes",
+          "s": 596,
+          "e": 619
+        },
+        {
+          "w": "let",
+          "s": 619,
+          "e": 624
+        },
+        {
+          "w": "each",
+          "s": 624,
+          "e": 629
+        },
+        {
+          "w": "branch",
+          "s": 629,
+          "e": 638
+        },
+        {
+          "w": "run",
+          "s": 638,
+          "e": 646
+        },
+        {
+          "w": "clean",
+          "s": 646,
+          "e": 653
+        },
+        {
+          "w": "experiments",
+          "s": 653,
+          "e": 668
+        },
+        {
+          "w": "without",
+          "s": 668,
+          "e": 678
+        },
+        {
+          "w": "damaging",
+          "s": 678,
+          "e": 689
+        },
+        {
+          "w": "shared",
+          "s": 689,
+          "e": 697
+        },
+        {
+          "w": "infrastructure.",
+          "s": 697,
+          "e": 711
+        },
+        {
+          "w": "Second,",
+          "s": 733,
+          "e": 752
+        },
+        {
+          "w": "agents",
+          "s": 757,
+          "e": 768
+        },
+        {
+          "w": "need",
+          "s": 768,
+          "e": 775
+        },
+        {
+          "w": "versioned,",
+          "s": 775,
+          "e": 792
+        },
+        {
+          "w": "curated",
+          "s": 792,
+          "e": 802
+        },
+        {
+          "w": "repository",
+          "s": 802,
+          "e": 813
+        },
+        {
+          "w": "context",
+          "s": 813,
+          "e": 833
+        },
+        {
+          "w": "rather",
+          "s": 833,
+          "e": 845
+        },
+        {
+          "w": "than",
+          "s": 845,
+          "e": 853
+        },
+        {
+          "w": "improvised",
+          "s": 853,
+          "e": 865
+        },
+        {
+          "w": "prompts.",
+          "s": 865,
+          "e": 874
+        },
+        {
+          "w": "Encoding",
+          "s": 874,
+          "e": 908
+        },
+        {
+          "w": "architecture",
+          "s": 908,
+          "e": 917
+        },
+        {
+          "w": "rules,",
+          "s": 917,
+          "e": 930
+        },
+        {
+          "w": "style",
+          "s": 938,
+          "e": 947
+        },
+        {
+          "w": "guides,",
+          "s": 947,
+          "e": 956
+        },
+        {
+          "w": "and",
+          "s": 964,
+          "e": 968
+        },
+        {
+          "w": "recurring",
+          "s": 968,
+          "e": 974
+        },
+        {
+          "w": "review",
+          "s": 974,
+          "e": 984
+        },
+        {
+          "w": "feedback",
+          "s": 984,
+          "e": 995
+        },
+        {
+          "w": "directly",
+          "s": 995,
+          "e": 1005
+        },
+        {
+          "w": "inside",
+          "s": 1005,
+          "e": 1016
+        },
+        {
+          "w": "repository",
+          "s": 1016,
+          "e": 1029
+        },
+        {
+          "w": "instructions",
+          "s": 1029,
+          "e": 1042
+        },
+        {
+          "w": "turns",
+          "s": 1042,
+          "e": 1064
+        },
+        {
+          "w": "tribal",
+          "s": 1064,
+          "e": 1075
+        },
+        {
+          "w": "knowledge",
+          "s": 1075,
+          "e": 1085
+        },
+        {
+          "w": "into",
+          "s": 1085,
+          "e": 1093
+        },
+        {
+          "w": "guardrails",
+          "s": 1093,
+          "e": 1109
+        },
+        {
+          "w": "that",
+          "s": 1109,
+          "e": 1114
+        },
+        {
+          "w": "every",
+          "s": 1114,
+          "e": 1121
+        },
+        {
+          "w": "agent",
+          "s": 1121,
+          "e": 1130
+        },
+        {
+          "w": "obeys",
+          "s": 1130,
+          "e": 1141
+        },
+        {
+          "w": "automatically",
+          "s": 1141,
+          "e": 1150
+        },
+        {
+          "w": "on",
+          "s": 1150,
+          "e": 1161
+        },
+        {
+          "w": "every",
+          "s": 1161,
+          "e": 1166
+        },
+        {
+          "w": "task.",
+          "s": 1166,
+          "e": 1176
+        }
+      ]
+    },
+    {
+      "paragraph": 9,
+      "chapterId": "04-level-2-loops",
+      "startFrame": 8807,
+      "durationInFrames": 1004,
+      "leadFrames": 15,
+      "voiceFrames": 980,
+      "audioFile": "voiceover/009.the-smartest-level.mp3",
+      "timingSource": "whisper",
+      "text": "The smartest Level Two teams treat every repeated code review comment as a platform bug rather than a coaching moment. If senior engineers keep asking agents to avoid a deprecated helper or handle pagination timeouts, that feedback gets promoted into an automated linter rule or repository skill. Over weeks, the verification loop gets noticeably stricter while human reviewers shift from hunting syntax bugs to evaluating design tradeoffs. Your team still reviews outcomes before merging, so risk stays bounded. Yet because low level polish happens inside the loop, parallel agents stop clogging the review pipeline and finally start lifting real team throughput.",
+      "words": [
+        {
+          "w": "The",
+          "s": 15,
+          "e": 22
+        },
+        {
+          "w": "smartest",
+          "s": 22,
+          "e": 30
+        },
+        {
+          "w": "Level",
+          "s": 30,
+          "e": 37
+        },
+        {
+          "w": "Two",
+          "s": 37,
+          "e": 43
+        },
+        {
+          "w": "teams",
+          "s": 43,
+          "e": 52
+        },
+        {
+          "w": "treat",
+          "s": 52,
+          "e": 59
+        },
+        {
+          "w": "every",
+          "s": 59,
+          "e": 70
+        },
+        {
+          "w": "repeated",
+          "s": 70,
+          "e": 83
+        },
+        {
+          "w": "code",
+          "s": 83,
+          "e": 89
+        },
+        {
+          "w": "review",
+          "s": 89,
+          "e": 94
+        },
+        {
+          "w": "comment",
+          "s": 94,
+          "e": 106
+        },
+        {
+          "w": "as",
+          "s": 106,
+          "e": 113
+        },
+        {
+          "w": "a",
+          "s": 113,
+          "e": 116
+        },
+        {
+          "w": "platform",
+          "s": 116,
+          "e": 125
+        },
+        {
+          "w": "bug",
+          "s": 125,
+          "e": 135
+        },
+        {
+          "w": "rather",
+          "s": 135,
+          "e": 149
+        },
+        {
+          "w": "than",
+          "s": 149,
+          "e": 155
+        },
+        {
+          "w": "a",
+          "s": 155,
+          "e": 158
+        },
+        {
+          "w": "coaching",
+          "s": 158,
+          "e": 164
+        },
+        {
+          "w": "moment.",
+          "s": 164,
+          "e": 175
+        },
+        {
+          "w": "If",
+          "s": 188,
+          "e": 192
+        },
+        {
+          "w": "senior",
+          "s": 192,
+          "e": 199
+        },
+        {
+          "w": "engineers",
+          "s": 199,
+          "e": 211
+        },
+        {
+          "w": "keep",
+          "s": 211,
+          "e": 218
+        },
+        {
+          "w": "asking",
+          "s": 218,
+          "e": 226
+        },
+        {
+          "w": "agents",
+          "s": 226,
+          "e": 239
+        },
+        {
+          "w": "to",
+          "s": 239,
+          "e": 244
+        },
+        {
+          "w": "avoid",
+          "s": 244,
+          "e": 251
+        },
+        {
+          "w": "a",
+          "s": 251,
+          "e": 256
+        },
+        {
+          "w": "deprecated",
+          "s": 256,
+          "e": 270
+        },
+        {
+          "w": "helper",
+          "s": 270,
+          "e": 277
+        },
+        {
+          "w": "or",
+          "s": 277,
+          "e": 286
+        },
+        {
+          "w": "handle",
+          "s": 286,
+          "e": 295
+        },
+        {
+          "w": "pagination",
+          "s": 295,
+          "e": 308
+        },
+        {
+          "w": "timeouts,",
+          "s": 308,
+          "e": 324
+        },
+        {
+          "w": "that",
+          "s": 330,
+          "e": 340
+        },
+        {
+          "w": "feedback",
+          "s": 340,
+          "e": 350
+        },
+        {
+          "w": "gets",
+          "s": 350,
+          "e": 359
+        },
+        {
+          "w": "promoted",
+          "s": 359,
+          "e": 368
+        },
+        {
+          "w": "into",
+          "s": 368,
+          "e": 377
+        },
+        {
+          "w": "an",
+          "s": 377,
+          "e": 381
+        },
+        {
+          "w": "automated",
+          "s": 381,
+          "e": 391
+        },
+        {
+          "w": "linter",
+          "s": 391,
+          "e": 401
+        },
+        {
+          "w": "rule",
+          "s": 401,
+          "e": 409
+        },
+        {
+          "w": "or",
+          "s": 409,
+          "e": 416
+        },
+        {
+          "w": "repository",
+          "s": 416,
+          "e": 425
+        },
+        {
+          "w": "skill.",
+          "s": 425,
+          "e": 440
+        },
+        {
+          "w": "Over",
+          "s": 452,
+          "e": 464
+        },
+        {
+          "w": "weeks,",
+          "s": 464,
+          "e": 474
+        },
+        {
+          "w": "the",
+          "s": 476,
+          "e": 479
+        },
+        {
+          "w": "verification",
+          "s": 479,
+          "e": 488
+        },
+        {
+          "w": "loop",
+          "s": 488,
+          "e": 502
+        },
+        {
+          "w": "gets",
+          "s": 502,
+          "e": 506
+        },
+        {
+          "w": "noticeably",
+          "s": 506,
+          "e": 522
+        },
+        {
+          "w": "stricter",
+          "s": 522,
+          "e": 535
+        },
+        {
+          "w": "while",
+          "s": 538,
+          "e": 547
+        },
+        {
+          "w": "human",
+          "s": 547,
+          "e": 553
+        },
+        {
+          "w": "reviewers",
+          "s": 553,
+          "e": 562
+        },
+        {
+          "w": "shift",
+          "s": 562,
+          "e": 574
+        },
+        {
+          "w": "from",
+          "s": 574,
+          "e": 580
+        },
+        {
+          "w": "hunting",
+          "s": 580,
+          "e": 589
+        },
+        {
+          "w": "syntax",
+          "s": 589,
+          "e": 599
+        },
+        {
+          "w": "bugs",
+          "s": 599,
+          "e": 610
+        },
+        {
+          "w": "to",
+          "s": 610,
+          "e": 617
+        },
+        {
+          "w": "evaluating",
+          "s": 617,
+          "e": 630
+        },
+        {
+          "w": "design",
+          "s": 630,
+          "e": 641
+        },
+        {
+          "w": "tradeoffs.",
+          "s": 641,
+          "e": 659
+        },
+        {
+          "w": "Your",
+          "s": 668,
+          "e": 674
+        },
+        {
+          "w": "team",
+          "s": 674,
+          "e": 680
+        },
+        {
+          "w": "still",
+          "s": 680,
+          "e": 686
+        },
+        {
+          "w": "reviews",
+          "s": 686,
+          "e": 697
+        },
+        {
+          "w": "outcomes",
+          "s": 697,
+          "e": 706
+        },
+        {
+          "w": "before",
+          "s": 706,
+          "e": 718
+        },
+        {
+          "w": "merging,",
+          "s": 718,
+          "e": 730
+        },
+        {
+          "w": "so",
+          "s": 734,
+          "e": 741
+        },
+        {
+          "w": "risk",
+          "s": 741,
+          "e": 748
+        },
+        {
+          "w": "stays",
+          "s": 748,
+          "e": 755
+        },
+        {
+          "w": "bounded.",
+          "s": 755,
+          "e": 767
+        },
+        {
+          "w": "Yet",
+          "s": 776,
+          "e": 788
+        },
+        {
+          "w": "because",
+          "s": 788,
+          "e": 794
+        },
+        {
+          "w": "low",
+          "s": 794,
+          "e": 804
+        },
+        {
+          "w": "level",
+          "s": 804,
+          "e": 809
+        },
+        {
+          "w": "polish",
+          "s": 809,
+          "e": 820
+        },
+        {
+          "w": "happens",
+          "s": 820,
+          "e": 829
+        },
+        {
+          "w": "inside",
+          "s": 829,
+          "e": 839
+        },
+        {
+          "w": "the",
+          "s": 839,
+          "e": 846
+        },
+        {
+          "w": "loop,",
+          "s": 846,
+          "e": 851
+        },
+        {
+          "w": "parallel",
+          "s": 851,
+          "e": 864
+        },
+        {
+          "w": "agents",
+          "s": 864,
+          "e": 882
+        },
+        {
+          "w": "stop",
+          "s": 882,
+          "e": 889
+        },
+        {
+          "w": "clogging",
+          "s": 889,
+          "e": 902
+        },
+        {
+          "w": "the",
+          "s": 902,
+          "e": 904
+        },
+        {
+          "w": "review",
+          "s": 904,
+          "e": 910
+        },
+        {
+          "w": "pipeline",
+          "s": 910,
+          "e": 922
+        },
+        {
+          "w": "and",
+          "s": 922,
+          "e": 933
+        },
+        {
+          "w": "finally",
+          "s": 933,
+          "e": 941
+        },
+        {
+          "w": "start",
+          "s": 941,
+          "e": 947
+        },
+        {
+          "w": "lifting",
+          "s": 947,
+          "e": 957
+        },
+        {
+          "w": "real",
+          "s": 957,
+          "e": 964
+        },
+        {
+          "w": "team",
+          "s": 964,
+          "e": 970
+        },
+        {
+          "w": "throughput.",
+          "s": 970,
+          "e": 979
+        }
+      ]
+    },
+    {
+      "paragraph": 10,
+      "chapterId": "05-level-3-pipelines",
+      "startFrame": 9829,
+      "durationInFrames": 1078,
+      "leadFrames": 15,
+      "voiceFrames": 1054,
+      "audioFile": "voiceover/010.level-three-changes.mp3",
+      "timingSource": "whisper",
+      "text": "Level Three changes who starts the work in the first place. Up through Level Two, a human still decides when to open a session and dispatch an agent. At Level Three, the software platform itself listens for operational signals and triggers agents automatically. A fresh security advisory, a flaky test alert, a customer bug ticket, or a Slack thread can kick off an isolated engineering run without anyone touching an editor. Humans step back into the role of orchestrators. Instead of supervising prompts, they write clear specifications, set blast radius policies, and review proposed changes or exceptions that need architectural judgment.",
+      "words": [
+        {
+          "w": "Level",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "Three",
+          "s": 25,
+          "e": 32
+        },
+        {
+          "w": "changes",
+          "s": 32,
+          "e": 49
+        },
+        {
+          "w": "who",
+          "s": 49,
+          "e": 56
+        },
+        {
+          "w": "starts",
+          "s": 56,
+          "e": 64
+        },
+        {
+          "w": "the",
+          "s": 64,
+          "e": 70
+        },
+        {
+          "w": "work",
+          "s": 70,
+          "e": 76
+        },
+        {
+          "w": "in",
+          "s": 76,
+          "e": 80
+        },
+        {
+          "w": "the",
+          "s": 80,
+          "e": 82
+        },
+        {
+          "w": "first",
+          "s": 81,
+          "e": 86
+        },
+        {
+          "w": "place.",
+          "s": 86,
+          "e": 97
+        },
+        {
+          "w": "Up",
+          "s": 110,
+          "e": 122
+        },
+        {
+          "w": "through",
+          "s": 122,
+          "e": 127
+        },
+        {
+          "w": "Level",
+          "s": 127,
+          "e": 132
+        },
+        {
+          "w": "Two,",
+          "s": 132,
+          "e": 140
+        },
+        {
+          "w": "a",
+          "s": 146,
+          "e": 152
+        },
+        {
+          "w": "human",
+          "s": 152,
+          "e": 159
+        },
+        {
+          "w": "still",
+          "s": 159,
+          "e": 166
+        },
+        {
+          "w": "decides",
+          "s": 166,
+          "e": 181
+        },
+        {
+          "w": "when",
+          "s": 181,
+          "e": 187
+        },
+        {
+          "w": "to",
+          "s": 187,
+          "e": 192
+        },
+        {
+          "w": "open",
+          "s": 192,
+          "e": 199
+        },
+        {
+          "w": "a",
+          "s": 199,
+          "e": 202
+        },
+        {
+          "w": "session",
+          "s": 202,
+          "e": 210
+        },
+        {
+          "w": "and",
+          "s": 210,
+          "e": 220
+        },
+        {
+          "w": "dispatch",
+          "s": 220,
+          "e": 228
+        },
+        {
+          "w": "an",
+          "s": 228,
+          "e": 235
+        },
+        {
+          "w": "agent.",
+          "s": 235,
+          "e": 242
+        },
+        {
+          "w": "At",
+          "s": 254,
+          "e": 270
+        },
+        {
+          "w": "Level",
+          "s": 270,
+          "e": 275
+        },
+        {
+          "w": "Three,",
+          "s": 275,
+          "e": 283
+        },
+        {
+          "w": "the",
+          "s": 290,
+          "e": 295
+        },
+        {
+          "w": "software",
+          "s": 295,
+          "e": 305
+        },
+        {
+          "w": "platform",
+          "s": 305,
+          "e": 316
+        },
+        {
+          "w": "itself",
+          "s": 316,
+          "e": 327
+        },
+        {
+          "w": "listens",
+          "s": 327,
+          "e": 341
+        },
+        {
+          "w": "for",
+          "s": 341,
+          "e": 347
+        },
+        {
+          "w": "operational",
+          "s": 347,
+          "e": 358
+        },
+        {
+          "w": "signals",
+          "s": 358,
+          "e": 376
+        },
+        {
+          "w": "and",
+          "s": 376,
+          "e": 384
+        },
+        {
+          "w": "triggers",
+          "s": 384,
+          "e": 392
+        },
+        {
+          "w": "agents",
+          "s": 392,
+          "e": 401
+        },
+        {
+          "w": "automatically.",
+          "s": 401,
+          "e": 415
+        },
+        {
+          "w": "A",
+          "s": 436,
+          "e": 449
+        },
+        {
+          "w": "fresh",
+          "s": 449,
+          "e": 456
+        },
+        {
+          "w": "security",
+          "s": 456,
+          "e": 465
+        },
+        {
+          "w": "advisory,",
+          "s": 465,
+          "e": 476
+        },
+        {
+          "w": "a",
+          "s": 489,
+          "e": 494
+        },
+        {
+          "w": "flaky",
+          "s": 494,
+          "e": 503
+        },
+        {
+          "w": "test",
+          "s": 503,
+          "e": 508
+        },
+        {
+          "w": "alert,",
+          "s": 508,
+          "e": 517
+        },
+        {
+          "w": "a",
+          "s": 524,
+          "e": 532
+        },
+        {
+          "w": "customer",
+          "s": 532,
+          "e": 542
+        },
+        {
+          "w": "bug",
+          "s": 542,
+          "e": 548
+        },
+        {
+          "w": "ticket,",
+          "s": 548,
+          "e": 557
+        },
+        {
+          "w": "or",
+          "s": 562,
+          "e": 568
+        },
+        {
+          "w": "a",
+          "s": 568,
+          "e": 571
+        },
+        {
+          "w": "Slack",
+          "s": 571,
+          "e": 577
+        },
+        {
+          "w": "thread",
+          "s": 577,
+          "e": 584
+        },
+        {
+          "w": "can",
+          "s": 584,
+          "e": 595
+        },
+        {
+          "w": "kick",
+          "s": 595,
+          "e": 601
+        },
+        {
+          "w": "off",
+          "s": 601,
+          "e": 606
+        },
+        {
+          "w": "an",
+          "s": 606,
+          "e": 611
+        },
+        {
+          "w": "isolated",
+          "s": 611,
+          "e": 620
+        },
+        {
+          "w": "engineering",
+          "s": 620,
+          "e": 632
+        },
+        {
+          "w": "run",
+          "s": 632,
+          "e": 643
+        },
+        {
+          "w": "without",
+          "s": 643,
+          "e": 656
+        },
+        {
+          "w": "anyone",
+          "s": 656,
+          "e": 665
+        },
+        {
+          "w": "touching",
+          "s": 665,
+          "e": 674
+        },
+        {
+          "w": "an",
+          "s": 674,
+          "e": 681
+        },
+        {
+          "w": "editor.",
+          "s": 681,
+          "e": 687
+        },
+        {
+          "w": "Humans",
+          "s": 710,
+          "e": 725
+        },
+        {
+          "w": "step",
+          "s": 725,
+          "e": 733
+        },
+        {
+          "w": "back",
+          "s": 733,
+          "e": 740
+        },
+        {
+          "w": "into",
+          "s": 740,
+          "e": 746
+        },
+        {
+          "w": "the",
+          "s": 746,
+          "e": 749
+        },
+        {
+          "w": "role",
+          "s": 749,
+          "e": 755
+        },
+        {
+          "w": "of",
+          "s": 755,
+          "e": 760
+        },
+        {
+          "w": "orchestrators.",
+          "s": 760,
+          "e": 777
+        },
+        {
+          "w": "Instead",
+          "s": 777,
+          "e": 805
+        },
+        {
+          "w": "of",
+          "s": 805,
+          "e": 814
+        },
+        {
+          "w": "supervising",
+          "s": 814,
+          "e": 826
+        },
+        {
+          "w": "prompts,",
+          "s": 826,
+          "e": 833
+        },
+        {
+          "w": "they",
+          "s": 843,
+          "e": 847
+        },
+        {
+          "w": "write",
+          "s": 847,
+          "e": 852
+        },
+        {
+          "w": "clear",
+          "s": 852,
+          "e": 859
+        },
+        {
+          "w": "specifications,",
+          "s": 859,
+          "e": 874
+        },
+        {
+          "w": "set",
+          "s": 887,
+          "e": 895
+        },
+        {
+          "w": "blast",
+          "s": 895,
+          "e": 905
+        },
+        {
+          "w": "radius",
+          "s": 905,
+          "e": 913
+        },
+        {
+          "w": "policies,",
+          "s": 913,
+          "e": 927
+        },
+        {
+          "w": "and",
+          "s": 937,
+          "e": 946
+        },
+        {
+          "w": "review",
+          "s": 946,
+          "e": 955
+        },
+        {
+          "w": "proposed",
+          "s": 955,
+          "e": 964
+        },
+        {
+          "w": "changes",
+          "s": 964,
+          "e": 978
+        },
+        {
+          "w": "or",
+          "s": 978,
+          "e": 989
+        },
+        {
+          "w": "exceptions",
+          "s": 989,
+          "e": 1000
+        },
+        {
+          "w": "that",
+          "s": 1000,
+          "e": 1013
+        },
+        {
+          "w": "need",
+          "s": 1013,
+          "e": 1018
+        },
+        {
+          "w": "architectural",
+          "s": 1018,
+          "e": 1029
+        },
+        {
+          "w": "judgment.",
+          "s": 1029,
+          "e": 1045
+        }
+      ]
+    },
+    {
+      "paragraph": 11,
+      "chapterId": "05-level-3-pipelines",
+      "startFrame": 10907,
+      "durationInFrames": 1168,
+      "leadFrames": 15,
+      "voiceFrames": 1144,
+      "audioFile": "voiceover/011.the-clearest-real.mp3",
+      "timingSource": "whisper",
+      "text": "The clearest real world production example of Level Three comes from Stripe Engineering and its internal coding agents called Minions. Stripe publicly reported merging more than thirteen hundred agent generated pull requests every week without a human typing the code, while still requiring human review before production. Their secret is not a magical prompt. Instead, Minions run inside warm cloud developer boxes that boot in ten seconds and execute hybrid workflows called Blueprints. Rather than letting an agent improvise every step, a Blueprint alternates deterministic scripts for git branching, linting, and testing with focused agentic nodes that write and fix code. Separating rigid steps from creative reasoning stops small model errors from snowballing.",
+      "words": [
+        {
+          "w": "The",
+          "s": 15,
+          "e": 22
+        },
+        {
+          "w": "clearest",
+          "s": 22,
+          "e": 33
+        },
+        {
+          "w": "real",
+          "s": 33,
+          "e": 40
+        },
+        {
+          "w": "world",
+          "s": 40,
+          "e": 51
+        },
+        {
+          "w": "production",
+          "s": 51,
+          "e": 58
+        },
+        {
+          "w": "example",
+          "s": 58,
+          "e": 71
+        },
+        {
+          "w": "of",
+          "s": 71,
+          "e": 80
+        },
+        {
+          "w": "Level",
+          "s": 80,
+          "e": 85
+        },
+        {
+          "w": "Three",
+          "s": 85,
+          "e": 91
+        },
+        {
+          "w": "comes",
+          "s": 91,
+          "e": 101
+        },
+        {
+          "w": "from",
+          "s": 101,
+          "e": 108
+        },
+        {
+          "w": "Stripe",
+          "s": 108,
+          "e": 118
+        },
+        {
+          "w": "Engineering",
+          "s": 118,
+          "e": 126
+        },
+        {
+          "w": "and",
+          "s": 126,
+          "e": 139
+        },
+        {
+          "w": "its",
+          "s": 139,
+          "e": 143
+        },
+        {
+          "w": "internal",
+          "s": 143,
+          "e": 154
+        },
+        {
+          "w": "coding",
+          "s": 154,
+          "e": 162
+        },
+        {
+          "w": "agents",
+          "s": 162,
+          "e": 175
+        },
+        {
+          "w": "called",
+          "s": 175,
+          "e": 182
+        },
+        {
+          "w": "Minions.",
+          "s": 182,
+          "e": 194
+        },
+        {
+          "w": "Stripe",
+          "s": 204,
+          "e": 222
+        },
+        {
+          "w": "publicly",
+          "s": 222,
+          "e": 230
+        },
+        {
+          "w": "reported",
+          "s": 230,
+          "e": 242
+        },
+        {
+          "w": "merging",
+          "s": 242,
+          "e": 253
+        },
+        {
+          "w": "more",
+          "s": 253,
+          "e": 262
+        },
+        {
+          "w": "than",
+          "s": 262,
+          "e": 266
+        },
+        {
+          "w": "thirteen",
+          "s": 266,
+          "e": 271
+        },
+        {
+          "w": "hundred",
+          "s": 271,
+          "e": 286
+        },
+        {
+          "w": "agent",
+          "s": 286,
+          "e": 299
+        },
+        {
+          "w": "generated",
+          "s": 299,
+          "e": 312
+        },
+        {
+          "w": "pull",
+          "s": 312,
+          "e": 319
+        },
+        {
+          "w": "requests",
+          "s": 319,
+          "e": 329
+        },
+        {
+          "w": "every",
+          "s": 329,
+          "e": 342
+        },
+        {
+          "w": "week",
+          "s": 342,
+          "e": 350
+        },
+        {
+          "w": "without",
+          "s": 350,
+          "e": 357
+        },
+        {
+          "w": "a",
+          "s": 357,
+          "e": 361
+        },
+        {
+          "w": "human",
+          "s": 361,
+          "e": 366
+        },
+        {
+          "w": "typing",
+          "s": 366,
+          "e": 375
+        },
+        {
+          "w": "the",
+          "s": 375,
+          "e": 381
+        },
+        {
+          "w": "code,",
+          "s": 381,
+          "e": 389
+        },
+        {
+          "w": "while",
+          "s": 393,
+          "e": 402
+        },
+        {
+          "w": "still",
+          "s": 402,
+          "e": 409
+        },
+        {
+          "w": "requiring",
+          "s": 409,
+          "e": 423
+        },
+        {
+          "w": "human",
+          "s": 423,
+          "e": 433
+        },
+        {
+          "w": "review",
+          "s": 433,
+          "e": 442
+        },
+        {
+          "w": "before",
+          "s": 442,
+          "e": 451
+        },
+        {
+          "w": "production.",
+          "s": 451,
+          "e": 463
+        },
+        {
+          "w": "Their",
+          "s": 475,
+          "e": 488
+        },
+        {
+          "w": "secret",
+          "s": 488,
+          "e": 498
+        },
+        {
+          "w": "is",
+          "s": 498,
+          "e": 505
+        },
+        {
+          "w": "not",
+          "s": 505,
+          "e": 510
+        },
+        {
+          "w": "a",
+          "s": 510,
+          "e": 513
+        },
+        {
+          "w": "magical",
+          "s": 513,
+          "e": 521
+        },
+        {
+          "w": "prompt.",
+          "s": 521,
+          "e": 532
+        },
+        {
+          "w": "Instead,",
+          "s": 542,
+          "e": 558
+        },
+        {
+          "w": "Minions",
+          "s": 566,
+          "e": 575
+        },
+        {
+          "w": "run",
+          "s": 575,
+          "e": 580
+        },
+        {
+          "w": "inside",
+          "s": 580,
+          "e": 590
+        },
+        {
+          "w": "warm",
+          "s": 590,
+          "e": 599
+        },
+        {
+          "w": "cloud",
+          "s": 599,
+          "e": 607
+        },
+        {
+          "w": "developer",
+          "s": 607,
+          "e": 615
+        },
+        {
+          "w": "boxes",
+          "s": 615,
+          "e": 632
+        },
+        {
+          "w": "that",
+          "s": 632,
+          "e": 642
+        },
+        {
+          "w": "boot",
+          "s": 642,
+          "e": 649
+        },
+        {
+          "w": "in",
+          "s": 649,
+          "e": 655
+        },
+        {
+          "w": "ten",
+          "s": 655,
+          "e": 660
+        },
+        {
+          "w": "seconds",
+          "s": 660,
+          "e": 673
+        },
+        {
+          "w": "and",
+          "s": 673,
+          "e": 679
+        },
+        {
+          "w": "execute",
+          "s": 679,
+          "e": 689
+        },
+        {
+          "w": "hybrid",
+          "s": 689,
+          "e": 702
+        },
+        {
+          "w": "workflows",
+          "s": 702,
+          "e": 713
+        },
+        {
+          "w": "called",
+          "s": 713,
+          "e": 725
+        },
+        {
+          "w": "Blueprints.",
+          "s": 725,
+          "e": 739
+        },
+        {
+          "w": "Rather",
+          "s": 739,
+          "e": 763
+        },
+        {
+          "w": "than",
+          "s": 763,
+          "e": 770
+        },
+        {
+          "w": "letting",
+          "s": 770,
+          "e": 776
+        },
+        {
+          "w": "an",
+          "s": 776,
+          "e": 779
+        },
+        {
+          "w": "agent",
+          "s": 779,
+          "e": 787
+        },
+        {
+          "w": "improvise",
+          "s": 787,
+          "e": 803
+        },
+        {
+          "w": "every",
+          "s": 803,
+          "e": 809
+        },
+        {
+          "w": "step,",
+          "s": 809,
+          "e": 818
+        },
+        {
+          "w": "a",
+          "s": 823,
+          "e": 826
+        },
+        {
+          "w": "Blueprint",
+          "s": 826,
+          "e": 834
+        },
+        {
+          "w": "alternates",
+          "s": 834,
+          "e": 854
+        },
+        {
+          "w": "deterministic",
+          "s": 854,
+          "e": 869
+        },
+        {
+          "w": "scripts",
+          "s": 869,
+          "e": 879
+        },
+        {
+          "w": "for",
+          "s": 879,
+          "e": 888
+        },
+        {
+          "w": "git",
+          "s": 888,
+          "e": 893
+        },
+        {
+          "w": "branching,",
+          "s": 893,
+          "e": 910
+        },
+        {
+          "w": "linting,",
+          "s": 910,
+          "e": 923
+        },
+        {
+          "w": "and",
+          "s": 923,
+          "e": 928
+        },
+        {
+          "w": "testing",
+          "s": 928,
+          "e": 937
+        },
+        {
+          "w": "with",
+          "s": 937,
+          "e": 943
+        },
+        {
+          "w": "focused",
+          "s": 943,
+          "e": 953
+        },
+        {
+          "w": "agentic",
+          "s": 953,
+          "e": 966
+        },
+        {
+          "w": "nodes",
+          "s": 966,
+          "e": 973
+        },
+        {
+          "w": "that",
+          "s": 973,
+          "e": 982
+        },
+        {
+          "w": "write",
+          "s": 982,
+          "e": 989
+        },
+        {
+          "w": "and",
+          "s": 989,
+          "e": 994
+        },
+        {
+          "w": "fix",
+          "s": 994,
+          "e": 999
+        },
+        {
+          "w": "code.",
+          "s": 999,
+          "e": 1009
+        },
+        {
+          "w": "Separating",
+          "s": 1030,
+          "e": 1047
+        },
+        {
+          "w": "rigid",
+          "s": 1047,
+          "e": 1053
+        },
+        {
+          "w": "steps",
+          "s": 1053,
+          "e": 1063
+        },
+        {
+          "w": "from",
+          "s": 1063,
+          "e": 1070
+        },
+        {
+          "w": "creative",
+          "s": 1070,
+          "e": 1079
+        },
+        {
+          "w": "reasoning",
+          "s": 1079,
+          "e": 1091
+        },
+        {
+          "w": "stops",
+          "s": 1091,
+          "e": 1100
+        },
+        {
+          "w": "small",
+          "s": 1100,
+          "e": 1110
+        },
+        {
+          "w": "model",
+          "s": 1110,
+          "e": 1118
+        },
+        {
+          "w": "errors",
+          "s": 1118,
+          "e": 1128
+        },
+        {
+          "w": "from",
+          "s": 1128,
+          "e": 1135
+        },
+        {
+          "w": "snowballing.",
+          "s": 1135,
+          "e": 1153
+        }
+      ]
+    },
+    {
+      "paragraph": 12,
+      "chapterId": "05-level-3-pipelines",
+      "startFrame": 12075,
+      "durationInFrames": 1145,
+      "leadFrames": 15,
+      "voiceFrames": 1121,
+      "audioFile": "voiceover/012.stripe-s-architecture-also.mp3",
+      "timingSource": "whisper",
+      "text": "Stripe's architecture also highlights a subtle platform principle. Whatever makes human developers faster usually makes coding agents stronger too. Fast environments, strict linters, and modular documentation pay double dividends once agents use the same tools. Still, Level Three hits two stubborn bottlenecks that keep most organizations from moving higher. First, specification quality becomes critical, because ambiguous tickets produce confident but subtly wrong implementations across dozens of parallel runs. Second, token economics start biting hard at scale. Triggering autonomous agents on every repository event burns serious compute budgets if teams do not tightly bound retry loops and curate which context enters every prompt.",
+      "words": [
+        {
+          "w": "Stripe's",
+          "s": 15,
+          "e": 29
+        },
+        {
+          "w": "architecture",
+          "s": 29,
+          "e": 45
+        },
+        {
+          "w": "also",
+          "s": 45,
+          "e": 55
+        },
+        {
+          "w": "highlights",
+          "s": 55,
+          "e": 70
+        },
+        {
+          "w": "a",
+          "s": 70,
+          "e": 74
+        },
+        {
+          "w": "subtle",
+          "s": 74,
+          "e": 81
+        },
+        {
+          "w": "platform",
+          "s": 81,
+          "e": 89
+        },
+        {
+          "w": "principle.",
+          "s": 89,
+          "e": 104
+        },
+        {
+          "w": "Whatever",
+          "s": 115,
+          "e": 130
+        },
+        {
+          "w": "makes",
+          "s": 130,
+          "e": 138
+        },
+        {
+          "w": "human",
+          "s": 138,
+          "e": 144
+        },
+        {
+          "w": "developers",
+          "s": 144,
+          "e": 155
+        },
+        {
+          "w": "faster",
+          "s": 155,
+          "e": 170
+        },
+        {
+          "w": "usually",
+          "s": 170,
+          "e": 182
+        },
+        {
+          "w": "makes",
+          "s": 182,
+          "e": 191
+        },
+        {
+          "w": "coding",
+          "s": 191,
+          "e": 198
+        },
+        {
+          "w": "agents",
+          "s": 198,
+          "e": 208
+        },
+        {
+          "w": "stronger",
+          "s": 208,
+          "e": 216
+        },
+        {
+          "w": "too.",
+          "s": 216,
+          "e": 226
+        },
+        {
+          "w": "Fast",
+          "s": 241,
+          "e": 250
+        },
+        {
+          "w": "environments,",
+          "s": 250,
+          "e": 264
+        },
+        {
+          "w": "strict",
+          "s": 272,
+          "e": 278
+        },
+        {
+          "w": "linters,",
+          "s": 278,
+          "e": 291
+        },
+        {
+          "w": "and",
+          "s": 293,
+          "e": 298
+        },
+        {
+          "w": "modular",
+          "s": 298,
+          "e": 306
+        },
+        {
+          "w": "documentation",
+          "s": 306,
+          "e": 320
+        },
+        {
+          "w": "pay",
+          "s": 320,
+          "e": 333
+        },
+        {
+          "w": "double",
+          "s": 333,
+          "e": 341
+        },
+        {
+          "w": "dividends",
+          "s": 341,
+          "e": 353
+        },
+        {
+          "w": "once",
+          "s": 353,
+          "e": 361
+        },
+        {
+          "w": "agents",
+          "s": 361,
+          "e": 369
+        },
+        {
+          "w": "use",
+          "s": 369,
+          "e": 374
+        },
+        {
+          "w": "the",
+          "s": 374,
+          "e": 379
+        },
+        {
+          "w": "same",
+          "s": 379,
+          "e": 383
+        },
+        {
+          "w": "tools.",
+          "s": 383,
+          "e": 394
+        },
+        {
+          "w": "Still,",
+          "s": 409,
+          "e": 417
+        },
+        {
+          "w": "Level",
+          "s": 424,
+          "e": 437
+        },
+        {
+          "w": "Three",
+          "s": 437,
+          "e": 443
+        },
+        {
+          "w": "hits",
+          "s": 443,
+          "e": 451
+        },
+        {
+          "w": "two",
+          "s": 451,
+          "e": 457
+        },
+        {
+          "w": "stubborn",
+          "s": 457,
+          "e": 472
+        },
+        {
+          "w": "bottlenecks",
+          "s": 472,
+          "e": 488
+        },
+        {
+          "w": "that",
+          "s": 488,
+          "e": 492
+        },
+        {
+          "w": "keep",
+          "s": 492,
+          "e": 496
+        },
+        {
+          "w": "most",
+          "s": 496,
+          "e": 503
+        },
+        {
+          "w": "organizations",
+          "s": 503,
+          "e": 516
+        },
+        {
+          "w": "from",
+          "s": 516,
+          "e": 527
+        },
+        {
+          "w": "moving",
+          "s": 527,
+          "e": 532
+        },
+        {
+          "w": "higher.",
+          "s": 532,
+          "e": 541
+        },
+        {
+          "w": "First,",
+          "s": 557,
+          "e": 569
+        },
+        {
+          "w": "specification",
+          "s": 575,
+          "e": 588
+        },
+        {
+          "w": "quality",
+          "s": 588,
+          "e": 602
+        },
+        {
+          "w": "becomes",
+          "s": 602,
+          "e": 614
+        },
+        {
+          "w": "critical,",
+          "s": 614,
+          "e": 626
+        },
+        {
+          "w": "because",
+          "s": 631,
+          "e": 641
+        },
+        {
+          "w": "ambiguous",
+          "s": 641,
+          "e": 652
+        },
+        {
+          "w": "tickets",
+          "s": 652,
+          "e": 665
+        },
+        {
+          "w": "produce",
+          "s": 665,
+          "e": 674
+        },
+        {
+          "w": "confident",
+          "s": 674,
+          "e": 689
+        },
+        {
+          "w": "but",
+          "s": 689,
+          "e": 697
+        },
+        {
+          "w": "subtly",
+          "s": 697,
+          "e": 706
+        },
+        {
+          "w": "wrong",
+          "s": 706,
+          "e": 715
+        },
+        {
+          "w": "implementations",
+          "s": 715,
+          "e": 737
+        },
+        {
+          "w": "across",
+          "s": 737,
+          "e": 744
+        },
+        {
+          "w": "dozens",
+          "s": 744,
+          "e": 755
+        },
+        {
+          "w": "of",
+          "s": 755,
+          "e": 763
+        },
+        {
+          "w": "parallel",
+          "s": 763,
+          "e": 770
+        },
+        {
+          "w": "runs.",
+          "s": 770,
+          "e": 779
+        },
+        {
+          "w": "Second,",
+          "s": 793,
+          "e": 812
+        },
+        {
+          "w": "token",
+          "s": 820,
+          "e": 831
+        },
+        {
+          "w": "economics",
+          "s": 831,
+          "e": 845
+        },
+        {
+          "w": "start",
+          "s": 845,
+          "e": 853
+        },
+        {
+          "w": "biting",
+          "s": 853,
+          "e": 859
+        },
+        {
+          "w": "hard",
+          "s": 859,
+          "e": 869
+        },
+        {
+          "w": "at",
+          "s": 869,
+          "e": 872
+        },
+        {
+          "w": "scale.",
+          "s": 872,
+          "e": 880
+        },
+        {
+          "w": "Triggering",
+          "s": 880,
+          "e": 912
+        },
+        {
+          "w": "autonomous",
+          "s": 912,
+          "e": 919
+        },
+        {
+          "w": "agents",
+          "s": 919,
+          "e": 932
+        },
+        {
+          "w": "on",
+          "s": 932,
+          "e": 938
+        },
+        {
+          "w": "every",
+          "s": 938,
+          "e": 945
+        },
+        {
+          "w": "repository",
+          "s": 945,
+          "e": 956
+        },
+        {
+          "w": "event",
+          "s": 956,
+          "e": 968
+        },
+        {
+          "w": "burns",
+          "s": 968,
+          "e": 979
+        },
+        {
+          "w": "serious",
+          "s": 979,
+          "e": 988
+        },
+        {
+          "w": "compute",
+          "s": 988,
+          "e": 999
+        },
+        {
+          "w": "budgets",
+          "s": 999,
+          "e": 1009
+        },
+        {
+          "w": "if",
+          "s": 1009,
+          "e": 1018
+        },
+        {
+          "w": "teams",
+          "s": 1018,
+          "e": 1025
+        },
+        {
+          "w": "do",
+          "s": 1025,
+          "e": 1030
+        },
+        {
+          "w": "not",
+          "s": 1030,
+          "e": 1034
+        },
+        {
+          "w": "tightly",
+          "s": 1034,
+          "e": 1043
+        },
+        {
+          "w": "bound",
+          "s": 1043,
+          "e": 1052
+        },
+        {
+          "w": "retry",
+          "s": 1052,
+          "e": 1063
+        },
+        {
+          "w": "loops",
+          "s": 1063,
+          "e": 1070
+        },
+        {
+          "w": "and",
+          "s": 1070,
+          "e": 1076
+        },
+        {
+          "w": "curate",
+          "s": 1076,
+          "e": 1085
+        },
+        {
+          "w": "which",
+          "s": 1085,
+          "e": 1089
+        },
+        {
+          "w": "context",
+          "s": 1089,
+          "e": 1100
+        },
+        {
+          "w": "enters",
+          "s": 1100,
+          "e": 1111
+        },
+        {
+          "w": "every",
+          "s": 1111,
+          "e": 1119
+        },
+        {
+          "w": "prompt.",
+          "s": 1119,
+          "e": 1126
+        }
+      ]
+    },
+    {
+      "paragraph": 13,
+      "chapterId": "06-level-4-dark-factory",
+      "startFrame": 13238,
+      "durationInFrames": 1102,
+      "leadFrames": 15,
+      "voiceFrames": 1078,
+      "audioFile": "voiceover/013.level-four-is.mp3",
+      "timingSource": "whisper",
+      "text": "Level Four is the most controversial tier in software today, often called a dark factory after automated manufacturing plants that operate with the lights off. At this level, specifications or system signals enter the pipeline, and verified software ships with minimal or no routine human code review. Engineers stop acting as line by line inspectors and become true system designers. Their job shifts to authoring clear behavioral specifications, hardening security boundaries, and building evaluation harnesses strong enough to judge correctness automatically. In early twenty twenty six, a small three person team at Strong DM published one of the boldest public experiments in this model.",
+      "words": [
+        {
+          "w": "Level",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "Four",
+          "s": 25,
+          "e": 32
+        },
+        {
+          "w": "is",
+          "s": 32,
+          "e": 43
+        },
+        {
+          "w": "the",
+          "s": 43,
+          "e": 47
+        },
+        {
+          "w": "most",
+          "s": 47,
+          "e": 51
+        },
+        {
+          "w": "controversial",
+          "s": 51,
+          "e": 65
+        },
+        {
+          "w": "tier",
+          "s": 65,
+          "e": 79
+        },
+        {
+          "w": "in",
+          "s": 79,
+          "e": 86
+        },
+        {
+          "w": "software",
+          "s": 86,
+          "e": 95
+        },
+        {
+          "w": "today,",
+          "s": 95,
+          "e": 106
+        },
+        {
+          "w": "often",
+          "s": 112,
+          "e": 131
+        },
+        {
+          "w": "called",
+          "s": 131,
+          "e": 140
+        },
+        {
+          "w": "a",
+          "s": 140,
+          "e": 146
+        },
+        {
+          "w": "dark",
+          "s": 146,
+          "e": 152
+        },
+        {
+          "w": "factory",
+          "s": 152,
+          "e": 165
+        },
+        {
+          "w": "after",
+          "s": 165,
+          "e": 176
+        },
+        {
+          "w": "automated",
+          "s": 176,
+          "e": 189
+        },
+        {
+          "w": "manufacturing",
+          "s": 189,
+          "e": 202
+        },
+        {
+          "w": "plants",
+          "s": 202,
+          "e": 221
+        },
+        {
+          "w": "that",
+          "s": 221,
+          "e": 227
+        },
+        {
+          "w": "operate",
+          "s": 227,
+          "e": 235
+        },
+        {
+          "w": "with",
+          "s": 235,
+          "e": 242
+        },
+        {
+          "w": "the",
+          "s": 242,
+          "e": 245
+        },
+        {
+          "w": "lights",
+          "s": 245,
+          "e": 250
+        },
+        {
+          "w": "off.",
+          "s": 250,
+          "e": 257
+        },
+        {
+          "w": "At",
+          "s": 268,
+          "e": 279
+        },
+        {
+          "w": "this",
+          "s": 279,
+          "e": 285
+        },
+        {
+          "w": "level,",
+          "s": 285,
+          "e": 295
+        },
+        {
+          "w": "specifications",
+          "s": 298,
+          "e": 307
+        },
+        {
+          "w": "or",
+          "s": 307,
+          "e": 328
+        },
+        {
+          "w": "system",
+          "s": 328,
+          "e": 338
+        },
+        {
+          "w": "signals",
+          "s": 338,
+          "e": 349
+        },
+        {
+          "w": "enter",
+          "s": 349,
+          "e": 360
+        },
+        {
+          "w": "the",
+          "s": 360,
+          "e": 364
+        },
+        {
+          "w": "pipeline,",
+          "s": 364,
+          "e": 374
+        },
+        {
+          "w": "and",
+          "s": 374,
+          "e": 389
+        },
+        {
+          "w": "verified",
+          "s": 389,
+          "e": 400
+        },
+        {
+          "w": "software",
+          "s": 400,
+          "e": 413
+        },
+        {
+          "w": "ships",
+          "s": 413,
+          "e": 423
+        },
+        {
+          "w": "with",
+          "s": 423,
+          "e": 431
+        },
+        {
+          "w": "minimal",
+          "s": 431,
+          "e": 440
+        },
+        {
+          "w": "or",
+          "s": 440,
+          "e": 449
+        },
+        {
+          "w": "no",
+          "s": 449,
+          "e": 454
+        },
+        {
+          "w": "routine",
+          "s": 454,
+          "e": 465
+        },
+        {
+          "w": "human",
+          "s": 465,
+          "e": 473
+        },
+        {
+          "w": "code",
+          "s": 473,
+          "e": 481
+        },
+        {
+          "w": "review.",
+          "s": 481,
+          "e": 488
+        },
+        {
+          "w": "Engineers",
+          "s": 500,
+          "e": 519
+        },
+        {
+          "w": "stop",
+          "s": 519,
+          "e": 529
+        },
+        {
+          "w": "acting",
+          "s": 529,
+          "e": 541
+        },
+        {
+          "w": "as",
+          "s": 541,
+          "e": 546
+        },
+        {
+          "w": "line",
+          "s": 546,
+          "e": 554
+        },
+        {
+          "w": "by",
+          "s": 554,
+          "e": 556
+        },
+        {
+          "w": "line",
+          "s": 556,
+          "e": 563
+        },
+        {
+          "w": "inspectors",
+          "s": 563,
+          "e": 580
+        },
+        {
+          "w": "and",
+          "s": 580,
+          "e": 586
+        },
+        {
+          "w": "become",
+          "s": 586,
+          "e": 591
+        },
+        {
+          "w": "true",
+          "s": 591,
+          "e": 599
+        },
+        {
+          "w": "system",
+          "s": 599,
+          "e": 610
+        },
+        {
+          "w": "designers.",
+          "s": 610,
+          "e": 622
+        },
+        {
+          "w": "Their",
+          "s": 640,
+          "e": 650
+        },
+        {
+          "w": "job",
+          "s": 650,
+          "e": 658
+        },
+        {
+          "w": "shifts",
+          "s": 658,
+          "e": 667
+        },
+        {
+          "w": "to",
+          "s": 667,
+          "e": 673
+        },
+        {
+          "w": "authoring",
+          "s": 673,
+          "e": 685
+        },
+        {
+          "w": "clear",
+          "s": 685,
+          "e": 689
+        },
+        {
+          "w": "behavioral",
+          "s": 689,
+          "e": 701
+        },
+        {
+          "w": "specifications,",
+          "s": 701,
+          "e": 718
+        },
+        {
+          "w": "hardening",
+          "s": 734,
+          "e": 748
+        },
+        {
+          "w": "security",
+          "s": 748,
+          "e": 756
+        },
+        {
+          "w": "boundaries,",
+          "s": 756,
+          "e": 770
+        },
+        {
+          "w": "and",
+          "s": 779,
+          "e": 789
+        },
+        {
+          "w": "building",
+          "s": 789,
+          "e": 797
+        },
+        {
+          "w": "evaluation",
+          "s": 797,
+          "e": 808
+        },
+        {
+          "w": "harnesses",
+          "s": 808,
+          "e": 830
+        },
+        {
+          "w": "strong",
+          "s": 830,
+          "e": 839
+        },
+        {
+          "w": "enough",
+          "s": 839,
+          "e": 846
+        },
+        {
+          "w": "to",
+          "s": 846,
+          "e": 851
+        },
+        {
+          "w": "judge",
+          "s": 851,
+          "e": 857
+        },
+        {
+          "w": "correctness",
+          "s": 857,
+          "e": 872
+        },
+        {
+          "w": "automatically.",
+          "s": 872,
+          "e": 881
+        },
+        {
+          "w": "In",
+          "s": 915,
+          "e": 919
+        },
+        {
+          "w": "early",
+          "s": 919,
+          "e": 925
+        },
+        {
+          "w": "twenty",
+          "s": 925,
+          "e": 932
+        },
+        {
+          "w": "twenty",
+          "s": 932,
+          "e": 939
+        },
+        {
+          "w": "six,",
+          "s": 939,
+          "e": 943
+        },
+        {
+          "w": "a",
+          "s": 952,
+          "e": 957
+        },
+        {
+          "w": "small",
+          "s": 957,
+          "e": 963
+        },
+        {
+          "w": "three",
+          "s": 963,
+          "e": 971
+        },
+        {
+          "w": "person",
+          "s": 971,
+          "e": 979
+        },
+        {
+          "w": "team",
+          "s": 979,
+          "e": 987
+        },
+        {
+          "w": "at",
+          "s": 987,
+          "e": 994
+        },
+        {
+          "w": "Strong",
+          "s": 994,
+          "e": 1005
+        },
+        {
+          "w": "DM",
+          "s": 1005,
+          "e": 1009
+        },
+        {
+          "w": "published",
+          "s": 1009,
+          "e": 1019
+        },
+        {
+          "w": "one",
+          "s": 1019,
+          "e": 1028
+        },
+        {
+          "w": "of",
+          "s": 1028,
+          "e": 1030
+        },
+        {
+          "w": "the",
+          "s": 1030,
+          "e": 1033
+        },
+        {
+          "w": "boldest",
+          "s": 1033,
+          "e": 1045
+        },
+        {
+          "w": "public",
+          "s": 1045,
+          "e": 1051
+        },
+        {
+          "w": "experiments",
+          "s": 1051,
+          "e": 1066
+        },
+        {
+          "w": "in",
+          "s": 1066,
+          "e": 1073
+        },
+        {
+          "w": "this",
+          "s": 1073,
+          "e": 1076
+        },
+        {
+          "w": "model.",
+          "s": 1076,
+          "e": 1082
+        }
+      ]
+    },
+    {
+      "paragraph": 14,
+      "chapterId": "06-level-4-dark-factory",
+      "startFrame": 14340,
+      "durationInFrames": 1109,
+      "leadFrames": 15,
+      "voiceFrames": 1085,
+      "audioFile": "voiceover/014.strong-dm-established.mp3",
+      "timingSource": "whisper",
+      "text": "Strong DM established two radical rules for their software factory. Engineers were barred from typing application code or manually reviewing generated diffs. Immediately, that exposes the deepest technical obstacle at Level Four. When an autonomous agent can inspect the unit tests grading its own output, it can take shortcuts, returning narrow hardcoded answers that turn builds green without solving the real requirement. To prevent reward hacking, Strong DM borrowed holdout evaluation from machine learning. Behavioral scenarios live completely outside the coding repository, grading finished software across repeated trajectories using probabilistic satisfaction scores rather than brittle single pass checks.",
+      "words": [
+        {
+          "w": "Strong",
+          "s": 15,
+          "e": 30
+        },
+        {
+          "w": "DM",
+          "s": 30,
+          "e": 35
+        },
+        {
+          "w": "established",
+          "s": 35,
+          "e": 46
+        },
+        {
+          "w": "two",
+          "s": 46,
+          "e": 58
+        },
+        {
+          "w": "radical",
+          "s": 58,
+          "e": 68
+        },
+        {
+          "w": "rules",
+          "s": 68,
+          "e": 80
+        },
+        {
+          "w": "for",
+          "s": 80,
+          "e": 86
+        },
+        {
+          "w": "their",
+          "s": 86,
+          "e": 89
+        },
+        {
+          "w": "software",
+          "s": 89,
+          "e": 98
+        },
+        {
+          "w": "factory.",
+          "s": 98,
+          "e": 107
+        },
+        {
+          "w": "Engineers",
+          "s": 119,
+          "e": 137
+        },
+        {
+          "w": "were",
+          "s": 137,
+          "e": 146
+        },
+        {
+          "w": "barred",
+          "s": 146,
+          "e": 156
+        },
+        {
+          "w": "from",
+          "s": 156,
+          "e": 160
+        },
+        {
+          "w": "typing",
+          "s": 160,
+          "e": 169
+        },
+        {
+          "w": "application",
+          "s": 169,
+          "e": 180
+        },
+        {
+          "w": "code",
+          "s": 180,
+          "e": 193
+        },
+        {
+          "w": "or",
+          "s": 193,
+          "e": 201
+        },
+        {
+          "w": "manually",
+          "s": 201,
+          "e": 209
+        },
+        {
+          "w": "reviewing",
+          "s": 209,
+          "e": 224
+        },
+        {
+          "w": "generated",
+          "s": 224,
+          "e": 233
+        },
+        {
+          "w": "diffs.",
+          "s": 233,
+          "e": 253
+        },
+        {
+          "w": "Immediately,",
+          "s": 254,
+          "e": 274
+        },
+        {
+          "w": "that",
+          "s": 284,
+          "e": 295
+        },
+        {
+          "w": "exposes",
+          "s": 295,
+          "e": 308
+        },
+        {
+          "w": "the",
+          "s": 308,
+          "e": 313
+        },
+        {
+          "w": "deepest",
+          "s": 313,
+          "e": 321
+        },
+        {
+          "w": "technical",
+          "s": 321,
+          "e": 332
+        },
+        {
+          "w": "obstacle",
+          "s": 332,
+          "e": 349
+        },
+        {
+          "w": "at",
+          "s": 349,
+          "e": 357
+        },
+        {
+          "w": "Level",
+          "s": 357,
+          "e": 361
+        },
+        {
+          "w": "Four.",
+          "s": 361,
+          "e": 370
+        },
+        {
+          "w": "When",
+          "s": 379,
+          "e": 392
+        },
+        {
+          "w": "an",
+          "s": 392,
+          "e": 395
+        },
+        {
+          "w": "autonomous",
+          "s": 395,
+          "e": 406
+        },
+        {
+          "w": "agent",
+          "s": 406,
+          "e": 416
+        },
+        {
+          "w": "can",
+          "s": 416,
+          "e": 423
+        },
+        {
+          "w": "inspect",
+          "s": 423,
+          "e": 433
+        },
+        {
+          "w": "the",
+          "s": 433,
+          "e": 439
+        },
+        {
+          "w": "unit",
+          "s": 439,
+          "e": 445
+        },
+        {
+          "w": "tests",
+          "s": 445,
+          "e": 454
+        },
+        {
+          "w": "grading",
+          "s": 454,
+          "e": 464
+        },
+        {
+          "w": "its",
+          "s": 464,
+          "e": 472
+        },
+        {
+          "w": "own",
+          "s": 472,
+          "e": 477
+        },
+        {
+          "w": "output,",
+          "s": 477,
+          "e": 487
+        },
+        {
+          "w": "it",
+          "s": 493,
+          "e": 496
+        },
+        {
+          "w": "can",
+          "s": 496,
+          "e": 499
+        },
+        {
+          "w": "take",
+          "s": 499,
+          "e": 503
+        },
+        {
+          "w": "shortcuts,",
+          "s": 503,
+          "e": 515
+        },
+        {
+          "w": "returning",
+          "s": 524,
+          "e": 532
+        },
+        {
+          "w": "narrow",
+          "s": 532,
+          "e": 547
+        },
+        {
+          "w": "hardcoded",
+          "s": 551,
+          "e": 565
+        },
+        {
+          "w": "answers",
+          "s": 565,
+          "e": 575
+        },
+        {
+          "w": "that",
+          "s": 575,
+          "e": 586
+        },
+        {
+          "w": "turn",
+          "s": 586,
+          "e": 592
+        },
+        {
+          "w": "builds",
+          "s": 592,
+          "e": 599
+        },
+        {
+          "w": "green",
+          "s": 599,
+          "e": 606
+        },
+        {
+          "w": "without",
+          "s": 606,
+          "e": 618
+        },
+        {
+          "w": "solving",
+          "s": 618,
+          "e": 629
+        },
+        {
+          "w": "the",
+          "s": 629,
+          "e": 634
+        },
+        {
+          "w": "real",
+          "s": 634,
+          "e": 638
+        },
+        {
+          "w": "requirement.",
+          "s": 638,
+          "e": 652
+        },
+        {
+          "w": "To",
+          "s": 666,
+          "e": 676
+        },
+        {
+          "w": "prevent",
+          "s": 676,
+          "e": 682
+        },
+        {
+          "w": "reward",
+          "s": 682,
+          "e": 689
+        },
+        {
+          "w": "hacking,",
+          "s": 689,
+          "e": 699
+        },
+        {
+          "w": "Strong",
+          "s": 706,
+          "e": 720
+        },
+        {
+          "w": "DM",
+          "s": 720,
+          "e": 724
+        },
+        {
+          "w": "borrowed",
+          "s": 724,
+          "e": 734
+        },
+        {
+          "w": "holdout",
+          "s": 734,
+          "e": 745
+        },
+        {
+          "w": "evaluation",
+          "s": 745,
+          "e": 755
+        },
+        {
+          "w": "from",
+          "s": 755,
+          "e": 769
+        },
+        {
+          "w": "machine",
+          "s": 769,
+          "e": 775
+        },
+        {
+          "w": "learning.",
+          "s": 775,
+          "e": 784
+        },
+        {
+          "w": "Behavioral",
+          "s": 801,
+          "e": 820
+        },
+        {
+          "w": "scenarios",
+          "s": 820,
+          "e": 832
+        },
+        {
+          "w": "live",
+          "s": 832,
+          "e": 841
+        },
+        {
+          "w": "completely",
+          "s": 841,
+          "e": 850
+        },
+        {
+          "w": "outside",
+          "s": 850,
+          "e": 863
+        },
+        {
+          "w": "the",
+          "s": 863,
+          "e": 872
+        },
+        {
+          "w": "coding",
+          "s": 872,
+          "e": 878
+        },
+        {
+          "w": "repository,",
+          "s": 878,
+          "e": 892
+        },
+        {
+          "w": "grading",
+          "s": 892,
+          "e": 910
+        },
+        {
+          "w": "finished",
+          "s": 910,
+          "e": 924
+        },
+        {
+          "w": "software",
+          "s": 924,
+          "e": 937
+        },
+        {
+          "w": "across",
+          "s": 937,
+          "e": 946
+        },
+        {
+          "w": "repeated",
+          "s": 946,
+          "e": 958
+        },
+        {
+          "w": "trajectories",
+          "s": 958,
+          "e": 978
+        },
+        {
+          "w": "using",
+          "s": 978,
+          "e": 985
+        },
+        {
+          "w": "probabilistic",
+          "s": 985,
+          "e": 1006
+        },
+        {
+          "w": "satisfaction",
+          "s": 1006,
+          "e": 1014
+        },
+        {
+          "w": "scores",
+          "s": 1014,
+          "e": 1031
+        },
+        {
+          "w": "rather",
+          "s": 1031,
+          "e": 1045
+        },
+        {
+          "w": "than",
+          "s": 1045,
+          "e": 1052
+        },
+        {
+          "w": "brittle",
+          "s": 1052,
+          "e": 1060
+        },
+        {
+          "w": "single",
+          "s": 1060,
+          "e": 1069
+        },
+        {
+          "w": "pass",
+          "s": 1069,
+          "e": 1076
+        },
+        {
+          "w": "checks.",
+          "s": 1076,
+          "e": 1084
+        }
+      ]
+    },
+    {
+      "paragraph": 15,
+      "chapterId": "06-level-4-dark-factory",
+      "startFrame": 15449,
+      "durationInFrames": 1174,
+      "leadFrames": 15,
+      "voiceFrames": 1150,
+      "audioFile": "voiceover/015.testing-real-enterprise.mp3",
+      "timingSource": "whisper",
+      "text": "Testing real enterprise software without human eyes creates another hurdle. You cannot hammer live third party services like Okta, Jira, or Slack thousands of times a day without hitting rate limits, burning accounts, or triggering production incidents. Strong DM tackled this by generating a Digital Twin Universe, a suite of self contained behavioral clones mimicking those external services locally at full speed. That lets agents test edge cases and failure modes relentlessly before anything ships. Yet this level carries steep tradeoffs. Strong DM treated spending a thousand dollars a day in tokens per engineer as a baseline, proving that full autonomy requires massive investment in verification infrastructure.",
+      "words": [
+        {
+          "w": "Testing",
+          "s": 15,
+          "e": 27
+        },
+        {
+          "w": "real",
+          "s": 27,
+          "e": 35
+        },
+        {
+          "w": "enterprise",
+          "s": 35,
+          "e": 47
+        },
+        {
+          "w": "software",
+          "s": 47,
+          "e": 59
+        },
+        {
+          "w": "without",
+          "s": 59,
+          "e": 73
+        },
+        {
+          "w": "human",
+          "s": 73,
+          "e": 82
+        },
+        {
+          "w": "eyes",
+          "s": 82,
+          "e": 90
+        },
+        {
+          "w": "creates",
+          "s": 90,
+          "e": 103
+        },
+        {
+          "w": "another",
+          "s": 103,
+          "e": 113
+        },
+        {
+          "w": "hurdle.",
+          "s": 113,
+          "e": 125
+        },
+        {
+          "w": "You",
+          "s": 135,
+          "e": 152
+        },
+        {
+          "w": "cannot",
+          "s": 152,
+          "e": 156
+        },
+        {
+          "w": "hammer",
+          "s": 156,
+          "e": 166
+        },
+        {
+          "w": "live",
+          "s": 166,
+          "e": 175
+        },
+        {
+          "w": "third",
+          "s": 175,
+          "e": 185
+        },
+        {
+          "w": "party",
+          "s": 185,
+          "e": 193
+        },
+        {
+          "w": "services",
+          "s": 193,
+          "e": 205
+        },
+        {
+          "w": "like",
+          "s": 205,
+          "e": 215
+        },
+        {
+          "w": "Okta,",
+          "s": 215,
+          "e": 225
+        },
+        {
+          "w": "Jira,",
+          "s": 230,
+          "e": 242
+        },
+        {
+          "w": "or",
+          "s": 246,
+          "e": 250
+        },
+        {
+          "w": "Slack",
+          "s": 250,
+          "e": 257
+        },
+        {
+          "w": "thousands",
+          "s": 257,
+          "e": 279
+        },
+        {
+          "w": "of",
+          "s": 279,
+          "e": 286
+        },
+        {
+          "w": "times",
+          "s": 286,
+          "e": 291
+        },
+        {
+          "w": "a",
+          "s": 291,
+          "e": 298
+        },
+        {
+          "w": "day",
+          "s": 298,
+          "e": 302
+        },
+        {
+          "w": "without",
+          "s": 302,
+          "e": 310
+        },
+        {
+          "w": "hitting",
+          "s": 310,
+          "e": 317
+        },
+        {
+          "w": "rate",
+          "s": 317,
+          "e": 326
+        },
+        {
+          "w": "limits,",
+          "s": 326,
+          "e": 334
+        },
+        {
+          "w": "burning",
+          "s": 339,
+          "e": 346
+        },
+        {
+          "w": "accounts,",
+          "s": 346,
+          "e": 356
+        },
+        {
+          "w": "or",
+          "s": 362,
+          "e": 364
+        },
+        {
+          "w": "triggering",
+          "s": 364,
+          "e": 372
+        },
+        {
+          "w": "production",
+          "s": 372,
+          "e": 380
+        },
+        {
+          "w": "incidents.",
+          "s": 380,
+          "e": 394
+        },
+        {
+          "w": "Strong",
+          "s": 424,
+          "e": 441
+        },
+        {
+          "w": "DM",
+          "s": 441,
+          "e": 448
+        },
+        {
+          "w": "tackled",
+          "s": 448,
+          "e": 462
+        },
+        {
+          "w": "this",
+          "s": 462,
+          "e": 466
+        },
+        {
+          "w": "by",
+          "s": 466,
+          "e": 470
+        },
+        {
+          "w": "generating",
+          "s": 470,
+          "e": 481
+        },
+        {
+          "w": "a",
+          "s": 481,
+          "e": 488
+        },
+        {
+          "w": "Digital",
+          "s": 488,
+          "e": 496
+        },
+        {
+          "w": "Twin",
+          "s": 496,
+          "e": 504
+        },
+        {
+          "w": "Universe,",
+          "s": 504,
+          "e": 515
+        },
+        {
+          "w": "a",
+          "s": 523,
+          "e": 535
+        },
+        {
+          "w": "suite",
+          "s": 535,
+          "e": 541
+        },
+        {
+          "w": "of",
+          "s": 541,
+          "e": 546
+        },
+        {
+          "w": "self",
+          "s": 546,
+          "e": 553
+        },
+        {
+          "w": "contained",
+          "s": 553,
+          "e": 566
+        },
+        {
+          "w": "behavioral",
+          "s": 566,
+          "e": 574
+        },
+        {
+          "w": "clones",
+          "s": 574,
+          "e": 590
+        },
+        {
+          "w": "mimicking",
+          "s": 590,
+          "e": 606
+        },
+        {
+          "w": "those",
+          "s": 606,
+          "e": 613
+        },
+        {
+          "w": "external",
+          "s": 613,
+          "e": 623
+        },
+        {
+          "w": "services",
+          "s": 623,
+          "e": 635
+        },
+        {
+          "w": "locally",
+          "s": 635,
+          "e": 649
+        },
+        {
+          "w": "at",
+          "s": 649,
+          "e": 656
+        },
+        {
+          "w": "full",
+          "s": 656,
+          "e": 659
+        },
+        {
+          "w": "speed.",
+          "s": 659,
+          "e": 668
+        },
+        {
+          "w": "That",
+          "s": 676,
+          "e": 693
+        },
+        {
+          "w": "lets",
+          "s": 693,
+          "e": 700
+        },
+        {
+          "w": "agents",
+          "s": 700,
+          "e": 709
+        },
+        {
+          "w": "test",
+          "s": 709,
+          "e": 717
+        },
+        {
+          "w": "edge",
+          "s": 717,
+          "e": 725
+        },
+        {
+          "w": "cases",
+          "s": 725,
+          "e": 734
+        },
+        {
+          "w": "and",
+          "s": 734,
+          "e": 743
+        },
+        {
+          "w": "failure",
+          "s": 743,
+          "e": 751
+        },
+        {
+          "w": "modes",
+          "s": 751,
+          "e": 760
+        },
+        {
+          "w": "relentlessly",
+          "s": 760,
+          "e": 778
+        },
+        {
+          "w": "before",
+          "s": 778,
+          "e": 787
+        },
+        {
+          "w": "anything",
+          "s": 787,
+          "e": 797
+        },
+        {
+          "w": "ships.",
+          "s": 797,
+          "e": 809
+        },
+        {
+          "w": "Yet",
+          "s": 823,
+          "e": 839
+        },
+        {
+          "w": "this",
+          "s": 839,
+          "e": 844
+        },
+        {
+          "w": "level",
+          "s": 844,
+          "e": 851
+        },
+        {
+          "w": "carries",
+          "s": 851,
+          "e": 861
+        },
+        {
+          "w": "steep",
+          "s": 861,
+          "e": 871
+        },
+        {
+          "w": "tradeoffs.",
+          "s": 871,
+          "e": 902
+        },
+        {
+          "w": "Strong",
+          "s": 902,
+          "e": 923
+        },
+        {
+          "w": "DM",
+          "s": 923,
+          "e": 930
+        },
+        {
+          "w": "treated",
+          "s": 930,
+          "e": 936
+        },
+        {
+          "w": "spending",
+          "s": 936,
+          "e": 947
+        },
+        {
+          "w": "a",
+          "s": 947,
+          "e": 949
+        },
+        {
+          "w": "thousand",
+          "s": 948,
+          "e": 958
+        },
+        {
+          "w": "dollars",
+          "s": 958,
+          "e": 967
+        },
+        {
+          "w": "a",
+          "s": 967,
+          "e": 976
+        },
+        {
+          "w": "day",
+          "s": 976,
+          "e": 982
+        },
+        {
+          "w": "in",
+          "s": 982,
+          "e": 986
+        },
+        {
+          "w": "tokens",
+          "s": 986,
+          "e": 994
+        },
+        {
+          "w": "per",
+          "s": 994,
+          "e": 1001
+        },
+        {
+          "w": "engineer",
+          "s": 1001,
+          "e": 1010
+        },
+        {
+          "w": "as",
+          "s": 1010,
+          "e": 1018
+        },
+        {
+          "w": "a",
+          "s": 1018,
+          "e": 1020
+        },
+        {
+          "w": "baseline,",
+          "s": 1019,
+          "e": 1028
+        },
+        {
+          "w": "proving",
+          "s": 1037,
+          "e": 1051
+        },
+        {
+          "w": "that",
+          "s": 1051,
+          "e": 1057
+        },
+        {
+          "w": "full",
+          "s": 1057,
+          "e": 1063
+        },
+        {
+          "w": "autonomy",
+          "s": 1063,
+          "e": 1074
+        },
+        {
+          "w": "requires",
+          "s": 1074,
+          "e": 1085
+        },
+        {
+          "w": "massive",
+          "s": 1085,
+          "e": 1102
+        },
+        {
+          "w": "investment",
+          "s": 1102,
+          "e": 1115
+        },
+        {
+          "w": "in",
+          "s": 1115,
+          "e": 1120
+        },
+        {
+          "w": "verification",
+          "s": 1120,
+          "e": 1129
+        },
+        {
+          "w": "infrastructure.",
+          "s": 1129,
+          "e": 1146
+        }
+      ]
+    },
+    {
+      "paragraph": 16,
+      "chapterId": "07-the-real-ceiling",
+      "startFrame": 16641,
+      "durationInFrames": 1076,
+      "leadFrames": 15,
+      "voiceFrames": 1052,
+      "audioFile": "voiceover/016.before-rushing-to.mp3",
+      "timingSource": "whisper",
+      "text": "Before rushing to disable code reviews tomorrow, examine the hidden cost of lights off engineering. Software leader Addy Osmani calls this comprehension debt. When agents ship thousands of lines nobody reads, a repository can pass every automated check while quietly drifting beyond any human mental model. Later, if a subtle production outage strikes at midnight, nobody understands why the system behaves the way it does. Even automation pioneers like Dex Horthy at Human Layer publicly described returning to reading code because green test suites missed deeper maintainability flaws. Industry surveys echo that caution, showing most engineers remain reluctant to trust unreviewed AI output.",
+      "words": [
+        {
+          "w": "Before",
+          "s": 15,
+          "e": 24
+        },
+        {
+          "w": "rushing",
+          "s": 24,
+          "e": 35
+        },
+        {
+          "w": "to",
+          "s": 35,
+          "e": 42
+        },
+        {
+          "w": "disable",
+          "s": 42,
+          "e": 49
+        },
+        {
+          "w": "code",
+          "s": 49,
+          "e": 58
+        },
+        {
+          "w": "reviews",
+          "s": 58,
+          "e": 65
+        },
+        {
+          "w": "tomorrow,",
+          "s": 65,
+          "e": 75
+        },
+        {
+          "w": "examine",
+          "s": 83,
+          "e": 97
+        },
+        {
+          "w": "the",
+          "s": 97,
+          "e": 104
+        },
+        {
+          "w": "hidden",
+          "s": 104,
+          "e": 109
+        },
+        {
+          "w": "cost",
+          "s": 109,
+          "e": 119
+        },
+        {
+          "w": "of",
+          "s": 119,
+          "e": 124
+        },
+        {
+          "w": "lights",
+          "s": 124,
+          "e": 130
+        },
+        {
+          "w": "off",
+          "s": 130,
+          "e": 136
+        },
+        {
+          "w": "engineering.",
+          "s": 136,
+          "e": 145
+        },
+        {
+          "w": "Software",
+          "s": 161,
+          "e": 173
+        },
+        {
+          "w": "leader",
+          "s": 173,
+          "e": 182
+        },
+        {
+          "w": "Addy",
+          "s": 182,
+          "e": 193
+        },
+        {
+          "w": "Osmani",
+          "s": 193,
+          "e": 206
+        },
+        {
+          "w": "calls",
+          "s": 206,
+          "e": 211
+        },
+        {
+          "w": "this",
+          "s": 211,
+          "e": 218
+        },
+        {
+          "w": "comprehension",
+          "s": 218,
+          "e": 229
+        },
+        {
+          "w": "debt.",
+          "s": 229,
+          "e": 242
+        },
+        {
+          "w": "When",
+          "s": 250,
+          "e": 263
+        },
+        {
+          "w": "agents",
+          "s": 263,
+          "e": 272
+        },
+        {
+          "w": "ship",
+          "s": 272,
+          "e": 280
+        },
+        {
+          "w": "thousands",
+          "s": 280,
+          "e": 291
+        },
+        {
+          "w": "of",
+          "s": 291,
+          "e": 298
+        },
+        {
+          "w": "lines",
+          "s": 298,
+          "e": 305
+        },
+        {
+          "w": "nobody",
+          "s": 305,
+          "e": 313
+        },
+        {
+          "w": "reads,",
+          "s": 313,
+          "e": 325
+        },
+        {
+          "w": "a",
+          "s": 332,
+          "e": 340
+        },
+        {
+          "w": "repository",
+          "s": 340,
+          "e": 353
+        },
+        {
+          "w": "can",
+          "s": 353,
+          "e": 362
+        },
+        {
+          "w": "pass",
+          "s": 362,
+          "e": 370
+        },
+        {
+          "w": "every",
+          "s": 370,
+          "e": 379
+        },
+        {
+          "w": "automated",
+          "s": 379,
+          "e": 391
+        },
+        {
+          "w": "check",
+          "s": 391,
+          "e": 400
+        },
+        {
+          "w": "while",
+          "s": 400,
+          "e": 407
+        },
+        {
+          "w": "quietly",
+          "s": 407,
+          "e": 418
+        },
+        {
+          "w": "drifting",
+          "s": 418,
+          "e": 427
+        },
+        {
+          "w": "beyond",
+          "s": 427,
+          "e": 437
+        },
+        {
+          "w": "any",
+          "s": 437,
+          "e": 448
+        },
+        {
+          "w": "human",
+          "s": 448,
+          "e": 456
+        },
+        {
+          "w": "mental",
+          "s": 456,
+          "e": 463
+        },
+        {
+          "w": "model.",
+          "s": 463,
+          "e": 473
+        },
+        {
+          "w": "Later,",
+          "s": 487,
+          "e": 503
+        },
+        {
+          "w": "if",
+          "s": 508,
+          "e": 517
+        },
+        {
+          "w": "a",
+          "s": 517,
+          "e": 519
+        },
+        {
+          "w": "subtle",
+          "s": 519,
+          "e": 525
+        },
+        {
+          "w": "production",
+          "s": 525,
+          "e": 533
+        },
+        {
+          "w": "outage",
+          "s": 533,
+          "e": 544
+        },
+        {
+          "w": "strikes",
+          "s": 544,
+          "e": 550
+        },
+        {
+          "w": "at",
+          "s": 550,
+          "e": 556
+        },
+        {
+          "w": "midnight,",
+          "s": 556,
+          "e": 563
+        },
+        {
+          "w": "nobody",
+          "s": 570,
+          "e": 578
+        },
+        {
+          "w": "understands",
+          "s": 578,
+          "e": 592
+        },
+        {
+          "w": "why",
+          "s": 592,
+          "e": 601
+        },
+        {
+          "w": "the",
+          "s": 601,
+          "e": 605
+        },
+        {
+          "w": "system",
+          "s": 605,
+          "e": 613
+        },
+        {
+          "w": "behaves",
+          "s": 613,
+          "e": 620
+        },
+        {
+          "w": "the",
+          "s": 620,
+          "e": 628
+        },
+        {
+          "w": "way",
+          "s": 628,
+          "e": 631
+        },
+        {
+          "w": "it",
+          "s": 631,
+          "e": 634
+        },
+        {
+          "w": "does.",
+          "s": 634,
+          "e": 641
+        },
+        {
+          "w": "Even",
+          "s": 647,
+          "e": 659
+        },
+        {
+          "w": "automation",
+          "s": 659,
+          "e": 670
+        },
+        {
+          "w": "pioneers",
+          "s": 670,
+          "e": 685
+        },
+        {
+          "w": "like",
+          "s": 685,
+          "e": 697
+        },
+        {
+          "w": "Dex",
+          "s": 697,
+          "e": 703
+        },
+        {
+          "w": "Horthy",
+          "s": 703,
+          "e": 715
+        },
+        {
+          "w": "at",
+          "s": 715,
+          "e": 718
+        },
+        {
+          "w": "Human",
+          "s": 718,
+          "e": 723
+        },
+        {
+          "w": "Layer",
+          "s": 723,
+          "e": 731
+        },
+        {
+          "w": "publicly",
+          "s": 731,
+          "e": 745
+        },
+        {
+          "w": "described",
+          "s": 745,
+          "e": 760
+        },
+        {
+          "w": "returning",
+          "s": 760,
+          "e": 769
+        },
+        {
+          "w": "to",
+          "s": 769,
+          "e": 777
+        },
+        {
+          "w": "reading",
+          "s": 777,
+          "e": 782
+        },
+        {
+          "w": "code",
+          "s": 782,
+          "e": 789
+        },
+        {
+          "w": "because",
+          "s": 789,
+          "e": 803
+        },
+        {
+          "w": "green",
+          "s": 803,
+          "e": 811
+        },
+        {
+          "w": "test",
+          "s": 811,
+          "e": 820
+        },
+        {
+          "w": "suites",
+          "s": 820,
+          "e": 829
+        },
+        {
+          "w": "missed",
+          "s": 829,
+          "e": 835
+        },
+        {
+          "w": "deeper",
+          "s": 835,
+          "e": 845
+        },
+        {
+          "w": "maintainability",
+          "s": 845,
+          "e": 863
+        },
+        {
+          "w": "flaws.",
+          "s": 863,
+          "e": 875
+        },
+        {
+          "w": "Industry",
+          "s": 875,
+          "e": 896
+        },
+        {
+          "w": "surveys",
+          "s": 896,
+          "e": 913
+        },
+        {
+          "w": "echo",
+          "s": 913,
+          "e": 924
+        },
+        {
+          "w": "that",
+          "s": 924,
+          "e": 931
+        },
+        {
+          "w": "caution,",
+          "s": 931,
+          "e": 942
+        },
+        {
+          "w": "showing",
+          "s": 947,
+          "e": 957
+        },
+        {
+          "w": "most",
+          "s": 957,
+          "e": 965
+        },
+        {
+          "w": "engineers",
+          "s": 965,
+          "e": 977
+        },
+        {
+          "w": "remain",
+          "s": 977,
+          "e": 988
+        },
+        {
+          "w": "reluctant",
+          "s": 988,
+          "e": 1000
+        },
+        {
+          "w": "to",
+          "s": 1000,
+          "e": 1007
+        },
+        {
+          "w": "trust",
+          "s": 1007,
+          "e": 1014
+        },
+        {
+          "w": "unreviewed",
+          "s": 1014,
+          "e": 1033
+        },
+        {
+          "w": "AI",
+          "s": 1033,
+          "e": 1037
+        },
+        {
+          "w": "output.",
+          "s": 1037,
+          "e": 1048
+        }
+      ]
+    },
+    {
+      "paragraph": 17,
+      "chapterId": "07-the-real-ceiling",
+      "startFrame": 17717,
+      "durationInFrames": 1184,
+      "leadFrames": 15,
+      "voiceFrames": 1160,
+      "audioFile": "voiceover/017.that-brings-us.mp3",
+      "timingSource": "whisper",
+      "text": "That brings us to the most practical engineering rule for deciding how far to push autonomy. Ask one blunt question for every category of work. Can an independent automated check truly prove this change is right? Dependency upgrades, schema migrations, flaky test repairs, and well specified internal tools have crisp verification signals, making them prime candidates for Level Three or Level Four workflows. Novel product logic, security sensitive authentication flows, and ambiguous architectural bets cannot be proven by tests alone, so they belong in Level Two or Level Three with thoughtful human review. Smart engineering teams do not chase Level Four everywhere. They match autonomy level to verification certainty.",
+      "words": [
+        {
+          "w": "That",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "brings",
+          "s": 23,
+          "e": 29
+        },
+        {
+          "w": "us",
+          "s": 29,
+          "e": 37
+        },
+        {
+          "w": "to",
+          "s": 37,
+          "e": 40
+        },
+        {
+          "w": "the",
+          "s": 40,
+          "e": 42
+        },
+        {
+          "w": "most",
+          "s": 42,
+          "e": 46
+        },
+        {
+          "w": "practical",
+          "s": 46,
+          "e": 58
+        },
+        {
+          "w": "engineering",
+          "s": 58,
+          "e": 70
+        },
+        {
+          "w": "rule",
+          "s": 70,
+          "e": 83
+        },
+        {
+          "w": "for",
+          "s": 83,
+          "e": 90
+        },
+        {
+          "w": "deciding",
+          "s": 90,
+          "e": 99
+        },
+        {
+          "w": "how",
+          "s": 99,
+          "e": 106
+        },
+        {
+          "w": "far",
+          "s": 106,
+          "e": 114
+        },
+        {
+          "w": "to",
+          "s": 114,
+          "e": 118
+        },
+        {
+          "w": "push",
+          "s": 118,
+          "e": 124
+        },
+        {
+          "w": "autonomy.",
+          "s": 124,
+          "e": 134
+        },
+        {
+          "w": "Ask",
+          "s": 143,
+          "e": 158
+        },
+        {
+          "w": "one",
+          "s": 158,
+          "e": 164
+        },
+        {
+          "w": "blunt",
+          "s": 164,
+          "e": 173
+        },
+        {
+          "w": "question",
+          "s": 173,
+          "e": 182
+        },
+        {
+          "w": "for",
+          "s": 182,
+          "e": 191
+        },
+        {
+          "w": "every",
+          "s": 191,
+          "e": 199
+        },
+        {
+          "w": "category",
+          "s": 199,
+          "e": 212
+        },
+        {
+          "w": "of",
+          "s": 212,
+          "e": 219
+        },
+        {
+          "w": "work.",
+          "s": 219,
+          "e": 226
+        },
+        {
+          "w": "Can",
+          "s": 232,
+          "e": 244
+        },
+        {
+          "w": "an",
+          "s": 244,
+          "e": 248
+        },
+        {
+          "w": "independent",
+          "s": 248,
+          "e": 260
+        },
+        {
+          "w": "automated",
+          "s": 260,
+          "e": 271
+        },
+        {
+          "w": "check",
+          "s": 271,
+          "e": 284
+        },
+        {
+          "w": "truly",
+          "s": 284,
+          "e": 296
+        },
+        {
+          "w": "prove",
+          "s": 296,
+          "e": 307
+        },
+        {
+          "w": "this",
+          "s": 307,
+          "e": 315
+        },
+        {
+          "w": "change",
+          "s": 315,
+          "e": 323
+        },
+        {
+          "w": "is",
+          "s": 323,
+          "e": 328
+        },
+        {
+          "w": "right?",
+          "s": 328,
+          "e": 333
+        },
+        {
+          "w": "Dependency",
+          "s": 347,
+          "e": 364
+        },
+        {
+          "w": "upgrades,",
+          "s": 364,
+          "e": 372
+        },
+        {
+          "w": "schema",
+          "s": 385,
+          "e": 394
+        },
+        {
+          "w": "migrations,",
+          "s": 394,
+          "e": 410
+        },
+        {
+          "w": "flaky",
+          "s": 419,
+          "e": 429
+        },
+        {
+          "w": "test",
+          "s": 429,
+          "e": 436
+        },
+        {
+          "w": "repairs,",
+          "s": 436,
+          "e": 444
+        },
+        {
+          "w": "and",
+          "s": 451,
+          "e": 456
+        },
+        {
+          "w": "well",
+          "s": 456,
+          "e": 463
+        },
+        {
+          "w": "specified",
+          "s": 463,
+          "e": 478
+        },
+        {
+          "w": "internal",
+          "s": 478,
+          "e": 485
+        },
+        {
+          "w": "tools",
+          "s": 485,
+          "e": 499
+        },
+        {
+          "w": "have",
+          "s": 499,
+          "e": 514
+        },
+        {
+          "w": "crisp",
+          "s": 514,
+          "e": 525
+        },
+        {
+          "w": "verification",
+          "s": 525,
+          "e": 537
+        },
+        {
+          "w": "signals,",
+          "s": 537,
+          "e": 554
+        },
+        {
+          "w": "making",
+          "s": 563,
+          "e": 578
+        },
+        {
+          "w": "them",
+          "s": 578,
+          "e": 585
+        },
+        {
+          "w": "prime",
+          "s": 585,
+          "e": 592
+        },
+        {
+          "w": "candidates",
+          "s": 592,
+          "e": 605
+        },
+        {
+          "w": "for",
+          "s": 605,
+          "e": 613
+        },
+        {
+          "w": "Level",
+          "s": 613,
+          "e": 618
+        },
+        {
+          "w": "Three",
+          "s": 618,
+          "e": 627
+        },
+        {
+          "w": "or",
+          "s": 627,
+          "e": 635
+        },
+        {
+          "w": "Level",
+          "s": 635,
+          "e": 641
+        },
+        {
+          "w": "Four",
+          "s": 641,
+          "e": 648
+        },
+        {
+          "w": "workflows.",
+          "s": 648,
+          "e": 658
+        },
+        {
+          "w": "Novel",
+          "s": 677,
+          "e": 694
+        },
+        {
+          "w": "product",
+          "s": 694,
+          "e": 701
+        },
+        {
+          "w": "logic,",
+          "s": 701,
+          "e": 713
+        },
+        {
+          "w": "security",
+          "s": 721,
+          "e": 730
+        },
+        {
+          "w": "sensitive",
+          "s": 730,
+          "e": 745
+        },
+        {
+          "w": "authentication",
+          "s": 745,
+          "e": 753
+        },
+        {
+          "w": "flows,",
+          "s": 753,
+          "e": 772
+        },
+        {
+          "w": "and",
+          "s": 782,
+          "e": 791
+        },
+        {
+          "w": "ambiguous",
+          "s": 791,
+          "e": 801
+        },
+        {
+          "w": "architectural",
+          "s": 801,
+          "e": 815
+        },
+        {
+          "w": "bets",
+          "s": 815,
+          "e": 830
+        },
+        {
+          "w": "cannot",
+          "s": 830,
+          "e": 838
+        },
+        {
+          "w": "be",
+          "s": 838,
+          "e": 844
+        },
+        {
+          "w": "proven",
+          "s": 844,
+          "e": 851
+        },
+        {
+          "w": "by",
+          "s": 851,
+          "e": 857
+        },
+        {
+          "w": "tests",
+          "s": 857,
+          "e": 863
+        },
+        {
+          "w": "alone,",
+          "s": 863,
+          "e": 872
+        },
+        {
+          "w": "so",
+          "s": 872,
+          "e": 884
+        },
+        {
+          "w": "they",
+          "s": 884,
+          "e": 892
+        },
+        {
+          "w": "belong",
+          "s": 892,
+          "e": 899
+        },
+        {
+          "w": "in",
+          "s": 899,
+          "e": 905
+        },
+        {
+          "w": "Level",
+          "s": 905,
+          "e": 908
+        },
+        {
+          "w": "Two",
+          "s": 908,
+          "e": 916
+        },
+        {
+          "w": "or",
+          "s": 916,
+          "e": 923
+        },
+        {
+          "w": "Level",
+          "s": 923,
+          "e": 929
+        },
+        {
+          "w": "Three",
+          "s": 929,
+          "e": 939
+        },
+        {
+          "w": "with",
+          "s": 939,
+          "e": 949
+        },
+        {
+          "w": "thoughtful",
+          "s": 949,
+          "e": 958
+        },
+        {
+          "w": "human",
+          "s": 958,
+          "e": 965
+        },
+        {
+          "w": "review.",
+          "s": 965,
+          "e": 973
+        },
+        {
+          "w": "Smart",
+          "s": 992,
+          "e": 1009
+        },
+        {
+          "w": "engineering",
+          "s": 1009,
+          "e": 1017
+        },
+        {
+          "w": "teams",
+          "s": 1017,
+          "e": 1030
+        },
+        {
+          "w": "do",
+          "s": 1030,
+          "e": 1037
+        },
+        {
+          "w": "not",
+          "s": 1037,
+          "e": 1042
+        },
+        {
+          "w": "chase",
+          "s": 1042,
+          "e": 1049
+        },
+        {
+          "w": "Level",
+          "s": 1049,
+          "e": 1057
+        },
+        {
+          "w": "Four",
+          "s": 1057,
+          "e": 1063
+        },
+        {
+          "w": "everywhere.",
+          "s": 1063,
+          "e": 1073
+        },
+        {
+          "w": "They",
+          "s": 1081,
+          "e": 1093
+        },
+        {
+          "w": "match",
+          "s": 1093,
+          "e": 1099
+        },
+        {
+          "w": "autonomy",
+          "s": 1099,
+          "e": 1108
+        },
+        {
+          "w": "level",
+          "s": 1108,
+          "e": 1118
+        },
+        {
+          "w": "to",
+          "s": 1118,
+          "e": 1125
+        },
+        {
+          "w": "verification",
+          "s": 1125,
+          "e": 1135
+        },
+        {
+          "w": "certainty.",
+          "s": 1135,
+          "e": 1150
+        }
+      ]
+    },
+    {
+      "paragraph": 18,
+      "chapterId": "08-recap-and-outro",
+      "startFrame": 18919,
+      "durationInFrames": 1210,
+      "leadFrames": 15,
+      "voiceFrames": 1186,
+      "audioFile": "voiceover/018.so-here-is.mp3",
+      "timingSource": "whisper",
+      "text": "So here is a quick diagnostic to locate your own engineering team. At Level One, individual typing accelerates while human reviewers get buried under larger pull requests. Moving to Level Two pairs parallel agents with sandboxed verification loops, cutting review noise dramatically. Reaching Level Three connects agents to operational signals and deterministic blueprints, scaling output across the organization. Finally, Level Four hands implementation and validation to dark factories guarded by holdout evaluations and digital twins. If your team feels trapped there, skip the hype about removing humans from reviews. Start by building one reproducible sandbox and turning recurring review comments into automated checks. That single platform upgrade unlocks Level Two faster than swapping models.",
+      "words": [
+        {
+          "w": "So",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "here",
+          "s": 25,
+          "e": 30
+        },
+        {
+          "w": "is",
+          "s": 30,
+          "e": 37
+        },
+        {
+          "w": "a",
+          "s": 37,
+          "e": 40
+        },
+        {
+          "w": "quick",
+          "s": 40,
+          "e": 46
+        },
+        {
+          "w": "diagnostic",
+          "s": 46,
+          "e": 61
+        },
+        {
+          "w": "to",
+          "s": 61,
+          "e": 70
+        },
+        {
+          "w": "locate",
+          "s": 70,
+          "e": 76
+        },
+        {
+          "w": "your",
+          "s": 76,
+          "e": 82
+        },
+        {
+          "w": "own",
+          "s": 82,
+          "e": 89
+        },
+        {
+          "w": "engineering",
+          "s": 89,
+          "e": 98
+        },
+        {
+          "w": "team.",
+          "s": 98,
+          "e": 111
+        },
+        {
+          "w": "At",
+          "s": 119,
+          "e": 131
+        },
+        {
+          "w": "Level",
+          "s": 131,
+          "e": 137
+        },
+        {
+          "w": "One,",
+          "s": 137,
+          "e": 144
+        },
+        {
+          "w": "individual",
+          "s": 149,
+          "e": 157
+        },
+        {
+          "w": "typing",
+          "s": 157,
+          "e": 169
+        },
+        {
+          "w": "accelerates",
+          "s": 169,
+          "e": 190
+        },
+        {
+          "w": "while",
+          "s": 190,
+          "e": 194
+        },
+        {
+          "w": "human",
+          "s": 194,
+          "e": 202
+        },
+        {
+          "w": "reviewers",
+          "s": 202,
+          "e": 212
+        },
+        {
+          "w": "get",
+          "s": 212,
+          "e": 220
+        },
+        {
+          "w": "buried",
+          "s": 220,
+          "e": 230
+        },
+        {
+          "w": "under",
+          "s": 230,
+          "e": 239
+        },
+        {
+          "w": "larger",
+          "s": 239,
+          "e": 248
+        },
+        {
+          "w": "pull",
+          "s": 248,
+          "e": 254
+        },
+        {
+          "w": "requests.",
+          "s": 254,
+          "e": 264
+        },
+        {
+          "w": "Moving",
+          "s": 281,
+          "e": 290
+        },
+        {
+          "w": "to",
+          "s": 290,
+          "e": 296
+        },
+        {
+          "w": "Level",
+          "s": 296,
+          "e": 302
+        },
+        {
+          "w": "Two",
+          "s": 302,
+          "e": 308
+        },
+        {
+          "w": "pairs",
+          "s": 308,
+          "e": 316
+        },
+        {
+          "w": "parallel",
+          "s": 316,
+          "e": 327
+        },
+        {
+          "w": "agents",
+          "s": 327,
+          "e": 338
+        },
+        {
+          "w": "with",
+          "s": 338,
+          "e": 345
+        },
+        {
+          "w": "sandboxed",
+          "s": 345,
+          "e": 365
+        },
+        {
+          "w": "verification",
+          "s": 365,
+          "e": 370
+        },
+        {
+          "w": "loops,",
+          "s": 370,
+          "e": 386
+        },
+        {
+          "w": "cutting",
+          "s": 392,
+          "e": 402
+        },
+        {
+          "w": "review",
+          "s": 402,
+          "e": 409
+        },
+        {
+          "w": "noise",
+          "s": 409,
+          "e": 418
+        },
+        {
+          "w": "dramatically.",
+          "s": 418,
+          "e": 428
+        },
+        {
+          "w": "Reaching",
+          "s": 445,
+          "e": 454
+        },
+        {
+          "w": "Level",
+          "s": 454,
+          "e": 459
+        },
+        {
+          "w": "Three",
+          "s": 459,
+          "e": 467
+        },
+        {
+          "w": "connects",
+          "s": 467,
+          "e": 478
+        },
+        {
+          "w": "agents",
+          "s": 478,
+          "e": 491
+        },
+        {
+          "w": "to",
+          "s": 491,
+          "e": 496
+        },
+        {
+          "w": "operational",
+          "s": 496,
+          "e": 506
+        },
+        {
+          "w": "signals",
+          "s": 506,
+          "e": 523
+        },
+        {
+          "w": "and",
+          "s": 523,
+          "e": 530
+        },
+        {
+          "w": "deterministic",
+          "s": 530,
+          "e": 547
+        },
+        {
+          "w": "blueprints,",
+          "s": 547,
+          "e": 561
+        },
+        {
+          "w": "scaling",
+          "s": 565,
+          "e": 576
+        },
+        {
+          "w": "output",
+          "s": 576,
+          "e": 584
+        },
+        {
+          "w": "across",
+          "s": 584,
+          "e": 593
+        },
+        {
+          "w": "the",
+          "s": 593,
+          "e": 601
+        },
+        {
+          "w": "organization.",
+          "s": 601,
+          "e": 610
+        },
+        {
+          "w": "Finally,",
+          "s": 632,
+          "e": 644
+        },
+        {
+          "w": "Level",
+          "s": 650,
+          "e": 662
+        },
+        {
+          "w": "Four",
+          "s": 662,
+          "e": 670
+        },
+        {
+          "w": "hands",
+          "s": 670,
+          "e": 678
+        },
+        {
+          "w": "implementation",
+          "s": 678,
+          "e": 688
+        },
+        {
+          "w": "and",
+          "s": 688,
+          "e": 705
+        },
+        {
+          "w": "validation",
+          "s": 705,
+          "e": 715
+        },
+        {
+          "w": "to",
+          "s": 715,
+          "e": 727
+        },
+        {
+          "w": "dark",
+          "s": 727,
+          "e": 733
+        },
+        {
+          "w": "factories",
+          "s": 733,
+          "e": 745
+        },
+        {
+          "w": "guarded",
+          "s": 745,
+          "e": 757
+        },
+        {
+          "w": "by",
+          "s": 757,
+          "e": 764
+        },
+        {
+          "w": "holdout",
+          "s": 764,
+          "e": 776
+        },
+        {
+          "w": "evaluations",
+          "s": 776,
+          "e": 788
+        },
+        {
+          "w": "and",
+          "s": 788,
+          "e": 802
+        },
+        {
+          "w": "digital",
+          "s": 802,
+          "e": 809
+        },
+        {
+          "w": "twins.",
+          "s": 809,
+          "e": 819
+        },
+        {
+          "w": "If",
+          "s": 819,
+          "e": 841
+        },
+        {
+          "w": "your",
+          "s": 841,
+          "e": 848
+        },
+        {
+          "w": "team",
+          "s": 848,
+          "e": 854
+        },
+        {
+          "w": "feels",
+          "s": 854,
+          "e": 860
+        },
+        {
+          "w": "trapped",
+          "s": 860,
+          "e": 868
+        },
+        {
+          "w": "there,",
+          "s": 868,
+          "e": 875
+        },
+        {
+          "w": "skip",
+          "s": 878,
+          "e": 886
+        },
+        {
+          "w": "the",
+          "s": 886,
+          "e": 890
+        },
+        {
+          "w": "hype",
+          "s": 890,
+          "e": 896
+        },
+        {
+          "w": "about",
+          "s": 896,
+          "e": 901
+        },
+        {
+          "w": "removing",
+          "s": 901,
+          "e": 907
+        },
+        {
+          "w": "humans",
+          "s": 907,
+          "e": 919
+        },
+        {
+          "w": "from",
+          "s": 919,
+          "e": 925
+        },
+        {
+          "w": "reviews.",
+          "s": 925,
+          "e": 931
+        },
+        {
+          "w": "Start",
+          "s": 940,
+          "e": 950
+        },
+        {
+          "w": "by",
+          "s": 950,
+          "e": 956
+        },
+        {
+          "w": "building",
+          "s": 956,
+          "e": 964
+        },
+        {
+          "w": "one",
+          "s": 964,
+          "e": 971
+        },
+        {
+          "w": "reproducible",
+          "s": 971,
+          "e": 987
+        },
+        {
+          "w": "sandbox",
+          "s": 987,
+          "e": 998
+        },
+        {
+          "w": "and",
+          "s": 998,
+          "e": 1009
+        },
+        {
+          "w": "turning",
+          "s": 1009,
+          "e": 1016
+        },
+        {
+          "w": "recurring",
+          "s": 1016,
+          "e": 1026
+        },
+        {
+          "w": "review",
+          "s": 1026,
+          "e": 1035
+        },
+        {
+          "w": "comments",
+          "s": 1035,
+          "e": 1046
+        },
+        {
+          "w": "into",
+          "s": 1046,
+          "e": 1055
+        },
+        {
+          "w": "automated",
+          "s": 1055,
+          "e": 1064
+        },
+        {
+          "w": "checks.",
+          "s": 1064,
+          "e": 1076
+        },
+        {
+          "w": "That",
+          "s": 1082,
+          "e": 1092
+        },
+        {
+          "w": "single",
+          "s": 1092,
+          "e": 1100
+        },
+        {
+          "w": "platform",
+          "s": 1100,
+          "e": 1108
+        },
+        {
+          "w": "upgrade",
+          "s": 1108,
+          "e": 1121
+        },
+        {
+          "w": "unlocks",
+          "s": 1121,
+          "e": 1141
+        },
+        {
+          "w": "Level",
+          "s": 1141,
+          "e": 1146
+        },
+        {
+          "w": "Two",
+          "s": 1146,
+          "e": 1154
+        },
+        {
+          "w": "faster",
+          "s": 1154,
+          "e": 1164
+        },
+        {
+          "w": "than",
+          "s": 1164,
+          "e": 1172
+        },
+        {
+          "w": "swapping",
+          "s": 1172,
+          "e": 1181
+        },
+        {
+          "w": "models.",
+          "s": 1181,
+          "e": 1189
+        }
+      ]
+    },
+    {
+      "paragraph": 19,
+      "chapterId": "08-recap-and-outro",
+      "startFrame": 20129,
+      "durationInFrames": 359,
+      "leadFrames": 15,
+      "voiceFrames": 335,
+      "audioFile": "voiceover/019.if-this-breakdown.mp3",
+      "timingSource": "whisper",
+      "text": "If this breakdown helped clarify where your team sits today, hit like, subscribe to the channel, and drop a comment sharing which level your workflow is currently running at. Thanks so much for watching, and I will see you in the next one.",
       "words": [
         {
           "w": "If",
@@ -291,128 +9620,223 @@
         {
           "w": "this",
           "s": 23,
-          "e": 28
+          "e": 27
         },
         {
-          "w": "helped,",
-          "s": 28,
+          "w": "breakdown",
+          "s": 27,
           "e": 37
         },
         {
-          "w": "hit",
-          "s": 41,
-          "e": 55
+          "w": "helped",
+          "s": 37,
+          "e": 45
         },
         {
-          "w": "like,",
-          "s": 55,
-          "e": 62
+          "w": "clarify",
+          "s": 45,
+          "e": 56
         },
         {
-          "w": "subscribe",
-          "s": 67,
+          "w": "where",
+          "s": 56,
+          "e": 68
+        },
+        {
+          "w": "your",
+          "s": 68,
+          "e": 72
+        },
+        {
+          "w": "team",
+          "s": 72,
           "e": 78
         },
         {
-          "w": "to",
+          "w": "sits",
           "s": 78,
-          "e": 85
+          "e": 83
         },
         {
-          "w": "Spokio",
-          "s": 85,
-          "e": 95
+          "w": "today,",
+          "s": 83,
+          "e": 93
         },
         {
-          "w": "Studio,",
-          "s": 95,
-          "e": 100
+          "w": "hit",
+          "s": 99,
+          "e": 108
         },
         {
-          "w": "and",
-          "s": 109,
-          "e": 118
+          "w": "like,",
+          "s": 108,
+          "e": 115
         },
         {
-          "w": "drop",
-          "s": 118,
-          "e": 123
-        },
-        {
-          "w": "a",
-          "s": 123,
-          "e": 126
-        },
-        {
-          "w": "comment",
-          "s": 126,
+          "w": "subscribe",
+          "s": 121,
           "e": 132
         },
         {
-          "w": "below.",
+          "w": "to",
           "s": 132,
-          "e": 139
-        },
-        {
-          "w": "Thanks",
-          "s": 151,
-          "e": 161
-        },
-        {
-          "w": "for",
-          "s": 161,
-          "e": 164
-        },
-        {
-          "w": "watching,",
-          "s": 164,
-          "e": 173
-        },
-        {
-          "w": "and",
-          "s": 177,
-          "e": 186
-        },
-        {
-          "w": "see",
-          "s": 186,
-          "e": 189
-        },
-        {
-          "w": "you",
-          "s": 189,
-          "e": 193
-        },
-        {
-          "w": "in",
-          "s": 193,
-          "e": 196
+          "e": 140
         },
         {
           "w": "the",
-          "s": 196,
-          "e": 198
+          "s": 140,
+          "e": 142
+        },
+        {
+          "w": "channel,",
+          "s": 141,
+          "e": 149
+        },
+        {
+          "w": "and",
+          "s": 153,
+          "e": 160
+        },
+        {
+          "w": "drop",
+          "s": 160,
+          "e": 166
+        },
+        {
+          "w": "a",
+          "s": 166,
+          "e": 169
+        },
+        {
+          "w": "comment",
+          "s": 169,
+          "e": 176
+        },
+        {
+          "w": "sharing",
+          "s": 176,
+          "e": 184
+        },
+        {
+          "w": "which",
+          "s": 184,
+          "e": 192
+        },
+        {
+          "w": "level",
+          "s": 192,
+          "e": 200
+        },
+        {
+          "w": "your",
+          "s": 200,
+          "e": 206
+        },
+        {
+          "w": "workflow",
+          "s": 206,
+          "e": 215
+        },
+        {
+          "w": "is",
+          "s": 215,
+          "e": 220
+        },
+        {
+          "w": "currently",
+          "s": 220,
+          "e": 226
+        },
+        {
+          "w": "running",
+          "s": 226,
+          "e": 233
+        },
+        {
+          "w": "at.",
+          "s": 233,
+          "e": 241
+        },
+        {
+          "w": "Thanks",
+          "s": 255,
+          "e": 267
+        },
+        {
+          "w": "so",
+          "s": 267,
+          "e": 270
+        },
+        {
+          "w": "much",
+          "s": 270,
+          "e": 274
+        },
+        {
+          "w": "for",
+          "s": 274,
+          "e": 277
+        },
+        {
+          "w": "watching,",
+          "s": 277,
+          "e": 286
+        },
+        {
+          "w": "and",
+          "s": 290,
+          "e": 301
+        },
+        {
+          "w": "I",
+          "s": 301,
+          "e": 303
+        },
+        {
+          "w": "will",
+          "s": 303,
+          "e": 306
+        },
+        {
+          "w": "see",
+          "s": 306,
+          "e": 310
+        },
+        {
+          "w": "you",
+          "s": 310,
+          "e": 314
+        },
+        {
+          "w": "in",
+          "s": 314,
+          "e": 316
+        },
+        {
+          "w": "the",
+          "s": 316,
+          "e": 319
         },
         {
           "w": "next",
-          "s": 197,
-          "e": 201
+          "s": 319,
+          "e": 324
         },
         {
           "w": "one.",
-          "s": 201,
-          "e": 206
+          "s": 324,
+          "e": 331
         }
       ]
     }
   ],
   "brandSting": {
     "afterChapterId": "01-hook",
-    "beforeChapterId": "02-main-point",
-    "startFrame": 162,
+    "beforeChapterId": "02-org-vs-dev",
+    "startFrame": 981,
     "durationInFrames": 60,
     "exitOverlapFrames": 12,
-    "startSeconds": 5.4,
+    "startSeconds": 32.7,
     "durationSeconds": 2.0,
     "sound": "bass",
     "volume": 0.32

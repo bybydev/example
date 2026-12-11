@@ -1,0 +1,1099 @@
+{
+  "audio": "004.most-engineering-organizations.mp3",
+  "paragraph": 4,
+  "text": "Most engineering organizations sit firmly at Level One today, even if they already pay for enterprise AI seats across every team. That happens because Level One requires almost zero infrastructure change. Leadership signs a license agreement, developers install an editor plugin or terminal agent, and everyone starts prompting locally on their own machine. The work still begins when a human opens a ticket, gathers tribal context by hand, nudges the model through edits, and opens a pull request. Because the surrounding delivery process stays untouched, individual coding feels dramatically faster while the organization remains built around manual handoffs.",
+  "transcript": "Most engineering organizations sit firmly at level one today, even if they already pay for enterprise AI seats across every team. That happens because level one requires almost zero infrastructure change. Leadership signs a license agreement, developers install an editor plugin or terminal agent, and everyone starts prompting locally on their own machine. The work still begins when a human opens a ticket, gathers tribal context by hand, nudges the model through edits, and opens a pull request. Because the surrounding delivery process stays untouched, individual coding feels dramatically faster while the organization remains built around manual handoffs.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 35.36,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Most",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 0.34,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "organizations",
+      "start": 0.74,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "sit",
+      "start": 1.2,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "firmly",
+      "start": 1.82,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 2.18,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 2.4,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 2.54,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "today,",
+      "start": 2.7,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 3.12,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 3.64,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 3.76,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 3.86,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "pay",
+      "start": 4.12,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 4.42,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "enterprise",
+      "start": 4.66,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 5.0,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "seats",
+      "start": 5.34,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 5.64,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 5.94,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "team.",
+      "start": 6.26,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 6.86,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "happens",
+      "start": 7.4,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 7.72,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 8.02,
+      "end": 8.3,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 8.3,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "requires",
+      "start": 8.56,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 8.82,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 9.3,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "infrastructure",
+      "start": 9.64,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "change.",
+      "start": 10.1,
+      "end": 10.56,
+      "match": "exact"
+    },
+    {
+      "word": "Leadership",
+      "start": 11.0,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "signs",
+      "start": 11.6,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.94,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "license",
+      "start": 12.26,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "agreement,",
+      "start": 12.48,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "developers",
+      "start": 13.06,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "install",
+      "start": 13.62,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 14.0,
+      "end": 14.22,
+      "match": "exact"
+    },
+    {
+      "word": "editor",
+      "start": 14.22,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "plugin",
+      "start": 14.44,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 14.74,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "terminal",
+      "start": 15.02,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "agent,",
+      "start": 15.34,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.9,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "everyone",
+      "start": 16.26,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "starts",
+      "start": 16.52,
+      "end": 16.78,
+      "match": "exact"
+    },
+    {
+      "word": "prompting",
+      "start": 16.78,
+      "end": 17.3,
+      "match": "exact"
+    },
+    {
+      "word": "locally",
+      "start": 17.3,
+      "end": 17.54,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 17.54,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 17.76,
+      "end": 17.88,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 17.88,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "machine.",
+      "start": 18.04,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 18.9,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 19.5,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 19.7,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "begins",
+      "start": 19.88,
+      "end": 20.2,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 20.2,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.5,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 20.6,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "opens",
+      "start": 20.8,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.1,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "ticket,",
+      "start": 21.26,
+      "end": 21.46,
+      "match": "exact"
+    },
+    {
+      "word": "gathers",
+      "start": 21.66,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "tribal",
+      "start": 22.14,
+      "end": 22.48,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 22.48,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 22.9,
+      "end": 23.14,
+      "match": "exact"
+    },
+    {
+      "word": "hand,",
+      "start": 23.14,
+      "end": 23.46,
+      "match": "exact"
+    },
+    {
+      "word": "nudges",
+      "start": 23.72,
+      "end": 24.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.26,
+      "end": 24.38,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 24.38,
+      "end": 24.6,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 24.6,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "edits,",
+      "start": 24.8,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.24,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "opens",
+      "start": 25.6,
+      "end": 25.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 25.88,
+      "end": 26.02,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 26.02,
+      "end": 26.16,
+      "match": "exact"
+    },
+    {
+      "word": "request.",
+      "start": 26.16,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "Because",
+      "start": 26.46,
+      "end": 27.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 27.46,
+      "end": 27.76,
+      "match": "exact"
+    },
+    {
+      "word": "surrounding",
+      "start": 27.76,
+      "end": 28.02,
+      "match": "exact"
+    },
+    {
+      "word": "delivery",
+      "start": 28.02,
+      "end": 28.38,
+      "match": "exact"
+    },
+    {
+      "word": "process",
+      "start": 28.38,
+      "end": 28.8,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 28.8,
+      "end": 29.24,
+      "match": "exact"
+    },
+    {
+      "word": "untouched,",
+      "start": 29.24,
+      "end": 29.82,
+      "match": "exact"
+    },
+    {
+      "word": "individual",
+      "start": 29.96,
+      "end": 30.52,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 30.52,
+      "end": 30.96,
+      "match": "exact"
+    },
+    {
+      "word": "feels",
+      "start": 30.96,
+      "end": 31.26,
+      "match": "exact"
+    },
+    {
+      "word": "dramatically",
+      "start": 31.26,
+      "end": 31.64,
+      "match": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 31.64,
+      "end": 32.16,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 32.16,
+      "end": 32.6,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 32.6,
+      "end": 32.72,
+      "match": "exact"
+    },
+    {
+      "word": "organization",
+      "start": 32.72,
+      "end": 33.08,
+      "match": "exact"
+    },
+    {
+      "word": "remains",
+      "start": 33.08,
+      "end": 33.52,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 33.52,
+      "end": 33.88,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 33.88,
+      "end": 34.14,
+      "match": "exact"
+    },
+    {
+      "word": "manual",
+      "start": 34.14,
+      "end": 34.52,
+      "match": "exact"
+    },
+    {
+      "word": "handoffs.",
+      "start": 34.52,
+      "end": 35.02,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Most",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "engineering",
+      "start": 0.34,
+      "end": 0.74
+    },
+    {
+      "word": "organizations",
+      "start": 0.74,
+      "end": 1.2
+    },
+    {
+      "word": "sit",
+      "start": 1.2,
+      "end": 1.82
+    },
+    {
+      "word": "firmly",
+      "start": 1.82,
+      "end": 2.18
+    },
+    {
+      "word": "at",
+      "start": 2.18,
+      "end": 2.4
+    },
+    {
+      "word": "level",
+      "start": 2.4,
+      "end": 2.54
+    },
+    {
+      "word": "one",
+      "start": 2.54,
+      "end": 2.7
+    },
+    {
+      "word": "today,",
+      "start": 2.7,
+      "end": 2.94
+    },
+    {
+      "word": "even",
+      "start": 3.12,
+      "end": 3.64
+    },
+    {
+      "word": "if",
+      "start": 3.64,
+      "end": 3.76
+    },
+    {
+      "word": "they",
+      "start": 3.76,
+      "end": 3.86
+    },
+    {
+      "word": "already",
+      "start": 3.86,
+      "end": 4.12
+    },
+    {
+      "word": "pay",
+      "start": 4.12,
+      "end": 4.42
+    },
+    {
+      "word": "for",
+      "start": 4.42,
+      "end": 4.66
+    },
+    {
+      "word": "enterprise",
+      "start": 4.66,
+      "end": 5.0
+    },
+    {
+      "word": "AI",
+      "start": 5.0,
+      "end": 5.34
+    },
+    {
+      "word": "seats",
+      "start": 5.34,
+      "end": 5.64
+    },
+    {
+      "word": "across",
+      "start": 5.64,
+      "end": 5.94
+    },
+    {
+      "word": "every",
+      "start": 5.94,
+      "end": 6.26
+    },
+    {
+      "word": "team.",
+      "start": 6.26,
+      "end": 6.6
+    },
+    {
+      "word": "That",
+      "start": 6.86,
+      "end": 7.4
+    },
+    {
+      "word": "happens",
+      "start": 7.4,
+      "end": 7.72
+    },
+    {
+      "word": "because",
+      "start": 7.72,
+      "end": 8.02
+    },
+    {
+      "word": "level",
+      "start": 8.02,
+      "end": 8.3
+    },
+    {
+      "word": "one",
+      "start": 8.3,
+      "end": 8.56
+    },
+    {
+      "word": "requires",
+      "start": 8.56,
+      "end": 8.82
+    },
+    {
+      "word": "almost",
+      "start": 8.82,
+      "end": 9.3
+    },
+    {
+      "word": "zero",
+      "start": 9.3,
+      "end": 9.64
+    },
+    {
+      "word": "infrastructure",
+      "start": 9.64,
+      "end": 10.1
+    },
+    {
+      "word": "change.",
+      "start": 10.1,
+      "end": 10.56
+    },
+    {
+      "word": "Leadership",
+      "start": 11.0,
+      "end": 11.6
+    },
+    {
+      "word": "signs",
+      "start": 11.6,
+      "end": 11.94
+    },
+    {
+      "word": "a",
+      "start": 11.94,
+      "end": 12.26
+    },
+    {
+      "word": "license",
+      "start": 12.26,
+      "end": 12.48
+    },
+    {
+      "word": "agreement,",
+      "start": 12.48,
+      "end": 12.84
+    },
+    {
+      "word": "developers",
+      "start": 13.06,
+      "end": 13.62
+    },
+    {
+      "word": "install",
+      "start": 13.62,
+      "end": 14.0
+    },
+    {
+      "word": "an",
+      "start": 14.0,
+      "end": 14.22
+    },
+    {
+      "word": "editor",
+      "start": 14.22,
+      "end": 14.44
+    },
+    {
+      "word": "plugin",
+      "start": 14.44,
+      "end": 14.74
+    },
+    {
+      "word": "or",
+      "start": 14.74,
+      "end": 15.02
+    },
+    {
+      "word": "terminal",
+      "start": 15.02,
+      "end": 15.34
+    },
+    {
+      "word": "agent,",
+      "start": 15.34,
+      "end": 15.7
+    },
+    {
+      "word": "and",
+      "start": 15.9,
+      "end": 16.26
+    },
+    {
+      "word": "everyone",
+      "start": 16.26,
+      "end": 16.52
+    },
+    {
+      "word": "starts",
+      "start": 16.52,
+      "end": 16.78
+    },
+    {
+      "word": "prompting",
+      "start": 16.78,
+      "end": 17.3
+    },
+    {
+      "word": "locally",
+      "start": 17.3,
+      "end": 17.54
+    },
+    {
+      "word": "on",
+      "start": 17.54,
+      "end": 17.76
+    },
+    {
+      "word": "their",
+      "start": 17.76,
+      "end": 17.88
+    },
+    {
+      "word": "own",
+      "start": 17.88,
+      "end": 18.04
+    },
+    {
+      "word": "machine.",
+      "start": 18.04,
+      "end": 18.3
+    },
+    {
+      "word": "The",
+      "start": 18.9,
+      "end": 19.5
+    },
+    {
+      "word": "work",
+      "start": 19.5,
+      "end": 19.7
+    },
+    {
+      "word": "still",
+      "start": 19.7,
+      "end": 19.88
+    },
+    {
+      "word": "begins",
+      "start": 19.88,
+      "end": 20.2
+    },
+    {
+      "word": "when",
+      "start": 20.2,
+      "end": 20.5
+    },
+    {
+      "word": "a",
+      "start": 20.5,
+      "end": 20.6
+    },
+    {
+      "word": "human",
+      "start": 20.6,
+      "end": 20.8
+    },
+    {
+      "word": "opens",
+      "start": 20.8,
+      "end": 21.1
+    },
+    {
+      "word": "a",
+      "start": 21.1,
+      "end": 21.26
+    },
+    {
+      "word": "ticket,",
+      "start": 21.26,
+      "end": 21.46
+    },
+    {
+      "word": "gathers",
+      "start": 21.66,
+      "end": 22.14
+    },
+    {
+      "word": "tribal",
+      "start": 22.14,
+      "end": 22.48
+    },
+    {
+      "word": "context",
+      "start": 22.48,
+      "end": 22.9
+    },
+    {
+      "word": "by",
+      "start": 22.9,
+      "end": 23.14
+    },
+    {
+      "word": "hand,",
+      "start": 23.14,
+      "end": 23.46
+    },
+    {
+      "word": "nudges",
+      "start": 23.72,
+      "end": 24.26
+    },
+    {
+      "word": "the",
+      "start": 24.26,
+      "end": 24.38
+    },
+    {
+      "word": "model",
+      "start": 24.38,
+      "end": 24.6
+    },
+    {
+      "word": "through",
+      "start": 24.6,
+      "end": 24.8
+    },
+    {
+      "word": "edits,",
+      "start": 24.8,
+      "end": 25.06
+    },
+    {
+      "word": "and",
+      "start": 25.24,
+      "end": 25.6
+    },
+    {
+      "word": "opens",
+      "start": 25.6,
+      "end": 25.88
+    },
+    {
+      "word": "a",
+      "start": 25.88,
+      "end": 26.02
+    },
+    {
+      "word": "pull",
+      "start": 26.02,
+      "end": 26.16
+    },
+    {
+      "word": "request.",
+      "start": 26.16,
+      "end": 26.46
+    },
+    {
+      "word": "Because",
+      "start": 26.46,
+      "end": 27.46
+    },
+    {
+      "word": "the",
+      "start": 27.46,
+      "end": 27.76
+    },
+    {
+      "word": "surrounding",
+      "start": 27.76,
+      "end": 28.02
+    },
+    {
+      "word": "delivery",
+      "start": 28.02,
+      "end": 28.38
+    },
+    {
+      "word": "process",
+      "start": 28.38,
+      "end": 28.8
+    },
+    {
+      "word": "stays",
+      "start": 28.8,
+      "end": 29.24
+    },
+    {
+      "word": "untouched,",
+      "start": 29.24,
+      "end": 29.82
+    },
+    {
+      "word": "individual",
+      "start": 29.96,
+      "end": 30.52
+    },
+    {
+      "word": "coding",
+      "start": 30.52,
+      "end": 30.96
+    },
+    {
+      "word": "feels",
+      "start": 30.96,
+      "end": 31.26
+    },
+    {
+      "word": "dramatically",
+      "start": 31.26,
+      "end": 31.64
+    },
+    {
+      "word": "faster",
+      "start": 31.64,
+      "end": 32.16
+    },
+    {
+      "word": "while",
+      "start": 32.16,
+      "end": 32.6
+    },
+    {
+      "word": "the",
+      "start": 32.6,
+      "end": 32.72
+    },
+    {
+      "word": "organization",
+      "start": 32.72,
+      "end": 33.08
+    },
+    {
+      "word": "remains",
+      "start": 33.08,
+      "end": 33.52
+    },
+    {
+      "word": "built",
+      "start": 33.52,
+      "end": 33.88
+    },
+    {
+      "word": "around",
+      "start": 33.88,
+      "end": 34.14
+    },
+    {
+      "word": "manual",
+      "start": 34.14,
+      "end": 34.52
+    },
+    {
+      "word": "handoffs.",
+      "start": 34.52,
+      "end": 35.02
+    }
+  ]
+}

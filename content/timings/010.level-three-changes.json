@@ -1,0 +1,1132 @@
+{
+  "audio": "010.level-three-changes.mp3",
+  "paragraph": 10,
+  "text": "Level Three changes who starts the work in the first place. Up through Level Two, a human still decides when to open a session and dispatch an agent. At Level Three, the software platform itself listens for operational signals and triggers agents automatically. A fresh security advisory, a flaky test alert, a customer bug ticket, or a Slack thread can kick off an isolated engineering run without anyone touching an editor. Humans step back into the role of orchestrators. Instead of supervising prompts, they write clear specifications, set blast radius policies, and review proposed changes or exceptions that need architectural judgment.",
+  "transcript": "Level 3 changes who starts the work in the first place. Up through level 2, a human still decides when to open a session and dispatch an agent. At level 3, the software platform itself listens for operational signals and triggers agents automatically. A fresh security advisory, a flaky test alert, a customer bug ticket, or a Slack thread can kick off an isolated engineering run without anyone touching an editor. Humans step back into the role of orchestrators. Instead of supervising prompts, they write clear specifications, set blast radius policies, and review proposed changes or exceptions that need architectural judgment.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 35.12,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Level",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "Three",
+      "start": 0.34,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 0.58,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "who",
+      "start": 1.14,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "starts",
+      "start": 1.38,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.64,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 1.82,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.02,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.18,
+      "end": 2.2,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 2.2,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "place.",
+      "start": 2.38,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "Up",
+      "start": 3.16,
+      "end": 3.58,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 3.58,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 3.72,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "Two,",
+      "start": 3.9,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.36,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 4.56,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 4.8,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "decides",
+      "start": 5.02,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 5.52,
+      "end": 5.74,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.74,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 5.9,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.12,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "session",
+      "start": 6.24,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.5,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "dispatch",
+      "start": 6.82,
+      "end": 7.1,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 7.1,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "agent.",
+      "start": 7.34,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "At",
+      "start": 7.98,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 8.5,
+      "end": 8.66,
+      "match": "exact"
+    },
+    {
+      "word": "Three,",
+      "start": 8.66,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.18,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 9.34,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "platform",
+      "start": 9.68,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "itself",
+      "start": 10.02,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "listens",
+      "start": 10.4,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 10.88,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "operational",
+      "start": 11.08,
+      "end": 11.44,
+      "match": "exact"
+    },
+    {
+      "word": "signals",
+      "start": 11.44,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.02,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "triggers",
+      "start": 12.3,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 12.58,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "automatically.",
+      "start": 12.86,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 14.02,
+      "end": 14.46,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 14.46,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 14.7,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "advisory,",
+      "start": 15.0,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.8,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "flaky",
+      "start": 15.96,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 16.26,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "alert,",
+      "start": 16.44,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.98,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "customer",
+      "start": 17.22,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "bug",
+      "start": 17.58,
+      "end": 17.78,
+      "match": "exact"
+    },
+    {
+      "word": "ticket,",
+      "start": 17.78,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 18.24,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.44,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "Slack",
+      "start": 18.54,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "thread",
+      "start": 18.72,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 18.98,
+      "end": 19.32,
+      "match": "exact"
+    },
+    {
+      "word": "kick",
+      "start": 19.32,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "off",
+      "start": 19.52,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 19.7,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 19.86,
+      "end": 20.16,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 20.16,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 20.56,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 20.94,
+      "end": 21.36,
+      "match": "exact"
+    },
+    {
+      "word": "anyone",
+      "start": 21.36,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "touching",
+      "start": 21.66,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 21.98,
+      "end": 22.2,
+      "match": "exact"
+    },
+    {
+      "word": "editor.",
+      "start": 22.2,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "Humans",
+      "start": 23.16,
+      "end": 23.68,
+      "match": "exact"
+    },
+    {
+      "word": "step",
+      "start": 23.68,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 23.92,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 24.18,
+      "end": 24.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.38,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "role",
+      "start": 24.48,
+      "end": 24.66,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 24.66,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "orchestrators.",
+      "start": 24.84,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "Instead",
+      "start": 25.4,
+      "end": 26.32,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 26.32,
+      "end": 26.62,
+      "match": "exact"
+    },
+    {
+      "word": "supervising",
+      "start": 26.62,
+      "end": 27.04,
+      "match": "exact"
+    },
+    {
+      "word": "prompts,",
+      "start": 27.04,
+      "end": 27.28,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 27.6,
+      "end": 27.72,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 27.72,
+      "end": 27.9,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 27.9,
+      "end": 28.12,
+      "match": "exact"
+    },
+    {
+      "word": "specifications,",
+      "start": 28.12,
+      "end": 28.64,
+      "match": "exact"
+    },
+    {
+      "word": "set",
+      "start": 29.08,
+      "end": 29.32,
+      "match": "exact"
+    },
+    {
+      "word": "blast",
+      "start": 29.32,
+      "end": 29.66,
+      "match": "exact"
+    },
+    {
+      "word": "radius",
+      "start": 29.66,
+      "end": 29.94,
+      "match": "exact"
+    },
+    {
+      "word": "policies,",
+      "start": 29.94,
+      "end": 30.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 30.72,
+      "end": 31.04,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 31.04,
+      "end": 31.32,
+      "match": "exact"
+    },
+    {
+      "word": "proposed",
+      "start": 31.32,
+      "end": 31.62,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 31.62,
+      "end": 32.1,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 32.1,
+      "end": 32.46,
+      "match": "exact"
+    },
+    {
+      "word": "exceptions",
+      "start": 32.46,
+      "end": 32.82,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 32.82,
+      "end": 33.26,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 33.26,
+      "end": 33.44,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 33.44,
+      "end": 33.8,
+      "match": "exact"
+    },
+    {
+      "word": "judgment.",
+      "start": 33.8,
+      "end": 34.32,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Level",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "3",
+      "start": 0.34,
+      "end": 0.58
+    },
+    {
+      "word": "changes",
+      "start": 0.58,
+      "end": 1.14
+    },
+    {
+      "word": "who",
+      "start": 1.14,
+      "end": 1.38
+    },
+    {
+      "word": "starts",
+      "start": 1.38,
+      "end": 1.64
+    },
+    {
+      "word": "the",
+      "start": 1.64,
+      "end": 1.82
+    },
+    {
+      "word": "work",
+      "start": 1.82,
+      "end": 2.02
+    },
+    {
+      "word": "in",
+      "start": 2.02,
+      "end": 2.18
+    },
+    {
+      "word": "the",
+      "start": 2.18,
+      "end": 2.2
+    },
+    {
+      "word": "first",
+      "start": 2.2,
+      "end": 2.38
+    },
+    {
+      "word": "place.",
+      "start": 2.38,
+      "end": 2.72
+    },
+    {
+      "word": "Up",
+      "start": 3.16,
+      "end": 3.58
+    },
+    {
+      "word": "through",
+      "start": 3.58,
+      "end": 3.72
+    },
+    {
+      "word": "level",
+      "start": 3.72,
+      "end": 3.9
+    },
+    {
+      "word": "2,",
+      "start": 3.9,
+      "end": 4.18
+    },
+    {
+      "word": "a",
+      "start": 4.36,
+      "end": 4.56
+    },
+    {
+      "word": "human",
+      "start": 4.56,
+      "end": 4.8
+    },
+    {
+      "word": "still",
+      "start": 4.8,
+      "end": 5.02
+    },
+    {
+      "word": "decides",
+      "start": 5.02,
+      "end": 5.52
+    },
+    {
+      "word": "when",
+      "start": 5.52,
+      "end": 5.74
+    },
+    {
+      "word": "to",
+      "start": 5.74,
+      "end": 5.9
+    },
+    {
+      "word": "open",
+      "start": 5.9,
+      "end": 6.12
+    },
+    {
+      "word": "a",
+      "start": 6.12,
+      "end": 6.24
+    },
+    {
+      "word": "session",
+      "start": 6.24,
+      "end": 6.5
+    },
+    {
+      "word": "and",
+      "start": 6.5,
+      "end": 6.82
+    },
+    {
+      "word": "dispatch",
+      "start": 6.82,
+      "end": 7.1
+    },
+    {
+      "word": "an",
+      "start": 7.1,
+      "end": 7.34
+    },
+    {
+      "word": "agent.",
+      "start": 7.34,
+      "end": 7.58
+    },
+    {
+      "word": "At",
+      "start": 7.98,
+      "end": 8.5
+    },
+    {
+      "word": "level",
+      "start": 8.5,
+      "end": 8.66
+    },
+    {
+      "word": "3,",
+      "start": 8.66,
+      "end": 8.94
+    },
+    {
+      "word": "the",
+      "start": 9.18,
+      "end": 9.34
+    },
+    {
+      "word": "software",
+      "start": 9.34,
+      "end": 9.68
+    },
+    {
+      "word": "platform",
+      "start": 9.68,
+      "end": 10.02
+    },
+    {
+      "word": "itself",
+      "start": 10.02,
+      "end": 10.4
+    },
+    {
+      "word": "listens",
+      "start": 10.4,
+      "end": 10.88
+    },
+    {
+      "word": "for",
+      "start": 10.88,
+      "end": 11.08
+    },
+    {
+      "word": "operational",
+      "start": 11.08,
+      "end": 11.44
+    },
+    {
+      "word": "signals",
+      "start": 11.44,
+      "end": 12.02
+    },
+    {
+      "word": "and",
+      "start": 12.02,
+      "end": 12.3
+    },
+    {
+      "word": "triggers",
+      "start": 12.3,
+      "end": 12.58
+    },
+    {
+      "word": "agents",
+      "start": 12.58,
+      "end": 12.86
+    },
+    {
+      "word": "automatically.",
+      "start": 12.86,
+      "end": 13.34
+    },
+    {
+      "word": "A",
+      "start": 14.02,
+      "end": 14.46
+    },
+    {
+      "word": "fresh",
+      "start": 14.46,
+      "end": 14.7
+    },
+    {
+      "word": "security",
+      "start": 14.7,
+      "end": 15.0
+    },
+    {
+      "word": "advisory,",
+      "start": 15.0,
+      "end": 15.38
+    },
+    {
+      "word": "a",
+      "start": 15.8,
+      "end": 15.96
+    },
+    {
+      "word": "flaky",
+      "start": 15.96,
+      "end": 16.26
+    },
+    {
+      "word": "test",
+      "start": 16.26,
+      "end": 16.44
+    },
+    {
+      "word": "alert,",
+      "start": 16.44,
+      "end": 16.74
+    },
+    {
+      "word": "a",
+      "start": 16.98,
+      "end": 17.22
+    },
+    {
+      "word": "customer",
+      "start": 17.22,
+      "end": 17.58
+    },
+    {
+      "word": "bug",
+      "start": 17.58,
+      "end": 17.78
+    },
+    {
+      "word": "ticket,",
+      "start": 17.78,
+      "end": 18.06
+    },
+    {
+      "word": "or",
+      "start": 18.24,
+      "end": 18.44
+    },
+    {
+      "word": "a",
+      "start": 18.44,
+      "end": 18.54
+    },
+    {
+      "word": "Slack",
+      "start": 18.54,
+      "end": 18.72
+    },
+    {
+      "word": "thread",
+      "start": 18.72,
+      "end": 18.98
+    },
+    {
+      "word": "can",
+      "start": 18.98,
+      "end": 19.32
+    },
+    {
+      "word": "kick",
+      "start": 19.32,
+      "end": 19.52
+    },
+    {
+      "word": "off",
+      "start": 19.52,
+      "end": 19.7
+    },
+    {
+      "word": "an",
+      "start": 19.7,
+      "end": 19.86
+    },
+    {
+      "word": "isolated",
+      "start": 19.86,
+      "end": 20.16
+    },
+    {
+      "word": "engineering",
+      "start": 20.16,
+      "end": 20.56
+    },
+    {
+      "word": "run",
+      "start": 20.56,
+      "end": 20.94
+    },
+    {
+      "word": "without",
+      "start": 20.94,
+      "end": 21.36
+    },
+    {
+      "word": "anyone",
+      "start": 21.36,
+      "end": 21.66
+    },
+    {
+      "word": "touching",
+      "start": 21.66,
+      "end": 21.98
+    },
+    {
+      "word": "an",
+      "start": 21.98,
+      "end": 22.2
+    },
+    {
+      "word": "editor.",
+      "start": 22.2,
+      "end": 22.4
+    },
+    {
+      "word": "Humans",
+      "start": 23.16,
+      "end": 23.68
+    },
+    {
+      "word": "step",
+      "start": 23.68,
+      "end": 23.92
+    },
+    {
+      "word": "back",
+      "start": 23.92,
+      "end": 24.18
+    },
+    {
+      "word": "into",
+      "start": 24.18,
+      "end": 24.38
+    },
+    {
+      "word": "the",
+      "start": 24.38,
+      "end": 24.48
+    },
+    {
+      "word": "role",
+      "start": 24.48,
+      "end": 24.66
+    },
+    {
+      "word": "of",
+      "start": 24.66,
+      "end": 24.84
+    },
+    {
+      "word": "orchestrators.",
+      "start": 24.84,
+      "end": 25.4
+    },
+    {
+      "word": "Instead",
+      "start": 25.4,
+      "end": 26.32
+    },
+    {
+      "word": "of",
+      "start": 26.32,
+      "end": 26.62
+    },
+    {
+      "word": "supervising",
+      "start": 26.62,
+      "end": 27.04
+    },
+    {
+      "word": "prompts,",
+      "start": 27.04,
+      "end": 27.28
+    },
+    {
+      "word": "they",
+      "start": 27.6,
+      "end": 27.72
+    },
+    {
+      "word": "write",
+      "start": 27.72,
+      "end": 27.9
+    },
+    {
+      "word": "clear",
+      "start": 27.9,
+      "end": 28.12
+    },
+    {
+      "word": "specifications,",
+      "start": 28.12,
+      "end": 28.64
+    },
+    {
+      "word": "set",
+      "start": 29.08,
+      "end": 29.32
+    },
+    {
+      "word": "blast",
+      "start": 29.32,
+      "end": 29.66
+    },
+    {
+      "word": "radius",
+      "start": 29.66,
+      "end": 29.94
+    },
+    {
+      "word": "policies,",
+      "start": 29.94,
+      "end": 30.4
+    },
+    {
+      "word": "and",
+      "start": 30.72,
+      "end": 31.04
+    },
+    {
+      "word": "review",
+      "start": 31.04,
+      "end": 31.32
+    },
+    {
+      "word": "proposed",
+      "start": 31.32,
+      "end": 31.62
+    },
+    {
+      "word": "changes",
+      "start": 31.62,
+      "end": 32.1
+    },
+    {
+      "word": "or",
+      "start": 32.1,
+      "end": 32.46
+    },
+    {
+      "word": "exceptions",
+      "start": 32.46,
+      "end": 32.82
+    },
+    {
+      "word": "that",
+      "start": 32.82,
+      "end": 33.26
+    },
+    {
+      "word": "need",
+      "start": 33.26,
+      "end": 33.44
+    },
+    {
+      "word": "architectural",
+      "start": 33.44,
+      "end": 33.8
+    },
+    {
+      "word": "judgment.",
+      "start": 33.8,
+      "end": 34.32
+    }
+  ]
+}

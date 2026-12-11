@@ -1,0 +1,1198 @@
+{
+  "audio": "007.the-jump-from.mp3",
+  "paragraph": 7,
+  "text": "The jump from Level One to Level Two is widely considered the hardest leap with the biggest practical payoff. Its core architectural shift replaces a manual validation gate with an automated verification loop. In a Level One workflow, a human sits at the end of a branch, catching lint errors, broken edge cases, and missing coverage by hand. Moving into that tier places coding agents inside a tight feedback cycle. Every generated edit immediately runs through linters, type checks, security scanners, and targeted test suites. Whenever something fails, the exact error trace feeds straight back to the agent so it repairs issues autonomously before notifying a reviewer.",
+  "transcript": "The jump from level 1 to level 2 is widely considered the hardest leap with the biggest practical payoff. Its core architectural shift replaces a manual validation gate with an automated verification loop. In a level 1 workflow, a human sits at the end of a branch, catching lint errors, broken edge cases, and missing coverage by hand. Moving into that tier places coding agents inside a tight feedback cycle. Every generated edit immediately runs through linters, type checks, security scanners, and targeted test suites. Whenever something fails, the exact error trace feeds straight back to the agent so it repairs issues autonomously before notifying a reviewer.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 33.04,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "jump",
+      "start": 0.28,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 0.48,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 0.64,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 0.84,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.02,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 1.2,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 1.36,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 1.66,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "widely",
+      "start": 1.96,
+      "end": 2.2,
+      "match": "exact"
+    },
+    {
+      "word": "considered",
+      "start": 2.2,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.64,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "hardest",
+      "start": 2.88,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "leap",
+      "start": 3.16,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 3.48,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.72,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "biggest",
+      "start": 3.84,
+      "end": 4.1,
+      "match": "exact"
+    },
+    {
+      "word": "practical",
+      "start": 4.1,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "payoff.",
+      "start": 4.44,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "Its",
+      "start": 5.24,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "core",
+      "start": 5.66,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 5.86,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "shift",
+      "start": 6.24,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "replaces",
+      "start": 6.7,
+      "end": 7.1,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.1,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "manual",
+      "start": 7.38,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "validation",
+      "start": 7.64,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "gate",
+      "start": 7.98,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 8.34,
+      "end": 8.58,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 8.58,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 8.7,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 9.02,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "loop.",
+      "start": 9.42,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 10.18,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.64,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 10.7,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 10.84,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "workflow,",
+      "start": 11.02,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.58,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 11.68,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "sits",
+      "start": 11.88,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 12.1,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.32,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "end",
+      "start": 12.36,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 12.52,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.66,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "branch,",
+      "start": 12.68,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "catching",
+      "start": 13.12,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "lint",
+      "start": 13.44,
+      "end": 13.66,
+      "match": "exact"
+    },
+    {
+      "word": "errors,",
+      "start": 13.66,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "broken",
+      "start": 14.14,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "edge",
+      "start": 14.38,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "cases,",
+      "start": 14.62,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.18,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 15.32,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "coverage",
+      "start": 15.5,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 15.74,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "hand.",
+      "start": 16.04,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "Moving",
+      "start": 16.64,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 17.16,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 17.36,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "tier",
+      "start": 17.58,
+      "end": 17.8,
+      "match": "exact"
+    },
+    {
+      "word": "places",
+      "start": 17.8,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 18.1,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 18.46,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 18.84,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.18,
+      "end": 19.36,
+      "match": "exact"
+    },
+    {
+      "word": "tight",
+      "start": 19.36,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "feedback",
+      "start": 19.56,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "cycle.",
+      "start": 19.88,
+      "end": 20.28,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 20.8,
+      "end": 21.12,
+      "match": "exact"
+    },
+    {
+      "word": "generated",
+      "start": 21.12,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "edit",
+      "start": 21.54,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "immediately",
+      "start": 21.86,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 22.14,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 22.6,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "linters,",
+      "start": 22.86,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "type",
+      "start": 23.36,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "checks,",
+      "start": 23.6,
+      "end": 23.86,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 24.08,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "scanners,",
+      "start": 24.4,
+      "end": 24.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.04,
+      "end": 25.2,
+      "match": "exact"
+    },
+    {
+      "word": "targeted",
+      "start": 25.2,
+      "end": 25.5,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 25.5,
+      "end": 25.7,
+      "match": "exact"
+    },
+    {
+      "word": "suites.",
+      "start": 25.7,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "Whenever",
+      "start": 26.04,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "something",
+      "start": 26.64,
+      "end": 26.98,
+      "match": "exact"
+    },
+    {
+      "word": "fails,",
+      "start": 26.98,
+      "end": 27.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 27.54,
+      "end": 27.6,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 27.6,
+      "end": 27.86,
+      "match": "exact"
+    },
+    {
+      "word": "error",
+      "start": 27.86,
+      "end": 28.18,
+      "match": "exact"
+    },
+    {
+      "word": "trace",
+      "start": 28.18,
+      "end": 28.46,
+      "match": "exact"
+    },
+    {
+      "word": "feeds",
+      "start": 28.46,
+      "end": 28.74,
+      "match": "exact"
+    },
+    {
+      "word": "straight",
+      "start": 28.74,
+      "end": 29.0,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 29.0,
+      "end": 29.26,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 29.26,
+      "end": 29.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 29.42,
+      "end": 29.48,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 29.48,
+      "end": 29.76,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 29.76,
+      "end": 29.96,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 29.96,
+      "end": 30.08,
+      "match": "exact"
+    },
+    {
+      "word": "repairs",
+      "start": 30.08,
+      "end": 30.32,
+      "match": "exact"
+    },
+    {
+      "word": "issues",
+      "start": 30.32,
+      "end": 30.62,
+      "match": "exact"
+    },
+    {
+      "word": "autonomously",
+      "start": 30.62,
+      "end": 31.4,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 31.4,
+      "end": 31.72,
+      "match": "exact"
+    },
+    {
+      "word": "notifying",
+      "start": 31.72,
+      "end": 32.32,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 32.32,
+      "end": 32.42,
+      "match": "exact"
+    },
+    {
+      "word": "reviewer.",
+      "start": 32.42,
+      "end": 32.86,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "jump",
+      "start": 0.28,
+      "end": 0.48
+    },
+    {
+      "word": "from",
+      "start": 0.48,
+      "end": 0.64
+    },
+    {
+      "word": "level",
+      "start": 0.64,
+      "end": 0.84
+    },
+    {
+      "word": "1",
+      "start": 0.84,
+      "end": 1.02
+    },
+    {
+      "word": "to",
+      "start": 1.02,
+      "end": 1.2
+    },
+    {
+      "word": "level",
+      "start": 1.2,
+      "end": 1.36
+    },
+    {
+      "word": "2",
+      "start": 1.36,
+      "end": 1.66
+    },
+    {
+      "word": "is",
+      "start": 1.66,
+      "end": 1.96
+    },
+    {
+      "word": "widely",
+      "start": 1.96,
+      "end": 2.2
+    },
+    {
+      "word": "considered",
+      "start": 2.2,
+      "end": 2.64
+    },
+    {
+      "word": "the",
+      "start": 2.64,
+      "end": 2.88
+    },
+    {
+      "word": "hardest",
+      "start": 2.88,
+      "end": 3.16
+    },
+    {
+      "word": "leap",
+      "start": 3.16,
+      "end": 3.48
+    },
+    {
+      "word": "with",
+      "start": 3.48,
+      "end": 3.72
+    },
+    {
+      "word": "the",
+      "start": 3.72,
+      "end": 3.84
+    },
+    {
+      "word": "biggest",
+      "start": 3.84,
+      "end": 4.1
+    },
+    {
+      "word": "practical",
+      "start": 4.1,
+      "end": 4.44
+    },
+    {
+      "word": "payoff.",
+      "start": 4.44,
+      "end": 4.88
+    },
+    {
+      "word": "Its",
+      "start": 5.24,
+      "end": 5.66
+    },
+    {
+      "word": "core",
+      "start": 5.66,
+      "end": 5.86
+    },
+    {
+      "word": "architectural",
+      "start": 5.86,
+      "end": 6.24
+    },
+    {
+      "word": "shift",
+      "start": 6.24,
+      "end": 6.7
+    },
+    {
+      "word": "replaces",
+      "start": 6.7,
+      "end": 7.1
+    },
+    {
+      "word": "a",
+      "start": 7.1,
+      "end": 7.38
+    },
+    {
+      "word": "manual",
+      "start": 7.38,
+      "end": 7.64
+    },
+    {
+      "word": "validation",
+      "start": 7.64,
+      "end": 7.98
+    },
+    {
+      "word": "gate",
+      "start": 7.98,
+      "end": 8.34
+    },
+    {
+      "word": "with",
+      "start": 8.34,
+      "end": 8.58
+    },
+    {
+      "word": "an",
+      "start": 8.58,
+      "end": 8.7
+    },
+    {
+      "word": "automated",
+      "start": 8.7,
+      "end": 9.02
+    },
+    {
+      "word": "verification",
+      "start": 9.02,
+      "end": 9.42
+    },
+    {
+      "word": "loop.",
+      "start": 9.42,
+      "end": 9.92
+    },
+    {
+      "word": "In",
+      "start": 10.18,
+      "end": 10.64
+    },
+    {
+      "word": "a",
+      "start": 10.64,
+      "end": 10.7
+    },
+    {
+      "word": "level",
+      "start": 10.7,
+      "end": 10.84
+    },
+    {
+      "word": "1",
+      "start": 10.84,
+      "end": 11.02
+    },
+    {
+      "word": "workflow,",
+      "start": 11.02,
+      "end": 11.34
+    },
+    {
+      "word": "a",
+      "start": 11.58,
+      "end": 11.68
+    },
+    {
+      "word": "human",
+      "start": 11.68,
+      "end": 11.88
+    },
+    {
+      "word": "sits",
+      "start": 11.88,
+      "end": 12.1
+    },
+    {
+      "word": "at",
+      "start": 12.1,
+      "end": 12.32
+    },
+    {
+      "word": "the",
+      "start": 12.32,
+      "end": 12.36
+    },
+    {
+      "word": "end",
+      "start": 12.36,
+      "end": 12.52
+    },
+    {
+      "word": "of",
+      "start": 12.52,
+      "end": 12.66
+    },
+    {
+      "word": "a",
+      "start": 12.66,
+      "end": 12.68
+    },
+    {
+      "word": "branch,",
+      "start": 12.68,
+      "end": 12.98
+    },
+    {
+      "word": "catching",
+      "start": 13.12,
+      "end": 13.44
+    },
+    {
+      "word": "lint",
+      "start": 13.44,
+      "end": 13.66
+    },
+    {
+      "word": "errors,",
+      "start": 13.66,
+      "end": 13.92
+    },
+    {
+      "word": "broken",
+      "start": 14.14,
+      "end": 14.38
+    },
+    {
+      "word": "edge",
+      "start": 14.38,
+      "end": 14.62
+    },
+    {
+      "word": "cases,",
+      "start": 14.62,
+      "end": 15.0
+    },
+    {
+      "word": "and",
+      "start": 15.18,
+      "end": 15.32
+    },
+    {
+      "word": "missing",
+      "start": 15.32,
+      "end": 15.5
+    },
+    {
+      "word": "coverage",
+      "start": 15.5,
+      "end": 15.74
+    },
+    {
+      "word": "by",
+      "start": 15.74,
+      "end": 16.04
+    },
+    {
+      "word": "hand.",
+      "start": 16.04,
+      "end": 16.3
+    },
+    {
+      "word": "Moving",
+      "start": 16.64,
+      "end": 17.16
+    },
+    {
+      "word": "into",
+      "start": 17.16,
+      "end": 17.36
+    },
+    {
+      "word": "that",
+      "start": 17.36,
+      "end": 17.58
+    },
+    {
+      "word": "tier",
+      "start": 17.58,
+      "end": 17.8
+    },
+    {
+      "word": "places",
+      "start": 17.8,
+      "end": 18.1
+    },
+    {
+      "word": "coding",
+      "start": 18.1,
+      "end": 18.46
+    },
+    {
+      "word": "agents",
+      "start": 18.46,
+      "end": 18.84
+    },
+    {
+      "word": "inside",
+      "start": 18.84,
+      "end": 19.18
+    },
+    {
+      "word": "a",
+      "start": 19.18,
+      "end": 19.36
+    },
+    {
+      "word": "tight",
+      "start": 19.36,
+      "end": 19.56
+    },
+    {
+      "word": "feedback",
+      "start": 19.56,
+      "end": 19.88
+    },
+    {
+      "word": "cycle.",
+      "start": 19.88,
+      "end": 20.28
+    },
+    {
+      "word": "Every",
+      "start": 20.8,
+      "end": 21.12
+    },
+    {
+      "word": "generated",
+      "start": 21.12,
+      "end": 21.54
+    },
+    {
+      "word": "edit",
+      "start": 21.54,
+      "end": 21.86
+    },
+    {
+      "word": "immediately",
+      "start": 21.86,
+      "end": 22.14
+    },
+    {
+      "word": "runs",
+      "start": 22.14,
+      "end": 22.6
+    },
+    {
+      "word": "through",
+      "start": 22.6,
+      "end": 22.86
+    },
+    {
+      "word": "linters,",
+      "start": 22.86,
+      "end": 23.16
+    },
+    {
+      "word": "type",
+      "start": 23.36,
+      "end": 23.6
+    },
+    {
+      "word": "checks,",
+      "start": 23.6,
+      "end": 23.86
+    },
+    {
+      "word": "security",
+      "start": 24.08,
+      "end": 24.4
+    },
+    {
+      "word": "scanners,",
+      "start": 24.4,
+      "end": 24.92
+    },
+    {
+      "word": "and",
+      "start": 25.04,
+      "end": 25.2
+    },
+    {
+      "word": "targeted",
+      "start": 25.2,
+      "end": 25.5
+    },
+    {
+      "word": "test",
+      "start": 25.5,
+      "end": 25.7
+    },
+    {
+      "word": "suites.",
+      "start": 25.7,
+      "end": 26.04
+    },
+    {
+      "word": "Whenever",
+      "start": 26.04,
+      "end": 26.64
+    },
+    {
+      "word": "something",
+      "start": 26.64,
+      "end": 26.98
+    },
+    {
+      "word": "fails,",
+      "start": 26.98,
+      "end": 27.4
+    },
+    {
+      "word": "the",
+      "start": 27.54,
+      "end": 27.6
+    },
+    {
+      "word": "exact",
+      "start": 27.6,
+      "end": 27.86
+    },
+    {
+      "word": "error",
+      "start": 27.86,
+      "end": 28.18
+    },
+    {
+      "word": "trace",
+      "start": 28.18,
+      "end": 28.46
+    },
+    {
+      "word": "feeds",
+      "start": 28.46,
+      "end": 28.74
+    },
+    {
+      "word": "straight",
+      "start": 28.74,
+      "end": 29.0
+    },
+    {
+      "word": "back",
+      "start": 29.0,
+      "end": 29.26
+    },
+    {
+      "word": "to",
+      "start": 29.26,
+      "end": 29.42
+    },
+    {
+      "word": "the",
+      "start": 29.42,
+      "end": 29.48
+    },
+    {
+      "word": "agent",
+      "start": 29.48,
+      "end": 29.76
+    },
+    {
+      "word": "so",
+      "start": 29.76,
+      "end": 29.96
+    },
+    {
+      "word": "it",
+      "start": 29.96,
+      "end": 30.08
+    },
+    {
+      "word": "repairs",
+      "start": 30.08,
+      "end": 30.32
+    },
+    {
+      "word": "issues",
+      "start": 30.32,
+      "end": 30.62
+    },
+    {
+      "word": "autonomously",
+      "start": 30.62,
+      "end": 31.4
+    },
+    {
+      "word": "before",
+      "start": 31.4,
+      "end": 31.72
+    },
+    {
+      "word": "notifying",
+      "start": 31.72,
+      "end": 32.32
+    },
+    {
+      "word": "a",
+      "start": 32.32,
+      "end": 32.42
+    },
+    {
+      "word": "reviewer.",
+      "start": 32.42,
+      "end": 32.86
+    }
+  ]
+}

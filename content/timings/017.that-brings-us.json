@@ -1,0 +1,1220 @@
+{
+  "audio": "017.that-brings-us.mp3",
+  "paragraph": 17,
+  "text": "That brings us to the most practical engineering rule for deciding how far to push autonomy. Ask one blunt question for every category of work. Can an independent automated check truly prove this change is right? Dependency upgrades, schema migrations, flaky test repairs, and well specified internal tools have crisp verification signals, making them prime candidates for Level Three or Level Four workflows. Novel product logic, security sensitive authentication flows, and ambiguous architectural bets cannot be proven by tests alone, so they belong in Level Two or Level Three with thoughtful human review. Smart engineering teams do not chase Level Four everywhere. They match autonomy level to verification certainty.",
+  "transcript": "That brings us to the most practical engineering rule for deciding how far to push autonomy. Ask one blunt question for every category of work. Can an independent automated check truly prove this change is right? Dependency upgrades, schema migrations, flaky test repairs, and well-specified internal tools have crisp verification signals, making them prime candidates for level 3 or level 4 workflows. Novel product logic, security-sensitive authentication flows, and ambiguous architectural bets cannot be proven by tests alone, so they belong in level 2 or level 3 with thoughtful human review. Smart engineering teams do not chase level 4 everywhere. They match autonomy level to verification certainty.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 38.64,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "brings",
+      "start": 0.28,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 0.48,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 0.72,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.82,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 0.9,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "practical",
+      "start": 1.02,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 1.44,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 1.84,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 2.28,
+      "end": 2.5,
+      "match": "exact"
+    },
+    {
+      "word": "deciding",
+      "start": 2.5,
+      "end": 2.8,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 2.8,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "far",
+      "start": 3.04,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.3,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "push",
+      "start": 3.42,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "autonomy.",
+      "start": 3.62,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "Ask",
+      "start": 4.28,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 4.76,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "blunt",
+      "start": 4.98,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 5.26,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 5.58,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 5.88,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "category",
+      "start": 6.14,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 6.58,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "work.",
+      "start": 6.8,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "Can",
+      "start": 7.22,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 7.62,
+      "end": 7.76,
+      "match": "exact"
+    },
+    {
+      "word": "independent",
+      "start": 7.76,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 8.16,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 8.54,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "truly",
+      "start": 8.98,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "prove",
+      "start": 9.36,
+      "end": 9.72,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 9.72,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "change",
+      "start": 10.0,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 10.26,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "right?",
+      "start": 10.42,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "Dependency",
+      "start": 11.06,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "upgrades,",
+      "start": 11.62,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "schema",
+      "start": 12.32,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "migrations,",
+      "start": 12.64,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "flaky",
+      "start": 13.48,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 13.8,
+      "end": 14.02,
+      "match": "exact"
+    },
+    {
+      "word": "repairs,",
+      "start": 14.02,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.54,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 14.7,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "specified",
+      "start": 14.92,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 15.42,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 15.68,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "have",
+      "start": 16.12,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "crisp",
+      "start": 16.64,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 17.0,
+      "end": 17.4,
+      "match": "exact"
+    },
+    {
+      "word": "signals,",
+      "start": 17.4,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "making",
+      "start": 18.28,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 18.78,
+      "end": 19.0,
+      "match": "exact"
+    },
+    {
+      "word": "prime",
+      "start": 19.0,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "candidates",
+      "start": 19.24,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 19.66,
+      "end": 19.94,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 19.94,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "Three",
+      "start": 20.1,
+      "end": 20.4,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 20.4,
+      "end": 20.66,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 20.66,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "Four",
+      "start": 20.86,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "workflows.",
+      "start": 21.1,
+      "end": 21.44,
+      "match": "exact"
+    },
+    {
+      "word": "Novel",
+      "start": 22.08,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "product",
+      "start": 22.64,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "logic,",
+      "start": 22.86,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 23.52,
+      "end": 23.84,
+      "match": "exact"
+    },
+    {
+      "word": "sensitive",
+      "start": 23.84,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "authentication",
+      "start": 24.32,
+      "end": 24.6,
+      "match": "exact"
+    },
+    {
+      "word": "flows,",
+      "start": 24.6,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.56,
+      "end": 25.86,
+      "match": "exact"
+    },
+    {
+      "word": "ambiguous",
+      "start": 25.86,
+      "end": 26.2,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 26.2,
+      "end": 26.68,
+      "match": "exact"
+    },
+    {
+      "word": "bets",
+      "start": 26.68,
+      "end": 27.16,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 27.16,
+      "end": 27.44,
+      "match": "exact"
+    },
+    {
+      "word": "be",
+      "start": 27.44,
+      "end": 27.64,
+      "match": "exact"
+    },
+    {
+      "word": "proven",
+      "start": 27.64,
+      "end": 27.86,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 27.86,
+      "end": 28.06,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 28.06,
+      "end": 28.28,
+      "match": "exact"
+    },
+    {
+      "word": "alone,",
+      "start": 28.28,
+      "end": 28.56,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 28.56,
+      "end": 28.96,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 28.96,
+      "end": 29.22,
+      "match": "exact"
+    },
+    {
+      "word": "belong",
+      "start": 29.22,
+      "end": 29.46,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 29.46,
+      "end": 29.66,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 29.66,
+      "end": 29.76,
+      "match": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 29.76,
+      "end": 30.04,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 30.04,
+      "end": 30.28,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 30.28,
+      "end": 30.48,
+      "match": "exact"
+    },
+    {
+      "word": "Three",
+      "start": 30.48,
+      "end": 30.8,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 30.8,
+      "end": 31.14,
+      "match": "exact"
+    },
+    {
+      "word": "thoughtful",
+      "start": 31.14,
+      "end": 31.42,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 31.42,
+      "end": 31.66,
+      "match": "exact"
+    },
+    {
+      "word": "review.",
+      "start": 31.66,
+      "end": 31.94,
+      "match": "exact"
+    },
+    {
+      "word": "Smart",
+      "start": 32.58,
+      "end": 33.12,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 33.12,
+      "end": 33.4,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 33.4,
+      "end": 33.82,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 33.82,
+      "end": 34.06,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 34.06,
+      "end": 34.24,
+      "match": "exact"
+    },
+    {
+      "word": "chase",
+      "start": 34.24,
+      "end": 34.48,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 34.48,
+      "end": 34.72,
+      "match": "exact"
+    },
+    {
+      "word": "Four",
+      "start": 34.72,
+      "end": 34.92,
+      "match": "exact"
+    },
+    {
+      "word": "everywhere.",
+      "start": 34.92,
+      "end": 35.28,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 35.54,
+      "end": 35.94,
+      "match": "exact"
+    },
+    {
+      "word": "match",
+      "start": 35.94,
+      "end": 36.12,
+      "match": "exact"
+    },
+    {
+      "word": "autonomy",
+      "start": 36.12,
+      "end": 36.42,
+      "match": "exact"
+    },
+    {
+      "word": "level",
+      "start": 36.42,
+      "end": 36.78,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 36.78,
+      "end": 37.0,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 37.0,
+      "end": 37.34,
+      "match": "exact"
+    },
+    {
+      "word": "certainty.",
+      "start": 37.34,
+      "end": 37.82,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "brings",
+      "start": 0.28,
+      "end": 0.48
+    },
+    {
+      "word": "us",
+      "start": 0.48,
+      "end": 0.72
+    },
+    {
+      "word": "to",
+      "start": 0.72,
+      "end": 0.82
+    },
+    {
+      "word": "the",
+      "start": 0.82,
+      "end": 0.9
+    },
+    {
+      "word": "most",
+      "start": 0.9,
+      "end": 1.02
+    },
+    {
+      "word": "practical",
+      "start": 1.02,
+      "end": 1.44
+    },
+    {
+      "word": "engineering",
+      "start": 1.44,
+      "end": 1.84
+    },
+    {
+      "word": "rule",
+      "start": 1.84,
+      "end": 2.28
+    },
+    {
+      "word": "for",
+      "start": 2.28,
+      "end": 2.5
+    },
+    {
+      "word": "deciding",
+      "start": 2.5,
+      "end": 2.8
+    },
+    {
+      "word": "how",
+      "start": 2.8,
+      "end": 3.04
+    },
+    {
+      "word": "far",
+      "start": 3.04,
+      "end": 3.3
+    },
+    {
+      "word": "to",
+      "start": 3.3,
+      "end": 3.42
+    },
+    {
+      "word": "push",
+      "start": 3.42,
+      "end": 3.62
+    },
+    {
+      "word": "autonomy.",
+      "start": 3.62,
+      "end": 3.96
+    },
+    {
+      "word": "Ask",
+      "start": 4.28,
+      "end": 4.76
+    },
+    {
+      "word": "one",
+      "start": 4.76,
+      "end": 4.98
+    },
+    {
+      "word": "blunt",
+      "start": 4.98,
+      "end": 5.26
+    },
+    {
+      "word": "question",
+      "start": 5.26,
+      "end": 5.58
+    },
+    {
+      "word": "for",
+      "start": 5.58,
+      "end": 5.88
+    },
+    {
+      "word": "every",
+      "start": 5.88,
+      "end": 6.14
+    },
+    {
+      "word": "category",
+      "start": 6.14,
+      "end": 6.58
+    },
+    {
+      "word": "of",
+      "start": 6.58,
+      "end": 6.8
+    },
+    {
+      "word": "work.",
+      "start": 6.8,
+      "end": 7.02
+    },
+    {
+      "word": "Can",
+      "start": 7.22,
+      "end": 7.62
+    },
+    {
+      "word": "an",
+      "start": 7.62,
+      "end": 7.76
+    },
+    {
+      "word": "independent",
+      "start": 7.76,
+      "end": 8.16
+    },
+    {
+      "word": "automated",
+      "start": 8.16,
+      "end": 8.54
+    },
+    {
+      "word": "check",
+      "start": 8.54,
+      "end": 8.98
+    },
+    {
+      "word": "truly",
+      "start": 8.98,
+      "end": 9.36
+    },
+    {
+      "word": "prove",
+      "start": 9.36,
+      "end": 9.72
+    },
+    {
+      "word": "this",
+      "start": 9.72,
+      "end": 10.0
+    },
+    {
+      "word": "change",
+      "start": 10.0,
+      "end": 10.26
+    },
+    {
+      "word": "is",
+      "start": 10.26,
+      "end": 10.42
+    },
+    {
+      "word": "right?",
+      "start": 10.42,
+      "end": 10.6
+    },
+    {
+      "word": "Dependency",
+      "start": 11.06,
+      "end": 11.62
+    },
+    {
+      "word": "upgrades,",
+      "start": 11.62,
+      "end": 11.9
+    },
+    {
+      "word": "schema",
+      "start": 12.32,
+      "end": 12.64
+    },
+    {
+      "word": "migrations,",
+      "start": 12.64,
+      "end": 13.16
+    },
+    {
+      "word": "flaky",
+      "start": 13.48,
+      "end": 13.8
+    },
+    {
+      "word": "test",
+      "start": 13.8,
+      "end": 14.02
+    },
+    {
+      "word": "repairs,",
+      "start": 14.02,
+      "end": 14.3
+    },
+    {
+      "word": "and",
+      "start": 14.54,
+      "end": 14.7
+    },
+    {
+      "word": "well",
+      "start": 14.7,
+      "end": 14.92
+    },
+    {
+      "word": "-specified",
+      "start": 14.92,
+      "end": 15.42
+    },
+    {
+      "word": "internal",
+      "start": 15.42,
+      "end": 15.68
+    },
+    {
+      "word": "tools",
+      "start": 15.68,
+      "end": 16.12
+    },
+    {
+      "word": "have",
+      "start": 16.12,
+      "end": 16.64
+    },
+    {
+      "word": "crisp",
+      "start": 16.64,
+      "end": 17.0
+    },
+    {
+      "word": "verification",
+      "start": 17.0,
+      "end": 17.4
+    },
+    {
+      "word": "signals,",
+      "start": 17.4,
+      "end": 17.98
+    },
+    {
+      "word": "making",
+      "start": 18.28,
+      "end": 18.78
+    },
+    {
+      "word": "them",
+      "start": 18.78,
+      "end": 19.0
+    },
+    {
+      "word": "prime",
+      "start": 19.0,
+      "end": 19.24
+    },
+    {
+      "word": "candidates",
+      "start": 19.24,
+      "end": 19.66
+    },
+    {
+      "word": "for",
+      "start": 19.66,
+      "end": 19.94
+    },
+    {
+      "word": "level",
+      "start": 19.94,
+      "end": 20.1
+    },
+    {
+      "word": "3",
+      "start": 20.1,
+      "end": 20.4
+    },
+    {
+      "word": "or",
+      "start": 20.4,
+      "end": 20.66
+    },
+    {
+      "word": "level",
+      "start": 20.66,
+      "end": 20.86
+    },
+    {
+      "word": "4",
+      "start": 20.86,
+      "end": 21.1
+    },
+    {
+      "word": "workflows.",
+      "start": 21.1,
+      "end": 21.44
+    },
+    {
+      "word": "Novel",
+      "start": 22.08,
+      "end": 22.64
+    },
+    {
+      "word": "product",
+      "start": 22.64,
+      "end": 22.86
+    },
+    {
+      "word": "logic,",
+      "start": 22.86,
+      "end": 23.26
+    },
+    {
+      "word": "security",
+      "start": 23.52,
+      "end": 23.84
+    },
+    {
+      "word": "-sensitive",
+      "start": 23.84,
+      "end": 24.32
+    },
+    {
+      "word": "authentication",
+      "start": 24.32,
+      "end": 24.6
+    },
+    {
+      "word": "flows,",
+      "start": 24.6,
+      "end": 25.24
+    },
+    {
+      "word": "and",
+      "start": 25.56,
+      "end": 25.86
+    },
+    {
+      "word": "ambiguous",
+      "start": 25.86,
+      "end": 26.2
+    },
+    {
+      "word": "architectural",
+      "start": 26.2,
+      "end": 26.68
+    },
+    {
+      "word": "bets",
+      "start": 26.68,
+      "end": 27.16
+    },
+    {
+      "word": "cannot",
+      "start": 27.16,
+      "end": 27.44
+    },
+    {
+      "word": "be",
+      "start": 27.44,
+      "end": 27.64
+    },
+    {
+      "word": "proven",
+      "start": 27.64,
+      "end": 27.86
+    },
+    {
+      "word": "by",
+      "start": 27.86,
+      "end": 28.06
+    },
+    {
+      "word": "tests",
+      "start": 28.06,
+      "end": 28.28
+    },
+    {
+      "word": "alone,",
+      "start": 28.28,
+      "end": 28.56
+    },
+    {
+      "word": "so",
+      "start": 28.56,
+      "end": 28.96
+    },
+    {
+      "word": "they",
+      "start": 28.96,
+      "end": 29.22
+    },
+    {
+      "word": "belong",
+      "start": 29.22,
+      "end": 29.46
+    },
+    {
+      "word": "in",
+      "start": 29.46,
+      "end": 29.66
+    },
+    {
+      "word": "level",
+      "start": 29.66,
+      "end": 29.76
+    },
+    {
+      "word": "2",
+      "start": 29.76,
+      "end": 30.04
+    },
+    {
+      "word": "or",
+      "start": 30.04,
+      "end": 30.28
+    },
+    {
+      "word": "level",
+      "start": 30.28,
+      "end": 30.48
+    },
+    {
+      "word": "3",
+      "start": 30.48,
+      "end": 30.8
+    },
+    {
+      "word": "with",
+      "start": 30.8,
+      "end": 31.14
+    },
+    {
+      "word": "thoughtful",
+      "start": 31.14,
+      "end": 31.42
+    },
+    {
+      "word": "human",
+      "start": 31.42,
+      "end": 31.66
+    },
+    {
+      "word": "review.",
+      "start": 31.66,
+      "end": 31.94
+    },
+    {
+      "word": "Smart",
+      "start": 32.58,
+      "end": 33.12
+    },
+    {
+      "word": "engineering",
+      "start": 33.12,
+      "end": 33.4
+    },
+    {
+      "word": "teams",
+      "start": 33.4,
+      "end": 33.82
+    },
+    {
+      "word": "do",
+      "start": 33.82,
+      "end": 34.06
+    },
+    {
+      "word": "not",
+      "start": 34.06,
+      "end": 34.24
+    },
+    {
+      "word": "chase",
+      "start": 34.24,
+      "end": 34.48
+    },
+    {
+      "word": "level",
+      "start": 34.48,
+      "end": 34.72
+    },
+    {
+      "word": "4",
+      "start": 34.72,
+      "end": 34.92
+    },
+    {
+      "word": "everywhere.",
+      "start": 34.92,
+      "end": 35.28
+    },
+    {
+      "word": "They",
+      "start": 35.54,
+      "end": 35.94
+    },
+    {
+      "word": "match",
+      "start": 35.94,
+      "end": 36.12
+    },
+    {
+      "word": "autonomy",
+      "start": 36.12,
+      "end": 36.42
+    },
+    {
+      "word": "level",
+      "start": 36.42,
+      "end": 36.78
+    },
+    {
+      "word": "to",
+      "start": 36.78,
+      "end": 37.0
+    },
+    {
+      "word": "verification",
+      "start": 37.0,
+      "end": 37.34
+    },
+    {
+      "word": "certainty.",
+      "start": 37.34,
+      "end": 37.82
+    }
+  ]
+}

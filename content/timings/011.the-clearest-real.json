@@ -1,0 +1,1264 @@
+{
+  "audio": "011.the-clearest-real.mp3",
+  "paragraph": 11,
+  "text": "The clearest real world production example of Level Three comes from Stripe Engineering and its internal coding agents called Minions. Stripe publicly reported merging more than thirteen hundred agent generated pull requests every week without a human typing the code, while still requiring human review before production. Their secret is not a magical prompt. Instead, Minions run inside warm cloud developer boxes that boot in ten seconds and execute hybrid workflows called Blueprints. Rather than letting an agent improvise every step, a Blueprint alternates deterministic scripts for git branching, linting, and testing with focused agentic nodes that write and fix code. Separating rigid steps from creative reasoning stops small model errors from snowballing.",
+  "transcript": "The clearest real-world production example of Level 3 comes from Stripe Engineering and its internal coding agents called Minions. Stripe publicly reported merging more than 1,300 agent-generated pull requests every week without a human typing the code, while still requiring human review before production. Their secret is not a magical prompt. Instead, Minions run inside warm cloud developer boxes that boot in 10 seconds and execute hybrid workflows called blueprints. Rather than letting an agent improvise every step, a blueprint alternates deterministic scripts for git branching, linting, and testing with focused agentic nodes that write and fix code. Separating rigid steps from creative reasoning stops small model errors from snowballing.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 38.12,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "clearest",
+      "start": 0.24,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 0.6,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "world",
+      "start": 0.84,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 1.2,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "example",
+      "start": 1.44,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.88,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 2.18,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "Three",
+      "start": 2.32,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "comes",
+      "start": 2.54,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 2.86,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "Stripe",
+      "start": 3.1,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "Engineering",
+      "start": 3.42,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.7,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 4.12,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 4.28,
+      "end": 4.62,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 4.62,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 4.9,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 5.32,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "Minions.",
+      "start": 5.58,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "Stripe",
+      "start": 6.3,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "publicly",
+      "start": 6.9,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "reported",
+      "start": 7.18,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "merging",
+      "start": 7.58,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 7.94,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 8.22,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "thirteen",
+      "start": 8.38,
+      "end": 8.527,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 8.527,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 9.04,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "generated",
+      "start": 9.46,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 9.9,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 10.12,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 10.48,
+      "end": 10.9,
+      "match": "exact"
+    },
+    {
+      "word": "week",
+      "start": 10.9,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 11.18,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.4,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 11.52,
+      "end": 11.7,
+      "match": "exact"
+    },
+    {
+      "word": "typing",
+      "start": 11.7,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.0,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "code,",
+      "start": 12.2,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 12.6,
+      "end": 12.9,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 12.9,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "requiring",
+      "start": 13.12,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 13.6,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 13.92,
+      "end": 14.22,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 14.22,
+      "end": 14.52,
+      "match": "exact"
+    },
+    {
+      "word": "production.",
+      "start": 14.52,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "Their",
+      "start": 15.32,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "secret",
+      "start": 15.78,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 16.1,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 16.34,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.5,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "magical",
+      "start": 16.6,
+      "end": 16.88,
+      "match": "exact"
+    },
+    {
+      "word": "prompt.",
+      "start": 16.88,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "Instead,",
+      "start": 17.56,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "Minions",
+      "start": 18.38,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 18.66,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 18.84,
+      "end": 19.16,
+      "match": "exact"
+    },
+    {
+      "word": "warm",
+      "start": 19.16,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "cloud",
+      "start": 19.48,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "developer",
+      "start": 19.72,
+      "end": 20.0,
+      "match": "exact"
+    },
+    {
+      "word": "boxes",
+      "start": 20.0,
+      "end": 20.56,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 20.56,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "boot",
+      "start": 20.9,
+      "end": 21.12,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 21.12,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "ten",
+      "start": 21.34,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "seconds",
+      "start": 21.5,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.92,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "execute",
+      "start": 22.14,
+      "end": 22.48,
+      "match": "exact"
+    },
+    {
+      "word": "hybrid",
+      "start": 22.48,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "workflows",
+      "start": 22.9,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 23.26,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "Blueprints.",
+      "start": 23.66,
+      "end": 24.14,
+      "match": "exact"
+    },
+    {
+      "word": "Rather",
+      "start": 24.14,
+      "end": 24.92,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 24.92,
+      "end": 25.16,
+      "match": "exact"
+    },
+    {
+      "word": "letting",
+      "start": 25.16,
+      "end": 25.36,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 25.36,
+      "end": 25.48,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 25.48,
+      "end": 25.74,
+      "match": "exact"
+    },
+    {
+      "word": "improvise",
+      "start": 25.74,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 26.28,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "step,",
+      "start": 26.46,
+      "end": 26.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 26.94,
+      "end": 27.02,
+      "match": "exact"
+    },
+    {
+      "word": "Blueprint",
+      "start": 27.02,
+      "end": 27.3,
+      "match": "exact"
+    },
+    {
+      "word": "alternates",
+      "start": 27.3,
+      "end": 27.96,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 27.96,
+      "end": 28.48,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 28.48,
+      "end": 28.8,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 28.8,
+      "end": 29.1,
+      "match": "exact"
+    },
+    {
+      "word": "git",
+      "start": 29.1,
+      "end": 29.28,
+      "match": "exact"
+    },
+    {
+      "word": "branching,",
+      "start": 29.28,
+      "end": 29.82,
+      "match": "exact"
+    },
+    {
+      "word": "linting,",
+      "start": 29.84,
+      "end": 30.28,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 30.28,
+      "end": 30.42,
+      "match": "exact"
+    },
+    {
+      "word": "testing",
+      "start": 30.42,
+      "end": 30.72,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 30.72,
+      "end": 30.94,
+      "match": "exact"
+    },
+    {
+      "word": "focused",
+      "start": 30.94,
+      "end": 31.26,
+      "match": "exact"
+    },
+    {
+      "word": "agentic",
+      "start": 31.26,
+      "end": 31.7,
+      "match": "exact"
+    },
+    {
+      "word": "nodes",
+      "start": 31.7,
+      "end": 31.94,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 31.94,
+      "end": 32.24,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 32.24,
+      "end": 32.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 32.48,
+      "end": 32.62,
+      "match": "exact"
+    },
+    {
+      "word": "fix",
+      "start": 32.62,
+      "end": 32.8,
+      "match": "exact"
+    },
+    {
+      "word": "code.",
+      "start": 32.8,
+      "end": 33.12,
+      "match": "exact"
+    },
+    {
+      "word": "Separating",
+      "start": 33.82,
+      "end": 34.4,
+      "match": "exact"
+    },
+    {
+      "word": "rigid",
+      "start": 34.4,
+      "end": 34.6,
+      "match": "exact"
+    },
+    {
+      "word": "steps",
+      "start": 34.6,
+      "end": 34.92,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 34.92,
+      "end": 35.18,
+      "match": "exact"
+    },
+    {
+      "word": "creative",
+      "start": 35.18,
+      "end": 35.48,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 35.48,
+      "end": 35.88,
+      "match": "exact"
+    },
+    {
+      "word": "stops",
+      "start": 35.88,
+      "end": 36.18,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 36.18,
+      "end": 36.5,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 36.5,
+      "end": 36.78,
+      "match": "exact"
+    },
+    {
+      "word": "errors",
+      "start": 36.78,
+      "end": 37.1,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 37.1,
+      "end": 37.32,
+      "match": "exact"
+    },
+    {
+      "word": "snowballing.",
+      "start": 37.32,
+      "end": 37.92,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "clearest",
+      "start": 0.24,
+      "end": 0.6
+    },
+    {
+      "word": "real",
+      "start": 0.6,
+      "end": 0.84
+    },
+    {
+      "word": "-world",
+      "start": 0.84,
+      "end": 1.2
+    },
+    {
+      "word": "production",
+      "start": 1.2,
+      "end": 1.44
+    },
+    {
+      "word": "example",
+      "start": 1.44,
+      "end": 1.88
+    },
+    {
+      "word": "of",
+      "start": 1.88,
+      "end": 2.18
+    },
+    {
+      "word": "Level",
+      "start": 2.18,
+      "end": 2.32
+    },
+    {
+      "word": "3",
+      "start": 2.32,
+      "end": 2.54
+    },
+    {
+      "word": "comes",
+      "start": 2.54,
+      "end": 2.86
+    },
+    {
+      "word": "from",
+      "start": 2.86,
+      "end": 3.1
+    },
+    {
+      "word": "Stripe",
+      "start": 3.1,
+      "end": 3.42
+    },
+    {
+      "word": "Engineering",
+      "start": 3.42,
+      "end": 3.7
+    },
+    {
+      "word": "and",
+      "start": 3.7,
+      "end": 4.12
+    },
+    {
+      "word": "its",
+      "start": 4.12,
+      "end": 4.28
+    },
+    {
+      "word": "internal",
+      "start": 4.28,
+      "end": 4.62
+    },
+    {
+      "word": "coding",
+      "start": 4.62,
+      "end": 4.9
+    },
+    {
+      "word": "agents",
+      "start": 4.9,
+      "end": 5.32
+    },
+    {
+      "word": "called",
+      "start": 5.32,
+      "end": 5.58
+    },
+    {
+      "word": "Minions.",
+      "start": 5.58,
+      "end": 5.98
+    },
+    {
+      "word": "Stripe",
+      "start": 6.3,
+      "end": 6.9
+    },
+    {
+      "word": "publicly",
+      "start": 6.9,
+      "end": 7.18
+    },
+    {
+      "word": "reported",
+      "start": 7.18,
+      "end": 7.58
+    },
+    {
+      "word": "merging",
+      "start": 7.58,
+      "end": 7.94
+    },
+    {
+      "word": "more",
+      "start": 7.94,
+      "end": 8.22
+    },
+    {
+      "word": "than",
+      "start": 8.22,
+      "end": 8.38
+    },
+    {
+      "word": "1",
+      "start": 8.38,
+      "end": 8.52
+    },
+    {
+      "word": ",300",
+      "start": 8.52,
+      "end": 9.04
+    },
+    {
+      "word": "agent",
+      "start": 9.04,
+      "end": 9.46
+    },
+    {
+      "word": "-generated",
+      "start": 9.46,
+      "end": 9.9
+    },
+    {
+      "word": "pull",
+      "start": 9.9,
+      "end": 10.12
+    },
+    {
+      "word": "requests",
+      "start": 10.12,
+      "end": 10.48
+    },
+    {
+      "word": "every",
+      "start": 10.48,
+      "end": 10.9
+    },
+    {
+      "word": "week",
+      "start": 10.9,
+      "end": 11.18
+    },
+    {
+      "word": "without",
+      "start": 11.18,
+      "end": 11.4
+    },
+    {
+      "word": "a",
+      "start": 11.4,
+      "end": 11.52
+    },
+    {
+      "word": "human",
+      "start": 11.52,
+      "end": 11.7
+    },
+    {
+      "word": "typing",
+      "start": 11.7,
+      "end": 12.0
+    },
+    {
+      "word": "the",
+      "start": 12.0,
+      "end": 12.2
+    },
+    {
+      "word": "code,",
+      "start": 12.2,
+      "end": 12.48
+    },
+    {
+      "word": "while",
+      "start": 12.6,
+      "end": 12.9
+    },
+    {
+      "word": "still",
+      "start": 12.9,
+      "end": 13.12
+    },
+    {
+      "word": "requiring",
+      "start": 13.12,
+      "end": 13.6
+    },
+    {
+      "word": "human",
+      "start": 13.6,
+      "end": 13.92
+    },
+    {
+      "word": "review",
+      "start": 13.92,
+      "end": 14.22
+    },
+    {
+      "word": "before",
+      "start": 14.22,
+      "end": 14.52
+    },
+    {
+      "word": "production.",
+      "start": 14.52,
+      "end": 14.92
+    },
+    {
+      "word": "Their",
+      "start": 15.32,
+      "end": 15.78
+    },
+    {
+      "word": "secret",
+      "start": 15.78,
+      "end": 16.1
+    },
+    {
+      "word": "is",
+      "start": 16.1,
+      "end": 16.34
+    },
+    {
+      "word": "not",
+      "start": 16.34,
+      "end": 16.5
+    },
+    {
+      "word": "a",
+      "start": 16.5,
+      "end": 16.6
+    },
+    {
+      "word": "magical",
+      "start": 16.6,
+      "end": 16.88
+    },
+    {
+      "word": "prompt.",
+      "start": 16.88,
+      "end": 17.22
+    },
+    {
+      "word": "Instead,",
+      "start": 17.56,
+      "end": 18.1
+    },
+    {
+      "word": "Minions",
+      "start": 18.38,
+      "end": 18.66
+    },
+    {
+      "word": "run",
+      "start": 18.66,
+      "end": 18.84
+    },
+    {
+      "word": "inside",
+      "start": 18.84,
+      "end": 19.16
+    },
+    {
+      "word": "warm",
+      "start": 19.16,
+      "end": 19.48
+    },
+    {
+      "word": "cloud",
+      "start": 19.48,
+      "end": 19.72
+    },
+    {
+      "word": "developer",
+      "start": 19.72,
+      "end": 20.0
+    },
+    {
+      "word": "boxes",
+      "start": 20.0,
+      "end": 20.56
+    },
+    {
+      "word": "that",
+      "start": 20.56,
+      "end": 20.9
+    },
+    {
+      "word": "boot",
+      "start": 20.9,
+      "end": 21.12
+    },
+    {
+      "word": "in",
+      "start": 21.12,
+      "end": 21.34
+    },
+    {
+      "word": "10",
+      "start": 21.34,
+      "end": 21.5
+    },
+    {
+      "word": "seconds",
+      "start": 21.5,
+      "end": 21.92
+    },
+    {
+      "word": "and",
+      "start": 21.92,
+      "end": 22.14
+    },
+    {
+      "word": "execute",
+      "start": 22.14,
+      "end": 22.48
+    },
+    {
+      "word": "hybrid",
+      "start": 22.48,
+      "end": 22.9
+    },
+    {
+      "word": "workflows",
+      "start": 22.9,
+      "end": 23.26
+    },
+    {
+      "word": "called",
+      "start": 23.26,
+      "end": 23.66
+    },
+    {
+      "word": "blueprints.",
+      "start": 23.66,
+      "end": 24.14
+    },
+    {
+      "word": "Rather",
+      "start": 24.14,
+      "end": 24.92
+    },
+    {
+      "word": "than",
+      "start": 24.92,
+      "end": 25.16
+    },
+    {
+      "word": "letting",
+      "start": 25.16,
+      "end": 25.36
+    },
+    {
+      "word": "an",
+      "start": 25.36,
+      "end": 25.48
+    },
+    {
+      "word": "agent",
+      "start": 25.48,
+      "end": 25.74
+    },
+    {
+      "word": "improvise",
+      "start": 25.74,
+      "end": 26.28
+    },
+    {
+      "word": "every",
+      "start": 26.28,
+      "end": 26.46
+    },
+    {
+      "word": "step,",
+      "start": 26.46,
+      "end": 26.76
+    },
+    {
+      "word": "a",
+      "start": 26.94,
+      "end": 27.02
+    },
+    {
+      "word": "blueprint",
+      "start": 27.02,
+      "end": 27.3
+    },
+    {
+      "word": "alternates",
+      "start": 27.3,
+      "end": 27.96
+    },
+    {
+      "word": "deterministic",
+      "start": 27.96,
+      "end": 28.48
+    },
+    {
+      "word": "scripts",
+      "start": 28.48,
+      "end": 28.8
+    },
+    {
+      "word": "for",
+      "start": 28.8,
+      "end": 29.1
+    },
+    {
+      "word": "git",
+      "start": 29.1,
+      "end": 29.28
+    },
+    {
+      "word": "branching,",
+      "start": 29.28,
+      "end": 29.82
+    },
+    {
+      "word": "linting,",
+      "start": 29.84,
+      "end": 30.28
+    },
+    {
+      "word": "and",
+      "start": 30.28,
+      "end": 30.42
+    },
+    {
+      "word": "testing",
+      "start": 30.42,
+      "end": 30.72
+    },
+    {
+      "word": "with",
+      "start": 30.72,
+      "end": 30.94
+    },
+    {
+      "word": "focused",
+      "start": 30.94,
+      "end": 31.26
+    },
+    {
+      "word": "agentic",
+      "start": 31.26,
+      "end": 31.7
+    },
+    {
+      "word": "nodes",
+      "start": 31.7,
+      "end": 31.94
+    },
+    {
+      "word": "that",
+      "start": 31.94,
+      "end": 32.24
+    },
+    {
+      "word": "write",
+      "start": 32.24,
+      "end": 32.48
+    },
+    {
+      "word": "and",
+      "start": 32.48,
+      "end": 32.62
+    },
+    {
+      "word": "fix",
+      "start": 32.62,
+      "end": 32.8
+    },
+    {
+      "word": "code.",
+      "start": 32.8,
+      "end": 33.12
+    },
+    {
+      "word": "Separating",
+      "start": 33.82,
+      "end": 34.4
+    },
+    {
+      "word": "rigid",
+      "start": 34.4,
+      "end": 34.6
+    },
+    {
+      "word": "steps",
+      "start": 34.6,
+      "end": 34.92
+    },
+    {
+      "word": "from",
+      "start": 34.92,
+      "end": 35.18
+    },
+    {
+      "word": "creative",
+      "start": 35.18,
+      "end": 35.48
+    },
+    {
+      "word": "reasoning",
+      "start": 35.48,
+      "end": 35.88
+    },
+    {
+      "word": "stops",
+      "start": 35.88,
+      "end": 36.18
+    },
+    {
+      "word": "small",
+      "start": 36.18,
+      "end": 36.5
+    },
+    {
+      "word": "model",
+      "start": 36.5,
+      "end": 36.78
+    },
+    {
+      "word": "errors",
+      "start": 36.78,
+      "end": 37.1
+    },
+    {
+      "word": "from",
+      "start": 37.1,
+      "end": 37.32
+    },
+    {
+      "word": "snowballing.",
+      "start": 37.32,
+      "end": 37.92
+    }
+  ]
+}

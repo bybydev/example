@@ -1,7 +1,33 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 1893   Failed: 13 (0.69%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.nearly-nine-in.mp3: 0/97 failed   [large-v3 (0 failed)]
+002.before-mapping-the.mp3: 0/101 failed   [large-v3 (0 failed)]
+003.to-make-this.mp3: 0/103 failed   [large-v3 (0 failed)]
+004.most-engineering-organizations.mp3: 0/98 failed   [large-v3 (0 failed)]
+005.that-mismatch-quickly.mp3: 5/101 failed   [large-v3 (5 failed)]
+    word #28 "Pull" @ 10.18s: heard "Poll"
+    word #48 "Faros" @ 17.58s: heard "Pharos"
+    word #50 "pull" @ 18.16s: heard "poll"
+    word #62 "fourfold" @ 22.06s: heard "four -fold"
+    word #77 "thousand" @ 27.30s: heard ",000"
+006.teams-trying-to.mp3: 0/94 failed   [large-v3 (0 failed)]
+007.the-jump-from.mp3: 0/107 failed   [large-v3 (0 failed)]
+008.running-parallel-agents.mp3: 0/97 failed   [large-v3 (0 failed)]
+009.the-smartest-level.mp3: 0/101 failed   [large-v3 (0 failed)]
+010.level-three-changes.mp3: 0/101 failed   [large-v3 (0 failed)]
+011.the-clearest-real.mp3: 0/113 failed   [large-v3 (0 failed)]
+012.stripe-s-architecture-also.mp3: 1/102 failed   [large-v3 (1 failed)]
+    word #71 "start" @ 27.68s: heard "are"
+013.level-four-is.mp3: 0/104 failed   [large-v3 (0 failed)]
+014.strong-dm-established.mp3: 1/98 failed   [large-v3 (1 failed)]
+    word #82 "grading" @ 29.22s: heard "creating"
+015.testing-real-enterprise.mp3: 3/107 failed   [large-v3 (3 failed)]
+    words #85-87 (3) "a thousand dollars" @ 31.06s: heard "$1 ,000"
+016.before-rushing-to.mp3: 3/103 failed   [large-v3 (3 failed)]
+    word #17 "Addy" @ 5.58s: heard "Adi"
+    word #75 "described" @ 24.34s: heard "describe"
+    word #84 "missed" @ 27.12s: heard "miss"
+017.that-brings-us.mp3: 0/109 failed   [large-v3 (0 failed)]
+018.so-here-is.mp3: 0/114 failed   [large-v3 (0 failed)]
+019.if-this-breakdown.mp3: 0/43 failed   [large-v3 (0 failed)]

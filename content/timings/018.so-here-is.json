@@ -1,0 +1,1275 @@
+{
+  "audio": "018.so-here-is.mp3",
+  "paragraph": 18,
+  "text": "So here is a quick diagnostic to locate your own engineering team. At Level One, individual typing accelerates while human reviewers get buried under larger pull requests. Moving to Level Two pairs parallel agents with sandboxed verification loops, cutting review noise dramatically. Reaching Level Three connects agents to operational signals and deterministic blueprints, scaling output across the organization. Finally, Level Four hands implementation and validation to dark factories guarded by holdout evaluations and digital twins. If your team feels trapped there, skip the hype about removing humans from reviews. Start by building one reproducible sandbox and turning recurring review comments into automated checks. That single platform upgrade unlocks Level Two faster than swapping models.",
+  "transcript": "So here is a quick diagnostic to locate your own engineering team. At level 1, individual typing accelerates while human reviewers get buried under larger pull requests. Moving to level 2 pairs parallel agents with sandboxed verification loops, cutting review noise dramatically. Reaching level 3 connects agents to operational signals and deterministic blueprints, scaling output across the organization. Finally, level 4 hands implementation and validation to dark factories guarded by holdout evaluations and digital twins. If your team feels trapped there, skip the hype about removing humans from reviews. Start by building one reproducible sandbox and turning recurring review comments into automated checks. That single platform upgrade unlocks Level 2 faster than swapping models.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 39.52,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "here",
+      "start": 0.32,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.5,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.72,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "quick",
+      "start": 0.84,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "diagnostic",
+      "start": 1.04,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.52,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "locate",
+      "start": 1.82,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 2.04,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 2.24,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 2.46,
+      "end": 2.78,
+      "match": "exact"
+    },
+    {
+      "word": "team.",
+      "start": 2.78,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "At",
+      "start": 3.46,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 3.88,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "One,",
+      "start": 4.06,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "individual",
+      "start": 4.46,
+      "end": 4.74,
+      "match": "exact"
+    },
+    {
+      "word": "typing",
+      "start": 4.74,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "accelerates",
+      "start": 5.14,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 5.82,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 5.98,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "reviewers",
+      "start": 6.22,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 6.56,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "buried",
+      "start": 6.84,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "under",
+      "start": 7.18,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "larger",
+      "start": 7.48,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 7.78,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "requests.",
+      "start": 7.98,
+      "end": 8.3,
+      "match": "exact"
+    },
+    {
+      "word": "Moving",
+      "start": 8.88,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.16,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 9.38,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 9.56,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "pairs",
+      "start": 9.78,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "parallel",
+      "start": 10.02,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 10.4,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 10.76,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "sandboxed",
+      "start": 11.0,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 11.66,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "loops,",
+      "start": 11.82,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "cutting",
+      "start": 12.56,
+      "end": 12.9,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 12.9,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "noise",
+      "start": 13.12,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "dramatically.",
+      "start": 13.42,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "Reaching",
+      "start": 14.32,
+      "end": 14.64,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 14.64,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "Three",
+      "start": 14.8,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "connects",
+      "start": 15.06,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 15.44,
+      "end": 15.86,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.86,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "operational",
+      "start": 16.02,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "signals",
+      "start": 16.36,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.92,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "deterministic",
+      "start": 17.16,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "blueprints,",
+      "start": 17.72,
+      "end": 18.2,
+      "match": "exact"
+    },
+    {
+      "word": "scaling",
+      "start": 18.34,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 18.7,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 18.96,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.26,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "organization.",
+      "start": 19.52,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "Finally,",
+      "start": 20.58,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 21.18,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "Four",
+      "start": 21.56,
+      "end": 21.82,
+      "match": "exact"
+    },
+    {
+      "word": "hands",
+      "start": 21.82,
+      "end": 22.1,
+      "match": "exact"
+    },
+    {
+      "word": "implementation",
+      "start": 22.1,
+      "end": 22.44,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.44,
+      "end": 23.0,
+      "match": "exact"
+    },
+    {
+      "word": "validation",
+      "start": 23.0,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 23.34,
+      "end": 23.72,
+      "match": "exact"
+    },
+    {
+      "word": "dark",
+      "start": 23.72,
+      "end": 23.94,
+      "match": "exact"
+    },
+    {
+      "word": "factories",
+      "start": 23.94,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "guarded",
+      "start": 24.34,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 24.72,
+      "end": 24.98,
+      "match": "exact"
+    },
+    {
+      "word": "holdout",
+      "start": 24.98,
+      "end": 25.36,
+      "match": "exact"
+    },
+    {
+      "word": "evaluations",
+      "start": 25.36,
+      "end": 25.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.76,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "digital",
+      "start": 26.24,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "twins.",
+      "start": 26.46,
+      "end": 26.8,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 26.8,
+      "end": 27.52,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 27.52,
+      "end": 27.76,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 27.76,
+      "end": 27.98,
+      "match": "exact"
+    },
+    {
+      "word": "feels",
+      "start": 27.98,
+      "end": 28.18,
+      "match": "exact"
+    },
+    {
+      "word": "trapped",
+      "start": 28.18,
+      "end": 28.44,
+      "match": "exact"
+    },
+    {
+      "word": "there,",
+      "start": 28.44,
+      "end": 28.68,
+      "match": "exact"
+    },
+    {
+      "word": "skip",
+      "start": 28.76,
+      "end": 29.02,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 29.02,
+      "end": 29.18,
+      "match": "exact"
+    },
+    {
+      "word": "hype",
+      "start": 29.18,
+      "end": 29.36,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 29.36,
+      "end": 29.52,
+      "match": "exact"
+    },
+    {
+      "word": "removing",
+      "start": 29.52,
+      "end": 29.74,
+      "match": "exact"
+    },
+    {
+      "word": "humans",
+      "start": 29.74,
+      "end": 30.14,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 30.14,
+      "end": 30.32,
+      "match": "exact"
+    },
+    {
+      "word": "reviews.",
+      "start": 30.32,
+      "end": 30.54,
+      "match": "exact"
+    },
+    {
+      "word": "Start",
+      "start": 30.82,
+      "end": 31.18,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 31.18,
+      "end": 31.38,
+      "match": "exact"
+    },
+    {
+      "word": "building",
+      "start": 31.38,
+      "end": 31.62,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 31.62,
+      "end": 31.88,
+      "match": "exact"
+    },
+    {
+      "word": "reproducible",
+      "start": 31.88,
+      "end": 32.4,
+      "match": "exact"
+    },
+    {
+      "word": "sandbox",
+      "start": 32.4,
+      "end": 32.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 32.78,
+      "end": 33.14,
+      "match": "exact"
+    },
+    {
+      "word": "turning",
+      "start": 33.14,
+      "end": 33.36,
+      "match": "exact"
+    },
+    {
+      "word": "recurring",
+      "start": 33.36,
+      "end": 33.7,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 33.7,
+      "end": 34.0,
+      "match": "exact"
+    },
+    {
+      "word": "comments",
+      "start": 34.0,
+      "end": 34.36,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 34.36,
+      "end": 34.68,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 34.68,
+      "end": 34.98,
+      "match": "exact"
+    },
+    {
+      "word": "checks.",
+      "start": 34.98,
+      "end": 35.36,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 35.58,
+      "end": 35.9,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 35.9,
+      "end": 36.16,
+      "match": "exact"
+    },
+    {
+      "word": "platform",
+      "start": 36.16,
+      "end": 36.44,
+      "match": "exact"
+    },
+    {
+      "word": "upgrade",
+      "start": 36.44,
+      "end": 36.88,
+      "match": "exact"
+    },
+    {
+      "word": "unlocks",
+      "start": 36.88,
+      "end": 37.52,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 37.52,
+      "end": 37.7,
+      "match": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 37.7,
+      "end": 37.96,
+      "match": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 37.96,
+      "end": 38.3,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 38.3,
+      "end": 38.56,
+      "match": "exact"
+    },
+    {
+      "word": "swapping",
+      "start": 38.56,
+      "end": 38.88,
+      "match": "exact"
+    },
+    {
+      "word": "models.",
+      "start": 38.88,
+      "end": 39.12,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "here",
+      "start": 0.32,
+      "end": 0.5
+    },
+    {
+      "word": "is",
+      "start": 0.5,
+      "end": 0.72
+    },
+    {
+      "word": "a",
+      "start": 0.72,
+      "end": 0.84
+    },
+    {
+      "word": "quick",
+      "start": 0.84,
+      "end": 1.04
+    },
+    {
+      "word": "diagnostic",
+      "start": 1.04,
+      "end": 1.52
+    },
+    {
+      "word": "to",
+      "start": 1.52,
+      "end": 1.82
+    },
+    {
+      "word": "locate",
+      "start": 1.82,
+      "end": 2.04
+    },
+    {
+      "word": "your",
+      "start": 2.04,
+      "end": 2.24
+    },
+    {
+      "word": "own",
+      "start": 2.24,
+      "end": 2.46
+    },
+    {
+      "word": "engineering",
+      "start": 2.46,
+      "end": 2.78
+    },
+    {
+      "word": "team.",
+      "start": 2.78,
+      "end": 3.2
+    },
+    {
+      "word": "At",
+      "start": 3.46,
+      "end": 3.88
+    },
+    {
+      "word": "level",
+      "start": 3.88,
+      "end": 4.06
+    },
+    {
+      "word": "1,",
+      "start": 4.06,
+      "end": 4.3
+    },
+    {
+      "word": "individual",
+      "start": 4.46,
+      "end": 4.74
+    },
+    {
+      "word": "typing",
+      "start": 4.74,
+      "end": 5.14
+    },
+    {
+      "word": "accelerates",
+      "start": 5.14,
+      "end": 5.82
+    },
+    {
+      "word": "while",
+      "start": 5.82,
+      "end": 5.98
+    },
+    {
+      "word": "human",
+      "start": 5.98,
+      "end": 6.22
+    },
+    {
+      "word": "reviewers",
+      "start": 6.22,
+      "end": 6.56
+    },
+    {
+      "word": "get",
+      "start": 6.56,
+      "end": 6.84
+    },
+    {
+      "word": "buried",
+      "start": 6.84,
+      "end": 7.18
+    },
+    {
+      "word": "under",
+      "start": 7.18,
+      "end": 7.48
+    },
+    {
+      "word": "larger",
+      "start": 7.48,
+      "end": 7.78
+    },
+    {
+      "word": "pull",
+      "start": 7.78,
+      "end": 7.98
+    },
+    {
+      "word": "requests.",
+      "start": 7.98,
+      "end": 8.3
+    },
+    {
+      "word": "Moving",
+      "start": 8.88,
+      "end": 9.16
+    },
+    {
+      "word": "to",
+      "start": 9.16,
+      "end": 9.38
+    },
+    {
+      "word": "level",
+      "start": 9.38,
+      "end": 9.56
+    },
+    {
+      "word": "2",
+      "start": 9.56,
+      "end": 9.78
+    },
+    {
+      "word": "pairs",
+      "start": 9.78,
+      "end": 10.02
+    },
+    {
+      "word": "parallel",
+      "start": 10.02,
+      "end": 10.4
+    },
+    {
+      "word": "agents",
+      "start": 10.4,
+      "end": 10.76
+    },
+    {
+      "word": "with",
+      "start": 10.76,
+      "end": 11.0
+    },
+    {
+      "word": "sandboxed",
+      "start": 11.0,
+      "end": 11.66
+    },
+    {
+      "word": "verification",
+      "start": 11.66,
+      "end": 11.82
+    },
+    {
+      "word": "loops,",
+      "start": 11.82,
+      "end": 12.36
+    },
+    {
+      "word": "cutting",
+      "start": 12.56,
+      "end": 12.9
+    },
+    {
+      "word": "review",
+      "start": 12.9,
+      "end": 13.12
+    },
+    {
+      "word": "noise",
+      "start": 13.12,
+      "end": 13.42
+    },
+    {
+      "word": "dramatically.",
+      "start": 13.42,
+      "end": 13.78
+    },
+    {
+      "word": "Reaching",
+      "start": 14.32,
+      "end": 14.64
+    },
+    {
+      "word": "level",
+      "start": 14.64,
+      "end": 14.8
+    },
+    {
+      "word": "3",
+      "start": 14.8,
+      "end": 15.06
+    },
+    {
+      "word": "connects",
+      "start": 15.06,
+      "end": 15.44
+    },
+    {
+      "word": "agents",
+      "start": 15.44,
+      "end": 15.86
+    },
+    {
+      "word": "to",
+      "start": 15.86,
+      "end": 16.02
+    },
+    {
+      "word": "operational",
+      "start": 16.02,
+      "end": 16.36
+    },
+    {
+      "word": "signals",
+      "start": 16.36,
+      "end": 16.92
+    },
+    {
+      "word": "and",
+      "start": 16.92,
+      "end": 17.16
+    },
+    {
+      "word": "deterministic",
+      "start": 17.16,
+      "end": 17.72
+    },
+    {
+      "word": "blueprints,",
+      "start": 17.72,
+      "end": 18.2
+    },
+    {
+      "word": "scaling",
+      "start": 18.34,
+      "end": 18.7
+    },
+    {
+      "word": "output",
+      "start": 18.7,
+      "end": 18.96
+    },
+    {
+      "word": "across",
+      "start": 18.96,
+      "end": 19.26
+    },
+    {
+      "word": "the",
+      "start": 19.26,
+      "end": 19.52
+    },
+    {
+      "word": "organization.",
+      "start": 19.52,
+      "end": 19.84
+    },
+    {
+      "word": "Finally,",
+      "start": 20.58,
+      "end": 20.98
+    },
+    {
+      "word": "level",
+      "start": 21.18,
+      "end": 21.56
+    },
+    {
+      "word": "4",
+      "start": 21.56,
+      "end": 21.82
+    },
+    {
+      "word": "hands",
+      "start": 21.82,
+      "end": 22.1
+    },
+    {
+      "word": "implementation",
+      "start": 22.1,
+      "end": 22.44
+    },
+    {
+      "word": "and",
+      "start": 22.44,
+      "end": 23.0
+    },
+    {
+      "word": "validation",
+      "start": 23.0,
+      "end": 23.34
+    },
+    {
+      "word": "to",
+      "start": 23.34,
+      "end": 23.72
+    },
+    {
+      "word": "dark",
+      "start": 23.72,
+      "end": 23.94
+    },
+    {
+      "word": "factories",
+      "start": 23.94,
+      "end": 24.34
+    },
+    {
+      "word": "guarded",
+      "start": 24.34,
+      "end": 24.72
+    },
+    {
+      "word": "by",
+      "start": 24.72,
+      "end": 24.98
+    },
+    {
+      "word": "holdout",
+      "start": 24.98,
+      "end": 25.36
+    },
+    {
+      "word": "evaluations",
+      "start": 25.36,
+      "end": 25.76
+    },
+    {
+      "word": "and",
+      "start": 25.76,
+      "end": 26.24
+    },
+    {
+      "word": "digital",
+      "start": 26.24,
+      "end": 26.46
+    },
+    {
+      "word": "twins.",
+      "start": 26.46,
+      "end": 26.8
+    },
+    {
+      "word": "If",
+      "start": 26.8,
+      "end": 27.52
+    },
+    {
+      "word": "your",
+      "start": 27.52,
+      "end": 27.76
+    },
+    {
+      "word": "team",
+      "start": 27.76,
+      "end": 27.98
+    },
+    {
+      "word": "feels",
+      "start": 27.98,
+      "end": 28.18
+    },
+    {
+      "word": "trapped",
+      "start": 28.18,
+      "end": 28.44
+    },
+    {
+      "word": "there,",
+      "start": 28.44,
+      "end": 28.68
+    },
+    {
+      "word": "skip",
+      "start": 28.76,
+      "end": 29.02
+    },
+    {
+      "word": "the",
+      "start": 29.02,
+      "end": 29.18
+    },
+    {
+      "word": "hype",
+      "start": 29.18,
+      "end": 29.36
+    },
+    {
+      "word": "about",
+      "start": 29.36,
+      "end": 29.52
+    },
+    {
+      "word": "removing",
+      "start": 29.52,
+      "end": 29.74
+    },
+    {
+      "word": "humans",
+      "start": 29.74,
+      "end": 30.14
+    },
+    {
+      "word": "from",
+      "start": 30.14,
+      "end": 30.32
+    },
+    {
+      "word": "reviews.",
+      "start": 30.32,
+      "end": 30.54
+    },
+    {
+      "word": "Start",
+      "start": 30.82,
+      "end": 31.18
+    },
+    {
+      "word": "by",
+      "start": 31.18,
+      "end": 31.38
+    },
+    {
+      "word": "building",
+      "start": 31.38,
+      "end": 31.62
+    },
+    {
+      "word": "one",
+      "start": 31.62,
+      "end": 31.88
+    },
+    {
+      "word": "reproducible",
+      "start": 31.88,
+      "end": 32.4
+    },
+    {
+      "word": "sandbox",
+      "start": 32.4,
+      "end": 32.78
+    },
+    {
+      "word": "and",
+      "start": 32.78,
+      "end": 33.14
+    },
+    {
+      "word": "turning",
+      "start": 33.14,
+      "end": 33.36
+    },
+    {
+      "word": "recurring",
+      "start": 33.36,
+      "end": 33.7
+    },
+    {
+      "word": "review",
+      "start": 33.7,
+      "end": 34.0
+    },
+    {
+      "word": "comments",
+      "start": 34.0,
+      "end": 34.36
+    },
+    {
+      "word": "into",
+      "start": 34.36,
+      "end": 34.68
+    },
+    {
+      "word": "automated",
+      "start": 34.68,
+      "end": 34.98
+    },
+    {
+      "word": "checks.",
+      "start": 34.98,
+      "end": 35.36
+    },
+    {
+      "word": "That",
+      "start": 35.58,
+      "end": 35.9
+    },
+    {
+      "word": "single",
+      "start": 35.9,
+      "end": 36.16
+    },
+    {
+      "word": "platform",
+      "start": 36.16,
+      "end": 36.44
+    },
+    {
+      "word": "upgrade",
+      "start": 36.44,
+      "end": 36.88
+    },
+    {
+      "word": "unlocks",
+      "start": 36.88,
+      "end": 37.52
+    },
+    {
+      "word": "Level",
+      "start": 37.52,
+      "end": 37.7
+    },
+    {
+      "word": "2",
+      "start": 37.7,
+      "end": 37.96
+    },
+    {
+      "word": "faster",
+      "start": 37.96,
+      "end": 38.3
+    },
+    {
+      "word": "than",
+      "start": 38.3,
+      "end": 38.56
+    },
+    {
+      "word": "swapping",
+      "start": 38.56,
+      "end": 38.88
+    },
+    {
+      "word": "models.",
+      "start": 38.88,
+      "end": 39.12
+    }
+  ]
+}

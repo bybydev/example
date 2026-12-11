@@ -1,0 +1,1132 @@
+{
+  "audio": "002.before-mapping-the.mp3",
+  "paragraph": 2,
+  "text": "Before mapping the four levels, it helps to clear up a common source of confusion. Several maturity models float around engineering circles, including Dan Shapiro's famous five levels of AI coding. Those tiers describe how an individual developer works at a laptop, from simple autocomplete up to running multiple local agents. An AI software factory measures something much bigger. It tracks your entire organization's delivery pipeline, including task intake, isolated environments, automated testing, and release governance. A senior engineer running five parallel agents on a machine can still belong to a Level One factory if the company pipeline stayed the same.",
+  "transcript": "Before mapping the four levels, it helps to clear up a common source of confusion. Several maturity models float around engineering circles, including Dan Shapiro's famous five levels of AI coding. Those tiers describe how an individual developer works at a laptop, from simple autocomplete up to running multiple local agents. An AI software factory measures something much bigger. It tracks your entire organization's delivery pipeline, including task intake, isolated environments, automated testing, and release governance. A senior engineer running five parallel agents on a machine can still belong to a level one factory if the company pipeline stayed the same.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 34.08,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "mapping",
+      "start": 0.3,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.68,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 0.84,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "levels,",
+      "start": 1.04,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 1.56,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "helps",
+      "start": 1.66,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.9,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 2.02,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 2.22,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.38,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "common",
+      "start": 2.44,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 2.7,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 2.96,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "confusion.",
+      "start": 3.2,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "Several",
+      "start": 3.88,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "maturity",
+      "start": 4.38,
+      "end": 4.72,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 4.72,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "float",
+      "start": 5.04,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 5.44,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 5.7,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "circles,",
+      "start": 6.08,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "including",
+      "start": 6.78,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "Dan",
+      "start": 7.04,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "Shapiro's",
+      "start": 7.36,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "famous",
+      "start": 7.9,
+      "end": 8.14,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 8.14,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "levels",
+      "start": 8.42,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.78,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 8.98,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "coding.",
+      "start": 9.16,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "Those",
+      "start": 9.82,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "tiers",
+      "start": 10.34,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "describe",
+      "start": 10.6,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 10.96,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 11.28,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "individual",
+      "start": 11.4,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "developer",
+      "start": 11.68,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "works",
+      "start": 12.16,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 12.6,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.76,
+      "end": 12.8,
+      "match": "exact"
+    },
+    {
+      "word": "laptop,",
+      "start": 12.8,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 13.34,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "simple",
+      "start": 13.68,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "autocomplete",
+      "start": 14.0,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 14.66,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.9,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 15.0,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "multiple",
+      "start": 15.2,
+      "end": 15.48,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 15.48,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "agents.",
+      "start": 15.84,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "An",
+      "start": 16.7,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 17.12,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 17.34,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 17.64,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "measures",
+      "start": 18.04,
+      "end": 18.48,
+      "match": "exact"
+    },
+    {
+      "word": "something",
+      "start": 18.48,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 18.78,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "bigger.",
+      "start": 19.12,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 19.64,
+      "end": 20.2,
+      "match": "exact"
+    },
+    {
+      "word": "tracks",
+      "start": 20.2,
+      "end": 20.44,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 20.44,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 20.62,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "organization's",
+      "start": 20.84,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "delivery",
+      "start": 21.74,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline,",
+      "start": 21.96,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "including",
+      "start": 22.68,
+      "end": 22.94,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 22.94,
+      "end": 23.28,
+      "match": "exact"
+    },
+    {
+      "word": "intake,",
+      "start": 23.28,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "isolated",
+      "start": 23.92,
+      "end": 24.3,
+      "match": "exact"
+    },
+    {
+      "word": "environments,",
+      "start": 24.3,
+      "end": 24.86,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 25.14,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "testing,",
+      "start": 25.4,
+      "end": 25.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 25.9,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "release",
+      "start": 26.24,
+      "end": 26.46,
+      "match": "exact"
+    },
+    {
+      "word": "governance.",
+      "start": 26.46,
+      "end": 26.82,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 27.28,
+      "end": 27.76,
+      "match": "exact"
+    },
+    {
+      "word": "senior",
+      "start": 27.76,
+      "end": 27.98,
+      "match": "exact"
+    },
+    {
+      "word": "engineer",
+      "start": 27.98,
+      "end": 28.3,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 28.3,
+      "end": 28.6,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 28.6,
+      "end": 28.86,
+      "match": "exact"
+    },
+    {
+      "word": "parallel",
+      "start": 28.86,
+      "end": 29.26,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 29.26,
+      "end": 29.62,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 29.62,
+      "end": 29.84,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 29.84,
+      "end": 29.9,
+      "match": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 29.9,
+      "end": 30.14,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 30.14,
+      "end": 30.4,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 30.4,
+      "end": 30.62,
+      "match": "exact"
+    },
+    {
+      "word": "belong",
+      "start": 30.62,
+      "end": 30.86,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 30.86,
+      "end": 31.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 31.06,
+      "end": 31.18,
+      "match": "exact"
+    },
+    {
+      "word": "Level",
+      "start": 31.18,
+      "end": 31.32,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 31.32,
+      "end": 31.5,
+      "match": "exact"
+    },
+    {
+      "word": "factory",
+      "start": 31.5,
+      "end": 31.84,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 31.84,
+      "end": 32.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 32.12,
+      "end": 32.2,
+      "match": "exact"
+    },
+    {
+      "word": "company",
+      "start": 32.2,
+      "end": 32.44,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline",
+      "start": 32.44,
+      "end": 32.78,
+      "match": "exact"
+    },
+    {
+      "word": "stayed",
+      "start": 32.78,
+      "end": 33.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 33.08,
+      "end": 33.3,
+      "match": "exact"
+    },
+    {
+      "word": "same.",
+      "start": 33.3,
+      "end": 33.5,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Before",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "mapping",
+      "start": 0.3,
+      "end": 0.68
+    },
+    {
+      "word": "the",
+      "start": 0.68,
+      "end": 0.84
+    },
+    {
+      "word": "four",
+      "start": 0.84,
+      "end": 1.04
+    },
+    {
+      "word": "levels,",
+      "start": 1.04,
+      "end": 1.4
+    },
+    {
+      "word": "it",
+      "start": 1.56,
+      "end": 1.66
+    },
+    {
+      "word": "helps",
+      "start": 1.66,
+      "end": 1.9
+    },
+    {
+      "word": "to",
+      "start": 1.9,
+      "end": 2.02
+    },
+    {
+      "word": "clear",
+      "start": 2.02,
+      "end": 2.22
+    },
+    {
+      "word": "up",
+      "start": 2.22,
+      "end": 2.38
+    },
+    {
+      "word": "a",
+      "start": 2.38,
+      "end": 2.44
+    },
+    {
+      "word": "common",
+      "start": 2.44,
+      "end": 2.7
+    },
+    {
+      "word": "source",
+      "start": 2.7,
+      "end": 2.96
+    },
+    {
+      "word": "of",
+      "start": 2.96,
+      "end": 3.2
+    },
+    {
+      "word": "confusion.",
+      "start": 3.2,
+      "end": 3.5
+    },
+    {
+      "word": "Several",
+      "start": 3.88,
+      "end": 4.38
+    },
+    {
+      "word": "maturity",
+      "start": 4.38,
+      "end": 4.72
+    },
+    {
+      "word": "models",
+      "start": 4.72,
+      "end": 5.04
+    },
+    {
+      "word": "float",
+      "start": 5.04,
+      "end": 5.44
+    },
+    {
+      "word": "around",
+      "start": 5.44,
+      "end": 5.7
+    },
+    {
+      "word": "engineering",
+      "start": 5.7,
+      "end": 6.08
+    },
+    {
+      "word": "circles,",
+      "start": 6.08,
+      "end": 6.56
+    },
+    {
+      "word": "including",
+      "start": 6.78,
+      "end": 7.04
+    },
+    {
+      "word": "Dan",
+      "start": 7.04,
+      "end": 7.36
+    },
+    {
+      "word": "Shapiro's",
+      "start": 7.36,
+      "end": 7.9
+    },
+    {
+      "word": "famous",
+      "start": 7.9,
+      "end": 8.14
+    },
+    {
+      "word": "five",
+      "start": 8.14,
+      "end": 8.42
+    },
+    {
+      "word": "levels",
+      "start": 8.42,
+      "end": 8.78
+    },
+    {
+      "word": "of",
+      "start": 8.78,
+      "end": 8.98
+    },
+    {
+      "word": "AI",
+      "start": 8.98,
+      "end": 9.16
+    },
+    {
+      "word": "coding.",
+      "start": 9.16,
+      "end": 9.52
+    },
+    {
+      "word": "Those",
+      "start": 9.82,
+      "end": 10.34
+    },
+    {
+      "word": "tiers",
+      "start": 10.34,
+      "end": 10.6
+    },
+    {
+      "word": "describe",
+      "start": 10.6,
+      "end": 10.96
+    },
+    {
+      "word": "how",
+      "start": 10.96,
+      "end": 11.28
+    },
+    {
+      "word": "an",
+      "start": 11.28,
+      "end": 11.4
+    },
+    {
+      "word": "individual",
+      "start": 11.4,
+      "end": 11.68
+    },
+    {
+      "word": "developer",
+      "start": 11.68,
+      "end": 12.16
+    },
+    {
+      "word": "works",
+      "start": 12.16,
+      "end": 12.6
+    },
+    {
+      "word": "at",
+      "start": 12.6,
+      "end": 12.76
+    },
+    {
+      "word": "a",
+      "start": 12.76,
+      "end": 12.8
+    },
+    {
+      "word": "laptop,",
+      "start": 12.8,
+      "end": 13.1
+    },
+    {
+      "word": "from",
+      "start": 13.34,
+      "end": 13.68
+    },
+    {
+      "word": "simple",
+      "start": 13.68,
+      "end": 14.0
+    },
+    {
+      "word": "autocomplete",
+      "start": 14.0,
+      "end": 14.66
+    },
+    {
+      "word": "up",
+      "start": 14.66,
+      "end": 14.9
+    },
+    {
+      "word": "to",
+      "start": 14.9,
+      "end": 15.0
+    },
+    {
+      "word": "running",
+      "start": 15.0,
+      "end": 15.2
+    },
+    {
+      "word": "multiple",
+      "start": 15.2,
+      "end": 15.48
+    },
+    {
+      "word": "local",
+      "start": 15.48,
+      "end": 15.84
+    },
+    {
+      "word": "agents.",
+      "start": 15.84,
+      "end": 16.3
+    },
+    {
+      "word": "An",
+      "start": 16.7,
+      "end": 17.12
+    },
+    {
+      "word": "AI",
+      "start": 17.12,
+      "end": 17.34
+    },
+    {
+      "word": "software",
+      "start": 17.34,
+      "end": 17.64
+    },
+    {
+      "word": "factory",
+      "start": 17.64,
+      "end": 18.04
+    },
+    {
+      "word": "measures",
+      "start": 18.04,
+      "end": 18.48
+    },
+    {
+      "word": "something",
+      "start": 18.48,
+      "end": 18.78
+    },
+    {
+      "word": "much",
+      "start": 18.78,
+      "end": 19.12
+    },
+    {
+      "word": "bigger.",
+      "start": 19.12,
+      "end": 19.46
+    },
+    {
+      "word": "It",
+      "start": 19.64,
+      "end": 20.2
+    },
+    {
+      "word": "tracks",
+      "start": 20.2,
+      "end": 20.44
+    },
+    {
+      "word": "your",
+      "start": 20.44,
+      "end": 20.62
+    },
+    {
+      "word": "entire",
+      "start": 20.62,
+      "end": 20.84
+    },
+    {
+      "word": "organization's",
+      "start": 20.84,
+      "end": 21.74
+    },
+    {
+      "word": "delivery",
+      "start": 21.74,
+      "end": 21.96
+    },
+    {
+      "word": "pipeline,",
+      "start": 21.96,
+      "end": 22.42
+    },
+    {
+      "word": "including",
+      "start": 22.68,
+      "end": 22.94
+    },
+    {
+      "word": "task",
+      "start": 22.94,
+      "end": 23.28
+    },
+    {
+      "word": "intake,",
+      "start": 23.28,
+      "end": 23.6
+    },
+    {
+      "word": "isolated",
+      "start": 23.92,
+      "end": 24.3
+    },
+    {
+      "word": "environments,",
+      "start": 24.3,
+      "end": 24.86
+    },
+    {
+      "word": "automated",
+      "start": 25.14,
+      "end": 25.4
+    },
+    {
+      "word": "testing,",
+      "start": 25.4,
+      "end": 25.9
+    },
+    {
+      "word": "and",
+      "start": 25.9,
+      "end": 26.24
+    },
+    {
+      "word": "release",
+      "start": 26.24,
+      "end": 26.46
+    },
+    {
+      "word": "governance.",
+      "start": 26.46,
+      "end": 26.82
+    },
+    {
+      "word": "A",
+      "start": 27.28,
+      "end": 27.76
+    },
+    {
+      "word": "senior",
+      "start": 27.76,
+      "end": 27.98
+    },
+    {
+      "word": "engineer",
+      "start": 27.98,
+      "end": 28.3
+    },
+    {
+      "word": "running",
+      "start": 28.3,
+      "end": 28.6
+    },
+    {
+      "word": "five",
+      "start": 28.6,
+      "end": 28.86
+    },
+    {
+      "word": "parallel",
+      "start": 28.86,
+      "end": 29.26
+    },
+    {
+      "word": "agents",
+      "start": 29.26,
+      "end": 29.62
+    },
+    {
+      "word": "on",
+      "start": 29.62,
+      "end": 29.84
+    },
+    {
+      "word": "a",
+      "start": 29.84,
+      "end": 29.9
+    },
+    {
+      "word": "machine",
+      "start": 29.9,
+      "end": 30.14
+    },
+    {
+      "word": "can",
+      "start": 30.14,
+      "end": 30.4
+    },
+    {
+      "word": "still",
+      "start": 30.4,
+      "end": 30.62
+    },
+    {
+      "word": "belong",
+      "start": 30.62,
+      "end": 30.86
+    },
+    {
+      "word": "to",
+      "start": 30.86,
+      "end": 31.06
+    },
+    {
+      "word": "a",
+      "start": 31.06,
+      "end": 31.18
+    },
+    {
+      "word": "level",
+      "start": 31.18,
+      "end": 31.32
+    },
+    {
+      "word": "one",
+      "start": 31.32,
+      "end": 31.5
+    },
+    {
+      "word": "factory",
+      "start": 31.5,
+      "end": 31.84
+    },
+    {
+      "word": "if",
+      "start": 31.84,
+      "end": 32.12
+    },
+    {
+      "word": "the",
+      "start": 32.12,
+      "end": 32.2
+    },
+    {
+      "word": "company",
+      "start": 32.2,
+      "end": 32.44
+    },
+    {
+      "word": "pipeline",
+      "start": 32.44,
+      "end": 32.78
+    },
+    {
+      "word": "stayed",
+      "start": 32.78,
+      "end": 33.08
+    },
+    {
+      "word": "the",
+      "start": 33.08,
+      "end": 33.3
+    },
+    {
+      "word": "same.",
+      "start": 33.3,
+      "end": 33.5
+    }
+  ]
+}

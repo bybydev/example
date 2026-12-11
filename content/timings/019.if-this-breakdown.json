@@ -1,0 +1,494 @@
+{
+  "audio": "019.if-this-breakdown.mp3",
+  "paragraph": 19,
+  "text": "If this breakdown helped clarify where your team sits today, hit like, subscribe to the channel, and drop a comment sharing which level your workflow is currently running at. Thanks so much for watching, and I will see you in the next one.",
+  "transcript": "If this breakdown helped clarify where your team sits today, hit like, subscribe to the channel, and drop a comment sharing which level your workflow is currently running at. Thanks so much for watching, and I will see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 11.16,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "breakdown",
+      "start": 0.4,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 0.72,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "clarify",
+      "start": 1.0,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 1.36,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.78,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 1.9,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "sits",
+      "start": 2.1,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "today,",
+      "start": 2.28,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 2.8,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "like,",
+      "start": 3.1,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 3.52,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.9,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.16,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "channel,",
+      "start": 4.2,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.6,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "drop",
+      "start": 4.84,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.02,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 5.14,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "sharing",
+      "start": 5.38,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 5.64,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "level",
+      "start": 5.9,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.18,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 6.36,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 6.66,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "currently",
+      "start": 6.84,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 7.02,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "at.",
+      "start": 7.28,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 8.0,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 8.4,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 8.5,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 8.64,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 8.74,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.18,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "I",
+      "start": 9.52,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 9.6,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 9.7,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 9.84,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 9.96,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.04,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 10.14,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 10.3,
+      "end": 10.52,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4
+    },
+    {
+      "word": "breakdown",
+      "start": 0.4,
+      "end": 0.72
+    },
+    {
+      "word": "helped",
+      "start": 0.72,
+      "end": 1.0
+    },
+    {
+      "word": "clarify",
+      "start": 1.0,
+      "end": 1.36
+    },
+    {
+      "word": "where",
+      "start": 1.36,
+      "end": 1.78
+    },
+    {
+      "word": "your",
+      "start": 1.78,
+      "end": 1.9
+    },
+    {
+      "word": "team",
+      "start": 1.9,
+      "end": 2.1
+    },
+    {
+      "word": "sits",
+      "start": 2.1,
+      "end": 2.28
+    },
+    {
+      "word": "today,",
+      "start": 2.28,
+      "end": 2.6
+    },
+    {
+      "word": "hit",
+      "start": 2.8,
+      "end": 3.1
+    },
+    {
+      "word": "like,",
+      "start": 3.1,
+      "end": 3.34
+    },
+    {
+      "word": "subscribe",
+      "start": 3.52,
+      "end": 3.9
+    },
+    {
+      "word": "to",
+      "start": 3.9,
+      "end": 4.16
+    },
+    {
+      "word": "the",
+      "start": 4.16,
+      "end": 4.2
+    },
+    {
+      "word": "channel,",
+      "start": 4.2,
+      "end": 4.48
+    },
+    {
+      "word": "and",
+      "start": 4.6,
+      "end": 4.84
+    },
+    {
+      "word": "drop",
+      "start": 4.84,
+      "end": 5.02
+    },
+    {
+      "word": "a",
+      "start": 5.02,
+      "end": 5.14
+    },
+    {
+      "word": "comment",
+      "start": 5.14,
+      "end": 5.38
+    },
+    {
+      "word": "sharing",
+      "start": 5.38,
+      "end": 5.64
+    },
+    {
+      "word": "which",
+      "start": 5.64,
+      "end": 5.9
+    },
+    {
+      "word": "level",
+      "start": 5.9,
+      "end": 6.18
+    },
+    {
+      "word": "your",
+      "start": 6.18,
+      "end": 6.36
+    },
+    {
+      "word": "workflow",
+      "start": 6.36,
+      "end": 6.66
+    },
+    {
+      "word": "is",
+      "start": 6.66,
+      "end": 6.84
+    },
+    {
+      "word": "currently",
+      "start": 6.84,
+      "end": 7.02
+    },
+    {
+      "word": "running",
+      "start": 7.02,
+      "end": 7.28
+    },
+    {
+      "word": "at.",
+      "start": 7.28,
+      "end": 7.54
+    },
+    {
+      "word": "Thanks",
+      "start": 8.0,
+      "end": 8.4
+    },
+    {
+      "word": "so",
+      "start": 8.4,
+      "end": 8.5
+    },
+    {
+      "word": "much",
+      "start": 8.5,
+      "end": 8.64
+    },
+    {
+      "word": "for",
+      "start": 8.64,
+      "end": 8.74
+    },
+    {
+      "word": "watching,",
+      "start": 8.74,
+      "end": 9.04
+    },
+    {
+      "word": "and",
+      "start": 9.18,
+      "end": 9.52
+    },
+    {
+      "word": "I",
+      "start": 9.52,
+      "end": 9.6
+    },
+    {
+      "word": "will",
+      "start": 9.6,
+      "end": 9.7
+    },
+    {
+      "word": "see",
+      "start": 9.7,
+      "end": 9.84
+    },
+    {
+      "word": "you",
+      "start": 9.84,
+      "end": 9.96
+    },
+    {
+      "word": "in",
+      "start": 9.96,
+      "end": 10.04
+    },
+    {
+      "word": "the",
+      "start": 10.04,
+      "end": 10.14
+    },
+    {
+      "word": "next",
+      "start": 10.14,
+      "end": 10.3
+    },
+    {
+      "word": "one.",
+      "start": 10.3,
+      "end": 10.52
+    }
+  ]
+}

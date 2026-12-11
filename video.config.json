@@ -30,23 +30,69 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The AI Speed Paradox",
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-org-vs-dev",
+      "title": "Individual Speed vs. Factory Maturity",
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "03-level-1-wall",
+      "title": "Level 1: Assisted Coding & The Review Wall",
       "paragraphs": [
-        3
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "04-level-2-loops",
+      "title": "Level 2: Parallel Agents & Verification Loops",
+      "paragraphs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-level-3-pipelines",
+      "title": "Level 3: Event-Triggered Pipelines & Stripe Minions",
+      "paragraphs": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "06-level-4-dark-factory",
+      "title": "Level 4: The Dark Factory & StrongDM",
+      "paragraphs": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "07-the-real-ceiling",
+      "title": "The Comprehension Debt Trap",
+      "paragraphs": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "08-recap-and-outro",
+      "title": "Diagnostic Scorecard, Recap & Outro",
+      "paragraphs": [
+        18,
+        19
       ]
     }
   ]
