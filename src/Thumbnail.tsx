@@ -78,7 +78,7 @@ export const Thumbnail: React.FC = () => {
           <div
             style={{
               fontFamily: TOKENS.fonts.display,
-              fontSize: 86,
+              fontSize: 70,
               fontWeight: 800,
               lineHeight: 1.04,
               letterSpacing: "-0.03em",
@@ -178,7 +178,9 @@ export const ThumbnailB: React.FC = () => {
   return (
     <Backdrop>
       <AbsoluteFill style={{ padding: "52px 62px 62px 62px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <Eyebrow tone="rose">WHY AI PRs WAIT 5x LONGER</Eyebrow>
+        <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+          <Eyebrow tone="rose">WHY AI PRs WAIT 5x LONGER</Eyebrow>
+        </div>
         <div style={{ display: "flex", alignItems: "center", gap: 36, marginTop: 6 }}>
           <div style={{ textAlign: "center" }}>
             <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 24, fontWeight: 800, color: TOKENS.colors.accentEmerald }}>HUMAN PRs</div>

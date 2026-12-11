@@ -212,11 +212,9 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
               >
                 <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 34, fontWeight: 800, color: TOKENS.colors.accent }}>REVIEW.md</span>
                 <span style={{ fontSize: 22, color: TOKENS.colors.textSecondary }}>human-written review policy</span>
-                {baseP > 0.01 ? (
-                  <span style={{ opacity: baseP, display: "inline-flex", alignItems: "center", gap: 8, color: TOKENS.colors.accentEmerald, fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 800 }}>
-                    <Lock size={22} /> BASE BRANCH ONLY
-                  </span>
-                ) : null}
+                <span style={{ opacity: baseP, width: 240, display: "inline-flex", alignItems: "center", gap: 8, color: TOKENS.colors.accentEmerald, fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 800 }}>
+                  <Lock size={22} /> BASE BRANCH ONLY
+                </span>
               </div>
             ) : null}
           </div>
@@ -377,7 +375,7 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
           </div>
 
           {proofP > 0.01 ? (
-            <div style={{ position: "absolute", right: 10, top: 170, width: 660, opacity: proofP, transform: `translateX(${interpolate(proofP, [0, 1], [44, 0])}px)` }}>
+            <div style={{ position: "absolute", right: 24, top: 170, width: 540, opacity: proofP, transform: `translateX(${interpolate(proofP, [0, 1], [16, 0])}px)` }}>
               <div
                 style={{
                   backgroundColor: TOKENS.colors.surface,

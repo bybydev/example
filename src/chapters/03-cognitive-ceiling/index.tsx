@@ -106,7 +106,7 @@ const CurveChart: React.FC<{
         <g opacity={assistP}>
           <line x1={xForLoc(408)} x2={xForLoc(408)} y1="60" y2="540" stroke={TOKENS.colors.accentWarm} strokeWidth="4" strokeDasharray="10 8" />
           <circle cx={xForLoc(408)} cy={yForPct(87)} r="12" fill={TOKENS.colors.accentWarm} stroke="#fff" strokeWidth="3" />
-          <text x={xForLoc(408) + 18} y="88" fill={TOKENS.colors.accentWarm} fontFamily={TOKENS.fonts.mono} fontSize="22" fontWeight="800">
+          <text x={xForLoc(408) + 18} y="148" fill={TOKENS.colors.accentWarm} fontFamily={TOKENS.fonts.mono} fontSize="22" fontWeight="800">
             408 LOC · AI-ASSISTED P75 · LinearB
           </text>
           <g transform={`translate(${xForLoc(408) + 18} ${yForPct(70)}) scale(${pillPulse})`}>
@@ -149,7 +149,7 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
 
   const codeReveal = progressBetween(frame, beat5.start + 10, illusionCue + 30);
   const illusionP = springAt(frame, fps, illusionCue);
-  const glide5P = progressBetween(frame, auditedCue, auditedCue + 48);
+  const glide5P = progressBetween(frame, auditedCue, auditedCue + 40);
   const defectBars: Array<{ label: string; value: string; pct: number; tone: "rose" | "amber" }> = [
     { label: "Logic & Correctness", value: "+75%", pct: 58, tone: "rose" },
     { label: "Error Handling & Concurrency", value: "~2x", pct: 74, tone: "amber" },
@@ -224,7 +224,7 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
               left: 1010,
               top: 60,
               width: 700,
-              opacity: springAt(frame, fps, auditedCue + 10),
+              opacity: springAt(frame, fps, auditedCue + 26),
             }}
           >
             {frame >= auditedCue ? (
@@ -242,7 +242,7 @@ export const CognitiveCeilingChapter: React.FC<ChapterComponentProps> = ({ chapt
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginBottom: 24 }}>
                   <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 52, fontWeight: 800, color: TOKENS.colors.textPrimary }}>10.83</span>
-                  <span style={{ fontSize: 24, color: TOKENS.colors.textSecondary }}>vs 6.45 issues/PR · AI vs human</span>
+                  <span style={{ fontSize: 22, color: TOKENS.colors.textSecondary }}>vs 6.45 issues/PR</span>
                   <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 30, fontWeight: 800, color: TOKENS.colors.accentWarm }}>~1.7x</span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

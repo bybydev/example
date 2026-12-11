@@ -52,8 +52,8 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
   const window9 = sceneWindow(frame, beat9.start, beat9.end, { keepAtEnd: true });
 
   const botBadgeP = fadeIn(frame, beat7.start + 14, 16);
-  const glide7P = progressBetween(frame, maskingCue, maskingCue + 48);
-  const dashP = springAt(frame, fps, maskingCue + 10);
+  const glide7P = progressBetween(frame, maskingCue, maskingCue + 40);
+  const dashP = springAt(frame, fps, maskingCue + 30);
   const collapsed = frame >= collapseCue;
 
   const zoomP = progressBetween(frame, boundariesCue, boundariesCue + 52);
@@ -61,8 +61,8 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
   const violatesP = springAt(frame, fps, violatesCue);
   const duplicatesP = springAt(frame, fps, duplicatesCue);
 
-  const trapGlideP = progressBetween(frame, staleCue, staleCue + 46);
-  const trap2P = springAt(frame, fps, staleCue + 12);
+  const trapGlideP = progressBetween(frame, staleCue, staleCue + 40);
+  const trap2P = springAt(frame, fps, staleCue + 34);
   const filtersP = springAt(frame, fps, filtersCue);
   const rounds = frame >= bounceCue ? Math.min(9, 1 + Math.floor((frame - bounceCue) / 42)) : 1;
   const packetFwd = frame >= bounceCue ? ((frame - bounceCue) % 56) / 56 : 0;
@@ -96,7 +96,7 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
             style={{
               position: "absolute",
               left: "50%",
-              top: 110,
+              top: 70,
               width: 900,
               marginLeft: -450,
               transform: `translateX(${interpolate(glide7P, [0, 1], [0, -420])}px)`,
@@ -167,7 +167,7 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                           {label}
                         </div>
                       ) : (
-                        <div key={label} style={{ height: 50 }} />
+                        <div key={label} style={{ height: 54 }} />
                       );
                     })}
                   </div>
@@ -254,18 +254,19 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                 style={{
                   position: "absolute",
                   left: "50%",
-                  bottom: 18,
+                  bottom: 10,
                   transform: "translateX(-50%)",
                   opacity: fadeIn(frame, boundariesCue, 20),
+                  maxWidth: 760,
+                  textAlign: "center",
                   padding: "12px 24px",
-                  borderRadius: 999,
+                  borderRadius: 18,
                   backgroundColor: TONE_STYLES.rose.bg,
                   border: `2px solid ${TONE_STYLES.rose.border}`,
                   color: TOKENS.colors.accentRose,
                   fontFamily: TOKENS.fonts.mono,
                   fontSize: 22,
                   fontWeight: 800,
-                  whiteSpace: "nowrap",
                 }}
               >
                 Architecture · Cross-Service Boundaries · Business Rules — 70% Missed (Qodo)
@@ -303,7 +304,7 @@ export const BotsChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
             <SectionTitle title="Two New Automation Traps" tone="amber" style={{ marginBottom: 24 }} />
           </div>
 
-          <div style={{ position: "relative", height: 430 }}>
+          <div style={{ position: "relative", height: 340 }}>
             <div
               style={{
                 position: "absolute",

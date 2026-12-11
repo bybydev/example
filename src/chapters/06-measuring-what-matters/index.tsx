@@ -52,7 +52,7 @@ const MetricCard: React.FC<{
       }}
     >
       <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 800, color: t.main }}>
-        {num} · {title.toUpperCase()}
+        METRIC {num}
       </div>
       <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 33, fontWeight: 800, color: TOKENS.colors.textPrimary, marginTop: 10, lineHeight: 1.15 }}>{title}</div>
       <div style={{ fontSize: 22, color: TOKENS.colors.textSecondary, marginTop: 8 }}>{sub}</div>

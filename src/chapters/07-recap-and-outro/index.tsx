@@ -4,7 +4,7 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "../../lib/audio";
 import { TOKENS, TONE_STYLES } from "../../theme/tokens";
 import type { SemanticTone } from "../../theme/tokens";
-import { clipRange, cueFrame, sceneWindow, slideUpStyle, springAt } from "../../ui/motion";
+import { clipRange, cueFrame, progressBetween, sceneWindow, slideUpStyle, springAt } from "../../ui/motion";
 import { SceneBeat, SectionTitle } from "../../ui/primitives";
 import { OutroScene } from "../../ui/OutroScene";
 import { Stage } from "../../ui/Stage";
@@ -42,7 +42,7 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, justifyContent: "flex-start", minHeight: 520, position: "relative" }}>
             {frame < cues[0] ? (
-              <div style={{ position: "absolute", left: 0, right: 0, top: 170, display: "flex", justifyContent: "center" }}>
+              <div style={{ position: "absolute", left: 0, right: 0, top: 170, display: "flex", justifyContent: "center", opacity: 1 - progressBetween(frame, cues[0] - 18, cues[0]) }}>
                 <div style={slideUpStyle(frame, fps, beat.start + 14, 18)}>
                   <div style={{ padding: "24px 38px", borderRadius: 999, backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.emerald.border}`, fontFamily: TOKENS.fonts.display, fontSize: 36, fontWeight: 800, color: TOKENS.colors.textPrimary }}>
                     Unblock code review in an AI-first team

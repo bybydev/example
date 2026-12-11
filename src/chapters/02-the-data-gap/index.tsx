@@ -59,12 +59,12 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
   const sizeP = progressBetween(frame, beat2.start + 150, doubledCue + 30);
   const sizeStampP = springAt(frame, fps, doubledCue);
   const waitP = springAt(frame, fps, waitedCue);
-  const glideP = progressBetween(frame, harvardCue, harvardCue + 48);
-  const harvardPanelP = springAt(frame, fps, harvardCue + 8);
+  const glideP = progressBetween(frame, harvardCue, harvardCue + 36);
+  const harvardPanelP = springAt(frame, fps, harvardCue + 20);
   const mergeHighlight = frame >= stretchedCue;
 
   const chipsLabels = ["Trusting AI", "Integration", "Security", "Cost"] as const;
-  const gaugeP = springAt(frame, fps, paceCue);
+  const gaugeP = springAt(frame, fps, paceCue + 24);
   const manualP = springAt(frame, fps, manualCue);
 
   return (
@@ -196,7 +196,7 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
             <SectionTitle title="The #1 Delivery Constraint" tone="cyan" style={{ marginBottom: 30 }} />
           </div>
 
-          <div style={{ position: "relative", height: 520 }}>
+          <div style={{ position: "relative", height: 400 }}>
             <div
               style={{
                 position: "absolute",
@@ -291,7 +291,7 @@ export const DataGapChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                   padding: "26px 20px",
                 }}
               >
-                <GaugeRing percent={3.7} progress={progressBetween(frame, paceCue, paceCue + 48)} tone="rose" size={190} valueLabel="3.7%" />
+                <GaugeRing percent={3.7} progress={progressBetween(frame, paceCue + 24, paceCue + 72)} tone="rose" size={190} valueLabel="3.7%" />
                 <div style={{ textAlign: "center", fontSize: 21, color: TOKENS.colors.textSecondary, lineHeight: 1.35 }}>
                   Leaders: existing processes sufficient as agents scale
                 </div>
