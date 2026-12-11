@@ -19,7 +19,9 @@ export const EconomicChapter: React.FC<ChapterComponentProps> = ({ chapter, clip
   const rentCue = cueFrame(c14, "rent", 226, chapter.startFrame);
   const budgetsCue = cueFrame(c14, "budgets", 473, chapter.startFrame);
   const resolutionCue = cueFrame(c14, "resolution", 849, chapter.startFrame);
-  const strongerCue = cueFrame(c14, "stronger", 990, chapter.startFrame);
+  const strongerCue = cueFrame(c14, "stronger", 990, chapter.startFrame) - 45;
+  const assetCue = cueFrame(c14, "asset", 193, chapter.startFrame);
+  const dividendsCue = cueFrame(c14, "dividends", 760, chapter.startFrame);
 
   const amplifierCue = cueFrame(c15, "amplifier", 260, chapter.startFrame);
   const messyCue = cueFrame(c15, "messy", 365, chapter.startFrame);
@@ -31,7 +33,7 @@ export const EconomicChapter: React.FC<ChapterComponentProps> = ({ chapter, clip
   const budgetsProgress = progressBetween(frame, budgetsCue, budgetsCue + 40);
   const ledgerX = interpolate(budgetsProgress, [0, 1], [410, 0]);
   const prismGlow = frame >= amplifierCue;
-  const pulseScale = prismGlow ? 1 + Math.sin(Math.max(0, frame - amplifierCue) * 0.18) * 0.02 * Math.exp(-Math.max(0, frame - amplifierCue) * 0.04) : 1;
+  const pulseScale = prismGlow ? 1 + Math.sin(frame * 0.06) * 0.012 : 1;
 
   return (
     <Stage chapterIndex="06" chapterTitle={chapter.title} tone="cyan">
@@ -54,7 +56,7 @@ export const EconomicChapter: React.FC<ChapterComponentProps> = ({ chapter, clip
                   <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 32, fontWeight: 700, marginTop: 16, lineHeight: 1.25 }}>10,000 generated lines = free asset</div>
                   <div style={{ fontSize: 19, color: TOKENS.colors.textSecondary, marginTop: 12 }}>Ship it and move on.</div>
                 </Card>
-                <div style={{ position: "absolute", left: "4%", right: "4%", top: "46%", height: 6, borderRadius: 999, backgroundColor: TOKENS.colors.accentWarm, transform: `rotate(-4deg) scaleX(${progressBetween(frame, b14.start + 20, b14.start + 48)})`, transformOrigin: "left center" }} />
+                <div style={{ position: "absolute", left: "4%", right: "4%", top: "46%", height: 6, borderRadius: 999, backgroundColor: TOKENS.colors.accentWarm, transform: `rotate(-4deg) scaleX(${progressBetween(frame, assetCue, assetCue + 24)})`, transformOrigin: "left center" }} />
               </div>
               <Card tone="rose" glow padding={24} style={{ height: 300 }}>
                 <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, fontWeight: 800, letterSpacing: "0.08em", color: TOKENS.colors.accentRose }}>THE REALITY</div>
@@ -69,14 +71,15 @@ export const EconomicChapter: React.FC<ChapterComponentProps> = ({ chapter, clip
                 </div>
               ))}
             </div>
-            <div style={{ marginTop: 16, fontSize: 19, color: TOKENS.colors.textSecondary }}>
-              Most tech budgets already go to keeping existing systems running.
+            <div style={{ marginTop: 16, ...slideUpStyle(frame, fps, budgetsCue, 16) }}>
+              <span style={{ fontSize: 19, color: TOKENS.colors.textSecondary }}>Most tech budgets already go to keeping existing systems running.</span>
             </div>
           </div>
 
           <div style={slideUpStyle(frame, fps, budgetsCue, 20)}>
             <Card tone="emerald" glow padding={26}>
               <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, fontWeight: 800, letterSpacing: "0.08em", color: TOKENS.colors.accentEmerald }}>SIG 2026 BENCHMARK · 30,000+ SYSTEMS</div>
+              <div style={{ ...slideUpStyle(frame, fps, dividendsCue, 14), marginTop: 10, fontSize: 19, color: TOKENS.colors.textSecondary }}>Maintainability pays real dividends.</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 18, marginTop: 20 }}>
                 <div style={slideUpStyle(frame, fps, resolutionCue, 18)}>
                   <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 56, fontWeight: 900, color: TOKENS.colors.accentEmerald }}>−30%</div>
@@ -103,8 +106,8 @@ export const EconomicChapter: React.FC<ChapterComponentProps> = ({ chapter, clip
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 26, transform: `translateX(${interpolate(progressBetween(frame, messyCue - 24, messyCue + 26), [0, 1], [300, 0])}px)` }}>
               <div style={{ transform: `scale(${pulseScale})`, width: 260, height: 260, transformOrigin: "center center" }}>
                 <div style={{ width: 260, height: 260, transform: "rotate(45deg)", borderRadius: 36, border: `3px solid ${TOKENS.colors.accent}`, backgroundColor: TOKENS.colors.surfaceElevated, boxShadow: prismGlow ? `0 0 54px ${TOKENS.colors.accentGlow}` : "0 16px 36px rgba(0,0,0,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <div style={{ transform: "rotate(-45deg)", textAlign: "center", padding: 20 }}>
-                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 27, fontWeight: 700, lineHeight: 1.2 }}>Autonomous Coding Agents</div>
+                  <div style={{ transform: "rotate(-45deg)", textAlign: "center", padding: 10, width: 200 }}>
+                    <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 24, fontWeight: 700, lineHeight: 1.15 }}>Autonomous Coding Agents</div>
                     <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, fontWeight: 800, color: TOKENS.colors.accent, marginTop: 8 }}>AMPLIFIER</div>
                   </div>
                 </div>

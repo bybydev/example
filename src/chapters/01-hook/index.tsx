@@ -17,6 +17,9 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
   const duplicationCue = cueFrame(clip, "duplication", 509, chapter.startFrame);
   const refactoringCue = cueFrame(clip, "refactoring", 583, chapter.startFrame);
   const compoundingCue = cueFrame(clip, "compounding", 1036, chapter.startFrame) - 24;
+  const auditCue = cueFrame(clip, "audit", 271, chapter.startFrame);
+  const linesCue = cueFrame(clip, "lines", 699, chapter.startFrame);
+  const quietlyCue = cueFrame(clip, "quietly", 756, chapter.startFrame);
 
   const window = sceneWindow(frame, beat.start, beat.end, { fadeInFrames: 0, keepAtEnd: true });
   const heroScale = interpolate(frame, [beat.start, beat.start + 18], [0.985, 1], {
@@ -50,12 +53,13 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
             {Array.from({ length: 26 }).map((_, i) => {
               const on = frame >= promiseCue + i * 3;
               return (
-                <div key={i} style={{ width: 30, height: 14, borderRadius: 999, backgroundColor: on ? TOKENS.colors.accentEmerald : "rgba(255,255,255,0.08)", boxShadow: on ? `0 0 12px ${TOKENS.colors.accentEmeraldGlow}` : "none", opacity: on ? 1 : 0.5 }} />
+                <div key={i} style={{ width: 30, height: 14, borderRadius: 999, backgroundColor: on ? TOKENS.colors.accentEmerald : "rgba(255,255,255,0.08)", boxShadow: on ? `0 0 12px ${TOKENS.colors.accentEmeraldGlow}` : "none", opacity: on ? Math.max(0.45, 0.72 + 0.28 * Math.sin(frame * 0.22 + i * 0.7)) : 0.5 }} />
               );
             })}
           </div>
-          <div style={{ height: 30, display: "flex", alignItems: "center" }}>
-            {frame >= promiseCue ? <Pill tone="emerald" size="sm">FEATURE COMMITS · FLEETS OF AGENTS LIVE</Pill> : null}
+          <div style={{ height: 30, display: "flex", alignItems: "center", justifyContent: "center", gap: 14 }}>
+            <div style={slideUpStyle(frame, fps, promiseCue, 14)}><Pill tone="emerald" size="sm">FEATURE COMMITS · FLEETS OF AGENTS LIVE</Pill></div>
+            <div style={slideUpStyle(frame, fps, auditCue, 14)}><Pill tone="cyan" size="sm">AUDITED: 623M REAL CODE CHANGES</Pill></div>
           </div>
 
           {/* Split ledger */}
@@ -70,6 +74,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                   <div style={{ width: `${dupProgress * 92}%`, height: "100%", backgroundColor: TOKENS.colors.accentRose, borderRadius: 999 }} />
                 </div>
                 <div style={{ marginTop: 12, fontSize: 19, color: TOKENS.colors.textSecondary }}>GitClear 2026 · 623M changes audited</div>
+                <div style={{ marginTop: 6, fontSize: 18, color: TOKENS.colors.accentRose, opacity: progressBetween(frame, linesCue, linesCue + 16) }}>fresh lines added effortlessly</div>
               </Card>
             </div>
             <div style={slideUpStyle(frame, fps, refactoringCue, 26)}>
@@ -82,12 +87,13 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                   <div style={{ width: `${refBarPct}%`, height: "100%", backgroundColor: TOKENS.colors.accentWarm, borderRadius: 999 }} />
                 </div>
                 <div style={{ marginTop: 12, fontSize: 19, color: TOKENS.colors.textSecondary }}>Deliberate refactoring collapses industry-wide</div>
+                <div style={{ marginTop: 6, fontSize: 18, color: TOKENS.colors.accentWarm, opacity: progressBetween(frame, quietlyCue, quietlyCue + 16) }}>healthy repos quietly become write-only</div>
               </Card>
             </div>
           </div>
 
           {/* Compounding hidden-tax curve */}
-          <div style={{ width: 1460, height: 196, position: "relative" }}>
+          <div style={{ width: 1460, ...slideUpStyle(frame, fps, compoundingCue, 20) }}><div style={{ height: 196, position: "relative" }}>
             <div style={{ position: "absolute", inset: 0, backgroundColor: TOKENS.colors.surface, border: `1.5px solid ${TONE_STYLES.rose.border}`, borderRadius: 22, boxShadow: frame >= compoundingCue ? `0 0 36px ${TOKENS.colors.accentRoseGlow}` : "0 14px 32px rgba(0,0,0,0.3)" }} />
             <svg width={1460} height={196} viewBox="0 0 1460 196" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
               <SvgPathDraw d="M 40 172 C 420 168, 760 150, 1040 104 S 1380 44, 1420 26" progress={curveProgress} tone="rose" strokeWidth={6} />
@@ -99,7 +105,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
             <div style={{ position: "absolute", right: 34, bottom: 20, fontFamily: TOKENS.fonts.mono, fontSize: 17, fontWeight: 700, color: TOKENS.colors.textSecondary }}>
               every future feature: slower · costlier · harder
             </div>
-          </div>
+          </div></div>
         </div>
       </SceneBeat>
     </Stage>

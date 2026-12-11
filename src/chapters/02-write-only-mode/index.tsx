@@ -27,6 +27,8 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
   const blocksCue = cueFrame(c2, "blocks", 358, chapter.startFrame);
   const copiedCue = cueFrame(c2, "copied", 727, chapter.startFrame);
   const modeCue = cueFrame(c2, "repositories", 955, chapter.startFrame) - 30;
+  const movedCue = cueFrame(c2, "moved", 535, chapter.startFrame);
+  const parallelCue = cueFrame(c3, "parallel", 700, chapter.startFrame);
 
   const connectivityCue = cueFrame(c3, "connectivity", 156, chapter.startFrame);
   const legacyCue = cueFrame(c3, "legacy", 431, chapter.startFrame);
@@ -38,6 +40,7 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
 
   const blocksProgress = progressBetween(frame, blocksCue, blocksCue + 42);
   const linesProgress = progressBetween(frame, copiedCue, copiedCue + 85);
+  const movedProgress = progressBetween(frame, movedCue, copiedCue + 70);
   const severProgress = progressBetween(frame, connectivityCue + 12, connectivityCue + 42);
   const surfaceProgress = progressBetween(frame, surfaceCue, surfaceCue + 40);
 
@@ -49,6 +52,7 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
       <Sfx name="pop-in" from={changesCue} volume={0.3} />
       <Sfx name="scale-up" from={blocksCue} volume={0.3} />
       <Sfx name="marker-draw" from={copiedCue} volume={0.28} />
+      <Sfx name="data-blip" from={movedCue} volume={0.24} />
       <Sfx name="magnetic-snap" from={Math.max(copiedCue + 80, modeCue)} volume={0.28} />
       <Sfx name="glitch-short" from={connectivityCue} volume={0.3} />
       <Sfx name="slide" from={legacyCue} volume={0.26} />
@@ -78,9 +82,9 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
                 <line key={i} x1={90} y1={120 + i * 100} x2={1600} y2={120 + i * 100} stroke="rgba(255,255,255,0.07)" strokeWidth={1.5} />
               ))}
               <SvgPathDraw d={copyPath} progress={linesProgress} tone="rose" strokeWidth={7} />
-              <SvgPathDraw d={movedPath} progress={linesProgress} tone="amber" strokeWidth={7} />
+              <SvgPathDraw d={movedPath} progress={movedProgress} tone="amber" strokeWidth={7} />
               <circle cx={1520} cy={138} r={10} fill={TOKENS.colors.accentRose} opacity={linesProgress > 0.92 ? 1 : 0} />
-              <circle cx={1520} cy={429} r={10} fill={TOKENS.colors.accentWarm} opacity={linesProgress > 0.92 ? 1 : 0} />
+              <circle cx={1520} cy={429} r={10} fill={TOKENS.colors.accentWarm} opacity={movedProgress > 0.92 ? 1 : 0} />
               {["2023", "2024", "2025", "2026"].map((y, i) => (
                 <text key={y} x={[490, 850, 1210, 1520][i]} y={545} textAnchor="middle" fill={TOKENS.colors.textSecondary} fontFamily={TOKENS.fonts.mono} fontSize={21} fontWeight={700}>{y}</text>
               ))}
@@ -89,7 +93,7 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
             <div style={{ position: "absolute", right: 8, top: 36, opacity: fadeIn(frame, copiedCue + 55, 14) }}>
               <Pill tone="rose" size="md">COPY / PASTE&nbsp;→&nbsp;15.7%</Pill>
             </div>
-            <div style={{ position: "absolute", right: 8, top: 438, opacity: fadeIn(frame, copiedCue + 55, 14) }}>
+            <div style={{ position: "absolute", right: 8, top: 456, opacity: fadeIn(frame, movedCue + 110, 14) }}>
               <Pill tone="amber" size="md">MOVED / REFACTORED&nbsp;→&nbsp;3.8%</Pill>
             </div>
           </div>
@@ -122,7 +126,7 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
                   <SvgLink key={i} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} progress={1} tone={severed ? "amber" : "cyan"} strokeWidth={3} opacity={severed ? 1 - severProgress : 0.9} />
                 ))}
                 {NODES.map(([x, y], i) => (
-                  <g key={i}>
+                  <g key={i} transform={`translate(${(i % 3 - 1) * 12 * severProgress} ${(i % 2 === 0 ? -1 : 1) * 9 * severProgress})`}>
                     <circle cx={x} cy={y} r={26} fill={TOKENS.colors.surfaceElevated} stroke={TONE_STYLES.cyan.border} strokeWidth={2.5} />
                     <circle cx={x} cy={y} r={8} fill={TOKENS.colors.accent} />
                   </g>
@@ -132,24 +136,25 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
             </Card>
 
             {/* Signal 2 */}
-            <Card tone="rose" padding={26}>
+            <div style={{ ...slideUpStyle(frame, fps, legacyCue, 20), height: 590 }}>
+            <Card tone="rose" padding={26} style={{ height: 590 }}>
               <div style={{ height: 44, display: "flex", alignItems: "center" }}>
                 <div style={slideUpStyle(frame, fps, legacyCue, 14)}>
                   <Pill tone="rose" size="md">−74% LEGACY MAINTENANCE EDITS</Pill>
                 </div>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 14 }}>
                 {["new/feature-a.ts", "new/feature-b.ts", "new/feature-c.ts"].map((f, i) => (
-                  <div key={f} style={{ ...slideUpStyle(frame, fps, surfaceCue + i * 12, 18), height: 62, borderRadius: 14, border: `1.5px solid ${TONE_STYLES.amber.border}`, backgroundColor: TONE_STYLES.amber.bg, display: "flex", alignItems: "center", padding: "0 20px", fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 700, color: TOKENS.colors.accentWarm }}>
+                  <div key={f} style={{ ...slideUpStyle(frame, fps, parallelCue + i * 12, 18), height: 76, borderRadius: 14, border: `1.5px solid ${TONE_STYLES.amber.border}`, backgroundColor: TONE_STYLES.amber.bg, display: "flex", alignItems: "center", padding: "0 20px", fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 700, color: TOKENS.colors.accentWarm }}>
                     {f}
                   </div>
                 ))}
-                <div style={{ height: 66, borderRadius: 14, backgroundColor: "#26314D", border: `1.5px solid ${TOKENS.colors.borderStrong}`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 20px" }}>
+                <div style={{ height: 80, borderRadius: 14, backgroundColor: "#26314D", border: `1.5px solid ${TOKENS.colors.borderStrong}`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 20px" }}>
                   <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 700, color: TOKENS.colors.textSecondary }}>LEGACY · &gt;12 MONTHS OLD</span>
                   <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, fontWeight: 800, color: TOKENS.colors.textMuted }}>❄ FROZEN</span>
                 </div>
               </div>
-              <div style={{ marginTop: 20, display: "flex", alignItems: "baseline", gap: 14 }}>
+              <div style={{ marginTop: 24, display: "flex", alignItems: "baseline", gap: 14 }}>
                 <span style={{ fontSize: 19, color: TOKENS.colors.textSecondary }}>Total maintenance surface:</span>
                 <AnimatedNumber from={28} to={100} progress={surfaceProgress} suffix="%" tone="amber" size={36} />
               </div>
@@ -157,6 +162,7 @@ export const WriteOnlyChapter: React.FC<ChapterComponentProps> = ({ chapter, cli
                 <div style={{ width: `${28 + surfaceProgress * 72}%`, height: "100%", backgroundColor: TOKENS.colors.accentWarm, borderRadius: 999 }} />
               </div>
             </Card>
+            </div>
           </div>
 
           <div style={{ display: "flex", justifyContent: "center", gap: 24, height: 76, alignItems: "center" }}>

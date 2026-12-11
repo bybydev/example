@@ -28,6 +28,7 @@ export const DeathSpiralChapter: React.FC<ChapterComponentProps> = ({ chapter, c
   const imitateCue = cueFrame(c9, "imitate", 424, chapter.startFrame);
   const draggingCue = cueFrame(c9, "dragging", 682, chapter.startFrame);
   const sabotagesCue = cueFrame(c9, "sabotages", 906, chapter.startFrame) - 18;
+  const templateCue = cueFrame(c9, "template", 376, chapter.startFrame);
 
   const w8 = sceneWindow(frame, b8.start, b8.end);
   const w9 = sceneWindow(frame, b9.start, b9.end, { keepAtEnd: true });
@@ -119,10 +120,12 @@ export const DeathSpiralChapter: React.FC<ChapterComponentProps> = ({ chapter, c
           <svg width={1680} height={800} viewBox="0 0 1680 800" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
             <SvgPathDraw d="M 90 60 L 1590 60 L 1590 740 L 90 740 Z" progress={progressBetween(frame, spiralCue, spiralCue + 55)} tone="rose" strokeWidth={3} opacity={0.45} />
             <SvgPathDraw d="M 620 150 L 1060 150" progress={progressBetween(frame, imitateCue, imitateCue + 30)} tone="cyan" strokeWidth={6} />
-            <SvgPathDraw d="M 1330 260 L 1330 555" progress={progressBetween(frame, imitateCue + 24, imitateCue + 54)} tone="rose" strokeWidth={6} />
+            <SvgPathDraw d="M 1330 245 L 1330 555" progress={progressBetween(frame, imitateCue + 24, imitateCue + 54)} tone="rose" strokeWidth={6} />
             <SvgPathDraw d="M 1060 590 L 620 590" progress={progressBetween(frame, draggingCue, draggingCue + 30)} tone="rose" strokeWidth={6} />
-            <SvgPathDraw d="M 350 555 L 350 260" progress={progressBetween(frame, draggingCue + 24, draggingCue + 54)} tone="rose" strokeWidth={6} />
-            {frame >= draggingCue ? <SvgPacket x1={350} y1={555} x2={350} y2={260} progress={packetP} tone="rose" radius={10} /> : null}
+            <SvgPathDraw d="M 350 555 L 350 245" progress={progressBetween(frame, draggingCue + 24, draggingCue + 54)} tone="rose" strokeWidth={6} />
+            {frame >= imitateCue + 54 ? <SvgPacket x1={620} y1={150} x2={1060} y2={150} progress={pulse(frame, imitateCue + 54, 70)} tone="cyan" radius={9} /> : null}
+            {frame >= imitateCue + 68 ? <SvgPacket x1={1330} y1={245} x2={1330} y2={555} progress={pulse(frame, imitateCue + 68, 70)} tone="rose" radius={9} /> : null}
+            {frame >= draggingCue ? <SvgPacket x1={350} y1={555} x2={350} y2={245} progress={packetP} tone="rose" radius={10} /> : null}
             {frame >= draggingCue ? <SvgPacket x1={1060} y1={590} x2={620} y2={590} progress={pulse(frame, draggingCue + 14, 55)} tone="rose" radius={10} /> : null}
           </svg>
 
@@ -163,6 +166,11 @@ export const DeathSpiralChapter: React.FC<ChapterComponentProps> = ({ chapter, c
             </div>
           </div>
 
+          <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}>
+            <div style={{ opacity: slideUpStyle(frame, fps, templateCue, 16).opacity * (frame < sabotagesCue ? 1 : 0), transform: slideUpStyle(frame, fps, templateCue, 16).transform }}>
+              <Pill tone="cyan" size="md">REPO FILES = THE AGENT'S REFERENCE TEMPLATE</Pill>
+            </div>
+          </div>
           <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}>
             <div style={slideUpStyle(frame, fps, sabotagesCue, 20)}>
               <Card tone="rose" glow padding={22} style={{ textAlign: "center", width: 520 }}>
