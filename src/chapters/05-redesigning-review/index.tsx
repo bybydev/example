@@ -233,7 +233,7 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
           </div>
 
           <svg width="1500" height="54" viewBox="0 0 1500 54" style={{ display: "block", margin: "0 auto", overflow: "visible" }}>
-            <SvgLink x1="750" y1="2" x2="750" y2="50" progress={progressBetween(frame, policyCue + 6, policyCue + 30)} tone="cyan" strokeWidth={3.5} arrow />
+            <SvgLink x1={750} y1={2} x2={750} y2={50} progress={progressBetween(frame, policyCue + 6, policyCue + 30)} tone="cyan" strokeWidth={3.5} arrow />
           </svg>
 
           <div
@@ -267,7 +267,7 @@ export const RedesigningReviewChapter: React.FC<ChapterComponentProps> = ({ chap
           </div>
 
           <svg width="1500" height="46" viewBox="0 0 1500 46" style={{ display: "block", margin: "0 auto", overflow: "visible" }}>
-            <SvgLink x1="750" y1="2" x2="750" y2="42" progress={progressBetween(frame, specializedCue, specializedCue + 26)} tone="emerald" strokeWidth={3.5} arrow />
+            <SvgLink x1={750} y1={2} x2={750} y2={42} progress={progressBetween(frame, specializedCue, specializedCue + 26)} tone="emerald" strokeWidth={3.5} arrow />
           </svg>
 
           <div style={{ minHeight: 210 }}>
