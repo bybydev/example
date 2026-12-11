@@ -231,7 +231,6 @@ export const PayingDownChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                     </div>
                   ) : null}
                   </div>
-                </div>
                 <div style={{ marginTop: 10, fontSize: 19, color: TOKENS.colors.textSecondary }}>Protected refactoring &amp; legacy budget — not leftover time.</div>
               </div>
               <div style={{ height: 52, display: "flex", alignItems: "center" }}>
@@ -309,6 +308,7 @@ export const PayingDownChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                       </div>
                     </div>
                   ) : null}
+                </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   {["behavioral tests green ✓", "hidden coupling traced", "dependencies modernized"].map((t, i) => (
