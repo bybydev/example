@@ -85,7 +85,7 @@ export const FromPromptsChapter: React.FC<ChapterComponentProps> = ({ chapter, c
               <Ring size={720} color={TONE_STYLES.emerald.main} glow={TONE_STYLES.emerald.glow} label="3 · Harness Engineering" sub="Tools · Sandboxes · Hooks · Loops" />
             ) : null}
             {frame < requestCue ? (
-              <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", textAlign: "center" }}>
+              <div style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%,-50%) scale(${1 + 0.03 * Math.sin(frame * 0.09)})`, textAlign: "center" }}>
                 <Pill tone="amber">THREE LAYERS</Pill>
                 <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 34, fontWeight: 700, marginTop: 16 }}>Prompt → Context → Harness</div>
               </div>
@@ -114,6 +114,10 @@ export const FromPromptsChapter: React.FC<ChapterComponentProps> = ({ chapter, c
                 Outer Harness — Your Repo · Your Leverage
               </div>
             </div>
+          ) : null}
+          {/* Dashed structural scaffold before the Inner Harness mounts (no label = no spoiler) */}
+          {frame < innerCue ? (
+            <div style={{ position: "absolute", left: 330, right: 330, top: 220, height: 380, borderRadius: 36, border: "2.5px dashed rgba(255,255,255,0.30)", opacity: 0.55 + 0.3 * Math.sin(frame * 0.08) }} />
           ) : null}
           {/* Inner harness */}
           {frame >= innerCue ? (

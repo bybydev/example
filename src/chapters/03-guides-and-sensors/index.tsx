@@ -3,7 +3,7 @@ import { FolderGit2, Leaf, Sparkles } from "lucide-react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "../../lib/audio";
 import { TOKENS, TONE_STYLES } from "../../theme/tokens";
-import { clipRange, cueFrame, progressBetween, pulse, sceneWindow, slideUpStyle, stagger } from "../../ui/motion";
+import { clipRange, cueFrame, progressBetween, sceneWindow, slideUpStyle, stagger } from "../../ui/motion";
 import { CodePanel, NodeBox, SvgLink, SvgPacket, SvgPathDraw } from "../../ui/diagrams";
 import type { CodeLine } from "../../ui/diagrams";
 import { Pill, SceneBeat } from "../../ui/primitives";
@@ -62,8 +62,9 @@ export const GuidesAndSensorsChapter: React.FC<ChapterComponentProps> = ({ chapt
   // Audit fix: smooth position glides (was a jump-cut) + header pulse for the long gap.
   const shipGlide = progressBetween(frame, shippedCue, shippedCue + 30);
   const auditGlide = progressBetween(frame, auditedCue, auditedCue + 30);
-  const guideGlow = frame >= steeringCue ? 18 + 26 * pulse(frame, steeringCue, 55) : 0;
-  const sensorGlow = frame >= repairCue ? 18 + 26 * pulse(frame, repairCue, 55) : 0;
+  // Smooth sine glow (pulse() sawtooth snapped back each cycle).
+  const guideGlow = frame >= steeringCue ? 31 + 13 * Math.sin((frame - steeringCue) * 0.11) : 0;
+  const sensorGlow = frame >= repairCue ? 31 + 13 * Math.sin((frame - repairCue) * 0.11) : 0;
   const monoScale = frame >= mapCue ? interpolate(progressBetween(frame, mapCue, mapCue + 36), [0, 1], [1, 0.52]) : 1;
   const gardenP = progressBetween(frame, gardeningCue, gardeningCue + 36);
 
@@ -92,11 +93,16 @@ export const GuidesAndSensorsChapter: React.FC<ChapterComponentProps> = ({ chapt
 
       {/* P4 — 2x2 matrix */}
       <SceneBeat window={w4}>
-        <div style={{ padding: "10px 30px 0" }}>
+        <div style={{ padding: "10px 30px 0", position: "relative" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 20 }}>
             <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, letterSpacing: "0.06em", color: TOKENS.colors.textSecondary }}>FOWLER / BÖCKELER 2×2 CONTROL MATRIX</span>
             <span style={{ fontSize: 18, color: TOKENS.colors.textMuted }}>Computational (top) vs Inferential (bottom)</span>
           </div>
+          {frame < steeringCue ? (
+            <div style={{ position: "absolute", left: "50%", top: 380, transform: "translateX(-50%)", zIndex: 3 }}>
+              <Pill tone="cyan" size="lg">FEEDFORWARD GUIDES × FEEDBACK SENSORS</Pill>
+            </div>
+          ) : null}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28 }}>
             {/* Column headers */}
             <div style={{ height: 92, borderRadius: 20, padding: "18px 26px", backgroundColor: frame >= steeringCue ? TONE_STYLES.cyan.bg : "rgba(255,255,255,0.03)", border: `2px solid ${frame >= steeringCue ? TOKENS.colors.accent : TOKENS.colors.border}`, boxShadow: frame >= steeringCue ? `0 0 ${guideGlow}px ${TOKENS.colors.accentGlow}` : "none" }}>
@@ -179,9 +185,9 @@ export const GuidesAndSensorsChapter: React.FC<ChapterComponentProps> = ({ chapt
               <div style={{ display: "flex", gap: 16 }}>
                 {["docs/architecture/", "plans/active/", "quality-grades.md"].map((p, i) => (
                   <div key={p} style={{ ...slideUpStyle(frame, fps, mapCue + 18 + i * 8, 18), flex: 1 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center", backgroundColor: TONE_STYLES.cyan.bg, border: `1.5px solid ${TONE_STYLES.cyan.border}`, borderRadius: 14, padding: "12px 10px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center", backgroundColor: TONE_STYLES.cyan.bg, border: `1.5px solid ${TONE_STYLES.cyan.border}`, borderRadius: 14, padding: "12px 6px" }}>
                       <FolderGit2 size={18} color={TOKENS.colors.accent} />
-                      <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, fontWeight: 700, color: TOKENS.colors.textPrimary }}>{p}</span>
+                      <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 13, fontWeight: 700, color: TOKENS.colors.textPrimary, whiteSpace: "nowrap" }}>{p}</span>
                     </div>
                   </div>
                 ))}
@@ -195,7 +201,7 @@ export const GuidesAndSensorsChapter: React.FC<ChapterComponentProps> = ({ chapt
                     </div>
                   </div>
                   {gardenP > 0.6 ? (
-                    <div style={{ ...slideUpStyle(frame, fps, gardeningCue + 26, 16), position: "absolute", right: 0, top: 48 }}>
+                    <div style={{ ...slideUpStyle(frame, fps, gardeningCue + 20, 16), position: "absolute", right: 0, top: 48 }}>
                       <Pill tone="emerald" size="md">Sync Drift PR opened</Pill>
                     </div>
                   ) : null}

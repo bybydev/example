@@ -40,8 +40,11 @@ export const FirstOuterHarnessChapter: React.FC<ChapterComponentProps> = ({ chap
   const w14 = sceneWindow(frame, b14.start, b14.end);
   const w15 = sceneWindow(frame, b15.start, b15.end, { keepAtEnd: true });
 
-  const stepShift = frame >= hooksCue ? interpolate(progressBetween(frame, hooksCue, hooksCue + 36), [0, 1], [0, -300]) : 0;
-  const step3Shift = frame >= ticketsCue ? interpolate(progressBetween(frame, ticketsCue, ticketsCue + 36), [0, 1], [0, -300]) : 0;
+  // Audit fix: fixed-width row containers. The first card starts translated to the
+  // centered position *inside* the fixed row and slides into its slot as card 2 mounts —
+  // no re-centering jump and no off-canvas shift (previous -300px shift overflowed left).
+  const step1X = interpolate(progressBetween(frame, hooksCue, hooksCue + 36), [0, 1], [378, 0]);
+  const step3X = interpolate(progressBetween(frame, ticketsCue, ticketsCue + 36), [0, 1], [398, 0]);
   const policeP = progressBetween(frame, policingCue, policingCue + 40);
 
   const pillars = ["Product Intent", "Architectural Invariants", "Verification Design", "High-Stakes Tradeoffs"];
@@ -69,7 +72,8 @@ export const FirstOuterHarnessChapter: React.FC<ChapterComponentProps> = ({ chap
             <div style={{ marginTop: 120 }}><Pill tone="cyan" size="lg">No Heavy Framework Required</Pill></div>
           ) : null}
           {frame >= sprawlingCue ? (
-            <div style={{ display: "flex", gap: 36, marginTop: 30, transform: `translateX(${stepShift}px)` }}>
+            <div style={{ display: "flex", gap: 36, marginTop: 30, width: 1476 }}>
+              <div style={{ transform: `translateX(${step1X}px)` }}>
               <div style={{ ...slideUpStyle(frame, fps, sprawlingCue, 24), width: 720 }}>
                 <NodeBox tag="STEP 1" title="Trim to ~100-Line Map" subtitle="AGENTS.md → docs/ + plans/" tone="cyan" glow>
                   <div style={{ marginTop: 16, transform: frame >= trimCue ? `scaleY(${interpolate(progressBetween(frame, trimCue, trimCue + 36), [0, 1], [1, 0.45])}) scaleX(0.9)` : "none", transformOrigin: "top left", display: "flex", flexDirection: "column", gap: 8 }}>
@@ -79,6 +83,7 @@ export const FirstOuterHarnessChapter: React.FC<ChapterComponentProps> = ({ chap
                   </div>
                   <div style={{ fontSize: 18, color: TOKENS.colors.textSecondary, marginTop: 14 }}>Versioned architecture docs · conventions · active plans</div>
                 </NodeBox>
+              </div>
               </div>
               {frame >= hooksCue ? (
                 <div style={{ ...slideUpStyle(frame, fps, hooksCue, 24), width: 720 }}>
@@ -103,9 +108,15 @@ export const FirstOuterHarnessChapter: React.FC<ChapterComponentProps> = ({ chap
       {/* P14 — Steps 3 & 4 */}
       <SceneBeat window={w14}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 30 }}>
-          <div style={{ display: "flex", gap: 36, transform: `translateX(${step3Shift}px)` }}>
+          <div style={{ display: "flex", gap: 36, width: 1556 }}>
+            <div style={{ transform: `translateX(${step3X}px)` }}>
             <div style={{ width: 760 }}>
               <NodeBox tag="STEP 3" title="Isolated Live App Sandbox" subtitle="Reproducible runtime before any PR" tone="cyan" glow>
+                {frame < launchCue ? (
+                  <div style={{ marginTop: 18, height: 170, borderRadius: 16, border: `2px dashed ${TONE_STYLES.cyan.border}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, letterSpacing: "0.08em", color: TOKENS.colors.textSecondary }}>ISOLATED SANDBOX</span>
+                  </div>
+                ) : null}
                 {frame >= launchCue ? (
                   <div style={{ marginTop: 18, display: "flex", flexDirection: "column", gap: 12 }}>
                     {[
@@ -126,6 +137,7 @@ export const FirstOuterHarnessChapter: React.FC<ChapterComponentProps> = ({ chap
                   </div>
                 ) : null}
               </NodeBox>
+            </div>
             </div>
             {frame >= ticketsCue ? (
               <div style={{ ...slideUpStyle(frame, fps, ticketsCue, 24), width: 760 }}>
@@ -173,7 +185,7 @@ export const FirstOuterHarnessChapter: React.FC<ChapterComponentProps> = ({ chap
               }
             />
             {frame >= removingCue && frame < policingCue ? (
-              <div style={{ ...slideUpStyle(frame, fps, removingCue, 14), position: "absolute", right: 20, top: 152 }}>
+              <div style={{ ...slideUpStyle(frame, fps, removingCue, 14), position: "absolute", right: 20, top: 178 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, backgroundColor: TOKENS.colors.surface, border: `1.5px solid ${TOKENS.colors.border}`, borderRadius: 999, padding: "8px 18px" }}>
                   <X size={17} color={TONE_STYLES.rose.main} />
                   <span style={{ fontSize: 18, color: TOKENS.colors.textMuted, textDecoration: "line-through" }}>Replace Humans</span>

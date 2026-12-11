@@ -69,7 +69,9 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                       <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 31, fontWeight: 700, color: TOKENS.colors.textPrimary }}>{row.text}</span>
                     </div>
                   ) : (
-                    <div style={{ height: 92 }} />
+                    <div style={{ height: 92, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {i === 0 ? <Pill tone="emerald" size="lg">THE PLAYBOOK — 5 RULES</Pill> : null}
+                    </div>
                   )}
                 </div>
               );

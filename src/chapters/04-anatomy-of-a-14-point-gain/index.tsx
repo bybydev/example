@@ -136,7 +136,7 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
       {/* P8 — loop detection + constraint paradox chart */}
       <SceneBeat window={w8}>
         <div style={{ display: "flex", gap: 60, padding: "20px 40px", alignItems: "center" }}>
-          <div style={{ width: frame >= worseCue ? 560 : 760, transition: "width 0.4s" }}>
+          <div style={{ width: interpolate(progressBetween(frame, worseCue, worseCue + 36), [0, 1], [760, 560]) }}>
             <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, fontWeight: 800, letterSpacing: "0.06em", color: TOKENS.colors.accent, marginBottom: 16 }}>
               MIDDLEWARE #3 · LOOP DETECTION
             </div>

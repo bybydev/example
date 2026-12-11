@@ -52,6 +52,8 @@ export const SteeringLoopChapter: React.FC<ChapterComponentProps> = ({ chapter, 
   const w12 = sceneWindow(frame, b12.start, b12.end, { keepAtEnd: true });
 
   const orbitP = progressBetween(frame, systemsCue, systemsCue + 36);
+  // Audit fix: Node 1 starts centered in the loop canvas, glides to its corner on "struggles".
+  const suggP = progressBetween(frame, strugglesCue, strugglesCue + 36);
   // Audit fix: scripted-example chips break the long executable->worktree static hold.
   const formatCue = cueFrame(c11, "format", Math.round(d11 * 0.36), chapter.startFrame);
   const validateCue = cueFrame(c11, "validate", Math.round(d11 * 0.38), chapter.startFrame);
@@ -85,7 +87,7 @@ export const SteeringLoopChapter: React.FC<ChapterComponentProps> = ({ chapter, 
           </div>
 
           {/* Guess shortcut decoy, crossed out on struggles */}
-          <div style={{ position: "absolute", top: 120, left: "50%", transform: "translateX(180px)", opacity: 1 }}>
+          <div style={{ position: "absolute", top: 120, left: "50%", transform: `translateX(180px) scale(${frame < strugglesCue ? 1 + 0.04 * Math.sin(frame * 0.1) : 1})`, opacity: 1 }}>
             <div style={{ position: "relative", backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.rose.border}`, borderRadius: 18, padding: "14px 22px", display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, fontWeight: 800, color: TONE_STYLES.rose.main }}>Guess Prompt Tweak</span>
               {frame >= strugglesCue ? (
@@ -99,7 +101,7 @@ export const SteeringLoopChapter: React.FC<ChapterComponentProps> = ({ chapter, 
           </div>
 
           {/* Rectangle loop nodes: N1 top-left, N2 bottom-left, N3 bottom-right, N4 top-right */}
-          <div style={{ position: "absolute", top: 210, left: 180, width: 640 }}>
+          <div style={{ position: "absolute", top: interpolate(suggP, [0, 1], [355, 210]), left: interpolate(suggP, [0, 1], [560, 180]), width: 640 }}>
             <LoopNode step="STEP 1" title="1. Run Real Ticket" detail="A real failure on a real ticket — start from evidence." tone="cyan" />
           </div>
           <div style={{ position: "absolute", top: 210, right: 180, width: 640 }}>
@@ -213,6 +215,9 @@ export const SteeringLoopChapter: React.FC<ChapterComponentProps> = ({ chapter, 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 36, transform: frame >= assumptionCue ? "translateY(-36px) scale(0.94)" : "none", transformOrigin: "top center" }}>
             <div style={{ height: 380, borderRadius: 28, backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.amber.border}`, padding: 32 }}>
               <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, fontWeight: 800, letterSpacing: "0.08em", color: TONE_STYLES.amber.main }}>SOLO AGENT</div>
+              {frame < unplayableCue ? (
+                <div style={{ marginTop: 22, fontSize: 21, color: TOKENS.colors.textSecondary, lineHeight: 1.5 }}>One agent. One prompt.<br />No review loop.</div>
+              ) : null}
               {frame >= unplayableCue ? (
                 <div style={slideUpStyle(frame, fps, unplayableCue, 20)}>
                   <div style={{ display: "flex", gap: 28, marginTop: 20, alignItems: "baseline" }}>
@@ -226,6 +231,9 @@ export const SteeringLoopChapter: React.FC<ChapterComponentProps> = ({ chapter, 
             </div>
             <div style={{ height: 380, borderRadius: 28, backgroundColor: TOKENS.colors.surface, border: `2px solid ${TONE_STYLES.cyan.border}`, padding: 32 }}>
               <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, fontWeight: 800, letterSpacing: "0.08em", color: TOKENS.colors.accent }}>3-AGENT FULL HARNESS</div>
+              {frame < spentCue ? (
+                <div style={{ marginTop: 22, fontSize: 21, color: TOKENS.colors.textSecondary, lineHeight: 1.5 }}>Planner + Generator +<br />Evaluator. Three agents.</div>
+              ) : null}
               {frame >= spentCue ? (
                 <div style={slideUpStyle(frame, fps, spentCue, 20)}>
                   <div style={{ display: "flex", gap: 28, marginTop: 20, alignItems: "baseline" }}>
