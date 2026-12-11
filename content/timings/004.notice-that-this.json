@@ -1,0 +1,1242 @@
+{
+  "audio": "004.notice-that-this.mp3",
+  "paragraph": 4,
+  "text": "Notice that this hidden tax does not show up as broken builds. Every pull request compiles, passes local unit tests, and merges cleanly while quietly injecting four structural mutations into your codebase. The first mutation is duplicative reinvention. Autonomous agents optimize for solving the active ticket within a narrow slice of files. When an agent scans nearby modules, writing a fresh twenty line helper is far cheaper and safer than hunting down an existing utility and refactoring its signature. Weeks later, four subtle copies of the same pricing or validation logic live across separate folders. When a business rule changes, fixing one duplicate while missing three others spawns silent production bugs.",
+  "transcript": "Notice that this hidden tax does not show up as broken builds. Every pull request compiles, passes local unit tests, and merges cleanly while quietly injecting four structural mutations into your codebase. The first mutation is duplicative reinvention. Autonomous agents optimize for solving the active ticket within a narrow slice of files. When an agent scans nearby modules, writing a fresh 20-line helper is far cheaper and safer than hunting down an existing utility and refactoring its signature. Weeks later, four subtle copies of the same pricing or validation logic live across separate folders. When a business rule changes, fixing one duplicate while missing three others spawns silent production bugs.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 36.56,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Notice",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 0.38,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.54,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 0.72,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "tax",
+      "start": 0.96,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 1.2,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 1.44,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "show",
+      "start": 1.64,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 1.86,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 2.06,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "broken",
+      "start": 2.14,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "builds.",
+      "start": 2.36,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 2.98,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 3.5,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 3.76,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "compiles,",
+      "start": 4.02,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "passes",
+      "start": 4.76,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 5.1,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "unit",
+      "start": 5.36,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "tests,",
+      "start": 5.64,
+      "end": 6.02,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.16,
+      "end": 6.4,
+      "match": "exact"
+    },
+    {
+      "word": "merges",
+      "start": 6.4,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "cleanly",
+      "start": 6.7,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 7.14,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 7.32,
+      "end": 7.68,
+      "match": "exact"
+    },
+    {
+      "word": "injecting",
+      "start": 7.68,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 8.22,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "structural",
+      "start": 8.32,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "mutations",
+      "start": 8.8,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 9.24,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 9.56,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "codebase.",
+      "start": 9.7,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 10.46,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 10.98,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "mutation",
+      "start": 11.16,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 11.54,
+      "end": 11.92,
+      "match": "exact"
+    },
+    {
+      "word": "duplicative",
+      "start": 11.92,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "reinvention.",
+      "start": 12.38,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "Autonomous",
+      "start": 13.56,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 14.08,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "optimize",
+      "start": 14.26,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 14.74,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "solving",
+      "start": 15.06,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.32,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "active",
+      "start": 15.5,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 15.74,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "within",
+      "start": 16.02,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.34,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "narrow",
+      "start": 16.5,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "slice",
+      "start": 16.7,
+      "end": 16.88,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 16.88,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "files.",
+      "start": 17.1,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 17.72,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 18.14,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 18.24,
+      "end": 18.48,
+      "match": "exact"
+    },
+    {
+      "word": "scans",
+      "start": 18.48,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "nearby",
+      "start": 18.7,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "modules,",
+      "start": 19.06,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "writing",
+      "start": 19.78,
+      "end": 20.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.02,
+      "end": 20.16,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 20.16,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 20.38,
+      "end": 20.66,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 20.66,
+      "end": 20.88,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 20.88,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 21.1,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "far",
+      "start": 21.32,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "cheaper",
+      "start": 21.5,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.86,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "safer",
+      "start": 22.12,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 22.4,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "hunting",
+      "start": 22.6,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 22.8,
+      "end": 23.06,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 23.06,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "existing",
+      "start": 23.26,
+      "end": 23.5,
+      "match": "exact"
+    },
+    {
+      "word": "utility",
+      "start": 23.5,
+      "end": 23.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.9,
+      "end": 24.42,
+      "match": "exact"
+    },
+    {
+      "word": "refactoring",
+      "start": 24.42,
+      "end": 25.0,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 25.0,
+      "end": 25.16,
+      "match": "exact"
+    },
+    {
+      "word": "signature.",
+      "start": 25.16,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "Weeks",
+      "start": 26.04,
+      "end": 26.56,
+      "match": "exact"
+    },
+    {
+      "word": "later,",
+      "start": 26.56,
+      "end": 26.7,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 26.84,
+      "end": 27.02,
+      "match": "exact"
+    },
+    {
+      "word": "subtle",
+      "start": 27.02,
+      "end": 27.34,
+      "match": "exact"
+    },
+    {
+      "word": "copies",
+      "start": 27.34,
+      "end": 27.7,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 27.7,
+      "end": 27.86,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 27.86,
+      "end": 27.92,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 27.92,
+      "end": 28.14,
+      "match": "exact"
+    },
+    {
+      "word": "pricing",
+      "start": 28.14,
+      "end": 28.52,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 28.52,
+      "end": 28.68,
+      "match": "exact"
+    },
+    {
+      "word": "validation",
+      "start": 28.68,
+      "end": 28.98,
+      "match": "exact"
+    },
+    {
+      "word": "logic",
+      "start": 28.98,
+      "end": 29.48,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 29.48,
+      "end": 29.92,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 29.92,
+      "end": 30.2,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 30.2,
+      "end": 30.56,
+      "match": "exact"
+    },
+    {
+      "word": "folders.",
+      "start": 30.56,
+      "end": 30.94,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 31.18,
+      "end": 31.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 31.72,
+      "end": 31.8,
+      "match": "exact"
+    },
+    {
+      "word": "business",
+      "start": 31.8,
+      "end": 32.0,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 32.0,
+      "end": 32.22,
+      "match": "exact"
+    },
+    {
+      "word": "changes,",
+      "start": 32.22,
+      "end": 32.54,
+      "match": "exact"
+    },
+    {
+      "word": "fixing",
+      "start": 32.76,
+      "end": 33.1,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 33.1,
+      "end": 33.32,
+      "match": "exact"
+    },
+    {
+      "word": "duplicate",
+      "start": 33.32,
+      "end": 33.7,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 33.7,
+      "end": 33.96,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 33.96,
+      "end": 34.16,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 34.16,
+      "end": 34.48,
+      "match": "exact"
+    },
+    {
+      "word": "others",
+      "start": 34.48,
+      "end": 34.74,
+      "match": "exact"
+    },
+    {
+      "word": "spawns",
+      "start": 34.74,
+      "end": 35.3,
+      "match": "exact"
+    },
+    {
+      "word": "silent",
+      "start": 35.3,
+      "end": 35.54,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 35.54,
+      "end": 35.84,
+      "match": "exact"
+    },
+    {
+      "word": "bugs.",
+      "start": 35.84,
+      "end": 36.16,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Notice",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "that",
+      "start": 0.38,
+      "end": 0.54
+    },
+    {
+      "word": "this",
+      "start": 0.54,
+      "end": 0.72
+    },
+    {
+      "word": "hidden",
+      "start": 0.72,
+      "end": 0.96
+    },
+    {
+      "word": "tax",
+      "start": 0.96,
+      "end": 1.2
+    },
+    {
+      "word": "does",
+      "start": 1.2,
+      "end": 1.44
+    },
+    {
+      "word": "not",
+      "start": 1.44,
+      "end": 1.64
+    },
+    {
+      "word": "show",
+      "start": 1.64,
+      "end": 1.86
+    },
+    {
+      "word": "up",
+      "start": 1.86,
+      "end": 2.06
+    },
+    {
+      "word": "as",
+      "start": 2.06,
+      "end": 2.14
+    },
+    {
+      "word": "broken",
+      "start": 2.14,
+      "end": 2.36
+    },
+    {
+      "word": "builds.",
+      "start": 2.36,
+      "end": 2.62
+    },
+    {
+      "word": "Every",
+      "start": 2.98,
+      "end": 3.5
+    },
+    {
+      "word": "pull",
+      "start": 3.5,
+      "end": 3.76
+    },
+    {
+      "word": "request",
+      "start": 3.76,
+      "end": 4.02
+    },
+    {
+      "word": "compiles,",
+      "start": 4.02,
+      "end": 4.66
+    },
+    {
+      "word": "passes",
+      "start": 4.76,
+      "end": 5.1
+    },
+    {
+      "word": "local",
+      "start": 5.1,
+      "end": 5.36
+    },
+    {
+      "word": "unit",
+      "start": 5.36,
+      "end": 5.64
+    },
+    {
+      "word": "tests,",
+      "start": 5.64,
+      "end": 6.02
+    },
+    {
+      "word": "and",
+      "start": 6.16,
+      "end": 6.4
+    },
+    {
+      "word": "merges",
+      "start": 6.4,
+      "end": 6.7
+    },
+    {
+      "word": "cleanly",
+      "start": 6.7,
+      "end": 7.14
+    },
+    {
+      "word": "while",
+      "start": 7.14,
+      "end": 7.32
+    },
+    {
+      "word": "quietly",
+      "start": 7.32,
+      "end": 7.68
+    },
+    {
+      "word": "injecting",
+      "start": 7.68,
+      "end": 8.22
+    },
+    {
+      "word": "four",
+      "start": 8.22,
+      "end": 8.32
+    },
+    {
+      "word": "structural",
+      "start": 8.32,
+      "end": 8.8
+    },
+    {
+      "word": "mutations",
+      "start": 8.8,
+      "end": 9.24
+    },
+    {
+      "word": "into",
+      "start": 9.24,
+      "end": 9.56
+    },
+    {
+      "word": "your",
+      "start": 9.56,
+      "end": 9.7
+    },
+    {
+      "word": "codebase.",
+      "start": 9.7,
+      "end": 10.08
+    },
+    {
+      "word": "The",
+      "start": 10.46,
+      "end": 10.98
+    },
+    {
+      "word": "first",
+      "start": 10.98,
+      "end": 11.16
+    },
+    {
+      "word": "mutation",
+      "start": 11.16,
+      "end": 11.54
+    },
+    {
+      "word": "is",
+      "start": 11.54,
+      "end": 11.92
+    },
+    {
+      "word": "duplicative",
+      "start": 11.92,
+      "end": 12.38
+    },
+    {
+      "word": "reinvention.",
+      "start": 12.38,
+      "end": 12.84
+    },
+    {
+      "word": "Autonomous",
+      "start": 13.56,
+      "end": 14.08
+    },
+    {
+      "word": "agents",
+      "start": 14.08,
+      "end": 14.26
+    },
+    {
+      "word": "optimize",
+      "start": 14.26,
+      "end": 14.74
+    },
+    {
+      "word": "for",
+      "start": 14.74,
+      "end": 15.06
+    },
+    {
+      "word": "solving",
+      "start": 15.06,
+      "end": 15.32
+    },
+    {
+      "word": "the",
+      "start": 15.32,
+      "end": 15.5
+    },
+    {
+      "word": "active",
+      "start": 15.5,
+      "end": 15.74
+    },
+    {
+      "word": "ticket",
+      "start": 15.74,
+      "end": 16.02
+    },
+    {
+      "word": "within",
+      "start": 16.02,
+      "end": 16.34
+    },
+    {
+      "word": "a",
+      "start": 16.34,
+      "end": 16.5
+    },
+    {
+      "word": "narrow",
+      "start": 16.5,
+      "end": 16.7
+    },
+    {
+      "word": "slice",
+      "start": 16.7,
+      "end": 16.88
+    },
+    {
+      "word": "of",
+      "start": 16.88,
+      "end": 17.1
+    },
+    {
+      "word": "files.",
+      "start": 17.1,
+      "end": 17.36
+    },
+    {
+      "word": "When",
+      "start": 17.72,
+      "end": 18.14
+    },
+    {
+      "word": "an",
+      "start": 18.14,
+      "end": 18.24
+    },
+    {
+      "word": "agent",
+      "start": 18.24,
+      "end": 18.48
+    },
+    {
+      "word": "scans",
+      "start": 18.48,
+      "end": 18.7
+    },
+    {
+      "word": "nearby",
+      "start": 18.7,
+      "end": 19.06
+    },
+    {
+      "word": "modules,",
+      "start": 19.06,
+      "end": 19.5
+    },
+    {
+      "word": "writing",
+      "start": 19.78,
+      "end": 20.02
+    },
+    {
+      "word": "a",
+      "start": 20.02,
+      "end": 20.16
+    },
+    {
+      "word": "fresh",
+      "start": 20.16,
+      "end": 20.38
+    },
+    {
+      "word": "20",
+      "start": 20.38,
+      "end": 20.66
+    },
+    {
+      "word": "-line",
+      "start": 20.66,
+      "end": 20.88
+    },
+    {
+      "word": "helper",
+      "start": 20.88,
+      "end": 21.1
+    },
+    {
+      "word": "is",
+      "start": 21.1,
+      "end": 21.32
+    },
+    {
+      "word": "far",
+      "start": 21.32,
+      "end": 21.5
+    },
+    {
+      "word": "cheaper",
+      "start": 21.5,
+      "end": 21.86
+    },
+    {
+      "word": "and",
+      "start": 21.86,
+      "end": 22.12
+    },
+    {
+      "word": "safer",
+      "start": 22.12,
+      "end": 22.4
+    },
+    {
+      "word": "than",
+      "start": 22.4,
+      "end": 22.6
+    },
+    {
+      "word": "hunting",
+      "start": 22.6,
+      "end": 22.8
+    },
+    {
+      "word": "down",
+      "start": 22.8,
+      "end": 23.06
+    },
+    {
+      "word": "an",
+      "start": 23.06,
+      "end": 23.26
+    },
+    {
+      "word": "existing",
+      "start": 23.26,
+      "end": 23.5
+    },
+    {
+      "word": "utility",
+      "start": 23.5,
+      "end": 23.9
+    },
+    {
+      "word": "and",
+      "start": 23.9,
+      "end": 24.42
+    },
+    {
+      "word": "refactoring",
+      "start": 24.42,
+      "end": 25.0
+    },
+    {
+      "word": "its",
+      "start": 25.0,
+      "end": 25.16
+    },
+    {
+      "word": "signature.",
+      "start": 25.16,
+      "end": 25.4
+    },
+    {
+      "word": "Weeks",
+      "start": 26.04,
+      "end": 26.56
+    },
+    {
+      "word": "later,",
+      "start": 26.56,
+      "end": 26.7
+    },
+    {
+      "word": "four",
+      "start": 26.84,
+      "end": 27.02
+    },
+    {
+      "word": "subtle",
+      "start": 27.02,
+      "end": 27.34
+    },
+    {
+      "word": "copies",
+      "start": 27.34,
+      "end": 27.7
+    },
+    {
+      "word": "of",
+      "start": 27.7,
+      "end": 27.86
+    },
+    {
+      "word": "the",
+      "start": 27.86,
+      "end": 27.92
+    },
+    {
+      "word": "same",
+      "start": 27.92,
+      "end": 28.14
+    },
+    {
+      "word": "pricing",
+      "start": 28.14,
+      "end": 28.52
+    },
+    {
+      "word": "or",
+      "start": 28.52,
+      "end": 28.68
+    },
+    {
+      "word": "validation",
+      "start": 28.68,
+      "end": 28.98
+    },
+    {
+      "word": "logic",
+      "start": 28.98,
+      "end": 29.48
+    },
+    {
+      "word": "live",
+      "start": 29.48,
+      "end": 29.92
+    },
+    {
+      "word": "across",
+      "start": 29.92,
+      "end": 30.2
+    },
+    {
+      "word": "separate",
+      "start": 30.2,
+      "end": 30.56
+    },
+    {
+      "word": "folders.",
+      "start": 30.56,
+      "end": 30.94
+    },
+    {
+      "word": "When",
+      "start": 31.18,
+      "end": 31.72
+    },
+    {
+      "word": "a",
+      "start": 31.72,
+      "end": 31.8
+    },
+    {
+      "word": "business",
+      "start": 31.8,
+      "end": 32.0
+    },
+    {
+      "word": "rule",
+      "start": 32.0,
+      "end": 32.22
+    },
+    {
+      "word": "changes,",
+      "start": 32.22,
+      "end": 32.54
+    },
+    {
+      "word": "fixing",
+      "start": 32.76,
+      "end": 33.1
+    },
+    {
+      "word": "one",
+      "start": 33.1,
+      "end": 33.32
+    },
+    {
+      "word": "duplicate",
+      "start": 33.32,
+      "end": 33.7
+    },
+    {
+      "word": "while",
+      "start": 33.7,
+      "end": 33.96
+    },
+    {
+      "word": "missing",
+      "start": 33.96,
+      "end": 34.16
+    },
+    {
+      "word": "three",
+      "start": 34.16,
+      "end": 34.48
+    },
+    {
+      "word": "others",
+      "start": 34.48,
+      "end": 34.74
+    },
+    {
+      "word": "spawns",
+      "start": 34.74,
+      "end": 35.3
+    },
+    {
+      "word": "silent",
+      "start": 35.3,
+      "end": 35.54
+    },
+    {
+      "word": "production",
+      "start": 35.54,
+      "end": 35.84
+    },
+    {
+      "word": "bugs.",
+      "start": 35.84,
+      "end": 36.16
+    }
+  ]
+}

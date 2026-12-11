@@ -1,0 +1,1070 @@
+{
+  "audio": "008.at-this-point.mp3",
+  "paragraph": 8,
+  "text": "At this point, a common pushback pops up in engineering meetings. If autonomous agents can write and rewrite code almost for free, why invest time in maintainability anymore? Software Improvement Group answered that question bluntly in its twenty twenty six report: AI works best inside codebases that are already well structured. Coding agents do not magically transcend messy architecture. They rely on clear module boundaries, consistent naming, and clean context to reason accurately. Chroma's context rot research across eighteen frontier models showed that longer, noisier inputs steadily degrade reasoning accuracy long before hitting token limits.",
+  "transcript": "At this point, a common pushback pops up in engineering meetings. If autonomous agents can write and rewrite code almost for free, why invest time in maintainability anymore? Software Improvement Group answered that question bluntly in its 2026 report, AI works best inside code bases that are already well-structured. Coding agents do not magically transcend messy architecture. They rely on clear module boundaries, consistent naming, and clean context to reason accurately. Chroma's context-wrought research across 18 frontier models showed that longer, noisier inputs steadily degrade reasoning accuracy long before hitting token limits.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 36.24,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 75,
+      "word": "rot",
+      "match": "approx",
+      "heard": "-wrought",
+      "start": 28.18
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "At",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "point,",
+      "start": 0.42,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.78,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "common",
+      "start": 0.86,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "pushback",
+      "start": 1.18,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "pops",
+      "start": 1.7,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 2.0,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.22,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 2.36,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "meetings.",
+      "start": 2.66,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 3.64,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 3.96,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 4.26,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 4.68,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 4.92,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.2,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "rewrite",
+      "start": 5.36,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 5.62,
+      "end": 6.02,
+      "match": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 6.02,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 6.38,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "free,",
+      "start": 6.6,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "why",
+      "start": 7.02,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "invest",
+      "start": 7.38,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 7.64,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 8.02,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "maintainability",
+      "start": 8.24,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "anymore?",
+      "start": 8.72,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "Software",
+      "start": 9.68,
+      "end": 10.22,
+      "match": "exact"
+    },
+    {
+      "word": "Improvement",
+      "start": 10.22,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "Group",
+      "start": 10.78,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "answered",
+      "start": 10.88,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.2,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 11.4,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "bluntly",
+      "start": 11.72,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 12.2,
+      "end": 12.34,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 12.34,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 12.48,
+      "end": 12.664,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 12.664,
+      "end": 12.848,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 12.848,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "report:",
+      "start": 12.94,
+      "end": 13.32,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 13.64,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "works",
+      "start": 14.06,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "best",
+      "start": 14.32,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 14.66,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "codebases",
+      "start": 15.0,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.64,
+      "end": 16.0,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 16.0,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 16.12,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 16.46,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "structured.",
+      "start": 16.7,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "Coding",
+      "start": 17.92,
+      "end": 18.56,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 18.56,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 18.88,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 19.1,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "magically",
+      "start": 19.28,
+      "end": 19.64,
+      "match": "exact"
+    },
+    {
+      "word": "transcend",
+      "start": 19.64,
+      "end": 20.04,
+      "match": "exact"
+    },
+    {
+      "word": "messy",
+      "start": 20.04,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "architecture.",
+      "start": 20.5,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 21.32,
+      "end": 21.8,
+      "match": "exact"
+    },
+    {
+      "word": "rely",
+      "start": 21.8,
+      "end": 22.02,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 22.02,
+      "end": 22.24,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 22.24,
+      "end": 22.48,
+      "match": "exact"
+    },
+    {
+      "word": "module",
+      "start": 22.48,
+      "end": 22.84,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries,",
+      "start": 22.84,
+      "end": 23.3,
+      "match": "exact"
+    },
+    {
+      "word": "consistent",
+      "start": 23.62,
+      "end": 24.0,
+      "match": "exact"
+    },
+    {
+      "word": "naming,",
+      "start": 24.0,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 24.64,
+      "end": 24.92,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 24.92,
+      "end": 25.16,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 25.16,
+      "end": 25.68,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 25.68,
+      "end": 25.94,
+      "match": "exact"
+    },
+    {
+      "word": "reason",
+      "start": 25.94,
+      "end": 26.16,
+      "match": "exact"
+    },
+    {
+      "word": "accurately.",
+      "start": 26.16,
+      "end": 26.56,
+      "match": "exact"
+    },
+    {
+      "word": "Chroma's",
+      "start": 26.56,
+      "end": 27.76,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 27.76,
+      "end": 28.18,
+      "match": "exact"
+    },
+    {
+      "word": "rot",
+      "start": 28.18,
+      "end": 28.52,
+      "match": "approx",
+      "heard": "-wrought"
+    },
+    {
+      "word": "research",
+      "start": 28.52,
+      "end": 28.86,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 28.86,
+      "end": 29.18,
+      "match": "exact"
+    },
+    {
+      "word": "eighteen",
+      "start": 29.18,
+      "end": 29.46,
+      "match": "exact"
+    },
+    {
+      "word": "frontier",
+      "start": 29.46,
+      "end": 30.0,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 30.0,
+      "end": 30.36,
+      "match": "exact"
+    },
+    {
+      "word": "showed",
+      "start": 30.36,
+      "end": 30.78,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 30.78,
+      "end": 31.0,
+      "match": "exact"
+    },
+    {
+      "word": "longer,",
+      "start": 31.0,
+      "end": 31.34,
+      "match": "exact"
+    },
+    {
+      "word": "noisier",
+      "start": 31.48,
+      "end": 31.94,
+      "match": "exact"
+    },
+    {
+      "word": "inputs",
+      "start": 31.94,
+      "end": 32.28,
+      "match": "exact"
+    },
+    {
+      "word": "steadily",
+      "start": 32.28,
+      "end": 32.7,
+      "match": "exact"
+    },
+    {
+      "word": "degrade",
+      "start": 32.7,
+      "end": 33.22,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 33.22,
+      "end": 33.48,
+      "match": "exact"
+    },
+    {
+      "word": "accuracy",
+      "start": 33.48,
+      "end": 33.94,
+      "match": "exact"
+    },
+    {
+      "word": "long",
+      "start": 33.94,
+      "end": 34.54,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 34.54,
+      "end": 34.78,
+      "match": "exact"
+    },
+    {
+      "word": "hitting",
+      "start": 34.78,
+      "end": 35.12,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 35.12,
+      "end": 35.44,
+      "match": "exact"
+    },
+    {
+      "word": "limits.",
+      "start": 35.44,
+      "end": 35.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "At",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.42
+    },
+    {
+      "word": "point,",
+      "start": 0.42,
+      "end": 0.72
+    },
+    {
+      "word": "a",
+      "start": 0.78,
+      "end": 0.86
+    },
+    {
+      "word": "common",
+      "start": 0.86,
+      "end": 1.18
+    },
+    {
+      "word": "pushback",
+      "start": 1.18,
+      "end": 1.7
+    },
+    {
+      "word": "pops",
+      "start": 1.7,
+      "end": 2.0
+    },
+    {
+      "word": "up",
+      "start": 2.0,
+      "end": 2.22
+    },
+    {
+      "word": "in",
+      "start": 2.22,
+      "end": 2.36
+    },
+    {
+      "word": "engineering",
+      "start": 2.36,
+      "end": 2.66
+    },
+    {
+      "word": "meetings.",
+      "start": 2.66,
+      "end": 3.08
+    },
+    {
+      "word": "If",
+      "start": 3.64,
+      "end": 3.96
+    },
+    {
+      "word": "autonomous",
+      "start": 3.96,
+      "end": 4.26
+    },
+    {
+      "word": "agents",
+      "start": 4.26,
+      "end": 4.68
+    },
+    {
+      "word": "can",
+      "start": 4.68,
+      "end": 4.92
+    },
+    {
+      "word": "write",
+      "start": 4.92,
+      "end": 5.2
+    },
+    {
+      "word": "and",
+      "start": 5.2,
+      "end": 5.36
+    },
+    {
+      "word": "rewrite",
+      "start": 5.36,
+      "end": 5.62
+    },
+    {
+      "word": "code",
+      "start": 5.62,
+      "end": 6.02
+    },
+    {
+      "word": "almost",
+      "start": 6.02,
+      "end": 6.38
+    },
+    {
+      "word": "for",
+      "start": 6.38,
+      "end": 6.6
+    },
+    {
+      "word": "free,",
+      "start": 6.6,
+      "end": 6.86
+    },
+    {
+      "word": "why",
+      "start": 7.02,
+      "end": 7.38
+    },
+    {
+      "word": "invest",
+      "start": 7.38,
+      "end": 7.64
+    },
+    {
+      "word": "time",
+      "start": 7.64,
+      "end": 8.02
+    },
+    {
+      "word": "in",
+      "start": 8.02,
+      "end": 8.24
+    },
+    {
+      "word": "maintainability",
+      "start": 8.24,
+      "end": 8.72
+    },
+    {
+      "word": "anymore?",
+      "start": 8.72,
+      "end": 9.12
+    },
+    {
+      "word": "Software",
+      "start": 9.68,
+      "end": 10.22
+    },
+    {
+      "word": "Improvement",
+      "start": 10.22,
+      "end": 10.78
+    },
+    {
+      "word": "Group",
+      "start": 10.78,
+      "end": 10.88
+    },
+    {
+      "word": "answered",
+      "start": 10.88,
+      "end": 11.2
+    },
+    {
+      "word": "that",
+      "start": 11.2,
+      "end": 11.4
+    },
+    {
+      "word": "question",
+      "start": 11.4,
+      "end": 11.72
+    },
+    {
+      "word": "bluntly",
+      "start": 11.72,
+      "end": 12.2
+    },
+    {
+      "word": "in",
+      "start": 12.2,
+      "end": 12.34
+    },
+    {
+      "word": "its",
+      "start": 12.34,
+      "end": 12.48
+    },
+    {
+      "word": "2026",
+      "start": 12.48,
+      "end": 12.94
+    },
+    {
+      "word": "report,",
+      "start": 12.94,
+      "end": 13.32
+    },
+    {
+      "word": "AI",
+      "start": 13.64,
+      "end": 14.06
+    },
+    {
+      "word": "works",
+      "start": 14.06,
+      "end": 14.32
+    },
+    {
+      "word": "best",
+      "start": 14.32,
+      "end": 14.66
+    },
+    {
+      "word": "inside",
+      "start": 14.66,
+      "end": 15.0
+    },
+    {
+      "word": "code",
+      "start": 15.0,
+      "end": 15.38
+    },
+    {
+      "word": "bases",
+      "start": 15.38,
+      "end": 15.64
+    },
+    {
+      "word": "that",
+      "start": 15.64,
+      "end": 16.0
+    },
+    {
+      "word": "are",
+      "start": 16.0,
+      "end": 16.12
+    },
+    {
+      "word": "already",
+      "start": 16.12,
+      "end": 16.46
+    },
+    {
+      "word": "well",
+      "start": 16.46,
+      "end": 16.7
+    },
+    {
+      "word": "-structured.",
+      "start": 16.7,
+      "end": 17.18
+    },
+    {
+      "word": "Coding",
+      "start": 17.92,
+      "end": 18.56
+    },
+    {
+      "word": "agents",
+      "start": 18.56,
+      "end": 18.88
+    },
+    {
+      "word": "do",
+      "start": 18.88,
+      "end": 19.1
+    },
+    {
+      "word": "not",
+      "start": 19.1,
+      "end": 19.28
+    },
+    {
+      "word": "magically",
+      "start": 19.28,
+      "end": 19.64
+    },
+    {
+      "word": "transcend",
+      "start": 19.64,
+      "end": 20.04
+    },
+    {
+      "word": "messy",
+      "start": 20.04,
+      "end": 20.5
+    },
+    {
+      "word": "architecture.",
+      "start": 20.5,
+      "end": 21.0
+    },
+    {
+      "word": "They",
+      "start": 21.32,
+      "end": 21.8
+    },
+    {
+      "word": "rely",
+      "start": 21.8,
+      "end": 22.02
+    },
+    {
+      "word": "on",
+      "start": 22.02,
+      "end": 22.24
+    },
+    {
+      "word": "clear",
+      "start": 22.24,
+      "end": 22.48
+    },
+    {
+      "word": "module",
+      "start": 22.48,
+      "end": 22.84
+    },
+    {
+      "word": "boundaries,",
+      "start": 22.84,
+      "end": 23.3
+    },
+    {
+      "word": "consistent",
+      "start": 23.62,
+      "end": 24.0
+    },
+    {
+      "word": "naming,",
+      "start": 24.0,
+      "end": 24.48
+    },
+    {
+      "word": "and",
+      "start": 24.64,
+      "end": 24.92
+    },
+    {
+      "word": "clean",
+      "start": 24.92,
+      "end": 25.16
+    },
+    {
+      "word": "context",
+      "start": 25.16,
+      "end": 25.68
+    },
+    {
+      "word": "to",
+      "start": 25.68,
+      "end": 25.94
+    },
+    {
+      "word": "reason",
+      "start": 25.94,
+      "end": 26.16
+    },
+    {
+      "word": "accurately.",
+      "start": 26.16,
+      "end": 26.56
+    },
+    {
+      "word": "Chroma's",
+      "start": 26.56,
+      "end": 27.76
+    },
+    {
+      "word": "context",
+      "start": 27.76,
+      "end": 28.18
+    },
+    {
+      "word": "-wrought",
+      "start": 28.18,
+      "end": 28.52
+    },
+    {
+      "word": "research",
+      "start": 28.52,
+      "end": 28.86
+    },
+    {
+      "word": "across",
+      "start": 28.86,
+      "end": 29.18
+    },
+    {
+      "word": "18",
+      "start": 29.18,
+      "end": 29.46
+    },
+    {
+      "word": "frontier",
+      "start": 29.46,
+      "end": 30.0
+    },
+    {
+      "word": "models",
+      "start": 30.0,
+      "end": 30.36
+    },
+    {
+      "word": "showed",
+      "start": 30.36,
+      "end": 30.78
+    },
+    {
+      "word": "that",
+      "start": 30.78,
+      "end": 31.0
+    },
+    {
+      "word": "longer,",
+      "start": 31.0,
+      "end": 31.34
+    },
+    {
+      "word": "noisier",
+      "start": 31.48,
+      "end": 31.94
+    },
+    {
+      "word": "inputs",
+      "start": 31.94,
+      "end": 32.28
+    },
+    {
+      "word": "steadily",
+      "start": 32.28,
+      "end": 32.7
+    },
+    {
+      "word": "degrade",
+      "start": 32.7,
+      "end": 33.22
+    },
+    {
+      "word": "reasoning",
+      "start": 33.22,
+      "end": 33.48
+    },
+    {
+      "word": "accuracy",
+      "start": 33.48,
+      "end": 33.94
+    },
+    {
+      "word": "long",
+      "start": 33.94,
+      "end": 34.54
+    },
+    {
+      "word": "before",
+      "start": 34.54,
+      "end": 34.78
+    },
+    {
+      "word": "hitting",
+      "start": 34.78,
+      "end": 35.12
+    },
+    {
+      "word": "token",
+      "start": 35.12,
+      "end": 35.44
+    },
+    {
+      "word": "limits.",
+      "start": 35.44,
+      "end": 35.78
+    }
+  ]
+}

@@ -1,0 +1,1297 @@
+{
+  "audio": "016.so-if-you.mp3",
+  "paragraph": 16,
+  "text": "So if you want the speed of autonomous coding without drowning in its hidden tax, put four guardrails in place now. First, enforce architectural boundaries up front with automated import contracts so agents copy clean patterns from day one. Second, wire structural tripwires for duplication, reuse, and error masking directly into continuous integration and your editor. Third, protect a dedicated refactoring budget so legacy modules stop calcifying untouched. Fourth, pair agents with test driven development to continuously pay down existing debt instead of only shipping new layers. True engineering speed is not how fast you generate code today. It is how fast your team and your agents can still change that code a year from now.",
+  "transcript": "So if you want the speed of autonomous coding without drowning in its hidden tax, put four guardrails in place now. First, enforce architectural boundaries up front with automated import contracts so agents copy clean patterns from day one. Second, wire structural tripwires for duplication, reuse, and error masking directly into continuous integration and your editor. Third, protect a dedicated refactoring budget so legacy modules stop calcifying untouched. Fourth, pair agents with test-driven development to continuously pay down existing debt instead of only shipping new layers. True engineering speed is not how fast you generate code today. It is how fast your team and your agents can still change that code a year from now.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 40.0,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 0.32,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.4,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "want",
+      "start": 0.5,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.62,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "speed",
+      "start": 0.72,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.02,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 1.18,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 1.46,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 1.82,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "drowning",
+      "start": 2.28,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.68,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 2.88,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 2.98,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "tax,",
+      "start": 3.12,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "put",
+      "start": 3.68,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 3.98,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "guardrails",
+      "start": 4.28,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 4.82,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "place",
+      "start": 5.0,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "now.",
+      "start": 5.18,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 5.74,
+      "end": 6.34,
+      "match": "exact"
+    },
+    {
+      "word": "enforce",
+      "start": 6.6,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 7.0,
+      "end": 7.52,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries",
+      "start": 7.52,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 8.18,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "front",
+      "start": 8.42,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 8.62,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 8.94,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "import",
+      "start": 9.28,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "contracts",
+      "start": 9.6,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 10.14,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 10.46,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "copy",
+      "start": 10.76,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 11.0,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "patterns",
+      "start": 11.28,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 11.64,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "day",
+      "start": 11.86,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 11.98,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 12.46,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "wire",
+      "start": 13.24,
+      "end": 13.7,
+      "match": "exact"
+    },
+    {
+      "word": "structural",
+      "start": 13.7,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "tripwires",
+      "start": 14.08,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 14.8,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "duplication,",
+      "start": 15.0,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "reuse,",
+      "start": 15.76,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.46,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "error",
+      "start": 16.64,
+      "end": 16.84,
+      "match": "exact"
+    },
+    {
+      "word": "masking",
+      "start": 16.84,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 17.16,
+      "end": 17.78,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 17.78,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "continuous",
+      "start": 18.14,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "integration",
+      "start": 18.52,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.96,
+      "end": 19.58,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 19.58,
+      "end": 19.74,
+      "match": "exact"
+    },
+    {
+      "word": "editor.",
+      "start": 19.74,
+      "end": 20.0,
+      "match": "exact"
+    },
+    {
+      "word": "Third,",
+      "start": 20.24,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "protect",
+      "start": 21.1,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.56,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "dedicated",
+      "start": 21.74,
+      "end": 22.1,
+      "match": "exact"
+    },
+    {
+      "word": "refactoring",
+      "start": 22.1,
+      "end": 22.7,
+      "match": "exact"
+    },
+    {
+      "word": "budget",
+      "start": 22.7,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 22.9,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "legacy",
+      "start": 23.24,
+      "end": 23.54,
+      "match": "exact"
+    },
+    {
+      "word": "modules",
+      "start": 23.54,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "stop",
+      "start": 23.96,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "calcifying",
+      "start": 24.32,
+      "end": 24.84,
+      "match": "exact"
+    },
+    {
+      "word": "untouched.",
+      "start": 24.84,
+      "end": 25.48,
+      "match": "exact"
+    },
+    {
+      "word": "Fourth,",
+      "start": 26.02,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "pair",
+      "start": 26.5,
+      "end": 26.82,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 26.82,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 27.2,
+      "end": 27.38,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 27.38,
+      "end": 27.66,
+      "match": "exact"
+    },
+    {
+      "word": "driven",
+      "start": 27.66,
+      "end": 27.84,
+      "match": "exact"
+    },
+    {
+      "word": "development",
+      "start": 27.84,
+      "end": 28.22,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 28.22,
+      "end": 28.54,
+      "match": "exact"
+    },
+    {
+      "word": "continuously",
+      "start": 28.54,
+      "end": 28.9,
+      "match": "exact"
+    },
+    {
+      "word": "pay",
+      "start": 28.9,
+      "end": 29.26,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 29.26,
+      "end": 29.48,
+      "match": "exact"
+    },
+    {
+      "word": "existing",
+      "start": 29.48,
+      "end": 29.78,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 29.78,
+      "end": 30.14,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 30.14,
+      "end": 30.4,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 30.4,
+      "end": 30.64,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 30.64,
+      "end": 30.84,
+      "match": "exact"
+    },
+    {
+      "word": "shipping",
+      "start": 30.84,
+      "end": 31.12,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 31.12,
+      "end": 31.32,
+      "match": "exact"
+    },
+    {
+      "word": "layers.",
+      "start": 31.32,
+      "end": 31.6,
+      "match": "exact"
+    },
+    {
+      "word": "True",
+      "start": 32.08,
+      "end": 32.6,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 32.6,
+      "end": 32.92,
+      "match": "exact"
+    },
+    {
+      "word": "speed",
+      "start": 32.92,
+      "end": 33.24,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 33.24,
+      "end": 33.54,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 33.54,
+      "end": 33.72,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 33.72,
+      "end": 33.9,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 33.9,
+      "end": 34.24,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 34.24,
+      "end": 34.36,
+      "match": "exact"
+    },
+    {
+      "word": "generate",
+      "start": 34.36,
+      "end": 34.6,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 34.6,
+      "end": 34.88,
+      "match": "exact"
+    },
+    {
+      "word": "today.",
+      "start": 34.88,
+      "end": 35.16,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 35.3,
+      "end": 35.82,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 35.82,
+      "end": 35.92,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 35.92,
+      "end": 36.02,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 36.02,
+      "end": 36.28,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 36.28,
+      "end": 36.46,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 36.46,
+      "end": 36.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 36.78,
+      "end": 36.98,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 36.98,
+      "end": 37.1,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 37.1,
+      "end": 37.42,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 37.42,
+      "end": 37.64,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 37.64,
+      "end": 37.82,
+      "match": "exact"
+    },
+    {
+      "word": "change",
+      "start": 37.82,
+      "end": 38.18,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 38.18,
+      "end": 38.38,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 38.38,
+      "end": 38.64,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 38.64,
+      "end": 38.84,
+      "match": "exact"
+    },
+    {
+      "word": "year",
+      "start": 38.84,
+      "end": 38.96,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 38.96,
+      "end": 39.12,
+      "match": "exact"
+    },
+    {
+      "word": "now.",
+      "start": 39.12,
+      "end": 39.3,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "if",
+      "start": 0.32,
+      "end": 0.4
+    },
+    {
+      "word": "you",
+      "start": 0.4,
+      "end": 0.5
+    },
+    {
+      "word": "want",
+      "start": 0.5,
+      "end": 0.62
+    },
+    {
+      "word": "the",
+      "start": 0.62,
+      "end": 0.72
+    },
+    {
+      "word": "speed",
+      "start": 0.72,
+      "end": 1.02
+    },
+    {
+      "word": "of",
+      "start": 1.02,
+      "end": 1.18
+    },
+    {
+      "word": "autonomous",
+      "start": 1.18,
+      "end": 1.46
+    },
+    {
+      "word": "coding",
+      "start": 1.46,
+      "end": 1.82
+    },
+    {
+      "word": "without",
+      "start": 1.82,
+      "end": 2.28
+    },
+    {
+      "word": "drowning",
+      "start": 2.28,
+      "end": 2.68
+    },
+    {
+      "word": "in",
+      "start": 2.68,
+      "end": 2.88
+    },
+    {
+      "word": "its",
+      "start": 2.88,
+      "end": 2.98
+    },
+    {
+      "word": "hidden",
+      "start": 2.98,
+      "end": 3.12
+    },
+    {
+      "word": "tax,",
+      "start": 3.12,
+      "end": 3.4
+    },
+    {
+      "word": "put",
+      "start": 3.68,
+      "end": 3.98
+    },
+    {
+      "word": "four",
+      "start": 3.98,
+      "end": 4.28
+    },
+    {
+      "word": "guardrails",
+      "start": 4.28,
+      "end": 4.82
+    },
+    {
+      "word": "in",
+      "start": 4.82,
+      "end": 5.0
+    },
+    {
+      "word": "place",
+      "start": 5.0,
+      "end": 5.18
+    },
+    {
+      "word": "now.",
+      "start": 5.18,
+      "end": 5.4
+    },
+    {
+      "word": "First,",
+      "start": 5.74,
+      "end": 6.34
+    },
+    {
+      "word": "enforce",
+      "start": 6.6,
+      "end": 7.0
+    },
+    {
+      "word": "architectural",
+      "start": 7.0,
+      "end": 7.52
+    },
+    {
+      "word": "boundaries",
+      "start": 7.52,
+      "end": 8.18
+    },
+    {
+      "word": "up",
+      "start": 8.18,
+      "end": 8.42
+    },
+    {
+      "word": "front",
+      "start": 8.42,
+      "end": 8.62
+    },
+    {
+      "word": "with",
+      "start": 8.62,
+      "end": 8.94
+    },
+    {
+      "word": "automated",
+      "start": 8.94,
+      "end": 9.28
+    },
+    {
+      "word": "import",
+      "start": 9.28,
+      "end": 9.6
+    },
+    {
+      "word": "contracts",
+      "start": 9.6,
+      "end": 10.14
+    },
+    {
+      "word": "so",
+      "start": 10.14,
+      "end": 10.46
+    },
+    {
+      "word": "agents",
+      "start": 10.46,
+      "end": 10.76
+    },
+    {
+      "word": "copy",
+      "start": 10.76,
+      "end": 11.0
+    },
+    {
+      "word": "clean",
+      "start": 11.0,
+      "end": 11.28
+    },
+    {
+      "word": "patterns",
+      "start": 11.28,
+      "end": 11.64
+    },
+    {
+      "word": "from",
+      "start": 11.64,
+      "end": 11.86
+    },
+    {
+      "word": "day",
+      "start": 11.86,
+      "end": 11.98
+    },
+    {
+      "word": "one.",
+      "start": 11.98,
+      "end": 12.2
+    },
+    {
+      "word": "Second,",
+      "start": 12.46,
+      "end": 12.98
+    },
+    {
+      "word": "wire",
+      "start": 13.24,
+      "end": 13.7
+    },
+    {
+      "word": "structural",
+      "start": 13.7,
+      "end": 14.08
+    },
+    {
+      "word": "tripwires",
+      "start": 14.08,
+      "end": 14.8
+    },
+    {
+      "word": "for",
+      "start": 14.8,
+      "end": 15.0
+    },
+    {
+      "word": "duplication,",
+      "start": 15.0,
+      "end": 15.7
+    },
+    {
+      "word": "reuse,",
+      "start": 15.76,
+      "end": 16.12
+    },
+    {
+      "word": "and",
+      "start": 16.46,
+      "end": 16.64
+    },
+    {
+      "word": "error",
+      "start": 16.64,
+      "end": 16.84
+    },
+    {
+      "word": "masking",
+      "start": 16.84,
+      "end": 17.16
+    },
+    {
+      "word": "directly",
+      "start": 17.16,
+      "end": 17.78
+    },
+    {
+      "word": "into",
+      "start": 17.78,
+      "end": 18.14
+    },
+    {
+      "word": "continuous",
+      "start": 18.14,
+      "end": 18.52
+    },
+    {
+      "word": "integration",
+      "start": 18.52,
+      "end": 18.96
+    },
+    {
+      "word": "and",
+      "start": 18.96,
+      "end": 19.58
+    },
+    {
+      "word": "your",
+      "start": 19.58,
+      "end": 19.74
+    },
+    {
+      "word": "editor.",
+      "start": 19.74,
+      "end": 20.0
+    },
+    {
+      "word": "Third,",
+      "start": 20.24,
+      "end": 20.84
+    },
+    {
+      "word": "protect",
+      "start": 21.1,
+      "end": 21.56
+    },
+    {
+      "word": "a",
+      "start": 21.56,
+      "end": 21.74
+    },
+    {
+      "word": "dedicated",
+      "start": 21.74,
+      "end": 22.1
+    },
+    {
+      "word": "refactoring",
+      "start": 22.1,
+      "end": 22.7
+    },
+    {
+      "word": "budget",
+      "start": 22.7,
+      "end": 22.9
+    },
+    {
+      "word": "so",
+      "start": 22.9,
+      "end": 23.24
+    },
+    {
+      "word": "legacy",
+      "start": 23.24,
+      "end": 23.54
+    },
+    {
+      "word": "modules",
+      "start": 23.54,
+      "end": 23.96
+    },
+    {
+      "word": "stop",
+      "start": 23.96,
+      "end": 24.32
+    },
+    {
+      "word": "calcifying",
+      "start": 24.32,
+      "end": 24.84
+    },
+    {
+      "word": "untouched.",
+      "start": 24.84,
+      "end": 25.48
+    },
+    {
+      "word": "Fourth,",
+      "start": 26.02,
+      "end": 26.28
+    },
+    {
+      "word": "pair",
+      "start": 26.5,
+      "end": 26.82
+    },
+    {
+      "word": "agents",
+      "start": 26.82,
+      "end": 27.2
+    },
+    {
+      "word": "with",
+      "start": 27.2,
+      "end": 27.38
+    },
+    {
+      "word": "test",
+      "start": 27.38,
+      "end": 27.66
+    },
+    {
+      "word": "-driven",
+      "start": 27.66,
+      "end": 27.84
+    },
+    {
+      "word": "development",
+      "start": 27.84,
+      "end": 28.22
+    },
+    {
+      "word": "to",
+      "start": 28.22,
+      "end": 28.54
+    },
+    {
+      "word": "continuously",
+      "start": 28.54,
+      "end": 28.9
+    },
+    {
+      "word": "pay",
+      "start": 28.9,
+      "end": 29.26
+    },
+    {
+      "word": "down",
+      "start": 29.26,
+      "end": 29.48
+    },
+    {
+      "word": "existing",
+      "start": 29.48,
+      "end": 29.78
+    },
+    {
+      "word": "debt",
+      "start": 29.78,
+      "end": 30.14
+    },
+    {
+      "word": "instead",
+      "start": 30.14,
+      "end": 30.4
+    },
+    {
+      "word": "of",
+      "start": 30.4,
+      "end": 30.64
+    },
+    {
+      "word": "only",
+      "start": 30.64,
+      "end": 30.84
+    },
+    {
+      "word": "shipping",
+      "start": 30.84,
+      "end": 31.12
+    },
+    {
+      "word": "new",
+      "start": 31.12,
+      "end": 31.32
+    },
+    {
+      "word": "layers.",
+      "start": 31.32,
+      "end": 31.6
+    },
+    {
+      "word": "True",
+      "start": 32.08,
+      "end": 32.6
+    },
+    {
+      "word": "engineering",
+      "start": 32.6,
+      "end": 32.92
+    },
+    {
+      "word": "speed",
+      "start": 32.92,
+      "end": 33.24
+    },
+    {
+      "word": "is",
+      "start": 33.24,
+      "end": 33.54
+    },
+    {
+      "word": "not",
+      "start": 33.54,
+      "end": 33.72
+    },
+    {
+      "word": "how",
+      "start": 33.72,
+      "end": 33.9
+    },
+    {
+      "word": "fast",
+      "start": 33.9,
+      "end": 34.24
+    },
+    {
+      "word": "you",
+      "start": 34.24,
+      "end": 34.36
+    },
+    {
+      "word": "generate",
+      "start": 34.36,
+      "end": 34.6
+    },
+    {
+      "word": "code",
+      "start": 34.6,
+      "end": 34.88
+    },
+    {
+      "word": "today.",
+      "start": 34.88,
+      "end": 35.16
+    },
+    {
+      "word": "It",
+      "start": 35.3,
+      "end": 35.82
+    },
+    {
+      "word": "is",
+      "start": 35.82,
+      "end": 35.92
+    },
+    {
+      "word": "how",
+      "start": 35.92,
+      "end": 36.02
+    },
+    {
+      "word": "fast",
+      "start": 36.02,
+      "end": 36.28
+    },
+    {
+      "word": "your",
+      "start": 36.28,
+      "end": 36.46
+    },
+    {
+      "word": "team",
+      "start": 36.46,
+      "end": 36.78
+    },
+    {
+      "word": "and",
+      "start": 36.78,
+      "end": 36.98
+    },
+    {
+      "word": "your",
+      "start": 36.98,
+      "end": 37.1
+    },
+    {
+      "word": "agents",
+      "start": 37.1,
+      "end": 37.42
+    },
+    {
+      "word": "can",
+      "start": 37.42,
+      "end": 37.64
+    },
+    {
+      "word": "still",
+      "start": 37.64,
+      "end": 37.82
+    },
+    {
+      "word": "change",
+      "start": 37.82,
+      "end": 38.18
+    },
+    {
+      "word": "that",
+      "start": 38.18,
+      "end": 38.38
+    },
+    {
+      "word": "code",
+      "start": 38.38,
+      "end": 38.64
+    },
+    {
+      "word": "a",
+      "start": 38.64,
+      "end": 38.84
+    },
+    {
+      "word": "year",
+      "start": 38.84,
+      "end": 38.96
+    },
+    {
+      "word": "from",
+      "start": 38.96,
+      "end": 39.12
+    },
+    {
+      "word": "now.",
+      "start": 39.12,
+      "end": 39.3
+    }
+  ]
+}

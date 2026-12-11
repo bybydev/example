@@ -1,42 +1,49 @@
 # YouTube Publish Metadata
 
 ## Recommended Title
-**<Primary Video Title>**
+**The Hidden Tax of Autonomous Coding: Tech Debt at 50x Speed**
 
 ### Alternative A/B Title Ideas
-- <Alternative angle 1 — curiosity / paradox>
-- <Alternative angle 2 — concrete metric or comparison>
-- <Alternative angle 3 — outcome / developer takeaway>
+- 50x Faster Code, 81% More Duplication: The Hidden Tax of AI Agents
+- Write-Only Codebases: What 623 Million Code Changes Reveal About AI Coding
+- Why Messy Code Makes Future AI Agents Worse (and How to Stop It)
 
 ---
 
 ## Thumbnails (`src/Thumbnail.tsx` → `out/thumbnail*.png`, 1280×720)
-- **Primary (`Thumbnail` → `out/thumbnail.png`):** `<3–5 bold words>` paired with a high-contrast focal visual on the right.
-- **Optional A/B/C variants (`EXTRA_THUMBNAILS` → `out/thumbnail-b.png`, `out/thumbnail-c.png`):**
-  - **Variant B:** `<Optional contrasting hook angle — delete if using a single thumbnail>`
-  - **Variant C:** `<Optional third hook angle — delete if using a single thumbnail>`
-- **Safe zone:** Keep the bottom-right corner clear for YouTube's video duration badge on every variant.
+- **Primary (`Thumbnail` → `out/thumbnail.png`):** “50× SPEED. HIDDEN TAX.” giant left keywords + geological codebase strata illustration on the right, with +81% Duplication / −70% Refactoring metric pills.
+- **Variant B (`ThumbnailB` → `out/thumbnail-b.png`):** “AI writes code. Code writes back.” — four-node AI death-spiral loop diagram.
+- **Variant C (`ThumbnailC` → `out/thumbnail-c.png`):** “Clean code = faster AI / messy code = slower AI” — clean modular repo vs. tangled duplicated repo split.
+- **Safe zone:** Bottom-right corner kept clear for YouTube's video duration badge on every variant.
 
 ---
 
 ## Description (Copy-Paste Ready)
 
 ```text
-<Opening 1–2 hook sentences that reinforce the title and click promise.>
+Autonomous coding agents promise software at 50x human speed — but an audit of 623 million code changes reveals the hidden tax: duplication up 81%, refactoring down 70%, and repositories sliding into write-only mode.
 
-<Brief 2–3 sentence summary of what the video breaks down and why it matters.>
+This video breaks down GitClear's 2026 Write-Only Mode data, the four hidden tech-debt mutations AI agents inject into green builds (duplicative reinvention, calcified legacy strata, silent error-masking, and security/churn drift), and why messy code actively sabotages future AI agents. Then four countermeasures: machine-enforced architectural boundaries, structural CI/IDE tripwires, dedicated refactoring budgets, and TDD-guarded generative refactoring.
 
 Chapters:
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The Bill for 50x Code Speed
+00:39 Inside Write-Only Codebases
+01:47 The 4 Hidden Tax Mutations
+04:12 Why Tech Debt Breaks Future AI Agents
+05:24 4 Countermeasures for Machine-Speed Debt
+07:46 The Real Economics of Software Ownership
+08:53 Maintainability Playbook, Recap & Outro
 
 Key Takeaways:
-• <Takeaway 1>
-• <Takeaway 2>
-• <Takeaway 3>
+• Code duplication jumped 81% while refactoring collapsed 70% across 623M analyzed changes (GitClear 2026).
+• Passing PRs can still inject duplicated helpers, frozen legacy layers, swallowed errors, and 2x security risk.
+• Messy code degrades future agents: they imitate the bad patterns closest to the edit.
+• Enforce boundaries up front, add structural tripwires, budget cleanup, and pair AI with TDD refactoring.
+• True speed is how fast you can still change code next year.
 
-#TagOne #TagTwo #TagThree
+Sources: GitClear, Write-Only Mode: AI Code Quality in 2026 (623M changes, 2023–mid-2026); Software Improvement Group, State of Software 2026 (30,000+ systems, 400B+ LOC); ThoughtWorks, Generative ref-AI-ctoring (June 2026); Chroma, Context Rot (2025); Gabriel Anhaia, Architecture-First Agent Boundaries (2026); Sonar, State of Code 2026; McKinsey technology budget research (2026).
+
+#AutonomousCoding #TechDebt #AICodingAgents #SoftwareEngineering #CodeQuality
 ```
 
 ---
@@ -44,7 +51,7 @@ Key Takeaways:
 ## Tags (Copy-Paste Comma-Separated — keep under 500 chars)
 
 ```text
-keyword one,keyword two,keyword three
+autonomous coding agents,AI coding agents,tech debt,write-only mode,GitClear 2026,code duplication,software maintainability,AI generated code,refactoring,strategy,architecture boundaries,import linter,TDD refactoring,context rot,software engineering
 ```
 
 ---
@@ -54,6 +61,6 @@ keyword one,keyword two,keyword three
 - **Language:** English
 - **Captions:** Upload `content/subtitles.srt` generated via `mycli` (in-video `CaptionsOverlay` is disabled by default)
 - **Chapters:** Copy timestamps from `content/youtube-chapters.txt` into the Description above
-- **Pinned Comment Idea:**
-  > <Engaging question tied to the video's topic to spark discussion in the comments.>
+- **Pinned Comment:**
+  > Where is your codebase on the write-only spectrum? Share one guardrail from your team — import contracts, CI tripwires, a refactoring budget, or TDD-guarded AI refactoring — that actually stops duplication from compounding.
 - **End Screen:** Reserve clean visual space in the closing chapter for YouTube end-screen elements.

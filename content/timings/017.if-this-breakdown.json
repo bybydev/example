@@ -1,0 +1,560 @@
+{
+  "audio": "017.if-this-breakdown.mp3",
+  "paragraph": 17,
+  "text": "If this breakdown helped you spot the hidden debt creeping into your own repositories, hit like, subscribe to the channel, and drop a comment sharing how your team keeps AI generated code clean over time. Thanks so much for watching, and I will see you in the next one.",
+  "transcript": "If this breakdown helped you spot the hidden debt creeping into your own repositories, hit like, subscribe to the channel, and drop a comment sharing how your team keeps AI-generated code clean over time. Thanks so much for watching, and I will see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 12.32,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "breakdown",
+      "start": 0.4,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 0.7,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 1.02,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "spot",
+      "start": 1.16,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.34,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 1.52,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 1.66,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "creeping",
+      "start": 1.9,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 2.1,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 2.38,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 2.54,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "repositories,",
+      "start": 2.7,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 3.5,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "like,",
+      "start": 3.84,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 4.28,
+      "end": 4.72,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.72,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.0,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "channel,",
+      "start": 5.04,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.48,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "drop",
+      "start": 5.76,
+      "end": 5.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.92,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 6.04,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "sharing",
+      "start": 6.3,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 6.52,
+      "end": 6.74,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.74,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 6.88,
+      "end": 7.08,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 7.08,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 7.36,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "generated",
+      "start": 7.58,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 8.02,
+      "end": 8.26,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 8.26,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 8.6,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "time.",
+      "start": 8.78,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 9.82,
+      "end": 10.18,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 10.18,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 10.28,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 10.42,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 10.52,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.92,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "I",
+      "start": 11.18,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 11.24,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 11.32,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 11.46,
+      "end": 11.56,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 11.56,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.7,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 11.7,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 11.88,
+      "end": 12.06,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4
+    },
+    {
+      "word": "breakdown",
+      "start": 0.4,
+      "end": 0.7
+    },
+    {
+      "word": "helped",
+      "start": 0.7,
+      "end": 1.02
+    },
+    {
+      "word": "you",
+      "start": 1.02,
+      "end": 1.16
+    },
+    {
+      "word": "spot",
+      "start": 1.16,
+      "end": 1.34
+    },
+    {
+      "word": "the",
+      "start": 1.34,
+      "end": 1.52
+    },
+    {
+      "word": "hidden",
+      "start": 1.52,
+      "end": 1.66
+    },
+    {
+      "word": "debt",
+      "start": 1.66,
+      "end": 1.9
+    },
+    {
+      "word": "creeping",
+      "start": 1.9,
+      "end": 2.1
+    },
+    {
+      "word": "into",
+      "start": 2.1,
+      "end": 2.38
+    },
+    {
+      "word": "your",
+      "start": 2.38,
+      "end": 2.54
+    },
+    {
+      "word": "own",
+      "start": 2.54,
+      "end": 2.7
+    },
+    {
+      "word": "repositories,",
+      "start": 2.7,
+      "end": 3.38
+    },
+    {
+      "word": "hit",
+      "start": 3.5,
+      "end": 3.84
+    },
+    {
+      "word": "like,",
+      "start": 3.84,
+      "end": 4.12
+    },
+    {
+      "word": "subscribe",
+      "start": 4.28,
+      "end": 4.72
+    },
+    {
+      "word": "to",
+      "start": 4.72,
+      "end": 5.0
+    },
+    {
+      "word": "the",
+      "start": 5.0,
+      "end": 5.04
+    },
+    {
+      "word": "channel,",
+      "start": 5.04,
+      "end": 5.34
+    },
+    {
+      "word": "and",
+      "start": 5.48,
+      "end": 5.76
+    },
+    {
+      "word": "drop",
+      "start": 5.76,
+      "end": 5.92
+    },
+    {
+      "word": "a",
+      "start": 5.92,
+      "end": 6.04
+    },
+    {
+      "word": "comment",
+      "start": 6.04,
+      "end": 6.3
+    },
+    {
+      "word": "sharing",
+      "start": 6.3,
+      "end": 6.52
+    },
+    {
+      "word": "how",
+      "start": 6.52,
+      "end": 6.74
+    },
+    {
+      "word": "your",
+      "start": 6.74,
+      "end": 6.88
+    },
+    {
+      "word": "team",
+      "start": 6.88,
+      "end": 7.08
+    },
+    {
+      "word": "keeps",
+      "start": 7.08,
+      "end": 7.36
+    },
+    {
+      "word": "AI",
+      "start": 7.36,
+      "end": 7.58
+    },
+    {
+      "word": "-generated",
+      "start": 7.58,
+      "end": 8.02
+    },
+    {
+      "word": "code",
+      "start": 8.02,
+      "end": 8.26
+    },
+    {
+      "word": "clean",
+      "start": 8.26,
+      "end": 8.6
+    },
+    {
+      "word": "over",
+      "start": 8.6,
+      "end": 8.78
+    },
+    {
+      "word": "time.",
+      "start": 8.78,
+      "end": 9.06
+    },
+    {
+      "word": "Thanks",
+      "start": 9.82,
+      "end": 10.18
+    },
+    {
+      "word": "so",
+      "start": 10.18,
+      "end": 10.28
+    },
+    {
+      "word": "much",
+      "start": 10.28,
+      "end": 10.42
+    },
+    {
+      "word": "for",
+      "start": 10.42,
+      "end": 10.52
+    },
+    {
+      "word": "watching,",
+      "start": 10.52,
+      "end": 10.82
+    },
+    {
+      "word": "and",
+      "start": 10.92,
+      "end": 11.18
+    },
+    {
+      "word": "I",
+      "start": 11.18,
+      "end": 11.24
+    },
+    {
+      "word": "will",
+      "start": 11.24,
+      "end": 11.32
+    },
+    {
+      "word": "see",
+      "start": 11.32,
+      "end": 11.46
+    },
+    {
+      "word": "you",
+      "start": 11.46,
+      "end": 11.56
+    },
+    {
+      "word": "in",
+      "start": 11.56,
+      "end": 11.66
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.7
+    },
+    {
+      "word": "next",
+      "start": 11.7,
+      "end": 11.88
+    },
+    {
+      "word": "one.",
+      "start": 11.88,
+      "end": 12.06
+    }
+  ]
+}

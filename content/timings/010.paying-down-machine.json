@@ -1,0 +1,1186 @@
+{
+  "audio": "010.paying-down-machine.mp3",
+  "paragraph": 10,
+  "text": "Paying down machine speed debt does not mean banning autonomous coding. It means upgrading your codebase architecture so agents cannot easily decay it. Countermeasure one is enforcing architectural boundaries up front with automated contracts. When moved code sits under four percent, promising to clean things up later almost never happens. Define clean domain boundaries before agents start writing, separating core business logic from database adapters and route handlers. Then enforce those rules in continuous integration with tools like import linter or ArchUnit that immediately fail any build where domain code illegally imports infrastructure. Make the right architectural shape the cheapest path for an agent to follow.",
+  "transcript": "Paying down machine speed debt does not mean banning autonomous coding. It means upgrading your codebase architecture so agents cannot easily decay it. Countermeasure 1 is enforcing architectural boundaries upfront with automated contracts. When move code sits under 4%, promising to clean things up later almost never happens. Define clean domain boundaries before agents start writing, separating core business logic from database adapters and route handlers. Then enforce those rules in continuous integration with tools like Import Linter or ArchUnit that immediately fail any build where domain code illegally imports infrastructure. Make the right architectural shape the cheapest path for an agent to follow.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 37.12,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 35,
+      "word": "moved",
+      "match": "approx",
+      "heard": "move",
+      "start": 12.76
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Paying",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 0.36,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 0.54,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "speed",
+      "start": 0.8,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 1.08,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 1.38,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 1.6,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "mean",
+      "start": 1.78,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "banning",
+      "start": 1.98,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 2.38,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "coding.",
+      "start": 2.62,
+      "end": 3.06,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 3.28,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "means",
+      "start": 3.72,
+      "end": 3.92,
+      "match": "exact"
+    },
+    {
+      "word": "upgrading",
+      "start": 3.92,
+      "end": 4.32,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.32,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "codebase",
+      "start": 4.54,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 4.88,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 5.26,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 5.7,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 6.04,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "easily",
+      "start": 6.24,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "decay",
+      "start": 6.54,
+      "end": 6.94,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 6.94,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "Countermeasure",
+      "start": 8.26,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 8.86,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 9.0,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "enforcing",
+      "start": 9.24,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 9.7,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries",
+      "start": 10.0,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 10.66,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "front",
+      "start": 10.74,
+      "end": 10.94,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 10.94,
+      "end": 11.3,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 11.3,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "contracts.",
+      "start": 11.58,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 12.5,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "moved",
+      "start": 12.76,
+      "end": 12.98,
+      "match": "approx",
+      "heard": "move"
+    },
+    {
+      "word": "code",
+      "start": 12.98,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "sits",
+      "start": 13.18,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "under",
+      "start": 13.42,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 13.68,
+      "end": 13.815,
+      "match": "exact"
+    },
+    {
+      "word": "percent,",
+      "start": 13.815,
+      "end": 14.22,
+      "match": "exact"
+    },
+    {
+      "word": "promising",
+      "start": 14.22,
+      "end": 14.82,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.82,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 15.02,
+      "end": 15.24,
+      "match": "exact"
+    },
+    {
+      "word": "things",
+      "start": 15.24,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 15.42,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "later",
+      "start": 15.6,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 15.84,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 16.2,
+      "end": 16.48,
+      "match": "exact"
+    },
+    {
+      "word": "happens.",
+      "start": 16.48,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "Define",
+      "start": 17.7,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 18.3,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "domain",
+      "start": 18.52,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "boundaries",
+      "start": 18.78,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 19.22,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 19.52,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "start",
+      "start": 19.88,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "writing,",
+      "start": 20.14,
+      "end": 20.46,
+      "match": "exact"
+    },
+    {
+      "word": "separating",
+      "start": 20.6,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "core",
+      "start": 21.0,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "business",
+      "start": 21.34,
+      "end": 21.64,
+      "match": "exact"
+    },
+    {
+      "word": "logic",
+      "start": 21.64,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 22.04,
+      "end": 22.3,
+      "match": "exact"
+    },
+    {
+      "word": "database",
+      "start": 22.3,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "adapters",
+      "start": 22.6,
+      "end": 23.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.24,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "route",
+      "start": 23.4,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "handlers.",
+      "start": 23.6,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "Then",
+      "start": 24.38,
+      "end": 24.98,
+      "match": "exact"
+    },
+    {
+      "word": "enforce",
+      "start": 24.98,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 25.24,
+      "end": 25.5,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 25.5,
+      "end": 25.8,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 25.8,
+      "end": 25.98,
+      "match": "exact"
+    },
+    {
+      "word": "continuous",
+      "start": 25.98,
+      "end": 26.34,
+      "match": "exact"
+    },
+    {
+      "word": "integration",
+      "start": 26.34,
+      "end": 26.76,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 26.76,
+      "end": 27.22,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 27.22,
+      "end": 27.46,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 27.46,
+      "end": 27.7,
+      "match": "exact"
+    },
+    {
+      "word": "import",
+      "start": 27.7,
+      "end": 28.0,
+      "match": "exact"
+    },
+    {
+      "word": "linter",
+      "start": 28.0,
+      "end": 28.28,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 28.28,
+      "end": 28.58,
+      "match": "exact"
+    },
+    {
+      "word": "ArchUnit",
+      "start": 28.58,
+      "end": 29.1,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 29.1,
+      "end": 29.44,
+      "match": "exact"
+    },
+    {
+      "word": "immediately",
+      "start": 29.44,
+      "end": 29.72,
+      "match": "exact"
+    },
+    {
+      "word": "fail",
+      "start": 29.72,
+      "end": 30.12,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 30.12,
+      "end": 30.42,
+      "match": "exact"
+    },
+    {
+      "word": "build",
+      "start": 30.42,
+      "end": 30.74,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 30.74,
+      "end": 30.9,
+      "match": "exact"
+    },
+    {
+      "word": "domain",
+      "start": 30.9,
+      "end": 31.12,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 31.12,
+      "end": 31.46,
+      "match": "exact"
+    },
+    {
+      "word": "illegally",
+      "start": 31.46,
+      "end": 31.78,
+      "match": "exact"
+    },
+    {
+      "word": "imports",
+      "start": 31.78,
+      "end": 32.22,
+      "match": "exact"
+    },
+    {
+      "word": "infrastructure.",
+      "start": 32.22,
+      "end": 32.84,
+      "match": "exact"
+    },
+    {
+      "word": "Make",
+      "start": 33.14,
+      "end": 33.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 33.7,
+      "end": 33.86,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 33.86,
+      "end": 34.02,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 34.02,
+      "end": 34.46,
+      "match": "exact"
+    },
+    {
+      "word": "shape",
+      "start": 34.46,
+      "end": 34.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 34.8,
+      "end": 35.0,
+      "match": "exact"
+    },
+    {
+      "word": "cheapest",
+      "start": 35.0,
+      "end": 35.26,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 35.26,
+      "end": 35.54,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 35.54,
+      "end": 35.76,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 35.76,
+      "end": 35.86,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 35.86,
+      "end": 36.1,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 36.1,
+      "end": 36.24,
+      "match": "exact"
+    },
+    {
+      "word": "follow.",
+      "start": 36.24,
+      "end": 36.5,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Paying",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "down",
+      "start": 0.36,
+      "end": 0.54
+    },
+    {
+      "word": "machine",
+      "start": 0.54,
+      "end": 0.8
+    },
+    {
+      "word": "speed",
+      "start": 0.8,
+      "end": 1.08
+    },
+    {
+      "word": "debt",
+      "start": 1.08,
+      "end": 1.38
+    },
+    {
+      "word": "does",
+      "start": 1.38,
+      "end": 1.6
+    },
+    {
+      "word": "not",
+      "start": 1.6,
+      "end": 1.78
+    },
+    {
+      "word": "mean",
+      "start": 1.78,
+      "end": 1.98
+    },
+    {
+      "word": "banning",
+      "start": 1.98,
+      "end": 2.38
+    },
+    {
+      "word": "autonomous",
+      "start": 2.38,
+      "end": 2.62
+    },
+    {
+      "word": "coding.",
+      "start": 2.62,
+      "end": 3.06
+    },
+    {
+      "word": "It",
+      "start": 3.28,
+      "end": 3.72
+    },
+    {
+      "word": "means",
+      "start": 3.72,
+      "end": 3.92
+    },
+    {
+      "word": "upgrading",
+      "start": 3.92,
+      "end": 4.32
+    },
+    {
+      "word": "your",
+      "start": 4.32,
+      "end": 4.54
+    },
+    {
+      "word": "codebase",
+      "start": 4.54,
+      "end": 4.88
+    },
+    {
+      "word": "architecture",
+      "start": 4.88,
+      "end": 5.26
+    },
+    {
+      "word": "so",
+      "start": 5.26,
+      "end": 5.7
+    },
+    {
+      "word": "agents",
+      "start": 5.7,
+      "end": 6.04
+    },
+    {
+      "word": "cannot",
+      "start": 6.04,
+      "end": 6.24
+    },
+    {
+      "word": "easily",
+      "start": 6.24,
+      "end": 6.54
+    },
+    {
+      "word": "decay",
+      "start": 6.54,
+      "end": 6.94
+    },
+    {
+      "word": "it.",
+      "start": 6.94,
+      "end": 7.22
+    },
+    {
+      "word": "Countermeasure",
+      "start": 8.26,
+      "end": 8.86
+    },
+    {
+      "word": "1",
+      "start": 8.86,
+      "end": 9.0
+    },
+    {
+      "word": "is",
+      "start": 9.0,
+      "end": 9.24
+    },
+    {
+      "word": "enforcing",
+      "start": 9.24,
+      "end": 9.7
+    },
+    {
+      "word": "architectural",
+      "start": 9.7,
+      "end": 10.0
+    },
+    {
+      "word": "boundaries",
+      "start": 10.0,
+      "end": 10.66
+    },
+    {
+      "word": "upfront",
+      "start": 10.66,
+      "end": 10.94
+    },
+    {
+      "word": "with",
+      "start": 10.94,
+      "end": 11.3
+    },
+    {
+      "word": "automated",
+      "start": 11.3,
+      "end": 11.58
+    },
+    {
+      "word": "contracts.",
+      "start": 11.58,
+      "end": 12.12
+    },
+    {
+      "word": "When",
+      "start": 12.5,
+      "end": 12.76
+    },
+    {
+      "word": "move",
+      "start": 12.76,
+      "end": 12.98
+    },
+    {
+      "word": "code",
+      "start": 12.98,
+      "end": 13.18
+    },
+    {
+      "word": "sits",
+      "start": 13.18,
+      "end": 13.42
+    },
+    {
+      "word": "under",
+      "start": 13.42,
+      "end": 13.68
+    },
+    {
+      "word": "4%,",
+      "start": 13.68,
+      "end": 14.22
+    },
+    {
+      "word": "promising",
+      "start": 14.22,
+      "end": 14.82
+    },
+    {
+      "word": "to",
+      "start": 14.82,
+      "end": 15.02
+    },
+    {
+      "word": "clean",
+      "start": 15.02,
+      "end": 15.24
+    },
+    {
+      "word": "things",
+      "start": 15.24,
+      "end": 15.42
+    },
+    {
+      "word": "up",
+      "start": 15.42,
+      "end": 15.6
+    },
+    {
+      "word": "later",
+      "start": 15.6,
+      "end": 15.84
+    },
+    {
+      "word": "almost",
+      "start": 15.84,
+      "end": 16.2
+    },
+    {
+      "word": "never",
+      "start": 16.2,
+      "end": 16.48
+    },
+    {
+      "word": "happens.",
+      "start": 16.48,
+      "end": 16.92
+    },
+    {
+      "word": "Define",
+      "start": 17.7,
+      "end": 18.3
+    },
+    {
+      "word": "clean",
+      "start": 18.3,
+      "end": 18.52
+    },
+    {
+      "word": "domain",
+      "start": 18.52,
+      "end": 18.78
+    },
+    {
+      "word": "boundaries",
+      "start": 18.78,
+      "end": 19.22
+    },
+    {
+      "word": "before",
+      "start": 19.22,
+      "end": 19.52
+    },
+    {
+      "word": "agents",
+      "start": 19.52,
+      "end": 19.88
+    },
+    {
+      "word": "start",
+      "start": 19.88,
+      "end": 20.14
+    },
+    {
+      "word": "writing,",
+      "start": 20.14,
+      "end": 20.46
+    },
+    {
+      "word": "separating",
+      "start": 20.6,
+      "end": 21.0
+    },
+    {
+      "word": "core",
+      "start": 21.0,
+      "end": 21.34
+    },
+    {
+      "word": "business",
+      "start": 21.34,
+      "end": 21.64
+    },
+    {
+      "word": "logic",
+      "start": 21.64,
+      "end": 22.04
+    },
+    {
+      "word": "from",
+      "start": 22.04,
+      "end": 22.3
+    },
+    {
+      "word": "database",
+      "start": 22.3,
+      "end": 22.6
+    },
+    {
+      "word": "adapters",
+      "start": 22.6,
+      "end": 23.24
+    },
+    {
+      "word": "and",
+      "start": 23.24,
+      "end": 23.4
+    },
+    {
+      "word": "route",
+      "start": 23.4,
+      "end": 23.6
+    },
+    {
+      "word": "handlers.",
+      "start": 23.6,
+      "end": 23.98
+    },
+    {
+      "word": "Then",
+      "start": 24.38,
+      "end": 24.98
+    },
+    {
+      "word": "enforce",
+      "start": 24.98,
+      "end": 25.24
+    },
+    {
+      "word": "those",
+      "start": 25.24,
+      "end": 25.5
+    },
+    {
+      "word": "rules",
+      "start": 25.5,
+      "end": 25.8
+    },
+    {
+      "word": "in",
+      "start": 25.8,
+      "end": 25.98
+    },
+    {
+      "word": "continuous",
+      "start": 25.98,
+      "end": 26.34
+    },
+    {
+      "word": "integration",
+      "start": 26.34,
+      "end": 26.76
+    },
+    {
+      "word": "with",
+      "start": 26.76,
+      "end": 27.22
+    },
+    {
+      "word": "tools",
+      "start": 27.22,
+      "end": 27.46
+    },
+    {
+      "word": "like",
+      "start": 27.46,
+      "end": 27.7
+    },
+    {
+      "word": "Import",
+      "start": 27.7,
+      "end": 28.0
+    },
+    {
+      "word": "Linter",
+      "start": 28.0,
+      "end": 28.28
+    },
+    {
+      "word": "or",
+      "start": 28.28,
+      "end": 28.58
+    },
+    {
+      "word": "ArchUnit",
+      "start": 28.58,
+      "end": 29.1
+    },
+    {
+      "word": "that",
+      "start": 29.1,
+      "end": 29.44
+    },
+    {
+      "word": "immediately",
+      "start": 29.44,
+      "end": 29.72
+    },
+    {
+      "word": "fail",
+      "start": 29.72,
+      "end": 30.12
+    },
+    {
+      "word": "any",
+      "start": 30.12,
+      "end": 30.42
+    },
+    {
+      "word": "build",
+      "start": 30.42,
+      "end": 30.74
+    },
+    {
+      "word": "where",
+      "start": 30.74,
+      "end": 30.9
+    },
+    {
+      "word": "domain",
+      "start": 30.9,
+      "end": 31.12
+    },
+    {
+      "word": "code",
+      "start": 31.12,
+      "end": 31.46
+    },
+    {
+      "word": "illegally",
+      "start": 31.46,
+      "end": 31.78
+    },
+    {
+      "word": "imports",
+      "start": 31.78,
+      "end": 32.22
+    },
+    {
+      "word": "infrastructure.",
+      "start": 32.22,
+      "end": 32.84
+    },
+    {
+      "word": "Make",
+      "start": 33.14,
+      "end": 33.7
+    },
+    {
+      "word": "the",
+      "start": 33.7,
+      "end": 33.86
+    },
+    {
+      "word": "right",
+      "start": 33.86,
+      "end": 34.02
+    },
+    {
+      "word": "architectural",
+      "start": 34.02,
+      "end": 34.46
+    },
+    {
+      "word": "shape",
+      "start": 34.46,
+      "end": 34.8
+    },
+    {
+      "word": "the",
+      "start": 34.8,
+      "end": 35.0
+    },
+    {
+      "word": "cheapest",
+      "start": 35.0,
+      "end": 35.26
+    },
+    {
+      "word": "path",
+      "start": 35.26,
+      "end": 35.54
+    },
+    {
+      "word": "for",
+      "start": 35.54,
+      "end": 35.76
+    },
+    {
+      "word": "an",
+      "start": 35.76,
+      "end": 35.86
+    },
+    {
+      "word": "agent",
+      "start": 35.86,
+      "end": 36.1
+    },
+    {
+      "word": "to",
+      "start": 36.1,
+      "end": 36.24
+    },
+    {
+      "word": "follow.",
+      "start": 36.24,
+      "end": 36.5
+    }
+  ]
+}

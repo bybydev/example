@@ -1,0 +1,1053 @@
+{
+  "audio": "003.two-deeper-signals.mp3",
+  "paragraph": 3,
+  "text": "Two deeper signals inside that same dataset confirm the pattern. Cross file function connectivity, which measures how often fresh code calls existing shared methods instead of reinventing them, dropped thirty five percent. Even more striking, maintenance edits touching legacy code older than twelve months fell seventy four percent. Repositories are not getting cleaner as output accelerates. They are growing wider and shallower. Every new ticket adds parallel files on top of the stack, expanding the total surface area your engineers must secure, debug, and understand, even while short term sprint velocity looks impressive on paper.",
+  "transcript": "Two deeper signals inside that same dataset confirm the pattern. Cross-file function connectivity, which measures how often fresh code calls existing shared methods instead of reinventing them, dropped 35%. Even more striking, maintenance edits touching legacy code older than 12 months fell 74%. Repositories are not getting cleaner as output accelerates, they are growing wider and shallower. Every new ticket adds parallel files on top of the stack, expanding the total surface area your engineers must secure, debug, and understand, stand, even while short-term sprint velocity looks impressive on paper.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 32.4,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [
+    "stand,"
+  ],
+  "words": [
+    {
+      "word": "Two",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "deeper",
+      "start": 0.32,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "signals",
+      "start": 0.56,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 0.98,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 1.36,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 1.66,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "dataset",
+      "start": 1.86,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "confirm",
+      "start": 2.28,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.68,
+      "end": 3.0,
+      "match": "exact"
+    },
+    {
+      "word": "pattern.",
+      "start": 3.0,
+      "end": 3.26,
+      "match": "exact"
+    },
+    {
+      "word": "Cross",
+      "start": 3.64,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 4.14,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "function",
+      "start": 4.48,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "connectivity,",
+      "start": 4.7,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 5.56,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "measures",
+      "start": 5.9,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 6.18,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "often",
+      "start": 6.36,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 6.68,
+      "end": 6.94,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 6.94,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 7.2,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "existing",
+      "start": 7.48,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "shared",
+      "start": 7.86,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "methods",
+      "start": 8.24,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 8.6,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.92,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "reinventing",
+      "start": 9.1,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "them,",
+      "start": 9.66,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "dropped",
+      "start": 9.9,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 10.24,
+      "end": 10.507,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 10.507,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "percent.",
+      "start": 10.64,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 11.64,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 12.04,
+      "end": 12.24,
+      "match": "exact"
+    },
+    {
+      "word": "striking,",
+      "start": 12.24,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "maintenance",
+      "start": 12.84,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "edits",
+      "start": 13.28,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "touching",
+      "start": 13.58,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "legacy",
+      "start": 13.88,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 14.28,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "older",
+      "start": 14.66,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 14.96,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "twelve",
+      "start": 15.16,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "months",
+      "start": 15.38,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "fell",
+      "start": 15.68,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "seventy",
+      "start": 15.9,
+      "end": 16.207,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 16.207,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "percent.",
+      "start": 16.36,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "Repositories",
+      "start": 17.44,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 18.04,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 18.16,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "getting",
+      "start": 18.3,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "cleaner",
+      "start": 18.5,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 18.86,
+      "end": 19.02,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 19.02,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "accelerates.",
+      "start": 19.26,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 20.04,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 20.22,
+      "end": 20.32,
+      "match": "exact"
+    },
+    {
+      "word": "growing",
+      "start": 20.32,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "wider",
+      "start": 20.52,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.86,
+      "end": 21.1,
+      "match": "exact"
+    },
+    {
+      "word": "shallower.",
+      "start": 21.1,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 21.7,
+      "end": 22.2,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 22.2,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 22.4,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "adds",
+      "start": 22.66,
+      "end": 22.84,
+      "match": "exact"
+    },
+    {
+      "word": "parallel",
+      "start": 22.84,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "files",
+      "start": 23.16,
+      "end": 23.58,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 23.58,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 23.74,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 23.92,
+      "end": 24.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.08,
+      "end": 24.14,
+      "match": "exact"
+    },
+    {
+      "word": "stack,",
+      "start": 24.14,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "expanding",
+      "start": 24.62,
+      "end": 25.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 25.08,
+      "end": 25.34,
+      "match": "exact"
+    },
+    {
+      "word": "total",
+      "start": 25.34,
+      "end": 25.54,
+      "match": "exact"
+    },
+    {
+      "word": "surface",
+      "start": 25.54,
+      "end": 25.8,
+      "match": "exact"
+    },
+    {
+      "word": "area",
+      "start": 25.8,
+      "end": 26.16,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 26.16,
+      "end": 26.4,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 26.4,
+      "end": 26.76,
+      "match": "exact"
+    },
+    {
+      "word": "must",
+      "start": 26.76,
+      "end": 27.02,
+      "match": "exact"
+    },
+    {
+      "word": "secure,",
+      "start": 27.02,
+      "end": 27.36,
+      "match": "exact"
+    },
+    {
+      "word": "debug,",
+      "start": 27.62,
+      "end": 27.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 28.2,
+      "end": 28.34,
+      "match": "exact"
+    },
+    {
+      "word": "understand,",
+      "start": 28.34,
+      "end": 28.72,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 29.02,
+      "end": 29.4,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 29.4,
+      "end": 29.56,
+      "match": "exact"
+    },
+    {
+      "word": "short",
+      "start": 29.56,
+      "end": 29.84,
+      "match": "exact"
+    },
+    {
+      "word": "term",
+      "start": 29.84,
+      "end": 30.04,
+      "match": "exact"
+    },
+    {
+      "word": "sprint",
+      "start": 30.04,
+      "end": 30.26,
+      "match": "exact"
+    },
+    {
+      "word": "velocity",
+      "start": 30.26,
+      "end": 30.66,
+      "match": "exact"
+    },
+    {
+      "word": "looks",
+      "start": 30.66,
+      "end": 30.96,
+      "match": "exact"
+    },
+    {
+      "word": "impressive",
+      "start": 30.96,
+      "end": 31.34,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 31.34,
+      "end": 31.56,
+      "match": "exact"
+    },
+    {
+      "word": "paper.",
+      "start": 31.56,
+      "end": 31.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Two",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "deeper",
+      "start": 0.32,
+      "end": 0.56
+    },
+    {
+      "word": "signals",
+      "start": 0.56,
+      "end": 0.98
+    },
+    {
+      "word": "inside",
+      "start": 0.98,
+      "end": 1.36
+    },
+    {
+      "word": "that",
+      "start": 1.36,
+      "end": 1.66
+    },
+    {
+      "word": "same",
+      "start": 1.66,
+      "end": 1.86
+    },
+    {
+      "word": "dataset",
+      "start": 1.86,
+      "end": 2.28
+    },
+    {
+      "word": "confirm",
+      "start": 2.28,
+      "end": 2.68
+    },
+    {
+      "word": "the",
+      "start": 2.68,
+      "end": 3.0
+    },
+    {
+      "word": "pattern.",
+      "start": 3.0,
+      "end": 3.26
+    },
+    {
+      "word": "Cross",
+      "start": 3.64,
+      "end": 4.14
+    },
+    {
+      "word": "-file",
+      "start": 4.14,
+      "end": 4.48
+    },
+    {
+      "word": "function",
+      "start": 4.48,
+      "end": 4.7
+    },
+    {
+      "word": "connectivity,",
+      "start": 4.7,
+      "end": 5.22
+    },
+    {
+      "word": "which",
+      "start": 5.56,
+      "end": 5.9
+    },
+    {
+      "word": "measures",
+      "start": 5.9,
+      "end": 6.18
+    },
+    {
+      "word": "how",
+      "start": 6.18,
+      "end": 6.36
+    },
+    {
+      "word": "often",
+      "start": 6.36,
+      "end": 6.68
+    },
+    {
+      "word": "fresh",
+      "start": 6.68,
+      "end": 6.94
+    },
+    {
+      "word": "code",
+      "start": 6.94,
+      "end": 7.2
+    },
+    {
+      "word": "calls",
+      "start": 7.2,
+      "end": 7.48
+    },
+    {
+      "word": "existing",
+      "start": 7.48,
+      "end": 7.86
+    },
+    {
+      "word": "shared",
+      "start": 7.86,
+      "end": 8.24
+    },
+    {
+      "word": "methods",
+      "start": 8.24,
+      "end": 8.6
+    },
+    {
+      "word": "instead",
+      "start": 8.6,
+      "end": 8.92
+    },
+    {
+      "word": "of",
+      "start": 8.92,
+      "end": 9.1
+    },
+    {
+      "word": "reinventing",
+      "start": 9.1,
+      "end": 9.66
+    },
+    {
+      "word": "them,",
+      "start": 9.66,
+      "end": 9.78
+    },
+    {
+      "word": "dropped",
+      "start": 9.9,
+      "end": 10.24
+    },
+    {
+      "word": "35%.",
+      "start": 10.24,
+      "end": 11.04
+    },
+    {
+      "word": "Even",
+      "start": 11.64,
+      "end": 12.04
+    },
+    {
+      "word": "more",
+      "start": 12.04,
+      "end": 12.24
+    },
+    {
+      "word": "striking,",
+      "start": 12.24,
+      "end": 12.58
+    },
+    {
+      "word": "maintenance",
+      "start": 12.84,
+      "end": 13.28
+    },
+    {
+      "word": "edits",
+      "start": 13.28,
+      "end": 13.58
+    },
+    {
+      "word": "touching",
+      "start": 13.58,
+      "end": 13.88
+    },
+    {
+      "word": "legacy",
+      "start": 13.88,
+      "end": 14.28
+    },
+    {
+      "word": "code",
+      "start": 14.28,
+      "end": 14.66
+    },
+    {
+      "word": "older",
+      "start": 14.66,
+      "end": 14.96
+    },
+    {
+      "word": "than",
+      "start": 14.96,
+      "end": 15.16
+    },
+    {
+      "word": "12",
+      "start": 15.16,
+      "end": 15.38
+    },
+    {
+      "word": "months",
+      "start": 15.38,
+      "end": 15.68
+    },
+    {
+      "word": "fell",
+      "start": 15.68,
+      "end": 15.9
+    },
+    {
+      "word": "74%.",
+      "start": 15.9,
+      "end": 16.82
+    },
+    {
+      "word": "Repositories",
+      "start": 17.44,
+      "end": 18.04
+    },
+    {
+      "word": "are",
+      "start": 18.04,
+      "end": 18.16
+    },
+    {
+      "word": "not",
+      "start": 18.16,
+      "end": 18.3
+    },
+    {
+      "word": "getting",
+      "start": 18.3,
+      "end": 18.5
+    },
+    {
+      "word": "cleaner",
+      "start": 18.5,
+      "end": 18.86
+    },
+    {
+      "word": "as",
+      "start": 18.86,
+      "end": 19.02
+    },
+    {
+      "word": "output",
+      "start": 19.02,
+      "end": 19.26
+    },
+    {
+      "word": "accelerates,",
+      "start": 19.26,
+      "end": 19.96
+    },
+    {
+      "word": "they",
+      "start": 20.04,
+      "end": 20.22
+    },
+    {
+      "word": "are",
+      "start": 20.22,
+      "end": 20.32
+    },
+    {
+      "word": "growing",
+      "start": 20.32,
+      "end": 20.52
+    },
+    {
+      "word": "wider",
+      "start": 20.52,
+      "end": 20.86
+    },
+    {
+      "word": "and",
+      "start": 20.86,
+      "end": 21.1
+    },
+    {
+      "word": "shallower.",
+      "start": 21.1,
+      "end": 21.5
+    },
+    {
+      "word": "Every",
+      "start": 21.7,
+      "end": 22.2
+    },
+    {
+      "word": "new",
+      "start": 22.2,
+      "end": 22.4
+    },
+    {
+      "word": "ticket",
+      "start": 22.4,
+      "end": 22.66
+    },
+    {
+      "word": "adds",
+      "start": 22.66,
+      "end": 22.84
+    },
+    {
+      "word": "parallel",
+      "start": 22.84,
+      "end": 23.16
+    },
+    {
+      "word": "files",
+      "start": 23.16,
+      "end": 23.58
+    },
+    {
+      "word": "on",
+      "start": 23.58,
+      "end": 23.74
+    },
+    {
+      "word": "top",
+      "start": 23.74,
+      "end": 23.92
+    },
+    {
+      "word": "of",
+      "start": 23.92,
+      "end": 24.08
+    },
+    {
+      "word": "the",
+      "start": 24.08,
+      "end": 24.14
+    },
+    {
+      "word": "stack,",
+      "start": 24.14,
+      "end": 24.4
+    },
+    {
+      "word": "expanding",
+      "start": 24.62,
+      "end": 25.08
+    },
+    {
+      "word": "the",
+      "start": 25.08,
+      "end": 25.34
+    },
+    {
+      "word": "total",
+      "start": 25.34,
+      "end": 25.54
+    },
+    {
+      "word": "surface",
+      "start": 25.54,
+      "end": 25.8
+    },
+    {
+      "word": "area",
+      "start": 25.8,
+      "end": 26.16
+    },
+    {
+      "word": "your",
+      "start": 26.16,
+      "end": 26.4
+    },
+    {
+      "word": "engineers",
+      "start": 26.4,
+      "end": 26.76
+    },
+    {
+      "word": "must",
+      "start": 26.76,
+      "end": 27.02
+    },
+    {
+      "word": "secure,",
+      "start": 27.02,
+      "end": 27.36
+    },
+    {
+      "word": "debug,",
+      "start": 27.62,
+      "end": 27.9
+    },
+    {
+      "word": "and",
+      "start": 28.2,
+      "end": 28.34
+    },
+    {
+      "word": "understand,",
+      "start": 28.34,
+      "end": 28.72
+    },
+    {
+      "word": "stand,",
+      "start": 28.72,
+      "end": 29.02
+    },
+    {
+      "word": "even",
+      "start": 29.02,
+      "end": 29.4
+    },
+    {
+      "word": "while",
+      "start": 29.4,
+      "end": 29.56
+    },
+    {
+      "word": "short",
+      "start": 29.56,
+      "end": 29.84
+    },
+    {
+      "word": "-term",
+      "start": 29.84,
+      "end": 30.04
+    },
+    {
+      "word": "sprint",
+      "start": 30.04,
+      "end": 30.26
+    },
+    {
+      "word": "velocity",
+      "start": 30.26,
+      "end": 30.66
+    },
+    {
+      "word": "looks",
+      "start": 30.66,
+      "end": 30.96
+    },
+    {
+      "word": "impressive",
+      "start": 30.96,
+      "end": 31.34
+    },
+    {
+      "word": "on",
+      "start": 31.34,
+      "end": 31.56
+    },
+    {
+      "word": "paper.",
+      "start": 31.56,
+      "end": 31.78
+    }
+  ]
+}

@@ -1,153 +1,105 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "../../lib/audio";
-import { timeline } from "../../lib/timeline";
-import { TOKENS } from "../../theme/tokens";
-import {
-  clipRange,
-  cueFrame,
-  fadeIn,
-  progressBetween,
-  sceneWindow,
-  slideUpStyle,
-} from "../../ui/motion";
-import {
-  AnimatedNumber,
-  Card,
-  Pill,
-  SceneBeat,
-  SectionTitle,
-  StatCallout,
-} from "../../ui/primitives";
+import { TOKENS, TONE_STYLES } from "../../theme/tokens";
+import { clipRange, cueFrame, progressBetween, sceneWindow, slideUpStyle } from "../../ui/motion";
+import { AnimatedNumber, Card, Pill, SceneBeat } from "../../ui/primitives";
+import { SvgPathDraw } from "../../ui/diagrams";
 import { Stage } from "../../ui/Stage";
 import type { ChapterComponentProps } from "../index";
 
-/**
- * Example of a SPACIOUS thesis beat:
- * - Uses Stage's default transient chapter badge (fades out after ~2.5s, 0px layout cost).
- * - Uses a concise single-line SectionTitle (no redundant narration subtitle).
- * - If `brandSting.afterChapter` is this chapter (default in `video.config.json`), its final
- *   frame sits under the sting's wipe-in, so keep the last beat calm with `keepAtEnd: true`.
- */
 export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const clip = clips[0];
+  const beat = clipRange(clip, chapter.startFrame, 0, chapter.durationInFrames);
+  const promiseCue = cueFrame(clip, "promise", 81, chapter.startFrame);
+  const duplicationCue = cueFrame(clip, "duplication", 509, chapter.startFrame);
+  const refactoringCue = cueFrame(clip, "refactoring", 583, chapter.startFrame);
+  const compoundingCue = cueFrame(clip, "compounding", 1036, chapter.startFrame) - 24;
 
-  const firstClip = clips[0];
-  const beat = clipRange(firstClip, chapter.startFrame, 0, chapter.durationInFrames);
-  const replaceCue = cueFrame(firstClip, "Replace", 42, chapter.startFrame);
-  const hookCue = cueFrame(firstClip, "hook", 60, chapter.startFrame);
-  const narrationCue = cueFrame(firstClip, "narration", 105, chapter.startFrame);
-
-  // Keep frame 0 visually established (fadeInFrames: 0) while voiceover enters after ~0.5s lead.
-  const window = sceneWindow(frame, beat.start, beat.end, {
-    fadeInFrames: 0,
-    keepAtEnd: true,
-  });
+  const window = sceneWindow(frame, beat.start, beat.end, { fadeInFrames: 0, keepAtEnd: true });
   const heroScale = interpolate(frame, [beat.start, beat.start + 18], [0.985, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const statsProgress = progressBetween(frame, hookCue, hookCue + 36);
-  const noteOpacity = fadeIn(frame, narrationCue, 14);
+  const dupProgress = progressBetween(frame, duplicationCue, duplicationCue + 38);
+  const refProgress = progressBetween(frame, refactoringCue, refactoringCue + 38);
+  const curveProgress = progressBetween(frame, compoundingCue, compoundingCue + 48);
+  const refBarPct = interpolate(refProgress, [0, 1], [88, 26], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
     <Stage chapterIndex="01" chapterTitle={chapter.title} tone="cyan">
-      {/* Avoid a frame-0 transition whoosh on 01-hook so ambient music & voice enter cleanly. */}
-      <Sfx name="pop-in" from={hookCue} volume={0.32} />
-      <Sfx name="chime-positive" from={narrationCue} durationInFrames={36} volume={0.26} />
-
+      <Sfx name="pop-in" from={promiseCue} volume={0.3} />
+      <Sfx name="glitch-short" from={duplicationCue} volume={0.3} />
+      <Sfx name="scale-down" from={refactoringCue} volume={0.3} />
+      <Sfx name="thud-low" from={compoundingCue} volume={0.32} />
       <SceneBeat window={window}>
-        <div style={{ transform: `scale(${heroScale})`, transformOrigin: "left center" }}>
-          <SectionTitle title={timeline.title} tone="cyan" style={{ marginBottom: 32 }} />
-        </div>
-
-        <div style={slideUpStyle(frame, fps, replaceCue, 22)}>
-          <Card
-            tone="cyan"
-            glow
-            padding={34}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 24,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              <Pill tone="cyan" size="md">
-                KEY THESIS
-              </Pill>
-              <span style={{ fontSize: 30, fontWeight: 700, color: TOKENS.colors.textPrimary }}>
-                Anchor every visual &amp; SFX cue to speech via{" "}
-                <span style={{ fontFamily: TOKENS.fonts.mono, color: TOKENS.colors.accent }}>
-                  cueFrame()
-                </span>
-              </span>
+        <div style={{ transform: `scale(${heroScale})`, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+          <Card tone="cyan" glow padding={26} style={{ textAlign: "center", minWidth: 980 }}>
+            <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, fontWeight: 800, letterSpacing: "0.14em", color: TOKENS.colors.accent }}>
+              AUTONOMOUS CODING · 50× SPEED PROMISE
             </div>
-            <span
-              style={{
-                fontFamily: TOKENS.fonts.handwritten,
-                fontSize: 38,
-                fontWeight: 700,
-                color: TOKENS.colors.accentWarm,
-                opacity: noteOpacity,
-                whiteSpace: "nowrap",
-              }}
-            >
-              ← synced to Whisper!
-            </span>
+            <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 52, fontWeight: 700, lineHeight: 1.08, marginTop: 10, color: TOKENS.colors.textPrimary }}>
+              Ship software at <span style={{ color: TOKENS.colors.accent }}>fifty times</span> human speed?
+            </div>
           </Card>
-        </div>
 
-        <div
-          style={{
-            marginTop: 30,
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 28,
-            ...slideUpStyle(frame, fps, hookCue, 24),
-          }}
-        >
-          <StatCallout
-            label="Canvas & Fonts"
-            value="1080p"
-            detail="Space Grotesk, Inter, JetBrains Mono & Caveat"
-            tone="cyan"
-            glow
-          />
-          <StatCallout
-            label="Bundled SFX"
-            value={
-              <AnimatedNumber
-                from={0}
-                to={33}
-                progress={statsProgress}
-                suffix=" clips"
-                tone="amber"
-                size={52}
-              />
-            }
-            detail="Typed <Sfx /> helper + ambient music bed"
-            tone="amber"
-          />
-          <StatCallout
-            label="Synced Timeline"
-            value={
-              <AnimatedNumber
-                from={0}
-                to={timeline.totalSeconds}
-                progress={statsProgress}
-                decimals={1}
-                suffix="s"
-                tone="emerald"
-                size={52}
-              />
-            }
-            detail="Voiceover MP3s, word timings & YouTube SRT"
-            tone="emerald"
-            glow={frame >= narrationCue}
-          />
+          {/* Rapid emerald feature-commit ticks (fixed-height track, no layout jump) */}
+          <div style={{ height: 46, width: 1400, display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+            {Array.from({ length: 26 }).map((_, i) => {
+              const on = frame >= promiseCue + i * 3;
+              return (
+                <div key={i} style={{ width: 30, height: 14, borderRadius: 999, backgroundColor: on ? TOKENS.colors.accentEmerald : "rgba(255,255,255,0.08)", boxShadow: on ? `0 0 12px ${TOKENS.colors.accentEmeraldGlow}` : "none", opacity: on ? 1 : 0.5 }} />
+              );
+            })}
+          </div>
+          <div style={{ height: 30, display: "flex", alignItems: "center" }}>
+            {frame >= promiseCue ? <Pill tone="emerald" size="sm">FEATURE COMMITS · FLEETS OF AGENTS LIVE</Pill> : null}
+          </div>
+
+          {/* Split ledger */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28, width: 1460 }}>
+            <div style={slideUpStyle(frame, fps, duplicationCue, 26)}>
+              <Card tone="rose" glow={frame >= duplicationCue} padding={28}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                  <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, fontWeight: 800, letterSpacing: "0.08em", color: TOKENS.colors.accentRose }}>DUPLICATED BLOCKS</span>
+                  <AnimatedNumber from={0} to={81} progress={dupProgress} prefix="+" suffix="%" tone="rose" size={64} />
+                </div>
+                <div style={{ height: 24, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.07)", overflow: "hidden", marginTop: 16 }}>
+                  <div style={{ width: `${dupProgress * 92}%`, height: "100%", backgroundColor: TOKENS.colors.accentRose, borderRadius: 999 }} />
+                </div>
+                <div style={{ marginTop: 12, fontSize: 19, color: TOKENS.colors.textSecondary }}>GitClear 2026 · 623M changes audited</div>
+              </Card>
+            </div>
+            <div style={slideUpStyle(frame, fps, refactoringCue, 26)}>
+              <Card tone="amber" padding={28}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                  <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, fontWeight: 800, letterSpacing: "0.08em", color: TOKENS.colors.accentWarm }}>REFACTORING</span>
+                  <AnimatedNumber from={0} to={70} progress={refProgress} prefix="−" suffix="%" tone="amber" size={64} />
+                </div>
+                <div style={{ height: 24, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.07)", overflow: "hidden", marginTop: 16 }}>
+                  <div style={{ width: `${refBarPct}%`, height: "100%", backgroundColor: TOKENS.colors.accentWarm, borderRadius: 999 }} />
+                </div>
+                <div style={{ marginTop: 12, fontSize: 19, color: TOKENS.colors.textSecondary }}>Deliberate refactoring collapses industry-wide</div>
+              </Card>
+            </div>
+          </div>
+
+          {/* Compounding hidden-tax curve */}
+          <div style={{ width: 1460, height: 196, position: "relative" }}>
+            <div style={{ position: "absolute", inset: 0, backgroundColor: TOKENS.colors.surface, border: `1.5px solid ${TONE_STYLES.rose.border}`, borderRadius: 22, boxShadow: frame >= compoundingCue ? `0 0 36px ${TOKENS.colors.accentRoseGlow}` : "0 14px 32px rgba(0,0,0,0.3)" }} />
+            <svg width={1460} height={196} viewBox="0 0 1460 196" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+              <SvgPathDraw d="M 40 172 C 420 168, 760 150, 1040 104 S 1380 44, 1420 26" progress={curveProgress} tone="rose" strokeWidth={6} />
+              <SvgPathDraw d="M 40 172 C 420 168, 760 150, 1040 104 S 1380 44, 1420 26" progress={curveProgress} tone="rose" strokeWidth={16} opacity={0.14} />
+            </svg>
+            <div style={{ position: "absolute", left: 34, top: 24, ...slideUpStyle(frame, fps, compoundingCue + 8, 16) }}>
+              <Pill tone="rose" size="md">WRITE-ONLY CODEBASE · HIDDEN TAX ACCUMULATING</Pill>
+            </div>
+            <div style={{ position: "absolute", right: 34, bottom: 20, fontFamily: TOKENS.fonts.mono, fontSize: 17, fontWeight: 700, color: TOKENS.colors.textSecondary }}>
+              every future feature: slower · costlier · harder
+            </div>
+          </div>
         </div>
       </SceneBeat>
     </Stage>

@@ -1,0 +1,1067 @@
+{
+  "audio": "014.all-of-this.mp3",
+  "paragraph": 14,
+  "text": "All of this reframes how software teams should think about coding speed. Every line an agent writes is not a free asset. It is rent your organization keeps paying, in debugging, security patching, and cognitive load, for years. McKinsey reported in twenty twenty six that most technology budgets already go toward keeping existing systems running rather than building fresh capabilities. Meanwhile, Software Improvement Group's benchmark shows maintainability pays real dividends. Systems with strong architecture cut issue resolution time by thirty percent, and codebases with lower technical debt achieve up to seventy two percent stronger security compliance.",
+  "transcript": "All of this reframes how software teams should think about coding speed. Every line an agent writes is not a free asset. It is rent your organization keeps paying in debugging, security patching, and cognitive load for years. McKinsey reported in 2026 that most technology budgets already go toward keeping existing systems running rather than building fresh capabilities. Meanwhile, software improvement groups benchmark shows maintainability pays real dividends. systems with strong architecture cut issue resolution time by 30% and code bases with lower technical debt achieve up to 72% stronger security compliance.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 35.24,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "All",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.3,
+      "end": 0.44,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.44,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "reframes",
+      "start": 0.56,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 1.16,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 1.32,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 1.72,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "should",
+      "start": 2.04,
+      "end": 2.5,
+      "match": "exact"
+    },
+    {
+      "word": "think",
+      "start": 2.5,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 2.74,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 2.96,
+      "end": 3.26,
+      "match": "exact"
+    },
+    {
+      "word": "speed.",
+      "start": 3.26,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 3.84,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 4.28,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 4.54,
+      "end": 4.74,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 4.74,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "writes",
+      "start": 4.98,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 5.18,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 5.48,
+      "end": 5.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.68,
+      "end": 5.8,
+      "match": "exact"
+    },
+    {
+      "word": "free",
+      "start": 5.8,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "asset.",
+      "start": 5.94,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 6.44,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 6.88,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "rent",
+      "start": 7.02,
+      "end": 7.24,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 7.24,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "organization",
+      "start": 7.38,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 7.84,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "paying,",
+      "start": 8.22,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 8.54,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "debugging,",
+      "start": 8.92,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 9.48,
+      "end": 9.74,
+      "match": "exact"
+    },
+    {
+      "word": "patching,",
+      "start": 9.74,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.38,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "cognitive",
+      "start": 10.52,
+      "end": 10.86,
+      "match": "exact"
+    },
+    {
+      "word": "load,",
+      "start": 10.86,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 11.2,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "years.",
+      "start": 11.46,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "McKinsey",
+      "start": 12.6,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "reported",
+      "start": 13.24,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 13.54,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 13.86,
+      "end": 14.076,
+      "match": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 14.076,
+      "end": 14.292,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 14.292,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.4,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 14.8,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "technology",
+      "start": 15.0,
+      "end": 15.28,
+      "match": "exact"
+    },
+    {
+      "word": "budgets",
+      "start": 15.28,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 15.72,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "go",
+      "start": 16.14,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "toward",
+      "start": 16.44,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "keeping",
+      "start": 16.7,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "existing",
+      "start": 16.98,
+      "end": 17.32,
+      "match": "exact"
+    },
+    {
+      "word": "systems",
+      "start": 17.32,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 17.74,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "rather",
+      "start": 18.14,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 18.62,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "building",
+      "start": 18.92,
+      "end": 19.14,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 19.14,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "capabilities.",
+      "start": 19.4,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 20.42,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "Software",
+      "start": 21.2,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "Improvement",
+      "start": 21.66,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "Group's",
+      "start": 21.96,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "benchmark",
+      "start": 22.34,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "shows",
+      "start": 22.66,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "maintainability",
+      "start": 23.1,
+      "end": 24.1,
+      "match": "exact"
+    },
+    {
+      "word": "pays",
+      "start": 24.1,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 24.54,
+      "end": 24.82,
+      "match": "exact"
+    },
+    {
+      "word": "dividends.",
+      "start": 24.82,
+      "end": 25.2,
+      "match": "exact"
+    },
+    {
+      "word": "Systems",
+      "start": 25.2,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 25.78,
+      "end": 26.42,
+      "match": "exact"
+    },
+    {
+      "word": "strong",
+      "start": 26.42,
+      "end": 26.7,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 26.7,
+      "end": 27.08,
+      "match": "exact"
+    },
+    {
+      "word": "cut",
+      "start": 27.08,
+      "end": 27.5,
+      "match": "exact"
+    },
+    {
+      "word": "issue",
+      "start": 27.5,
+      "end": 27.8,
+      "match": "exact"
+    },
+    {
+      "word": "resolution",
+      "start": 27.8,
+      "end": 28.4,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 28.4,
+      "end": 28.82,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 28.82,
+      "end": 29.04,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 29.04,
+      "end": 29.3,
+      "match": "exact"
+    },
+    {
+      "word": "percent,",
+      "start": 29.3,
+      "end": 29.54,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 29.54,
+      "end": 30.12,
+      "match": "exact"
+    },
+    {
+      "word": "codebases",
+      "start": 30.12,
+      "end": 30.62,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 30.62,
+      "end": 30.98,
+      "match": "exact"
+    },
+    {
+      "word": "lower",
+      "start": 30.98,
+      "end": 31.2,
+      "match": "exact"
+    },
+    {
+      "word": "technical",
+      "start": 31.2,
+      "end": 31.54,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 31.54,
+      "end": 31.82,
+      "match": "exact"
+    },
+    {
+      "word": "achieve",
+      "start": 31.82,
+      "end": 32.14,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 32.14,
+      "end": 32.38,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 32.38,
+      "end": 32.52,
+      "match": "exact"
+    },
+    {
+      "word": "seventy",
+      "start": 32.52,
+      "end": 32.747,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 32.747,
+      "end": 32.86,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 32.86,
+      "end": 33.16,
+      "match": "exact"
+    },
+    {
+      "word": "stronger",
+      "start": 33.16,
+      "end": 33.6,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 33.6,
+      "end": 33.94,
+      "match": "exact"
+    },
+    {
+      "word": "compliance.",
+      "start": 33.94,
+      "end": 34.32,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "All",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "of",
+      "start": 0.3,
+      "end": 0.44
+    },
+    {
+      "word": "this",
+      "start": 0.44,
+      "end": 0.56
+    },
+    {
+      "word": "reframes",
+      "start": 0.56,
+      "end": 1.16
+    },
+    {
+      "word": "how",
+      "start": 1.16,
+      "end": 1.32
+    },
+    {
+      "word": "software",
+      "start": 1.32,
+      "end": 1.72
+    },
+    {
+      "word": "teams",
+      "start": 1.72,
+      "end": 2.04
+    },
+    {
+      "word": "should",
+      "start": 2.04,
+      "end": 2.5
+    },
+    {
+      "word": "think",
+      "start": 2.5,
+      "end": 2.74
+    },
+    {
+      "word": "about",
+      "start": 2.74,
+      "end": 2.96
+    },
+    {
+      "word": "coding",
+      "start": 2.96,
+      "end": 3.26
+    },
+    {
+      "word": "speed.",
+      "start": 3.26,
+      "end": 3.48
+    },
+    {
+      "word": "Every",
+      "start": 3.84,
+      "end": 4.28
+    },
+    {
+      "word": "line",
+      "start": 4.28,
+      "end": 4.54
+    },
+    {
+      "word": "an",
+      "start": 4.54,
+      "end": 4.74
+    },
+    {
+      "word": "agent",
+      "start": 4.74,
+      "end": 4.98
+    },
+    {
+      "word": "writes",
+      "start": 4.98,
+      "end": 5.18
+    },
+    {
+      "word": "is",
+      "start": 5.18,
+      "end": 5.48
+    },
+    {
+      "word": "not",
+      "start": 5.48,
+      "end": 5.68
+    },
+    {
+      "word": "a",
+      "start": 5.68,
+      "end": 5.8
+    },
+    {
+      "word": "free",
+      "start": 5.8,
+      "end": 5.94
+    },
+    {
+      "word": "asset.",
+      "start": 5.94,
+      "end": 6.26
+    },
+    {
+      "word": "It",
+      "start": 6.44,
+      "end": 6.88
+    },
+    {
+      "word": "is",
+      "start": 6.88,
+      "end": 7.02
+    },
+    {
+      "word": "rent",
+      "start": 7.02,
+      "end": 7.24
+    },
+    {
+      "word": "your",
+      "start": 7.24,
+      "end": 7.38
+    },
+    {
+      "word": "organization",
+      "start": 7.38,
+      "end": 7.84
+    },
+    {
+      "word": "keeps",
+      "start": 7.84,
+      "end": 8.22
+    },
+    {
+      "word": "paying",
+      "start": 8.22,
+      "end": 8.54
+    },
+    {
+      "word": "in",
+      "start": 8.54,
+      "end": 8.92
+    },
+    {
+      "word": "debugging,",
+      "start": 8.92,
+      "end": 9.26
+    },
+    {
+      "word": "security",
+      "start": 9.48,
+      "end": 9.74
+    },
+    {
+      "word": "patching,",
+      "start": 9.74,
+      "end": 10.38
+    },
+    {
+      "word": "and",
+      "start": 10.38,
+      "end": 10.52
+    },
+    {
+      "word": "cognitive",
+      "start": 10.52,
+      "end": 10.86
+    },
+    {
+      "word": "load",
+      "start": 10.86,
+      "end": 11.2
+    },
+    {
+      "word": "for",
+      "start": 11.2,
+      "end": 11.46
+    },
+    {
+      "word": "years.",
+      "start": 11.46,
+      "end": 11.78
+    },
+    {
+      "word": "McKinsey",
+      "start": 12.6,
+      "end": 13.24
+    },
+    {
+      "word": "reported",
+      "start": 13.24,
+      "end": 13.54
+    },
+    {
+      "word": "in",
+      "start": 13.54,
+      "end": 13.86
+    },
+    {
+      "word": "2026",
+      "start": 13.86,
+      "end": 14.4
+    },
+    {
+      "word": "that",
+      "start": 14.4,
+      "end": 14.8
+    },
+    {
+      "word": "most",
+      "start": 14.8,
+      "end": 15.0
+    },
+    {
+      "word": "technology",
+      "start": 15.0,
+      "end": 15.28
+    },
+    {
+      "word": "budgets",
+      "start": 15.28,
+      "end": 15.72
+    },
+    {
+      "word": "already",
+      "start": 15.72,
+      "end": 16.14
+    },
+    {
+      "word": "go",
+      "start": 16.14,
+      "end": 16.44
+    },
+    {
+      "word": "toward",
+      "start": 16.44,
+      "end": 16.7
+    },
+    {
+      "word": "keeping",
+      "start": 16.7,
+      "end": 16.98
+    },
+    {
+      "word": "existing",
+      "start": 16.98,
+      "end": 17.32
+    },
+    {
+      "word": "systems",
+      "start": 17.32,
+      "end": 17.74
+    },
+    {
+      "word": "running",
+      "start": 17.74,
+      "end": 18.14
+    },
+    {
+      "word": "rather",
+      "start": 18.14,
+      "end": 18.62
+    },
+    {
+      "word": "than",
+      "start": 18.62,
+      "end": 18.92
+    },
+    {
+      "word": "building",
+      "start": 18.92,
+      "end": 19.14
+    },
+    {
+      "word": "fresh",
+      "start": 19.14,
+      "end": 19.4
+    },
+    {
+      "word": "capabilities.",
+      "start": 19.4,
+      "end": 19.84
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 20.42,
+      "end": 20.92
+    },
+    {
+      "word": "software",
+      "start": 21.2,
+      "end": 21.66
+    },
+    {
+      "word": "improvement",
+      "start": 21.66,
+      "end": 21.96
+    },
+    {
+      "word": "groups",
+      "start": 21.96,
+      "end": 22.34
+    },
+    {
+      "word": "benchmark",
+      "start": 22.34,
+      "end": 22.66
+    },
+    {
+      "word": "shows",
+      "start": 22.66,
+      "end": 23.1
+    },
+    {
+      "word": "maintainability",
+      "start": 23.1,
+      "end": 24.1
+    },
+    {
+      "word": "pays",
+      "start": 24.1,
+      "end": 24.54
+    },
+    {
+      "word": "real",
+      "start": 24.54,
+      "end": 24.82
+    },
+    {
+      "word": "dividends.",
+      "start": 24.82,
+      "end": 25.2
+    },
+    {
+      "word": "systems",
+      "start": 25.2,
+      "end": 25.78
+    },
+    {
+      "word": "with",
+      "start": 25.78,
+      "end": 26.42
+    },
+    {
+      "word": "strong",
+      "start": 26.42,
+      "end": 26.7
+    },
+    {
+      "word": "architecture",
+      "start": 26.7,
+      "end": 27.08
+    },
+    {
+      "word": "cut",
+      "start": 27.08,
+      "end": 27.5
+    },
+    {
+      "word": "issue",
+      "start": 27.5,
+      "end": 27.8
+    },
+    {
+      "word": "resolution",
+      "start": 27.8,
+      "end": 28.4
+    },
+    {
+      "word": "time",
+      "start": 28.4,
+      "end": 28.82
+    },
+    {
+      "word": "by",
+      "start": 28.82,
+      "end": 29.04
+    },
+    {
+      "word": "30",
+      "start": 29.04,
+      "end": 29.3
+    },
+    {
+      "word": "%",
+      "start": 29.3,
+      "end": 29.54
+    },
+    {
+      "word": "and",
+      "start": 29.54,
+      "end": 30.12
+    },
+    {
+      "word": "code",
+      "start": 30.12,
+      "end": 30.4
+    },
+    {
+      "word": "bases",
+      "start": 30.4,
+      "end": 30.62
+    },
+    {
+      "word": "with",
+      "start": 30.62,
+      "end": 30.98
+    },
+    {
+      "word": "lower",
+      "start": 30.98,
+      "end": 31.2
+    },
+    {
+      "word": "technical",
+      "start": 31.2,
+      "end": 31.54
+    },
+    {
+      "word": "debt",
+      "start": 31.54,
+      "end": 31.82
+    },
+    {
+      "word": "achieve",
+      "start": 31.82,
+      "end": 32.14
+    },
+    {
+      "word": "up",
+      "start": 32.14,
+      "end": 32.38
+    },
+    {
+      "word": "to",
+      "start": 32.38,
+      "end": 32.52
+    },
+    {
+      "word": "72",
+      "start": 32.52,
+      "end": 32.86
+    },
+    {
+      "word": "%",
+      "start": 32.86,
+      "end": 33.16
+    },
+    {
+      "word": "stronger",
+      "start": 33.16,
+      "end": 33.6
+    },
+    {
+      "word": "security",
+      "start": 33.6,
+      "end": 33.94
+    },
+    {
+      "word": "compliance.",
+      "start": 33.94,
+      "end": 34.32
+    }
+  ]
+}

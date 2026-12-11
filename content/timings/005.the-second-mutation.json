@@ -1,0 +1,1088 @@
+{
+  "audio": "005.the-second-mutation.mp3",
+  "paragraph": 5,
+  "text": "The second mutation is what happens when nobody cleans up older layers: calcified legacy strata. Because autonomous agents avoid modifying sprawling modules older than a year, teams quietly stack fresh wrappers and version two endpoints right beside aging code instead of retiring it. Over several quarters, your repository turns into geological sediment. Version one auth handlers, version two services, and parallel state stores coexist inside the same application. Every untouched stratum still demands dependency patches and security audits, while onboarding new engineers turns into software archaeology just to figure out which code path actually runs in production.",
+  "transcript": "The second mutation is what happens when nobody cleans up older layers, calcified legacy strata. Because autonomous agents avoid modifying sprawling modules older than a year, teams quietly stack fresh wrappers and version 2 endpoints right beside aging code instead of retiring it. Over several quarters, your repository turns into geological sediment. Version 1 auth handlers, version 2 services, and parallel state stores coexist inside the same application. Every untouched stratum still demands dependency patches and security audits, while onboarding new engineers turns into software archaeology just to figure out which code path actually runs in production.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 35.6,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "second",
+      "start": 0.28,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "mutation",
+      "start": 0.5,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.84,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 1.2,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "happens",
+      "start": 1.32,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 1.64,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "nobody",
+      "start": 1.84,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "cleans",
+      "start": 2.06,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 2.42,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "older",
+      "start": 2.64,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "layers:",
+      "start": 2.88,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "calcified",
+      "start": 3.52,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "legacy",
+      "start": 4.2,
+      "end": 4.46,
+      "match": "exact"
+    },
+    {
+      "word": "strata.",
+      "start": 4.46,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "Because",
+      "start": 5.28,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 5.86,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 6.24,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "avoid",
+      "start": 6.6,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "modifying",
+      "start": 6.88,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "sprawling",
+      "start": 7.38,
+      "end": 7.96,
+      "match": "exact"
+    },
+    {
+      "word": "modules",
+      "start": 7.96,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "older",
+      "start": 8.24,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 8.62,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.8,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "year,",
+      "start": 8.9,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 9.36,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 9.68,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "stack",
+      "start": 10.06,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 10.46,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "wrappers",
+      "start": 10.74,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.18,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 11.38,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 11.62,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "endpoints",
+      "start": 11.84,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 12.38,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "beside",
+      "start": 12.64,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "aging",
+      "start": 12.86,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 13.2,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 13.46,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.8,
+      "end": 14.02,
+      "match": "exact"
+    },
+    {
+      "word": "retiring",
+      "start": 14.02,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 14.32,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "Over",
+      "start": 14.86,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "several",
+      "start": 15.4,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "quarters,",
+      "start": 15.68,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 16.24,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 16.38,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 16.72,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 17.16,
+      "end": 17.44,
+      "match": "exact"
+    },
+    {
+      "word": "geological",
+      "start": 17.44,
+      "end": 17.88,
+      "match": "exact"
+    },
+    {
+      "word": "sediment.",
+      "start": 17.88,
+      "end": 18.32,
+      "match": "exact"
+    },
+    {
+      "word": "Version",
+      "start": 18.82,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 19.24,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "auth",
+      "start": 19.46,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "handlers,",
+      "start": 19.68,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 20.26,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 20.5,
+      "end": 20.72,
+      "match": "exact"
+    },
+    {
+      "word": "services,",
+      "start": 20.72,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.42,
+      "end": 21.62,
+      "match": "exact"
+    },
+    {
+      "word": "parallel",
+      "start": 21.62,
+      "end": 21.88,
+      "match": "exact"
+    },
+    {
+      "word": "state",
+      "start": 21.88,
+      "end": 22.16,
+      "match": "exact"
+    },
+    {
+      "word": "stores",
+      "start": 22.16,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "coexist",
+      "start": 22.5,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 22.98,
+      "end": 23.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.46,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 23.74,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "application.",
+      "start": 23.92,
+      "end": 24.34,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 24.94,
+      "end": 25.52,
+      "match": "exact"
+    },
+    {
+      "word": "untouched",
+      "start": 25.52,
+      "end": 26.02,
+      "match": "exact"
+    },
+    {
+      "word": "stratum",
+      "start": 26.02,
+      "end": 26.4,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 26.4,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "demands",
+      "start": 26.64,
+      "end": 27.06,
+      "match": "exact"
+    },
+    {
+      "word": "dependency",
+      "start": 27.06,
+      "end": 27.38,
+      "match": "exact"
+    },
+    {
+      "word": "patches",
+      "start": 27.38,
+      "end": 27.96,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 27.96,
+      "end": 28.22,
+      "match": "exact"
+    },
+    {
+      "word": "security",
+      "start": 28.22,
+      "end": 28.46,
+      "match": "exact"
+    },
+    {
+      "word": "audits,",
+      "start": 28.46,
+      "end": 29.08,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 29.08,
+      "end": 29.42,
+      "match": "exact"
+    },
+    {
+      "word": "onboarding",
+      "start": 29.42,
+      "end": 29.96,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 29.96,
+      "end": 30.06,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 30.06,
+      "end": 30.44,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 30.44,
+      "end": 30.76,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 30.76,
+      "end": 31.02,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 31.02,
+      "end": 31.4,
+      "match": "exact"
+    },
+    {
+      "word": "archaeology",
+      "start": 31.4,
+      "end": 32.08,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 32.08,
+      "end": 32.46,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 32.46,
+      "end": 32.6,
+      "match": "exact"
+    },
+    {
+      "word": "figure",
+      "start": 32.6,
+      "end": 32.84,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 32.84,
+      "end": 33.02,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 33.02,
+      "end": 33.22,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 33.22,
+      "end": 33.48,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 33.48,
+      "end": 33.7,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 33.7,
+      "end": 34.12,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 34.12,
+      "end": 34.42,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 34.42,
+      "end": 34.58,
+      "match": "exact"
+    },
+    {
+      "word": "production.",
+      "start": 34.58,
+      "end": 34.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "second",
+      "start": 0.28,
+      "end": 0.5
+    },
+    {
+      "word": "mutation",
+      "start": 0.5,
+      "end": 0.84
+    },
+    {
+      "word": "is",
+      "start": 0.84,
+      "end": 1.2
+    },
+    {
+      "word": "what",
+      "start": 1.2,
+      "end": 1.32
+    },
+    {
+      "word": "happens",
+      "start": 1.32,
+      "end": 1.64
+    },
+    {
+      "word": "when",
+      "start": 1.64,
+      "end": 1.84
+    },
+    {
+      "word": "nobody",
+      "start": 1.84,
+      "end": 2.06
+    },
+    {
+      "word": "cleans",
+      "start": 2.06,
+      "end": 2.42
+    },
+    {
+      "word": "up",
+      "start": 2.42,
+      "end": 2.64
+    },
+    {
+      "word": "older",
+      "start": 2.64,
+      "end": 2.88
+    },
+    {
+      "word": "layers,",
+      "start": 2.88,
+      "end": 3.3
+    },
+    {
+      "word": "calcified",
+      "start": 3.52,
+      "end": 4.2
+    },
+    {
+      "word": "legacy",
+      "start": 4.2,
+      "end": 4.46
+    },
+    {
+      "word": "strata.",
+      "start": 4.46,
+      "end": 4.98
+    },
+    {
+      "word": "Because",
+      "start": 5.28,
+      "end": 5.86
+    },
+    {
+      "word": "autonomous",
+      "start": 5.86,
+      "end": 6.24
+    },
+    {
+      "word": "agents",
+      "start": 6.24,
+      "end": 6.6
+    },
+    {
+      "word": "avoid",
+      "start": 6.6,
+      "end": 6.88
+    },
+    {
+      "word": "modifying",
+      "start": 6.88,
+      "end": 7.38
+    },
+    {
+      "word": "sprawling",
+      "start": 7.38,
+      "end": 7.96
+    },
+    {
+      "word": "modules",
+      "start": 7.96,
+      "end": 8.24
+    },
+    {
+      "word": "older",
+      "start": 8.24,
+      "end": 8.62
+    },
+    {
+      "word": "than",
+      "start": 8.62,
+      "end": 8.8
+    },
+    {
+      "word": "a",
+      "start": 8.8,
+      "end": 8.9
+    },
+    {
+      "word": "year,",
+      "start": 8.9,
+      "end": 9.12
+    },
+    {
+      "word": "teams",
+      "start": 9.36,
+      "end": 9.68
+    },
+    {
+      "word": "quietly",
+      "start": 9.68,
+      "end": 10.06
+    },
+    {
+      "word": "stack",
+      "start": 10.06,
+      "end": 10.46
+    },
+    {
+      "word": "fresh",
+      "start": 10.46,
+      "end": 10.74
+    },
+    {
+      "word": "wrappers",
+      "start": 10.74,
+      "end": 11.18
+    },
+    {
+      "word": "and",
+      "start": 11.18,
+      "end": 11.38
+    },
+    {
+      "word": "version",
+      "start": 11.38,
+      "end": 11.62
+    },
+    {
+      "word": "2",
+      "start": 11.62,
+      "end": 11.84
+    },
+    {
+      "word": "endpoints",
+      "start": 11.84,
+      "end": 12.38
+    },
+    {
+      "word": "right",
+      "start": 12.38,
+      "end": 12.64
+    },
+    {
+      "word": "beside",
+      "start": 12.64,
+      "end": 12.86
+    },
+    {
+      "word": "aging",
+      "start": 12.86,
+      "end": 13.2
+    },
+    {
+      "word": "code",
+      "start": 13.2,
+      "end": 13.46
+    },
+    {
+      "word": "instead",
+      "start": 13.46,
+      "end": 13.8
+    },
+    {
+      "word": "of",
+      "start": 13.8,
+      "end": 14.02
+    },
+    {
+      "word": "retiring",
+      "start": 14.02,
+      "end": 14.32
+    },
+    {
+      "word": "it.",
+      "start": 14.32,
+      "end": 14.62
+    },
+    {
+      "word": "Over",
+      "start": 14.86,
+      "end": 15.4
+    },
+    {
+      "word": "several",
+      "start": 15.4,
+      "end": 15.68
+    },
+    {
+      "word": "quarters,",
+      "start": 15.68,
+      "end": 16.06
+    },
+    {
+      "word": "your",
+      "start": 16.24,
+      "end": 16.38
+    },
+    {
+      "word": "repository",
+      "start": 16.38,
+      "end": 16.72
+    },
+    {
+      "word": "turns",
+      "start": 16.72,
+      "end": 17.16
+    },
+    {
+      "word": "into",
+      "start": 17.16,
+      "end": 17.44
+    },
+    {
+      "word": "geological",
+      "start": 17.44,
+      "end": 17.88
+    },
+    {
+      "word": "sediment.",
+      "start": 17.88,
+      "end": 18.32
+    },
+    {
+      "word": "Version",
+      "start": 18.82,
+      "end": 19.24
+    },
+    {
+      "word": "1",
+      "start": 19.24,
+      "end": 19.46
+    },
+    {
+      "word": "auth",
+      "start": 19.46,
+      "end": 19.68
+    },
+    {
+      "word": "handlers,",
+      "start": 19.68,
+      "end": 20.1
+    },
+    {
+      "word": "version",
+      "start": 20.26,
+      "end": 20.5
+    },
+    {
+      "word": "2",
+      "start": 20.5,
+      "end": 20.72
+    },
+    {
+      "word": "services,",
+      "start": 20.72,
+      "end": 21.14
+    },
+    {
+      "word": "and",
+      "start": 21.42,
+      "end": 21.62
+    },
+    {
+      "word": "parallel",
+      "start": 21.62,
+      "end": 21.88
+    },
+    {
+      "word": "state",
+      "start": 21.88,
+      "end": 22.16
+    },
+    {
+      "word": "stores",
+      "start": 22.16,
+      "end": 22.5
+    },
+    {
+      "word": "coexist",
+      "start": 22.5,
+      "end": 22.98
+    },
+    {
+      "word": "inside",
+      "start": 22.98,
+      "end": 23.46
+    },
+    {
+      "word": "the",
+      "start": 23.46,
+      "end": 23.74
+    },
+    {
+      "word": "same",
+      "start": 23.74,
+      "end": 23.92
+    },
+    {
+      "word": "application.",
+      "start": 23.92,
+      "end": 24.34
+    },
+    {
+      "word": "Every",
+      "start": 24.94,
+      "end": 25.52
+    },
+    {
+      "word": "untouched",
+      "start": 25.52,
+      "end": 26.02
+    },
+    {
+      "word": "stratum",
+      "start": 26.02,
+      "end": 26.4
+    },
+    {
+      "word": "still",
+      "start": 26.4,
+      "end": 26.64
+    },
+    {
+      "word": "demands",
+      "start": 26.64,
+      "end": 27.06
+    },
+    {
+      "word": "dependency",
+      "start": 27.06,
+      "end": 27.38
+    },
+    {
+      "word": "patches",
+      "start": 27.38,
+      "end": 27.96
+    },
+    {
+      "word": "and",
+      "start": 27.96,
+      "end": 28.22
+    },
+    {
+      "word": "security",
+      "start": 28.22,
+      "end": 28.46
+    },
+    {
+      "word": "audits,",
+      "start": 28.46,
+      "end": 29.08
+    },
+    {
+      "word": "while",
+      "start": 29.08,
+      "end": 29.42
+    },
+    {
+      "word": "onboarding",
+      "start": 29.42,
+      "end": 29.96
+    },
+    {
+      "word": "new",
+      "start": 29.96,
+      "end": 30.06
+    },
+    {
+      "word": "engineers",
+      "start": 30.06,
+      "end": 30.44
+    },
+    {
+      "word": "turns",
+      "start": 30.44,
+      "end": 30.76
+    },
+    {
+      "word": "into",
+      "start": 30.76,
+      "end": 31.02
+    },
+    {
+      "word": "software",
+      "start": 31.02,
+      "end": 31.4
+    },
+    {
+      "word": "archaeology",
+      "start": 31.4,
+      "end": 32.08
+    },
+    {
+      "word": "just",
+      "start": 32.08,
+      "end": 32.46
+    },
+    {
+      "word": "to",
+      "start": 32.46,
+      "end": 32.6
+    },
+    {
+      "word": "figure",
+      "start": 32.6,
+      "end": 32.84
+    },
+    {
+      "word": "out",
+      "start": 32.84,
+      "end": 33.02
+    },
+    {
+      "word": "which",
+      "start": 33.02,
+      "end": 33.22
+    },
+    {
+      "word": "code",
+      "start": 33.22,
+      "end": 33.48
+    },
+    {
+      "word": "path",
+      "start": 33.48,
+      "end": 33.7
+    },
+    {
+      "word": "actually",
+      "start": 33.7,
+      "end": 34.12
+    },
+    {
+      "word": "runs",
+      "start": 34.12,
+      "end": 34.42
+    },
+    {
+      "word": "in",
+      "start": 34.42,
+      "end": 34.58
+    },
+    {
+      "word": "production.",
+      "start": 34.58,
+      "end": 34.78
+    }
+  ]
+}

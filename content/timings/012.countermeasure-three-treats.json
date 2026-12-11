@@ -1,0 +1,990 @@
+{
+  "audio": "012.countermeasure-three-treats.mp3",
+  "paragraph": 12,
+  "text": "Countermeasure three treats debt retirement as an explicit engineering budget rather than leftover sprint time. In a write only codebase, feature tickets always win the priority battle while shared modules quietly rot. High performing teams reserve fixed capacity every cycle to consolidate duplicated helpers, retire dead version one endpoints, and rotate maintenance through legacy modules older than twelve months. Tracking a simple moved versus copied ratio alongside feature throughput keeps structural health visible to leadership, turning invisible decay into a managed metric before it stalls product velocity.",
+  "transcript": "Countermeasure three treats. Debt retirement as an explicit engineering budget rather than leftover sprint time. In a write-only code base, feature tickets always win the priority battle while shared modules quietly rot. High-performing teams reserve fixed capacity every cycle to consolidate duplicated helpers, retire dead version 1 endpoints, and rotate maintenance through legacy modules older than 12 months. Tracking a simple moved versus copied ratio alongside feature throughput keeps structural health visible to leadership, turning invisible visible decay into a managed metric before it stalls product velocity.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 33.16,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [
+    "visible"
+  ],
+  "words": [
+    {
+      "word": "Countermeasure",
+      "start": 0.0,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 0.58,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "treats",
+      "start": 0.76,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 1.4,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "retirement",
+      "start": 1.98,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 2.32,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 2.6,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "explicit",
+      "start": 2.7,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 3.08,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "budget",
+      "start": 3.52,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "rather",
+      "start": 3.94,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 4.34,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "leftover",
+      "start": 4.58,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "sprint",
+      "start": 4.88,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "time.",
+      "start": 5.26,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 5.9,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.54,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 6.6,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 6.8,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "codebase,",
+      "start": 6.96,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "feature",
+      "start": 7.78,
+      "end": 8.2,
+      "match": "exact"
+    },
+    {
+      "word": "tickets",
+      "start": 8.2,
+      "end": 8.44,
+      "match": "exact"
+    },
+    {
+      "word": "always",
+      "start": 8.44,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "win",
+      "start": 8.82,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.1,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "priority",
+      "start": 9.24,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "battle",
+      "start": 9.48,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 9.82,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "shared",
+      "start": 10.04,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "modules",
+      "start": 10.28,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 10.62,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "rot.",
+      "start": 11.16,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "High",
+      "start": 12.12,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "performing",
+      "start": 12.76,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 13.18,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "reserve",
+      "start": 13.44,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "fixed",
+      "start": 13.76,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "capacity",
+      "start": 14.06,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 14.48,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "cycle",
+      "start": 14.96,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.34,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "consolidate",
+      "start": 15.6,
+      "end": 16.0,
+      "match": "exact"
+    },
+    {
+      "word": "duplicated",
+      "start": 16.0,
+      "end": 16.58,
+      "match": "exact"
+    },
+    {
+      "word": "helpers,",
+      "start": 16.58,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "retire",
+      "start": 17.22,
+      "end": 17.7,
+      "match": "exact"
+    },
+    {
+      "word": "dead",
+      "start": 17.7,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 17.98,
+      "end": 18.28,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 18.28,
+      "end": 18.48,
+      "match": "exact"
+    },
+    {
+      "word": "endpoints,",
+      "start": 18.48,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.14,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "rotate",
+      "start": 19.44,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "maintenance",
+      "start": 19.68,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 20.1,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "legacy",
+      "start": 20.38,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "modules",
+      "start": 20.64,
+      "end": 21.0,
+      "match": "exact"
+    },
+    {
+      "word": "older",
+      "start": 21.0,
+      "end": 21.42,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 21.42,
+      "end": 21.6,
+      "match": "exact"
+    },
+    {
+      "word": "twelve",
+      "start": 21.6,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "months.",
+      "start": 21.78,
+      "end": 22.1,
+      "match": "exact"
+    },
+    {
+      "word": "Tracking",
+      "start": 22.62,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.26,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "simple",
+      "start": 23.4,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "moved",
+      "start": 23.66,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "versus",
+      "start": 24.06,
+      "end": 24.36,
+      "match": "exact"
+    },
+    {
+      "word": "copied",
+      "start": 24.36,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "ratio",
+      "start": 24.72,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 25.06,
+      "end": 25.48,
+      "match": "exact"
+    },
+    {
+      "word": "feature",
+      "start": 25.48,
+      "end": 25.94,
+      "match": "exact"
+    },
+    {
+      "word": "throughput",
+      "start": 25.94,
+      "end": 26.26,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 26.26,
+      "end": 26.86,
+      "match": "exact"
+    },
+    {
+      "word": "structural",
+      "start": 26.86,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "health",
+      "start": 27.2,
+      "end": 27.5,
+      "match": "exact"
+    },
+    {
+      "word": "visible",
+      "start": 27.5,
+      "end": 27.8,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 27.8,
+      "end": 28.06,
+      "match": "exact"
+    },
+    {
+      "word": "leadership,",
+      "start": 28.06,
+      "end": 28.36,
+      "match": "exact"
+    },
+    {
+      "word": "turning",
+      "start": 28.64,
+      "end": 28.98,
+      "match": "exact"
+    },
+    {
+      "word": "invisible",
+      "start": 28.98,
+      "end": 29.28,
+      "match": "exact"
+    },
+    {
+      "word": "decay",
+      "start": 29.5,
+      "end": 29.7,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 29.7,
+      "end": 30.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 30.12,
+      "end": 30.24,
+      "match": "exact"
+    },
+    {
+      "word": "managed",
+      "start": 30.24,
+      "end": 30.52,
+      "match": "exact"
+    },
+    {
+      "word": "metric",
+      "start": 30.52,
+      "end": 30.8,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 30.8,
+      "end": 31.22,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 31.22,
+      "end": 31.42,
+      "match": "exact"
+    },
+    {
+      "word": "stalls",
+      "start": 31.42,
+      "end": 31.6,
+      "match": "exact"
+    },
+    {
+      "word": "product",
+      "start": 31.6,
+      "end": 31.98,
+      "match": "exact"
+    },
+    {
+      "word": "velocity.",
+      "start": 31.98,
+      "end": 32.3,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Countermeasure",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "word": "three",
+      "start": 0.58,
+      "end": 0.76
+    },
+    {
+      "word": "treats.",
+      "start": 0.76,
+      "end": 1.16
+    },
+    {
+      "word": "Debt",
+      "start": 1.4,
+      "end": 1.98
+    },
+    {
+      "word": "retirement",
+      "start": 1.98,
+      "end": 2.32
+    },
+    {
+      "word": "as",
+      "start": 2.32,
+      "end": 2.6
+    },
+    {
+      "word": "an",
+      "start": 2.6,
+      "end": 2.7
+    },
+    {
+      "word": "explicit",
+      "start": 2.7,
+      "end": 3.08
+    },
+    {
+      "word": "engineering",
+      "start": 3.08,
+      "end": 3.52
+    },
+    {
+      "word": "budget",
+      "start": 3.52,
+      "end": 3.94
+    },
+    {
+      "word": "rather",
+      "start": 3.94,
+      "end": 4.34
+    },
+    {
+      "word": "than",
+      "start": 4.34,
+      "end": 4.58
+    },
+    {
+      "word": "leftover",
+      "start": 4.58,
+      "end": 4.88
+    },
+    {
+      "word": "sprint",
+      "start": 4.88,
+      "end": 5.26
+    },
+    {
+      "word": "time.",
+      "start": 5.26,
+      "end": 5.58
+    },
+    {
+      "word": "In",
+      "start": 5.9,
+      "end": 6.54
+    },
+    {
+      "word": "a",
+      "start": 6.54,
+      "end": 6.6
+    },
+    {
+      "word": "write",
+      "start": 6.6,
+      "end": 6.8
+    },
+    {
+      "word": "-only",
+      "start": 6.8,
+      "end": 6.96
+    },
+    {
+      "word": "code",
+      "start": 6.96,
+      "end": 7.24
+    },
+    {
+      "word": "base,",
+      "start": 7.24,
+      "end": 7.5
+    },
+    {
+      "word": "feature",
+      "start": 7.78,
+      "end": 8.2
+    },
+    {
+      "word": "tickets",
+      "start": 8.2,
+      "end": 8.44
+    },
+    {
+      "word": "always",
+      "start": 8.44,
+      "end": 8.82
+    },
+    {
+      "word": "win",
+      "start": 8.82,
+      "end": 9.1
+    },
+    {
+      "word": "the",
+      "start": 9.1,
+      "end": 9.24
+    },
+    {
+      "word": "priority",
+      "start": 9.24,
+      "end": 9.48
+    },
+    {
+      "word": "battle",
+      "start": 9.48,
+      "end": 9.82
+    },
+    {
+      "word": "while",
+      "start": 9.82,
+      "end": 10.04
+    },
+    {
+      "word": "shared",
+      "start": 10.04,
+      "end": 10.28
+    },
+    {
+      "word": "modules",
+      "start": 10.28,
+      "end": 10.62
+    },
+    {
+      "word": "quietly",
+      "start": 10.62,
+      "end": 11.16
+    },
+    {
+      "word": "rot.",
+      "start": 11.16,
+      "end": 11.5
+    },
+    {
+      "word": "High",
+      "start": 12.12,
+      "end": 12.76
+    },
+    {
+      "word": "-performing",
+      "start": 12.76,
+      "end": 13.18
+    },
+    {
+      "word": "teams",
+      "start": 13.18,
+      "end": 13.44
+    },
+    {
+      "word": "reserve",
+      "start": 13.44,
+      "end": 13.76
+    },
+    {
+      "word": "fixed",
+      "start": 13.76,
+      "end": 14.06
+    },
+    {
+      "word": "capacity",
+      "start": 14.06,
+      "end": 14.48
+    },
+    {
+      "word": "every",
+      "start": 14.48,
+      "end": 14.96
+    },
+    {
+      "word": "cycle",
+      "start": 14.96,
+      "end": 15.34
+    },
+    {
+      "word": "to",
+      "start": 15.34,
+      "end": 15.6
+    },
+    {
+      "word": "consolidate",
+      "start": 15.6,
+      "end": 16.0
+    },
+    {
+      "word": "duplicated",
+      "start": 16.0,
+      "end": 16.58
+    },
+    {
+      "word": "helpers,",
+      "start": 16.58,
+      "end": 17.04
+    },
+    {
+      "word": "retire",
+      "start": 17.22,
+      "end": 17.7
+    },
+    {
+      "word": "dead",
+      "start": 17.7,
+      "end": 17.98
+    },
+    {
+      "word": "version",
+      "start": 17.98,
+      "end": 18.28
+    },
+    {
+      "word": "1",
+      "start": 18.28,
+      "end": 18.48
+    },
+    {
+      "word": "endpoints,",
+      "start": 18.48,
+      "end": 18.92
+    },
+    {
+      "word": "and",
+      "start": 19.14,
+      "end": 19.44
+    },
+    {
+      "word": "rotate",
+      "start": 19.44,
+      "end": 19.68
+    },
+    {
+      "word": "maintenance",
+      "start": 19.68,
+      "end": 20.1
+    },
+    {
+      "word": "through",
+      "start": 20.1,
+      "end": 20.38
+    },
+    {
+      "word": "legacy",
+      "start": 20.38,
+      "end": 20.64
+    },
+    {
+      "word": "modules",
+      "start": 20.64,
+      "end": 21.0
+    },
+    {
+      "word": "older",
+      "start": 21.0,
+      "end": 21.42
+    },
+    {
+      "word": "than",
+      "start": 21.42,
+      "end": 21.6
+    },
+    {
+      "word": "12",
+      "start": 21.6,
+      "end": 21.78
+    },
+    {
+      "word": "months.",
+      "start": 21.78,
+      "end": 22.1
+    },
+    {
+      "word": "Tracking",
+      "start": 22.62,
+      "end": 23.26
+    },
+    {
+      "word": "a",
+      "start": 23.26,
+      "end": 23.4
+    },
+    {
+      "word": "simple",
+      "start": 23.4,
+      "end": 23.66
+    },
+    {
+      "word": "moved",
+      "start": 23.66,
+      "end": 24.06
+    },
+    {
+      "word": "versus",
+      "start": 24.06,
+      "end": 24.36
+    },
+    {
+      "word": "copied",
+      "start": 24.36,
+      "end": 24.72
+    },
+    {
+      "word": "ratio",
+      "start": 24.72,
+      "end": 25.06
+    },
+    {
+      "word": "alongside",
+      "start": 25.06,
+      "end": 25.48
+    },
+    {
+      "word": "feature",
+      "start": 25.48,
+      "end": 25.94
+    },
+    {
+      "word": "throughput",
+      "start": 25.94,
+      "end": 26.26
+    },
+    {
+      "word": "keeps",
+      "start": 26.26,
+      "end": 26.86
+    },
+    {
+      "word": "structural",
+      "start": 26.86,
+      "end": 27.2
+    },
+    {
+      "word": "health",
+      "start": 27.2,
+      "end": 27.5
+    },
+    {
+      "word": "visible",
+      "start": 27.5,
+      "end": 27.8
+    },
+    {
+      "word": "to",
+      "start": 27.8,
+      "end": 28.06
+    },
+    {
+      "word": "leadership,",
+      "start": 28.06,
+      "end": 28.36
+    },
+    {
+      "word": "turning",
+      "start": 28.64,
+      "end": 28.98
+    },
+    {
+      "word": "invisible",
+      "start": 28.98,
+      "end": 29.28
+    },
+    {
+      "word": "visible",
+      "start": 29.28,
+      "end": 29.5
+    },
+    {
+      "word": "decay",
+      "start": 29.5,
+      "end": 29.7
+    },
+    {
+      "word": "into",
+      "start": 29.7,
+      "end": 30.12
+    },
+    {
+      "word": "a",
+      "start": 30.12,
+      "end": 30.24
+    },
+    {
+      "word": "managed",
+      "start": 30.24,
+      "end": 30.52
+    },
+    {
+      "word": "metric",
+      "start": 30.52,
+      "end": 30.8
+    },
+    {
+      "word": "before",
+      "start": 30.8,
+      "end": 31.22
+    },
+    {
+      "word": "it",
+      "start": 31.22,
+      "end": 31.42
+    },
+    {
+      "word": "stalls",
+      "start": 31.42,
+      "end": 31.6
+    },
+    {
+      "word": "product",
+      "start": 31.6,
+      "end": 31.98
+    },
+    {
+      "word": "velocity.",
+      "start": 31.98,
+      "end": 32.3
+    }
+  ]
+}

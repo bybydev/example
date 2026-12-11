@@ -1,3 +1,7 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The Bill for 50x Code Speed
+00:39 Inside Write-Only Codebases
+01:47 The 4 Hidden Tax Mutations
+04:12 Why Tech Debt Breaks Future AI Agents
+05:24 4 Countermeasures for Machine-Speed Debt
+07:46 The Real Economics of Software Ownership
+08:53 Maintainability Playbook, Recap & Outro

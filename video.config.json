@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "slug": "the-hidden-tax-of-autonomous-coding-tech-debt-at-50x-speed",
+  "slug": "hidden-tax-autonomous-coding-tech-debt",
   "title": "The Hidden Tax of Autonomous Coding: Tech Debt at 50x Speed",
   "fps": 30,
   "width": 1920,
@@ -30,23 +30,61 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The Bill for 50x Code Speed",
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-write-only-mode",
+      "title": "Inside Write-Only Codebases",
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "03-four-debt-mutations",
+      "title": "The 4 Hidden Tax Mutations",
       "paragraphs": [
-        3
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "04-the-ai-death-spiral",
+      "title": "Why Tech Debt Breaks Future AI Agents",
+      "paragraphs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-paying-down-the-tax",
+      "title": "4 Countermeasures for Machine-Speed Debt",
+      "paragraphs": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "06-the-economic-reframe",
+      "title": "The Real Economics of Software Ownership",
+      "paragraphs": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "07-recap-and-outro",
+      "title": "Maintainability Playbook, Recap & Outro",
+      "paragraphs": [
+        16,
+        17
       ]
     }
   ]

@@ -1,7 +1,32 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 1628   Failed: 8 (0.49%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.autonomous-coding-agents.mp3: 0/99 failed   [large-v3 (0 failed)]
+002.to-see-how.mp3: 3/109 failed   [large-v3 (3 failed)]
+    word #47 "changed" @ 13.96s: heard "change"
+    word #71 "point" @ 21.68s: not heard (timing estimated)
+    word #92 "to" @ 27.72s: not heard (timing estimated)
+    extra words heard, not in script: times
+003.two-deeper-signals.mp3: 0/95 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: stand,
+004.notice-that-this.mp3: 0/111 failed   [large-v3 (0 failed)]
+005.the-second-mutation.mp3: 0/97 failed   [large-v3 (0 failed)]
+006.the-third-mutation.mp3: 1/95 failed   [large-v3 (1 failed)]
+    word #80 "writes" @ 27.72s: heard "rights"
+007.the-fourth-mutation.mp3: 2/97 failed   [large-v3 (2 failed)]
+    word #1 "fourth" @ 0.28s: heard "forced"
+    word #18 "thousand" @ 6.92s: heard ",000"
+008.at-this-point.mp3: 1/95 failed   [large-v3 (1 failed)]
+    word #75 "rot" @ 28.18s: heard "-wrought"
+009.that-creates-the.mp3: 0/93 failed   [large-v3 (0 failed)]
+010.paying-down-machine.mp3: 1/106 failed   [large-v3 (1 failed)]
+    word #35 "moved" @ 12.76s: heard "move"
+011.countermeasure-two-adds.mp3: 0/99 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: requiring
+012.countermeasure-three-treats.mp3: 0/87 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: visible
+013.countermeasure-four-flips.mp3: 0/97 failed   [large-v3 (0 failed)]
+014.all-of-this.mp3: 0/96 failed   [large-v3 (0 failed)]
+015.that-is-the.mp3: 0/87 failed   [large-v3 (0 failed)]
+016.so-if-you.mp3: 0/116 failed   [large-v3 (0 failed)]
+017.if-this-breakdown.mp3: 0/49 failed   [large-v3 (0 failed)]

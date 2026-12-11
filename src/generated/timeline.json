@@ -1,47 +1,105 @@
 {
   "schemaVersion": 1,
-  "slug": "the-hidden-tax-of-autonomous-coding-tech-debt-at-50x-speed",
+  "slug": "hidden-tax-autonomous-coding-tech-debt",
   "title": "The Hidden Tax of Autonomous Coding: Tech Debt at 50x Speed",
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 734,
-  "totalSeconds": 24.467,
+  "totalFrames": 17605,
+  "totalSeconds": 586.833,
   "chapters": [
     {
       "id": "01-hook",
       "compositionId": "Chapter01Hook",
-      "title": "Hook",
+      "title": "The Bill for 50x Code Speed",
       "startFrame": 0,
-      "durationInFrames": 210,
+      "durationInFrames": 1175,
       "startSeconds": 0.0,
-      "durationSeconds": 7.0,
+      "durationSeconds": 39.167,
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "compositionId": "Chapter02MainPoint",
-      "title": "Main Point",
-      "startFrame": 210,
-      "durationInFrames": 299,
-      "startSeconds": 7.0,
-      "durationSeconds": 9.967,
+      "id": "02-write-only-mode",
+      "compositionId": "Chapter02WriteOnlyMode",
+      "title": "Inside Write-Only Codebases",
+      "startFrame": 1175,
+      "durationInFrames": 2035,
+      "startSeconds": 39.167,
+      "durationSeconds": 67.833,
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
-      "compositionId": "Chapter03Outro",
-      "title": "Outro",
-      "startFrame": 509,
-      "durationInFrames": 225,
-      "startSeconds": 16.967,
-      "durationSeconds": 7.5,
+      "id": "03-four-debt-mutations",
+      "compositionId": "Chapter03FourDebtMutations",
+      "title": "The 4 Hidden Tax Mutations",
+      "startFrame": 3210,
+      "durationInFrames": 4351,
+      "startSeconds": 107.0,
+      "durationSeconds": 145.033,
       "paragraphs": [
-        3
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "04-the-ai-death-spiral",
+      "compositionId": "Chapter04TheAiDeathSpiral",
+      "title": "Why Tech Debt Breaks Future AI Agents",
+      "startFrame": 7561,
+      "durationInFrames": 2149,
+      "startSeconds": 252.033,
+      "durationSeconds": 71.633,
+      "paragraphs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-paying-down-the-tax",
+      "compositionId": "Chapter05PayingDownTheTax",
+      "title": "4 Countermeasures for Machine-Speed Debt",
+      "startFrame": 9710,
+      "durationInFrames": 4280,
+      "startSeconds": 323.667,
+      "durationSeconds": 142.667,
+      "paragraphs": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "06-the-economic-reframe",
+      "compositionId": "Chapter06TheEconomicReframe",
+      "title": "The Real Economics of Software Ownership",
+      "startFrame": 13990,
+      "durationInFrames": 1997,
+      "startSeconds": 466.333,
+      "durationSeconds": 66.567,
+      "paragraphs": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "07-recap-and-outro",
+      "compositionId": "Chapter07RecapAndOutro",
+      "title": "Maintainability Playbook, Recap & Outro",
+      "startFrame": 15987,
+      "durationInFrames": 1618,
+      "startSeconds": 532.9,
+      "durationSeconds": 53.933,
+      "paragraphs": [
+        16,
+        17
       ]
     }
   ],
@@ -50,241 +108,3621 @@
       "paragraph": 1,
       "chapterId": "01-hook",
       "startFrame": 0,
-      "durationInFrames": 162,
+      "durationInFrames": 1127,
       "leadFrames": 15,
-      "voiceFrames": 138,
-      "audioFile": "voiceover/001.welcome-to-this.mp3",
+      "voiceFrames": 1103,
+      "audioFile": "voiceover/001.autonomous-coding-agents.mp3",
       "timingSource": "whisper",
-      "text": "Welcome to this video. Replace this hook paragraph with your real opening narration.",
+      "text": "Autonomous coding agents sell a dazzling promise: spin up fleets of tireless builders and ship software at fifty times human speed. Yet an audit of over six hundred million real world code changes just revealed the hidden tax hiding behind that velocity. Across the industry, code duplication jumped eighty one percent while deliberate refactoring collapsed by seventy percent. Agents make adding fresh lines practically effortless, while quietly turning healthy repositories into write only codebases. When you generate technical debt at machine pace, every future feature gets slower, costlier, and harder to ship, compounding into a bill nobody budgeted for.",
       "words": [
         {
-          "w": "Welcome",
+          "w": "Autonomous",
+          "s": 15,
+          "e": 35
+        },
+        {
+          "w": "coding",
+          "s": 35,
+          "e": 40
+        },
+        {
+          "w": "agents",
+          "s": 40,
+          "e": 52
+        },
+        {
+          "w": "sell",
+          "s": 52,
+          "e": 62
+        },
+        {
+          "w": "a",
+          "s": 62,
+          "e": 67
+        },
+        {
+          "w": "dazzling",
+          "s": 67,
+          "e": 81
+        },
+        {
+          "w": "promise:",
+          "s": 81,
+          "e": 91
+        },
+        {
+          "w": "spin",
+          "s": 100,
+          "e": 113
+        },
+        {
+          "w": "up",
+          "s": 113,
+          "e": 120
+        },
+        {
+          "w": "fleets",
+          "s": 120,
+          "e": 134
+        },
+        {
+          "w": "of",
+          "s": 134,
+          "e": 137
+        },
+        {
+          "w": "tireless",
+          "s": 137,
+          "e": 149
+        },
+        {
+          "w": "builders",
+          "s": 149,
+          "e": 160
+        },
+        {
+          "w": "and",
+          "s": 165,
+          "e": 171
+        },
+        {
+          "w": "ship",
+          "s": 171,
+          "e": 177
+        },
+        {
+          "w": "software",
+          "s": 177,
+          "e": 190
+        },
+        {
+          "w": "at",
+          "s": 190,
+          "e": 198
+        },
+        {
+          "w": "fifty",
+          "s": 198,
+          "e": 206
+        },
+        {
+          "w": "times",
+          "s": 206,
+          "e": 214
+        },
+        {
+          "w": "human",
+          "s": 214,
+          "e": 223
+        },
+        {
+          "w": "speed.",
+          "s": 223,
+          "e": 232
+        },
+        {
+          "w": "Yet",
+          "s": 258,
+          "e": 268
+        },
+        {
+          "w": "an",
+          "s": 268,
+          "e": 271
+        },
+        {
+          "w": "audit",
+          "s": 271,
+          "e": 280
+        },
+        {
+          "w": "of",
+          "s": 280,
+          "e": 284
+        },
+        {
+          "w": "over",
+          "s": 284,
+          "e": 289
+        },
+        {
+          "w": "six",
+          "s": 289,
+          "e": 291
+        },
+        {
+          "w": "hundred",
+          "s": 291,
+          "e": 301
+        },
+        {
+          "w": "million",
+          "s": 301,
+          "e": 316
+        },
+        {
+          "w": "real",
+          "s": 316,
+          "e": 328
+        },
+        {
+          "w": "world",
+          "s": 328,
+          "e": 336
+        },
+        {
+          "w": "code",
+          "s": 336,
+          "e": 343
+        },
+        {
+          "w": "changes",
+          "s": 343,
+          "e": 352
+        },
+        {
+          "w": "just",
+          "s": 352,
+          "e": 371
+        },
+        {
+          "w": "revealed",
+          "s": 371,
+          "e": 382
+        },
+        {
+          "w": "the",
+          "s": 382,
+          "e": 389
+        },
+        {
+          "w": "hidden",
+          "s": 389,
+          "e": 395
+        },
+        {
+          "w": "tax",
+          "s": 395,
+          "e": 403
+        },
+        {
+          "w": "hiding",
+          "s": 403,
+          "e": 412
+        },
+        {
+          "w": "behind",
+          "s": 412,
+          "e": 421
+        },
+        {
+          "w": "that",
+          "s": 421,
+          "e": 428
+        },
+        {
+          "w": "velocity.",
+          "s": 428,
+          "e": 437
+        },
+        {
+          "w": "Across",
+          "s": 464,
+          "e": 473
+        },
+        {
+          "w": "the",
+          "s": 473,
+          "e": 481
+        },
+        {
+          "w": "industry,",
+          "s": 481,
+          "e": 492
+        },
+        {
+          "w": "code",
+          "s": 497,
+          "e": 509
+        },
+        {
+          "w": "duplication",
+          "s": 509,
+          "e": 525
+        },
+        {
+          "w": "jumped",
+          "s": 525,
+          "e": 535
+        },
+        {
+          "w": "eighty",
+          "s": 535,
+          "e": 542
+        },
+        {
+          "w": "one",
+          "s": 542,
+          "e": 546
+        },
+        {
+          "w": "percent",
+          "s": 546,
+          "e": 557
+        },
+        {
+          "w": "while",
+          "s": 557,
+          "e": 573
+        },
+        {
+          "w": "deliberate",
+          "s": 573,
+          "e": 583
+        },
+        {
+          "w": "refactoring",
+          "s": 583,
+          "e": 601
+        },
+        {
+          "w": "collapsed",
+          "s": 601,
+          "e": 611
+        },
+        {
+          "w": "by",
+          "s": 611,
+          "e": 621
+        },
+        {
+          "w": "seventy",
+          "s": 621,
+          "e": 630
+        },
+        {
+          "w": "percent.",
+          "s": 630,
+          "e": 643
+        },
+        {
+          "w": "Agents",
+          "s": 643,
+          "e": 678
+        },
+        {
+          "w": "make",
+          "s": 678,
+          "e": 683
+        },
+        {
+          "w": "adding",
+          "s": 683,
+          "e": 690
+        },
+        {
+          "w": "fresh",
+          "s": 690,
+          "e": 699
+        },
+        {
+          "w": "lines",
+          "s": 699,
+          "e": 709
+        },
+        {
+          "w": "practically",
+          "s": 709,
+          "e": 722
+        },
+        {
+          "w": "effortless,",
+          "s": 722,
+          "e": 743
+        },
+        {
+          "w": "while",
+          "s": 746,
+          "e": 756
+        },
+        {
+          "w": "quietly",
+          "s": 756,
+          "e": 767
+        },
+        {
+          "w": "turning",
+          "s": 767,
+          "e": 774
+        },
+        {
+          "w": "healthy",
+          "s": 774,
+          "e": 783
+        },
+        {
+          "w": "repositories",
+          "s": 783,
+          "e": 806
+        },
+        {
+          "w": "into",
+          "s": 806,
+          "e": 814
+        },
+        {
+          "w": "write",
+          "s": 814,
+          "e": 822
+        },
+        {
+          "w": "only",
+          "s": 822,
+          "e": 827
+        },
+        {
+          "w": "codebases.",
+          "s": 827,
+          "e": 843
+        },
+        {
+          "w": "When",
+          "s": 860,
+          "e": 873
+        },
+        {
+          "w": "you",
+          "s": 873,
+          "e": 877
+        },
+        {
+          "w": "generate",
+          "s": 877,
+          "e": 886
+        },
+        {
+          "w": "technical",
+          "s": 886,
+          "e": 896
+        },
+        {
+          "w": "debt",
+          "s": 896,
+          "e": 906
+        },
+        {
+          "w": "at",
+          "s": 906,
+          "e": 910
+        },
+        {
+          "w": "machine",
+          "s": 910,
+          "e": 917
+        },
+        {
+          "w": "pace,",
+          "s": 917,
+          "e": 928
+        },
+        {
+          "w": "every",
+          "s": 933,
+          "e": 947
+        },
+        {
+          "w": "future",
+          "s": 947,
+          "e": 956
+        },
+        {
+          "w": "feature",
+          "s": 956,
+          "e": 964
+        },
+        {
+          "w": "gets",
+          "s": 964,
+          "e": 971
+        },
+        {
+          "w": "slower,",
+          "s": 971,
+          "e": 982
+        },
+        {
+          "w": "costlier,",
+          "s": 987,
+          "e": 1009
+        },
+        {
+          "w": "and",
+          "s": 1010,
+          "e": 1015
+        },
+        {
+          "w": "harder",
+          "s": 1015,
+          "e": 1021
+        },
+        {
+          "w": "to",
+          "s": 1021,
+          "e": 1025
+        },
+        {
+          "w": "ship,",
+          "s": 1025,
+          "e": 1031
+        },
+        {
+          "w": "compounding",
+          "s": 1036,
+          "e": 1060
+        },
+        {
+          "w": "into",
+          "s": 1060,
+          "e": 1064
+        },
+        {
+          "w": "a",
+          "s": 1064,
+          "e": 1069
+        },
+        {
+          "w": "bill",
+          "s": 1069,
+          "e": 1075
+        },
+        {
+          "w": "nobody",
+          "s": 1075,
+          "e": 1084
+        },
+        {
+          "w": "budgeted",
+          "s": 1084,
+          "e": 1101
+        },
+        {
+          "w": "for.",
+          "s": 1101,
+          "e": 1105
+        }
+      ]
+    },
+    {
+      "paragraph": 2,
+      "chapterId": "02-write-only-mode",
+      "startFrame": 1175,
+      "durationInFrames": 1021,
+      "leadFrames": 15,
+      "voiceFrames": 997,
+      "audioFile": "voiceover/002.to-see-how.mp3",
+      "timingSource": "whisper",
+      "text": "To see how quickly this structural shift happened, look at GitClear's twenty twenty six maintainability research covering six hundred twenty three million code changes between twenty twenty three and the first half of this year. Duplicated code blocks climbed from roughly forty to seventy three per million changed lines, an eighty one percent surge. Meanwhile, moved and refactored lines plunged from thirteen percent in that opening year down to just three point eight percent in the newest reading, while teams copied over fifteen percent of lines outright. Modern teams are now four to five times likelier to duplicate logic than to consolidate it, pushing repositories into write only mode.",
+      "words": [
+        {
+          "w": "To",
+          "s": 15,
+          "e": 22
+        },
+        {
+          "w": "see",
+          "s": 22,
+          "e": 26
+        },
+        {
+          "w": "how",
+          "s": 26,
+          "e": 30
+        },
+        {
+          "w": "quickly",
+          "s": 30,
+          "e": 40
+        },
+        {
+          "w": "this",
+          "s": 40,
+          "e": 46
+        },
+        {
+          "w": "structural",
+          "s": 46,
+          "e": 54
+        },
+        {
+          "w": "shift",
+          "s": 54,
+          "e": 63
+        },
+        {
+          "w": "happened,",
+          "s": 63,
+          "e": 74
+        },
+        {
+          "w": "look",
+          "s": 79,
+          "e": 93
+        },
+        {
+          "w": "at",
+          "s": 93,
+          "e": 97
+        },
+        {
+          "w": "GitClear's",
+          "s": 97,
+          "e": 113
+        },
+        {
+          "w": "twenty",
+          "s": 113,
+          "e": 120
+        },
+        {
+          "w": "twenty",
+          "s": 120,
+          "e": 126
+        },
+        {
+          "w": "six",
+          "s": 126,
+          "e": 130
+        },
+        {
+          "w": "maintainability",
+          "s": 130,
+          "e": 149
+        },
+        {
+          "w": "research",
+          "s": 149,
+          "e": 163
+        },
+        {
+          "w": "covering",
+          "s": 163,
+          "e": 175
+        },
+        {
+          "w": "six",
+          "s": 175,
+          "e": 177
+        },
+        {
+          "w": "hundred",
+          "s": 177,
+          "e": 189
+        },
+        {
+          "w": "twenty",
+          "s": 189,
+          "e": 192
+        },
+        {
+          "w": "three",
+          "s": 192,
+          "e": 194
+        },
+        {
+          "w": "million",
+          "s": 194,
+          "e": 212
+        },
+        {
+          "w": "code",
+          "s": 212,
+          "e": 222
+        },
+        {
+          "w": "changes",
+          "s": 222,
+          "e": 232
+        },
+        {
+          "w": "between",
+          "s": 232,
+          "e": 242
+        },
+        {
+          "w": "twenty",
+          "s": 242,
+          "e": 248
+        },
+        {
+          "w": "twenty",
+          "s": 248,
+          "e": 254
+        },
+        {
+          "w": "three",
+          "s": 254,
+          "e": 257
+        },
+        {
+          "w": "and",
+          "s": 257,
+          "e": 275
+        },
+        {
+          "w": "the",
+          "s": 275,
+          "e": 280
+        },
+        {
+          "w": "first",
+          "s": 280,
+          "e": 285
+        },
+        {
+          "w": "half",
+          "s": 285,
+          "e": 292
+        },
+        {
+          "w": "of",
+          "s": 292,
+          "e": 297
+        },
+        {
+          "w": "this",
+          "s": 297,
+          "e": 300
+        },
+        {
+          "w": "year.",
+          "s": 300,
+          "e": 307
+        },
+        {
+          "w": "Duplicated",
+          "s": 334,
+          "e": 350
+        },
+        {
+          "w": "code",
+          "s": 350,
+          "e": 358
+        },
+        {
+          "w": "blocks",
+          "s": 358,
+          "e": 365
+        },
+        {
+          "w": "climbed",
+          "s": 365,
+          "e": 376
+        },
+        {
+          "w": "from",
+          "s": 376,
+          "e": 382
+        },
+        {
+          "w": "roughly",
+          "s": 382,
+          "e": 389
+        },
+        {
+          "w": "forty",
+          "s": 389,
+          "e": 403
+        },
+        {
+          "w": "to",
+          "s": 403,
+          "e": 407
+        },
+        {
+          "w": "seventy",
+          "s": 407,
+          "e": 415
+        },
+        {
+          "w": "three",
+          "s": 415,
+          "e": 419
+        },
+        {
+          "w": "per",
+          "s": 419,
+          "e": 427
+        },
+        {
+          "w": "million",
+          "s": 427,
+          "e": 434
+        },
+        {
+          "w": "changed",
+          "s": 434,
+          "e": 445
+        },
+        {
+          "w": "lines,",
+          "s": 445,
+          "e": 454
+        },
+        {
+          "w": "an",
+          "s": 461,
+          "e": 467
+        },
+        {
+          "w": "eighty",
+          "s": 467,
+          "e": 471
+        },
+        {
+          "w": "one",
+          "s": 471,
+          "e": 473
+        },
+        {
+          "w": "percent",
+          "s": 473,
+          "e": 481
+        },
+        {
+          "w": "surge.",
+          "s": 481,
+          "e": 493
+        },
+        {
+          "w": "Meanwhile,",
+          "s": 509,
+          "e": 526
+        },
+        {
+          "w": "moved",
+          "s": 535,
+          "e": 547
+        },
+        {
+          "w": "and",
+          "s": 547,
+          "e": 553
+        },
+        {
+          "w": "refactored",
+          "s": 553,
+          "e": 566
+        },
+        {
+          "w": "lines",
+          "s": 566,
+          "e": 573
+        },
+        {
+          "w": "plunged",
+          "s": 573,
+          "e": 588
+        },
+        {
+          "w": "from",
+          "s": 588,
+          "e": 592
+        },
+        {
+          "w": "thirteen",
+          "s": 592,
+          "e": 601
+        },
+        {
+          "w": "percent",
+          "s": 601,
+          "e": 610
+        },
+        {
+          "w": "in",
+          "s": 610,
+          "e": 619
+        },
+        {
+          "w": "that",
+          "s": 619,
+          "e": 623
+        },
+        {
+          "w": "opening",
+          "s": 623,
+          "e": 631
+        },
+        {
+          "w": "year",
+          "s": 631,
+          "e": 640
+        },
+        {
+          "w": "down",
+          "s": 640,
+          "e": 652
+        },
+        {
+          "w": "to",
+          "s": 652,
+          "e": 656
+        },
+        {
+          "w": "just",
+          "s": 656,
+          "e": 661
+        },
+        {
+          "w": "three",
+          "s": 661,
+          "e": 665
+        },
+        {
+          "w": "point",
+          "s": 665,
+          "e": 667
+        },
+        {
+          "w": "eight",
+          "s": 665,
+          "e": 676
+        },
+        {
+          "w": "percent",
+          "s": 676,
+          "e": 682
+        },
+        {
+          "w": "in",
+          "s": 682,
+          "e": 689
+        },
+        {
+          "w": "the",
+          "s": 689,
+          "e": 691
+        },
+        {
+          "w": "newest",
+          "s": 691,
+          "e": 696
+        },
+        {
+          "w": "reading,",
+          "s": 696,
+          "e": 706
+        },
+        {
+          "w": "while",
+          "s": 710,
+          "e": 719
+        },
+        {
+          "w": "teams",
+          "s": 719,
+          "e": 727
+        },
+        {
+          "w": "copied",
+          "s": 727,
+          "e": 735
+        },
+        {
+          "w": "over",
+          "s": 735,
+          "e": 743
+        },
+        {
+          "w": "fifteen",
+          "s": 743,
+          "e": 752
+        },
+        {
+          "w": "percent",
+          "s": 752,
+          "e": 761
+        },
+        {
+          "w": "of",
+          "s": 761,
+          "e": 767
+        },
+        {
+          "w": "lines",
+          "s": 767,
+          "e": 772
+        },
+        {
+          "w": "outright.",
+          "s": 772,
+          "e": 782
+        },
+        {
+          "w": "Modern",
+          "s": 805,
+          "e": 821
+        },
+        {
+          "w": "teams",
+          "s": 821,
+          "e": 832
+        },
+        {
+          "w": "are",
+          "s": 832,
+          "e": 838
+        },
+        {
+          "w": "now",
+          "s": 838,
+          "e": 841
+        },
+        {
+          "w": "four",
+          "s": 841,
+          "e": 847
+        },
+        {
+          "w": "to",
+          "s": 847,
+          "e": 849
+        },
+        {
+          "w": "five",
+          "s": 847,
+          "e": 853
+        },
+        {
+          "w": "times",
+          "s": 862,
+          "e": 868
+        },
+        {
+          "w": "likelier",
+          "s": 868,
+          "e": 878
+        },
+        {
+          "w": "to",
+          "s": 878,
+          "e": 882
+        },
+        {
+          "w": "duplicate",
+          "s": 882,
+          "e": 890
+        },
+        {
+          "w": "logic",
+          "s": 890,
+          "e": 901
+        },
+        {
+          "w": "than",
+          "s": 901,
+          "e": 910
+        },
+        {
+          "w": "to",
+          "s": 910,
+          "e": 914
+        },
+        {
+          "w": "consolidate",
+          "s": 914,
+          "e": 925
+        },
+        {
+          "w": "it,",
+          "s": 925,
+          "e": 934
+        },
+        {
+          "w": "pushing",
+          "s": 935,
+          "e": 946
+        },
+        {
+          "w": "repositories",
+          "s": 946,
+          "e": 968
+        },
+        {
+          "w": "into",
+          "s": 968,
+          "e": 973
+        },
+        {
+          "w": "write",
+          "s": 973,
+          "e": 980
+        },
+        {
+          "w": "only",
+          "s": 980,
+          "e": 985
+        },
+        {
+          "w": "mode.",
+          "s": 985,
+          "e": 992
+        }
+      ]
+    },
+    {
+      "paragraph": 3,
+      "chapterId": "02-write-only-mode",
+      "startFrame": 2196,
+      "durationInFrames": 996,
+      "leadFrames": 15,
+      "voiceFrames": 972,
+      "audioFile": "voiceover/003.two-deeper-signals.mp3",
+      "timingSource": "whisper",
+      "text": "Two deeper signals inside that same dataset confirm the pattern. Cross file function connectivity, which measures how often fresh code calls existing shared methods instead of reinventing them, dropped thirty five percent. Even more striking, maintenance edits touching legacy code older than twelve months fell seventy four percent. Repositories are not getting cleaner as output accelerates. They are growing wider and shallower. Every new ticket adds parallel files on top of the stack, expanding the total surface area your engineers must secure, debug, and understand, even while short term sprint velocity looks impressive on paper.",
+      "words": [
+        {
+          "w": "Two",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "deeper",
+          "s": 25,
+          "e": 32
+        },
+        {
+          "w": "signals",
+          "s": 32,
+          "e": 44
+        },
+        {
+          "w": "inside",
+          "s": 44,
+          "e": 56
+        },
+        {
+          "w": "that",
+          "s": 56,
+          "e": 65
+        },
+        {
+          "w": "same",
+          "s": 65,
+          "e": 71
+        },
+        {
+          "w": "dataset",
+          "s": 71,
+          "e": 83
+        },
+        {
+          "w": "confirm",
+          "s": 83,
+          "e": 95
+        },
+        {
+          "w": "the",
+          "s": 95,
+          "e": 105
+        },
+        {
+          "w": "pattern.",
+          "s": 105,
+          "e": 113
+        },
+        {
+          "w": "Cross",
+          "s": 124,
+          "e": 139
+        },
+        {
+          "w": "file",
+          "s": 139,
+          "e": 149
+        },
+        {
+          "w": "function",
+          "s": 149,
+          "e": 156
+        },
+        {
+          "w": "connectivity,",
+          "s": 156,
+          "e": 172
+        },
+        {
+          "w": "which",
+          "s": 182,
+          "e": 192
+        },
+        {
+          "w": "measures",
+          "s": 192,
+          "e": 200
+        },
+        {
+          "w": "how",
+          "s": 200,
+          "e": 206
+        },
+        {
+          "w": "often",
+          "s": 206,
+          "e": 215
+        },
+        {
+          "w": "fresh",
+          "s": 215,
+          "e": 223
+        },
+        {
+          "w": "code",
+          "s": 223,
+          "e": 231
+        },
+        {
+          "w": "calls",
+          "s": 231,
+          "e": 239
+        },
+        {
+          "w": "existing",
+          "s": 239,
+          "e": 251
+        },
+        {
+          "w": "shared",
+          "s": 251,
+          "e": 262
+        },
+        {
+          "w": "methods",
+          "s": 262,
+          "e": 273
+        },
+        {
+          "w": "instead",
+          "s": 273,
+          "e": 283
+        },
+        {
+          "w": "of",
+          "s": 283,
+          "e": 288
+        },
+        {
+          "w": "reinventing",
+          "s": 288,
+          "e": 305
+        },
+        {
+          "w": "them,",
+          "s": 305,
+          "e": 308
+        },
+        {
+          "w": "dropped",
+          "s": 312,
+          "e": 322
+        },
+        {
+          "w": "thirty",
+          "s": 322,
+          "e": 330
+        },
+        {
+          "w": "five",
+          "s": 330,
+          "e": 334
+        },
+        {
+          "w": "percent.",
+          "s": 334,
+          "e": 346
+        },
+        {
+          "w": "Even",
+          "s": 364,
+          "e": 376
+        },
+        {
+          "w": "more",
+          "s": 376,
+          "e": 382
+        },
+        {
+          "w": "striking,",
+          "s": 382,
+          "e": 392
+        },
+        {
+          "w": "maintenance",
+          "s": 400,
+          "e": 413
+        },
+        {
+          "w": "edits",
+          "s": 413,
+          "e": 422
+        },
+        {
+          "w": "touching",
+          "s": 422,
+          "e": 431
+        },
+        {
+          "w": "legacy",
+          "s": 431,
+          "e": 443
+        },
+        {
+          "w": "code",
+          "s": 443,
+          "e": 455
+        },
+        {
+          "w": "older",
+          "s": 455,
+          "e": 464
+        },
+        {
+          "w": "than",
+          "s": 464,
+          "e": 470
+        },
+        {
+          "w": "twelve",
+          "s": 470,
+          "e": 476
+        },
+        {
+          "w": "months",
+          "s": 476,
+          "e": 485
+        },
+        {
+          "w": "fell",
+          "s": 485,
+          "e": 492
+        },
+        {
+          "w": "seventy",
+          "s": 492,
+          "e": 501
+        },
+        {
+          "w": "four",
+          "s": 501,
+          "e": 506
+        },
+        {
+          "w": "percent.",
+          "s": 506,
+          "e": 520
+        },
+        {
+          "w": "Repositories",
+          "s": 538,
+          "e": 556
+        },
+        {
+          "w": "are",
+          "s": 556,
+          "e": 560
+        },
+        {
+          "w": "not",
+          "s": 560,
+          "e": 564
+        },
+        {
+          "w": "getting",
+          "s": 564,
+          "e": 570
+        },
+        {
+          "w": "cleaner",
+          "s": 570,
+          "e": 581
+        },
+        {
+          "w": "as",
+          "s": 581,
+          "e": 586
+        },
+        {
+          "w": "output",
+          "s": 586,
+          "e": 593
+        },
+        {
+          "w": "accelerates.",
+          "s": 593,
+          "e": 614
+        },
+        {
+          "w": "They",
+          "s": 616,
+          "e": 622
+        },
+        {
+          "w": "are",
+          "s": 622,
+          "e": 625
+        },
+        {
+          "w": "growing",
+          "s": 625,
+          "e": 631
+        },
+        {
+          "w": "wider",
+          "s": 631,
+          "e": 641
+        },
+        {
+          "w": "and",
+          "s": 641,
+          "e": 648
+        },
+        {
+          "w": "shallower.",
+          "s": 648,
+          "e": 660
+        },
+        {
+          "w": "Every",
+          "s": 666,
+          "e": 681
+        },
+        {
+          "w": "new",
+          "s": 681,
+          "e": 687
+        },
+        {
+          "w": "ticket",
+          "s": 687,
+          "e": 695
+        },
+        {
+          "w": "adds",
+          "s": 695,
+          "e": 700
+        },
+        {
+          "w": "parallel",
+          "s": 700,
+          "e": 710
+        },
+        {
+          "w": "files",
+          "s": 710,
+          "e": 722
+        },
+        {
+          "w": "on",
+          "s": 722,
+          "e": 727
+        },
+        {
+          "w": "top",
+          "s": 727,
+          "e": 733
+        },
+        {
+          "w": "of",
+          "s": 733,
+          "e": 737
+        },
+        {
+          "w": "the",
+          "s": 737,
+          "e": 739
+        },
+        {
+          "w": "stack,",
+          "s": 739,
+          "e": 747
+        },
+        {
+          "w": "expanding",
+          "s": 754,
+          "e": 767
+        },
+        {
+          "w": "the",
+          "s": 767,
+          "e": 775
+        },
+        {
+          "w": "total",
+          "s": 775,
+          "e": 781
+        },
+        {
+          "w": "surface",
+          "s": 781,
+          "e": 789
+        },
+        {
+          "w": "area",
+          "s": 789,
+          "e": 800
+        },
+        {
+          "w": "your",
+          "s": 800,
+          "e": 807
+        },
+        {
+          "w": "engineers",
+          "s": 807,
+          "e": 818
+        },
+        {
+          "w": "must",
+          "s": 818,
+          "e": 826
+        },
+        {
+          "w": "secure,",
+          "s": 826,
+          "e": 836
+        },
+        {
+          "w": "debug,",
+          "s": 844,
+          "e": 852
+        },
+        {
+          "w": "and",
+          "s": 861,
+          "e": 865
+        },
+        {
+          "w": "understand,",
+          "s": 865,
+          "e": 877
+        },
+        {
+          "w": "even",
+          "s": 886,
+          "e": 897
+        },
+        {
+          "w": "while",
+          "s": 897,
+          "e": 902
+        },
+        {
+          "w": "short",
+          "s": 902,
+          "e": 910
+        },
+        {
+          "w": "term",
+          "s": 910,
+          "e": 916
+        },
+        {
+          "w": "sprint",
+          "s": 916,
+          "e": 923
+        },
+        {
+          "w": "velocity",
+          "s": 923,
+          "e": 935
+        },
+        {
+          "w": "looks",
+          "s": 935,
+          "e": 944
+        },
+        {
+          "w": "impressive",
+          "s": 944,
+          "e": 955
+        },
+        {
+          "w": "on",
+          "s": 955,
+          "e": 962
+        },
+        {
+          "w": "paper.",
+          "s": 962,
+          "e": 968
+        }
+      ]
+    },
+    {
+      "paragraph": 4,
+      "chapterId": "03-four-debt-mutations",
+      "startFrame": 3210,
+      "durationInFrames": 1121,
+      "leadFrames": 15,
+      "voiceFrames": 1097,
+      "audioFile": "voiceover/004.notice-that-this.mp3",
+      "timingSource": "whisper",
+      "text": "Notice that this hidden tax does not show up as broken builds. Every pull request compiles, passes local unit tests, and merges cleanly while quietly injecting four structural mutations into your codebase. The first mutation is duplicative reinvention. Autonomous agents optimize for solving the active ticket within a narrow slice of files. When an agent scans nearby modules, writing a fresh twenty line helper is far cheaper and safer than hunting down an existing utility and refactoring its signature. Weeks later, four subtle copies of the same pricing or validation logic live across separate folders. When a business rule changes, fixing one duplicate while missing three others spawns silent production bugs.",
+      "words": [
+        {
+          "w": "Notice",
           "s": 15,
           "e": 26
         },
         {
-          "w": "to",
+          "w": "that",
           "s": 26,
           "e": 31
         },
         {
           "w": "this",
           "s": 31,
-          "e": 34
-        },
-        {
-          "w": "video.",
-          "s": 34,
-          "e": 41
-        },
-        {
-          "w": "Replace",
-          "s": 59,
-          "e": 73
-        },
-        {
-          "w": "this",
-          "s": 73,
-          "e": 77
-        },
-        {
-          "w": "hook",
-          "s": 77,
-          "e": 82
-        },
-        {
-          "w": "paragraph",
-          "s": 82,
-          "e": 92
-        },
-        {
-          "w": "with",
-          "s": 92,
-          "e": 104
-        },
-        {
-          "w": "your",
-          "s": 104,
-          "e": 109
-        },
-        {
-          "w": "real",
-          "s": 109,
-          "e": 116
-        },
-        {
-          "w": "opening",
-          "s": 116,
-          "e": 126
-        },
-        {
-          "w": "narration.",
-          "s": 126,
-          "e": 136
-        }
-      ]
-    },
-    {
-      "paragraph": 2,
-      "chapterId": "02-main-point",
-      "startFrame": 210,
-      "durationInFrames": 281,
-      "leadFrames": 15,
-      "voiceFrames": 257,
-      "audioFile": "voiceover/002.here-is-the.mp3",
-      "timingSource": "whisper",
-      "text": "Here is the main point. Split your script into one paragraph per blank line so each paragraph maps to one voiceover clip and one Whisper timing sidecar.",
-      "words": [
-        {
-          "w": "Here",
-          "s": 15,
-          "e": 25
-        },
-        {
-          "w": "is",
-          "s": 25,
-          "e": 29
-        },
-        {
-          "w": "the",
-          "s": 29,
-          "e": 32
-        },
-        {
-          "w": "main",
-          "s": 32,
           "e": 37
         },
         {
-          "w": "point.",
+          "w": "hidden",
           "s": 37,
           "e": 44
         },
         {
-          "w": "Split",
-          "s": 52,
-          "e": 66
+          "w": "tax",
+          "s": 44,
+          "e": 51
         },
         {
-          "w": "your",
-          "s": 66,
-          "e": 72
+          "w": "does",
+          "s": 51,
+          "e": 58
         },
         {
-          "w": "script",
-          "s": 72,
-          "e": 82
+          "w": "not",
+          "s": 58,
+          "e": 64
         },
         {
-          "w": "into",
-          "s": 82,
-          "e": 88
+          "w": "show",
+          "s": 64,
+          "e": 71
         },
         {
-          "w": "one",
-          "s": 88,
-          "e": 95
+          "w": "up",
+          "s": 71,
+          "e": 77
         },
         {
-          "w": "paragraph",
-          "s": 95,
-          "e": 109
+          "w": "as",
+          "s": 77,
+          "e": 79
         },
         {
-          "w": "per",
-          "s": 109,
-          "e": 118
+          "w": "broken",
+          "s": 79,
+          "e": 86
         },
         {
-          "w": "blank",
-          "s": 118,
-          "e": 125
+          "w": "builds.",
+          "s": 86,
+          "e": 94
         },
         {
-          "w": "line",
-          "s": 125,
-          "e": 134
+          "w": "Every",
+          "s": 104,
+          "e": 120
         },
         {
-          "w": "so",
-          "s": 138,
-          "e": 143
+          "w": "pull",
+          "s": 120,
+          "e": 128
         },
         {
-          "w": "each",
-          "s": 143,
-          "e": 149
+          "w": "request",
+          "s": 128,
+          "e": 136
         },
         {
-          "w": "paragraph",
-          "s": 149,
-          "e": 162
+          "w": "compiles,",
+          "s": 136,
+          "e": 155
         },
         {
-          "w": "maps",
-          "s": 162,
-          "e": 173
+          "w": "passes",
+          "s": 158,
+          "e": 168
         },
         {
-          "w": "to",
-          "s": 173,
-          "e": 181
+          "w": "local",
+          "s": 168,
+          "e": 176
         },
         {
-          "w": "one",
-          "s": 181,
-          "e": 188
+          "w": "unit",
+          "s": 176,
+          "e": 184
         },
         {
-          "w": "voiceover",
-          "s": 188,
-          "e": 202
-        },
-        {
-          "w": "clip",
-          "s": 202,
-          "e": 209
+          "w": "tests,",
+          "s": 184,
+          "e": 196
         },
         {
           "w": "and",
-          "s": 209,
-          "e": 222
+          "s": 200,
+          "e": 207
         },
         {
-          "w": "one",
-          "s": 222,
+          "w": "merges",
+          "s": 207,
+          "e": 216
+        },
+        {
+          "w": "cleanly",
+          "s": 216,
           "e": 229
         },
         {
-          "w": "Whisper",
+          "w": "while",
           "s": 229,
-          "e": 238
+          "e": 235
         },
         {
-          "w": "timing",
-          "s": 238,
-          "e": 248
+          "w": "quietly",
+          "s": 235,
+          "e": 245
         },
         {
-          "w": "sidecar.",
-          "s": 248,
-          "e": 263
+          "w": "injecting",
+          "s": 245,
+          "e": 262
+        },
+        {
+          "w": "four",
+          "s": 262,
+          "e": 265
+        },
+        {
+          "w": "structural",
+          "s": 265,
+          "e": 279
+        },
+        {
+          "w": "mutations",
+          "s": 279,
+          "e": 292
+        },
+        {
+          "w": "into",
+          "s": 292,
+          "e": 302
+        },
+        {
+          "w": "your",
+          "s": 302,
+          "e": 306
+        },
+        {
+          "w": "codebase.",
+          "s": 306,
+          "e": 317
+        },
+        {
+          "w": "The",
+          "s": 329,
+          "e": 344
+        },
+        {
+          "w": "first",
+          "s": 344,
+          "e": 350
+        },
+        {
+          "w": "mutation",
+          "s": 350,
+          "e": 361
+        },
+        {
+          "w": "is",
+          "s": 361,
+          "e": 373
+        },
+        {
+          "w": "duplicative",
+          "s": 373,
+          "e": 386
+        },
+        {
+          "w": "reinvention.",
+          "s": 386,
+          "e": 400
+        },
+        {
+          "w": "Autonomous",
+          "s": 422,
+          "e": 437
+        },
+        {
+          "w": "agents",
+          "s": 437,
+          "e": 443
+        },
+        {
+          "w": "optimize",
+          "s": 443,
+          "e": 457
+        },
+        {
+          "w": "for",
+          "s": 457,
+          "e": 467
+        },
+        {
+          "w": "solving",
+          "s": 467,
+          "e": 475
+        },
+        {
+          "w": "the",
+          "s": 475,
+          "e": 480
+        },
+        {
+          "w": "active",
+          "s": 480,
+          "e": 487
+        },
+        {
+          "w": "ticket",
+          "s": 487,
+          "e": 496
+        },
+        {
+          "w": "within",
+          "s": 496,
+          "e": 505
+        },
+        {
+          "w": "a",
+          "s": 505,
+          "e": 510
+        },
+        {
+          "w": "narrow",
+          "s": 510,
+          "e": 516
+        },
+        {
+          "w": "slice",
+          "s": 516,
+          "e": 521
+        },
+        {
+          "w": "of",
+          "s": 521,
+          "e": 528
+        },
+        {
+          "w": "files.",
+          "s": 528,
+          "e": 536
+        },
+        {
+          "w": "When",
+          "s": 547,
+          "e": 559
+        },
+        {
+          "w": "an",
+          "s": 559,
+          "e": 562
+        },
+        {
+          "w": "agent",
+          "s": 562,
+          "e": 569
+        },
+        {
+          "w": "scans",
+          "s": 569,
+          "e": 576
+        },
+        {
+          "w": "nearby",
+          "s": 576,
+          "e": 587
+        },
+        {
+          "w": "modules,",
+          "s": 587,
+          "e": 600
+        },
+        {
+          "w": "writing",
+          "s": 608,
+          "e": 616
+        },
+        {
+          "w": "a",
+          "s": 616,
+          "e": 620
+        },
+        {
+          "w": "fresh",
+          "s": 620,
+          "e": 626
+        },
+        {
+          "w": "twenty",
+          "s": 626,
+          "e": 635
+        },
+        {
+          "w": "line",
+          "s": 635,
+          "e": 641
+        },
+        {
+          "w": "helper",
+          "s": 641,
+          "e": 648
+        },
+        {
+          "w": "is",
+          "s": 648,
+          "e": 655
+        },
+        {
+          "w": "far",
+          "s": 655,
+          "e": 660
+        },
+        {
+          "w": "cheaper",
+          "s": 660,
+          "e": 671
+        },
+        {
+          "w": "and",
+          "s": 671,
+          "e": 679
+        },
+        {
+          "w": "safer",
+          "s": 679,
+          "e": 687
+        },
+        {
+          "w": "than",
+          "s": 687,
+          "e": 693
+        },
+        {
+          "w": "hunting",
+          "s": 693,
+          "e": 699
+        },
+        {
+          "w": "down",
+          "s": 699,
+          "e": 707
+        },
+        {
+          "w": "an",
+          "s": 707,
+          "e": 713
+        },
+        {
+          "w": "existing",
+          "s": 713,
+          "e": 720
+        },
+        {
+          "w": "utility",
+          "s": 720,
+          "e": 732
+        },
+        {
+          "w": "and",
+          "s": 732,
+          "e": 748
+        },
+        {
+          "w": "refactoring",
+          "s": 748,
+          "e": 765
+        },
+        {
+          "w": "its",
+          "s": 765,
+          "e": 770
+        },
+        {
+          "w": "signature.",
+          "s": 770,
+          "e": 777
+        },
+        {
+          "w": "Weeks",
+          "s": 796,
+          "e": 812
+        },
+        {
+          "w": "later,",
+          "s": 812,
+          "e": 816
+        },
+        {
+          "w": "four",
+          "s": 820,
+          "e": 826
+        },
+        {
+          "w": "subtle",
+          "s": 826,
+          "e": 835
+        },
+        {
+          "w": "copies",
+          "s": 835,
+          "e": 846
+        },
+        {
+          "w": "of",
+          "s": 846,
+          "e": 851
+        },
+        {
+          "w": "the",
+          "s": 851,
+          "e": 853
+        },
+        {
+          "w": "same",
+          "s": 853,
+          "e": 859
+        },
+        {
+          "w": "pricing",
+          "s": 859,
+          "e": 871
+        },
+        {
+          "w": "or",
+          "s": 871,
+          "e": 875
+        },
+        {
+          "w": "validation",
+          "s": 875,
+          "e": 884
+        },
+        {
+          "w": "logic",
+          "s": 884,
+          "e": 899
+        },
+        {
+          "w": "live",
+          "s": 899,
+          "e": 913
+        },
+        {
+          "w": "across",
+          "s": 913,
+          "e": 921
+        },
+        {
+          "w": "separate",
+          "s": 921,
+          "e": 932
+        },
+        {
+          "w": "folders.",
+          "s": 932,
+          "e": 943
+        },
+        {
+          "w": "When",
+          "s": 950,
+          "e": 967
+        },
+        {
+          "w": "a",
+          "s": 967,
+          "e": 969
+        },
+        {
+          "w": "business",
+          "s": 969,
+          "e": 975
+        },
+        {
+          "w": "rule",
+          "s": 975,
+          "e": 982
+        },
+        {
+          "w": "changes,",
+          "s": 982,
+          "e": 991
+        },
+        {
+          "w": "fixing",
+          "s": 998,
+          "e": 1008
+        },
+        {
+          "w": "one",
+          "s": 1008,
+          "e": 1015
+        },
+        {
+          "w": "duplicate",
+          "s": 1015,
+          "e": 1026
+        },
+        {
+          "w": "while",
+          "s": 1026,
+          "e": 1034
+        },
+        {
+          "w": "missing",
+          "s": 1034,
+          "e": 1040
+        },
+        {
+          "w": "three",
+          "s": 1040,
+          "e": 1049
+        },
+        {
+          "w": "others",
+          "s": 1049,
+          "e": 1057
+        },
+        {
+          "w": "spawns",
+          "s": 1057,
+          "e": 1074
+        },
+        {
+          "w": "silent",
+          "s": 1074,
+          "e": 1081
+        },
+        {
+          "w": "production",
+          "s": 1081,
+          "e": 1090
+        },
+        {
+          "w": "bugs.",
+          "s": 1090,
+          "e": 1100
         }
       ]
     },
     {
-      "paragraph": 3,
-      "chapterId": "03-outro",
-      "startFrame": 509,
-      "durationInFrames": 225,
+      "paragraph": 5,
+      "chapterId": "03-four-debt-mutations",
+      "startFrame": 4331,
+      "durationInFrames": 1092,
       "leadFrames": 15,
-      "voiceFrames": 201,
-      "audioFile": "voiceover/003.if-this-helped.mp3",
+      "voiceFrames": 1068,
+      "audioFile": "voiceover/005.the-second-mutation.mp3",
       "timingSource": "whisper",
-      "text": "If this helped, hit like, subscribe to Spokio Studio, and drop a comment below. Thanks for watching, and see you in the next one.",
+      "text": "The second mutation is what happens when nobody cleans up older layers: calcified legacy strata. Because autonomous agents avoid modifying sprawling modules older than a year, teams quietly stack fresh wrappers and version two endpoints right beside aging code instead of retiring it. Over several quarters, your repository turns into geological sediment. Version one auth handlers, version two services, and parallel state stores coexist inside the same application. Every untouched stratum still demands dependency patches and security audits, while onboarding new engineers turns into software archaeology just to figure out which code path actually runs in production.",
       "words": [
         {
-          "w": "If",
+          "w": "The",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "second",
+          "s": 23,
+          "e": 30
+        },
+        {
+          "w": "mutation",
+          "s": 30,
+          "e": 40
+        },
+        {
+          "w": "is",
+          "s": 40,
+          "e": 51
+        },
+        {
+          "w": "what",
+          "s": 51,
+          "e": 55
+        },
+        {
+          "w": "happens",
+          "s": 55,
+          "e": 64
+        },
+        {
+          "w": "when",
+          "s": 64,
+          "e": 70
+        },
+        {
+          "w": "nobody",
+          "s": 70,
+          "e": 77
+        },
+        {
+          "w": "cleans",
+          "s": 77,
+          "e": 88
+        },
+        {
+          "w": "up",
+          "s": 88,
+          "e": 94
+        },
+        {
+          "w": "older",
+          "s": 94,
+          "e": 101
+        },
+        {
+          "w": "layers:",
+          "s": 101,
+          "e": 114
+        },
+        {
+          "w": "calcified",
+          "s": 121,
+          "e": 141
+        },
+        {
+          "w": "legacy",
+          "s": 141,
+          "e": 149
+        },
+        {
+          "w": "strata.",
+          "s": 149,
+          "e": 164
+        },
+        {
+          "w": "Because",
+          "s": 173,
+          "e": 191
+        },
+        {
+          "w": "autonomous",
+          "s": 191,
+          "e": 202
+        },
+        {
+          "w": "agents",
+          "s": 202,
+          "e": 213
+        },
+        {
+          "w": "avoid",
+          "s": 213,
+          "e": 221
+        },
+        {
+          "w": "modifying",
+          "s": 221,
+          "e": 236
+        },
+        {
+          "w": "sprawling",
+          "s": 236,
+          "e": 254
+        },
+        {
+          "w": "modules",
+          "s": 254,
+          "e": 262
+        },
+        {
+          "w": "older",
+          "s": 262,
+          "e": 274
+        },
+        {
+          "w": "than",
+          "s": 274,
+          "e": 279
+        },
+        {
+          "w": "a",
+          "s": 279,
+          "e": 282
+        },
+        {
+          "w": "year,",
+          "s": 282,
+          "e": 289
+        },
+        {
+          "w": "teams",
+          "s": 296,
+          "e": 305
+        },
+        {
+          "w": "quietly",
+          "s": 305,
+          "e": 317
+        },
+        {
+          "w": "stack",
+          "s": 317,
+          "e": 329
+        },
+        {
+          "w": "fresh",
+          "s": 329,
+          "e": 337
+        },
+        {
+          "w": "wrappers",
+          "s": 337,
+          "e": 350
+        },
+        {
+          "w": "and",
+          "s": 350,
+          "e": 356
+        },
+        {
+          "w": "version",
+          "s": 356,
+          "e": 364
+        },
+        {
+          "w": "two",
+          "s": 364,
+          "e": 370
+        },
+        {
+          "w": "endpoints",
+          "s": 370,
+          "e": 386
+        },
+        {
+          "w": "right",
+          "s": 386,
+          "e": 394
+        },
+        {
+          "w": "beside",
+          "s": 394,
+          "e": 401
+        },
+        {
+          "w": "aging",
+          "s": 401,
+          "e": 411
+        },
+        {
+          "w": "code",
+          "s": 411,
+          "e": 419
+        },
+        {
+          "w": "instead",
+          "s": 419,
+          "e": 429
+        },
+        {
+          "w": "of",
+          "s": 429,
+          "e": 436
+        },
+        {
+          "w": "retiring",
+          "s": 436,
+          "e": 445
+        },
+        {
+          "w": "it.",
+          "s": 445,
+          "e": 454
+        },
+        {
+          "w": "Over",
+          "s": 461,
+          "e": 477
+        },
+        {
+          "w": "several",
+          "s": 477,
+          "e": 485
+        },
+        {
+          "w": "quarters,",
+          "s": 485,
+          "e": 497
+        },
+        {
+          "w": "your",
+          "s": 502,
+          "e": 506
+        },
+        {
+          "w": "repository",
+          "s": 506,
+          "e": 517
+        },
+        {
+          "w": "turns",
+          "s": 517,
+          "e": 530
+        },
+        {
+          "w": "into",
+          "s": 530,
+          "e": 538
+        },
+        {
+          "w": "geological",
+          "s": 538,
+          "e": 551
+        },
+        {
+          "w": "sediment.",
+          "s": 551,
+          "e": 565
+        },
+        {
+          "w": "Version",
+          "s": 580,
+          "e": 592
+        },
+        {
+          "w": "one",
+          "s": 592,
+          "e": 599
+        },
+        {
+          "w": "auth",
+          "s": 599,
+          "e": 605
+        },
+        {
+          "w": "handlers,",
+          "s": 605,
+          "e": 618
+        },
+        {
+          "w": "version",
+          "s": 623,
+          "e": 630
+        },
+        {
+          "w": "two",
+          "s": 630,
+          "e": 637
+        },
+        {
+          "w": "services,",
+          "s": 637,
+          "e": 649
+        },
+        {
+          "w": "and",
+          "s": 658,
+          "e": 664
+        },
+        {
+          "w": "parallel",
+          "s": 664,
+          "e": 671
+        },
+        {
+          "w": "state",
+          "s": 671,
+          "e": 680
+        },
+        {
+          "w": "stores",
+          "s": 680,
+          "e": 690
+        },
+        {
+          "w": "coexist",
+          "s": 690,
+          "e": 704
+        },
+        {
+          "w": "inside",
+          "s": 704,
+          "e": 719
+        },
+        {
+          "w": "the",
+          "s": 719,
+          "e": 727
+        },
+        {
+          "w": "same",
+          "s": 727,
+          "e": 733
+        },
+        {
+          "w": "application.",
+          "s": 733,
+          "e": 745
+        },
+        {
+          "w": "Every",
+          "s": 763,
+          "e": 781
+        },
+        {
+          "w": "untouched",
+          "s": 781,
+          "e": 796
+        },
+        {
+          "w": "stratum",
+          "s": 796,
+          "e": 807
+        },
+        {
+          "w": "still",
+          "s": 807,
+          "e": 814
+        },
+        {
+          "w": "demands",
+          "s": 814,
+          "e": 827
+        },
+        {
+          "w": "dependency",
+          "s": 827,
+          "e": 836
+        },
+        {
+          "w": "patches",
+          "s": 836,
+          "e": 854
+        },
+        {
+          "w": "and",
+          "s": 854,
+          "e": 862
+        },
+        {
+          "w": "security",
+          "s": 862,
+          "e": 869
+        },
+        {
+          "w": "audits,",
+          "s": 869,
+          "e": 887
+        },
+        {
+          "w": "while",
+          "s": 887,
+          "e": 898
+        },
+        {
+          "w": "onboarding",
+          "s": 898,
+          "e": 914
+        },
+        {
+          "w": "new",
+          "s": 914,
+          "e": 917
+        },
+        {
+          "w": "engineers",
+          "s": 917,
+          "e": 928
+        },
+        {
+          "w": "turns",
+          "s": 928,
+          "e": 938
+        },
+        {
+          "w": "into",
+          "s": 938,
+          "e": 946
+        },
+        {
+          "w": "software",
+          "s": 946,
+          "e": 957
+        },
+        {
+          "w": "archaeology",
+          "s": 957,
+          "e": 977
+        },
+        {
+          "w": "just",
+          "s": 977,
+          "e": 989
+        },
+        {
+          "w": "to",
+          "s": 989,
+          "e": 993
+        },
+        {
+          "w": "figure",
+          "s": 993,
+          "e": 1000
+        },
+        {
+          "w": "out",
+          "s": 1000,
+          "e": 1006
+        },
+        {
+          "w": "which",
+          "s": 1006,
+          "e": 1012
+        },
+        {
+          "w": "code",
+          "s": 1012,
+          "e": 1019
+        },
+        {
+          "w": "path",
+          "s": 1019,
+          "e": 1026
+        },
+        {
+          "w": "actually",
+          "s": 1026,
+          "e": 1039
+        },
+        {
+          "w": "runs",
+          "s": 1039,
+          "e": 1048
+        },
+        {
+          "w": "in",
+          "s": 1048,
+          "e": 1052
+        },
+        {
+          "w": "production.",
+          "s": 1052,
+          "e": 1058
+        }
+      ]
+    },
+    {
+      "paragraph": 6,
+      "chapterId": "03-four-debt-mutations",
+      "startFrame": 5423,
+      "durationInFrames": 1034,
+      "leadFrames": 15,
+      "voiceFrames": 1010,
+      "audioFile": "voiceover/006.the-third-mutation.mp3",
+      "timingSource": "whisper",
+      "text": "The third mutation is silent error masking, which jumped forty seven percent in GitClear's twenty twenty six telemetry. When an autonomous agent hits an unexpected runtime exception while trying to get tests green, its fastest path to completion is wrapping risky calls inside broad catch blocks that return empty fallbacks or swallow failures quietly. The test suite turns emerald, the pull request looks clean, and no crash alert fires in staging. In production, however, failed payments, dropped webhooks, or corrupted writes vanish without a trace, leaving engineers completely blind until customers start reporting missing data.",
+      "words": [
+        {
+          "w": "The",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "third",
+          "s": 23,
+          "e": 30
+        },
+        {
+          "w": "mutation",
+          "s": 30,
+          "e": 37
+        },
+        {
+          "w": "is",
+          "s": 37,
+          "e": 54
+        },
+        {
+          "w": "silent",
+          "s": 54,
+          "e": 65
+        },
+        {
+          "w": "error",
+          "s": 65,
+          "e": 72
+        },
+        {
+          "w": "masking,",
+          "s": 72,
+          "e": 85
+        },
+        {
+          "w": "which",
+          "s": 91,
+          "e": 104
+        },
+        {
+          "w": "jumped",
+          "s": 104,
+          "e": 113
+        },
+        {
+          "w": "forty",
+          "s": 113,
+          "e": 121
+        },
+        {
+          "w": "seven",
+          "s": 121,
+          "e": 125
+        },
+        {
+          "w": "percent",
+          "s": 125,
+          "e": 142
+        },
+        {
+          "w": "in",
+          "s": 142,
+          "e": 149
+        },
+        {
+          "w": "GitClear's",
+          "s": 149,
+          "e": 167
+        },
+        {
+          "w": "twenty",
+          "s": 167,
+          "e": 174
+        },
+        {
+          "w": "twenty",
+          "s": 174,
+          "e": 181
+        },
+        {
+          "w": "six",
+          "s": 181,
+          "e": 185
+        },
+        {
+          "w": "telemetry.",
+          "s": 185,
+          "e": 208
+        },
+        {
+          "w": "When",
+          "s": 215,
+          "e": 232
+        },
+        {
+          "w": "an",
+          "s": 232,
+          "e": 236
+        },
+        {
+          "w": "autonomous",
+          "s": 236,
+          "e": 246
+        },
+        {
+          "w": "agent",
+          "s": 246,
+          "e": 256
+        },
+        {
+          "w": "hits",
+          "s": 256,
+          "e": 266
+        },
+        {
+          "w": "an",
+          "s": 266,
+          "e": 271
+        },
+        {
+          "w": "unexpected",
+          "s": 271,
+          "e": 282
+        },
+        {
+          "w": "runtime",
+          "s": 282,
+          "e": 295
+        },
+        {
+          "w": "exception",
+          "s": 295,
+          "e": 308
+        },
+        {
+          "w": "while",
+          "s": 308,
+          "e": 321
+        },
+        {
+          "w": "trying",
+          "s": 321,
+          "e": 328
+        },
+        {
+          "w": "to",
+          "s": 328,
+          "e": 332
+        },
+        {
+          "w": "get",
+          "s": 332,
+          "e": 335
+        },
+        {
+          "w": "tests",
+          "s": 335,
+          "e": 343
+        },
+        {
+          "w": "green,",
+          "s": 343,
+          "e": 353
+        },
+        {
+          "w": "its",
+          "s": 362,
+          "e": 371
+        },
+        {
+          "w": "fastest",
+          "s": 371,
+          "e": 381
+        },
+        {
+          "w": "path",
+          "s": 381,
+          "e": 390
+        },
+        {
+          "w": "to",
+          "s": 390,
+          "e": 397
+        },
+        {
+          "w": "completion",
+          "s": 397,
+          "e": 407
+        },
+        {
+          "w": "is",
+          "s": 407,
+          "e": 417
+        },
+        {
+          "w": "wrapping",
+          "s": 417,
+          "e": 424
+        },
+        {
+          "w": "risky",
+          "s": 424,
+          "e": 434
+        },
+        {
+          "w": "calls",
+          "s": 434,
+          "e": 444
+        },
+        {
+          "w": "inside",
+          "s": 444,
+          "e": 454
+        },
+        {
+          "w": "broad",
+          "s": 454,
+          "e": 466
+        },
+        {
+          "w": "catch",
+          "s": 466,
+          "e": 473
+        },
+        {
+          "w": "blocks",
+          "s": 473,
+          "e": 481
+        },
+        {
+          "w": "that",
+          "s": 481,
+          "e": 496
+        },
+        {
+          "w": "return",
+          "s": 496,
+          "e": 502
+        },
+        {
+          "w": "empty",
+          "s": 502,
+          "e": 512
+        },
+        {
+          "w": "fallbacks",
+          "s": 512,
+          "e": 529
+        },
+        {
+          "w": "or",
+          "s": 529,
+          "e": 536
+        },
+        {
+          "w": "swallow",
+          "s": 536,
+          "e": 545
+        },
+        {
+          "w": "failures",
+          "s": 545,
+          "e": 555
+        },
+        {
+          "w": "quietly.",
+          "s": 555,
+          "e": 568
+        },
+        {
+          "w": "The",
+          "s": 580,
+          "e": 598
+        },
+        {
+          "w": "test",
+          "s": 598,
+          "e": 602
+        },
+        {
+          "w": "suite",
+          "s": 602,
+          "e": 608
+        },
+        {
+          "w": "turns",
+          "s": 608,
+          "e": 617
+        },
+        {
+          "w": "emerald,",
+          "s": 617,
+          "e": 629
+        },
+        {
+          "w": "the",
+          "s": 634,
+          "e": 641
+        },
+        {
+          "w": "pull",
+          "s": 641,
+          "e": 646
+        },
+        {
+          "w": "request",
+          "s": 646,
+          "e": 654
+        },
+        {
+          "w": "looks",
+          "s": 654,
+          "e": 662
+        },
+        {
+          "w": "clean,",
+          "s": 662,
+          "e": 673
+        },
+        {
+          "w": "and",
+          "s": 677,
+          "e": 683
+        },
+        {
+          "w": "no",
+          "s": 683,
+          "e": 687
+        },
+        {
+          "w": "crash",
+          "s": 687,
+          "e": 693
+        },
+        {
+          "w": "alert",
+          "s": 693,
+          "e": 702
+        },
+        {
+          "w": "fires",
+          "s": 702,
+          "e": 713
+        },
+        {
+          "w": "in",
+          "s": 713,
+          "e": 720
+        },
+        {
+          "w": "staging.",
+          "s": 720,
+          "e": 728
+        },
+        {
+          "w": "In",
+          "s": 736,
+          "e": 753
+        },
+        {
+          "w": "production,",
+          "s": 753,
+          "e": 763
+        },
+        {
+          "w": "however,",
+          "s": 766,
+          "e": 773
+        },
+        {
+          "w": "failed",
+          "s": 780,
+          "e": 788
+        },
+        {
+          "w": "payments,",
+          "s": 788,
+          "e": 797
+        },
+        {
+          "w": "dropped",
+          "s": 806,
+          "e": 815
+        },
+        {
+          "w": "webhooks,",
+          "s": 815,
+          "e": 833
+        },
+        {
+          "w": "or",
+          "s": 833,
+          "e": 837
+        },
+        {
+          "w": "corrupted",
+          "s": 837,
+          "e": 847
+        },
+        {
+          "w": "writes",
+          "s": 847,
+          "e": 855
+        },
+        {
+          "w": "vanish",
+          "s": 855,
+          "e": 868
+        },
+        {
+          "w": "without",
+          "s": 868,
+          "e": 877
+        },
+        {
+          "w": "a",
+          "s": 877,
+          "e": 883
+        },
+        {
+          "w": "trace,",
+          "s": 883,
+          "e": 889
+        },
+        {
+          "w": "leaving",
+          "s": 895,
+          "e": 907
+        },
+        {
+          "w": "engineers",
+          "s": 907,
+          "e": 922
+        },
+        {
+          "w": "completely",
+          "s": 922,
+          "e": 933
+        },
+        {
+          "w": "blind",
+          "s": 933,
+          "e": 947
+        },
+        {
+          "w": "until",
+          "s": 947,
+          "e": 959
+        },
+        {
+          "w": "customers",
+          "s": 959,
+          "e": 971
+        },
+        {
+          "w": "start",
+          "s": 971,
+          "e": 980
+        },
+        {
+          "w": "reporting",
+          "s": 980,
+          "e": 988
+        },
+        {
+          "w": "missing",
+          "s": 988,
+          "e": 998
+        },
+        {
+          "w": "data.",
+          "s": 998,
+          "e": 1007
+        }
+      ]
+    },
+    {
+      "paragraph": 7,
+      "chapterId": "03-four-debt-mutations",
+      "startFrame": 6457,
+      "durationInFrames": 1086,
+      "leadFrames": 15,
+      "voiceFrames": 1062,
+      "audioFile": "voiceover/007.the-fourth-mutation.mp3",
+      "timingSource": "whisper",
+      "text": "The fourth mutation combines widening security exposure with rising code churn. Software Improvement Group benchmarked more than thirty thousand systems in its twenty twenty six State of Software report and found AI generated code carried twice the security risk violations of human written baselines. At the global enterprise level, eighty six percent of analyzed code fell below recommended maintainability bars, and half missed recommended architecture quality. Meanwhile, GitClear tracked a fifteen percent rise in two week code churn, showing fresh code needing immediate rework right after merge. Speed without structural guardrails swaps brief demos for lasting fragility.",
+      "words": [
+        {
+          "w": "The",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "fourth",
+          "s": 23,
+          "e": 29
+        },
+        {
+          "w": "mutation",
+          "s": 29,
+          "e": 40
+        },
+        {
+          "w": "combines",
+          "s": 40,
+          "e": 55
+        },
+        {
+          "w": "widening",
+          "s": 55,
+          "e": 76
+        },
+        {
+          "w": "security",
+          "s": 76,
+          "e": 82
+        },
+        {
+          "w": "exposure",
+          "s": 82,
+          "e": 97
+        },
+        {
+          "w": "with",
+          "s": 97,
+          "e": 110
+        },
+        {
+          "w": "rising",
+          "s": 110,
+          "e": 119
+        },
+        {
+          "w": "code",
+          "s": 119,
+          "e": 127
+        },
+        {
+          "w": "churn.",
+          "s": 127,
+          "e": 136
+        },
+        {
+          "w": "Software",
+          "s": 151,
+          "e": 169
+        },
+        {
+          "w": "Improvement",
+          "s": 169,
+          "e": 184
+        },
+        {
+          "w": "Group",
+          "s": 184,
+          "e": 188
+        },
+        {
+          "w": "benchmarked",
+          "s": 188,
+          "e": 208
+        },
+        {
+          "w": "more",
+          "s": 208,
+          "e": 211
+        },
+        {
+          "w": "than",
+          "s": 211,
+          "e": 215
+        },
+        {
+          "w": "thirty",
+          "s": 215,
+          "e": 223
+        },
+        {
+          "w": "thousand",
+          "s": 223,
+          "e": 233
+        },
+        {
+          "w": "systems",
+          "s": 233,
+          "e": 245
+        },
+        {
+          "w": "in",
+          "s": 245,
+          "e": 254
+        },
+        {
+          "w": "its",
+          "s": 254,
+          "e": 257
+        },
+        {
+          "w": "twenty",
+          "s": 257,
+          "e": 263
+        },
+        {
+          "w": "twenty",
+          "s": 263,
+          "e": 269
+        },
+        {
+          "w": "six",
+          "s": 269,
+          "e": 272
+        },
+        {
+          "w": "State",
+          "s": 272,
+          "e": 281
+        },
+        {
+          "w": "of",
+          "s": 281,
+          "e": 286
+        },
+        {
+          "w": "Software",
+          "s": 286,
+          "e": 294
+        },
+        {
+          "w": "report",
+          "s": 294,
+          "e": 303
+        },
+        {
+          "w": "and",
+          "s": 303,
+          "e": 322
+        },
+        {
+          "w": "found",
+          "s": 322,
+          "e": 330
+        },
+        {
+          "w": "AI",
+          "s": 330,
+          "e": 338
+        },
+        {
+          "w": "generated",
+          "s": 338,
+          "e": 352
+        },
+        {
+          "w": "code",
+          "s": 352,
+          "e": 361
+        },
+        {
+          "w": "carried",
+          "s": 361,
+          "e": 370
+        },
+        {
+          "w": "twice",
+          "s": 370,
+          "e": 381
+        },
+        {
+          "w": "the",
+          "s": 381,
+          "e": 388
+        },
+        {
+          "w": "security",
+          "s": 388,
+          "e": 395
+        },
+        {
+          "w": "risk",
+          "s": 395,
+          "e": 404
+        },
+        {
+          "w": "violations",
+          "s": 404,
+          "e": 415
+        },
+        {
+          "w": "of",
+          "s": 415,
+          "e": 428
+        },
+        {
+          "w": "human",
+          "s": 428,
+          "e": 436
+        },
+        {
+          "w": "written",
+          "s": 436,
+          "e": 444
+        },
+        {
+          "w": "baselines.",
+          "s": 444,
+          "e": 460
+        },
+        {
+          "w": "At",
+          "s": 485,
+          "e": 503
+        },
+        {
+          "w": "the",
+          "s": 503,
+          "e": 507
+        },
+        {
+          "w": "global",
+          "s": 507,
+          "e": 512
+        },
+        {
+          "w": "enterprise",
+          "s": 512,
+          "e": 521
+        },
+        {
+          "w": "level,",
+          "s": 521,
+          "e": 532
+        },
+        {
+          "w": "eighty",
+          "s": 539,
+          "e": 546
+        },
+        {
+          "w": "six",
+          "s": 546,
+          "e": 549
+        },
+        {
+          "w": "percent",
+          "s": 549,
+          "e": 560
+        },
+        {
+          "w": "of",
+          "s": 560,
+          "e": 569
+        },
+        {
+          "w": "analyzed",
+          "s": 569,
+          "e": 576
+        },
+        {
+          "w": "code",
+          "s": 576,
+          "e": 587
+        },
+        {
+          "w": "fell",
+          "s": 587,
+          "e": 595
+        },
+        {
+          "w": "below",
+          "s": 595,
+          "e": 602
+        },
+        {
+          "w": "recommended",
+          "s": 602,
+          "e": 616
+        },
+        {
+          "w": "maintainability",
+          "s": 616,
+          "e": 634
+        },
+        {
+          "w": "bars,",
+          "s": 634,
+          "e": 644
+        },
+        {
+          "w": "and",
+          "s": 644,
+          "e": 663
+        },
+        {
+          "w": "half",
+          "s": 663,
+          "e": 669
+        },
+        {
+          "w": "missed",
+          "s": 669,
+          "e": 676
+        },
+        {
+          "w": "recommended",
+          "s": 676,
+          "e": 686
+        },
+        {
+          "w": "architecture",
+          "s": 686,
+          "e": 700
+        },
+        {
+          "w": "quality.",
+          "s": 700,
+          "e": 714
+        },
+        {
+          "w": "Meanwhile,",
+          "s": 730,
+          "e": 748
+        },
+        {
+          "w": "GitClear",
+          "s": 756,
+          "e": 768
+        },
+        {
+          "w": "tracked",
+          "s": 768,
+          "e": 775
+        },
+        {
+          "w": "a",
+          "s": 775,
+          "e": 780
+        },
+        {
+          "w": "fifteen",
+          "s": 780,
+          "e": 787
+        },
+        {
+          "w": "percent",
+          "s": 787,
+          "e": 797
+        },
+        {
+          "w": "rise",
+          "s": 797,
+          "e": 807
+        },
+        {
+          "w": "in",
+          "s": 807,
+          "e": 816
+        },
+        {
+          "w": "two",
+          "s": 816,
+          "e": 823
+        },
+        {
+          "w": "week",
+          "s": 823,
+          "e": 829
+        },
+        {
+          "w": "code",
+          "s": 829,
+          "e": 836
+        },
+        {
+          "w": "churn,",
+          "s": 836,
+          "e": 845
+        },
+        {
+          "w": "showing",
+          "s": 847,
+          "e": 859
+        },
+        {
+          "w": "fresh",
+          "s": 859,
+          "e": 868
+        },
+        {
+          "w": "code",
+          "s": 868,
+          "e": 877
+        },
+        {
+          "w": "needing",
+          "s": 877,
+          "e": 882
+        },
+        {
+          "w": "immediate",
+          "s": 882,
+          "e": 891
+        },
+        {
+          "w": "rework",
+          "s": 891,
+          "e": 905
+        },
+        {
+          "w": "right",
+          "s": 905,
+          "e": 914
+        },
+        {
+          "w": "after",
+          "s": 914,
+          "e": 923
+        },
+        {
+          "w": "merge.",
+          "s": 923,
+          "e": 930
+        },
+        {
+          "w": "Speed",
+          "s": 949,
+          "e": 967
+        },
+        {
+          "w": "without",
+          "s": 967,
+          "e": 974
+        },
+        {
+          "w": "structural",
+          "s": 974,
+          "e": 986
+        },
+        {
+          "w": "guardrails",
+          "s": 986,
+          "e": 1004
+        },
+        {
+          "w": "swaps",
+          "s": 1004,
+          "e": 1016
+        },
+        {
+          "w": "brief",
+          "s": 1016,
+          "e": 1024
+        },
+        {
+          "w": "demos",
+          "s": 1024,
+          "e": 1034
+        },
+        {
+          "w": "for",
+          "s": 1034,
+          "e": 1042
+        },
+        {
+          "w": "lasting",
+          "s": 1042,
+          "e": 1051
+        },
+        {
+          "w": "fragility.",
+          "s": 1051,
+          "e": 1065
+        }
+      ]
+    },
+    {
+      "paragraph": 8,
+      "chapterId": "04-the-ai-death-spiral",
+      "startFrame": 7561,
+      "durationInFrames": 1112,
+      "leadFrames": 15,
+      "voiceFrames": 1088,
+      "audioFile": "voiceover/008.at-this-point.mp3",
+      "timingSource": "whisper",
+      "text": "At this point, a common pushback pops up in engineering meetings. If autonomous agents can write and rewrite code almost for free, why invest time in maintainability anymore? Software Improvement Group answered that question bluntly in its twenty twenty six report: AI works best inside codebases that are already well structured. Coding agents do not magically transcend messy architecture. They rely on clear module boundaries, consistent naming, and clean context to reason accurately. Chroma's context rot research across eighteen frontier models showed that longer, noisier inputs steadily degrade reasoning accuracy long before hitting token limits.",
+      "words": [
+        {
+          "w": "At",
           "s": 15,
           "e": 23
         },
@@ -294,125 +3732,4747 @@
           "e": 28
         },
         {
-          "w": "helped,",
+          "w": "point,",
           "s": 28,
           "e": 37
         },
         {
-          "w": "hit",
+          "w": "a",
+          "s": 38,
+          "e": 41
+        },
+        {
+          "w": "common",
           "s": 41,
-          "e": 55
+          "e": 50
         },
         {
-          "w": "like,",
-          "s": 55,
-          "e": 62
+          "w": "pushback",
+          "s": 50,
+          "e": 66
         },
         {
-          "w": "subscribe",
-          "s": 67,
-          "e": 78
+          "w": "pops",
+          "s": 66,
+          "e": 75
         },
         {
-          "w": "to",
-          "s": 78,
-          "e": 85
+          "w": "up",
+          "s": 75,
+          "e": 82
         },
         {
-          "w": "Spokio",
-          "s": 85,
+          "w": "in",
+          "s": 82,
+          "e": 86
+        },
+        {
+          "w": "engineering",
+          "s": 86,
           "e": 95
         },
         {
-          "w": "Studio,",
+          "w": "meetings.",
           "s": 95,
-          "e": 100
+          "e": 107
+        },
+        {
+          "w": "If",
+          "s": 124,
+          "e": 134
+        },
+        {
+          "w": "autonomous",
+          "s": 134,
+          "e": 143
+        },
+        {
+          "w": "agents",
+          "s": 143,
+          "e": 155
+        },
+        {
+          "w": "can",
+          "s": 155,
+          "e": 163
+        },
+        {
+          "w": "write",
+          "s": 163,
+          "e": 171
         },
         {
           "w": "and",
-          "s": 109,
-          "e": 118
+          "s": 171,
+          "e": 176
         },
         {
-          "w": "drop",
-          "s": 118,
-          "e": 123
+          "w": "rewrite",
+          "s": 176,
+          "e": 184
+        },
+        {
+          "w": "code",
+          "s": 184,
+          "e": 196
+        },
+        {
+          "w": "almost",
+          "s": 196,
+          "e": 206
+        },
+        {
+          "w": "for",
+          "s": 206,
+          "e": 213
+        },
+        {
+          "w": "free,",
+          "s": 213,
+          "e": 221
+        },
+        {
+          "w": "why",
+          "s": 226,
+          "e": 236
+        },
+        {
+          "w": "invest",
+          "s": 236,
+          "e": 244
+        },
+        {
+          "w": "time",
+          "s": 244,
+          "e": 256
+        },
+        {
+          "w": "in",
+          "s": 256,
+          "e": 262
+        },
+        {
+          "w": "maintainability",
+          "s": 262,
+          "e": 277
+        },
+        {
+          "w": "anymore?",
+          "s": 277,
+          "e": 289
+        },
+        {
+          "w": "Software",
+          "s": 305,
+          "e": 322
+        },
+        {
+          "w": "Improvement",
+          "s": 322,
+          "e": 338
+        },
+        {
+          "w": "Group",
+          "s": 338,
+          "e": 341
+        },
+        {
+          "w": "answered",
+          "s": 341,
+          "e": 351
+        },
+        {
+          "w": "that",
+          "s": 351,
+          "e": 357
+        },
+        {
+          "w": "question",
+          "s": 357,
+          "e": 367
+        },
+        {
+          "w": "bluntly",
+          "s": 367,
+          "e": 381
+        },
+        {
+          "w": "in",
+          "s": 381,
+          "e": 385
+        },
+        {
+          "w": "its",
+          "s": 385,
+          "e": 389
+        },
+        {
+          "w": "twenty",
+          "s": 389,
+          "e": 395
+        },
+        {
+          "w": "twenty",
+          "s": 395,
+          "e": 400
+        },
+        {
+          "w": "six",
+          "s": 400,
+          "e": 403
+        },
+        {
+          "w": "report:",
+          "s": 403,
+          "e": 415
+        },
+        {
+          "w": "AI",
+          "s": 424,
+          "e": 437
+        },
+        {
+          "w": "works",
+          "s": 437,
+          "e": 445
+        },
+        {
+          "w": "best",
+          "s": 445,
+          "e": 455
+        },
+        {
+          "w": "inside",
+          "s": 455,
+          "e": 465
+        },
+        {
+          "w": "codebases",
+          "s": 465,
+          "e": 484
+        },
+        {
+          "w": "that",
+          "s": 484,
+          "e": 495
+        },
+        {
+          "w": "are",
+          "s": 495,
+          "e": 499
+        },
+        {
+          "w": "already",
+          "s": 499,
+          "e": 509
+        },
+        {
+          "w": "well",
+          "s": 509,
+          "e": 516
+        },
+        {
+          "w": "structured.",
+          "s": 516,
+          "e": 530
+        },
+        {
+          "w": "Coding",
+          "s": 553,
+          "e": 572
+        },
+        {
+          "w": "agents",
+          "s": 572,
+          "e": 581
+        },
+        {
+          "w": "do",
+          "s": 581,
+          "e": 588
+        },
+        {
+          "w": "not",
+          "s": 588,
+          "e": 593
+        },
+        {
+          "w": "magically",
+          "s": 593,
+          "e": 604
+        },
+        {
+          "w": "transcend",
+          "s": 604,
+          "e": 616
+        },
+        {
+          "w": "messy",
+          "s": 616,
+          "e": 630
+        },
+        {
+          "w": "architecture.",
+          "s": 630,
+          "e": 645
+        },
+        {
+          "w": "They",
+          "s": 655,
+          "e": 669
+        },
+        {
+          "w": "rely",
+          "s": 669,
+          "e": 676
+        },
+        {
+          "w": "on",
+          "s": 676,
+          "e": 682
+        },
+        {
+          "w": "clear",
+          "s": 682,
+          "e": 689
+        },
+        {
+          "w": "module",
+          "s": 689,
+          "e": 700
+        },
+        {
+          "w": "boundaries,",
+          "s": 700,
+          "e": 714
+        },
+        {
+          "w": "consistent",
+          "s": 724,
+          "e": 735
+        },
+        {
+          "w": "naming,",
+          "s": 735,
+          "e": 749
+        },
+        {
+          "w": "and",
+          "s": 754,
+          "e": 763
+        },
+        {
+          "w": "clean",
+          "s": 763,
+          "e": 770
+        },
+        {
+          "w": "context",
+          "s": 770,
+          "e": 785
+        },
+        {
+          "w": "to",
+          "s": 785,
+          "e": 793
+        },
+        {
+          "w": "reason",
+          "s": 793,
+          "e": 800
+        },
+        {
+          "w": "accurately.",
+          "s": 800,
+          "e": 812
+        },
+        {
+          "w": "Chroma's",
+          "s": 812,
+          "e": 848
+        },
+        {
+          "w": "context",
+          "s": 848,
+          "e": 860
+        },
+        {
+          "w": "rot",
+          "s": 860,
+          "e": 871
+        },
+        {
+          "w": "research",
+          "s": 871,
+          "e": 881
+        },
+        {
+          "w": "across",
+          "s": 881,
+          "e": 890
+        },
+        {
+          "w": "eighteen",
+          "s": 890,
+          "e": 899
+        },
+        {
+          "w": "frontier",
+          "s": 899,
+          "e": 915
+        },
+        {
+          "w": "models",
+          "s": 915,
+          "e": 926
+        },
+        {
+          "w": "showed",
+          "s": 926,
+          "e": 938
+        },
+        {
+          "w": "that",
+          "s": 938,
+          "e": 945
+        },
+        {
+          "w": "longer,",
+          "s": 945,
+          "e": 955
+        },
+        {
+          "w": "noisier",
+          "s": 959,
+          "e": 973
+        },
+        {
+          "w": "inputs",
+          "s": 973,
+          "e": 983
+        },
+        {
+          "w": "steadily",
+          "s": 983,
+          "e": 996
+        },
+        {
+          "w": "degrade",
+          "s": 996,
+          "e": 1012
+        },
+        {
+          "w": "reasoning",
+          "s": 1012,
+          "e": 1019
+        },
+        {
+          "w": "accuracy",
+          "s": 1019,
+          "e": 1033
+        },
+        {
+          "w": "long",
+          "s": 1033,
+          "e": 1051
+        },
+        {
+          "w": "before",
+          "s": 1051,
+          "e": 1058
+        },
+        {
+          "w": "hitting",
+          "s": 1058,
+          "e": 1069
+        },
+        {
+          "w": "token",
+          "s": 1069,
+          "e": 1078
+        },
+        {
+          "w": "limits.",
+          "s": 1078,
+          "e": 1088
+        }
+      ]
+    },
+    {
+      "paragraph": 9,
+      "chapterId": "04-the-ai-death-spiral",
+      "startFrame": 8673,
+      "durationInFrames": 1019,
+      "leadFrames": 15,
+      "voiceFrames": 995,
+      "audioFile": "voiceover/009.that-creates-the.mp3",
+      "timingSource": "whisper",
+      "text": "That creates the real hidden tax of autonomous coding: a self reinforcing degradation spiral. When your team ships duplicated, poorly bounded code today, tomorrow's coding agent reads those exact files as its reference template. Agents naturally imitate whatever patterns sit closest to the edit. So one sloppy shortcut gets copied into five new services, inflating token costs, confusing retrieval, and dragging down every future agent run. Technical debt no longer just slows down human engineers. In an autonomous workflow, messy code directly sabotages the intelligence of the machines you hired to go fast.",
+      "words": [
+        {
+          "w": "That",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "creates",
+          "s": 23,
+          "e": 32
+        },
+        {
+          "w": "the",
+          "s": 32,
+          "e": 38
+        },
+        {
+          "w": "real",
+          "s": 38,
+          "e": 46
+        },
+        {
+          "w": "hidden",
+          "s": 49,
+          "e": 56
+        },
+        {
+          "w": "tax",
+          "s": 56,
+          "e": 66
+        },
+        {
+          "w": "of",
+          "s": 66,
+          "e": 74
+        },
+        {
+          "w": "autonomous",
+          "s": 74,
+          "e": 82
+        },
+        {
+          "w": "coding:",
+          "s": 82,
+          "e": 94
         },
         {
           "w": "a",
-          "s": 123,
-          "e": 126
+          "s": 100,
+          "e": 112
         },
         {
-          "w": "comment",
-          "s": 126,
-          "e": 132
+          "w": "self",
+          "s": 112,
+          "e": 121
         },
         {
-          "w": "below.",
-          "s": 132,
+          "w": "reinforcing",
+          "s": 121,
           "e": 139
         },
         {
-          "w": "Thanks",
+          "w": "degradation",
+          "s": 139,
+          "e": 149
+        },
+        {
+          "w": "spiral.",
+          "s": 149,
+          "e": 167
+        },
+        {
+          "w": "When",
+          "s": 191,
+          "e": 200
+        },
+        {
+          "w": "your",
+          "s": 200,
+          "e": 203
+        },
+        {
+          "w": "team",
+          "s": 203,
+          "e": 209
+        },
+        {
+          "w": "ships",
+          "s": 209,
+          "e": 215
+        },
+        {
+          "w": "duplicated,",
+          "s": 215,
+          "e": 233
+        },
+        {
+          "w": "poorly",
+          "s": 238,
+          "e": 248
+        },
+        {
+          "w": "bounded",
+          "s": 248,
+          "e": 258
+        },
+        {
+          "w": "code",
+          "s": 258,
+          "e": 268
+        },
+        {
+          "w": "today,",
+          "s": 268,
+          "e": 276
+        },
+        {
+          "w": "tomorrow's",
+          "s": 289,
+          "e": 302
+        },
+        {
+          "w": "coding",
+          "s": 302,
+          "e": 308
+        },
+        {
+          "w": "agent",
+          "s": 308,
+          "e": 318
+        },
+        {
+          "w": "reads",
+          "s": 318,
+          "e": 325
+        },
+        {
+          "w": "those",
+          "s": 325,
+          "e": 332
+        },
+        {
+          "w": "exact",
+          "s": 332,
+          "e": 341
+        },
+        {
+          "w": "files",
+          "s": 341,
+          "e": 355
+        },
+        {
+          "w": "as",
+          "s": 355,
+          "e": 364
+        },
+        {
+          "w": "its",
+          "s": 364,
+          "e": 368
+        },
+        {
+          "w": "reference",
+          "s": 368,
+          "e": 376
+        },
+        {
+          "w": "template.",
+          "s": 376,
+          "e": 386
+        },
+        {
+          "w": "Agents",
+          "s": 398,
+          "e": 416
+        },
+        {
+          "w": "naturally",
+          "s": 416,
+          "e": 424
+        },
+        {
+          "w": "imitate",
+          "s": 424,
+          "e": 436
+        },
+        {
+          "w": "whatever",
+          "s": 436,
+          "e": 446
+        },
+        {
+          "w": "patterns",
+          "s": 446,
+          "e": 461
+        },
+        {
+          "w": "sit",
+          "s": 461,
+          "e": 467
+        },
+        {
+          "w": "closest",
+          "s": 467,
+          "e": 478
+        },
+        {
+          "w": "to",
+          "s": 478,
+          "e": 485
+        },
+        {
+          "w": "the",
+          "s": 485,
+          "e": 488
+        },
+        {
+          "w": "edit.",
+          "s": 488,
+          "e": 494
+        },
+        {
+          "w": "So",
+          "s": 500,
+          "e": 513
+        },
+        {
+          "w": "one",
+          "s": 513,
+          "e": 518
+        },
+        {
+          "w": "sloppy",
+          "s": 518,
+          "e": 529
+        },
+        {
+          "w": "shortcut",
+          "s": 529,
+          "e": 538
+        },
+        {
+          "w": "gets",
+          "s": 538,
+          "e": 549
+        },
+        {
+          "w": "copied",
+          "s": 549,
+          "e": 559
+        },
+        {
+          "w": "into",
+          "s": 559,
+          "e": 564
+        },
+        {
+          "w": "five",
+          "s": 564,
+          "e": 571
+        },
+        {
+          "w": "new",
+          "s": 571,
+          "e": 577
+        },
+        {
+          "w": "services,",
+          "s": 577,
+          "e": 587
+        },
+        {
+          "w": "inflating",
+          "s": 596,
+          "e": 612
+        },
+        {
+          "w": "token",
+          "s": 612,
+          "e": 619
+        },
+        {
+          "w": "costs,",
+          "s": 619,
+          "e": 633
+        },
+        {
+          "w": "confusing",
+          "s": 640,
+          "e": 650
+        },
+        {
+          "w": "retrieval,",
+          "s": 650,
+          "e": 670
+        },
+        {
+          "w": "and",
+          "s": 673,
+          "e": 682
+        },
+        {
+          "w": "dragging",
+          "s": 682,
+          "e": 690
+        },
+        {
+          "w": "down",
+          "s": 690,
+          "e": 697
+        },
+        {
+          "w": "every",
+          "s": 697,
+          "e": 706
+        },
+        {
+          "w": "future",
+          "s": 706,
+          "e": 716
+        },
+        {
+          "w": "agent",
+          "s": 716,
+          "e": 725
+        },
+        {
+          "w": "run.",
+          "s": 725,
+          "e": 732
+        },
+        {
+          "w": "Technical",
+          "s": 743,
+          "e": 761
+        },
+        {
+          "w": "debt",
+          "s": 761,
+          "e": 770
+        },
+        {
+          "w": "no",
+          "s": 770,
+          "e": 775
+        },
+        {
+          "w": "longer",
+          "s": 775,
+          "e": 784
+        },
+        {
+          "w": "just",
+          "s": 784,
+          "e": 789
+        },
+        {
+          "w": "slows",
+          "s": 789,
+          "e": 796
+        },
+        {
+          "w": "down",
+          "s": 796,
+          "e": 803
+        },
+        {
+          "w": "human",
+          "s": 803,
+          "e": 809
+        },
+        {
+          "w": "engineers.",
+          "s": 809,
+          "e": 822
+        },
+        {
+          "w": "In",
+          "s": 822,
+          "e": 841
+        },
+        {
+          "w": "an",
+          "s": 841,
+          "e": 845
+        },
+        {
+          "w": "autonomous",
+          "s": 845,
+          "e": 855
+        },
+        {
+          "w": "workflow,",
+          "s": 855,
+          "e": 864
+        },
+        {
+          "w": "messy",
+          "s": 875,
+          "e": 886
+        },
+        {
+          "w": "code",
+          "s": 886,
+          "e": 896
+        },
+        {
+          "w": "directly",
+          "s": 896,
+          "e": 906
+        },
+        {
+          "w": "sabotages",
+          "s": 906,
+          "e": 932
+        },
+        {
+          "w": "the",
+          "s": 932,
+          "e": 936
+        },
+        {
+          "w": "intelligence",
+          "s": 936,
+          "e": 948
+        },
+        {
+          "w": "of",
+          "s": 948,
+          "e": 956
+        },
+        {
+          "w": "the",
+          "s": 956,
+          "e": 958
+        },
+        {
+          "w": "machines",
+          "s": 958,
+          "e": 965
+        },
+        {
+          "w": "you",
+          "s": 965,
+          "e": 973
+        },
+        {
+          "w": "hired",
+          "s": 973,
+          "e": 983
+        },
+        {
+          "w": "to",
+          "s": 983,
+          "e": 987
+        },
+        {
+          "w": "go",
+          "s": 987,
+          "e": 991
+        },
+        {
+          "w": "fast.",
+          "s": 991,
+          "e": 997
+        }
+      ]
+    },
+    {
+      "paragraph": 10,
+      "chapterId": "05-paying-down-the-tax",
+      "startFrame": 9710,
+      "durationInFrames": 1138,
+      "leadFrames": 15,
+      "voiceFrames": 1114,
+      "audioFile": "voiceover/010.paying-down-machine.mp3",
+      "timingSource": "whisper",
+      "text": "Paying down machine speed debt does not mean banning autonomous coding. It means upgrading your codebase architecture so agents cannot easily decay it. Countermeasure one is enforcing architectural boundaries up front with automated contracts. When moved code sits under four percent, promising to clean things up later almost never happens. Define clean domain boundaries before agents start writing, separating core business logic from database adapters and route handlers. Then enforce those rules in continuous integration with tools like import linter or ArchUnit that immediately fail any build where domain code illegally imports infrastructure. Make the right architectural shape the cheapest path for an agent to follow.",
+      "words": [
+        {
+          "w": "Paying",
+          "s": 15,
+          "e": 26
+        },
+        {
+          "w": "down",
+          "s": 26,
+          "e": 31
+        },
+        {
+          "w": "machine",
+          "s": 31,
+          "e": 39
+        },
+        {
+          "w": "speed",
+          "s": 39,
+          "e": 47
+        },
+        {
+          "w": "debt",
+          "s": 47,
+          "e": 56
+        },
+        {
+          "w": "does",
+          "s": 56,
+          "e": 63
+        },
+        {
+          "w": "not",
+          "s": 63,
+          "e": 68
+        },
+        {
+          "w": "mean",
+          "s": 68,
+          "e": 74
+        },
+        {
+          "w": "banning",
+          "s": 74,
+          "e": 86
+        },
+        {
+          "w": "autonomous",
+          "s": 86,
+          "e": 94
+        },
+        {
+          "w": "coding.",
+          "s": 94,
+          "e": 107
+        },
+        {
+          "w": "It",
+          "s": 113,
+          "e": 127
+        },
+        {
+          "w": "means",
+          "s": 127,
+          "e": 133
+        },
+        {
+          "w": "upgrading",
+          "s": 133,
+          "e": 145
+        },
+        {
+          "w": "your",
+          "s": 145,
+          "e": 151
+        },
+        {
+          "w": "codebase",
           "s": 151,
           "e": 161
         },
         {
-          "w": "for",
+          "w": "architecture",
           "s": 161,
-          "e": 164
-        },
-        {
-          "w": "watching,",
-          "s": 164,
           "e": 173
         },
         {
-          "w": "and",
-          "s": 177,
+          "w": "so",
+          "s": 173,
           "e": 186
         },
         {
-          "w": "see",
+          "w": "agents",
           "s": 186,
+          "e": 196
+        },
+        {
+          "w": "cannot",
+          "s": 196,
+          "e": 202
+        },
+        {
+          "w": "easily",
+          "s": 202,
+          "e": 211
+        },
+        {
+          "w": "decay",
+          "s": 211,
+          "e": 223
+        },
+        {
+          "w": "it.",
+          "s": 223,
+          "e": 232
+        },
+        {
+          "w": "Countermeasure",
+          "s": 263,
+          "e": 281
+        },
+        {
+          "w": "one",
+          "s": 281,
+          "e": 285
+        },
+        {
+          "w": "is",
+          "s": 285,
+          "e": 292
+        },
+        {
+          "w": "enforcing",
+          "s": 292,
+          "e": 306
+        },
+        {
+          "w": "architectural",
+          "s": 306,
+          "e": 315
+        },
+        {
+          "w": "boundaries",
+          "s": 315,
+          "e": 335
+        },
+        {
+          "w": "up",
+          "s": 335,
+          "e": 337
+        },
+        {
+          "w": "front",
+          "s": 337,
+          "e": 343
+        },
+        {
+          "w": "with",
+          "s": 343,
+          "e": 354
+        },
+        {
+          "w": "automated",
+          "s": 354,
+          "e": 362
+        },
+        {
+          "w": "contracts.",
+          "s": 362,
+          "e": 379
+        },
+        {
+          "w": "When",
+          "s": 390,
+          "e": 398
+        },
+        {
+          "w": "moved",
+          "s": 398,
+          "e": 404
+        },
+        {
+          "w": "code",
+          "s": 404,
+          "e": 410
+        },
+        {
+          "w": "sits",
+          "s": 410,
+          "e": 418
+        },
+        {
+          "w": "under",
+          "s": 418,
+          "e": 425
+        },
+        {
+          "w": "four",
+          "s": 425,
+          "e": 429
+        },
+        {
+          "w": "percent,",
+          "s": 429,
+          "e": 442
+        },
+        {
+          "w": "promising",
+          "s": 442,
+          "e": 460
+        },
+        {
+          "w": "to",
+          "s": 460,
+          "e": 466
+        },
+        {
+          "w": "clean",
+          "s": 466,
+          "e": 472
+        },
+        {
+          "w": "things",
+          "s": 472,
+          "e": 478
+        },
+        {
+          "w": "up",
+          "s": 478,
+          "e": 483
+        },
+        {
+          "w": "later",
+          "s": 483,
+          "e": 490
+        },
+        {
+          "w": "almost",
+          "s": 490,
+          "e": 501
+        },
+        {
+          "w": "never",
+          "s": 501,
+          "e": 509
+        },
+        {
+          "w": "happens.",
+          "s": 509,
+          "e": 523
+        },
+        {
+          "w": "Define",
+          "s": 546,
+          "e": 564
+        },
+        {
+          "w": "clean",
+          "s": 564,
+          "e": 571
+        },
+        {
+          "w": "domain",
+          "s": 571,
+          "e": 578
+        },
+        {
+          "w": "boundaries",
+          "s": 578,
+          "e": 592
+        },
+        {
+          "w": "before",
+          "s": 592,
+          "e": 601
+        },
+        {
+          "w": "agents",
+          "s": 601,
+          "e": 611
+        },
+        {
+          "w": "start",
+          "s": 611,
+          "e": 619
+        },
+        {
+          "w": "writing,",
+          "s": 619,
+          "e": 629
+        },
+        {
+          "w": "separating",
+          "s": 633,
+          "e": 645
+        },
+        {
+          "w": "core",
+          "s": 645,
+          "e": 655
+        },
+        {
+          "w": "business",
+          "s": 655,
+          "e": 664
+        },
+        {
+          "w": "logic",
+          "s": 664,
+          "e": 676
+        },
+        {
+          "w": "from",
+          "s": 676,
+          "e": 684
+        },
+        {
+          "w": "database",
+          "s": 684,
+          "e": 693
+        },
+        {
+          "w": "adapters",
+          "s": 693,
+          "e": 712
+        },
+        {
+          "w": "and",
+          "s": 712,
+          "e": 717
+        },
+        {
+          "w": "route",
+          "s": 717,
+          "e": 723
+        },
+        {
+          "w": "handlers.",
+          "s": 723,
+          "e": 734
+        },
+        {
+          "w": "Then",
+          "s": 746,
+          "e": 764
+        },
+        {
+          "w": "enforce",
+          "s": 764,
+          "e": 772
+        },
+        {
+          "w": "those",
+          "s": 772,
+          "e": 780
+        },
+        {
+          "w": "rules",
+          "s": 780,
+          "e": 789
+        },
+        {
+          "w": "in",
+          "s": 789,
+          "e": 794
+        },
+        {
+          "w": "continuous",
+          "s": 794,
+          "e": 805
+        },
+        {
+          "w": "integration",
+          "s": 805,
+          "e": 818
+        },
+        {
+          "w": "with",
+          "s": 818,
+          "e": 832
+        },
+        {
+          "w": "tools",
+          "s": 832,
+          "e": 839
+        },
+        {
+          "w": "like",
+          "s": 839,
+          "e": 846
+        },
+        {
+          "w": "import",
+          "s": 846,
+          "e": 855
+        },
+        {
+          "w": "linter",
+          "s": 855,
+          "e": 863
+        },
+        {
+          "w": "or",
+          "s": 863,
+          "e": 872
+        },
+        {
+          "w": "ArchUnit",
+          "s": 872,
+          "e": 888
+        },
+        {
+          "w": "that",
+          "s": 888,
+          "e": 898
+        },
+        {
+          "w": "immediately",
+          "s": 898,
+          "e": 907
+        },
+        {
+          "w": "fail",
+          "s": 907,
+          "e": 919
+        },
+        {
+          "w": "any",
+          "s": 919,
+          "e": 928
+        },
+        {
+          "w": "build",
+          "s": 928,
+          "e": 937
+        },
+        {
+          "w": "where",
+          "s": 937,
+          "e": 942
+        },
+        {
+          "w": "domain",
+          "s": 942,
+          "e": 949
+        },
+        {
+          "w": "code",
+          "s": 949,
+          "e": 959
+        },
+        {
+          "w": "illegally",
+          "s": 959,
+          "e": 968
+        },
+        {
+          "w": "imports",
+          "s": 968,
+          "e": 982
+        },
+        {
+          "w": "infrastructure.",
+          "s": 982,
+          "e": 1000
+        },
+        {
+          "w": "Make",
+          "s": 1009,
+          "e": 1026
+        },
+        {
+          "w": "the",
+          "s": 1026,
+          "e": 1031
+        },
+        {
+          "w": "right",
+          "s": 1031,
+          "e": 1036
+        },
+        {
+          "w": "architectural",
+          "s": 1036,
+          "e": 1049
+        },
+        {
+          "w": "shape",
+          "s": 1049,
+          "e": 1059
+        },
+        {
+          "w": "the",
+          "s": 1059,
+          "e": 1065
+        },
+        {
+          "w": "cheapest",
+          "s": 1065,
+          "e": 1073
+        },
+        {
+          "w": "path",
+          "s": 1073,
+          "e": 1081
+        },
+        {
+          "w": "for",
+          "s": 1081,
+          "e": 1088
+        },
+        {
+          "w": "an",
+          "s": 1088,
+          "e": 1091
+        },
+        {
+          "w": "agent",
+          "s": 1091,
+          "e": 1098
+        },
+        {
+          "w": "to",
+          "s": 1098,
+          "e": 1102
+        },
+        {
+          "w": "follow.",
+          "s": 1102,
+          "e": 1110
+        }
+      ]
+    },
+    {
+      "paragraph": 11,
+      "chapterId": "05-paying-down-the-tax",
+      "startFrame": 10848,
+      "durationInFrames": 1034,
+      "leadFrames": 15,
+      "voiceFrames": 1010,
+      "audioFile": "voiceover/011.countermeasure-two-adds.mp3",
+      "timingSource": "whisper",
+      "text": "Countermeasure two adds structural quality tripwires right alongside your test suite. Green unit tests prove behavior works today, not that the design will survive next quarter. Add automated checks that flag rising block duplication, falling cross file reuse, runaway cyclomatic complexity, and broad exception swallowing before code merges. Even better, push those guardrails straight into the developer environment through quality MCP servers. In a joint proof of concept by Software Improvement Group and Progress Software, wiring real time maintainability checks into the editor cut average maintainability violations from five down to zero in seconds instead of hours of rework.",
+      "words": [
+        {
+          "w": "Countermeasure",
+          "s": 15,
+          "e": 32
+        },
+        {
+          "w": "two",
+          "s": 32,
+          "e": 38
+        },
+        {
+          "w": "adds",
+          "s": 38,
+          "e": 48
+        },
+        {
+          "w": "structural",
+          "s": 48,
+          "e": 63
+        },
+        {
+          "w": "quality",
+          "s": 63,
+          "e": 74
+        },
+        {
+          "w": "tripwires",
+          "s": 74,
+          "e": 96
+        },
+        {
+          "w": "right",
+          "s": 96,
+          "e": 103
+        },
+        {
+          "w": "alongside",
+          "s": 103,
+          "e": 112
+        },
+        {
+          "w": "your",
+          "s": 112,
+          "e": 121
+        },
+        {
+          "w": "test",
+          "s": 121,
+          "e": 127
+        },
+        {
+          "w": "suite.",
+          "s": 127,
+          "e": 133
+        },
+        {
+          "w": "Green",
+          "s": 145,
+          "e": 159
+        },
+        {
+          "w": "unit",
+          "s": 159,
+          "e": 167
+        },
+        {
+          "w": "tests",
+          "s": 167,
+          "e": 173
+        },
+        {
+          "w": "prove",
+          "s": 173,
+          "e": 181
+        },
+        {
+          "w": "behavior",
+          "s": 181,
+          "e": 191
+        },
+        {
+          "w": "works",
+          "s": 191,
+          "e": 199
+        },
+        {
+          "w": "today,",
+          "s": 199,
+          "e": 209
+        },
+        {
+          "w": "not",
+          "s": 214,
+          "e": 227
+        },
+        {
+          "w": "that",
+          "s": 227,
+          "e": 231
+        },
+        {
+          "w": "the",
+          "s": 231,
+          "e": 233
+        },
+        {
+          "w": "design",
+          "s": 233,
+          "e": 241
+        },
+        {
+          "w": "will",
+          "s": 241,
+          "e": 246
+        },
+        {
+          "w": "survive",
+          "s": 246,
+          "e": 253
+        },
+        {
+          "w": "next",
+          "s": 253,
+          "e": 259
+        },
+        {
+          "w": "quarter.",
+          "s": 259,
+          "e": 269
+        },
+        {
+          "w": "Add",
+          "s": 277,
+          "e": 292
+        },
+        {
+          "w": "automated",
+          "s": 292,
+          "e": 302
+        },
+        {
+          "w": "checks",
+          "s": 302,
+          "e": 313
+        },
+        {
+          "w": "that",
+          "s": 313,
+          "e": 319
+        },
+        {
+          "w": "flag",
+          "s": 319,
+          "e": 326
+        },
+        {
+          "w": "rising",
+          "s": 326,
+          "e": 337
+        },
+        {
+          "w": "block",
+          "s": 337,
+          "e": 342
+        },
+        {
+          "w": "duplication,",
+          "s": 342,
+          "e": 359
+        },
+        {
+          "w": "falling",
+          "s": 365,
+          "e": 374
+        },
+        {
+          "w": "cross",
+          "s": 374,
+          "e": 382
+        },
+        {
+          "w": "file",
+          "s": 382,
+          "e": 390
+        },
+        {
+          "w": "reuse,",
+          "s": 390,
+          "e": 398
+        },
+        {
+          "w": "runaway",
+          "s": 409,
+          "e": 418
+        },
+        {
+          "w": "cyclomatic",
+          "s": 418,
+          "e": 431
+        },
+        {
+          "w": "complexity,",
+          "s": 431,
+          "e": 441
+        },
+        {
+          "w": "and",
+          "s": 452,
+          "e": 464
+        },
+        {
+          "w": "broad",
+          "s": 464,
+          "e": 470
+        },
+        {
+          "w": "exception",
+          "s": 470,
+          "e": 479
+        },
+        {
+          "w": "swallowing",
+          "s": 479,
+          "e": 496
+        },
+        {
+          "w": "before",
+          "s": 496,
+          "e": 503
+        },
+        {
+          "w": "code",
+          "s": 503,
+          "e": 512
+        },
+        {
+          "w": "merges.",
+          "s": 512,
+          "e": 523
+        },
+        {
+          "w": "Even",
+          "s": 531,
+          "e": 543
+        },
+        {
+          "w": "better,",
+          "s": 543,
+          "e": 552
+        },
+        {
+          "w": "push",
+          "s": 556,
+          "e": 568
+        },
+        {
+          "w": "those",
+          "s": 568,
+          "e": 572
+        },
+        {
+          "w": "guardrails",
+          "s": 572,
+          "e": 584
+        },
+        {
+          "w": "straight",
+          "s": 584,
+          "e": 592
+        },
+        {
+          "w": "into",
+          "s": 592,
+          "e": 599
+        },
+        {
+          "w": "the",
+          "s": 599,
+          "e": 603
+        },
+        {
+          "w": "developer",
+          "s": 603,
+          "e": 611
+        },
+        {
+          "w": "environment",
+          "s": 611,
+          "e": 623
+        },
+        {
+          "w": "through",
+          "s": 623,
+          "e": 634
+        },
+        {
+          "w": "quality",
+          "s": 634,
+          "e": 643
+        },
+        {
+          "w": "MCP",
+          "s": 643,
+          "e": 656
+        },
+        {
+          "w": "servers.",
+          "s": 656,
+          "e": 667
+        },
+        {
+          "w": "In",
+          "s": 677,
+          "e": 691
+        },
+        {
+          "w": "a",
+          "s": 691,
+          "e": 693
+        },
+        {
+          "w": "joint",
+          "s": 693,
+          "e": 700
+        },
+        {
+          "w": "proof",
+          "s": 700,
+          "e": 704
+        },
+        {
+          "w": "of",
+          "s": 704,
+          "e": 710
+        },
+        {
+          "w": "concept",
+          "s": 710,
+          "e": 721
+        },
+        {
+          "w": "by",
+          "s": 721,
+          "e": 728
+        },
+        {
+          "w": "Software",
+          "s": 728,
+          "e": 737
+        },
+        {
+          "w": "Improvement",
+          "s": 737,
+          "e": 752
+        },
+        {
+          "w": "Group",
+          "s": 752,
+          "e": 757
+        },
+        {
+          "w": "and",
+          "s": 757,
+          "e": 763
+        },
+        {
+          "w": "Progress",
+          "s": 763,
+          "e": 772
+        },
+        {
+          "w": "Software,",
+          "s": 772,
+          "e": 784
+        },
+        {
+          "w": "wiring",
+          "s": 792,
+          "e": 808
+        },
+        {
+          "w": "real",
+          "s": 812,
+          "e": 818
+        },
+        {
+          "w": "time",
+          "s": 818,
+          "e": 825
+        },
+        {
+          "w": "maintainability",
+          "s": 825,
+          "e": 841
+        },
+        {
+          "w": "checks",
+          "s": 841,
+          "e": 853
+        },
+        {
+          "w": "into",
+          "s": 853,
+          "e": 862
+        },
+        {
+          "w": "the",
+          "s": 862,
+          "e": 865
+        },
+        {
+          "w": "editor",
+          "s": 865,
+          "e": 871
+        },
+        {
+          "w": "cut",
+          "s": 871,
+          "e": 878
+        },
+        {
+          "w": "average",
+          "s": 878,
+          "e": 886
+        },
+        {
+          "w": "maintainability",
+          "s": 886,
+          "e": 904
+        },
+        {
+          "w": "violations",
+          "s": 904,
+          "e": 917
+        },
+        {
+          "w": "from",
+          "s": 917,
+          "e": 934
+        },
+        {
+          "w": "five",
+          "s": 934,
+          "e": 941
+        },
+        {
+          "w": "down",
+          "s": 941,
+          "e": 947
+        },
+        {
+          "w": "to",
+          "s": 947,
+          "e": 951
+        },
+        {
+          "w": "zero",
+          "s": 951,
+          "e": 956
+        },
+        {
+          "w": "in",
+          "s": 956,
+          "e": 962
+        },
+        {
+          "w": "seconds",
+          "s": 962,
+          "e": 971
+        },
+        {
+          "w": "instead",
+          "s": 971,
+          "e": 982
+        },
+        {
+          "w": "of",
+          "s": 982,
+          "e": 988
+        },
+        {
+          "w": "hours",
+          "s": 988,
+          "e": 994
+        },
+        {
+          "w": "of",
+          "s": 994,
+          "e": 999
+        },
+        {
+          "w": "rework.",
+          "s": 999,
+          "e": 1006
+        }
+      ]
+    },
+    {
+      "paragraph": 12,
+      "chapterId": "05-paying-down-the-tax",
+      "startFrame": 11882,
+      "durationInFrames": 1019,
+      "leadFrames": 15,
+      "voiceFrames": 995,
+      "audioFile": "voiceover/012.countermeasure-three-treats.mp3",
+      "timingSource": "whisper",
+      "text": "Countermeasure three treats debt retirement as an explicit engineering budget rather than leftover sprint time. In a write only codebase, feature tickets always win the priority battle while shared modules quietly rot. High performing teams reserve fixed capacity every cycle to consolidate duplicated helpers, retire dead version one endpoints, and rotate maintenance through legacy modules older than twelve months. Tracking a simple moved versus copied ratio alongside feature throughput keeps structural health visible to leadership, turning invisible decay into a managed metric before it stalls product velocity.",
+      "words": [
+        {
+          "w": "Countermeasure",
+          "s": 15,
+          "e": 32
+        },
+        {
+          "w": "three",
+          "s": 32,
+          "e": 38
+        },
+        {
+          "w": "treats",
+          "s": 38,
+          "e": 50
+        },
+        {
+          "w": "debt",
+          "s": 57,
+          "e": 74
+        },
+        {
+          "w": "retirement",
+          "s": 74,
+          "e": 85
+        },
+        {
+          "w": "as",
+          "s": 85,
+          "e": 93
+        },
+        {
+          "w": "an",
+          "s": 93,
+          "e": 96
+        },
+        {
+          "w": "explicit",
+          "s": 96,
+          "e": 107
+        },
+        {
+          "w": "engineering",
+          "s": 107,
+          "e": 121
+        },
+        {
+          "w": "budget",
+          "s": 121,
+          "e": 133
+        },
+        {
+          "w": "rather",
+          "s": 133,
+          "e": 145
+        },
+        {
+          "w": "than",
+          "s": 145,
+          "e": 152
+        },
+        {
+          "w": "leftover",
+          "s": 152,
+          "e": 161
+        },
+        {
+          "w": "sprint",
+          "s": 161,
+          "e": 173
+        },
+        {
+          "w": "time.",
+          "s": 173,
+          "e": 182
+        },
+        {
+          "w": "In",
+          "s": 192,
+          "e": 211
+        },
+        {
+          "w": "a",
+          "s": 211,
+          "e": 213
+        },
+        {
+          "w": "write",
+          "s": 213,
+          "e": 219
+        },
+        {
+          "w": "only",
+          "s": 219,
+          "e": 224
+        },
+        {
+          "w": "codebase,",
+          "s": 224,
+          "e": 240
+        },
+        {
+          "w": "feature",
+          "s": 248,
+          "e": 261
+        },
+        {
+          "w": "tickets",
+          "s": 261,
+          "e": 268
+        },
+        {
+          "w": "always",
+          "s": 268,
+          "e": 280
+        },
+        {
+          "w": "win",
+          "s": 280,
+          "e": 288
+        },
+        {
+          "w": "the",
+          "s": 288,
+          "e": 292
+        },
+        {
+          "w": "priority",
+          "s": 292,
+          "e": 299
+        },
+        {
+          "w": "battle",
+          "s": 299,
+          "e": 310
+        },
+        {
+          "w": "while",
+          "s": 310,
+          "e": 316
+        },
+        {
+          "w": "shared",
+          "s": 316,
+          "e": 323
+        },
+        {
+          "w": "modules",
+          "s": 323,
+          "e": 334
+        },
+        {
+          "w": "quietly",
+          "s": 334,
+          "e": 350
+        },
+        {
+          "w": "rot.",
+          "s": 350,
+          "e": 360
+        },
+        {
+          "w": "High",
+          "s": 379,
+          "e": 398
+        },
+        {
+          "w": "performing",
+          "s": 398,
+          "e": 410
+        },
+        {
+          "w": "teams",
+          "s": 410,
+          "e": 418
+        },
+        {
+          "w": "reserve",
+          "s": 418,
+          "e": 428
+        },
+        {
+          "w": "fixed",
+          "s": 428,
+          "e": 437
+        },
+        {
+          "w": "capacity",
+          "s": 437,
+          "e": 449
+        },
+        {
+          "w": "every",
+          "s": 449,
+          "e": 464
+        },
+        {
+          "w": "cycle",
+          "s": 464,
+          "e": 475
+        },
+        {
+          "w": "to",
+          "s": 475,
+          "e": 483
+        },
+        {
+          "w": "consolidate",
+          "s": 483,
+          "e": 495
+        },
+        {
+          "w": "duplicated",
+          "s": 495,
+          "e": 512
+        },
+        {
+          "w": "helpers,",
+          "s": 512,
+          "e": 526
+        },
+        {
+          "w": "retire",
+          "s": 532,
+          "e": 546
+        },
+        {
+          "w": "dead",
+          "s": 546,
+          "e": 554
+        },
+        {
+          "w": "version",
+          "s": 554,
+          "e": 563
+        },
+        {
+          "w": "one",
+          "s": 563,
+          "e": 569
+        },
+        {
+          "w": "endpoints,",
+          "s": 569,
+          "e": 583
+        },
+        {
+          "w": "and",
+          "s": 589,
+          "e": 598
+        },
+        {
+          "w": "rotate",
+          "s": 598,
+          "e": 605
+        },
+        {
+          "w": "maintenance",
+          "s": 605,
+          "e": 618
+        },
+        {
+          "w": "through",
+          "s": 618,
+          "e": 626
+        },
+        {
+          "w": "legacy",
+          "s": 626,
+          "e": 634
+        },
+        {
+          "w": "modules",
+          "s": 634,
+          "e": 645
+        },
+        {
+          "w": "older",
+          "s": 645,
+          "e": 658
+        },
+        {
+          "w": "than",
+          "s": 658,
+          "e": 663
+        },
+        {
+          "w": "twelve",
+          "s": 663,
+          "e": 668
+        },
+        {
+          "w": "months.",
+          "s": 668,
+          "e": 678
+        },
+        {
+          "w": "Tracking",
+          "s": 694,
+          "e": 713
+        },
+        {
+          "w": "a",
+          "s": 713,
+          "e": 717
+        },
+        {
+          "w": "simple",
+          "s": 717,
+          "e": 725
+        },
+        {
+          "w": "moved",
+          "s": 725,
+          "e": 737
+        },
+        {
+          "w": "versus",
+          "s": 737,
+          "e": 746
+        },
+        {
+          "w": "copied",
+          "s": 746,
+          "e": 757
+        },
+        {
+          "w": "ratio",
+          "s": 757,
+          "e": 767
+        },
+        {
+          "w": "alongside",
+          "s": 767,
+          "e": 779
+        },
+        {
+          "w": "feature",
+          "s": 779,
+          "e": 793
+        },
+        {
+          "w": "throughput",
+          "s": 793,
+          "e": 803
+        },
+        {
+          "w": "keeps",
+          "s": 803,
+          "e": 821
+        },
+        {
+          "w": "structural",
+          "s": 821,
+          "e": 831
+        },
+        {
+          "w": "health",
+          "s": 831,
+          "e": 840
+        },
+        {
+          "w": "visible",
+          "s": 840,
+          "e": 849
+        },
+        {
+          "w": "to",
+          "s": 849,
+          "e": 857
+        },
+        {
+          "w": "leadership,",
+          "s": 857,
+          "e": 866
+        },
+        {
+          "w": "turning",
+          "s": 874,
+          "e": 884
+        },
+        {
+          "w": "invisible",
+          "s": 884,
+          "e": 893
+        },
+        {
+          "w": "decay",
+          "s": 900,
+          "e": 906
+        },
+        {
+          "w": "into",
+          "s": 906,
+          "e": 919
+        },
+        {
+          "w": "a",
+          "s": 919,
+          "e": 922
+        },
+        {
+          "w": "managed",
+          "s": 922,
+          "e": 931
+        },
+        {
+          "w": "metric",
+          "s": 931,
+          "e": 939
+        },
+        {
+          "w": "before",
+          "s": 939,
+          "e": 952
+        },
+        {
+          "w": "it",
+          "s": 952,
+          "e": 958
+        },
+        {
+          "w": "stalls",
+          "s": 958,
+          "e": 963
+        },
+        {
+          "w": "product",
+          "s": 963,
+          "e": 974
+        },
+        {
+          "w": "velocity.",
+          "s": 974,
+          "e": 984
+        }
+      ]
+    },
+    {
+      "paragraph": 13,
+      "chapterId": "05-paying-down-the-tax",
+      "startFrame": 12901,
+      "durationInFrames": 1071,
+      "leadFrames": 15,
+      "voiceFrames": 1047,
+      "audioFile": "voiceover/013.countermeasure-four-flips.mp3",
+      "timingSource": "whisper",
+      "text": "Countermeasure four flips autonomous coding from a debt generator into a debt killer. ThoughtWorks documented this pattern as generative refactoring paired with test driven development. Unlike greenfield features where architecture is uncertain, refactoring has a clear destination: simplify internals without changing external behavior. Existing behavioral tests lock down what the system must do, letting coding agents trace hidden coupling, remove duplication, and modernize dependencies safely. Using this disciplined human led loop, a ThoughtWorks engineering team wiped out a year and a half of persisting risk in under a month, while keeping full human ownership of architectural decisions.",
+      "words": [
+        {
+          "w": "Countermeasure",
+          "s": 15,
+          "e": 34
+        },
+        {
+          "w": "four",
+          "s": 34,
+          "e": 41
+        },
+        {
+          "w": "flips",
+          "s": 41,
+          "e": 50
+        },
+        {
+          "w": "autonomous",
+          "s": 70,
+          "e": 88
+        },
+        {
+          "w": "coding",
+          "s": 88,
+          "e": 93
+        },
+        {
+          "w": "from",
+          "s": 93,
+          "e": 101
+        },
+        {
+          "w": "a",
+          "s": 101,
+          "e": 106
+        },
+        {
+          "w": "debt",
+          "s": 106,
+          "e": 110
+        },
+        {
+          "w": "generator",
+          "s": 110,
+          "e": 120
+        },
+        {
+          "w": "into",
+          "s": 120,
+          "e": 132
+        },
+        {
+          "w": "a",
+          "s": 132,
+          "e": 137
+        },
+        {
+          "w": "debt",
+          "s": 137,
+          "e": 142
+        },
+        {
+          "w": "killer.",
+          "s": 142,
+          "e": 148
+        },
+        {
+          "w": "ThoughtWorks",
+          "s": 163,
+          "e": 181
+        },
+        {
+          "w": "documented",
+          "s": 181,
+          "e": 187
+        },
+        {
+          "w": "this",
+          "s": 187,
+          "e": 199
+        },
+        {
+          "w": "pattern",
+          "s": 199,
+          "e": 208
+        },
+        {
+          "w": "as",
+          "s": 208,
+          "e": 215
+        },
+        {
+          "w": "generative",
+          "s": 215,
+          "e": 226
+        },
+        {
+          "w": "refactoring",
+          "s": 226,
+          "e": 244
+        },
+        {
+          "w": "paired",
+          "s": 244,
+          "e": 257
+        },
+        {
+          "w": "with",
+          "s": 257,
+          "e": 263
+        },
+        {
+          "w": "test",
+          "s": 263,
+          "e": 272
+        },
+        {
+          "w": "driven",
+          "s": 272,
+          "e": 278
+        },
+        {
+          "w": "development.",
+          "s": 278,
+          "e": 287
+        },
+        {
+          "w": "Unlike",
+          "s": 302,
+          "e": 320
+        },
+        {
+          "w": "greenfield",
+          "s": 320,
+          "e": 335
+        },
+        {
+          "w": "features",
+          "s": 335,
+          "e": 341
+        },
+        {
+          "w": "where",
+          "s": 341,
+          "e": 352
+        },
+        {
+          "w": "architecture",
+          "s": 352,
+          "e": 362
+        },
+        {
+          "w": "is",
+          "s": 362,
+          "e": 371
+        },
+        {
+          "w": "uncertain,",
+          "s": 371,
+          "e": 378
+        },
+        {
+          "w": "refactoring",
+          "s": 389,
+          "e": 409
+        },
+        {
+          "w": "has",
+          "s": 409,
+          "e": 413
+        },
+        {
+          "w": "a",
+          "s": 413,
+          "e": 418
+        },
+        {
+          "w": "clear",
+          "s": 418,
+          "e": 422
+        },
+        {
+          "w": "destination:",
+          "s": 422,
+          "e": 433
+        },
+        {
+          "w": "simplify",
+          "s": 446,
+          "e": 459
+        },
+        {
+          "w": "internals",
+          "s": 459,
+          "e": 478
+        },
+        {
+          "w": "without",
+          "s": 478,
+          "e": 483
+        },
+        {
+          "w": "changing",
+          "s": 483,
+          "e": 494
+        },
+        {
+          "w": "external",
+          "s": 494,
+          "e": 503
+        },
+        {
+          "w": "behavior.",
+          "s": 503,
+          "e": 514
+        },
+        {
+          "w": "Existing",
+          "s": 535,
+          "e": 553
+        },
+        {
+          "w": "behavioral",
+          "s": 553,
+          "e": 559
+        },
+        {
+          "w": "tests",
+          "s": 559,
+          "e": 571
+        },
+        {
+          "w": "lock",
+          "s": 571,
+          "e": 581
+        },
+        {
+          "w": "down",
+          "s": 581,
+          "e": 588
+        },
+        {
+          "w": "what",
+          "s": 588,
+          "e": 595
+        },
+        {
+          "w": "the",
+          "s": 595,
+          "e": 598
+        },
+        {
+          "w": "system",
+          "s": 598,
+          "e": 605
+        },
+        {
+          "w": "must",
+          "s": 605,
+          "e": 611
+        },
+        {
+          "w": "do,",
+          "s": 611,
+          "e": 618
+        },
+        {
+          "w": "letting",
+          "s": 623,
+          "e": 634
+        },
+        {
+          "w": "coding",
+          "s": 634,
+          "e": 641
+        },
+        {
+          "w": "agents",
+          "s": 641,
+          "e": 652
+        },
+        {
+          "w": "trace",
+          "s": 652,
+          "e": 662
+        },
+        {
+          "w": "hidden",
+          "s": 662,
+          "e": 668
+        },
+        {
+          "w": "coupling,",
+          "s": 668,
+          "e": 679
+        },
+        {
+          "w": "remove",
+          "s": 686,
+          "e": 695
+        },
+        {
+          "w": "duplication,",
+          "s": 695,
+          "e": 716
+        },
+        {
+          "w": "and",
+          "s": 719,
+          "e": 728
+        },
+        {
+          "w": "modernize",
+          "s": 728,
+          "e": 741
+        },
+        {
+          "w": "dependencies",
+          "s": 741,
+          "e": 748
+        },
+        {
+          "w": "safely.",
+          "s": 748,
+          "e": 766
+        },
+        {
+          "w": "Using",
+          "s": 780,
+          "e": 798
+        },
+        {
+          "w": "this",
+          "s": 798,
+          "e": 803
+        },
+        {
+          "w": "disciplined",
+          "s": 803,
+          "e": 815
+        },
+        {
+          "w": "human",
+          "s": 815,
+          "e": 825
+        },
+        {
+          "w": "led",
+          "s": 825,
+          "e": 832
+        },
+        {
+          "w": "loop,",
+          "s": 832,
+          "e": 840
+        },
+        {
+          "w": "a",
+          "s": 840,
+          "e": 850
+        },
+        {
+          "w": "ThoughtWorks",
+          "s": 850,
+          "e": 865
+        },
+        {
+          "w": "engineering",
+          "s": 865,
+          "e": 871
+        },
+        {
+          "w": "team",
+          "s": 871,
+          "e": 883
+        },
+        {
+          "w": "wiped",
+          "s": 883,
+          "e": 890
+        },
+        {
+          "w": "out",
+          "s": 890,
+          "e": 895
+        },
+        {
+          "w": "a",
+          "s": 895,
+          "e": 898
+        },
+        {
+          "w": "year",
+          "s": 898,
+          "e": 903
+        },
+        {
+          "w": "and",
+          "s": 903,
+          "e": 906
+        },
+        {
+          "w": "a",
+          "s": 906,
+          "e": 908
+        },
+        {
+          "w": "half",
+          "s": 908,
+          "e": 913
+        },
+        {
+          "w": "of",
+          "s": 913,
+          "e": 918
+        },
+        {
+          "w": "persisting",
+          "s": 918,
+          "e": 932
+        },
+        {
+          "w": "risk",
+          "s": 932,
+          "e": 938
+        },
+        {
+          "w": "in",
+          "s": 938,
+          "e": 944
+        },
+        {
+          "w": "under",
+          "s": 944,
+          "e": 949
+        },
+        {
+          "w": "a",
+          "s": 949,
+          "e": 953
+        },
+        {
+          "w": "month,",
+          "s": 953,
+          "e": 961
+        },
+        {
+          "w": "while",
+          "s": 961,
+          "e": 969
+        },
+        {
+          "w": "keeping",
+          "s": 969,
+          "e": 977
+        },
+        {
+          "w": "full",
+          "s": 977,
+          "e": 985
+        },
+        {
+          "w": "human",
+          "s": 985,
+          "e": 992
+        },
+        {
+          "w": "ownership",
+          "s": 992,
+          "e": 1004
+        },
+        {
+          "w": "of",
+          "s": 1004,
+          "e": 1010
+        },
+        {
+          "w": "architectural",
+          "s": 1010,
+          "e": 1019
+        },
+        {
+          "w": "decisions.",
+          "s": 1019,
+          "e": 1034
+        }
+      ]
+    },
+    {
+      "paragraph": 14,
+      "chapterId": "06-the-economic-reframe",
+      "startFrame": 13990,
+      "durationInFrames": 1082,
+      "leadFrames": 15,
+      "voiceFrames": 1058,
+      "audioFile": "voiceover/014.all-of-this.mp3",
+      "timingSource": "whisper",
+      "text": "All of this reframes how software teams should think about coding speed. Every line an agent writes is not a free asset. It is rent your organization keeps paying, in debugging, security patching, and cognitive load, for years. McKinsey reported in twenty twenty six that most technology budgets already go toward keeping existing systems running rather than building fresh capabilities. Meanwhile, Software Improvement Group's benchmark shows maintainability pays real dividends. Systems with strong architecture cut issue resolution time by thirty percent, and codebases with lower technical debt achieve up to seventy two percent stronger security compliance.",
+      "words": [
+        {
+          "w": "All",
+          "s": 15,
+          "e": 24
+        },
+        {
+          "w": "of",
+          "s": 24,
+          "e": 28
+        },
+        {
+          "w": "this",
+          "s": 28,
+          "e": 32
+        },
+        {
+          "w": "reframes",
+          "s": 32,
+          "e": 50
+        },
+        {
+          "w": "how",
+          "s": 50,
+          "e": 55
+        },
+        {
+          "w": "software",
+          "s": 55,
+          "e": 67
+        },
+        {
+          "w": "teams",
+          "s": 67,
+          "e": 76
+        },
+        {
+          "w": "should",
+          "s": 76,
+          "e": 90
+        },
+        {
+          "w": "think",
+          "s": 90,
+          "e": 97
+        },
+        {
+          "w": "about",
+          "s": 97,
+          "e": 104
+        },
+        {
+          "w": "coding",
+          "s": 104,
+          "e": 113
+        },
+        {
+          "w": "speed.",
+          "s": 113,
+          "e": 119
+        },
+        {
+          "w": "Every",
+          "s": 130,
+          "e": 143
+        },
+        {
+          "w": "line",
+          "s": 143,
+          "e": 151
+        },
+        {
+          "w": "an",
+          "s": 151,
+          "e": 157
+        },
+        {
+          "w": "agent",
+          "s": 157,
+          "e": 164
+        },
+        {
+          "w": "writes",
+          "s": 164,
+          "e": 170
+        },
+        {
+          "w": "is",
+          "s": 170,
+          "e": 179
+        },
+        {
+          "w": "not",
+          "s": 179,
+          "e": 185
+        },
+        {
+          "w": "a",
+          "s": 185,
           "e": 189
         },
         {
-          "w": "you",
+          "w": "free",
           "s": 189,
           "e": 193
         },
         {
+          "w": "asset.",
+          "s": 193,
+          "e": 203
+        },
+        {
+          "w": "It",
+          "s": 208,
+          "e": 221
+        },
+        {
+          "w": "is",
+          "s": 221,
+          "e": 226
+        },
+        {
+          "w": "rent",
+          "s": 226,
+          "e": 232
+        },
+        {
+          "w": "your",
+          "s": 232,
+          "e": 236
+        },
+        {
+          "w": "organization",
+          "s": 236,
+          "e": 250
+        },
+        {
+          "w": "keeps",
+          "s": 250,
+          "e": 262
+        },
+        {
+          "w": "paying,",
+          "s": 262,
+          "e": 271
+        },
+        {
           "w": "in",
+          "s": 271,
+          "e": 283
+        },
+        {
+          "w": "debugging,",
+          "s": 283,
+          "e": 293
+        },
+        {
+          "w": "security",
+          "s": 299,
+          "e": 307
+        },
+        {
+          "w": "patching,",
+          "s": 307,
+          "e": 326
+        },
+        {
+          "w": "and",
+          "s": 326,
+          "e": 331
+        },
+        {
+          "w": "cognitive",
+          "s": 331,
+          "e": 341
+        },
+        {
+          "w": "load,",
+          "s": 341,
+          "e": 351
+        },
+        {
+          "w": "for",
+          "s": 351,
+          "e": 359
+        },
+        {
+          "w": "years.",
+          "s": 359,
+          "e": 368
+        },
+        {
+          "w": "McKinsey",
+          "s": 393,
+          "e": 412
+        },
+        {
+          "w": "reported",
+          "s": 412,
+          "e": 421
+        },
+        {
+          "w": "in",
+          "s": 421,
+          "e": 431
+        },
+        {
+          "w": "twenty",
+          "s": 431,
+          "e": 437
+        },
+        {
+          "w": "twenty",
+          "s": 437,
+          "e": 444
+        },
+        {
+          "w": "six",
+          "s": 444,
+          "e": 447
+        },
+        {
+          "w": "that",
+          "s": 447,
+          "e": 459
+        },
+        {
+          "w": "most",
+          "s": 459,
+          "e": 465
+        },
+        {
+          "w": "technology",
+          "s": 465,
+          "e": 473
+        },
+        {
+          "w": "budgets",
+          "s": 473,
+          "e": 487
+        },
+        {
+          "w": "already",
+          "s": 487,
+          "e": 499
+        },
+        {
+          "w": "go",
+          "s": 499,
+          "e": 508
+        },
+        {
+          "w": "toward",
+          "s": 508,
+          "e": 516
+        },
+        {
+          "w": "keeping",
+          "s": 516,
+          "e": 524
+        },
+        {
+          "w": "existing",
+          "s": 524,
+          "e": 535
+        },
+        {
+          "w": "systems",
+          "s": 535,
+          "e": 547
+        },
+        {
+          "w": "running",
+          "s": 547,
+          "e": 559
+        },
+        {
+          "w": "rather",
+          "s": 559,
+          "e": 574
+        },
+        {
+          "w": "than",
+          "s": 574,
+          "e": 583
+        },
+        {
+          "w": "building",
+          "s": 583,
+          "e": 589
+        },
+        {
+          "w": "fresh",
+          "s": 589,
+          "e": 597
+        },
+        {
+          "w": "capabilities.",
+          "s": 597,
+          "e": 610
+        },
+        {
+          "w": "Meanwhile,",
+          "s": 628,
+          "e": 643
+        },
+        {
+          "w": "Software",
+          "s": 651,
+          "e": 665
+        },
+        {
+          "w": "Improvement",
+          "s": 665,
+          "e": 674
+        },
+        {
+          "w": "Group's",
+          "s": 674,
+          "e": 685
+        },
+        {
+          "w": "benchmark",
+          "s": 685,
+          "e": 695
+        },
+        {
+          "w": "shows",
+          "s": 695,
+          "e": 708
+        },
+        {
+          "w": "maintainability",
+          "s": 708,
+          "e": 738
+        },
+        {
+          "w": "pays",
+          "s": 738,
+          "e": 751
+        },
+        {
+          "w": "real",
+          "s": 751,
+          "e": 760
+        },
+        {
+          "w": "dividends.",
+          "s": 760,
+          "e": 771
+        },
+        {
+          "w": "Systems",
+          "s": 771,
+          "e": 788
+        },
+        {
+          "w": "with",
+          "s": 788,
+          "e": 808
+        },
+        {
+          "w": "strong",
+          "s": 808,
+          "e": 816
+        },
+        {
+          "w": "architecture",
+          "s": 816,
+          "e": 827
+        },
+        {
+          "w": "cut",
+          "s": 827,
+          "e": 840
+        },
+        {
+          "w": "issue",
+          "s": 840,
+          "e": 849
+        },
+        {
+          "w": "resolution",
+          "s": 849,
+          "e": 867
+        },
+        {
+          "w": "time",
+          "s": 867,
+          "e": 880
+        },
+        {
+          "w": "by",
+          "s": 880,
+          "e": 886
+        },
+        {
+          "w": "thirty",
+          "s": 886,
+          "e": 894
+        },
+        {
+          "w": "percent,",
+          "s": 894,
+          "e": 901
+        },
+        {
+          "w": "and",
+          "s": 901,
+          "e": 919
+        },
+        {
+          "w": "codebases",
+          "s": 919,
+          "e": 934
+        },
+        {
+          "w": "with",
+          "s": 934,
+          "e": 944
+        },
+        {
+          "w": "lower",
+          "s": 944,
+          "e": 951
+        },
+        {
+          "w": "technical",
+          "s": 951,
+          "e": 961
+        },
+        {
+          "w": "debt",
+          "s": 961,
+          "e": 970
+        },
+        {
+          "w": "achieve",
+          "s": 970,
+          "e": 979
+        },
+        {
+          "w": "up",
+          "s": 979,
+          "e": 986
+        },
+        {
+          "w": "to",
+          "s": 986,
+          "e": 991
+        },
+        {
+          "w": "seventy",
+          "s": 991,
+          "e": 997
+        },
+        {
+          "w": "two",
+          "s": 997,
+          "e": 1001
+        },
+        {
+          "w": "percent",
+          "s": 1001,
+          "e": 1010
+        },
+        {
+          "w": "stronger",
+          "s": 1010,
+          "e": 1023
+        },
+        {
+          "w": "security",
+          "s": 1023,
+          "e": 1033
+        },
+        {
+          "w": "compliance.",
+          "s": 1033,
+          "e": 1045
+        }
+      ]
+    },
+    {
+      "paragraph": 15,
+      "chapterId": "06-the-economic-reframe",
+      "startFrame": 15072,
+      "durationInFrames": 897,
+      "leadFrames": 15,
+      "voiceFrames": 873,
+      "audioFile": "voiceover/015.that-is-the.mp3",
+      "timingSource": "whisper",
+      "text": "That is the core truth behind autonomous coding at scale. AI does not invent engineering discipline, and it does not destroy it on its own. It acts as a relentless amplifier of the habits already inside your repository. In a messy codebase with weak boundaries, autonomous agents compound technical debt, security exposure, and context rot faster than any human team ever could. Whereas a well structured codebase backed by automated contracts, structural tripwires, and test guarded refactoring, those same agents compound real delivery leverage month after month.",
+      "words": [
+        {
+          "w": "That",
+          "s": 15,
+          "e": 24
+        },
+        {
+          "w": "is",
+          "s": 24,
+          "e": 29
+        },
+        {
+          "w": "the",
+          "s": 29,
+          "e": 32
+        },
+        {
+          "w": "core",
+          "s": 32,
+          "e": 38
+        },
+        {
+          "w": "truth",
+          "s": 38,
+          "e": 47
+        },
+        {
+          "w": "behind",
+          "s": 47,
+          "e": 55
+        },
+        {
+          "w": "autonomous",
+          "s": 55,
+          "e": 67
+        },
+        {
+          "w": "coding",
+          "s": 67,
+          "e": 77
+        },
+        {
+          "w": "at",
+          "s": 77,
+          "e": 87
+        },
+        {
+          "w": "scale.",
+          "s": 87,
+          "e": 96
+        },
+        {
+          "w": "AI",
+          "s": 109,
+          "e": 125
+        },
+        {
+          "w": "does",
+          "s": 125,
+          "e": 131
+        },
+        {
+          "w": "not",
+          "s": 131,
+          "e": 136
+        },
+        {
+          "w": "invent",
+          "s": 136,
+          "e": 144
+        },
+        {
+          "w": "engineering",
+          "s": 144,
+          "e": 155
+        },
+        {
+          "w": "discipline,",
+          "s": 155,
+          "e": 168
+        },
+        {
+          "w": "and",
+          "s": 175,
+          "e": 181
+        },
+        {
+          "w": "it",
+          "s": 181,
+          "e": 184
+        },
+        {
+          "w": "does",
+          "s": 184,
+          "e": 186
+        },
+        {
+          "w": "not",
+          "s": 186,
+          "e": 192
+        },
+        {
+          "w": "destroy",
+          "s": 192,
+          "e": 201
+        },
+        {
+          "w": "it",
+          "s": 201,
+          "e": 206
+        },
+        {
+          "w": "on",
+          "s": 206,
+          "e": 210
+        },
+        {
+          "w": "its",
+          "s": 210,
+          "e": 213
+        },
+        {
+          "w": "own.",
+          "s": 213,
+          "e": 220
+        },
+        {
+          "w": "It",
+          "s": 224,
+          "e": 241
+        },
+        {
+          "w": "acts",
+          "s": 241,
+          "e": 246
+        },
+        {
+          "w": "as",
+          "s": 246,
+          "e": 250
+        },
+        {
+          "w": "a",
+          "s": 250,
+          "e": 253
+        },
+        {
+          "w": "relentless",
+          "s": 253,
+          "e": 260
+        },
+        {
+          "w": "amplifier",
+          "s": 260,
+          "e": 274
+        },
+        {
+          "w": "of",
+          "s": 274,
+          "e": 285
+        },
+        {
+          "w": "the",
+          "s": 285,
+          "e": 287
+        },
+        {
+          "w": "habits",
+          "s": 287,
+          "e": 296
+        },
+        {
+          "w": "already",
+          "s": 296,
+          "e": 304
+        },
+        {
+          "w": "inside",
+          "s": 304,
+          "e": 314
+        },
+        {
+          "w": "your",
+          "s": 314,
+          "e": 322
+        },
+        {
+          "w": "repository.",
+          "s": 322,
+          "e": 333
+        },
+        {
+          "w": "In",
+          "s": 346,
+          "e": 362
+        },
+        {
+          "w": "a",
+          "s": 362,
+          "e": 365
+        },
+        {
+          "w": "messy",
+          "s": 365,
+          "e": 371
+        },
+        {
+          "w": "codebase",
+          "s": 371,
+          "e": 385
+        },
+        {
+          "w": "with",
+          "s": 385,
+          "e": 392
+        },
+        {
+          "w": "weak",
+          "s": 392,
+          "e": 397
+        },
+        {
+          "w": "boundaries,",
+          "s": 397,
+          "e": 407
+        },
+        {
+          "w": "autonomous",
+          "s": 415,
+          "e": 428
+        },
+        {
+          "w": "agents",
+          "s": 428,
+          "e": 442
+        },
+        {
+          "w": "compound",
+          "s": 442,
+          "e": 452
+        },
+        {
+          "w": "technical",
+          "s": 452,
+          "e": 464
+        },
+        {
+          "w": "debt,",
+          "s": 464,
+          "e": 476
+        },
+        {
+          "w": "security",
+          "s": 481,
+          "e": 493
+        },
+        {
+          "w": "exposure,",
+          "s": 493,
+          "e": 506
+        },
+        {
+          "w": "and",
+          "s": 515,
+          "e": 521
+        },
+        {
+          "w": "context",
+          "s": 521,
+          "e": 532
+        },
+        {
+          "w": "rot",
+          "s": 532,
+          "e": 542
+        },
+        {
+          "w": "faster",
+          "s": 542,
+          "e": 553
+        },
+        {
+          "w": "than",
+          "s": 553,
+          "e": 560
+        },
+        {
+          "w": "any",
+          "s": 560,
+          "e": 566
+        },
+        {
+          "w": "human",
+          "s": 566,
+          "e": 574
+        },
+        {
+          "w": "team",
+          "s": 574,
+          "e": 582
+        },
+        {
+          "w": "ever",
+          "s": 582,
+          "e": 589
+        },
+        {
+          "w": "could.",
+          "s": 589,
+          "e": 598
+        },
+        {
+          "w": "Whereas",
+          "s": 607,
+          "e": 623
+        },
+        {
+          "w": "a",
+          "s": 623,
+          "e": 628
+        },
+        {
+          "w": "well",
+          "s": 628,
+          "e": 634
+        },
+        {
+          "w": "structured",
+          "s": 634,
+          "e": 644
+        },
+        {
+          "w": "codebase",
+          "s": 644,
+          "e": 659
+        },
+        {
+          "w": "backed",
+          "s": 659,
+          "e": 667
+        },
+        {
+          "w": "by",
+          "s": 667,
+          "e": 673
+        },
+        {
+          "w": "automated",
+          "s": 673,
+          "e": 683
+        },
+        {
+          "w": "contracts,",
+          "s": 683,
+          "e": 698
+        },
+        {
+          "w": "structural",
+          "s": 708,
+          "e": 717
+        },
+        {
+          "w": "tripwires,",
+          "s": 717,
+          "e": 737
+        },
+        {
+          "w": "and",
+          "s": 739,
+          "e": 746
+        },
+        {
+          "w": "test",
+          "s": 746,
+          "e": 753
+        },
+        {
+          "w": "guarded",
+          "s": 753,
+          "e": 760
+        },
+        {
+          "w": "refactoring,",
+          "s": 760,
+          "e": 778
+        },
+        {
+          "w": "those",
+          "s": 782,
+          "e": 791
+        },
+        {
+          "w": "same",
+          "s": 791,
+          "e": 797
+        },
+        {
+          "w": "agents",
+          "s": 797,
+          "e": 809
+        },
+        {
+          "w": "compound",
+          "s": 809,
+          "e": 817
+        },
+        {
+          "w": "real",
+          "s": 817,
+          "e": 826
+        },
+        {
+          "w": "delivery",
+          "s": 826,
+          "e": 834
+        },
+        {
+          "w": "leverage",
+          "s": 834,
+          "e": 845
+        },
+        {
+          "w": "month",
+          "s": 845,
+          "e": 859
+        },
+        {
+          "w": "after",
+          "s": 859,
+          "e": 867
+        },
+        {
+          "w": "month.",
+          "s": 867,
+          "e": 877
+        }
+      ]
+    },
+    {
+      "paragraph": 16,
+      "chapterId": "07-recap-and-outro",
+      "startFrame": 15987,
+      "durationInFrames": 1224,
+      "leadFrames": 15,
+      "voiceFrames": 1200,
+      "audioFile": "voiceover/016.so-if-you.mp3",
+      "timingSource": "whisper",
+      "text": "So if you want the speed of autonomous coding without drowning in its hidden tax, put four guardrails in place now. First, enforce architectural boundaries up front with automated import contracts so agents copy clean patterns from day one. Second, wire structural tripwires for duplication, reuse, and error masking directly into continuous integration and your editor. Third, protect a dedicated refactoring budget so legacy modules stop calcifying untouched. Fourth, pair agents with test driven development to continuously pay down existing debt instead of only shipping new layers. True engineering speed is not how fast you generate code today. It is how fast your team and your agents can still change that code a year from now.",
+      "words": [
+        {
+          "w": "So",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "if",
+          "s": 25,
+          "e": 27
+        },
+        {
+          "w": "you",
+          "s": 27,
+          "e": 30
+        },
+        {
+          "w": "want",
+          "s": 30,
+          "e": 34
+        },
+        {
+          "w": "the",
+          "s": 34,
+          "e": 37
+        },
+        {
+          "w": "speed",
+          "s": 37,
+          "e": 46
+        },
+        {
+          "w": "of",
+          "s": 46,
+          "e": 50
+        },
+        {
+          "w": "autonomous",
+          "s": 50,
+          "e": 59
+        },
+        {
+          "w": "coding",
+          "s": 59,
+          "e": 70
+        },
+        {
+          "w": "without",
+          "s": 70,
+          "e": 83
+        },
+        {
+          "w": "drowning",
+          "s": 83,
+          "e": 95
+        },
+        {
+          "w": "in",
+          "s": 95,
+          "e": 101
+        },
+        {
+          "w": "its",
+          "s": 101,
+          "e": 104
+        },
+        {
+          "w": "hidden",
+          "s": 104,
+          "e": 109
+        },
+        {
+          "w": "tax,",
+          "s": 109,
+          "e": 117
+        },
+        {
+          "w": "put",
+          "s": 125,
+          "e": 134
+        },
+        {
+          "w": "four",
+          "s": 134,
+          "e": 143
+        },
+        {
+          "w": "guardrails",
+          "s": 143,
+          "e": 160
+        },
+        {
+          "w": "in",
+          "s": 160,
+          "e": 165
+        },
+        {
+          "w": "place",
+          "s": 165,
+          "e": 170
+        },
+        {
+          "w": "now.",
+          "s": 170,
+          "e": 177
+        },
+        {
+          "w": "First,",
+          "s": 187,
+          "e": 205
+        },
+        {
+          "w": "enforce",
+          "s": 213,
+          "e": 225
+        },
+        {
+          "w": "architectural",
+          "s": 225,
+          "e": 241
+        },
+        {
+          "w": "boundaries",
+          "s": 241,
+          "e": 260
+        },
+        {
+          "w": "up",
+          "s": 260,
+          "e": 268
+        },
+        {
+          "w": "front",
+          "s": 268,
+          "e": 274
+        },
+        {
+          "w": "with",
+          "s": 274,
+          "e": 283
+        },
+        {
+          "w": "automated",
+          "s": 283,
+          "e": 293
+        },
+        {
+          "w": "import",
+          "s": 293,
+          "e": 303
+        },
+        {
+          "w": "contracts",
+          "s": 303,
+          "e": 319
+        },
+        {
+          "w": "so",
+          "s": 319,
+          "e": 329
+        },
+        {
+          "w": "agents",
+          "s": 329,
+          "e": 338
+        },
+        {
+          "w": "copy",
+          "s": 338,
+          "e": 345
+        },
+        {
+          "w": "clean",
+          "s": 345,
+          "e": 353
+        },
+        {
+          "w": "patterns",
+          "s": 353,
+          "e": 364
+        },
+        {
+          "w": "from",
+          "s": 364,
+          "e": 371
+        },
+        {
+          "w": "day",
+          "s": 371,
+          "e": 374
+        },
+        {
+          "w": "one.",
+          "s": 374,
+          "e": 381
+        },
+        {
+          "w": "Second,",
+          "s": 389,
+          "e": 404
+        },
+        {
+          "w": "wire",
+          "s": 412,
+          "e": 426
+        },
+        {
+          "w": "structural",
+          "s": 426,
+          "e": 437
+        },
+        {
+          "w": "tripwires",
+          "s": 437,
+          "e": 459
+        },
+        {
+          "w": "for",
+          "s": 459,
+          "e": 465
+        },
+        {
+          "w": "duplication,",
+          "s": 465,
+          "e": 486
+        },
+        {
+          "w": "reuse,",
+          "s": 488,
+          "e": 499
+        },
+        {
+          "w": "and",
+          "s": 509,
+          "e": 514
+        },
+        {
+          "w": "error",
+          "s": 514,
+          "e": 520
+        },
+        {
+          "w": "masking",
+          "s": 520,
+          "e": 530
+        },
+        {
+          "w": "directly",
+          "s": 530,
+          "e": 548
+        },
+        {
+          "w": "into",
+          "s": 548,
+          "e": 559
+        },
+        {
+          "w": "continuous",
+          "s": 559,
+          "e": 571
+        },
+        {
+          "w": "integration",
+          "s": 571,
+          "e": 584
+        },
+        {
+          "w": "and",
+          "s": 584,
+          "e": 602
+        },
+        {
+          "w": "your",
+          "s": 602,
+          "e": 607
+        },
+        {
+          "w": "editor.",
+          "s": 607,
+          "e": 615
+        },
+        {
+          "w": "Third,",
+          "s": 622,
+          "e": 640
+        },
+        {
+          "w": "protect",
+          "s": 648,
+          "e": 662
+        },
+        {
+          "w": "a",
+          "s": 662,
+          "e": 667
+        },
+        {
+          "w": "dedicated",
+          "s": 667,
+          "e": 678
+        },
+        {
+          "w": "refactoring",
+          "s": 678,
+          "e": 696
+        },
+        {
+          "w": "budget",
+          "s": 696,
+          "e": 702
+        },
+        {
+          "w": "so",
+          "s": 702,
+          "e": 712
+        },
+        {
+          "w": "legacy",
+          "s": 712,
+          "e": 721
+        },
+        {
+          "w": "modules",
+          "s": 721,
+          "e": 734
+        },
+        {
+          "w": "stop",
+          "s": 734,
+          "e": 745
+        },
+        {
+          "w": "calcifying",
+          "s": 745,
+          "e": 760
+        },
+        {
+          "w": "untouched.",
+          "s": 760,
+          "e": 779
+        },
+        {
+          "w": "Fourth,",
+          "s": 796,
+          "e": 803
+        },
+        {
+          "w": "pair",
+          "s": 810,
+          "e": 820
+        },
+        {
+          "w": "agents",
+          "s": 820,
+          "e": 831
+        },
+        {
+          "w": "with",
+          "s": 831,
+          "e": 836
+        },
+        {
+          "w": "test",
+          "s": 836,
+          "e": 845
+        },
+        {
+          "w": "driven",
+          "s": 845,
+          "e": 850
+        },
+        {
+          "w": "development",
+          "s": 850,
+          "e": 862
+        },
+        {
+          "w": "to",
+          "s": 862,
+          "e": 871
+        },
+        {
+          "w": "continuously",
+          "s": 871,
+          "e": 882
+        },
+        {
+          "w": "pay",
+          "s": 882,
+          "e": 893
+        },
+        {
+          "w": "down",
+          "s": 893,
+          "e": 899
+        },
+        {
+          "w": "existing",
+          "s": 899,
+          "e": 908
+        },
+        {
+          "w": "debt",
+          "s": 908,
+          "e": 919
+        },
+        {
+          "w": "instead",
+          "s": 919,
+          "e": 927
+        },
+        {
+          "w": "of",
+          "s": 927,
+          "e": 934
+        },
+        {
+          "w": "only",
+          "s": 934,
+          "e": 940
+        },
+        {
+          "w": "shipping",
+          "s": 940,
+          "e": 949
+        },
+        {
+          "w": "new",
+          "s": 949,
+          "e": 955
+        },
+        {
+          "w": "layers.",
+          "s": 955,
+          "e": 963
+        },
+        {
+          "w": "True",
+          "s": 977,
+          "e": 993
+        },
+        {
+          "w": "engineering",
+          "s": 993,
+          "e": 1003
+        },
+        {
+          "w": "speed",
+          "s": 1003,
+          "e": 1012
+        },
+        {
+          "w": "is",
+          "s": 1012,
+          "e": 1021
+        },
+        {
+          "w": "not",
+          "s": 1021,
+          "e": 1027
+        },
+        {
+          "w": "how",
+          "s": 1027,
+          "e": 1032
+        },
+        {
+          "w": "fast",
+          "s": 1032,
+          "e": 1042
+        },
+        {
+          "w": "you",
+          "s": 1042,
+          "e": 1046
+        },
+        {
+          "w": "generate",
+          "s": 1046,
+          "e": 1053
+        },
+        {
+          "w": "code",
+          "s": 1053,
+          "e": 1061
+        },
+        {
+          "w": "today.",
+          "s": 1061,
+          "e": 1070
+        },
+        {
+          "w": "It",
+          "s": 1074,
+          "e": 1090
+        },
+        {
+          "w": "is",
+          "s": 1090,
+          "e": 1093
+        },
+        {
+          "w": "how",
+          "s": 1093,
+          "e": 1096
+        },
+        {
+          "w": "fast",
+          "s": 1096,
+          "e": 1103
+        },
+        {
+          "w": "your",
+          "s": 1103,
+          "e": 1109
+        },
+        {
+          "w": "team",
+          "s": 1109,
+          "e": 1118
+        },
+        {
+          "w": "and",
+          "s": 1118,
+          "e": 1124
+        },
+        {
+          "w": "your",
+          "s": 1124,
+          "e": 1128
+        },
+        {
+          "w": "agents",
+          "s": 1128,
+          "e": 1138
+        },
+        {
+          "w": "can",
+          "s": 1138,
+          "e": 1144
+        },
+        {
+          "w": "still",
+          "s": 1144,
+          "e": 1150
+        },
+        {
+          "w": "change",
+          "s": 1150,
+          "e": 1160
+        },
+        {
+          "w": "that",
+          "s": 1160,
+          "e": 1166
+        },
+        {
+          "w": "code",
+          "s": 1166,
+          "e": 1174
+        },
+        {
+          "w": "a",
+          "s": 1174,
+          "e": 1180
+        },
+        {
+          "w": "year",
+          "s": 1180,
+          "e": 1184
+        },
+        {
+          "w": "from",
+          "s": 1184,
+          "e": 1189
+        },
+        {
+          "w": "now.",
+          "s": 1189,
+          "e": 1194
+        }
+      ]
+    },
+    {
+      "paragraph": 17,
+      "chapterId": "07-recap-and-outro",
+      "startFrame": 17211,
+      "durationInFrames": 394,
+      "leadFrames": 15,
+      "voiceFrames": 370,
+      "audioFile": "voiceover/017.if-this-breakdown.mp3",
+      "timingSource": "whisper",
+      "text": "If this breakdown helped you spot the hidden debt creeping into your own repositories, hit like, subscribe to the channel, and drop a comment sharing how your team keeps AI generated code clean over time. Thanks so much for watching, and I will see you in the next one.",
+      "words": [
+        {
+          "w": "If",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "this",
+          "s": 23,
+          "e": 27
+        },
+        {
+          "w": "breakdown",
+          "s": 27,
+          "e": 36
+        },
+        {
+          "w": "helped",
+          "s": 36,
+          "e": 46
+        },
+        {
+          "w": "you",
+          "s": 46,
+          "e": 50
+        },
+        {
+          "w": "spot",
+          "s": 50,
+          "e": 55
+        },
+        {
+          "w": "the",
+          "s": 55,
+          "e": 61
+        },
+        {
+          "w": "hidden",
+          "s": 61,
+          "e": 65
+        },
+        {
+          "w": "debt",
+          "s": 65,
+          "e": 72
+        },
+        {
+          "w": "creeping",
+          "s": 72,
+          "e": 78
+        },
+        {
+          "w": "into",
+          "s": 78,
+          "e": 86
+        },
+        {
+          "w": "your",
+          "s": 86,
+          "e": 91
+        },
+        {
+          "w": "own",
+          "s": 91,
+          "e": 96
+        },
+        {
+          "w": "repositories,",
+          "s": 96,
+          "e": 116
+        },
+        {
+          "w": "hit",
+          "s": 120,
+          "e": 130
+        },
+        {
+          "w": "like,",
+          "s": 130,
+          "e": 139
+        },
+        {
+          "w": "subscribe",
+          "s": 143,
+          "e": 157
+        },
+        {
+          "w": "to",
+          "s": 157,
+          "e": 165
+        },
+        {
+          "w": "the",
+          "s": 165,
+          "e": 167
+        },
+        {
+          "w": "channel,",
+          "s": 166,
+          "e": 175
+        },
+        {
+          "w": "and",
+          "s": 179,
+          "e": 188
+        },
+        {
+          "w": "drop",
+          "s": 188,
+          "e": 193
+        },
+        {
+          "w": "a",
           "s": 193,
           "e": 196
         },
         {
-          "w": "the",
+          "w": "comment",
           "s": 196,
-          "e": 198
+          "e": 204
+        },
+        {
+          "w": "sharing",
+          "s": 204,
+          "e": 211
+        },
+        {
+          "w": "how",
+          "s": 211,
+          "e": 217
+        },
+        {
+          "w": "your",
+          "s": 217,
+          "e": 221
+        },
+        {
+          "w": "team",
+          "s": 221,
+          "e": 227
+        },
+        {
+          "w": "keeps",
+          "s": 227,
+          "e": 236
+        },
+        {
+          "w": "AI",
+          "s": 236,
+          "e": 242
+        },
+        {
+          "w": "generated",
+          "s": 242,
+          "e": 256
+        },
+        {
+          "w": "code",
+          "s": 256,
+          "e": 263
+        },
+        {
+          "w": "clean",
+          "s": 263,
+          "e": 273
+        },
+        {
+          "w": "over",
+          "s": 273,
+          "e": 278
+        },
+        {
+          "w": "time.",
+          "s": 278,
+          "e": 287
+        },
+        {
+          "w": "Thanks",
+          "s": 310,
+          "e": 320
+        },
+        {
+          "w": "so",
+          "s": 320,
+          "e": 323
+        },
+        {
+          "w": "much",
+          "s": 323,
+          "e": 328
+        },
+        {
+          "w": "for",
+          "s": 328,
+          "e": 331
+        },
+        {
+          "w": "watching,",
+          "s": 331,
+          "e": 340
+        },
+        {
+          "w": "and",
+          "s": 343,
+          "e": 350
+        },
+        {
+          "w": "I",
+          "s": 350,
+          "e": 352
+        },
+        {
+          "w": "will",
+          "s": 352,
+          "e": 355
+        },
+        {
+          "w": "see",
+          "s": 355,
+          "e": 359
+        },
+        {
+          "w": "you",
+          "s": 359,
+          "e": 362
+        },
+        {
+          "w": "in",
+          "s": 362,
+          "e": 365
+        },
+        {
+          "w": "the",
+          "s": 365,
+          "e": 367
         },
         {
           "w": "next",
-          "s": 197,
-          "e": 201
+          "s": 366,
+          "e": 371
         },
         {
           "w": "one.",
-          "s": 201,
-          "e": 206
+          "s": 371,
+          "e": 377
         }
       ]
     }
   ],
   "brandSting": {
     "afterChapterId": "01-hook",
-    "beforeChapterId": "02-main-point",
-    "startFrame": 162,
+    "beforeChapterId": "02-write-only-mode",
+    "startFrame": 1127,
     "durationInFrames": 60,
     "exitOverlapFrames": 12,
-    "startSeconds": 5.4,
+    "startSeconds": 37.567,
     "durationSeconds": 2.0,
     "sound": "bass",
     "volume": 0.32

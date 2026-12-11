@@ -1,0 +1,1090 @@
+{
+  "audio": "001.autonomous-coding-agents.mp3",
+  "paragraph": 1,
+  "text": "Autonomous coding agents sell a dazzling promise: spin up fleets of tireless builders and ship software at fifty times human speed. Yet an audit of over six hundred million real world code changes just revealed the hidden tax hiding behind that velocity. Across the industry, code duplication jumped eighty one percent while deliberate refactoring collapsed by seventy percent. Agents make adding fresh lines practically effortless, while quietly turning healthy repositories into write only codebases. When you generate technical debt at machine pace, every future feature gets slower, costlier, and harder to ship, compounding into a bill nobody budgeted for.",
+  "transcript": "Autonomous coding agents sell a dazzling promise, spin up fleets of tireless builders, and ship software at 50 times human speed. Yet an audit of over 600 million real-world code changes just revealed the hidden tax hiding behind that velocity. Across the industry, code duplication jumped 81%, while deliberate refactoring collapsed by 70%. Agents make adding fresh lines practically effortless, while quietly turning healthy repositories into write-only codebases. When you generate technical debt at machine pace, every future feature gets slower, costlier, and harder to ship, compounding into a bill nobody budgeted for.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 36.76,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Autonomous",
+      "start": 0.0,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 0.68,
+      "end": 0.82,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 0.82,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "sell",
+      "start": 1.24,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.56,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "dazzling",
+      "start": 1.72,
+      "end": 2.2,
+      "match": "exact"
+    },
+    {
+      "word": "promise:",
+      "start": 2.2,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "spin",
+      "start": 2.82,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 3.28,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "fleets",
+      "start": 3.5,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 3.96,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "tireless",
+      "start": 4.06,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "builders",
+      "start": 4.48,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.0,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "ship",
+      "start": 5.2,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 5.4,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 5.82,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "fifty",
+      "start": 6.1,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "times",
+      "start": 6.36,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 6.64,
+      "end": 6.92,
+      "match": "exact"
+    },
+    {
+      "word": "speed.",
+      "start": 6.92,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 8.1,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 8.42,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "audit",
+      "start": 8.52,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.82,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 8.96,
+      "end": 9.14,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 9.14,
+      "end": 9.19,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 9.19,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "million",
+      "start": 9.54,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 10.02,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "world",
+      "start": 10.42,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 10.7,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 10.92,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 11.24,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "revealed",
+      "start": 11.86,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.22,
+      "end": 12.46,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 12.46,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "tax",
+      "start": 12.66,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "hiding",
+      "start": 12.92,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "behind",
+      "start": 13.22,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 13.52,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "velocity.",
+      "start": 13.78,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "Across",
+      "start": 14.96,
+      "end": 15.28,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.28,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "industry,",
+      "start": 15.54,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 16.08,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "duplication",
+      "start": 16.46,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "jumped",
+      "start": 17.0,
+      "end": 17.32,
+      "match": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 17.32,
+      "end": 17.567,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 17.567,
+      "end": 17.69,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 17.69,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 18.06,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "deliberate",
+      "start": 18.6,
+      "end": 18.94,
+      "match": "exact"
+    },
+    {
+      "word": "refactoring",
+      "start": 18.94,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "collapsed",
+      "start": 19.54,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 19.88,
+      "end": 20.2,
+      "match": "exact"
+    },
+    {
+      "word": "seventy",
+      "start": 20.2,
+      "end": 20.496,
+      "match": "exact"
+    },
+    {
+      "word": "percent.",
+      "start": 20.496,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "Agents",
+      "start": 20.94,
+      "end": 22.1,
+      "match": "exact"
+    },
+    {
+      "word": "make",
+      "start": 22.1,
+      "end": 22.26,
+      "match": "exact"
+    },
+    {
+      "word": "adding",
+      "start": 22.26,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 22.5,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 22.8,
+      "end": 23.12,
+      "match": "exact"
+    },
+    {
+      "word": "practically",
+      "start": 23.12,
+      "end": 23.58,
+      "match": "exact"
+    },
+    {
+      "word": "effortless,",
+      "start": 23.58,
+      "end": 24.28,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 24.36,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 24.7,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "turning",
+      "start": 25.06,
+      "end": 25.3,
+      "match": "exact"
+    },
+    {
+      "word": "healthy",
+      "start": 25.3,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "repositories",
+      "start": 25.6,
+      "end": 26.38,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 26.38,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 26.64,
+      "end": 26.9,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 26.9,
+      "end": 27.06,
+      "match": "exact"
+    },
+    {
+      "word": "codebases.",
+      "start": 27.06,
+      "end": 27.6,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 28.16,
+      "end": 28.6,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 28.6,
+      "end": 28.74,
+      "match": "exact"
+    },
+    {
+      "word": "generate",
+      "start": 28.74,
+      "end": 29.04,
+      "match": "exact"
+    },
+    {
+      "word": "technical",
+      "start": 29.04,
+      "end": 29.38,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 29.38,
+      "end": 29.7,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 29.7,
+      "end": 29.84,
+      "match": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 29.84,
+      "end": 30.06,
+      "match": "exact"
+    },
+    {
+      "word": "pace,",
+      "start": 30.06,
+      "end": 30.42,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 30.6,
+      "end": 31.06,
+      "match": "exact"
+    },
+    {
+      "word": "future",
+      "start": 31.06,
+      "end": 31.38,
+      "match": "exact"
+    },
+    {
+      "word": "feature",
+      "start": 31.38,
+      "end": 31.64,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 31.64,
+      "end": 31.86,
+      "match": "exact"
+    },
+    {
+      "word": "slower,",
+      "start": 31.86,
+      "end": 32.22,
+      "match": "exact"
+    },
+    {
+      "word": "costlier,",
+      "start": 32.4,
+      "end": 33.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 33.16,
+      "end": 33.32,
+      "match": "exact"
+    },
+    {
+      "word": "harder",
+      "start": 33.32,
+      "end": 33.52,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 33.52,
+      "end": 33.66,
+      "match": "exact"
+    },
+    {
+      "word": "ship,",
+      "start": 33.66,
+      "end": 33.88,
+      "match": "exact"
+    },
+    {
+      "word": "compounding",
+      "start": 34.02,
+      "end": 34.82,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 34.82,
+      "end": 34.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 34.98,
+      "end": 35.12,
+      "match": "exact"
+    },
+    {
+      "word": "bill",
+      "start": 35.12,
+      "end": 35.34,
+      "match": "exact"
+    },
+    {
+      "word": "nobody",
+      "start": 35.34,
+      "end": 35.62,
+      "match": "exact"
+    },
+    {
+      "word": "budgeted",
+      "start": 35.62,
+      "end": 36.2,
+      "match": "exact"
+    },
+    {
+      "word": "for.",
+      "start": 36.2,
+      "end": 36.34,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Autonomous",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "word": "coding",
+      "start": 0.68,
+      "end": 0.82
+    },
+    {
+      "word": "agents",
+      "start": 0.82,
+      "end": 1.24
+    },
+    {
+      "word": "sell",
+      "start": 1.24,
+      "end": 1.56
+    },
+    {
+      "word": "a",
+      "start": 1.56,
+      "end": 1.72
+    },
+    {
+      "word": "dazzling",
+      "start": 1.72,
+      "end": 2.2
+    },
+    {
+      "word": "promise,",
+      "start": 2.2,
+      "end": 2.54
+    },
+    {
+      "word": "spin",
+      "start": 2.82,
+      "end": 3.28
+    },
+    {
+      "word": "up",
+      "start": 3.28,
+      "end": 3.5
+    },
+    {
+      "word": "fleets",
+      "start": 3.5,
+      "end": 3.96
+    },
+    {
+      "word": "of",
+      "start": 3.96,
+      "end": 4.06
+    },
+    {
+      "word": "tireless",
+      "start": 4.06,
+      "end": 4.48
+    },
+    {
+      "word": "builders,",
+      "start": 4.48,
+      "end": 4.82
+    },
+    {
+      "word": "and",
+      "start": 5.0,
+      "end": 5.2
+    },
+    {
+      "word": "ship",
+      "start": 5.2,
+      "end": 5.4
+    },
+    {
+      "word": "software",
+      "start": 5.4,
+      "end": 5.82
+    },
+    {
+      "word": "at",
+      "start": 5.82,
+      "end": 6.1
+    },
+    {
+      "word": "50",
+      "start": 6.1,
+      "end": 6.36
+    },
+    {
+      "word": "times",
+      "start": 6.36,
+      "end": 6.64
+    },
+    {
+      "word": "human",
+      "start": 6.64,
+      "end": 6.92
+    },
+    {
+      "word": "speed.",
+      "start": 6.92,
+      "end": 7.22
+    },
+    {
+      "word": "Yet",
+      "start": 8.1,
+      "end": 8.42
+    },
+    {
+      "word": "an",
+      "start": 8.42,
+      "end": 8.52
+    },
+    {
+      "word": "audit",
+      "start": 8.52,
+      "end": 8.82
+    },
+    {
+      "word": "of",
+      "start": 8.82,
+      "end": 8.96
+    },
+    {
+      "word": "over",
+      "start": 8.96,
+      "end": 9.14
+    },
+    {
+      "word": "600",
+      "start": 9.14,
+      "end": 9.54
+    },
+    {
+      "word": "million",
+      "start": 9.54,
+      "end": 10.02
+    },
+    {
+      "word": "real",
+      "start": 10.02,
+      "end": 10.42
+    },
+    {
+      "word": "-world",
+      "start": 10.42,
+      "end": 10.7
+    },
+    {
+      "word": "code",
+      "start": 10.7,
+      "end": 10.92
+    },
+    {
+      "word": "changes",
+      "start": 10.92,
+      "end": 11.24
+    },
+    {
+      "word": "just",
+      "start": 11.24,
+      "end": 11.86
+    },
+    {
+      "word": "revealed",
+      "start": 11.86,
+      "end": 12.22
+    },
+    {
+      "word": "the",
+      "start": 12.22,
+      "end": 12.46
+    },
+    {
+      "word": "hidden",
+      "start": 12.46,
+      "end": 12.66
+    },
+    {
+      "word": "tax",
+      "start": 12.66,
+      "end": 12.92
+    },
+    {
+      "word": "hiding",
+      "start": 12.92,
+      "end": 13.22
+    },
+    {
+      "word": "behind",
+      "start": 13.22,
+      "end": 13.52
+    },
+    {
+      "word": "that",
+      "start": 13.52,
+      "end": 13.78
+    },
+    {
+      "word": "velocity.",
+      "start": 13.78,
+      "end": 14.06
+    },
+    {
+      "word": "Across",
+      "start": 14.96,
+      "end": 15.28
+    },
+    {
+      "word": "the",
+      "start": 15.28,
+      "end": 15.54
+    },
+    {
+      "word": "industry,",
+      "start": 15.54,
+      "end": 15.9
+    },
+    {
+      "word": "code",
+      "start": 16.08,
+      "end": 16.46
+    },
+    {
+      "word": "duplication",
+      "start": 16.46,
+      "end": 17.0
+    },
+    {
+      "word": "jumped",
+      "start": 17.0,
+      "end": 17.32
+    },
+    {
+      "word": "81%,",
+      "start": 17.32,
+      "end": 18.06
+    },
+    {
+      "word": "while",
+      "start": 18.06,
+      "end": 18.6
+    },
+    {
+      "word": "deliberate",
+      "start": 18.6,
+      "end": 18.94
+    },
+    {
+      "word": "refactoring",
+      "start": 18.94,
+      "end": 19.54
+    },
+    {
+      "word": "collapsed",
+      "start": 19.54,
+      "end": 19.88
+    },
+    {
+      "word": "by",
+      "start": 19.88,
+      "end": 20.2
+    },
+    {
+      "word": "70%.",
+      "start": 20.2,
+      "end": 20.94
+    },
+    {
+      "word": "Agents",
+      "start": 20.94,
+      "end": 22.1
+    },
+    {
+      "word": "make",
+      "start": 22.1,
+      "end": 22.26
+    },
+    {
+      "word": "adding",
+      "start": 22.26,
+      "end": 22.5
+    },
+    {
+      "word": "fresh",
+      "start": 22.5,
+      "end": 22.8
+    },
+    {
+      "word": "lines",
+      "start": 22.8,
+      "end": 23.12
+    },
+    {
+      "word": "practically",
+      "start": 23.12,
+      "end": 23.58
+    },
+    {
+      "word": "effortless,",
+      "start": 23.58,
+      "end": 24.28
+    },
+    {
+      "word": "while",
+      "start": 24.36,
+      "end": 24.7
+    },
+    {
+      "word": "quietly",
+      "start": 24.7,
+      "end": 25.06
+    },
+    {
+      "word": "turning",
+      "start": 25.06,
+      "end": 25.3
+    },
+    {
+      "word": "healthy",
+      "start": 25.3,
+      "end": 25.6
+    },
+    {
+      "word": "repositories",
+      "start": 25.6,
+      "end": 26.38
+    },
+    {
+      "word": "into",
+      "start": 26.38,
+      "end": 26.64
+    },
+    {
+      "word": "write",
+      "start": 26.64,
+      "end": 26.9
+    },
+    {
+      "word": "-only",
+      "start": 26.9,
+      "end": 27.06
+    },
+    {
+      "word": "codebases.",
+      "start": 27.06,
+      "end": 27.6
+    },
+    {
+      "word": "When",
+      "start": 28.16,
+      "end": 28.6
+    },
+    {
+      "word": "you",
+      "start": 28.6,
+      "end": 28.74
+    },
+    {
+      "word": "generate",
+      "start": 28.74,
+      "end": 29.04
+    },
+    {
+      "word": "technical",
+      "start": 29.04,
+      "end": 29.38
+    },
+    {
+      "word": "debt",
+      "start": 29.38,
+      "end": 29.7
+    },
+    {
+      "word": "at",
+      "start": 29.7,
+      "end": 29.84
+    },
+    {
+      "word": "machine",
+      "start": 29.84,
+      "end": 30.06
+    },
+    {
+      "word": "pace,",
+      "start": 30.06,
+      "end": 30.42
+    },
+    {
+      "word": "every",
+      "start": 30.6,
+      "end": 31.06
+    },
+    {
+      "word": "future",
+      "start": 31.06,
+      "end": 31.38
+    },
+    {
+      "word": "feature",
+      "start": 31.38,
+      "end": 31.64
+    },
+    {
+      "word": "gets",
+      "start": 31.64,
+      "end": 31.86
+    },
+    {
+      "word": "slower,",
+      "start": 31.86,
+      "end": 32.22
+    },
+    {
+      "word": "costlier,",
+      "start": 32.4,
+      "end": 33.12
+    },
+    {
+      "word": "and",
+      "start": 33.16,
+      "end": 33.32
+    },
+    {
+      "word": "harder",
+      "start": 33.32,
+      "end": 33.52
+    },
+    {
+      "word": "to",
+      "start": 33.52,
+      "end": 33.66
+    },
+    {
+      "word": "ship,",
+      "start": 33.66,
+      "end": 33.88
+    },
+    {
+      "word": "compounding",
+      "start": 34.02,
+      "end": 34.82
+    },
+    {
+      "word": "into",
+      "start": 34.82,
+      "end": 34.98
+    },
+    {
+      "word": "a",
+      "start": 34.98,
+      "end": 35.12
+    },
+    {
+      "word": "bill",
+      "start": 35.12,
+      "end": 35.34
+    },
+    {
+      "word": "nobody",
+      "start": 35.34,
+      "end": 35.62
+    },
+    {
+      "word": "budgeted",
+      "start": 35.62,
+      "end": 36.2
+    },
+    {
+      "word": "for.",
+      "start": 36.2,
+      "end": 36.34
+    }
+  ]
+}

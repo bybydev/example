@@ -1,0 +1,1117 @@
+{
+  "audio": "011.countermeasure-two-adds.mp3",
+  "paragraph": 11,
+  "text": "Countermeasure two adds structural quality tripwires right alongside your test suite. Green unit tests prove behavior works today, not that the design will survive next quarter. Add automated checks that flag rising block duplication, falling cross file reuse, runaway cyclomatic complexity, and broad exception swallowing before code merges. Even better, push those guardrails straight into the developer environment through quality MCP servers. In a joint proof of concept by Software Improvement Group and Progress Software, wiring real time maintainability checks into the editor cut average maintainability violations from five down to zero in seconds instead of hours of rework.",
+  "transcript": "Countermeasure 2 adds structural quality tripwires right alongside your test suite. Green unit tests prove behavior works today, not that the design will survive next quarter. Add automated checks that flag rising block duplication, falling cross-file reuse, runaway cyclomatic complexity, and broad exception swallowing before code merges. Even better, push those guardrails straight into the developer environment through quality MCP servers. In a joint proof of concept by Software Improvement Group and Progress Software, wiring requiring real-time maintainability checks into the editor cut average maintainability violations from 5 down to 0 in seconds instead of hours of rework.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 33.64,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [
+    "requiring"
+  ],
+  "words": [
+    {
+      "word": "Countermeasure",
+      "start": 0.0,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 0.58,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "adds",
+      "start": 0.76,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "structural",
+      "start": 1.1,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 1.6,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "tripwires",
+      "start": 1.98,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 2.7,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 2.94,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 3.24,
+      "end": 3.54,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 3.54,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "suite.",
+      "start": 3.72,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "Green",
+      "start": 4.34,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "unit",
+      "start": 4.8,
+      "end": 5.06,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 5.06,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "prove",
+      "start": 5.28,
+      "end": 5.54,
+      "match": "exact"
+    },
+    {
+      "word": "behavior",
+      "start": 5.54,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "works",
+      "start": 5.86,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "today,",
+      "start": 6.12,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 6.64,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 7.06,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.2,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "design",
+      "start": 7.28,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "will",
+      "start": 7.54,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "survive",
+      "start": 7.7,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 7.92,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "quarter.",
+      "start": 8.12,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "Add",
+      "start": 8.74,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 9.22,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 9.56,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 9.94,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "flag",
+      "start": 10.12,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "rising",
+      "start": 10.36,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "block",
+      "start": 10.72,
+      "end": 10.9,
+      "match": "exact"
+    },
+    {
+      "word": "duplication,",
+      "start": 10.9,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "falling",
+      "start": 11.68,
+      "end": 11.96,
+      "match": "exact"
+    },
+    {
+      "word": "cross",
+      "start": 11.96,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 12.22,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "reuse,",
+      "start": 12.5,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "runaway",
+      "start": 13.12,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "cyclomatic",
+      "start": 13.44,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "complexity,",
+      "start": 13.86,
+      "end": 14.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.58,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "broad",
+      "start": 14.98,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "exception",
+      "start": 15.18,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "swallowing",
+      "start": 15.46,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 16.04,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 16.26,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "merges.",
+      "start": 16.56,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 17.2,
+      "end": 17.6,
+      "match": "exact"
+    },
+    {
+      "word": "better,",
+      "start": 17.6,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "push",
+      "start": 18.02,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 18.42,
+      "end": 18.56,
+      "match": "exact"
+    },
+    {
+      "word": "guardrails",
+      "start": 18.56,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "straight",
+      "start": 18.98,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 19.24,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.48,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "developer",
+      "start": 19.6,
+      "end": 19.88,
+      "match": "exact"
+    },
+    {
+      "word": "environment",
+      "start": 19.88,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 20.26,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 20.62,
+      "end": 20.94,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 20.94,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "servers.",
+      "start": 21.38,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 22.06,
+      "end": 22.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 22.52,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "joint",
+      "start": 22.6,
+      "end": 22.82,
+      "match": "exact"
+    },
+    {
+      "word": "proof",
+      "start": 22.82,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 22.98,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "concept",
+      "start": 23.16,
+      "end": 23.52,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 23.52,
+      "end": 23.76,
+      "match": "exact"
+    },
+    {
+      "word": "Software",
+      "start": 23.76,
+      "end": 24.08,
+      "match": "exact"
+    },
+    {
+      "word": "Improvement",
+      "start": 24.08,
+      "end": 24.58,
+      "match": "exact"
+    },
+    {
+      "word": "Group",
+      "start": 24.58,
+      "end": 24.72,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 24.72,
+      "end": 24.94,
+      "match": "exact"
+    },
+    {
+      "word": "Progress",
+      "start": 24.94,
+      "end": 25.22,
+      "match": "exact"
+    },
+    {
+      "word": "Software,",
+      "start": 25.22,
+      "end": 25.62,
+      "match": "exact"
+    },
+    {
+      "word": "wiring",
+      "start": 25.9,
+      "end": 26.42,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 26.58,
+      "end": 26.78,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 26.78,
+      "end": 27.0,
+      "match": "exact"
+    },
+    {
+      "word": "maintainability",
+      "start": 27.0,
+      "end": 27.54,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 27.54,
+      "end": 27.94,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 27.94,
+      "end": 28.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 28.22,
+      "end": 28.34,
+      "match": "exact"
+    },
+    {
+      "word": "editor",
+      "start": 28.34,
+      "end": 28.52,
+      "match": "exact"
+    },
+    {
+      "word": "cut",
+      "start": 28.52,
+      "end": 28.76,
+      "match": "exact"
+    },
+    {
+      "word": "average",
+      "start": 28.76,
+      "end": 29.04,
+      "match": "exact"
+    },
+    {
+      "word": "maintainability",
+      "start": 29.04,
+      "end": 29.64,
+      "match": "exact"
+    },
+    {
+      "word": "violations",
+      "start": 29.64,
+      "end": 30.08,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 30.08,
+      "end": 30.64,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 30.64,
+      "end": 30.86,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 30.86,
+      "end": 31.06,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 31.06,
+      "end": 31.2,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 31.2,
+      "end": 31.36,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 31.36,
+      "end": 31.56,
+      "match": "exact"
+    },
+    {
+      "word": "seconds",
+      "start": 31.56,
+      "end": 31.86,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 31.86,
+      "end": 32.22,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 32.22,
+      "end": 32.44,
+      "match": "exact"
+    },
+    {
+      "word": "hours",
+      "start": 32.44,
+      "end": 32.64,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 32.64,
+      "end": 32.8,
+      "match": "exact"
+    },
+    {
+      "word": "rework.",
+      "start": 32.8,
+      "end": 33.04,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Countermeasure",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "word": "2",
+      "start": 0.58,
+      "end": 0.76
+    },
+    {
+      "word": "adds",
+      "start": 0.76,
+      "end": 1.1
+    },
+    {
+      "word": "structural",
+      "start": 1.1,
+      "end": 1.6
+    },
+    {
+      "word": "quality",
+      "start": 1.6,
+      "end": 1.98
+    },
+    {
+      "word": "tripwires",
+      "start": 1.98,
+      "end": 2.7
+    },
+    {
+      "word": "right",
+      "start": 2.7,
+      "end": 2.94
+    },
+    {
+      "word": "alongside",
+      "start": 2.94,
+      "end": 3.24
+    },
+    {
+      "word": "your",
+      "start": 3.24,
+      "end": 3.54
+    },
+    {
+      "word": "test",
+      "start": 3.54,
+      "end": 3.72
+    },
+    {
+      "word": "suite.",
+      "start": 3.72,
+      "end": 3.94
+    },
+    {
+      "word": "Green",
+      "start": 4.34,
+      "end": 4.8
+    },
+    {
+      "word": "unit",
+      "start": 4.8,
+      "end": 5.06
+    },
+    {
+      "word": "tests",
+      "start": 5.06,
+      "end": 5.28
+    },
+    {
+      "word": "prove",
+      "start": 5.28,
+      "end": 5.54
+    },
+    {
+      "word": "behavior",
+      "start": 5.54,
+      "end": 5.86
+    },
+    {
+      "word": "works",
+      "start": 5.86,
+      "end": 6.12
+    },
+    {
+      "word": "today,",
+      "start": 6.12,
+      "end": 6.46
+    },
+    {
+      "word": "not",
+      "start": 6.64,
+      "end": 7.06
+    },
+    {
+      "word": "that",
+      "start": 7.06,
+      "end": 7.2
+    },
+    {
+      "word": "the",
+      "start": 7.2,
+      "end": 7.28
+    },
+    {
+      "word": "design",
+      "start": 7.28,
+      "end": 7.54
+    },
+    {
+      "word": "will",
+      "start": 7.54,
+      "end": 7.7
+    },
+    {
+      "word": "survive",
+      "start": 7.7,
+      "end": 7.92
+    },
+    {
+      "word": "next",
+      "start": 7.92,
+      "end": 8.12
+    },
+    {
+      "word": "quarter.",
+      "start": 8.12,
+      "end": 8.46
+    },
+    {
+      "word": "Add",
+      "start": 8.74,
+      "end": 9.22
+    },
+    {
+      "word": "automated",
+      "start": 9.22,
+      "end": 9.56
+    },
+    {
+      "word": "checks",
+      "start": 9.56,
+      "end": 9.94
+    },
+    {
+      "word": "that",
+      "start": 9.94,
+      "end": 10.12
+    },
+    {
+      "word": "flag",
+      "start": 10.12,
+      "end": 10.36
+    },
+    {
+      "word": "rising",
+      "start": 10.36,
+      "end": 10.72
+    },
+    {
+      "word": "block",
+      "start": 10.72,
+      "end": 10.9
+    },
+    {
+      "word": "duplication,",
+      "start": 10.9,
+      "end": 11.48
+    },
+    {
+      "word": "falling",
+      "start": 11.68,
+      "end": 11.96
+    },
+    {
+      "word": "cross",
+      "start": 11.96,
+      "end": 12.22
+    },
+    {
+      "word": "-file",
+      "start": 12.22,
+      "end": 12.5
+    },
+    {
+      "word": "reuse,",
+      "start": 12.5,
+      "end": 12.76
+    },
+    {
+      "word": "runaway",
+      "start": 13.12,
+      "end": 13.44
+    },
+    {
+      "word": "cyclomatic",
+      "start": 13.44,
+      "end": 13.86
+    },
+    {
+      "word": "complexity,",
+      "start": 13.86,
+      "end": 14.2
+    },
+    {
+      "word": "and",
+      "start": 14.58,
+      "end": 14.98
+    },
+    {
+      "word": "broad",
+      "start": 14.98,
+      "end": 15.18
+    },
+    {
+      "word": "exception",
+      "start": 15.18,
+      "end": 15.46
+    },
+    {
+      "word": "swallowing",
+      "start": 15.46,
+      "end": 16.04
+    },
+    {
+      "word": "before",
+      "start": 16.04,
+      "end": 16.26
+    },
+    {
+      "word": "code",
+      "start": 16.26,
+      "end": 16.56
+    },
+    {
+      "word": "merges.",
+      "start": 16.56,
+      "end": 16.94
+    },
+    {
+      "word": "Even",
+      "start": 17.2,
+      "end": 17.6
+    },
+    {
+      "word": "better,",
+      "start": 17.6,
+      "end": 17.9
+    },
+    {
+      "word": "push",
+      "start": 18.02,
+      "end": 18.42
+    },
+    {
+      "word": "those",
+      "start": 18.42,
+      "end": 18.56
+    },
+    {
+      "word": "guardrails",
+      "start": 18.56,
+      "end": 18.98
+    },
+    {
+      "word": "straight",
+      "start": 18.98,
+      "end": 19.24
+    },
+    {
+      "word": "into",
+      "start": 19.24,
+      "end": 19.48
+    },
+    {
+      "word": "the",
+      "start": 19.48,
+      "end": 19.6
+    },
+    {
+      "word": "developer",
+      "start": 19.6,
+      "end": 19.88
+    },
+    {
+      "word": "environment",
+      "start": 19.88,
+      "end": 20.26
+    },
+    {
+      "word": "through",
+      "start": 20.26,
+      "end": 20.62
+    },
+    {
+      "word": "quality",
+      "start": 20.62,
+      "end": 20.94
+    },
+    {
+      "word": "MCP",
+      "start": 20.94,
+      "end": 21.38
+    },
+    {
+      "word": "servers.",
+      "start": 21.38,
+      "end": 21.74
+    },
+    {
+      "word": "In",
+      "start": 22.06,
+      "end": 22.52
+    },
+    {
+      "word": "a",
+      "start": 22.52,
+      "end": 22.6
+    },
+    {
+      "word": "joint",
+      "start": 22.6,
+      "end": 22.82
+    },
+    {
+      "word": "proof",
+      "start": 22.82,
+      "end": 22.98
+    },
+    {
+      "word": "of",
+      "start": 22.98,
+      "end": 23.16
+    },
+    {
+      "word": "concept",
+      "start": 23.16,
+      "end": 23.52
+    },
+    {
+      "word": "by",
+      "start": 23.52,
+      "end": 23.76
+    },
+    {
+      "word": "Software",
+      "start": 23.76,
+      "end": 24.08
+    },
+    {
+      "word": "Improvement",
+      "start": 24.08,
+      "end": 24.58
+    },
+    {
+      "word": "Group",
+      "start": 24.58,
+      "end": 24.72
+    },
+    {
+      "word": "and",
+      "start": 24.72,
+      "end": 24.94
+    },
+    {
+      "word": "Progress",
+      "start": 24.94,
+      "end": 25.22
+    },
+    {
+      "word": "Software,",
+      "start": 25.22,
+      "end": 25.62
+    },
+    {
+      "word": "wiring",
+      "start": 25.9,
+      "end": 26.42
+    },
+    {
+      "word": "requiring",
+      "start": 26.42,
+      "end": 26.58
+    },
+    {
+      "word": "real",
+      "start": 26.58,
+      "end": 26.78
+    },
+    {
+      "word": "-time",
+      "start": 26.78,
+      "end": 27.0
+    },
+    {
+      "word": "maintainability",
+      "start": 27.0,
+      "end": 27.54
+    },
+    {
+      "word": "checks",
+      "start": 27.54,
+      "end": 27.94
+    },
+    {
+      "word": "into",
+      "start": 27.94,
+      "end": 28.22
+    },
+    {
+      "word": "the",
+      "start": 28.22,
+      "end": 28.34
+    },
+    {
+      "word": "editor",
+      "start": 28.34,
+      "end": 28.52
+    },
+    {
+      "word": "cut",
+      "start": 28.52,
+      "end": 28.76
+    },
+    {
+      "word": "average",
+      "start": 28.76,
+      "end": 29.04
+    },
+    {
+      "word": "maintainability",
+      "start": 29.04,
+      "end": 29.64
+    },
+    {
+      "word": "violations",
+      "start": 29.64,
+      "end": 30.08
+    },
+    {
+      "word": "from",
+      "start": 30.08,
+      "end": 30.64
+    },
+    {
+      "word": "5",
+      "start": 30.64,
+      "end": 30.86
+    },
+    {
+      "word": "down",
+      "start": 30.86,
+      "end": 31.06
+    },
+    {
+      "word": "to",
+      "start": 31.06,
+      "end": 31.2
+    },
+    {
+      "word": "0",
+      "start": 31.2,
+      "end": 31.36
+    },
+    {
+      "word": "in",
+      "start": 31.36,
+      "end": 31.56
+    },
+    {
+      "word": "seconds",
+      "start": 31.56,
+      "end": 31.86
+    },
+    {
+      "word": "instead",
+      "start": 31.86,
+      "end": 32.22
+    },
+    {
+      "word": "of",
+      "start": 32.22,
+      "end": 32.44
+    },
+    {
+      "word": "hours",
+      "start": 32.44,
+      "end": 32.64
+    },
+    {
+      "word": "of",
+      "start": 32.64,
+      "end": 32.8
+    },
+    {
+      "word": "rework.",
+      "start": 32.8,
+      "end": 33.04
+    }
+  ]
+}

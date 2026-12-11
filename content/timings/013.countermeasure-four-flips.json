@@ -1,0 +1,1088 @@
+{
+  "audio": "013.countermeasure-four-flips.mp3",
+  "paragraph": 13,
+  "text": "Countermeasure four flips autonomous coding from a debt generator into a debt killer. ThoughtWorks documented this pattern as generative refactoring paired with test driven development. Unlike greenfield features where architecture is uncertain, refactoring has a clear destination: simplify internals without changing external behavior. Existing behavioral tests lock down what the system must do, letting coding agents trace hidden coupling, remove duplication, and modernize dependencies safely. Using this disciplined human led loop, a ThoughtWorks engineering team wiped out a year and a half of persisting risk in under a month, while keeping full human ownership of architectural decisions.",
+  "transcript": "Countermeasure 4 flips. Autonomous coding from a debt generator into a debt killer. ThoughtWorks documented this pattern as generative refactoring paired with test-driven development. Unlike greenfield features where architecture is uncertain, refactoring has a clear destination, simplify internals without changing external behavior. Existing behavioral tests lock down what the system must do, letting coding agents trace hidden coupling, remove duplication, and modernize dependencies safely. Using this disciplined human-led loop, a ThoughtWorks engineering team wiped out a year and a half of persisting risk in under a month, while keeping full human ownership of architectural decisions.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 34.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Countermeasure",
+      "start": 0.0,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 0.64,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "flips",
+      "start": 0.88,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 1.82,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 2.42,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 2.6,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.88,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 3.02,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "generator",
+      "start": 3.18,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 3.5,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.9,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "debt",
+      "start": 4.06,
+      "end": 4.22,
+      "match": "exact"
+    },
+    {
+      "word": "killer.",
+      "start": 4.22,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "ThoughtWorks",
+      "start": 4.92,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "documented",
+      "start": 5.52,
+      "end": 5.74,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 5.74,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "pattern",
+      "start": 6.14,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 6.42,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "generative",
+      "start": 6.66,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "refactoring",
+      "start": 7.04,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "paired",
+      "start": 7.62,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 8.06,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 8.28,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "driven",
+      "start": 8.56,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "development.",
+      "start": 8.76,
+      "end": 9.08,
+      "match": "exact"
+    },
+    {
+      "word": "Unlike",
+      "start": 9.56,
+      "end": 10.16,
+      "match": "exact"
+    },
+    {
+      "word": "greenfield",
+      "start": 10.16,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "features",
+      "start": 10.66,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 10.88,
+      "end": 11.24,
+      "match": "exact"
+    },
+    {
+      "word": "architecture",
+      "start": 11.24,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 11.58,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "uncertain,",
+      "start": 11.88,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "refactoring",
+      "start": 12.48,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 13.12,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.28,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 13.42,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "destination:",
+      "start": 13.58,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "simplify",
+      "start": 14.36,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "internals",
+      "start": 14.8,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 15.42,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "changing",
+      "start": 15.6,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "external",
+      "start": 15.96,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "behavior.",
+      "start": 16.26,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "Existing",
+      "start": 17.32,
+      "end": 17.92,
+      "match": "exact"
+    },
+    {
+      "word": "behavioral",
+      "start": 17.92,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 18.14,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "lock",
+      "start": 18.52,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 18.86,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 19.1,
+      "end": 19.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.32,
+      "end": 19.42,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 19.42,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "must",
+      "start": 19.68,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "do,",
+      "start": 19.86,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "letting",
+      "start": 20.28,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 20.62,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 20.86,
+      "end": 21.22,
+      "match": "exact"
+    },
+    {
+      "word": "trace",
+      "start": 21.22,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 21.56,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "coupling,",
+      "start": 21.78,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "remove",
+      "start": 22.38,
+      "end": 22.68,
+      "match": "exact"
+    },
+    {
+      "word": "duplication,",
+      "start": 22.68,
+      "end": 23.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.48,
+      "end": 23.76,
+      "match": "exact"
+    },
+    {
+      "word": "modernize",
+      "start": 23.76,
+      "end": 24.2,
+      "match": "exact"
+    },
+    {
+      "word": "dependencies",
+      "start": 24.2,
+      "end": 24.42,
+      "match": "exact"
+    },
+    {
+      "word": "safely.",
+      "start": 24.42,
+      "end": 25.02,
+      "match": "exact"
+    },
+    {
+      "word": "Using",
+      "start": 25.5,
+      "end": 26.1,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 26.1,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "disciplined",
+      "start": 26.28,
+      "end": 26.68,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 26.68,
+      "end": 27.0,
+      "match": "exact"
+    },
+    {
+      "word": "led",
+      "start": 27.0,
+      "end": 27.24,
+      "match": "exact"
+    },
+    {
+      "word": "loop,",
+      "start": 27.24,
+      "end": 27.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 27.5,
+      "end": 27.84,
+      "match": "exact"
+    },
+    {
+      "word": "ThoughtWorks",
+      "start": 27.84,
+      "end": 28.34,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 28.34,
+      "end": 28.52,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 28.52,
+      "end": 28.92,
+      "match": "exact"
+    },
+    {
+      "word": "wiped",
+      "start": 28.92,
+      "end": 29.18,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 29.18,
+      "end": 29.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 29.34,
+      "end": 29.44,
+      "match": "exact"
+    },
+    {
+      "word": "year",
+      "start": 29.44,
+      "end": 29.6,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 29.6,
+      "end": 29.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 29.7,
+      "end": 29.78,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 29.78,
+      "end": 29.92,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 29.92,
+      "end": 30.1,
+      "match": "exact"
+    },
+    {
+      "word": "persisting",
+      "start": 30.1,
+      "end": 30.58,
+      "match": "exact"
+    },
+    {
+      "word": "risk",
+      "start": 30.58,
+      "end": 30.78,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 30.78,
+      "end": 30.98,
+      "match": "exact"
+    },
+    {
+      "word": "under",
+      "start": 30.98,
+      "end": 31.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 31.12,
+      "end": 31.26,
+      "match": "exact"
+    },
+    {
+      "word": "month,",
+      "start": 31.26,
+      "end": 31.52,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 31.54,
+      "end": 31.8,
+      "match": "exact"
+    },
+    {
+      "word": "keeping",
+      "start": 31.8,
+      "end": 32.06,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 32.06,
+      "end": 32.32,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 32.32,
+      "end": 32.58,
+      "match": "exact"
+    },
+    {
+      "word": "ownership",
+      "start": 32.58,
+      "end": 32.96,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 32.96,
+      "end": 33.18,
+      "match": "exact"
+    },
+    {
+      "word": "architectural",
+      "start": 33.18,
+      "end": 33.46,
+      "match": "exact"
+    },
+    {
+      "word": "decisions.",
+      "start": 33.46,
+      "end": 33.96,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Countermeasure",
+      "start": 0.0,
+      "end": 0.64
+    },
+    {
+      "word": "4",
+      "start": 0.64,
+      "end": 0.88
+    },
+    {
+      "word": "flips.",
+      "start": 0.88,
+      "end": 1.18
+    },
+    {
+      "word": "Autonomous",
+      "start": 1.82,
+      "end": 2.42
+    },
+    {
+      "word": "coding",
+      "start": 2.42,
+      "end": 2.6
+    },
+    {
+      "word": "from",
+      "start": 2.6,
+      "end": 2.88
+    },
+    {
+      "word": "a",
+      "start": 2.88,
+      "end": 3.02
+    },
+    {
+      "word": "debt",
+      "start": 3.02,
+      "end": 3.18
+    },
+    {
+      "word": "generator",
+      "start": 3.18,
+      "end": 3.5
+    },
+    {
+      "word": "into",
+      "start": 3.5,
+      "end": 3.9
+    },
+    {
+      "word": "a",
+      "start": 3.9,
+      "end": 4.06
+    },
+    {
+      "word": "debt",
+      "start": 4.06,
+      "end": 4.22
+    },
+    {
+      "word": "killer.",
+      "start": 4.22,
+      "end": 4.42
+    },
+    {
+      "word": "ThoughtWorks",
+      "start": 4.92,
+      "end": 5.52
+    },
+    {
+      "word": "documented",
+      "start": 5.52,
+      "end": 5.74
+    },
+    {
+      "word": "this",
+      "start": 5.74,
+      "end": 6.14
+    },
+    {
+      "word": "pattern",
+      "start": 6.14,
+      "end": 6.42
+    },
+    {
+      "word": "as",
+      "start": 6.42,
+      "end": 6.66
+    },
+    {
+      "word": "generative",
+      "start": 6.66,
+      "end": 7.04
+    },
+    {
+      "word": "refactoring",
+      "start": 7.04,
+      "end": 7.62
+    },
+    {
+      "word": "paired",
+      "start": 7.62,
+      "end": 8.06
+    },
+    {
+      "word": "with",
+      "start": 8.06,
+      "end": 8.28
+    },
+    {
+      "word": "test",
+      "start": 8.28,
+      "end": 8.56
+    },
+    {
+      "word": "-driven",
+      "start": 8.56,
+      "end": 8.76
+    },
+    {
+      "word": "development.",
+      "start": 8.76,
+      "end": 9.08
+    },
+    {
+      "word": "Unlike",
+      "start": 9.56,
+      "end": 10.16
+    },
+    {
+      "word": "greenfield",
+      "start": 10.16,
+      "end": 10.66
+    },
+    {
+      "word": "features",
+      "start": 10.66,
+      "end": 10.88
+    },
+    {
+      "word": "where",
+      "start": 10.88,
+      "end": 11.24
+    },
+    {
+      "word": "architecture",
+      "start": 11.24,
+      "end": 11.58
+    },
+    {
+      "word": "is",
+      "start": 11.58,
+      "end": 11.88
+    },
+    {
+      "word": "uncertain,",
+      "start": 11.88,
+      "end": 12.1
+    },
+    {
+      "word": "refactoring",
+      "start": 12.48,
+      "end": 13.12
+    },
+    {
+      "word": "has",
+      "start": 13.12,
+      "end": 13.28
+    },
+    {
+      "word": "a",
+      "start": 13.28,
+      "end": 13.42
+    },
+    {
+      "word": "clear",
+      "start": 13.42,
+      "end": 13.58
+    },
+    {
+      "word": "destination,",
+      "start": 13.58,
+      "end": 13.94
+    },
+    {
+      "word": "simplify",
+      "start": 14.36,
+      "end": 14.8
+    },
+    {
+      "word": "internals",
+      "start": 14.8,
+      "end": 15.42
+    },
+    {
+      "word": "without",
+      "start": 15.42,
+      "end": 15.6
+    },
+    {
+      "word": "changing",
+      "start": 15.6,
+      "end": 15.96
+    },
+    {
+      "word": "external",
+      "start": 15.96,
+      "end": 16.26
+    },
+    {
+      "word": "behavior.",
+      "start": 16.26,
+      "end": 16.62
+    },
+    {
+      "word": "Existing",
+      "start": 17.32,
+      "end": 17.92
+    },
+    {
+      "word": "behavioral",
+      "start": 17.92,
+      "end": 18.14
+    },
+    {
+      "word": "tests",
+      "start": 18.14,
+      "end": 18.52
+    },
+    {
+      "word": "lock",
+      "start": 18.52,
+      "end": 18.86
+    },
+    {
+      "word": "down",
+      "start": 18.86,
+      "end": 19.1
+    },
+    {
+      "word": "what",
+      "start": 19.1,
+      "end": 19.32
+    },
+    {
+      "word": "the",
+      "start": 19.32,
+      "end": 19.42
+    },
+    {
+      "word": "system",
+      "start": 19.42,
+      "end": 19.68
+    },
+    {
+      "word": "must",
+      "start": 19.68,
+      "end": 19.86
+    },
+    {
+      "word": "do,",
+      "start": 19.86,
+      "end": 20.1
+    },
+    {
+      "word": "letting",
+      "start": 20.28,
+      "end": 20.62
+    },
+    {
+      "word": "coding",
+      "start": 20.62,
+      "end": 20.86
+    },
+    {
+      "word": "agents",
+      "start": 20.86,
+      "end": 21.22
+    },
+    {
+      "word": "trace",
+      "start": 21.22,
+      "end": 21.56
+    },
+    {
+      "word": "hidden",
+      "start": 21.56,
+      "end": 21.78
+    },
+    {
+      "word": "coupling,",
+      "start": 21.78,
+      "end": 22.12
+    },
+    {
+      "word": "remove",
+      "start": 22.38,
+      "end": 22.68
+    },
+    {
+      "word": "duplication,",
+      "start": 22.68,
+      "end": 23.38
+    },
+    {
+      "word": "and",
+      "start": 23.48,
+      "end": 23.76
+    },
+    {
+      "word": "modernize",
+      "start": 23.76,
+      "end": 24.2
+    },
+    {
+      "word": "dependencies",
+      "start": 24.2,
+      "end": 24.42
+    },
+    {
+      "word": "safely.",
+      "start": 24.42,
+      "end": 25.02
+    },
+    {
+      "word": "Using",
+      "start": 25.5,
+      "end": 26.1
+    },
+    {
+      "word": "this",
+      "start": 26.1,
+      "end": 26.28
+    },
+    {
+      "word": "disciplined",
+      "start": 26.28,
+      "end": 26.68
+    },
+    {
+      "word": "human",
+      "start": 26.68,
+      "end": 27.0
+    },
+    {
+      "word": "-led",
+      "start": 27.0,
+      "end": 27.24
+    },
+    {
+      "word": "loop,",
+      "start": 27.24,
+      "end": 27.5
+    },
+    {
+      "word": "a",
+      "start": 27.5,
+      "end": 27.84
+    },
+    {
+      "word": "ThoughtWorks",
+      "start": 27.84,
+      "end": 28.34
+    },
+    {
+      "word": "engineering",
+      "start": 28.34,
+      "end": 28.52
+    },
+    {
+      "word": "team",
+      "start": 28.52,
+      "end": 28.92
+    },
+    {
+      "word": "wiped",
+      "start": 28.92,
+      "end": 29.18
+    },
+    {
+      "word": "out",
+      "start": 29.18,
+      "end": 29.34
+    },
+    {
+      "word": "a",
+      "start": 29.34,
+      "end": 29.44
+    },
+    {
+      "word": "year",
+      "start": 29.44,
+      "end": 29.6
+    },
+    {
+      "word": "and",
+      "start": 29.6,
+      "end": 29.7
+    },
+    {
+      "word": "a",
+      "start": 29.7,
+      "end": 29.78
+    },
+    {
+      "word": "half",
+      "start": 29.78,
+      "end": 29.92
+    },
+    {
+      "word": "of",
+      "start": 29.92,
+      "end": 30.1
+    },
+    {
+      "word": "persisting",
+      "start": 30.1,
+      "end": 30.58
+    },
+    {
+      "word": "risk",
+      "start": 30.58,
+      "end": 30.78
+    },
+    {
+      "word": "in",
+      "start": 30.78,
+      "end": 30.98
+    },
+    {
+      "word": "under",
+      "start": 30.98,
+      "end": 31.12
+    },
+    {
+      "word": "a",
+      "start": 31.12,
+      "end": 31.26
+    },
+    {
+      "word": "month,",
+      "start": 31.26,
+      "end": 31.52
+    },
+    {
+      "word": "while",
+      "start": 31.54,
+      "end": 31.8
+    },
+    {
+      "word": "keeping",
+      "start": 31.8,
+      "end": 32.06
+    },
+    {
+      "word": "full",
+      "start": 32.06,
+      "end": 32.32
+    },
+    {
+      "word": "human",
+      "start": 32.32,
+      "end": 32.58
+    },
+    {
+      "word": "ownership",
+      "start": 32.58,
+      "end": 32.96
+    },
+    {
+      "word": "of",
+      "start": 32.96,
+      "end": 33.18
+    },
+    {
+      "word": "architectural",
+      "start": 33.18,
+      "end": 33.46
+    },
+    {
+      "word": "decisions.",
+      "start": 33.46,
+      "end": 33.96
+    }
+  ]
+}
