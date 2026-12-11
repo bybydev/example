@@ -1,0 +1,1056 @@
+{
+  "audio": "006.underneath-both-volume.mp3",
+  "paragraph": 6,
+  "text": "Underneath both volume and bug density sits a deeper psychological drain: accountability without authorship. When an engineer writes a module from scratch, every tradeoff builds a clear mental model before a reviewer ever looks at the diff. An agent-authored pull request often arrives after the author skimmed the output, leaving the reviewer to reconstruct system intent from scratch. Surveys show developers now trust teammate pull requests less because authorship is blurred. Reviewers hesitate to pick up massive unfamiliar diffs out of fear of missing a silent production outage, stretching wait times even further.",
+  "transcript": "Underneath both volume and bug density sits a deeper psychological drain, accountability without authorship. When an engineer writes a module from scratch, every tradeoff builds a clear mental model before a reviewer ever looks at the diff. An agent-authored pull request often arrives after the author skimmed the output, leaving the reviewer to reconstruct system intent from scratch. Surveys show developers now trust teammate pull requests less because authorship is blurred. Third, reviewers hesitate to pick up massive, unfamiliar diffs out of fear of missing a silent production outage, stretching wait times even further.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 31.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [
+    "Third,"
+  ],
+  "words": [
+    {
+      "word": "Underneath",
+      "start": 0.0,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 0.56,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "volume",
+      "start": 0.78,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.2,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "bug",
+      "start": 1.44,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "density",
+      "start": 1.68,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "sits",
+      "start": 1.98,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.4,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "deeper",
+      "start": 2.54,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "psychological",
+      "start": 2.84,
+      "end": 3.22,
+      "match": "exact"
+    },
+    {
+      "word": "drain:",
+      "start": 3.22,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "accountability",
+      "start": 4.02,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 4.56,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "authorship.",
+      "start": 5.08,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 5.88,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 6.48,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "engineer",
+      "start": 6.62,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "writes",
+      "start": 6.9,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.16,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "module",
+      "start": 7.28,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 7.48,
+      "end": 7.76,
+      "match": "exact"
+    },
+    {
+      "word": "scratch,",
+      "start": 7.76,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 8.36,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "tradeoff",
+      "start": 8.76,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "builds",
+      "start": 9.18,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.42,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 9.58,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "mental",
+      "start": 9.82,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 10.04,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 10.38,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.72,
+      "end": 10.9,
+      "match": "exact"
+    },
+    {
+      "word": "reviewer",
+      "start": 10.9,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "ever",
+      "start": 11.32,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "looks",
+      "start": 11.46,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 11.72,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.88,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "diff.",
+      "start": 11.98,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "An",
+      "start": 12.76,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "agent-authored",
+      "start": 13.36,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 14.0,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 14.14,
+      "end": 14.5,
+      "match": "exact"
+    },
+    {
+      "word": "often",
+      "start": 14.5,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "arrives",
+      "start": 14.86,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 15.22,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.54,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "author",
+      "start": 15.68,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "skimmed",
+      "start": 15.96,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.3,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "output,",
+      "start": 16.38,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "leaving",
+      "start": 16.98,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.36,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "reviewer",
+      "start": 17.52,
+      "end": 17.88,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.88,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "reconstruct",
+      "start": 18.0,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 18.26,
+      "end": 18.76,
+      "match": "exact"
+    },
+    {
+      "word": "intent",
+      "start": 18.76,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 18.98,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "scratch.",
+      "start": 19.26,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "Surveys",
+      "start": 20.24,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "show",
+      "start": 20.84,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "developers",
+      "start": 21.02,
+      "end": 21.46,
+      "match": "exact"
+    },
+    {
+      "word": "now",
+      "start": 21.46,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "trust",
+      "start": 21.76,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "teammate",
+      "start": 22.06,
+      "end": 22.38,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 22.38,
+      "end": 22.62,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 22.62,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "less",
+      "start": 22.98,
+      "end": 23.38,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 23.38,
+      "end": 23.72,
+      "match": "exact"
+    },
+    {
+      "word": "authorship",
+      "start": 23.72,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 24.18,
+      "end": 24.36,
+      "match": "exact"
+    },
+    {
+      "word": "blurred.",
+      "start": 24.36,
+      "end": 24.6,
+      "match": "exact"
+    },
+    {
+      "word": "Reviewers",
+      "start": 24.82,
+      "end": 25.4,
+      "match": "exact"
+    },
+    {
+      "word": "hesitate",
+      "start": 25.4,
+      "end": 25.86,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 25.86,
+      "end": 26.14,
+      "match": "exact"
+    },
+    {
+      "word": "pick",
+      "start": 26.14,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 26.28,
+      "end": 26.44,
+      "match": "exact"
+    },
+    {
+      "word": "massive",
+      "start": 26.44,
+      "end": 26.78,
+      "match": "exact"
+    },
+    {
+      "word": "unfamiliar",
+      "start": 26.88,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "diffs",
+      "start": 27.2,
+      "end": 27.82,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 27.82,
+      "end": 27.88,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 27.88,
+      "end": 28.02,
+      "match": "exact"
+    },
+    {
+      "word": "fear",
+      "start": 28.02,
+      "end": 28.18,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 28.18,
+      "end": 28.34,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 28.34,
+      "end": 28.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 28.54,
+      "end": 28.76,
+      "match": "exact"
+    },
+    {
+      "word": "silent",
+      "start": 28.76,
+      "end": 29.0,
+      "match": "exact"
+    },
+    {
+      "word": "production",
+      "start": 29.0,
+      "end": 29.28,
+      "match": "exact"
+    },
+    {
+      "word": "outage,",
+      "start": 29.28,
+      "end": 29.84,
+      "match": "exact"
+    },
+    {
+      "word": "stretching",
+      "start": 29.9,
+      "end": 30.36,
+      "match": "exact"
+    },
+    {
+      "word": "wait",
+      "start": 30.36,
+      "end": 30.64,
+      "match": "exact"
+    },
+    {
+      "word": "times",
+      "start": 30.64,
+      "end": 30.88,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 30.88,
+      "end": 31.16,
+      "match": "exact"
+    },
+    {
+      "word": "further.",
+      "start": 31.16,
+      "end": 31.46,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Underneath",
+      "start": 0.0,
+      "end": 0.56
+    },
+    {
+      "word": "both",
+      "start": 0.56,
+      "end": 0.78
+    },
+    {
+      "word": "volume",
+      "start": 0.78,
+      "end": 1.2
+    },
+    {
+      "word": "and",
+      "start": 1.2,
+      "end": 1.44
+    },
+    {
+      "word": "bug",
+      "start": 1.44,
+      "end": 1.68
+    },
+    {
+      "word": "density",
+      "start": 1.68,
+      "end": 1.98
+    },
+    {
+      "word": "sits",
+      "start": 1.98,
+      "end": 2.4
+    },
+    {
+      "word": "a",
+      "start": 2.4,
+      "end": 2.54
+    },
+    {
+      "word": "deeper",
+      "start": 2.54,
+      "end": 2.84
+    },
+    {
+      "word": "psychological",
+      "start": 2.84,
+      "end": 3.22
+    },
+    {
+      "word": "drain,",
+      "start": 3.22,
+      "end": 3.78
+    },
+    {
+      "word": "accountability",
+      "start": 4.02,
+      "end": 4.56
+    },
+    {
+      "word": "without",
+      "start": 4.56,
+      "end": 5.08
+    },
+    {
+      "word": "authorship.",
+      "start": 5.08,
+      "end": 5.56
+    },
+    {
+      "word": "When",
+      "start": 5.88,
+      "end": 6.48
+    },
+    {
+      "word": "an",
+      "start": 6.48,
+      "end": 6.62
+    },
+    {
+      "word": "engineer",
+      "start": 6.62,
+      "end": 6.9
+    },
+    {
+      "word": "writes",
+      "start": 6.9,
+      "end": 7.16
+    },
+    {
+      "word": "a",
+      "start": 7.16,
+      "end": 7.28
+    },
+    {
+      "word": "module",
+      "start": 7.28,
+      "end": 7.48
+    },
+    {
+      "word": "from",
+      "start": 7.48,
+      "end": 7.76
+    },
+    {
+      "word": "scratch,",
+      "start": 7.76,
+      "end": 8.02
+    },
+    {
+      "word": "every",
+      "start": 8.36,
+      "end": 8.76
+    },
+    {
+      "word": "tradeoff",
+      "start": 8.76,
+      "end": 9.18
+    },
+    {
+      "word": "builds",
+      "start": 9.18,
+      "end": 9.42
+    },
+    {
+      "word": "a",
+      "start": 9.42,
+      "end": 9.58
+    },
+    {
+      "word": "clear",
+      "start": 9.58,
+      "end": 9.82
+    },
+    {
+      "word": "mental",
+      "start": 9.82,
+      "end": 10.04
+    },
+    {
+      "word": "model",
+      "start": 10.04,
+      "end": 10.38
+    },
+    {
+      "word": "before",
+      "start": 10.38,
+      "end": 10.72
+    },
+    {
+      "word": "a",
+      "start": 10.72,
+      "end": 10.9
+    },
+    {
+      "word": "reviewer",
+      "start": 10.9,
+      "end": 11.32
+    },
+    {
+      "word": "ever",
+      "start": 11.32,
+      "end": 11.46
+    },
+    {
+      "word": "looks",
+      "start": 11.46,
+      "end": 11.72
+    },
+    {
+      "word": "at",
+      "start": 11.72,
+      "end": 11.88
+    },
+    {
+      "word": "the",
+      "start": 11.88,
+      "end": 11.98
+    },
+    {
+      "word": "diff.",
+      "start": 11.98,
+      "end": 12.14
+    },
+    {
+      "word": "An",
+      "start": 12.76,
+      "end": 13.36
+    },
+    {
+      "word": "agent",
+      "start": 13.36,
+      "end": 13.64
+    },
+    {
+      "word": "-authored",
+      "start": 13.64,
+      "end": 14.0
+    },
+    {
+      "word": "pull",
+      "start": 14.0,
+      "end": 14.14
+    },
+    {
+      "word": "request",
+      "start": 14.14,
+      "end": 14.5
+    },
+    {
+      "word": "often",
+      "start": 14.5,
+      "end": 14.86
+    },
+    {
+      "word": "arrives",
+      "start": 14.86,
+      "end": 15.22
+    },
+    {
+      "word": "after",
+      "start": 15.22,
+      "end": 15.54
+    },
+    {
+      "word": "the",
+      "start": 15.54,
+      "end": 15.68
+    },
+    {
+      "word": "author",
+      "start": 15.68,
+      "end": 15.96
+    },
+    {
+      "word": "skimmed",
+      "start": 15.96,
+      "end": 16.3
+    },
+    {
+      "word": "the",
+      "start": 16.3,
+      "end": 16.38
+    },
+    {
+      "word": "output,",
+      "start": 16.38,
+      "end": 16.68
+    },
+    {
+      "word": "leaving",
+      "start": 16.98,
+      "end": 17.36
+    },
+    {
+      "word": "the",
+      "start": 17.36,
+      "end": 17.52
+    },
+    {
+      "word": "reviewer",
+      "start": 17.52,
+      "end": 17.88
+    },
+    {
+      "word": "to",
+      "start": 17.88,
+      "end": 18.0
+    },
+    {
+      "word": "reconstruct",
+      "start": 18.0,
+      "end": 18.26
+    },
+    {
+      "word": "system",
+      "start": 18.26,
+      "end": 18.76
+    },
+    {
+      "word": "intent",
+      "start": 18.76,
+      "end": 18.98
+    },
+    {
+      "word": "from",
+      "start": 18.98,
+      "end": 19.26
+    },
+    {
+      "word": "scratch.",
+      "start": 19.26,
+      "end": 19.56
+    },
+    {
+      "word": "Surveys",
+      "start": 20.24,
+      "end": 20.84
+    },
+    {
+      "word": "show",
+      "start": 20.84,
+      "end": 21.02
+    },
+    {
+      "word": "developers",
+      "start": 21.02,
+      "end": 21.46
+    },
+    {
+      "word": "now",
+      "start": 21.46,
+      "end": 21.76
+    },
+    {
+      "word": "trust",
+      "start": 21.76,
+      "end": 22.06
+    },
+    {
+      "word": "teammate",
+      "start": 22.06,
+      "end": 22.38
+    },
+    {
+      "word": "pull",
+      "start": 22.38,
+      "end": 22.62
+    },
+    {
+      "word": "requests",
+      "start": 22.62,
+      "end": 22.98
+    },
+    {
+      "word": "less",
+      "start": 22.98,
+      "end": 23.38
+    },
+    {
+      "word": "because",
+      "start": 23.38,
+      "end": 23.72
+    },
+    {
+      "word": "authorship",
+      "start": 23.72,
+      "end": 24.18
+    },
+    {
+      "word": "is",
+      "start": 24.18,
+      "end": 24.36
+    },
+    {
+      "word": "blurred.",
+      "start": 24.36,
+      "end": 24.6
+    },
+    {
+      "word": "Third,",
+      "start": 24.6,
+      "end": 24.78
+    },
+    {
+      "word": "reviewers",
+      "start": 24.82,
+      "end": 25.4
+    },
+    {
+      "word": "hesitate",
+      "start": 25.4,
+      "end": 25.86
+    },
+    {
+      "word": "to",
+      "start": 25.86,
+      "end": 26.14
+    },
+    {
+      "word": "pick",
+      "start": 26.14,
+      "end": 26.28
+    },
+    {
+      "word": "up",
+      "start": 26.28,
+      "end": 26.44
+    },
+    {
+      "word": "massive,",
+      "start": 26.44,
+      "end": 26.78
+    },
+    {
+      "word": "unfamiliar",
+      "start": 26.88,
+      "end": 27.2
+    },
+    {
+      "word": "diffs",
+      "start": 27.2,
+      "end": 27.82
+    },
+    {
+      "word": "out",
+      "start": 27.82,
+      "end": 27.88
+    },
+    {
+      "word": "of",
+      "start": 27.88,
+      "end": 28.02
+    },
+    {
+      "word": "fear",
+      "start": 28.02,
+      "end": 28.18
+    },
+    {
+      "word": "of",
+      "start": 28.18,
+      "end": 28.34
+    },
+    {
+      "word": "missing",
+      "start": 28.34,
+      "end": 28.54
+    },
+    {
+      "word": "a",
+      "start": 28.54,
+      "end": 28.76
+    },
+    {
+      "word": "silent",
+      "start": 28.76,
+      "end": 29.0
+    },
+    {
+      "word": "production",
+      "start": 29.0,
+      "end": 29.28
+    },
+    {
+      "word": "outage,",
+      "start": 29.28,
+      "end": 29.84
+    },
+    {
+      "word": "stretching",
+      "start": 29.9,
+      "end": 30.36
+    },
+    {
+      "word": "wait",
+      "start": 30.36,
+      "end": 30.64
+    },
+    {
+      "word": "times",
+      "start": 30.64,
+      "end": 30.88
+    },
+    {
+      "word": "even",
+      "start": 30.88,
+      "end": 31.16
+    },
+    {
+      "word": "further.",
+      "start": 31.16,
+      "end": 31.46
+    }
+  ]
+}

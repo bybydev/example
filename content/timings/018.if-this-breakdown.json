@@ -1,0 +1,539 @@
+{
+  "audio": "018.if-this-breakdown.mp3",
+  "paragraph": 18,
+  "text": "If this breakdown helped explain why your pull request queue keeps growing, hit like, subscribe to the channel, and drop a comment sharing how your team is handling AI code reviews today. Thanks so much for watching, and I will see you in the next one.",
+  "transcript": "If this breakdown helped explain why your pull request queue keeps growing, hit like, subscribe to the channel, and drop a comment sharing how your team is handling AI code reviews today. Thanks so much for watching, and I'll see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 11.72,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 38,
+      "word": "I",
+      "match": "approx",
+      "heard": "I'll",
+      "start": 10.42
+    },
+    {
+      "index": 39,
+      "word": "will",
+      "match": "approx",
+      "heard": "I'll",
+      "start": 10.444
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.46,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "breakdown",
+      "start": 0.58,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 0.9,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "explain",
+      "start": 1.12,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "why",
+      "start": 1.48,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.76,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 1.88,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 2.08,
+      "end": 2.3,
+      "match": "exact"
+    },
+    {
+      "word": "queue",
+      "start": 2.3,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 2.62,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "growing,",
+      "start": 2.84,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 3.4,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "like,",
+      "start": 3.7,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 4.1,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.48,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.78,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "channel,",
+      "start": 4.82,
+      "end": 5.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.26,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "drop",
+      "start": 5.52,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.72,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 5.82,
+      "end": 6.06,
+      "match": "exact"
+    },
+    {
+      "word": "sharing",
+      "start": 6.06,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 6.3,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.5,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 6.64,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 6.86,
+      "end": 6.98,
+      "match": "exact"
+    },
+    {
+      "word": "handling",
+      "start": 6.98,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 7.28,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 7.48,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "reviews",
+      "start": 7.72,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "today.",
+      "start": 8.02,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 8.82,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 9.26,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 9.36,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.52,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 9.64,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.06,
+      "end": 10.42,
+      "match": "exact"
+    },
+    {
+      "word": "I",
+      "start": 10.42,
+      "end": 10.444,
+      "match": "approx",
+      "heard": "I'll"
+    },
+    {
+      "word": "will",
+      "start": 10.444,
+      "end": 10.54,
+      "match": "approx",
+      "heard": "I'll"
+    },
+    {
+      "word": "see",
+      "start": 10.54,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 10.66,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 10.8,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.88,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 10.98,
+      "end": 11.14,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 11.14,
+      "end": 11.34,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "this",
+      "start": 0.46,
+      "end": 0.58
+    },
+    {
+      "word": "breakdown",
+      "start": 0.58,
+      "end": 0.9
+    },
+    {
+      "word": "helped",
+      "start": 0.9,
+      "end": 1.12
+    },
+    {
+      "word": "explain",
+      "start": 1.12,
+      "end": 1.48
+    },
+    {
+      "word": "why",
+      "start": 1.48,
+      "end": 1.76
+    },
+    {
+      "word": "your",
+      "start": 1.76,
+      "end": 1.88
+    },
+    {
+      "word": "pull",
+      "start": 1.88,
+      "end": 2.08
+    },
+    {
+      "word": "request",
+      "start": 2.08,
+      "end": 2.3
+    },
+    {
+      "word": "queue",
+      "start": 2.3,
+      "end": 2.62
+    },
+    {
+      "word": "keeps",
+      "start": 2.62,
+      "end": 2.84
+    },
+    {
+      "word": "growing,",
+      "start": 2.84,
+      "end": 3.18
+    },
+    {
+      "word": "hit",
+      "start": 3.4,
+      "end": 3.7
+    },
+    {
+      "word": "like,",
+      "start": 3.7,
+      "end": 3.94
+    },
+    {
+      "word": "subscribe",
+      "start": 4.1,
+      "end": 4.48
+    },
+    {
+      "word": "to",
+      "start": 4.48,
+      "end": 4.78
+    },
+    {
+      "word": "the",
+      "start": 4.78,
+      "end": 4.82
+    },
+    {
+      "word": "channel,",
+      "start": 4.82,
+      "end": 5.12
+    },
+    {
+      "word": "and",
+      "start": 5.26,
+      "end": 5.52
+    },
+    {
+      "word": "drop",
+      "start": 5.52,
+      "end": 5.72
+    },
+    {
+      "word": "a",
+      "start": 5.72,
+      "end": 5.82
+    },
+    {
+      "word": "comment",
+      "start": 5.82,
+      "end": 6.06
+    },
+    {
+      "word": "sharing",
+      "start": 6.06,
+      "end": 6.3
+    },
+    {
+      "word": "how",
+      "start": 6.3,
+      "end": 6.5
+    },
+    {
+      "word": "your",
+      "start": 6.5,
+      "end": 6.64
+    },
+    {
+      "word": "team",
+      "start": 6.64,
+      "end": 6.86
+    },
+    {
+      "word": "is",
+      "start": 6.86,
+      "end": 6.98
+    },
+    {
+      "word": "handling",
+      "start": 6.98,
+      "end": 7.28
+    },
+    {
+      "word": "AI",
+      "start": 7.28,
+      "end": 7.48
+    },
+    {
+      "word": "code",
+      "start": 7.48,
+      "end": 7.72
+    },
+    {
+      "word": "reviews",
+      "start": 7.72,
+      "end": 8.02
+    },
+    {
+      "word": "today.",
+      "start": 8.02,
+      "end": 8.32
+    },
+    {
+      "word": "Thanks",
+      "start": 8.82,
+      "end": 9.26
+    },
+    {
+      "word": "so",
+      "start": 9.26,
+      "end": 9.36
+    },
+    {
+      "word": "much",
+      "start": 9.36,
+      "end": 9.52
+    },
+    {
+      "word": "for",
+      "start": 9.52,
+      "end": 9.64
+    },
+    {
+      "word": "watching,",
+      "start": 9.64,
+      "end": 9.94
+    },
+    {
+      "word": "and",
+      "start": 10.06,
+      "end": 10.42
+    },
+    {
+      "word": "I'll",
+      "start": 10.42,
+      "end": 10.54
+    },
+    {
+      "word": "see",
+      "start": 10.54,
+      "end": 10.66
+    },
+    {
+      "word": "you",
+      "start": 10.66,
+      "end": 10.8
+    },
+    {
+      "word": "in",
+      "start": 10.8,
+      "end": 10.88
+    },
+    {
+      "word": "the",
+      "start": 10.88,
+      "end": 10.98
+    },
+    {
+      "word": "next",
+      "start": 10.98,
+      "end": 11.14
+    },
+    {
+      "word": "one.",
+      "start": 11.14,
+      "end": 11.34
+    }
+  ]
+}

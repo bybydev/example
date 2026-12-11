@@ -1,0 +1,1020 @@
+{
+  "audio": "007.faced-with-overflowing.mp3",
+  "paragraph": 7,
+  "text": "Faced with overflowing queues, most teams reach for an obvious patch. They install an automated AI review bot on every repository and hope it clears the backlog. In practice, a single noisy bot rarely rescues human reviewers. Bots frequently flood pull requests with dozens of low value style nitpicks and speculative warnings, training engineers to collapse the comments and ignore them. Even worse, DX warns that instant bot replies can trick leadership dashboards into looking fast, masking the fact that real human review pickup times are still climbing every quarter.",
+  "transcript": "Faced with overflowing queues, most teens reach for an obvious patch. They install an automated AI review bot on every repository and hope it clears the backlog. In practice, a single noisy bot rarely rescues human reviewers. Bots frequently flood pull requests with dozens of low-value-style nitpicks and speculative warnings, training engineers to collapse the comments and ignore them. Even worse, DX warns that instant bot replies can trick leadership dashboards into looking fast, masking the fact that real human review pickup times are still climbing every quarter.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 30.12,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 5,
+      "word": "teams",
+      "match": "approx",
+      "heard": "teens",
+      "start": 2.2
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Faced",
+      "start": 0.0,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 0.64,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "overflowing",
+      "start": 0.76,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "queues,",
+      "start": 1.24,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 1.84,
+      "end": 2.2,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 2.2,
+      "end": 2.46,
+      "match": "approx",
+      "heard": "teens"
+    },
+    {
+      "word": "reach",
+      "start": 2.46,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 2.68,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 2.94,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "obvious",
+      "start": 3.02,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "patch.",
+      "start": 3.28,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 3.9,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "install",
+      "start": 4.26,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 4.56,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 4.76,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 5.08,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 5.44,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "bot",
+      "start": 5.72,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 6.0,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 6.24,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 6.48,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.0,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "hope",
+      "start": 7.44,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 7.6,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "clears",
+      "start": 7.72,
+      "end": 7.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.96,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "backlog.",
+      "start": 8.1,
+      "end": 8.34,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 8.78,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "practice,",
+      "start": 9.22,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.8,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 9.94,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "noisy",
+      "start": 10.26,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "bot",
+      "start": 10.52,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "rarely",
+      "start": 10.78,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "rescues",
+      "start": 11.16,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 11.78,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "reviewers.",
+      "start": 11.94,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "Bots",
+      "start": 12.72,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "frequently",
+      "start": 13.24,
+      "end": 13.56,
+      "match": "exact"
+    },
+    {
+      "word": "flood",
+      "start": 13.56,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 13.96,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 14.16,
+      "end": 14.52,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 14.52,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "dozens",
+      "start": 14.86,
+      "end": 15.14,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 15.14,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "low",
+      "start": 15.34,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "value",
+      "start": 15.54,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "style",
+      "start": 15.84,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "nitpicks",
+      "start": 16.04,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.5,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "speculative",
+      "start": 16.76,
+      "end": 17.08,
+      "match": "exact"
+    },
+    {
+      "word": "warnings,",
+      "start": 17.08,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "training",
+      "start": 17.82,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 18.24,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 18.66,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "collapse",
+      "start": 18.98,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.26,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "comments",
+      "start": 19.46,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.78,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "ignore",
+      "start": 19.96,
+      "end": 20.18,
+      "match": "exact"
+    },
+    {
+      "word": "them.",
+      "start": 20.18,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 20.64,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "worse,",
+      "start": 20.98,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "DX",
+      "start": 21.52,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "warns",
+      "start": 21.92,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 22.46,
+      "end": 22.58,
+      "match": "exact"
+    },
+    {
+      "word": "instant",
+      "start": 22.58,
+      "end": 22.84,
+      "match": "exact"
+    },
+    {
+      "word": "bot",
+      "start": 22.84,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "replies",
+      "start": 23.1,
+      "end": 23.38,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 23.38,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "trick",
+      "start": 23.74,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "leadership",
+      "start": 23.96,
+      "end": 24.32,
+      "match": "exact"
+    },
+    {
+      "word": "dashboards",
+      "start": 24.32,
+      "end": 24.92,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 24.92,
+      "end": 25.2,
+      "match": "exact"
+    },
+    {
+      "word": "looking",
+      "start": 25.2,
+      "end": 25.38,
+      "match": "exact"
+    },
+    {
+      "word": "fast,",
+      "start": 25.38,
+      "end": 25.74,
+      "match": "exact"
+    },
+    {
+      "word": "masking",
+      "start": 25.74,
+      "end": 26.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 26.44,
+      "end": 26.66,
+      "match": "exact"
+    },
+    {
+      "word": "fact",
+      "start": 26.66,
+      "end": 26.9,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 26.9,
+      "end": 27.08,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 27.08,
+      "end": 27.24,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 27.24,
+      "end": 27.52,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 27.52,
+      "end": 27.78,
+      "match": "exact"
+    },
+    {
+      "word": "pickup",
+      "start": 27.78,
+      "end": 28.06,
+      "match": "exact"
+    },
+    {
+      "word": "times",
+      "start": 28.06,
+      "end": 28.38,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 28.38,
+      "end": 28.58,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 28.58,
+      "end": 28.76,
+      "match": "exact"
+    },
+    {
+      "word": "climbing",
+      "start": 28.76,
+      "end": 29.12,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 29.12,
+      "end": 29.34,
+      "match": "exact"
+    },
+    {
+      "word": "quarter.",
+      "start": 29.34,
+      "end": 29.58,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Faced",
+      "start": 0.0,
+      "end": 0.64
+    },
+    {
+      "word": "with",
+      "start": 0.64,
+      "end": 0.76
+    },
+    {
+      "word": "overflowing",
+      "start": 0.76,
+      "end": 1.24
+    },
+    {
+      "word": "queues,",
+      "start": 1.24,
+      "end": 1.7
+    },
+    {
+      "word": "most",
+      "start": 1.84,
+      "end": 2.2
+    },
+    {
+      "word": "teens",
+      "start": 2.2,
+      "end": 2.46
+    },
+    {
+      "word": "reach",
+      "start": 2.46,
+      "end": 2.68
+    },
+    {
+      "word": "for",
+      "start": 2.68,
+      "end": 2.94
+    },
+    {
+      "word": "an",
+      "start": 2.94,
+      "end": 3.02
+    },
+    {
+      "word": "obvious",
+      "start": 3.02,
+      "end": 3.28
+    },
+    {
+      "word": "patch.",
+      "start": 3.28,
+      "end": 3.64
+    },
+    {
+      "word": "They",
+      "start": 3.9,
+      "end": 4.26
+    },
+    {
+      "word": "install",
+      "start": 4.26,
+      "end": 4.56
+    },
+    {
+      "word": "an",
+      "start": 4.56,
+      "end": 4.76
+    },
+    {
+      "word": "automated",
+      "start": 4.76,
+      "end": 5.08
+    },
+    {
+      "word": "AI",
+      "start": 5.08,
+      "end": 5.44
+    },
+    {
+      "word": "review",
+      "start": 5.44,
+      "end": 5.72
+    },
+    {
+      "word": "bot",
+      "start": 5.72,
+      "end": 6.0
+    },
+    {
+      "word": "on",
+      "start": 6.0,
+      "end": 6.24
+    },
+    {
+      "word": "every",
+      "start": 6.24,
+      "end": 6.48
+    },
+    {
+      "word": "repository",
+      "start": 6.48,
+      "end": 7.0
+    },
+    {
+      "word": "and",
+      "start": 7.0,
+      "end": 7.44
+    },
+    {
+      "word": "hope",
+      "start": 7.44,
+      "end": 7.6
+    },
+    {
+      "word": "it",
+      "start": 7.6,
+      "end": 7.72
+    },
+    {
+      "word": "clears",
+      "start": 7.72,
+      "end": 7.96
+    },
+    {
+      "word": "the",
+      "start": 7.96,
+      "end": 8.1
+    },
+    {
+      "word": "backlog.",
+      "start": 8.1,
+      "end": 8.34
+    },
+    {
+      "word": "In",
+      "start": 8.78,
+      "end": 9.22
+    },
+    {
+      "word": "practice,",
+      "start": 9.22,
+      "end": 9.56
+    },
+    {
+      "word": "a",
+      "start": 9.8,
+      "end": 9.94
+    },
+    {
+      "word": "single",
+      "start": 9.94,
+      "end": 10.26
+    },
+    {
+      "word": "noisy",
+      "start": 10.26,
+      "end": 10.52
+    },
+    {
+      "word": "bot",
+      "start": 10.52,
+      "end": 10.78
+    },
+    {
+      "word": "rarely",
+      "start": 10.78,
+      "end": 11.16
+    },
+    {
+      "word": "rescues",
+      "start": 11.16,
+      "end": 11.78
+    },
+    {
+      "word": "human",
+      "start": 11.78,
+      "end": 11.94
+    },
+    {
+      "word": "reviewers.",
+      "start": 11.94,
+      "end": 12.3
+    },
+    {
+      "word": "Bots",
+      "start": 12.72,
+      "end": 13.24
+    },
+    {
+      "word": "frequently",
+      "start": 13.24,
+      "end": 13.56
+    },
+    {
+      "word": "flood",
+      "start": 13.56,
+      "end": 13.96
+    },
+    {
+      "word": "pull",
+      "start": 13.96,
+      "end": 14.16
+    },
+    {
+      "word": "requests",
+      "start": 14.16,
+      "end": 14.52
+    },
+    {
+      "word": "with",
+      "start": 14.52,
+      "end": 14.86
+    },
+    {
+      "word": "dozens",
+      "start": 14.86,
+      "end": 15.14
+    },
+    {
+      "word": "of",
+      "start": 15.14,
+      "end": 15.34
+    },
+    {
+      "word": "low",
+      "start": 15.34,
+      "end": 15.54
+    },
+    {
+      "word": "-value",
+      "start": 15.54,
+      "end": 15.84
+    },
+    {
+      "word": "-style",
+      "start": 15.84,
+      "end": 16.04
+    },
+    {
+      "word": "nitpicks",
+      "start": 16.04,
+      "end": 16.5
+    },
+    {
+      "word": "and",
+      "start": 16.5,
+      "end": 16.76
+    },
+    {
+      "word": "speculative",
+      "start": 16.76,
+      "end": 17.08
+    },
+    {
+      "word": "warnings,",
+      "start": 17.08,
+      "end": 17.52
+    },
+    {
+      "word": "training",
+      "start": 17.82,
+      "end": 18.24
+    },
+    {
+      "word": "engineers",
+      "start": 18.24,
+      "end": 18.66
+    },
+    {
+      "word": "to",
+      "start": 18.66,
+      "end": 18.98
+    },
+    {
+      "word": "collapse",
+      "start": 18.98,
+      "end": 19.26
+    },
+    {
+      "word": "the",
+      "start": 19.26,
+      "end": 19.46
+    },
+    {
+      "word": "comments",
+      "start": 19.46,
+      "end": 19.78
+    },
+    {
+      "word": "and",
+      "start": 19.78,
+      "end": 19.96
+    },
+    {
+      "word": "ignore",
+      "start": 19.96,
+      "end": 20.18
+    },
+    {
+      "word": "them.",
+      "start": 20.18,
+      "end": 20.42
+    },
+    {
+      "word": "Even",
+      "start": 20.64,
+      "end": 20.98
+    },
+    {
+      "word": "worse,",
+      "start": 20.98,
+      "end": 21.26
+    },
+    {
+      "word": "DX",
+      "start": 21.52,
+      "end": 21.92
+    },
+    {
+      "word": "warns",
+      "start": 21.92,
+      "end": 22.46
+    },
+    {
+      "word": "that",
+      "start": 22.46,
+      "end": 22.58
+    },
+    {
+      "word": "instant",
+      "start": 22.58,
+      "end": 22.84
+    },
+    {
+      "word": "bot",
+      "start": 22.84,
+      "end": 23.1
+    },
+    {
+      "word": "replies",
+      "start": 23.1,
+      "end": 23.38
+    },
+    {
+      "word": "can",
+      "start": 23.38,
+      "end": 23.74
+    },
+    {
+      "word": "trick",
+      "start": 23.74,
+      "end": 23.96
+    },
+    {
+      "word": "leadership",
+      "start": 23.96,
+      "end": 24.32
+    },
+    {
+      "word": "dashboards",
+      "start": 24.32,
+      "end": 24.92
+    },
+    {
+      "word": "into",
+      "start": 24.92,
+      "end": 25.2
+    },
+    {
+      "word": "looking",
+      "start": 25.2,
+      "end": 25.38
+    },
+    {
+      "word": "fast,",
+      "start": 25.38,
+      "end": 25.74
+    },
+    {
+      "word": "masking",
+      "start": 25.74,
+      "end": 26.44
+    },
+    {
+      "word": "the",
+      "start": 26.44,
+      "end": 26.66
+    },
+    {
+      "word": "fact",
+      "start": 26.66,
+      "end": 26.9
+    },
+    {
+      "word": "that",
+      "start": 26.9,
+      "end": 27.08
+    },
+    {
+      "word": "real",
+      "start": 27.08,
+      "end": 27.24
+    },
+    {
+      "word": "human",
+      "start": 27.24,
+      "end": 27.52
+    },
+    {
+      "word": "review",
+      "start": 27.52,
+      "end": 27.78
+    },
+    {
+      "word": "pickup",
+      "start": 27.78,
+      "end": 28.06
+    },
+    {
+      "word": "times",
+      "start": 28.06,
+      "end": 28.38
+    },
+    {
+      "word": "are",
+      "start": 28.38,
+      "end": 28.58
+    },
+    {
+      "word": "still",
+      "start": 28.58,
+      "end": 28.76
+    },
+    {
+      "word": "climbing",
+      "start": 28.76,
+      "end": 29.12
+    },
+    {
+      "word": "every",
+      "start": 29.12,
+      "end": 29.34
+    },
+    {
+      "word": "quarter.",
+      "start": 29.34,
+      "end": 29.58
+    }
+  ]
+}

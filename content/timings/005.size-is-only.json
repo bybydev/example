@@ -1,0 +1,1092 @@
+{
+  "audio": "005.size-is-only.mp3",
+  "paragraph": 5,
+  "text": "Size is only half the problem. AI generated diffs also trigger what reviewers call the almost right illusion. Traditional buggy human code usually looks messy, giving senior engineers instant visual cues to slow down. AI produces spotless, idiomatic syntax that lulls tired reviewers into lowering their guard. Yet when Code Rabbit audited four hundred seventy open source pull requests, AI authored changes contained seventy percent more issues overall than human pull requests. Logic and correctness bugs jumped seventy five percent, error handling and concurrency gaps roughly doubled, readability flaws tripled, and performance inefficiencies appeared nearly eight times more often.",
+  "transcript": "Size is only half the problem. AI-generated diffs also trigger what reviewers call the almost-right illusion. Traditional buggy human code usually looks messy, giving senior engineers instant visual cues to slow down. AI produces spotless, idiomatic syntax that lulls tired reviewers into lowering their guard. Yet when CodeRabbit audited 470 open-source pull requests, AI-authored changes contained 70% more issues overall than human pull requests. requests. Logic and correctness bugs jumped 75%, error handling and concurrency gaps roughly doubled, readability flaws tripled, and performance inefficiencies appeared nearly eight times more often.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 36.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [
+    "requests."
+  ],
+  "words": [
+    {
+      "word": "Size",
+      "start": 0.0,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.62,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 0.84,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 1.02,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.24,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "problem.",
+      "start": 1.4,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 2.1,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "generated",
+      "start": 2.66,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "diffs",
+      "start": 3.14,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 3.56,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "trigger",
+      "start": 3.84,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 4.18,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "reviewers",
+      "start": 4.42,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 4.76,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.0,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 5.24,
+      "end": 5.54,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 5.54,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "illusion.",
+      "start": 5.82,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "Traditional",
+      "start": 6.64,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "buggy",
+      "start": 7.14,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 7.62,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 7.8,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "usually",
+      "start": 8.12,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "looks",
+      "start": 8.42,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "messy,",
+      "start": 8.76,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "giving",
+      "start": 9.2,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "senior",
+      "start": 9.48,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "engineers",
+      "start": 9.82,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "instant",
+      "start": 10.28,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "visual",
+      "start": 10.62,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "cues",
+      "start": 10.96,
+      "end": 11.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.3,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "slow",
+      "start": 11.54,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "down.",
+      "start": 11.72,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 12.28,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "produces",
+      "start": 12.76,
+      "end": 13.08,
+      "match": "exact"
+    },
+    {
+      "word": "spotless,",
+      "start": 13.08,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "idiomatic",
+      "start": 13.9,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "syntax",
+      "start": 14.3,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.74,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "lulls",
+      "start": 15.12,
+      "end": 15.5,
+      "match": "exact"
+    },
+    {
+      "word": "tired",
+      "start": 15.5,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "reviewers",
+      "start": 15.7,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 16.1,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "lowering",
+      "start": 16.44,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 16.74,
+      "end": 16.96,
+      "match": "exact"
+    },
+    {
+      "word": "guard.",
+      "start": 16.96,
+      "end": 17.24,
+      "match": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 17.5,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 18.02,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "Code",
+      "start": 18.14,
+      "end": 18.332,
+      "match": "exact"
+    },
+    {
+      "word": "Rabbit",
+      "start": 18.332,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "audited",
+      "start": 18.62,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 19.04,
+      "end": 19.102,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 19.102,
+      "end": 19.536,
+      "match": "exact"
+    },
+    {
+      "word": "seventy",
+      "start": 19.536,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 19.66,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 20.14,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 20.36,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "requests,",
+      "start": 20.6,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 21.28,
+      "end": 21.7,
+      "match": "exact"
+    },
+    {
+      "word": "authored",
+      "start": 21.7,
+      "end": 22.1,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 22.1,
+      "end": 22.36,
+      "match": "exact"
+    },
+    {
+      "word": "contained",
+      "start": 22.36,
+      "end": 22.76,
+      "match": "exact"
+    },
+    {
+      "word": "seventy",
+      "start": 22.76,
+      "end": 23.12,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 23.12,
+      "end": 23.46,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 23.46,
+      "end": 23.76,
+      "match": "exact"
+    },
+    {
+      "word": "issues",
+      "start": 23.76,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "overall",
+      "start": 24.06,
+      "end": 24.44,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 24.44,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 24.8,
+      "end": 25.04,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 25.04,
+      "end": 25.24,
+      "match": "exact"
+    },
+    {
+      "word": "requests.",
+      "start": 25.24,
+      "end": 25.56,
+      "match": "exact"
+    },
+    {
+      "word": "Logic",
+      "start": 25.96,
+      "end": 26.56,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.56,
+      "end": 26.78,
+      "match": "exact"
+    },
+    {
+      "word": "correctness",
+      "start": 26.78,
+      "end": 27.22,
+      "match": "exact"
+    },
+    {
+      "word": "bugs",
+      "start": 27.22,
+      "end": 27.42,
+      "match": "exact"
+    },
+    {
+      "word": "jumped",
+      "start": 27.42,
+      "end": 27.72,
+      "match": "exact"
+    },
+    {
+      "word": "seventy",
+      "start": 27.72,
+      "end": 28.0,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 28.0,
+      "end": 28.14,
+      "match": "exact"
+    },
+    {
+      "word": "percent,",
+      "start": 28.14,
+      "end": 28.56,
+      "match": "exact"
+    },
+    {
+      "word": "error",
+      "start": 28.56,
+      "end": 29.2,
+      "match": "exact"
+    },
+    {
+      "word": "handling",
+      "start": 29.2,
+      "end": 29.56,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 29.56,
+      "end": 29.82,
+      "match": "exact"
+    },
+    {
+      "word": "concurrency",
+      "start": 29.82,
+      "end": 30.3,
+      "match": "exact"
+    },
+    {
+      "word": "gaps",
+      "start": 30.3,
+      "end": 30.56,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 30.56,
+      "end": 30.88,
+      "match": "exact"
+    },
+    {
+      "word": "doubled,",
+      "start": 30.88,
+      "end": 31.32,
+      "match": "exact"
+    },
+    {
+      "word": "readability",
+      "start": 31.52,
+      "end": 32.06,
+      "match": "exact"
+    },
+    {
+      "word": "flaws",
+      "start": 32.06,
+      "end": 32.36,
+      "match": "exact"
+    },
+    {
+      "word": "tripled,",
+      "start": 32.36,
+      "end": 32.88,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 32.96,
+      "end": 33.22,
+      "match": "exact"
+    },
+    {
+      "word": "performance",
+      "start": 33.22,
+      "end": 33.56,
+      "match": "exact"
+    },
+    {
+      "word": "inefficiencies",
+      "start": 33.56,
+      "end": 34.3,
+      "match": "exact"
+    },
+    {
+      "word": "appeared",
+      "start": 34.3,
+      "end": 34.66,
+      "match": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 34.66,
+      "end": 34.94,
+      "match": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 34.94,
+      "end": 35.22,
+      "match": "exact"
+    },
+    {
+      "word": "times",
+      "start": 35.22,
+      "end": 35.44,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 35.44,
+      "end": 35.68,
+      "match": "exact"
+    },
+    {
+      "word": "often.",
+      "start": 35.68,
+      "end": 35.98,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Size",
+      "start": 0.0,
+      "end": 0.62
+    },
+    {
+      "word": "is",
+      "start": 0.62,
+      "end": 0.84
+    },
+    {
+      "word": "only",
+      "start": 0.84,
+      "end": 1.02
+    },
+    {
+      "word": "half",
+      "start": 1.02,
+      "end": 1.24
+    },
+    {
+      "word": "the",
+      "start": 1.24,
+      "end": 1.4
+    },
+    {
+      "word": "problem.",
+      "start": 1.4,
+      "end": 1.68
+    },
+    {
+      "word": "AI",
+      "start": 2.1,
+      "end": 2.66
+    },
+    {
+      "word": "-generated",
+      "start": 2.66,
+      "end": 3.14
+    },
+    {
+      "word": "diffs",
+      "start": 3.14,
+      "end": 3.56
+    },
+    {
+      "word": "also",
+      "start": 3.56,
+      "end": 3.84
+    },
+    {
+      "word": "trigger",
+      "start": 3.84,
+      "end": 4.18
+    },
+    {
+      "word": "what",
+      "start": 4.18,
+      "end": 4.42
+    },
+    {
+      "word": "reviewers",
+      "start": 4.42,
+      "end": 4.76
+    },
+    {
+      "word": "call",
+      "start": 4.76,
+      "end": 5.0
+    },
+    {
+      "word": "the",
+      "start": 5.0,
+      "end": 5.24
+    },
+    {
+      "word": "almost",
+      "start": 5.24,
+      "end": 5.54
+    },
+    {
+      "word": "-right",
+      "start": 5.54,
+      "end": 5.82
+    },
+    {
+      "word": "illusion.",
+      "start": 5.82,
+      "end": 6.14
+    },
+    {
+      "word": "Traditional",
+      "start": 6.64,
+      "end": 7.14
+    },
+    {
+      "word": "buggy",
+      "start": 7.14,
+      "end": 7.62
+    },
+    {
+      "word": "human",
+      "start": 7.62,
+      "end": 7.8
+    },
+    {
+      "word": "code",
+      "start": 7.8,
+      "end": 8.12
+    },
+    {
+      "word": "usually",
+      "start": 8.12,
+      "end": 8.42
+    },
+    {
+      "word": "looks",
+      "start": 8.42,
+      "end": 8.76
+    },
+    {
+      "word": "messy,",
+      "start": 8.76,
+      "end": 9.04
+    },
+    {
+      "word": "giving",
+      "start": 9.2,
+      "end": 9.48
+    },
+    {
+      "word": "senior",
+      "start": 9.48,
+      "end": 9.82
+    },
+    {
+      "word": "engineers",
+      "start": 9.82,
+      "end": 10.28
+    },
+    {
+      "word": "instant",
+      "start": 10.28,
+      "end": 10.62
+    },
+    {
+      "word": "visual",
+      "start": 10.62,
+      "end": 10.96
+    },
+    {
+      "word": "cues",
+      "start": 10.96,
+      "end": 11.3
+    },
+    {
+      "word": "to",
+      "start": 11.3,
+      "end": 11.54
+    },
+    {
+      "word": "slow",
+      "start": 11.54,
+      "end": 11.72
+    },
+    {
+      "word": "down.",
+      "start": 11.72,
+      "end": 11.98
+    },
+    {
+      "word": "AI",
+      "start": 12.28,
+      "end": 12.76
+    },
+    {
+      "word": "produces",
+      "start": 12.76,
+      "end": 13.08
+    },
+    {
+      "word": "spotless,",
+      "start": 13.08,
+      "end": 13.82
+    },
+    {
+      "word": "idiomatic",
+      "start": 13.9,
+      "end": 14.3
+    },
+    {
+      "word": "syntax",
+      "start": 14.3,
+      "end": 14.74
+    },
+    {
+      "word": "that",
+      "start": 14.74,
+      "end": 15.12
+    },
+    {
+      "word": "lulls",
+      "start": 15.12,
+      "end": 15.5
+    },
+    {
+      "word": "tired",
+      "start": 15.5,
+      "end": 15.7
+    },
+    {
+      "word": "reviewers",
+      "start": 15.7,
+      "end": 16.1
+    },
+    {
+      "word": "into",
+      "start": 16.1,
+      "end": 16.44
+    },
+    {
+      "word": "lowering",
+      "start": 16.44,
+      "end": 16.74
+    },
+    {
+      "word": "their",
+      "start": 16.74,
+      "end": 16.96
+    },
+    {
+      "word": "guard.",
+      "start": 16.96,
+      "end": 17.24
+    },
+    {
+      "word": "Yet",
+      "start": 17.5,
+      "end": 18.02
+    },
+    {
+      "word": "when",
+      "start": 18.02,
+      "end": 18.14
+    },
+    {
+      "word": "CodeRabbit",
+      "start": 18.14,
+      "end": 18.62
+    },
+    {
+      "word": "audited",
+      "start": 18.62,
+      "end": 19.04
+    },
+    {
+      "word": "470",
+      "start": 19.04,
+      "end": 19.66
+    },
+    {
+      "word": "open",
+      "start": 19.66,
+      "end": 20.14
+    },
+    {
+      "word": "-source",
+      "start": 20.14,
+      "end": 20.36
+    },
+    {
+      "word": "pull",
+      "start": 20.36,
+      "end": 20.6
+    },
+    {
+      "word": "requests,",
+      "start": 20.6,
+      "end": 20.92
+    },
+    {
+      "word": "AI",
+      "start": 21.28,
+      "end": 21.7
+    },
+    {
+      "word": "-authored",
+      "start": 21.7,
+      "end": 22.1
+    },
+    {
+      "word": "changes",
+      "start": 22.1,
+      "end": 22.36
+    },
+    {
+      "word": "contained",
+      "start": 22.36,
+      "end": 22.76
+    },
+    {
+      "word": "70",
+      "start": 22.76,
+      "end": 23.12
+    },
+    {
+      "word": "%",
+      "start": 23.12,
+      "end": 23.46
+    },
+    {
+      "word": "more",
+      "start": 23.46,
+      "end": 23.76
+    },
+    {
+      "word": "issues",
+      "start": 23.76,
+      "end": 24.06
+    },
+    {
+      "word": "overall",
+      "start": 24.06,
+      "end": 24.44
+    },
+    {
+      "word": "than",
+      "start": 24.44,
+      "end": 24.8
+    },
+    {
+      "word": "human",
+      "start": 24.8,
+      "end": 25.04
+    },
+    {
+      "word": "pull",
+      "start": 25.04,
+      "end": 25.24
+    },
+    {
+      "word": "requests.",
+      "start": 25.24,
+      "end": 25.56
+    },
+    {
+      "word": "requests.",
+      "start": 25.56,
+      "end": 25.8
+    },
+    {
+      "word": "Logic",
+      "start": 25.96,
+      "end": 26.56
+    },
+    {
+      "word": "and",
+      "start": 26.56,
+      "end": 26.78
+    },
+    {
+      "word": "correctness",
+      "start": 26.78,
+      "end": 27.22
+    },
+    {
+      "word": "bugs",
+      "start": 27.22,
+      "end": 27.42
+    },
+    {
+      "word": "jumped",
+      "start": 27.42,
+      "end": 27.72
+    },
+    {
+      "word": "75%,",
+      "start": 27.72,
+      "end": 28.56
+    },
+    {
+      "word": "error",
+      "start": 28.56,
+      "end": 29.2
+    },
+    {
+      "word": "handling",
+      "start": 29.2,
+      "end": 29.56
+    },
+    {
+      "word": "and",
+      "start": 29.56,
+      "end": 29.82
+    },
+    {
+      "word": "concurrency",
+      "start": 29.82,
+      "end": 30.3
+    },
+    {
+      "word": "gaps",
+      "start": 30.3,
+      "end": 30.56
+    },
+    {
+      "word": "roughly",
+      "start": 30.56,
+      "end": 30.88
+    },
+    {
+      "word": "doubled,",
+      "start": 30.88,
+      "end": 31.32
+    },
+    {
+      "word": "readability",
+      "start": 31.52,
+      "end": 32.06
+    },
+    {
+      "word": "flaws",
+      "start": 32.06,
+      "end": 32.36
+    },
+    {
+      "word": "tripled,",
+      "start": 32.36,
+      "end": 32.88
+    },
+    {
+      "word": "and",
+      "start": 32.96,
+      "end": 33.22
+    },
+    {
+      "word": "performance",
+      "start": 33.22,
+      "end": 33.56
+    },
+    {
+      "word": "inefficiencies",
+      "start": 33.56,
+      "end": 34.3
+    },
+    {
+      "word": "appeared",
+      "start": 34.3,
+      "end": 34.66
+    },
+    {
+      "word": "nearly",
+      "start": 34.66,
+      "end": 34.94
+    },
+    {
+      "word": "eight",
+      "start": 34.94,
+      "end": 35.22
+    },
+    {
+      "word": "times",
+      "start": 35.22,
+      "end": 35.44
+    },
+    {
+      "word": "more",
+      "start": 35.44,
+      "end": 35.68
+    },
+    {
+      "word": "often.",
+      "start": 35.68,
+      "end": 35.98
+    }
+  ]
+}

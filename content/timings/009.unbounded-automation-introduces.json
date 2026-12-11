@@ -1,0 +1,987 @@
+{
+  "audio": "009.unbounded-automation-introduces.mp3",
+  "paragraph": 9,
+  "text": "Unbounded automation introduces two new failure modes of its own. First, when a coding agent automatically replies to an AI reviewer without a strict round cap, both models can bounce revisions back and forth for hours, burning tokens while nudging code sideways. Second, if a team treats an automated approval as permanent and an agent pushes another commit afterward, stale sign offs can quietly pass unverified changes into main. AI reviewers work well as fast first pass filters, never as blind rubber stamps for high stakes code.",
+  "transcript": "Unbounded automation introduces two new failure modes of its own. First, when a coding agent automatically replies to an AI reviewer without a strict round-cab, both models can bounce revisions back and forth for hours, burning tokens while nudging code sideways. Second, if a team treats an automated approval as permanent and an agent pushes another commit afterward, stale sign-offs can quietly pass unverified changes into main. AI reviewers work well as fast first-pass filters, never as blind rubber stamps for high-stakes code.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 27.96,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 25,
+      "word": "cap,",
+      "match": "approx",
+      "heard": "-cab,",
+      "start": 8.08
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Unbounded",
+      "start": 0.0,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "automation",
+      "start": 0.64,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "introduces",
+      "start": 0.9,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 1.5,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 2.0,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "failure",
+      "start": 2.24,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "modes",
+      "start": 2.56,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 2.84,
+      "end": 3.06,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 3.06,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "own.",
+      "start": 3.16,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 3.86,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 4.6,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.92,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 5.0,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 5.2,
+      "end": 5.48,
+      "match": "exact"
+    },
+    {
+      "word": "automatically",
+      "start": 5.48,
+      "end": 5.8,
+      "match": "exact"
+    },
+    {
+      "word": "replies",
+      "start": 5.8,
+      "end": 6.32,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 6.32,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 6.6,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 6.72,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "reviewer",
+      "start": 6.88,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "without",
+      "start": 7.32,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.48,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 7.6,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "round",
+      "start": 7.8,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "cap,",
+      "start": 8.08,
+      "end": 8.32,
+      "match": "approx",
+      "heard": "-cab,"
+    },
+    {
+      "word": "both",
+      "start": 8.48,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 8.9,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 9.2,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "bounce",
+      "start": 9.36,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "revisions",
+      "start": 9.6,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 9.98,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.2,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "forth",
+      "start": 10.34,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 10.6,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "hours,",
+      "start": 10.78,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "burning",
+      "start": 11.36,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 11.68,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 12.04,
+      "end": 12.24,
+      "match": "exact"
+    },
+    {
+      "word": "nudging",
+      "start": 12.24,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 12.56,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "sideways.",
+      "start": 12.72,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 14.04,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 14.78,
+      "end": 15.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.08,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 15.18,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "treats",
+      "start": 15.4,
+      "end": 15.62,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 15.62,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 15.76,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "approval",
+      "start": 16.06,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 16.42,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "permanent",
+      "start": 16.68,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.0,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 17.38,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 17.5,
+      "end": 17.78,
+      "match": "exact"
+    },
+    {
+      "word": "pushes",
+      "start": 17.78,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "another",
+      "start": 17.98,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "commit",
+      "start": 18.26,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "afterward,",
+      "start": 18.54,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "stale",
+      "start": 19.36,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "sign",
+      "start": 19.72,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "offs",
+      "start": 19.96,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 20.14,
+      "end": 20.32,
+      "match": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 20.32,
+      "end": 20.58,
+      "match": "exact"
+    },
+    {
+      "word": "pass",
+      "start": 20.58,
+      "end": 20.88,
+      "match": "exact"
+    },
+    {
+      "word": "unverified",
+      "start": 20.88,
+      "end": 21.5,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 21.5,
+      "end": 21.8,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 21.8,
+      "end": 22.08,
+      "match": "exact"
+    },
+    {
+      "word": "main.",
+      "start": 22.08,
+      "end": 22.28,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 22.82,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "reviewers",
+      "start": 23.34,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 23.66,
+      "end": 23.94,
+      "match": "exact"
+    },
+    {
+      "word": "well",
+      "start": 23.94,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 24.18,
+      "end": 24.3,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 24.3,
+      "end": 24.52,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 24.52,
+      "end": 24.8,
+      "match": "exact"
+    },
+    {
+      "word": "pass",
+      "start": 24.8,
+      "end": 24.98,
+      "match": "exact"
+    },
+    {
+      "word": "filters,",
+      "start": 24.98,
+      "end": 25.38,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 25.56,
+      "end": 25.86,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 25.86,
+      "end": 26.02,
+      "match": "exact"
+    },
+    {
+      "word": "blind",
+      "start": 26.02,
+      "end": 26.26,
+      "match": "exact"
+    },
+    {
+      "word": "rubber",
+      "start": 26.26,
+      "end": 26.44,
+      "match": "exact"
+    },
+    {
+      "word": "stamps",
+      "start": 26.44,
+      "end": 26.72,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 26.72,
+      "end": 26.98,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 26.98,
+      "end": 27.12,
+      "match": "exact"
+    },
+    {
+      "word": "stakes",
+      "start": 27.12,
+      "end": 27.4,
+      "match": "exact"
+    },
+    {
+      "word": "code.",
+      "start": 27.4,
+      "end": 27.6,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Unbounded",
+      "start": 0.0,
+      "end": 0.64
+    },
+    {
+      "word": "automation",
+      "start": 0.64,
+      "end": 0.9
+    },
+    {
+      "word": "introduces",
+      "start": 0.9,
+      "end": 1.5
+    },
+    {
+      "word": "two",
+      "start": 1.5,
+      "end": 2.0
+    },
+    {
+      "word": "new",
+      "start": 2.0,
+      "end": 2.24
+    },
+    {
+      "word": "failure",
+      "start": 2.24,
+      "end": 2.56
+    },
+    {
+      "word": "modes",
+      "start": 2.56,
+      "end": 2.84
+    },
+    {
+      "word": "of",
+      "start": 2.84,
+      "end": 3.06
+    },
+    {
+      "word": "its",
+      "start": 3.06,
+      "end": 3.16
+    },
+    {
+      "word": "own.",
+      "start": 3.16,
+      "end": 3.36
+    },
+    {
+      "word": "First,",
+      "start": 3.86,
+      "end": 4.38
+    },
+    {
+      "word": "when",
+      "start": 4.6,
+      "end": 4.92
+    },
+    {
+      "word": "a",
+      "start": 4.92,
+      "end": 5.0
+    },
+    {
+      "word": "coding",
+      "start": 5.0,
+      "end": 5.2
+    },
+    {
+      "word": "agent",
+      "start": 5.2,
+      "end": 5.48
+    },
+    {
+      "word": "automatically",
+      "start": 5.48,
+      "end": 5.8
+    },
+    {
+      "word": "replies",
+      "start": 5.8,
+      "end": 6.32
+    },
+    {
+      "word": "to",
+      "start": 6.32,
+      "end": 6.6
+    },
+    {
+      "word": "an",
+      "start": 6.6,
+      "end": 6.72
+    },
+    {
+      "word": "AI",
+      "start": 6.72,
+      "end": 6.88
+    },
+    {
+      "word": "reviewer",
+      "start": 6.88,
+      "end": 7.32
+    },
+    {
+      "word": "without",
+      "start": 7.32,
+      "end": 7.48
+    },
+    {
+      "word": "a",
+      "start": 7.48,
+      "end": 7.6
+    },
+    {
+      "word": "strict",
+      "start": 7.6,
+      "end": 7.8
+    },
+    {
+      "word": "round",
+      "start": 7.8,
+      "end": 8.08
+    },
+    {
+      "word": "-cab,",
+      "start": 8.08,
+      "end": 8.32
+    },
+    {
+      "word": "both",
+      "start": 8.48,
+      "end": 8.9
+    },
+    {
+      "word": "models",
+      "start": 8.9,
+      "end": 9.2
+    },
+    {
+      "word": "can",
+      "start": 9.2,
+      "end": 9.36
+    },
+    {
+      "word": "bounce",
+      "start": 9.36,
+      "end": 9.6
+    },
+    {
+      "word": "revisions",
+      "start": 9.6,
+      "end": 9.98
+    },
+    {
+      "word": "back",
+      "start": 9.98,
+      "end": 10.2
+    },
+    {
+      "word": "and",
+      "start": 10.2,
+      "end": 10.34
+    },
+    {
+      "word": "forth",
+      "start": 10.34,
+      "end": 10.6
+    },
+    {
+      "word": "for",
+      "start": 10.6,
+      "end": 10.78
+    },
+    {
+      "word": "hours,",
+      "start": 10.78,
+      "end": 11.2
+    },
+    {
+      "word": "burning",
+      "start": 11.36,
+      "end": 11.68
+    },
+    {
+      "word": "tokens",
+      "start": 11.68,
+      "end": 12.04
+    },
+    {
+      "word": "while",
+      "start": 12.04,
+      "end": 12.24
+    },
+    {
+      "word": "nudging",
+      "start": 12.24,
+      "end": 12.56
+    },
+    {
+      "word": "code",
+      "start": 12.56,
+      "end": 12.72
+    },
+    {
+      "word": "sideways.",
+      "start": 12.72,
+      "end": 13.1
+    },
+    {
+      "word": "Second,",
+      "start": 14.04,
+      "end": 14.56
+    },
+    {
+      "word": "if",
+      "start": 14.78,
+      "end": 15.08
+    },
+    {
+      "word": "a",
+      "start": 15.08,
+      "end": 15.18
+    },
+    {
+      "word": "team",
+      "start": 15.18,
+      "end": 15.4
+    },
+    {
+      "word": "treats",
+      "start": 15.4,
+      "end": 15.62
+    },
+    {
+      "word": "an",
+      "start": 15.62,
+      "end": 15.76
+    },
+    {
+      "word": "automated",
+      "start": 15.76,
+      "end": 16.06
+    },
+    {
+      "word": "approval",
+      "start": 16.06,
+      "end": 16.42
+    },
+    {
+      "word": "as",
+      "start": 16.42,
+      "end": 16.68
+    },
+    {
+      "word": "permanent",
+      "start": 16.68,
+      "end": 17.0
+    },
+    {
+      "word": "and",
+      "start": 17.0,
+      "end": 17.38
+    },
+    {
+      "word": "an",
+      "start": 17.38,
+      "end": 17.5
+    },
+    {
+      "word": "agent",
+      "start": 17.5,
+      "end": 17.78
+    },
+    {
+      "word": "pushes",
+      "start": 17.78,
+      "end": 17.98
+    },
+    {
+      "word": "another",
+      "start": 17.98,
+      "end": 18.26
+    },
+    {
+      "word": "commit",
+      "start": 18.26,
+      "end": 18.54
+    },
+    {
+      "word": "afterward,",
+      "start": 18.54,
+      "end": 18.92
+    },
+    {
+      "word": "stale",
+      "start": 19.36,
+      "end": 19.72
+    },
+    {
+      "word": "sign",
+      "start": 19.72,
+      "end": 19.96
+    },
+    {
+      "word": "-offs",
+      "start": 19.96,
+      "end": 20.14
+    },
+    {
+      "word": "can",
+      "start": 20.14,
+      "end": 20.32
+    },
+    {
+      "word": "quietly",
+      "start": 20.32,
+      "end": 20.58
+    },
+    {
+      "word": "pass",
+      "start": 20.58,
+      "end": 20.88
+    },
+    {
+      "word": "unverified",
+      "start": 20.88,
+      "end": 21.5
+    },
+    {
+      "word": "changes",
+      "start": 21.5,
+      "end": 21.8
+    },
+    {
+      "word": "into",
+      "start": 21.8,
+      "end": 22.08
+    },
+    {
+      "word": "main.",
+      "start": 22.08,
+      "end": 22.28
+    },
+    {
+      "word": "AI",
+      "start": 22.82,
+      "end": 23.34
+    },
+    {
+      "word": "reviewers",
+      "start": 23.34,
+      "end": 23.66
+    },
+    {
+      "word": "work",
+      "start": 23.66,
+      "end": 23.94
+    },
+    {
+      "word": "well",
+      "start": 23.94,
+      "end": 24.18
+    },
+    {
+      "word": "as",
+      "start": 24.18,
+      "end": 24.3
+    },
+    {
+      "word": "fast",
+      "start": 24.3,
+      "end": 24.52
+    },
+    {
+      "word": "first",
+      "start": 24.52,
+      "end": 24.8
+    },
+    {
+      "word": "-pass",
+      "start": 24.8,
+      "end": 24.98
+    },
+    {
+      "word": "filters,",
+      "start": 24.98,
+      "end": 25.38
+    },
+    {
+      "word": "never",
+      "start": 25.56,
+      "end": 25.86
+    },
+    {
+      "word": "as",
+      "start": 25.86,
+      "end": 26.02
+    },
+    {
+      "word": "blind",
+      "start": 26.02,
+      "end": 26.26
+    },
+    {
+      "word": "rubber",
+      "start": 26.26,
+      "end": 26.44
+    },
+    {
+      "word": "stamps",
+      "start": 26.44,
+      "end": 26.72
+    },
+    {
+      "word": "for",
+      "start": 26.72,
+      "end": 26.98
+    },
+    {
+      "word": "high",
+      "start": 26.98,
+      "end": 27.12
+    },
+    {
+      "word": "-stakes",
+      "start": 27.12,
+      "end": 27.4
+    },
+    {
+      "word": "code.",
+      "start": 27.4,
+      "end": 27.6
+    }
+  ]
+}

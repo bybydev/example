@@ -1,0 +1,1049 @@
+{
+  "audio": "003.that-pressure-explains.mp3",
+  "paragraph": 3,
+  "text": "That pressure explains an unusual consensus across the industry. In Qodo's latest code quality survey, developers and engineering leaders were asked to name the primary constraint holding back software delivery. Both groups picked the exact same answer, ranking review and validation ahead of security, workflow integration, cost, and even trusting AI output. Even more telling, fewer than four percent of leaders believe their current processes can keep pace as autonomous agents scale. Over half of surveyed organizations admit they are protecting quality through exhausting manual effort that simply cannot stretch any further.",
+  "transcript": "That pressure explains an unusual consensus across the industry. In Codo's latest code quality survey, developers and engineering leaders were asked to name the primary constraint holding back software delivery. Both groups picked the exact same answer, ranking review and validation ahead of security, workflow integration, cost, and even trusting AI output. Even more telling, fewer than 4% of leaders believe their current processes can keep pace as autonomous agents scale. fail. Over half of surveyed organizations admit they are protecting quality through exhausting manual effort that simply cannot stretch any further.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 33.08,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 10,
+      "word": "Qodo's",
+      "match": "approx",
+      "heard": "Codo's",
+      "start": 4.16
+    }
+  ],
+  "extra_heard": [
+    "fail."
+  ],
+  "words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "pressure",
+      "start": 0.3,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "explains",
+      "start": 0.62,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 1.02,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "unusual",
+      "start": 1.32,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "consensus",
+      "start": 1.58,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 2.12,
+      "end": 2.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.5,
+      "end": 2.76,
+      "match": "exact"
+    },
+    {
+      "word": "industry.",
+      "start": 2.76,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 3.54,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "Qodo's",
+      "start": 4.16,
+      "end": 4.58,
+      "match": "approx",
+      "heard": "Codo's"
+    },
+    {
+      "word": "latest",
+      "start": 4.58,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 4.84,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 5.2,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "survey,",
+      "start": 5.46,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "developers",
+      "start": 6.2,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.64,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 7.0,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "leaders",
+      "start": 7.28,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "were",
+      "start": 7.7,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "asked",
+      "start": 7.94,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.16,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "name",
+      "start": 8.32,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.52,
+      "end": 8.68,
+      "match": "exact"
+    },
+    {
+      "word": "primary",
+      "start": 8.68,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "constraint",
+      "start": 8.98,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "holding",
+      "start": 9.34,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 9.84,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 10.1,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "delivery.",
+      "start": 10.4,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "Both",
+      "start": 11.34,
+      "end": 11.92,
+      "match": "exact"
+    },
+    {
+      "word": "groups",
+      "start": 11.92,
+      "end": 12.24,
+      "match": "exact"
+    },
+    {
+      "word": "picked",
+      "start": 12.24,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.56,
+      "end": 12.78,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 12.78,
+      "end": 13.0,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 13.0,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "answer,",
+      "start": 13.34,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "ranking",
+      "start": 13.86,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 14.18,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.48,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "validation",
+      "start": 14.76,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "ahead",
+      "start": 15.12,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 15.58,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "security,",
+      "start": 15.76,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "workflow",
+      "start": 16.4,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "integration,",
+      "start": 16.76,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "cost,",
+      "start": 17.64,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.22,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 18.34,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "trusting",
+      "start": 18.52,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 18.88,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "output.",
+      "start": 19.2,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 19.88,
+      "end": 20.46,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 20.46,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "telling,",
+      "start": 20.64,
+      "end": 20.9,
+      "match": "exact"
+    },
+    {
+      "word": "fewer",
+      "start": 21.08,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 21.34,
+      "end": 21.52,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 21.52,
+      "end": 21.72,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 21.72,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 21.98,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "leaders",
+      "start": 22.14,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "believe",
+      "start": 22.34,
+      "end": 22.7,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 22.7,
+      "end": 22.92,
+      "match": "exact"
+    },
+    {
+      "word": "current",
+      "start": 22.92,
+      "end": 23.16,
+      "match": "exact"
+    },
+    {
+      "word": "processes",
+      "start": 23.16,
+      "end": 23.62,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 23.62,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 23.96,
+      "end": 24.18,
+      "match": "exact"
+    },
+    {
+      "word": "pace",
+      "start": 24.18,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 24.48,
+      "end": 24.66,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 24.66,
+      "end": 25.0,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 25.0,
+      "end": 25.34,
+      "match": "exact"
+    },
+    {
+      "word": "scale.",
+      "start": 25.34,
+      "end": 25.74,
+      "match": "exact"
+    },
+    {
+      "word": "Over",
+      "start": 26.1,
+      "end": 26.64,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 26.64,
+      "end": 26.92,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 26.92,
+      "end": 27.12,
+      "match": "exact"
+    },
+    {
+      "word": "surveyed",
+      "start": 27.12,
+      "end": 27.5,
+      "match": "exact"
+    },
+    {
+      "word": "organizations",
+      "start": 27.5,
+      "end": 27.72,
+      "match": "exact"
+    },
+    {
+      "word": "admit",
+      "start": 27.72,
+      "end": 28.36,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 28.36,
+      "end": 28.56,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 28.56,
+      "end": 28.64,
+      "match": "exact"
+    },
+    {
+      "word": "protecting",
+      "start": 28.64,
+      "end": 28.96,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 28.96,
+      "end": 29.42,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 29.42,
+      "end": 29.74,
+      "match": "exact"
+    },
+    {
+      "word": "exhausting",
+      "start": 29.74,
+      "end": 30.1,
+      "match": "exact"
+    },
+    {
+      "word": "manual",
+      "start": 30.1,
+      "end": 30.52,
+      "match": "exact"
+    },
+    {
+      "word": "effort",
+      "start": 30.52,
+      "end": 30.94,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 30.94,
+      "end": 31.2,
+      "match": "exact"
+    },
+    {
+      "word": "simply",
+      "start": 31.2,
+      "end": 31.46,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 31.46,
+      "end": 31.72,
+      "match": "exact"
+    },
+    {
+      "word": "stretch",
+      "start": 31.72,
+      "end": 32.1,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 32.1,
+      "end": 32.32,
+      "match": "exact"
+    },
+    {
+      "word": "further.",
+      "start": 32.32,
+      "end": 32.58,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "pressure",
+      "start": 0.3,
+      "end": 0.62
+    },
+    {
+      "word": "explains",
+      "start": 0.62,
+      "end": 1.02
+    },
+    {
+      "word": "an",
+      "start": 1.02,
+      "end": 1.32
+    },
+    {
+      "word": "unusual",
+      "start": 1.32,
+      "end": 1.58
+    },
+    {
+      "word": "consensus",
+      "start": 1.58,
+      "end": 2.12
+    },
+    {
+      "word": "across",
+      "start": 2.12,
+      "end": 2.5
+    },
+    {
+      "word": "the",
+      "start": 2.5,
+      "end": 2.76
+    },
+    {
+      "word": "industry.",
+      "start": 2.76,
+      "end": 3.14
+    },
+    {
+      "word": "In",
+      "start": 3.54,
+      "end": 4.16
+    },
+    {
+      "word": "Codo's",
+      "start": 4.16,
+      "end": 4.58
+    },
+    {
+      "word": "latest",
+      "start": 4.58,
+      "end": 4.84
+    },
+    {
+      "word": "code",
+      "start": 4.84,
+      "end": 5.2
+    },
+    {
+      "word": "quality",
+      "start": 5.2,
+      "end": 5.46
+    },
+    {
+      "word": "survey,",
+      "start": 5.46,
+      "end": 5.94
+    },
+    {
+      "word": "developers",
+      "start": 6.2,
+      "end": 6.64
+    },
+    {
+      "word": "and",
+      "start": 6.64,
+      "end": 7.0
+    },
+    {
+      "word": "engineering",
+      "start": 7.0,
+      "end": 7.28
+    },
+    {
+      "word": "leaders",
+      "start": 7.28,
+      "end": 7.7
+    },
+    {
+      "word": "were",
+      "start": 7.7,
+      "end": 7.94
+    },
+    {
+      "word": "asked",
+      "start": 7.94,
+      "end": 8.16
+    },
+    {
+      "word": "to",
+      "start": 8.16,
+      "end": 8.32
+    },
+    {
+      "word": "name",
+      "start": 8.32,
+      "end": 8.52
+    },
+    {
+      "word": "the",
+      "start": 8.52,
+      "end": 8.68
+    },
+    {
+      "word": "primary",
+      "start": 8.68,
+      "end": 8.98
+    },
+    {
+      "word": "constraint",
+      "start": 8.98,
+      "end": 9.34
+    },
+    {
+      "word": "holding",
+      "start": 9.34,
+      "end": 9.84
+    },
+    {
+      "word": "back",
+      "start": 9.84,
+      "end": 10.1
+    },
+    {
+      "word": "software",
+      "start": 10.1,
+      "end": 10.4
+    },
+    {
+      "word": "delivery.",
+      "start": 10.4,
+      "end": 10.8
+    },
+    {
+      "word": "Both",
+      "start": 11.34,
+      "end": 11.92
+    },
+    {
+      "word": "groups",
+      "start": 11.92,
+      "end": 12.24
+    },
+    {
+      "word": "picked",
+      "start": 12.24,
+      "end": 12.56
+    },
+    {
+      "word": "the",
+      "start": 12.56,
+      "end": 12.78
+    },
+    {
+      "word": "exact",
+      "start": 12.78,
+      "end": 13.0
+    },
+    {
+      "word": "same",
+      "start": 13.0,
+      "end": 13.34
+    },
+    {
+      "word": "answer,",
+      "start": 13.34,
+      "end": 13.72
+    },
+    {
+      "word": "ranking",
+      "start": 13.86,
+      "end": 14.18
+    },
+    {
+      "word": "review",
+      "start": 14.18,
+      "end": 14.48
+    },
+    {
+      "word": "and",
+      "start": 14.48,
+      "end": 14.76
+    },
+    {
+      "word": "validation",
+      "start": 14.76,
+      "end": 15.12
+    },
+    {
+      "word": "ahead",
+      "start": 15.12,
+      "end": 15.58
+    },
+    {
+      "word": "of",
+      "start": 15.58,
+      "end": 15.76
+    },
+    {
+      "word": "security,",
+      "start": 15.76,
+      "end": 16.02
+    },
+    {
+      "word": "workflow",
+      "start": 16.4,
+      "end": 16.76
+    },
+    {
+      "word": "integration,",
+      "start": 16.76,
+      "end": 17.16
+    },
+    {
+      "word": "cost,",
+      "start": 17.64,
+      "end": 18.1
+    },
+    {
+      "word": "and",
+      "start": 18.22,
+      "end": 18.34
+    },
+    {
+      "word": "even",
+      "start": 18.34,
+      "end": 18.52
+    },
+    {
+      "word": "trusting",
+      "start": 18.52,
+      "end": 18.88
+    },
+    {
+      "word": "AI",
+      "start": 18.88,
+      "end": 19.2
+    },
+    {
+      "word": "output.",
+      "start": 19.2,
+      "end": 19.56
+    },
+    {
+      "word": "Even",
+      "start": 19.88,
+      "end": 20.46
+    },
+    {
+      "word": "more",
+      "start": 20.46,
+      "end": 20.64
+    },
+    {
+      "word": "telling,",
+      "start": 20.64,
+      "end": 20.9
+    },
+    {
+      "word": "fewer",
+      "start": 21.08,
+      "end": 21.34
+    },
+    {
+      "word": "than",
+      "start": 21.34,
+      "end": 21.52
+    },
+    {
+      "word": "4",
+      "start": 21.52,
+      "end": 21.72
+    },
+    {
+      "word": "%",
+      "start": 21.72,
+      "end": 21.98
+    },
+    {
+      "word": "of",
+      "start": 21.98,
+      "end": 22.14
+    },
+    {
+      "word": "leaders",
+      "start": 22.14,
+      "end": 22.34
+    },
+    {
+      "word": "believe",
+      "start": 22.34,
+      "end": 22.7
+    },
+    {
+      "word": "their",
+      "start": 22.7,
+      "end": 22.92
+    },
+    {
+      "word": "current",
+      "start": 22.92,
+      "end": 23.16
+    },
+    {
+      "word": "processes",
+      "start": 23.16,
+      "end": 23.62
+    },
+    {
+      "word": "can",
+      "start": 23.62,
+      "end": 23.96
+    },
+    {
+      "word": "keep",
+      "start": 23.96,
+      "end": 24.18
+    },
+    {
+      "word": "pace",
+      "start": 24.18,
+      "end": 24.48
+    },
+    {
+      "word": "as",
+      "start": 24.48,
+      "end": 24.66
+    },
+    {
+      "word": "autonomous",
+      "start": 24.66,
+      "end": 25.0
+    },
+    {
+      "word": "agents",
+      "start": 25.0,
+      "end": 25.34
+    },
+    {
+      "word": "scale.",
+      "start": 25.34,
+      "end": 25.74
+    },
+    {
+      "word": "fail.",
+      "start": 25.74,
+      "end": 25.92
+    },
+    {
+      "word": "Over",
+      "start": 26.1,
+      "end": 26.64
+    },
+    {
+      "word": "half",
+      "start": 26.64,
+      "end": 26.92
+    },
+    {
+      "word": "of",
+      "start": 26.92,
+      "end": 27.12
+    },
+    {
+      "word": "surveyed",
+      "start": 27.12,
+      "end": 27.5
+    },
+    {
+      "word": "organizations",
+      "start": 27.5,
+      "end": 27.72
+    },
+    {
+      "word": "admit",
+      "start": 27.72,
+      "end": 28.36
+    },
+    {
+      "word": "they",
+      "start": 28.36,
+      "end": 28.56
+    },
+    {
+      "word": "are",
+      "start": 28.56,
+      "end": 28.64
+    },
+    {
+      "word": "protecting",
+      "start": 28.64,
+      "end": 28.96
+    },
+    {
+      "word": "quality",
+      "start": 28.96,
+      "end": 29.42
+    },
+    {
+      "word": "through",
+      "start": 29.42,
+      "end": 29.74
+    },
+    {
+      "word": "exhausting",
+      "start": 29.74,
+      "end": 30.1
+    },
+    {
+      "word": "manual",
+      "start": 30.1,
+      "end": 30.52
+    },
+    {
+      "word": "effort",
+      "start": 30.52,
+      "end": 30.94
+    },
+    {
+      "word": "that",
+      "start": 30.94,
+      "end": 31.2
+    },
+    {
+      "word": "simply",
+      "start": 31.2,
+      "end": 31.46
+    },
+    {
+      "word": "cannot",
+      "start": 31.46,
+      "end": 31.72
+    },
+    {
+      "word": "stretch",
+      "start": 31.72,
+      "end": 32.1
+    },
+    {
+      "word": "any",
+      "start": 32.1,
+      "end": 32.32
+    },
+    {
+      "word": "further.",
+      "start": 32.32,
+      "end": 32.58
+    }
+  ]
+}

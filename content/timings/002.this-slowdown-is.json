@@ -1,0 +1,1086 @@
+{
+  "audio": "002.this-slowdown-is.mp3",
+  "paragraph": 2,
+  "text": "This slowdown is not a quirk of one benchmark. Across more than five hundred organizations tracked by DX, weekly engineering throughput jumped seventy five percent over a single year, and median pull request size more than doubled. Yet teams with the heaviest share of AI authored code waited over twice as long for a first review. A separate Harvard study covering six hundred fifty five companies spotted the exact same squeeze. Adopting coding agents lifted lines written by forty four percent and opened thirty six percent more pull requests, while time from submission to merge stretched nearly two extra days.",
+  "transcript": "This slowdown is not a quirk of one benchmark. Across more than 500 organizations tracked by DX, weekly engineering throughput jumped 75% over a single year, and median pull request size more than doubled. Yet teams with the heaviest share of AI-authored code waited over twice as long for a first review. A separate Harvard study covering 655 companies spotted the exact same squeeze. Adopting coding agents lifted lines written by 44% and opened 36% more pull requests, while time from submission to merge stretched nearly two extra days.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 31.28,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "This",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "slowdown",
+      "start": 0.26,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.68,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 0.84,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.98,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "quirk",
+      "start": 1.06,
+      "end": 1.3,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.3,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 1.44,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "benchmark.",
+      "start": 1.56,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "Across",
+      "start": 2.26,
+      "end": 2.76,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 2.76,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 3.04,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 3.2,
+      "end": 3.243,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 3.243,
+      "end": 3.54,
+      "match": "exact"
+    },
+    {
+      "word": "organizations",
+      "start": 3.54,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "tracked",
+      "start": 4.12,
+      "end": 4.62,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 4.62,
+      "end": 4.88,
+      "match": "exact"
+    },
+    {
+      "word": "DX,",
+      "start": 4.88,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "weekly",
+      "start": 5.56,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 5.94,
+      "end": 6.32,
+      "match": "exact"
+    },
+    {
+      "word": "throughput",
+      "start": 6.32,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "jumped",
+      "start": 6.66,
+      "end": 7.1,
+      "match": "exact"
+    },
+    {
+      "word": "seventy",
+      "start": 7.1,
+      "end": 7.327,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 7.327,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 7.44,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 8.08,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.38,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 8.54,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "year,",
+      "start": 8.78,
+      "end": 9.14,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.26,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "median",
+      "start": 9.54,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 9.88,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 10.06,
+      "end": 10.32,
+      "match": "exact"
+    },
+    {
+      "word": "size",
+      "start": 10.32,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 10.7,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 10.98,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "doubled.",
+      "start": 11.1,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 11.6,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 12.1,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 12.36,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.56,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "heaviest",
+      "start": 12.66,
+      "end": 13.0,
+      "match": "exact"
+    },
+    {
+      "word": "share",
+      "start": 13.0,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.2,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 13.38,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "authored",
+      "start": 13.6,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 13.92,
+      "end": 14.2,
+      "match": "exact"
+    },
+    {
+      "word": "waited",
+      "start": 14.2,
+      "end": 14.52,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 14.52,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "twice",
+      "start": 14.72,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 15.0,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "long",
+      "start": 15.22,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 15.42,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.64,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 15.76,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "review.",
+      "start": 15.94,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 16.54,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 17.1,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "Harvard",
+      "start": 17.36,
+      "end": 17.6,
+      "match": "exact"
+    },
+    {
+      "word": "study",
+      "start": 17.6,
+      "end": 17.92,
+      "match": "exact"
+    },
+    {
+      "word": "covering",
+      "start": 17.92,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 18.34,
+      "end": 18.425,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 18.425,
+      "end": 19.024,
+      "match": "exact"
+    },
+    {
+      "word": "fifty",
+      "start": 19.024,
+      "end": 19.195,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 19.195,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "companies",
+      "start": 19.28,
+      "end": 19.76,
+      "match": "exact"
+    },
+    {
+      "word": "spotted",
+      "start": 19.76,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.1,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 20.3,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 20.5,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "squeeze.",
+      "start": 20.86,
+      "end": 21.26,
+      "match": "exact"
+    },
+    {
+      "word": "Adopting",
+      "start": 21.9,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 22.46,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 22.64,
+      "end": 23.06,
+      "match": "exact"
+    },
+    {
+      "word": "lifted",
+      "start": 23.06,
+      "end": 23.32,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 23.32,
+      "end": 23.66,
+      "match": "exact"
+    },
+    {
+      "word": "written",
+      "start": 23.66,
+      "end": 23.96,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 23.96,
+      "end": 24.12,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 24.12,
+      "end": 24.373,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 24.373,
+      "end": 24.5,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 24.5,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 24.88,
+      "end": 25.12,
+      "match": "exact"
+    },
+    {
+      "word": "opened",
+      "start": 25.12,
+      "end": 25.38,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 25.38,
+      "end": 25.62,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 25.62,
+      "end": 25.74,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 25.74,
+      "end": 26.1,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 26.1,
+      "end": 26.54,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 26.54,
+      "end": 26.76,
+      "match": "exact"
+    },
+    {
+      "word": "requests,",
+      "start": 26.76,
+      "end": 27.18,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 27.18,
+      "end": 27.74,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 27.74,
+      "end": 28.1,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 28.1,
+      "end": 28.24,
+      "match": "exact"
+    },
+    {
+      "word": "submission",
+      "start": 28.24,
+      "end": 28.6,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 28.6,
+      "end": 28.84,
+      "match": "exact"
+    },
+    {
+      "word": "merge",
+      "start": 28.84,
+      "end": 29.08,
+      "match": "exact"
+    },
+    {
+      "word": "stretched",
+      "start": 29.08,
+      "end": 29.44,
+      "match": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 29.44,
+      "end": 29.74,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 29.74,
+      "end": 30.0,
+      "match": "exact"
+    },
+    {
+      "word": "extra",
+      "start": 30.0,
+      "end": 30.36,
+      "match": "exact"
+    },
+    {
+      "word": "days.",
+      "start": 30.36,
+      "end": 30.7,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "This",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "slowdown",
+      "start": 0.26,
+      "end": 0.68
+    },
+    {
+      "word": "is",
+      "start": 0.68,
+      "end": 0.84
+    },
+    {
+      "word": "not",
+      "start": 0.84,
+      "end": 0.98
+    },
+    {
+      "word": "a",
+      "start": 0.98,
+      "end": 1.06
+    },
+    {
+      "word": "quirk",
+      "start": 1.06,
+      "end": 1.3
+    },
+    {
+      "word": "of",
+      "start": 1.3,
+      "end": 1.44
+    },
+    {
+      "word": "one",
+      "start": 1.44,
+      "end": 1.56
+    },
+    {
+      "word": "benchmark.",
+      "start": 1.56,
+      "end": 2.0
+    },
+    {
+      "word": "Across",
+      "start": 2.26,
+      "end": 2.76
+    },
+    {
+      "word": "more",
+      "start": 2.76,
+      "end": 3.04
+    },
+    {
+      "word": "than",
+      "start": 3.04,
+      "end": 3.2
+    },
+    {
+      "word": "500",
+      "start": 3.2,
+      "end": 3.54
+    },
+    {
+      "word": "organizations",
+      "start": 3.54,
+      "end": 4.12
+    },
+    {
+      "word": "tracked",
+      "start": 4.12,
+      "end": 4.62
+    },
+    {
+      "word": "by",
+      "start": 4.62,
+      "end": 4.88
+    },
+    {
+      "word": "DX,",
+      "start": 4.88,
+      "end": 5.22
+    },
+    {
+      "word": "weekly",
+      "start": 5.56,
+      "end": 5.94
+    },
+    {
+      "word": "engineering",
+      "start": 5.94,
+      "end": 6.32
+    },
+    {
+      "word": "throughput",
+      "start": 6.32,
+      "end": 6.66
+    },
+    {
+      "word": "jumped",
+      "start": 6.66,
+      "end": 7.1
+    },
+    {
+      "word": "75",
+      "start": 7.1,
+      "end": 7.44
+    },
+    {
+      "word": "%",
+      "start": 7.44,
+      "end": 8.08
+    },
+    {
+      "word": "over",
+      "start": 8.08,
+      "end": 8.38
+    },
+    {
+      "word": "a",
+      "start": 8.38,
+      "end": 8.54
+    },
+    {
+      "word": "single",
+      "start": 8.54,
+      "end": 8.78
+    },
+    {
+      "word": "year,",
+      "start": 8.78,
+      "end": 9.14
+    },
+    {
+      "word": "and",
+      "start": 9.26,
+      "end": 9.54
+    },
+    {
+      "word": "median",
+      "start": 9.54,
+      "end": 9.88
+    },
+    {
+      "word": "pull",
+      "start": 9.88,
+      "end": 10.06
+    },
+    {
+      "word": "request",
+      "start": 10.06,
+      "end": 10.32
+    },
+    {
+      "word": "size",
+      "start": 10.32,
+      "end": 10.7
+    },
+    {
+      "word": "more",
+      "start": 10.7,
+      "end": 10.98
+    },
+    {
+      "word": "than",
+      "start": 10.98,
+      "end": 11.1
+    },
+    {
+      "word": "doubled.",
+      "start": 11.1,
+      "end": 11.4
+    },
+    {
+      "word": "Yet",
+      "start": 11.6,
+      "end": 12.1
+    },
+    {
+      "word": "teams",
+      "start": 12.1,
+      "end": 12.36
+    },
+    {
+      "word": "with",
+      "start": 12.36,
+      "end": 12.56
+    },
+    {
+      "word": "the",
+      "start": 12.56,
+      "end": 12.66
+    },
+    {
+      "word": "heaviest",
+      "start": 12.66,
+      "end": 13.0
+    },
+    {
+      "word": "share",
+      "start": 13.0,
+      "end": 13.2
+    },
+    {
+      "word": "of",
+      "start": 13.2,
+      "end": 13.38
+    },
+    {
+      "word": "AI",
+      "start": 13.38,
+      "end": 13.6
+    },
+    {
+      "word": "-authored",
+      "start": 13.6,
+      "end": 13.92
+    },
+    {
+      "word": "code",
+      "start": 13.92,
+      "end": 14.2
+    },
+    {
+      "word": "waited",
+      "start": 14.2,
+      "end": 14.52
+    },
+    {
+      "word": "over",
+      "start": 14.52,
+      "end": 14.72
+    },
+    {
+      "word": "twice",
+      "start": 14.72,
+      "end": 15.0
+    },
+    {
+      "word": "as",
+      "start": 15.0,
+      "end": 15.22
+    },
+    {
+      "word": "long",
+      "start": 15.22,
+      "end": 15.42
+    },
+    {
+      "word": "for",
+      "start": 15.42,
+      "end": 15.64
+    },
+    {
+      "word": "a",
+      "start": 15.64,
+      "end": 15.76
+    },
+    {
+      "word": "first",
+      "start": 15.76,
+      "end": 15.94
+    },
+    {
+      "word": "review.",
+      "start": 15.94,
+      "end": 16.22
+    },
+    {
+      "word": "A",
+      "start": 16.54,
+      "end": 17.1
+    },
+    {
+      "word": "separate",
+      "start": 17.1,
+      "end": 17.36
+    },
+    {
+      "word": "Harvard",
+      "start": 17.36,
+      "end": 17.6
+    },
+    {
+      "word": "study",
+      "start": 17.6,
+      "end": 17.92
+    },
+    {
+      "word": "covering",
+      "start": 17.92,
+      "end": 18.34
+    },
+    {
+      "word": "655",
+      "start": 18.34,
+      "end": 19.28
+    },
+    {
+      "word": "companies",
+      "start": 19.28,
+      "end": 19.76
+    },
+    {
+      "word": "spotted",
+      "start": 19.76,
+      "end": 20.1
+    },
+    {
+      "word": "the",
+      "start": 20.1,
+      "end": 20.3
+    },
+    {
+      "word": "exact",
+      "start": 20.3,
+      "end": 20.5
+    },
+    {
+      "word": "same",
+      "start": 20.5,
+      "end": 20.86
+    },
+    {
+      "word": "squeeze.",
+      "start": 20.86,
+      "end": 21.26
+    },
+    {
+      "word": "Adopting",
+      "start": 21.9,
+      "end": 22.46
+    },
+    {
+      "word": "coding",
+      "start": 22.46,
+      "end": 22.64
+    },
+    {
+      "word": "agents",
+      "start": 22.64,
+      "end": 23.06
+    },
+    {
+      "word": "lifted",
+      "start": 23.06,
+      "end": 23.32
+    },
+    {
+      "word": "lines",
+      "start": 23.32,
+      "end": 23.66
+    },
+    {
+      "word": "written",
+      "start": 23.66,
+      "end": 23.96
+    },
+    {
+      "word": "by",
+      "start": 23.96,
+      "end": 24.12
+    },
+    {
+      "word": "44",
+      "start": 24.12,
+      "end": 24.5
+    },
+    {
+      "word": "%",
+      "start": 24.5,
+      "end": 24.88
+    },
+    {
+      "word": "and",
+      "start": 24.88,
+      "end": 25.12
+    },
+    {
+      "word": "opened",
+      "start": 25.12,
+      "end": 25.38
+    },
+    {
+      "word": "36",
+      "start": 25.38,
+      "end": 25.74
+    },
+    {
+      "word": "%",
+      "start": 25.74,
+      "end": 26.1
+    },
+    {
+      "word": "more",
+      "start": 26.1,
+      "end": 26.54
+    },
+    {
+      "word": "pull",
+      "start": 26.54,
+      "end": 26.76
+    },
+    {
+      "word": "requests,",
+      "start": 26.76,
+      "end": 27.18
+    },
+    {
+      "word": "while",
+      "start": 27.18,
+      "end": 27.74
+    },
+    {
+      "word": "time",
+      "start": 27.74,
+      "end": 28.1
+    },
+    {
+      "word": "from",
+      "start": 28.1,
+      "end": 28.24
+    },
+    {
+      "word": "submission",
+      "start": 28.24,
+      "end": 28.6
+    },
+    {
+      "word": "to",
+      "start": 28.6,
+      "end": 28.84
+    },
+    {
+      "word": "merge",
+      "start": 28.84,
+      "end": 29.08
+    },
+    {
+      "word": "stretched",
+      "start": 29.08,
+      "end": 29.44
+    },
+    {
+      "word": "nearly",
+      "start": 29.44,
+      "end": 29.74
+    },
+    {
+      "word": "two",
+      "start": 29.74,
+      "end": 30.0
+    },
+    {
+      "word": "extra",
+      "start": 30.0,
+      "end": 30.36
+    },
+    {
+      "word": "days.",
+      "start": 30.36,
+      "end": 30.7
+    }
+  ]
+}

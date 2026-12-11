@@ -1,0 +1,1127 @@
+{
+  "audio": "015.to-see-reality.mp3",
+  "paragraph": 15,
+  "text": "To see reality clearly, segment every pull request by contribution type, separating unassisted human code, AI assisted work, and fully agentic pull requests. Then track four delivery signals together. First, measure time to first human review separately from automated bot comments so fast bots never hide slow human queues. Second, monitor thirty day acceptance rate next to adoption to spot code being abandoned in review. Third, watch median pull request size against your four hundred line ceiling. Finally, track rework and escaped defect rates by risk tier so you know immediately if an automated lane is letting bugs slip into production.",
+  "transcript": "To see reality clearly, segment every pull request by contribution type, separating unassisted human code, AI-assisted work, and fully agentic pull requests. Then track four delivery signals together. First, measure time to first human review separately from automated bot comments so fast. Bots never hide slow human queues. Second, monitor 30-day acceptance rate next to adoption to spot code being abandoned in review. Third, watch median pull request size against your 400-line ceiling. Finally, track rework and escaped defect rates by risk tier so you know immediately if an automated lane is letting bugs slip into production.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 34.12,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 0.24,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "reality",
+      "start": 0.36,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "clearly,",
+      "start": 0.66,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "segment",
+      "start": 1.28,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.6,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 1.86,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 2.14,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 2.44,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "contribution",
+      "start": 2.68,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "type,",
+      "start": 3.04,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "separating",
+      "start": 3.68,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "unassisted",
+      "start": 4.04,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 4.64,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "code,",
+      "start": 4.86,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 5.4,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "assisted",
+      "start": 5.7,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "work,",
+      "start": 6.08,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.54,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "fully",
+      "start": 6.88,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "agentic",
+      "start": 7.12,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 7.58,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "requests.",
+      "start": 7.7,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "Then",
+      "start": 8.5,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "track",
+      "start": 9.1,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 9.36,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "delivery",
+      "start": 9.6,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "signals",
+      "start": 9.92,
+      "end": 10.22,
+      "match": "exact"
+    },
+    {
+      "word": "together.",
+      "start": 10.22,
+      "end": 10.56,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 11.04,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "measure",
+      "start": 11.78,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 12.12,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.42,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 12.58,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 12.82,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 13.1,
+      "end": 13.32,
+      "match": "exact"
+    },
+    {
+      "word": "separately",
+      "start": 13.32,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 13.72,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 14.08,
+      "end": 14.42,
+      "match": "exact"
+    },
+    {
+      "word": "bot",
+      "start": 14.42,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "comments",
+      "start": 14.7,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 15.04,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 15.26,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "bots",
+      "start": 15.86,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 16.26,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "hide",
+      "start": 16.46,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "slow",
+      "start": 16.74,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 16.94,
+      "end": 17.2,
+      "match": "exact"
+    },
+    {
+      "word": "queues.",
+      "start": 17.2,
+      "end": 17.56,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 18.06,
+      "end": 18.48,
+      "match": "exact"
+    },
+    {
+      "word": "monitor",
+      "start": 18.72,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 19.18,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "day",
+      "start": 19.48,
+      "end": 19.74,
+      "match": "exact"
+    },
+    {
+      "word": "acceptance",
+      "start": 19.74,
+      "end": 19.94,
+      "match": "exact"
+    },
+    {
+      "word": "rate",
+      "start": 19.94,
+      "end": 20.34,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 20.34,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 20.54,
+      "end": 20.7,
+      "match": "exact"
+    },
+    {
+      "word": "adoption",
+      "start": 20.7,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 20.92,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "spot",
+      "start": 21.38,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 21.54,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "being",
+      "start": 21.76,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "abandoned",
+      "start": 21.98,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 22.34,
+      "end": 22.56,
+      "match": "exact"
+    },
+    {
+      "word": "review.",
+      "start": 22.56,
+      "end": 22.72,
+      "match": "exact"
+    },
+    {
+      "word": "Third,",
+      "start": 23.04,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "watch",
+      "start": 23.88,
+      "end": 24.24,
+      "match": "exact"
+    },
+    {
+      "word": "median",
+      "start": 24.24,
+      "end": 24.6,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 24.6,
+      "end": 24.82,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 24.82,
+      "end": 25.12,
+      "match": "exact"
+    },
+    {
+      "word": "size",
+      "start": 25.12,
+      "end": 25.36,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 25.36,
+      "end": 25.66,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 25.66,
+      "end": 25.88,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 25.88,
+      "end": 25.915,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 25.915,
+      "end": 26.16,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 26.16,
+      "end": 26.48,
+      "match": "exact"
+    },
+    {
+      "word": "ceiling.",
+      "start": 26.48,
+      "end": 26.8,
+      "match": "exact"
+    },
+    {
+      "word": "Finally,",
+      "start": 26.8,
+      "end": 27.58,
+      "match": "exact"
+    },
+    {
+      "word": "track",
+      "start": 27.94,
+      "end": 28.36,
+      "match": "exact"
+    },
+    {
+      "word": "rework",
+      "start": 28.36,
+      "end": 28.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 28.64,
+      "end": 28.94,
+      "match": "exact"
+    },
+    {
+      "word": "escaped",
+      "start": 28.94,
+      "end": 29.22,
+      "match": "exact"
+    },
+    {
+      "word": "defect",
+      "start": 29.22,
+      "end": 29.56,
+      "match": "exact"
+    },
+    {
+      "word": "rates",
+      "start": 29.56,
+      "end": 29.9,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 29.9,
+      "end": 30.1,
+      "match": "exact"
+    },
+    {
+      "word": "risk",
+      "start": 30.1,
+      "end": 30.34,
+      "match": "exact"
+    },
+    {
+      "word": "tier",
+      "start": 30.34,
+      "end": 30.54,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 30.54,
+      "end": 30.82,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 30.82,
+      "end": 30.94,
+      "match": "exact"
+    },
+    {
+      "word": "know",
+      "start": 30.94,
+      "end": 31.06,
+      "match": "exact"
+    },
+    {
+      "word": "immediately",
+      "start": 31.06,
+      "end": 31.36,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 31.36,
+      "end": 31.66,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 31.66,
+      "end": 31.74,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 31.74,
+      "end": 32.02,
+      "match": "exact"
+    },
+    {
+      "word": "lane",
+      "start": 32.02,
+      "end": 32.34,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 32.34,
+      "end": 32.52,
+      "match": "exact"
+    },
+    {
+      "word": "letting",
+      "start": 32.52,
+      "end": 32.68,
+      "match": "exact"
+    },
+    {
+      "word": "bugs",
+      "start": 32.68,
+      "end": 32.94,
+      "match": "exact"
+    },
+    {
+      "word": "slip",
+      "start": 32.94,
+      "end": 33.14,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 33.14,
+      "end": 33.32,
+      "match": "exact"
+    },
+    {
+      "word": "production.",
+      "start": 33.32,
+      "end": 33.58,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "see",
+      "start": 0.24,
+      "end": 0.36
+    },
+    {
+      "word": "reality",
+      "start": 0.36,
+      "end": 0.66
+    },
+    {
+      "word": "clearly,",
+      "start": 0.66,
+      "end": 1.0
+    },
+    {
+      "word": "segment",
+      "start": 1.28,
+      "end": 1.6
+    },
+    {
+      "word": "every",
+      "start": 1.6,
+      "end": 1.86
+    },
+    {
+      "word": "pull",
+      "start": 1.86,
+      "end": 2.14
+    },
+    {
+      "word": "request",
+      "start": 2.14,
+      "end": 2.44
+    },
+    {
+      "word": "by",
+      "start": 2.44,
+      "end": 2.68
+    },
+    {
+      "word": "contribution",
+      "start": 2.68,
+      "end": 3.04
+    },
+    {
+      "word": "type,",
+      "start": 3.04,
+      "end": 3.52
+    },
+    {
+      "word": "separating",
+      "start": 3.68,
+      "end": 4.04
+    },
+    {
+      "word": "unassisted",
+      "start": 4.04,
+      "end": 4.64
+    },
+    {
+      "word": "human",
+      "start": 4.64,
+      "end": 4.86
+    },
+    {
+      "word": "code,",
+      "start": 4.86,
+      "end": 5.18
+    },
+    {
+      "word": "AI",
+      "start": 5.4,
+      "end": 5.7
+    },
+    {
+      "word": "-assisted",
+      "start": 5.7,
+      "end": 6.08
+    },
+    {
+      "word": "work,",
+      "start": 6.08,
+      "end": 6.38
+    },
+    {
+      "word": "and",
+      "start": 6.54,
+      "end": 6.88
+    },
+    {
+      "word": "fully",
+      "start": 6.88,
+      "end": 7.12
+    },
+    {
+      "word": "agentic",
+      "start": 7.12,
+      "end": 7.58
+    },
+    {
+      "word": "pull",
+      "start": 7.58,
+      "end": 7.7
+    },
+    {
+      "word": "requests.",
+      "start": 7.7,
+      "end": 8.04
+    },
+    {
+      "word": "Then",
+      "start": 8.5,
+      "end": 9.1
+    },
+    {
+      "word": "track",
+      "start": 9.1,
+      "end": 9.36
+    },
+    {
+      "word": "four",
+      "start": 9.36,
+      "end": 9.6
+    },
+    {
+      "word": "delivery",
+      "start": 9.6,
+      "end": 9.92
+    },
+    {
+      "word": "signals",
+      "start": 9.92,
+      "end": 10.22
+    },
+    {
+      "word": "together.",
+      "start": 10.22,
+      "end": 10.56
+    },
+    {
+      "word": "First,",
+      "start": 11.04,
+      "end": 11.58
+    },
+    {
+      "word": "measure",
+      "start": 11.78,
+      "end": 12.12
+    },
+    {
+      "word": "time",
+      "start": 12.12,
+      "end": 12.42
+    },
+    {
+      "word": "to",
+      "start": 12.42,
+      "end": 12.58
+    },
+    {
+      "word": "first",
+      "start": 12.58,
+      "end": 12.82
+    },
+    {
+      "word": "human",
+      "start": 12.82,
+      "end": 13.1
+    },
+    {
+      "word": "review",
+      "start": 13.1,
+      "end": 13.32
+    },
+    {
+      "word": "separately",
+      "start": 13.32,
+      "end": 13.72
+    },
+    {
+      "word": "from",
+      "start": 13.72,
+      "end": 14.08
+    },
+    {
+      "word": "automated",
+      "start": 14.08,
+      "end": 14.42
+    },
+    {
+      "word": "bot",
+      "start": 14.42,
+      "end": 14.7
+    },
+    {
+      "word": "comments",
+      "start": 14.7,
+      "end": 15.04
+    },
+    {
+      "word": "so",
+      "start": 15.04,
+      "end": 15.26
+    },
+    {
+      "word": "fast.",
+      "start": 15.26,
+      "end": 15.6
+    },
+    {
+      "word": "Bots",
+      "start": 15.86,
+      "end": 16.26
+    },
+    {
+      "word": "never",
+      "start": 16.26,
+      "end": 16.46
+    },
+    {
+      "word": "hide",
+      "start": 16.46,
+      "end": 16.74
+    },
+    {
+      "word": "slow",
+      "start": 16.74,
+      "end": 16.94
+    },
+    {
+      "word": "human",
+      "start": 16.94,
+      "end": 17.2
+    },
+    {
+      "word": "queues.",
+      "start": 17.2,
+      "end": 17.56
+    },
+    {
+      "word": "Second,",
+      "start": 18.06,
+      "end": 18.48
+    },
+    {
+      "word": "monitor",
+      "start": 18.72,
+      "end": 19.18
+    },
+    {
+      "word": "30",
+      "start": 19.18,
+      "end": 19.48
+    },
+    {
+      "word": "-day",
+      "start": 19.48,
+      "end": 19.74
+    },
+    {
+      "word": "acceptance",
+      "start": 19.74,
+      "end": 19.94
+    },
+    {
+      "word": "rate",
+      "start": 19.94,
+      "end": 20.34
+    },
+    {
+      "word": "next",
+      "start": 20.34,
+      "end": 20.54
+    },
+    {
+      "word": "to",
+      "start": 20.54,
+      "end": 20.7
+    },
+    {
+      "word": "adoption",
+      "start": 20.7,
+      "end": 20.92
+    },
+    {
+      "word": "to",
+      "start": 20.92,
+      "end": 21.38
+    },
+    {
+      "word": "spot",
+      "start": 21.38,
+      "end": 21.54
+    },
+    {
+      "word": "code",
+      "start": 21.54,
+      "end": 21.76
+    },
+    {
+      "word": "being",
+      "start": 21.76,
+      "end": 21.98
+    },
+    {
+      "word": "abandoned",
+      "start": 21.98,
+      "end": 22.34
+    },
+    {
+      "word": "in",
+      "start": 22.34,
+      "end": 22.56
+    },
+    {
+      "word": "review.",
+      "start": 22.56,
+      "end": 22.72
+    },
+    {
+      "word": "Third,",
+      "start": 23.04,
+      "end": 23.64
+    },
+    {
+      "word": "watch",
+      "start": 23.88,
+      "end": 24.24
+    },
+    {
+      "word": "median",
+      "start": 24.24,
+      "end": 24.6
+    },
+    {
+      "word": "pull",
+      "start": 24.6,
+      "end": 24.82
+    },
+    {
+      "word": "request",
+      "start": 24.82,
+      "end": 25.12
+    },
+    {
+      "word": "size",
+      "start": 25.12,
+      "end": 25.36
+    },
+    {
+      "word": "against",
+      "start": 25.36,
+      "end": 25.66
+    },
+    {
+      "word": "your",
+      "start": 25.66,
+      "end": 25.88
+    },
+    {
+      "word": "400",
+      "start": 25.88,
+      "end": 26.16
+    },
+    {
+      "word": "-line",
+      "start": 26.16,
+      "end": 26.48
+    },
+    {
+      "word": "ceiling.",
+      "start": 26.48,
+      "end": 26.8
+    },
+    {
+      "word": "Finally,",
+      "start": 26.8,
+      "end": 27.58
+    },
+    {
+      "word": "track",
+      "start": 27.94,
+      "end": 28.36
+    },
+    {
+      "word": "rework",
+      "start": 28.36,
+      "end": 28.64
+    },
+    {
+      "word": "and",
+      "start": 28.64,
+      "end": 28.94
+    },
+    {
+      "word": "escaped",
+      "start": 28.94,
+      "end": 29.22
+    },
+    {
+      "word": "defect",
+      "start": 29.22,
+      "end": 29.56
+    },
+    {
+      "word": "rates",
+      "start": 29.56,
+      "end": 29.9
+    },
+    {
+      "word": "by",
+      "start": 29.9,
+      "end": 30.1
+    },
+    {
+      "word": "risk",
+      "start": 30.1,
+      "end": 30.34
+    },
+    {
+      "word": "tier",
+      "start": 30.34,
+      "end": 30.54
+    },
+    {
+      "word": "so",
+      "start": 30.54,
+      "end": 30.82
+    },
+    {
+      "word": "you",
+      "start": 30.82,
+      "end": 30.94
+    },
+    {
+      "word": "know",
+      "start": 30.94,
+      "end": 31.06
+    },
+    {
+      "word": "immediately",
+      "start": 31.06,
+      "end": 31.36
+    },
+    {
+      "word": "if",
+      "start": 31.36,
+      "end": 31.66
+    },
+    {
+      "word": "an",
+      "start": 31.66,
+      "end": 31.74
+    },
+    {
+      "word": "automated",
+      "start": 31.74,
+      "end": 32.02
+    },
+    {
+      "word": "lane",
+      "start": 32.02,
+      "end": 32.34
+    },
+    {
+      "word": "is",
+      "start": 32.34,
+      "end": 32.52
+    },
+    {
+      "word": "letting",
+      "start": 32.52,
+      "end": 32.68
+    },
+    {
+      "word": "bugs",
+      "start": 32.68,
+      "end": 32.94
+    },
+    {
+      "word": "slip",
+      "start": 32.94,
+      "end": 33.14
+    },
+    {
+      "word": "into",
+      "start": 33.14,
+      "end": 33.32
+    },
+    {
+      "word": "production.",
+      "start": 33.32,
+      "end": 33.58
+    }
+  ]
+}

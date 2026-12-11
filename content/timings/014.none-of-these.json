@@ -1,0 +1,990 @@
+{
+  "audio": "014.none-of-these.mp3",
+  "paragraph": 14,
+  "text": "None of these fixes stick if your team keeps measuring the wrong numbers. Linear B found that nearly forty five percent of organizations do not formally measure AI's delivery impact at all, yet three quarters of engineering leaders still report productivity gains based purely on tool adoption signals. Counting accepted editor completions or raw lines of code only celebrates work piling up in front of the review gate. In manufacturing, producing piles of uninspected parts faster than quality control can clear them is not speed. It is inventory waste.",
+  "transcript": "None of these fixes stick if your team keeps measuring the wrong numbers. LinearB found that nearly 45% of organizations do not formally measure AI's delivery impact at all, yet three-quarters of engineering leaders still report productivity gains based purely on tool adoption signals. Counting accepted editor completions or raw lines of code only celebrates work piling up in front of the review gate. In manufacturing, producing piles of uninspected parts faster than quality control can clear them is not speed. It is inventory waste.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "None",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.32,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "these",
+      "start": 0.46,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "fixes",
+      "start": 0.58,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "stick",
+      "start": 0.9,
+      "end": 1.28,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 1.28,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.54,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 1.62,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 1.9,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "measuring",
+      "start": 2.12,
+      "end": 2.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.48,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "wrong",
+      "start": 2.68,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "numbers.",
+      "start": 2.82,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "Linear",
+      "start": 3.78,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "B",
+      "start": 4.26,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "found",
+      "start": 4.34,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 4.6,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 4.82,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 4.94,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 5.18,
+      "end": 5.3,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 5.3,
+      "end": 5.74,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 5.74,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "organizations",
+      "start": 5.96,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 6.3,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 6.8,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "formally",
+      "start": 7.0,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "measure",
+      "start": 7.36,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "AI's",
+      "start": 7.78,
+      "end": 8.2,
+      "match": "exact"
+    },
+    {
+      "word": "delivery",
+      "start": 8.2,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "impact",
+      "start": 8.38,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 8.74,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "all,",
+      "start": 9.06,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "yet",
+      "start": 9.46,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 9.86,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "quarters",
+      "start": 10.14,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 10.48,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 10.7,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "leaders",
+      "start": 10.96,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 11.36,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "report",
+      "start": 11.62,
+      "end": 11.92,
+      "match": "exact"
+    },
+    {
+      "word": "productivity",
+      "start": 11.92,
+      "end": 12.34,
+      "match": "exact"
+    },
+    {
+      "word": "gains",
+      "start": 12.34,
+      "end": 12.78,
+      "match": "exact"
+    },
+    {
+      "word": "based",
+      "start": 12.78,
+      "end": 13.08,
+      "match": "exact"
+    },
+    {
+      "word": "purely",
+      "start": 13.08,
+      "end": 13.42,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 13.42,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 13.64,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "adoption",
+      "start": 13.86,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "signals.",
+      "start": 14.06,
+      "end": 14.58,
+      "match": "exact"
+    },
+    {
+      "word": "Counting",
+      "start": 15.18,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "accepted",
+      "start": 15.74,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "editor",
+      "start": 15.94,
+      "end": 16.32,
+      "match": "exact"
+    },
+    {
+      "word": "completions",
+      "start": 16.32,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 17.0,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 17.14,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 17.36,
+      "end": 17.54,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 17.54,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 17.76,
+      "end": 17.96,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 17.96,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "celebrates",
+      "start": 18.34,
+      "end": 18.76,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 18.76,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "piling",
+      "start": 19.1,
+      "end": 19.42,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 19.42,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 19.68,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "front",
+      "start": 19.84,
+      "end": 19.98,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 19.98,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.1,
+      "end": 20.18,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 20.18,
+      "end": 20.4,
+      "match": "exact"
+    },
+    {
+      "word": "gate.",
+      "start": 20.4,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 21.26,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "manufacturing,",
+      "start": 21.54,
+      "end": 21.98,
+      "match": "exact"
+    },
+    {
+      "word": "producing",
+      "start": 22.32,
+      "end": 22.58,
+      "match": "exact"
+    },
+    {
+      "word": "piles",
+      "start": 22.58,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 22.96,
+      "end": 23.28,
+      "match": "exact"
+    },
+    {
+      "word": "uninspected",
+      "start": 23.28,
+      "end": 23.68,
+      "match": "exact"
+    },
+    {
+      "word": "parts",
+      "start": 23.68,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 23.98,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 24.4,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "quality",
+      "start": 24.62,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "control",
+      "start": 24.88,
+      "end": 25.18,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 25.18,
+      "end": 25.42,
+      "match": "exact"
+    },
+    {
+      "word": "clear",
+      "start": 25.42,
+      "end": 25.66,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 25.66,
+      "end": 25.84,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 25.84,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 26.04,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "speed.",
+      "start": 26.24,
+      "end": 26.52,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 26.7,
+      "end": 27.08,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 27.08,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "inventory",
+      "start": 27.2,
+      "end": 27.5,
+      "match": "exact"
+    },
+    {
+      "word": "waste.",
+      "start": 27.5,
+      "end": 27.92,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "None",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "of",
+      "start": 0.32,
+      "end": 0.46
+    },
+    {
+      "word": "these",
+      "start": 0.46,
+      "end": 0.58
+    },
+    {
+      "word": "fixes",
+      "start": 0.58,
+      "end": 0.9
+    },
+    {
+      "word": "stick",
+      "start": 0.9,
+      "end": 1.28
+    },
+    {
+      "word": "if",
+      "start": 1.28,
+      "end": 1.54
+    },
+    {
+      "word": "your",
+      "start": 1.54,
+      "end": 1.62
+    },
+    {
+      "word": "team",
+      "start": 1.62,
+      "end": 1.9
+    },
+    {
+      "word": "keeps",
+      "start": 1.9,
+      "end": 2.12
+    },
+    {
+      "word": "measuring",
+      "start": 2.12,
+      "end": 2.48
+    },
+    {
+      "word": "the",
+      "start": 2.48,
+      "end": 2.68
+    },
+    {
+      "word": "wrong",
+      "start": 2.68,
+      "end": 2.82
+    },
+    {
+      "word": "numbers.",
+      "start": 2.82,
+      "end": 3.16
+    },
+    {
+      "word": "LinearB",
+      "start": 3.78,
+      "end": 4.34
+    },
+    {
+      "word": "found",
+      "start": 4.34,
+      "end": 4.6
+    },
+    {
+      "word": "that",
+      "start": 4.6,
+      "end": 4.82
+    },
+    {
+      "word": "nearly",
+      "start": 4.82,
+      "end": 4.94
+    },
+    {
+      "word": "45",
+      "start": 4.94,
+      "end": 5.3
+    },
+    {
+      "word": "%",
+      "start": 5.3,
+      "end": 5.74
+    },
+    {
+      "word": "of",
+      "start": 5.74,
+      "end": 5.96
+    },
+    {
+      "word": "organizations",
+      "start": 5.96,
+      "end": 6.3
+    },
+    {
+      "word": "do",
+      "start": 6.3,
+      "end": 6.8
+    },
+    {
+      "word": "not",
+      "start": 6.8,
+      "end": 7.0
+    },
+    {
+      "word": "formally",
+      "start": 7.0,
+      "end": 7.36
+    },
+    {
+      "word": "measure",
+      "start": 7.36,
+      "end": 7.78
+    },
+    {
+      "word": "AI's",
+      "start": 7.78,
+      "end": 8.2
+    },
+    {
+      "word": "delivery",
+      "start": 8.2,
+      "end": 8.38
+    },
+    {
+      "word": "impact",
+      "start": 8.38,
+      "end": 8.74
+    },
+    {
+      "word": "at",
+      "start": 8.74,
+      "end": 9.06
+    },
+    {
+      "word": "all,",
+      "start": 9.06,
+      "end": 9.34
+    },
+    {
+      "word": "yet",
+      "start": 9.46,
+      "end": 9.86
+    },
+    {
+      "word": "three",
+      "start": 9.86,
+      "end": 10.14
+    },
+    {
+      "word": "-quarters",
+      "start": 10.14,
+      "end": 10.48
+    },
+    {
+      "word": "of",
+      "start": 10.48,
+      "end": 10.7
+    },
+    {
+      "word": "engineering",
+      "start": 10.7,
+      "end": 10.96
+    },
+    {
+      "word": "leaders",
+      "start": 10.96,
+      "end": 11.36
+    },
+    {
+      "word": "still",
+      "start": 11.36,
+      "end": 11.62
+    },
+    {
+      "word": "report",
+      "start": 11.62,
+      "end": 11.92
+    },
+    {
+      "word": "productivity",
+      "start": 11.92,
+      "end": 12.34
+    },
+    {
+      "word": "gains",
+      "start": 12.34,
+      "end": 12.78
+    },
+    {
+      "word": "based",
+      "start": 12.78,
+      "end": 13.08
+    },
+    {
+      "word": "purely",
+      "start": 13.08,
+      "end": 13.42
+    },
+    {
+      "word": "on",
+      "start": 13.42,
+      "end": 13.64
+    },
+    {
+      "word": "tool",
+      "start": 13.64,
+      "end": 13.86
+    },
+    {
+      "word": "adoption",
+      "start": 13.86,
+      "end": 14.06
+    },
+    {
+      "word": "signals.",
+      "start": 14.06,
+      "end": 14.58
+    },
+    {
+      "word": "Counting",
+      "start": 15.18,
+      "end": 15.74
+    },
+    {
+      "word": "accepted",
+      "start": 15.74,
+      "end": 15.94
+    },
+    {
+      "word": "editor",
+      "start": 15.94,
+      "end": 16.32
+    },
+    {
+      "word": "completions",
+      "start": 16.32,
+      "end": 17.0
+    },
+    {
+      "word": "or",
+      "start": 17.0,
+      "end": 17.14
+    },
+    {
+      "word": "raw",
+      "start": 17.14,
+      "end": 17.36
+    },
+    {
+      "word": "lines",
+      "start": 17.36,
+      "end": 17.54
+    },
+    {
+      "word": "of",
+      "start": 17.54,
+      "end": 17.76
+    },
+    {
+      "word": "code",
+      "start": 17.76,
+      "end": 17.96
+    },
+    {
+      "word": "only",
+      "start": 17.96,
+      "end": 18.34
+    },
+    {
+      "word": "celebrates",
+      "start": 18.34,
+      "end": 18.76
+    },
+    {
+      "word": "work",
+      "start": 18.76,
+      "end": 19.1
+    },
+    {
+      "word": "piling",
+      "start": 19.1,
+      "end": 19.42
+    },
+    {
+      "word": "up",
+      "start": 19.42,
+      "end": 19.68
+    },
+    {
+      "word": "in",
+      "start": 19.68,
+      "end": 19.84
+    },
+    {
+      "word": "front",
+      "start": 19.84,
+      "end": 19.98
+    },
+    {
+      "word": "of",
+      "start": 19.98,
+      "end": 20.1
+    },
+    {
+      "word": "the",
+      "start": 20.1,
+      "end": 20.18
+    },
+    {
+      "word": "review",
+      "start": 20.18,
+      "end": 20.4
+    },
+    {
+      "word": "gate.",
+      "start": 20.4,
+      "end": 20.64
+    },
+    {
+      "word": "In",
+      "start": 21.26,
+      "end": 21.54
+    },
+    {
+      "word": "manufacturing,",
+      "start": 21.54,
+      "end": 21.98
+    },
+    {
+      "word": "producing",
+      "start": 22.32,
+      "end": 22.58
+    },
+    {
+      "word": "piles",
+      "start": 22.58,
+      "end": 22.96
+    },
+    {
+      "word": "of",
+      "start": 22.96,
+      "end": 23.28
+    },
+    {
+      "word": "uninspected",
+      "start": 23.28,
+      "end": 23.68
+    },
+    {
+      "word": "parts",
+      "start": 23.68,
+      "end": 23.98
+    },
+    {
+      "word": "faster",
+      "start": 23.98,
+      "end": 24.4
+    },
+    {
+      "word": "than",
+      "start": 24.4,
+      "end": 24.62
+    },
+    {
+      "word": "quality",
+      "start": 24.62,
+      "end": 24.88
+    },
+    {
+      "word": "control",
+      "start": 24.88,
+      "end": 25.18
+    },
+    {
+      "word": "can",
+      "start": 25.18,
+      "end": 25.42
+    },
+    {
+      "word": "clear",
+      "start": 25.42,
+      "end": 25.66
+    },
+    {
+      "word": "them",
+      "start": 25.66,
+      "end": 25.84
+    },
+    {
+      "word": "is",
+      "start": 25.84,
+      "end": 26.04
+    },
+    {
+      "word": "not",
+      "start": 26.04,
+      "end": 26.24
+    },
+    {
+      "word": "speed.",
+      "start": 26.24,
+      "end": 26.52
+    },
+    {
+      "word": "It",
+      "start": 26.7,
+      "end": 27.08
+    },
+    {
+      "word": "is",
+      "start": 27.08,
+      "end": 27.2
+    },
+    {
+      "word": "inventory",
+      "start": 27.2,
+      "end": 27.5
+    },
+    {
+      "word": "waste.",
+      "start": 27.5,
+      "end": 27.92
+    }
+  ]
+}

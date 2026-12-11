@@ -1,153 +1,240 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "../../lib/audio";
-import { timeline } from "../../lib/timeline";
-import { TOKENS } from "../../theme/tokens";
-import {
-  clipRange,
-  cueFrame,
-  fadeIn,
-  progressBetween,
-  sceneWindow,
-  slideUpStyle,
-} from "../../ui/motion";
-import {
-  AnimatedNumber,
-  Card,
-  Pill,
-  SceneBeat,
-  SectionTitle,
-  StatCallout,
-} from "../../ui/primitives";
+import { TOKENS, TONE_STYLES } from "../../theme/tokens";
+import { clipRange, cueFrame, progressBetween, sceneWindow, slideUpStyle, springAt } from "../../ui/motion";
+import { AnimatedNumber, MeterBar, Pill, SceneBeat } from "../../ui/primitives";
 import { Stage } from "../../ui/Stage";
 import type { ChapterComponentProps } from "../index";
 
-/**
- * Example of a SPACIOUS thesis beat:
- * - Uses Stage's default transient chapter badge (fades out after ~2.5s, 0px layout cost).
- * - Uses a concise single-line SectionTitle (no redundant narration subtitle).
- * - If `brandSting.afterChapter` is this chapter (default in `video.config.json`), its final
- *   frame sits under the sting's wipe-in, so keep the last beat calm with `keepAtEnd: true`.
- */
+const Bar: React.FC<{
+  label: string;
+  targetPct: number;
+  progress: number;
+  tone: "emerald" | "rose";
+  height?: number;
+}> = ({ label, targetPct, progress, tone, height = 44 }) => {
+  const t = TONE_STYLES[tone];
+  return (
+    <div style={{ width: "100%" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          marginBottom: 10,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: TOKENS.fonts.mono,
+            fontSize: 21,
+            fontWeight: 800,
+            letterSpacing: "0.08em",
+            color: TOKENS.colors.textSecondary,
+          }}
+        >
+          {label}
+        </span>
+      </div>
+      <div
+        style={{
+          width: "100%",
+          height,
+          borderRadius: 999,
+          backgroundColor: "rgba(255,255,255,0.07)",
+          border: `1px solid ${TOKENS.colors.border}`,
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            width: `${targetPct * progress}%`,
+            height: "100%",
+            borderRadius: 999,
+            backgroundColor: t.main,
+            boxShadow: `0 0 22px ${t.glow}`,
+          }}
+        />
+      </div>
+    </div>
+  );
+};
+
 export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const clip = clips[0];
+  const beat = clipRange(clip, chapter.startFrame, 0, chapter.durationInFrames);
+  const pickupCue = cueFrame(clip, "pickup", 291, chapter.startFrame);
+  const eighteenCue = cueFrame(clip, "eighteen", 454, chapter.startFrame);
+  const acceptedCue = cueFrame(clip, "accepted", 575, chapter.startFrame);
+  const bottleneckCue = cueFrame(clip, "bottleneck", 845, chapter.startFrame);
 
-  const firstClip = clips[0];
-  const beat = clipRange(firstClip, chapter.startFrame, 0, chapter.durationInFrames);
-  const replaceCue = cueFrame(firstClip, "Replace", 42, chapter.startFrame);
-  const hookCue = cueFrame(firstClip, "hook", 60, chapter.startFrame);
-  const narrationCue = cueFrame(firstClip, "narration", 105, chapter.startFrame);
-
-  // Keep frame 0 visually established (fadeInFrames: 0) while voiceover enters after ~0.5s lead.
-  const window = sceneWindow(frame, beat.start, beat.end, {
-    fadeInFrames: 0,
-    keepAtEnd: true,
-  });
-  const heroScale = interpolate(frame, [beat.start, beat.start + 18], [0.985, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const statsProgress = progressBetween(frame, hookCue, hookCue + 36);
-  const noteOpacity = fadeIn(frame, narrationCue, 14);
+  const window = sceneWindow(frame, beat.start, beat.end, { fadeInFrames: 0, keepAtEnd: true });
+  const badgeP = springAt(frame, fps, beat.start + 4);
+  const thesisP = springAt(frame, fps, beat.start + 22);
+  const humanProgress = progressBetween(frame, pickupCue, pickupCue + 42);
+  const agenticProgress = progressBetween(frame, eighteenCue, eighteenCue + 52);
+  const acceptProgress = progressBetween(frame, acceptedCue, acceptedCue + 38);
+  const gateP = springAt(frame, fps, bottleneckCue);
+  const chipsP = springAt(frame, fps, pickupCue + 8);
+  const agenticChipsP = springAt(frame, fps, eighteenCue + 30);
 
   return (
     <Stage chapterIndex="01" chapterTitle={chapter.title} tone="cyan">
-      {/* Avoid a frame-0 transition whoosh on 01-hook so ambient music & voice enter cleanly. */}
-      <Sfx name="pop-in" from={hookCue} volume={0.32} />
-      <Sfx name="chime-positive" from={narrationCue} durationInFrames={36} volume={0.26} />
+      <Sfx name="pop-in" from={pickupCue} volume={0.32} />
+      <Sfx name="scale-up" from={eighteenCue} volume={0.3} />
+      <Sfx name="thud-low" from={acceptedCue} volume={0.34} />
+      <Sfx name="magnetic-snap" from={bottleneckCue} volume={0.32} />
 
       <SceneBeat window={window}>
-        <div style={{ transform: `scale(${heroScale})`, transformOrigin: "left center" }}>
-          <SectionTitle title={timeline.title} tone="cyan" style={{ marginBottom: 32 }} />
-        </div>
-
-        <div style={slideUpStyle(frame, fps, replaceCue, 22)}>
-          <Card
-            tone="cyan"
-            glow
-            padding={34}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 24,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              <Pill tone="cyan" size="md">
-                KEY THESIS
-              </Pill>
-              <span style={{ fontSize: 30, fontWeight: 700, color: TOKENS.colors.textPrimary }}>
-                Anchor every visual &amp; SFX cue to speech via{" "}
-                <span style={{ fontFamily: TOKENS.fonts.mono, color: TOKENS.colors.accent }}>
-                  cueFrame()
-                </span>
-              </span>
-            </div>
-            <span
-              style={{
-                fontFamily: TOKENS.fonts.handwritten,
-                fontSize: 38,
-                fontWeight: 700,
-                color: TOKENS.colors.accentWarm,
-                opacity: noteOpacity,
-                whiteSpace: "nowrap",
-              }}
-            >
-              ← synced to Whisper!
-            </span>
-          </Card>
-        </div>
-
         <div
           style={{
-            marginTop: 30,
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 28,
-            ...slideUpStyle(frame, fps, hookCue, 24),
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 26,
+            width: "100%",
+            maxWidth: 1500,
+            margin: "0 auto",
           }}
         >
-          <StatCallout
-            label="Canvas & Fonts"
-            value="1080p"
-            detail="Space Grotesk, Inter, JetBrains Mono & Caveat"
-            tone="cyan"
-            glow
-          />
-          <StatCallout
-            label="Bundled SFX"
-            value={
-              <AnimatedNumber
-                from={0}
-                to={33}
-                progress={statsProgress}
-                suffix=" clips"
-                tone="amber"
-                size={52}
-              />
-            }
-            detail="Typed <Sfx /> helper + ambient music bed"
-            tone="amber"
-          />
-          <StatCallout
-            label="Synced Timeline"
-            value={
-              <AnimatedNumber
-                from={0}
-                to={timeline.totalSeconds}
-                progress={statsProgress}
-                decimals={1}
-                suffix="s"
-                tone="emerald"
-                size={52}
-              />
-            }
-            detail="Voiceover MP3s, word timings & YouTube SRT"
-            tone="emerald"
-            glow={frame >= narrationCue}
-          />
+          <div
+            style={{
+              opacity: badgeP,
+              transform: `translateY(${interpolate(badgeP, [0, 1], [14, 0])}px)`,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 14,
+              padding: "12px 26px",
+              borderRadius: 999,
+              backgroundColor: TOKENS.colors.surface,
+              border: `1.5px solid ${TONE_STYLES.cyan.border}`,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: TOKENS.fonts.mono,
+                fontSize: 22,
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                color: TOKENS.colors.textPrimary,
+              }}
+            >
+              LinearB 2026 · <AnimatedNumber from={0} to={8.1} decimals={1} suffix="M" progress={Math.min(1, frame / 90)} tone="cyan" size={24} /> Pull Requests
+            </span>
+          </div>
+
+          <div
+            style={{
+              opacity: thesisP,
+              transform: `translateY(${interpolate(thesisP, [0, 1], [16, 0])}px)`,
+              fontFamily: TOKENS.fonts.display,
+              fontSize: 44,
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+              textAlign: "center",
+              color: TOKENS.colors.textPrimary,
+            }}
+          >
+            The real choke point in modern software engineering
+          </div>
+
+          <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 20, marginTop: 8 }}>
+            <div
+              style={{
+                backgroundColor: TOKENS.colors.surface,
+                border: `1.5px solid ${frame >= pickupCue ? TONE_STYLES.emerald.border : TOKENS.colors.border}`,
+                borderRadius: 22,
+                padding: "24px 30px",
+              }}
+            >
+              <Bar label="UNASSISTED · HUMAN — PICKUP WAIT" targetPct={19} progress={humanProgress} tone="emerald" />
+              {chipsP > 0.01 ? (
+                <div style={{ opacity: chipsP, display: "flex", gap: 14, marginTop: 16 }}>
+                  <Pill tone="emerald" size="lg">3.4h Pickup</Pill>
+                  <Pill tone="emerald" size="lg">84.4% Merged</Pill>
+                </div>
+              ) : (
+                <div style={{ height: 44, marginTop: 16 }} />
+              )}
+            </div>
+
+            <div
+              style={{
+                backgroundColor: TOKENS.colors.surface,
+                border: `1.5px solid ${frame >= eighteenCue ? TONE_STYLES.rose.border : TOKENS.colors.border}`,
+                borderRadius: 22,
+                padding: "24px 30px",
+                boxShadow: frame >= eighteenCue ? `0 0 36px ${TONE_STYLES.rose.glow}` : "none",
+              }}
+            >
+              <Bar label="AGENTIC AI — PICKUP WAIT" targetPct={100} progress={agenticProgress} tone="rose" />
+              {agenticChipsP > 0.01 ? (
+                <div style={{ opacity: agenticChipsP, display: "flex", gap: 14, marginTop: 16, flexWrap: "wrap" }}>
+                  <Pill tone="rose" size="lg">17.6h Pickup</Pill>
+                  <Pill tone="rose" size="lg">5.2x Slower</Pill>
+                  <Pill tone="amber" size="lg">2.6x Size</Pill>
+                </div>
+              ) : (
+                <div style={{ height: 44, marginTop: 16 }} />
+              )}
+            </div>
+          </div>
+
+          <div style={{ width: "100%", minHeight: 150 }}>
+            {frame >= beat.start + 24 ? (
+              <div
+                style={slideUpStyle(frame, fps, beat.start + 24, 18)}
+              >
+                <div
+                  style={{
+                    backgroundColor: TOKENS.colors.surface,
+                    border: `1.5px solid ${TOKENS.colors.border}`,
+                    borderRadius: 22,
+                    padding: "22px 30px",
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: 36,
+                  }}
+                >
+                  <MeterBar label="Human — 30-day acceptance" percent={84.4 * acceptProgress} tone="emerald" valueLabel={frame >= acceptedCue ? "84.4%" : "···"} height={24} />
+                  <MeterBar label="Agentic AI — 30-day acceptance" percent={32.7 * acceptProgress} tone="rose" valueLabel={frame >= acceptedCue ? "32.7%" : "···"} height={24} />
+                </div>
+              </div>
+            ) : (
+              <div style={{ textAlign: "center", fontFamily: TOKENS.fonts.mono, fontSize: 20, letterSpacing: "0.08em", color: TOKENS.colors.textMuted, paddingTop: 30 }}>
+                30-DAY ACCEPTANCE
+              </div>
+            )}
+          </div>
+
+          <div style={{ width: "100%", minHeight: 92 }}>
+            {gateP > 0.01 ? (
+              <div
+                style={{
+                  opacity: gateP,
+                  transform: `scale(${interpolate(gateP, [0, 1], [0.92, 1])})`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 20,
+                  padding: "20px 28px",
+                  borderRadius: 20,
+                  backgroundColor: TONE_STYLES.amber.bg,
+                  border: `2px solid ${TONE_STYLES.amber.border}`,
+                }}
+              >
+                <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 24, fontWeight: 800, color: TOKENS.colors.accentWarm }}>
+                  CODE REVIEW GATE
+                </span>
+                <span style={{ fontSize: 26, color: TOKENS.colors.textPrimary }}>
+                  Writing got instant. Human attention stayed fixed.
+                </span>
+              </div>
+            ) : null}
+          </div>
         </div>
       </SceneBeat>
     </Stage>

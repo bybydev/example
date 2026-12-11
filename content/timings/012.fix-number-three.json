@@ -1,0 +1,1101 @@
+{
+  "audio": "012.fix-number-three.mp3",
+  "paragraph": 12,
+  "text": "Fix number three protects the Cisco cognitive ceiling with hard size limits, stacked pull requests, and mandatory proof of execution. Configure repository automation to flag diffs exceeding roughly two hundred fifty to four hundred lines of reviewable logic, and train both humans and agents to slice large features into clean stacked diffs using trunk based workflows like Graphite. Each slice stays small enough for genuine comprehension and easy rollback. Alongside every pull request, require concrete evidence such as actual test output, command traces, or rendered screenshots so reviewers verify observed behavior instead of trusting an agent's confident summary.",
+  "transcript": "Fix number three protects the Cisco Cognitive ceiling with hard size limits, stacked pull requests, and mandatory proof of execution. Configure repository automation to flag diffs exceeding roughly 250 to 400 lines of reviewable logic, and train both humans and agents to slice large features into clean stack diffs using trunk-based workflows like Graphite. Each slice stays small enough for genuine comprehension and easy rollback. Alongside every pull request, require concrete evidence such as actual test output, command traces, or rendered screenshots so reviewers verify observed behavior instead of trusting an agent's confidence summary.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 35.96,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 50,
+      "word": "stacked",
+      "match": "approx",
+      "heard": "stack",
+      "start": 17.1
+    },
+    {
+      "index": 96,
+      "word": "confident",
+      "match": "approx",
+      "heard": "confidence",
+      "start": 34.62
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Fix",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "number",
+      "start": 0.34,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 0.54,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "protects",
+      "start": 0.86,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.18,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "Cisco",
+      "start": 1.44,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "cognitive",
+      "start": 1.66,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "ceiling",
+      "start": 2.14,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 2.42,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "hard",
+      "start": 2.9,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "size",
+      "start": 3.1,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "limits,",
+      "start": 3.28,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "stacked",
+      "start": 3.88,
+      "end": 4.24,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 4.24,
+      "end": 4.46,
+      "match": "exact"
+    },
+    {
+      "word": "requests,",
+      "start": 4.46,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.08,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "mandatory",
+      "start": 5.4,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "proof",
+      "start": 5.78,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 6.14,
+      "end": 6.4,
+      "match": "exact"
+    },
+    {
+      "word": "execution.",
+      "start": 6.4,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "Configure",
+      "start": 7.48,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 8.12,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "automation",
+      "start": 8.4,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.94,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "flag",
+      "start": 9.38,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "diffs",
+      "start": 9.62,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "exceeding",
+      "start": 9.98,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 10.38,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 10.52,
+      "end": 10.576,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 10.576,
+      "end": 10.968,
+      "match": "exact"
+    },
+    {
+      "word": "fifty",
+      "start": 10.968,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.08,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 11.6,
+      "end": 11.627,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 11.627,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "lines",
+      "start": 11.82,
+      "end": 12.24,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 12.24,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "reviewable",
+      "start": 12.48,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "logic,",
+      "start": 12.84,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.44,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "train",
+      "start": 13.86,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 14.04,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "humans",
+      "start": 14.28,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.66,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 14.88,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.34,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "slice",
+      "start": 15.6,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "large",
+      "start": 15.78,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "features",
+      "start": 16.1,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 16.52,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "clean",
+      "start": 16.82,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "stacked",
+      "start": 17.1,
+      "end": 17.4,
+      "match": "approx",
+      "heard": "stack"
+    },
+    {
+      "word": "diffs",
+      "start": 17.4,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "using",
+      "start": 17.84,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "trunk",
+      "start": 18.04,
+      "end": 18.28,
+      "match": "exact"
+    },
+    {
+      "word": "based",
+      "start": 18.28,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "workflows",
+      "start": 18.52,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 18.86,
+      "end": 19.24,
+      "match": "exact"
+    },
+    {
+      "word": "Graphite.",
+      "start": 19.24,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 20.2,
+      "end": 20.84,
+      "match": "exact"
+    },
+    {
+      "word": "slice",
+      "start": 20.84,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 21.06,
+      "end": 21.36,
+      "match": "exact"
+    },
+    {
+      "word": "small",
+      "start": 21.36,
+      "end": 21.66,
+      "match": "exact"
+    },
+    {
+      "word": "enough",
+      "start": 21.66,
+      "end": 21.9,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 21.9,
+      "end": 22.08,
+      "match": "exact"
+    },
+    {
+      "word": "genuine",
+      "start": 22.08,
+      "end": 22.36,
+      "match": "exact"
+    },
+    {
+      "word": "comprehension",
+      "start": 22.36,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.86,
+      "end": 23.36,
+      "match": "exact"
+    },
+    {
+      "word": "easy",
+      "start": 23.36,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "rollback.",
+      "start": 23.6,
+      "end": 24.04,
+      "match": "exact"
+    },
+    {
+      "word": "Alongside",
+      "start": 24.04,
+      "end": 25.32,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 25.32,
+      "end": 25.58,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 25.58,
+      "end": 25.84,
+      "match": "exact"
+    },
+    {
+      "word": "request,",
+      "start": 25.84,
+      "end": 26.16,
+      "match": "exact"
+    },
+    {
+      "word": "require",
+      "start": 26.42,
+      "end": 26.74,
+      "match": "exact"
+    },
+    {
+      "word": "concrete",
+      "start": 26.74,
+      "end": 27.22,
+      "match": "exact"
+    },
+    {
+      "word": "evidence",
+      "start": 27.22,
+      "end": 27.6,
+      "match": "exact"
+    },
+    {
+      "word": "such",
+      "start": 27.6,
+      "end": 27.88,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 27.88,
+      "end": 28.04,
+      "match": "exact"
+    },
+    {
+      "word": "actual",
+      "start": 28.04,
+      "end": 28.36,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 28.36,
+      "end": 28.6,
+      "match": "exact"
+    },
+    {
+      "word": "output,",
+      "start": 28.6,
+      "end": 28.94,
+      "match": "exact"
+    },
+    {
+      "word": "command",
+      "start": 29.26,
+      "end": 29.58,
+      "match": "exact"
+    },
+    {
+      "word": "traces,",
+      "start": 29.58,
+      "end": 29.96,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 30.28,
+      "end": 30.52,
+      "match": "exact"
+    },
+    {
+      "word": "rendered",
+      "start": 30.52,
+      "end": 30.82,
+      "match": "exact"
+    },
+    {
+      "word": "screenshots",
+      "start": 30.82,
+      "end": 31.24,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 31.24,
+      "end": 31.58,
+      "match": "exact"
+    },
+    {
+      "word": "reviewers",
+      "start": 31.58,
+      "end": 31.8,
+      "match": "exact"
+    },
+    {
+      "word": "verify",
+      "start": 31.8,
+      "end": 32.2,
+      "match": "exact"
+    },
+    {
+      "word": "observed",
+      "start": 32.2,
+      "end": 32.64,
+      "match": "exact"
+    },
+    {
+      "word": "behavior",
+      "start": 32.64,
+      "end": 33.04,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 33.04,
+      "end": 33.58,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 33.58,
+      "end": 33.8,
+      "match": "exact"
+    },
+    {
+      "word": "trusting",
+      "start": 33.8,
+      "end": 34.06,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 34.06,
+      "end": 34.24,
+      "match": "exact"
+    },
+    {
+      "word": "agent's",
+      "start": 34.24,
+      "end": 34.62,
+      "match": "exact"
+    },
+    {
+      "word": "confident",
+      "start": 34.62,
+      "end": 34.9,
+      "match": "approx",
+      "heard": "confidence"
+    },
+    {
+      "word": "summary.",
+      "start": 34.9,
+      "end": 35.26,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Fix",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "number",
+      "start": 0.34,
+      "end": 0.54
+    },
+    {
+      "word": "three",
+      "start": 0.54,
+      "end": 0.86
+    },
+    {
+      "word": "protects",
+      "start": 0.86,
+      "end": 1.18
+    },
+    {
+      "word": "the",
+      "start": 1.18,
+      "end": 1.44
+    },
+    {
+      "word": "Cisco",
+      "start": 1.44,
+      "end": 1.66
+    },
+    {
+      "word": "Cognitive",
+      "start": 1.66,
+      "end": 2.14
+    },
+    {
+      "word": "ceiling",
+      "start": 2.14,
+      "end": 2.42
+    },
+    {
+      "word": "with",
+      "start": 2.42,
+      "end": 2.9
+    },
+    {
+      "word": "hard",
+      "start": 2.9,
+      "end": 3.1
+    },
+    {
+      "word": "size",
+      "start": 3.1,
+      "end": 3.28
+    },
+    {
+      "word": "limits,",
+      "start": 3.28,
+      "end": 3.62
+    },
+    {
+      "word": "stacked",
+      "start": 3.88,
+      "end": 4.24
+    },
+    {
+      "word": "pull",
+      "start": 4.24,
+      "end": 4.46
+    },
+    {
+      "word": "requests,",
+      "start": 4.46,
+      "end": 4.82
+    },
+    {
+      "word": "and",
+      "start": 5.08,
+      "end": 5.4
+    },
+    {
+      "word": "mandatory",
+      "start": 5.4,
+      "end": 5.78
+    },
+    {
+      "word": "proof",
+      "start": 5.78,
+      "end": 6.14
+    },
+    {
+      "word": "of",
+      "start": 6.14,
+      "end": 6.4
+    },
+    {
+      "word": "execution.",
+      "start": 6.4,
+      "end": 6.76
+    },
+    {
+      "word": "Configure",
+      "start": 7.48,
+      "end": 8.12
+    },
+    {
+      "word": "repository",
+      "start": 8.12,
+      "end": 8.4
+    },
+    {
+      "word": "automation",
+      "start": 8.4,
+      "end": 8.94
+    },
+    {
+      "word": "to",
+      "start": 8.94,
+      "end": 9.38
+    },
+    {
+      "word": "flag",
+      "start": 9.38,
+      "end": 9.62
+    },
+    {
+      "word": "diffs",
+      "start": 9.62,
+      "end": 9.98
+    },
+    {
+      "word": "exceeding",
+      "start": 9.98,
+      "end": 10.38
+    },
+    {
+      "word": "roughly",
+      "start": 10.38,
+      "end": 10.52
+    },
+    {
+      "word": "250",
+      "start": 10.52,
+      "end": 11.08
+    },
+    {
+      "word": "to",
+      "start": 11.08,
+      "end": 11.6
+    },
+    {
+      "word": "400",
+      "start": 11.6,
+      "end": 11.82
+    },
+    {
+      "word": "lines",
+      "start": 11.82,
+      "end": 12.24
+    },
+    {
+      "word": "of",
+      "start": 12.24,
+      "end": 12.48
+    },
+    {
+      "word": "reviewable",
+      "start": 12.48,
+      "end": 12.84
+    },
+    {
+      "word": "logic,",
+      "start": 12.84,
+      "end": 13.2
+    },
+    {
+      "word": "and",
+      "start": 13.44,
+      "end": 13.86
+    },
+    {
+      "word": "train",
+      "start": 13.86,
+      "end": 14.04
+    },
+    {
+      "word": "both",
+      "start": 14.04,
+      "end": 14.28
+    },
+    {
+      "word": "humans",
+      "start": 14.28,
+      "end": 14.66
+    },
+    {
+      "word": "and",
+      "start": 14.66,
+      "end": 14.88
+    },
+    {
+      "word": "agents",
+      "start": 14.88,
+      "end": 15.34
+    },
+    {
+      "word": "to",
+      "start": 15.34,
+      "end": 15.6
+    },
+    {
+      "word": "slice",
+      "start": 15.6,
+      "end": 15.78
+    },
+    {
+      "word": "large",
+      "start": 15.78,
+      "end": 16.1
+    },
+    {
+      "word": "features",
+      "start": 16.1,
+      "end": 16.52
+    },
+    {
+      "word": "into",
+      "start": 16.52,
+      "end": 16.82
+    },
+    {
+      "word": "clean",
+      "start": 16.82,
+      "end": 17.1
+    },
+    {
+      "word": "stack",
+      "start": 17.1,
+      "end": 17.4
+    },
+    {
+      "word": "diffs",
+      "start": 17.4,
+      "end": 17.84
+    },
+    {
+      "word": "using",
+      "start": 17.84,
+      "end": 18.04
+    },
+    {
+      "word": "trunk",
+      "start": 18.04,
+      "end": 18.28
+    },
+    {
+      "word": "-based",
+      "start": 18.28,
+      "end": 18.52
+    },
+    {
+      "word": "workflows",
+      "start": 18.52,
+      "end": 18.86
+    },
+    {
+      "word": "like",
+      "start": 18.86,
+      "end": 19.24
+    },
+    {
+      "word": "Graphite.",
+      "start": 19.24,
+      "end": 19.7
+    },
+    {
+      "word": "Each",
+      "start": 20.2,
+      "end": 20.84
+    },
+    {
+      "word": "slice",
+      "start": 20.84,
+      "end": 21.06
+    },
+    {
+      "word": "stays",
+      "start": 21.06,
+      "end": 21.36
+    },
+    {
+      "word": "small",
+      "start": 21.36,
+      "end": 21.66
+    },
+    {
+      "word": "enough",
+      "start": 21.66,
+      "end": 21.9
+    },
+    {
+      "word": "for",
+      "start": 21.9,
+      "end": 22.08
+    },
+    {
+      "word": "genuine",
+      "start": 22.08,
+      "end": 22.36
+    },
+    {
+      "word": "comprehension",
+      "start": 22.36,
+      "end": 22.86
+    },
+    {
+      "word": "and",
+      "start": 22.86,
+      "end": 23.36
+    },
+    {
+      "word": "easy",
+      "start": 23.36,
+      "end": 23.6
+    },
+    {
+      "word": "rollback.",
+      "start": 23.6,
+      "end": 24.04
+    },
+    {
+      "word": "Alongside",
+      "start": 24.04,
+      "end": 25.32
+    },
+    {
+      "word": "every",
+      "start": 25.32,
+      "end": 25.58
+    },
+    {
+      "word": "pull",
+      "start": 25.58,
+      "end": 25.84
+    },
+    {
+      "word": "request,",
+      "start": 25.84,
+      "end": 26.16
+    },
+    {
+      "word": "require",
+      "start": 26.42,
+      "end": 26.74
+    },
+    {
+      "word": "concrete",
+      "start": 26.74,
+      "end": 27.22
+    },
+    {
+      "word": "evidence",
+      "start": 27.22,
+      "end": 27.6
+    },
+    {
+      "word": "such",
+      "start": 27.6,
+      "end": 27.88
+    },
+    {
+      "word": "as",
+      "start": 27.88,
+      "end": 28.04
+    },
+    {
+      "word": "actual",
+      "start": 28.04,
+      "end": 28.36
+    },
+    {
+      "word": "test",
+      "start": 28.36,
+      "end": 28.6
+    },
+    {
+      "word": "output,",
+      "start": 28.6,
+      "end": 28.94
+    },
+    {
+      "word": "command",
+      "start": 29.26,
+      "end": 29.58
+    },
+    {
+      "word": "traces,",
+      "start": 29.58,
+      "end": 29.96
+    },
+    {
+      "word": "or",
+      "start": 30.28,
+      "end": 30.52
+    },
+    {
+      "word": "rendered",
+      "start": 30.52,
+      "end": 30.82
+    },
+    {
+      "word": "screenshots",
+      "start": 30.82,
+      "end": 31.24
+    },
+    {
+      "word": "so",
+      "start": 31.24,
+      "end": 31.58
+    },
+    {
+      "word": "reviewers",
+      "start": 31.58,
+      "end": 31.8
+    },
+    {
+      "word": "verify",
+      "start": 31.8,
+      "end": 32.2
+    },
+    {
+      "word": "observed",
+      "start": 32.2,
+      "end": 32.64
+    },
+    {
+      "word": "behavior",
+      "start": 32.64,
+      "end": 33.04
+    },
+    {
+      "word": "instead",
+      "start": 33.04,
+      "end": 33.58
+    },
+    {
+      "word": "of",
+      "start": 33.58,
+      "end": 33.8
+    },
+    {
+      "word": "trusting",
+      "start": 33.8,
+      "end": 34.06
+    },
+    {
+      "word": "an",
+      "start": 34.06,
+      "end": 34.24
+    },
+    {
+      "word": "agent's",
+      "start": 34.24,
+      "end": 34.62
+    },
+    {
+      "word": "confidence",
+      "start": 34.62,
+      "end": 34.9
+    },
+    {
+      "word": "summary.",
+      "start": 34.9,
+      "end": 35.26
+    }
+  ]
+}

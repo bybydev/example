@@ -1,0 +1,1154 @@
+{
+  "audio": "011.fix-number-two.mp3",
+  "paragraph": 11,
+  "text": "Fix number two shifts automated review left so it runs twice instead of once. Leading teams run a local review pass right inside the coding agent before a pull request ever opens, catching missing error paths, style drift, and broken edge cases while context is still hot. When the pull request opens, specialized review agents check correctness, standards, and risk separately, while a judge merges and ranks findings so teammates see only high signal issues. Ground both passes in a short human written review policy file read strictly from the base branch, ensuring agents cannot weaken the rules that grade their own code.",
+  "transcript": "Fix number two shifts automated review left so it runs twice instead of once. Leading teams run a local review pass right inside the coding agent before a pull request ever opens, catching missing error paths, style drift, and broken edge cases while context is still hot. When the pull request opens, specialized review agents check correctness, standards, and risk separately, while a judge merges and ranks findings so teammates see only high-signal issues. Ground both passes in a short human-written review policy file, read strictly from the base branch, ensuring agents cannot weaken the rules that grade their own code.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 31.4,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Fix",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "number",
+      "start": 0.34,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 0.52,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "shifts",
+      "start": 0.78,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "automated",
+      "start": 1.12,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 1.66,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "left",
+      "start": 2.04,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 2.34,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 2.56,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 2.7,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "twice",
+      "start": 2.86,
+      "end": 3.26,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 3.26,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 3.52,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "once.",
+      "start": 3.76,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "Leading",
+      "start": 4.36,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "teams",
+      "start": 4.86,
+      "end": 5.16,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 5.16,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.36,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 5.46,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 5.64,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "pass",
+      "start": 5.88,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 6.14,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 6.46,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.72,
+      "end": 6.94,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 6.94,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 7.12,
+      "end": 7.42,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 7.42,
+      "end": 7.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.68,
+      "end": 7.82,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 7.82,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 7.98,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "ever",
+      "start": 8.18,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "opens,",
+      "start": 8.52,
+      "end": 8.88,
+      "match": "exact"
+    },
+    {
+      "word": "catching",
+      "start": 9.06,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 9.46,
+      "end": 9.74,
+      "match": "exact"
+    },
+    {
+      "word": "error",
+      "start": 9.74,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "paths,",
+      "start": 10.04,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "style",
+      "start": 10.62,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "drift,",
+      "start": 10.98,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.42,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "broken",
+      "start": 11.58,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "edge",
+      "start": 11.78,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "cases",
+      "start": 12.0,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 12.28,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 12.56,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 12.98,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 13.24,
+      "end": 13.4,
+      "match": "exact"
+    },
+    {
+      "word": "hot.",
+      "start": 13.4,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 14.12,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.62,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 14.72,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 14.88,
+      "end": 15.08,
+      "match": "exact"
+    },
+    {
+      "word": "opens,",
+      "start": 15.08,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "specialized",
+      "start": 15.72,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 16.06,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 16.42,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 16.76,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "correctness,",
+      "start": 17.0,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "standards,",
+      "start": 17.64,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.26,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "risk",
+      "start": 18.42,
+      "end": 18.64,
+      "match": "exact"
+    },
+    {
+      "word": "separately,",
+      "start": 18.64,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 19.3,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.7,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "judge",
+      "start": 19.82,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "merges",
+      "start": 19.96,
+      "end": 20.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.34,
+      "end": 20.48,
+      "match": "exact"
+    },
+    {
+      "word": "ranks",
+      "start": 20.48,
+      "end": 20.72,
+      "match": "exact"
+    },
+    {
+      "word": "findings",
+      "start": 20.72,
+      "end": 21.06,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 21.06,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "teammates",
+      "start": 21.3,
+      "end": 21.62,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 21.62,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 21.92,
+      "end": 22.12,
+      "match": "exact"
+    },
+    {
+      "word": "high",
+      "start": 22.12,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "signal",
+      "start": 22.4,
+      "end": 22.72,
+      "match": "exact"
+    },
+    {
+      "word": "issues.",
+      "start": 22.72,
+      "end": 22.94,
+      "match": "exact"
+    },
+    {
+      "word": "Ground",
+      "start": 23.7,
+      "end": 24.2,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 24.2,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "passes",
+      "start": 24.4,
+      "end": 24.82,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 24.82,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 25.06,
+      "end": 25.12,
+      "match": "exact"
+    },
+    {
+      "word": "short",
+      "start": 25.12,
+      "end": 25.34,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 25.34,
+      "end": 25.6,
+      "match": "exact"
+    },
+    {
+      "word": "written",
+      "start": 25.6,
+      "end": 25.78,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 25.78,
+      "end": 26.02,
+      "match": "exact"
+    },
+    {
+      "word": "policy",
+      "start": 26.02,
+      "end": 26.36,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 26.36,
+      "end": 26.76,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 26.92,
+      "end": 27.2,
+      "match": "exact"
+    },
+    {
+      "word": "strictly",
+      "start": 27.2,
+      "end": 27.44,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 27.44,
+      "end": 27.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 27.72,
+      "end": 27.84,
+      "match": "exact"
+    },
+    {
+      "word": "base",
+      "start": 27.84,
+      "end": 28.04,
+      "match": "exact"
+    },
+    {
+      "word": "branch,",
+      "start": 28.04,
+      "end": 28.28,
+      "match": "exact"
+    },
+    {
+      "word": "ensuring",
+      "start": 28.28,
+      "end": 28.64,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 28.64,
+      "end": 29.06,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 29.06,
+      "end": 29.36,
+      "match": "exact"
+    },
+    {
+      "word": "weaken",
+      "start": 29.36,
+      "end": 29.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 29.68,
+      "end": 29.86,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 29.86,
+      "end": 30.08,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 30.08,
+      "end": 30.28,
+      "match": "exact"
+    },
+    {
+      "word": "grade",
+      "start": 30.28,
+      "end": 30.48,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 30.48,
+      "end": 30.62,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 30.62,
+      "end": 30.78,
+      "match": "exact"
+    },
+    {
+      "word": "code.",
+      "start": 30.78,
+      "end": 31.04,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Fix",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "number",
+      "start": 0.34,
+      "end": 0.52
+    },
+    {
+      "word": "two",
+      "start": 0.52,
+      "end": 0.78
+    },
+    {
+      "word": "shifts",
+      "start": 0.78,
+      "end": 1.12
+    },
+    {
+      "word": "automated",
+      "start": 1.12,
+      "end": 1.66
+    },
+    {
+      "word": "review",
+      "start": 1.66,
+      "end": 2.04
+    },
+    {
+      "word": "left",
+      "start": 2.04,
+      "end": 2.34
+    },
+    {
+      "word": "so",
+      "start": 2.34,
+      "end": 2.56
+    },
+    {
+      "word": "it",
+      "start": 2.56,
+      "end": 2.7
+    },
+    {
+      "word": "runs",
+      "start": 2.7,
+      "end": 2.86
+    },
+    {
+      "word": "twice",
+      "start": 2.86,
+      "end": 3.26
+    },
+    {
+      "word": "instead",
+      "start": 3.26,
+      "end": 3.52
+    },
+    {
+      "word": "of",
+      "start": 3.52,
+      "end": 3.76
+    },
+    {
+      "word": "once.",
+      "start": 3.76,
+      "end": 3.96
+    },
+    {
+      "word": "Leading",
+      "start": 4.36,
+      "end": 4.86
+    },
+    {
+      "word": "teams",
+      "start": 4.86,
+      "end": 5.16
+    },
+    {
+      "word": "run",
+      "start": 5.16,
+      "end": 5.36
+    },
+    {
+      "word": "a",
+      "start": 5.36,
+      "end": 5.46
+    },
+    {
+      "word": "local",
+      "start": 5.46,
+      "end": 5.64
+    },
+    {
+      "word": "review",
+      "start": 5.64,
+      "end": 5.88
+    },
+    {
+      "word": "pass",
+      "start": 5.88,
+      "end": 6.14
+    },
+    {
+      "word": "right",
+      "start": 6.14,
+      "end": 6.46
+    },
+    {
+      "word": "inside",
+      "start": 6.46,
+      "end": 6.72
+    },
+    {
+      "word": "the",
+      "start": 6.72,
+      "end": 6.94
+    },
+    {
+      "word": "coding",
+      "start": 6.94,
+      "end": 7.12
+    },
+    {
+      "word": "agent",
+      "start": 7.12,
+      "end": 7.42
+    },
+    {
+      "word": "before",
+      "start": 7.42,
+      "end": 7.68
+    },
+    {
+      "word": "a",
+      "start": 7.68,
+      "end": 7.82
+    },
+    {
+      "word": "pull",
+      "start": 7.82,
+      "end": 7.98
+    },
+    {
+      "word": "request",
+      "start": 7.98,
+      "end": 8.18
+    },
+    {
+      "word": "ever",
+      "start": 8.18,
+      "end": 8.52
+    },
+    {
+      "word": "opens,",
+      "start": 8.52,
+      "end": 8.88
+    },
+    {
+      "word": "catching",
+      "start": 9.06,
+      "end": 9.46
+    },
+    {
+      "word": "missing",
+      "start": 9.46,
+      "end": 9.74
+    },
+    {
+      "word": "error",
+      "start": 9.74,
+      "end": 10.04
+    },
+    {
+      "word": "paths,",
+      "start": 10.04,
+      "end": 10.28
+    },
+    {
+      "word": "style",
+      "start": 10.62,
+      "end": 10.98
+    },
+    {
+      "word": "drift,",
+      "start": 10.98,
+      "end": 11.28
+    },
+    {
+      "word": "and",
+      "start": 11.42,
+      "end": 11.58
+    },
+    {
+      "word": "broken",
+      "start": 11.58,
+      "end": 11.78
+    },
+    {
+      "word": "edge",
+      "start": 11.78,
+      "end": 12.0
+    },
+    {
+      "word": "cases",
+      "start": 12.0,
+      "end": 12.28
+    },
+    {
+      "word": "while",
+      "start": 12.28,
+      "end": 12.56
+    },
+    {
+      "word": "context",
+      "start": 12.56,
+      "end": 12.98
+    },
+    {
+      "word": "is",
+      "start": 12.98,
+      "end": 13.24
+    },
+    {
+      "word": "still",
+      "start": 13.24,
+      "end": 13.4
+    },
+    {
+      "word": "hot.",
+      "start": 13.4,
+      "end": 13.64
+    },
+    {
+      "word": "When",
+      "start": 14.12,
+      "end": 14.62
+    },
+    {
+      "word": "the",
+      "start": 14.62,
+      "end": 14.72
+    },
+    {
+      "word": "pull",
+      "start": 14.72,
+      "end": 14.88
+    },
+    {
+      "word": "request",
+      "start": 14.88,
+      "end": 15.08
+    },
+    {
+      "word": "opens,",
+      "start": 15.08,
+      "end": 15.52
+    },
+    {
+      "word": "specialized",
+      "start": 15.72,
+      "end": 16.06
+    },
+    {
+      "word": "review",
+      "start": 16.06,
+      "end": 16.42
+    },
+    {
+      "word": "agents",
+      "start": 16.42,
+      "end": 16.76
+    },
+    {
+      "word": "check",
+      "start": 16.76,
+      "end": 17.0
+    },
+    {
+      "word": "correctness,",
+      "start": 17.0,
+      "end": 17.58
+    },
+    {
+      "word": "standards,",
+      "start": 17.64,
+      "end": 18.02
+    },
+    {
+      "word": "and",
+      "start": 18.26,
+      "end": 18.42
+    },
+    {
+      "word": "risk",
+      "start": 18.42,
+      "end": 18.64
+    },
+    {
+      "word": "separately,",
+      "start": 18.64,
+      "end": 19.04
+    },
+    {
+      "word": "while",
+      "start": 19.3,
+      "end": 19.7
+    },
+    {
+      "word": "a",
+      "start": 19.7,
+      "end": 19.82
+    },
+    {
+      "word": "judge",
+      "start": 19.82,
+      "end": 19.96
+    },
+    {
+      "word": "merges",
+      "start": 19.96,
+      "end": 20.34
+    },
+    {
+      "word": "and",
+      "start": 20.34,
+      "end": 20.48
+    },
+    {
+      "word": "ranks",
+      "start": 20.48,
+      "end": 20.72
+    },
+    {
+      "word": "findings",
+      "start": 20.72,
+      "end": 21.06
+    },
+    {
+      "word": "so",
+      "start": 21.06,
+      "end": 21.3
+    },
+    {
+      "word": "teammates",
+      "start": 21.3,
+      "end": 21.62
+    },
+    {
+      "word": "see",
+      "start": 21.62,
+      "end": 21.92
+    },
+    {
+      "word": "only",
+      "start": 21.92,
+      "end": 22.12
+    },
+    {
+      "word": "high",
+      "start": 22.12,
+      "end": 22.4
+    },
+    {
+      "word": "-signal",
+      "start": 22.4,
+      "end": 22.72
+    },
+    {
+      "word": "issues.",
+      "start": 22.72,
+      "end": 22.94
+    },
+    {
+      "word": "Ground",
+      "start": 23.7,
+      "end": 24.2
+    },
+    {
+      "word": "both",
+      "start": 24.2,
+      "end": 24.4
+    },
+    {
+      "word": "passes",
+      "start": 24.4,
+      "end": 24.82
+    },
+    {
+      "word": "in",
+      "start": 24.82,
+      "end": 25.06
+    },
+    {
+      "word": "a",
+      "start": 25.06,
+      "end": 25.12
+    },
+    {
+      "word": "short",
+      "start": 25.12,
+      "end": 25.34
+    },
+    {
+      "word": "human",
+      "start": 25.34,
+      "end": 25.6
+    },
+    {
+      "word": "-written",
+      "start": 25.6,
+      "end": 25.78
+    },
+    {
+      "word": "review",
+      "start": 25.78,
+      "end": 26.02
+    },
+    {
+      "word": "policy",
+      "start": 26.02,
+      "end": 26.36
+    },
+    {
+      "word": "file,",
+      "start": 26.36,
+      "end": 26.76
+    },
+    {
+      "word": "read",
+      "start": 26.92,
+      "end": 27.2
+    },
+    {
+      "word": "strictly",
+      "start": 27.2,
+      "end": 27.44
+    },
+    {
+      "word": "from",
+      "start": 27.44,
+      "end": 27.72
+    },
+    {
+      "word": "the",
+      "start": 27.72,
+      "end": 27.84
+    },
+    {
+      "word": "base",
+      "start": 27.84,
+      "end": 28.04
+    },
+    {
+      "word": "branch,",
+      "start": 28.04,
+      "end": 28.28
+    },
+    {
+      "word": "ensuring",
+      "start": 28.28,
+      "end": 28.64
+    },
+    {
+      "word": "agents",
+      "start": 28.64,
+      "end": 29.06
+    },
+    {
+      "word": "cannot",
+      "start": 29.06,
+      "end": 29.36
+    },
+    {
+      "word": "weaken",
+      "start": 29.36,
+      "end": 29.68
+    },
+    {
+      "word": "the",
+      "start": 29.68,
+      "end": 29.86
+    },
+    {
+      "word": "rules",
+      "start": 29.86,
+      "end": 30.08
+    },
+    {
+      "word": "that",
+      "start": 30.08,
+      "end": 30.28
+    },
+    {
+      "word": "grade",
+      "start": 30.28,
+      "end": 30.48
+    },
+    {
+      "word": "their",
+      "start": 30.48,
+      "end": 30.62
+    },
+    {
+      "word": "own",
+      "start": 30.62,
+      "end": 30.78
+    },
+    {
+      "word": "code.",
+      "start": 30.78,
+      "end": 31.04
+    }
+  ]
+}

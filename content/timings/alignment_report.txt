@@ -1,7 +1,35 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 1679   Failed: 14 (0.83%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.an-analysis-of.mp3: 0/95 failed   [large-v3 (0 failed)]
+002.this-slowdown-is.mp3: 0/100 failed   [large-v3 (0 failed)]
+003.that-pressure-explains.mp3: 1/92 failed   [large-v3 (1 failed)]
+    word #10 "Qodo's" @ 4.16s: heard "Codo's"
+    extra words heard, not in script: fail.
+004.to-understand-why.mp3: 5/108 failed   [large-v3 (5 failed)]
+    words #18-20 (3) "thousand five hundred" @ 5.62s: heard ",500"
+    words #96-97 (2) "seventy fifth" @ 28.94s: heard "75th"
+005.size-is-only.mp3: 0/99 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: requests.
+006.underneath-both-volume.mp3: 0/93 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: Third,
+007.faced-with-overflowing.mp3: 1/90 failed   [large-v3 (1 failed)]
+    word #5 "teams" @ 2.20s: heard "teens"
+008.there-is-also.mp3: 1/93 failed   [large-v3 (1 failed)]
+    word #14 "Qodo's" @ 3.62s: heard "Codo's"
+009.unbounded-automation-introduces.mp3: 1/87 failed   [large-v3 (1 failed)]
+    word #25 "cap," @ 8.08s: heard "-cab,"
+010.breaking-the-bottleneck.mp3: 0/106 failed   [large-v3 (0 failed)]
+011.fix-number-two.mp3: 0/103 failed   [large-v3 (0 failed)]
+012.fix-number-three.mp3: 2/98 failed   [large-v3 (2 failed)]
+    word #50 "stacked" @ 17.10s: heard "stack"
+    word #96 "confident" @ 34.62s: heard "confidence"
+013.fix-number-four.mp3: 1/93 failed   [large-v3 (1 failed)]
+    word #80 "tests" @ 28.60s: heard "and test"
+014.none-of-these.mp3: 0/89 failed   [large-v3 (0 failed)]
+015.to-see-reality.mp3: 0/101 failed   [large-v3 (0 failed)]
+016.all-of-this.mp3: 0/87 failed   [large-v3 (0 failed)]
+017.so-here-is.mp3: 0/99 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: delivery
+018.if-this-breakdown.mp3: 2/46 failed   [large-v3 (2 failed)]
+    words #38-39 (2) "I will" @ 10.42s: heard "I'll"

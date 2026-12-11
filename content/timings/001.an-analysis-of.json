@@ -1,0 +1,1061 @@
+{
+  "audio": "001.an-analysis-of.mp3",
+  "paragraph": 1,
+  "text": "An analysis of eight million pull requests just exposed the real choke point in modern software engineering. Unassisted pull requests written by humans wait around three hours for pickup and merge more than eighty four percent of the time. Pull requests created by coding agents wait nearly eighteen hours, more than five times longer, arrive more than twice as large, and get accepted in fewer than a third of cases. AI made writing software nearly instant, yet human attention stayed fixed. That mismatch turned code review into the biggest bottleneck in the whole delivery pipeline.",
+  "transcript": "An analysis of 8 million pull requests just exposed the real choke point in modern software engineering. Unassisted pull requests written by humans wait around 3 hours for pickup and merge more than 84% of the time. Pull requests created by coding agents wait nearly 18 hours, more than 5 times longer, arrive more than twice as large, and get accepted in fewer than a third of cases. AI made writing software nearly instant, yet human attention stayed fixed. That mismatch turned code review into the biggest bottleneck in the whole delivery pipeline.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.6,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "An",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "analysis",
+      "start": 0.26,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 0.62,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 0.92,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "million",
+      "start": 1.06,
+      "end": 1.3,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 1.3,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 1.58,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 1.94,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "exposed",
+      "start": 2.42,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.88,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 3.1,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "choke",
+      "start": 3.28,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "point",
+      "start": 3.56,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 3.78,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "modern",
+      "start": 3.98,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 4.2,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "engineering.",
+      "start": 4.5,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "Unassisted",
+      "start": 5.68,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 6.16,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 6.36,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "written",
+      "start": 6.72,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 7.0,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "humans",
+      "start": 7.2,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "wait",
+      "start": 7.54,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 7.74,
+      "end": 7.96,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 7.96,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "hours",
+      "start": 8.24,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 8.48,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "pickup",
+      "start": 8.72,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.0,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "merge",
+      "start": 9.3,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 9.52,
+      "end": 9.76,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 9.76,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 9.9,
+      "end": 10.073,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 10.073,
+      "end": 10.16,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 10.16,
+      "end": 10.54,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 10.54,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.7,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "time.",
+      "start": 10.72,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "Pull",
+      "start": 11.34,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "requests",
+      "start": 11.82,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "created",
+      "start": 12.12,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 12.48,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 12.68,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 12.92,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "wait",
+      "start": 13.24,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 13.48,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "eighteen",
+      "start": 13.68,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "hours,",
+      "start": 13.98,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 14.58,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 14.74,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "five",
+      "start": 14.9,
+      "end": 15.1,
+      "match": "exact"
+    },
+    {
+      "word": "times",
+      "start": 15.1,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "longer,",
+      "start": 15.34,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "arrive",
+      "start": 15.9,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 16.14,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 16.34,
+      "end": 16.48,
+      "match": "exact"
+    },
+    {
+      "word": "twice",
+      "start": 16.48,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 16.68,
+      "end": 16.88,
+      "match": "exact"
+    },
+    {
+      "word": "large,",
+      "start": 16.88,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.28,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 17.42,
+      "end": 17.56,
+      "match": "exact"
+    },
+    {
+      "word": "accepted",
+      "start": 17.56,
+      "end": 17.92,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 17.92,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "fewer",
+      "start": 18.12,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 18.34,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.52,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "third",
+      "start": 18.62,
+      "end": 18.76,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 18.76,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "cases.",
+      "start": 18.88,
+      "end": 19.12,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 20.3,
+      "end": 20.78,
+      "match": "exact"
+    },
+    {
+      "word": "made",
+      "start": 20.78,
+      "end": 21.02,
+      "match": "exact"
+    },
+    {
+      "word": "writing",
+      "start": 21.02,
+      "end": 21.24,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 21.24,
+      "end": 21.56,
+      "match": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 21.56,
+      "end": 21.9,
+      "match": "exact"
+    },
+    {
+      "word": "instant,",
+      "start": 21.9,
+      "end": 22.32,
+      "match": "exact"
+    },
+    {
+      "word": "yet",
+      "start": 22.48,
+      "end": 22.64,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 22.64,
+      "end": 22.88,
+      "match": "exact"
+    },
+    {
+      "word": "attention",
+      "start": 22.88,
+      "end": 23.14,
+      "match": "exact"
+    },
+    {
+      "word": "stayed",
+      "start": 23.14,
+      "end": 23.52,
+      "match": "exact"
+    },
+    {
+      "word": "fixed.",
+      "start": 23.52,
+      "end": 23.88,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 24.16,
+      "end": 24.64,
+      "match": "exact"
+    },
+    {
+      "word": "mismatch",
+      "start": 24.64,
+      "end": 25.06,
+      "match": "exact"
+    },
+    {
+      "word": "turned",
+      "start": 25.06,
+      "end": 25.28,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 25.28,
+      "end": 25.54,
+      "match": "exact"
+    },
+    {
+      "word": "review",
+      "start": 25.54,
+      "end": 25.76,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 25.76,
+      "end": 26.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 26.04,
+      "end": 26.14,
+      "match": "exact"
+    },
+    {
+      "word": "biggest",
+      "start": 26.14,
+      "end": 26.36,
+      "match": "exact"
+    },
+    {
+      "word": "bottleneck",
+      "start": 26.36,
+      "end": 26.96,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 26.96,
+      "end": 27.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 27.06,
+      "end": 27.12,
+      "match": "exact"
+    },
+    {
+      "word": "whole",
+      "start": 27.12,
+      "end": 27.3,
+      "match": "exact"
+    },
+    {
+      "word": "delivery",
+      "start": 27.3,
+      "end": 27.64,
+      "match": "exact"
+    },
+    {
+      "word": "pipeline.",
+      "start": 27.64,
+      "end": 28.04,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "An",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "analysis",
+      "start": 0.26,
+      "end": 0.62
+    },
+    {
+      "word": "of",
+      "start": 0.62,
+      "end": 0.92
+    },
+    {
+      "word": "8",
+      "start": 0.92,
+      "end": 1.06
+    },
+    {
+      "word": "million",
+      "start": 1.06,
+      "end": 1.3
+    },
+    {
+      "word": "pull",
+      "start": 1.3,
+      "end": 1.58
+    },
+    {
+      "word": "requests",
+      "start": 1.58,
+      "end": 1.94
+    },
+    {
+      "word": "just",
+      "start": 1.94,
+      "end": 2.42
+    },
+    {
+      "word": "exposed",
+      "start": 2.42,
+      "end": 2.88
+    },
+    {
+      "word": "the",
+      "start": 2.88,
+      "end": 3.1
+    },
+    {
+      "word": "real",
+      "start": 3.1,
+      "end": 3.28
+    },
+    {
+      "word": "choke",
+      "start": 3.28,
+      "end": 3.56
+    },
+    {
+      "word": "point",
+      "start": 3.56,
+      "end": 3.78
+    },
+    {
+      "word": "in",
+      "start": 3.78,
+      "end": 3.98
+    },
+    {
+      "word": "modern",
+      "start": 3.98,
+      "end": 4.2
+    },
+    {
+      "word": "software",
+      "start": 4.2,
+      "end": 4.5
+    },
+    {
+      "word": "engineering.",
+      "start": 4.5,
+      "end": 5.0
+    },
+    {
+      "word": "Unassisted",
+      "start": 5.68,
+      "end": 6.16
+    },
+    {
+      "word": "pull",
+      "start": 6.16,
+      "end": 6.36
+    },
+    {
+      "word": "requests",
+      "start": 6.36,
+      "end": 6.72
+    },
+    {
+      "word": "written",
+      "start": 6.72,
+      "end": 7.0
+    },
+    {
+      "word": "by",
+      "start": 7.0,
+      "end": 7.2
+    },
+    {
+      "word": "humans",
+      "start": 7.2,
+      "end": 7.54
+    },
+    {
+      "word": "wait",
+      "start": 7.54,
+      "end": 7.74
+    },
+    {
+      "word": "around",
+      "start": 7.74,
+      "end": 7.96
+    },
+    {
+      "word": "3",
+      "start": 7.96,
+      "end": 8.24
+    },
+    {
+      "word": "hours",
+      "start": 8.24,
+      "end": 8.48
+    },
+    {
+      "word": "for",
+      "start": 8.48,
+      "end": 8.72
+    },
+    {
+      "word": "pickup",
+      "start": 8.72,
+      "end": 9.0
+    },
+    {
+      "word": "and",
+      "start": 9.0,
+      "end": 9.3
+    },
+    {
+      "word": "merge",
+      "start": 9.3,
+      "end": 9.52
+    },
+    {
+      "word": "more",
+      "start": 9.52,
+      "end": 9.76
+    },
+    {
+      "word": "than",
+      "start": 9.76,
+      "end": 9.9
+    },
+    {
+      "word": "84",
+      "start": 9.9,
+      "end": 10.16
+    },
+    {
+      "word": "%",
+      "start": 10.16,
+      "end": 10.54
+    },
+    {
+      "word": "of",
+      "start": 10.54,
+      "end": 10.7
+    },
+    {
+      "word": "the",
+      "start": 10.7,
+      "end": 10.72
+    },
+    {
+      "word": "time.",
+      "start": 10.72,
+      "end": 10.98
+    },
+    {
+      "word": "Pull",
+      "start": 11.34,
+      "end": 11.82
+    },
+    {
+      "word": "requests",
+      "start": 11.82,
+      "end": 12.12
+    },
+    {
+      "word": "created",
+      "start": 12.12,
+      "end": 12.48
+    },
+    {
+      "word": "by",
+      "start": 12.48,
+      "end": 12.68
+    },
+    {
+      "word": "coding",
+      "start": 12.68,
+      "end": 12.92
+    },
+    {
+      "word": "agents",
+      "start": 12.92,
+      "end": 13.24
+    },
+    {
+      "word": "wait",
+      "start": 13.24,
+      "end": 13.48
+    },
+    {
+      "word": "nearly",
+      "start": 13.48,
+      "end": 13.68
+    },
+    {
+      "word": "18",
+      "start": 13.68,
+      "end": 13.98
+    },
+    {
+      "word": "hours,",
+      "start": 13.98,
+      "end": 14.36
+    },
+    {
+      "word": "more",
+      "start": 14.58,
+      "end": 14.74
+    },
+    {
+      "word": "than",
+      "start": 14.74,
+      "end": 14.9
+    },
+    {
+      "word": "5",
+      "start": 14.9,
+      "end": 15.1
+    },
+    {
+      "word": "times",
+      "start": 15.1,
+      "end": 15.34
+    },
+    {
+      "word": "longer,",
+      "start": 15.34,
+      "end": 15.74
+    },
+    {
+      "word": "arrive",
+      "start": 15.9,
+      "end": 16.14
+    },
+    {
+      "word": "more",
+      "start": 16.14,
+      "end": 16.34
+    },
+    {
+      "word": "than",
+      "start": 16.34,
+      "end": 16.48
+    },
+    {
+      "word": "twice",
+      "start": 16.48,
+      "end": 16.68
+    },
+    {
+      "word": "as",
+      "start": 16.68,
+      "end": 16.88
+    },
+    {
+      "word": "large,",
+      "start": 16.88,
+      "end": 17.12
+    },
+    {
+      "word": "and",
+      "start": 17.28,
+      "end": 17.42
+    },
+    {
+      "word": "get",
+      "start": 17.42,
+      "end": 17.56
+    },
+    {
+      "word": "accepted",
+      "start": 17.56,
+      "end": 17.92
+    },
+    {
+      "word": "in",
+      "start": 17.92,
+      "end": 18.12
+    },
+    {
+      "word": "fewer",
+      "start": 18.12,
+      "end": 18.34
+    },
+    {
+      "word": "than",
+      "start": 18.34,
+      "end": 18.52
+    },
+    {
+      "word": "a",
+      "start": 18.52,
+      "end": 18.62
+    },
+    {
+      "word": "third",
+      "start": 18.62,
+      "end": 18.76
+    },
+    {
+      "word": "of",
+      "start": 18.76,
+      "end": 18.88
+    },
+    {
+      "word": "cases.",
+      "start": 18.88,
+      "end": 19.12
+    },
+    {
+      "word": "AI",
+      "start": 20.3,
+      "end": 20.78
+    },
+    {
+      "word": "made",
+      "start": 20.78,
+      "end": 21.02
+    },
+    {
+      "word": "writing",
+      "start": 21.02,
+      "end": 21.24
+    },
+    {
+      "word": "software",
+      "start": 21.24,
+      "end": 21.56
+    },
+    {
+      "word": "nearly",
+      "start": 21.56,
+      "end": 21.9
+    },
+    {
+      "word": "instant,",
+      "start": 21.9,
+      "end": 22.32
+    },
+    {
+      "word": "yet",
+      "start": 22.48,
+      "end": 22.64
+    },
+    {
+      "word": "human",
+      "start": 22.64,
+      "end": 22.88
+    },
+    {
+      "word": "attention",
+      "start": 22.88,
+      "end": 23.14
+    },
+    {
+      "word": "stayed",
+      "start": 23.14,
+      "end": 23.52
+    },
+    {
+      "word": "fixed.",
+      "start": 23.52,
+      "end": 23.88
+    },
+    {
+      "word": "That",
+      "start": 24.16,
+      "end": 24.64
+    },
+    {
+      "word": "mismatch",
+      "start": 24.64,
+      "end": 25.06
+    },
+    {
+      "word": "turned",
+      "start": 25.06,
+      "end": 25.28
+    },
+    {
+      "word": "code",
+      "start": 25.28,
+      "end": 25.54
+    },
+    {
+      "word": "review",
+      "start": 25.54,
+      "end": 25.76
+    },
+    {
+      "word": "into",
+      "start": 25.76,
+      "end": 26.04
+    },
+    {
+      "word": "the",
+      "start": 26.04,
+      "end": 26.14
+    },
+    {
+      "word": "biggest",
+      "start": 26.14,
+      "end": 26.36
+    },
+    {
+      "word": "bottleneck",
+      "start": 26.36,
+      "end": 26.96
+    },
+    {
+      "word": "in",
+      "start": 26.96,
+      "end": 27.06
+    },
+    {
+      "word": "the",
+      "start": 27.06,
+      "end": 27.12
+    },
+    {
+      "word": "whole",
+      "start": 27.12,
+      "end": 27.3
+    },
+    {
+      "word": "delivery",
+      "start": 27.3,
+      "end": 27.64
+    },
+    {
+      "word": "pipeline.",
+      "start": 27.64,
+      "end": 28.04
+    }
+  ]
+}

@@ -1,3 +1,7 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The 5x Review Queue Trap
+00:31 Velocity Up, Review Jammed
+01:38 Why Reading Code Doesn't Scale Like Writing It
+03:22 Why Dropping an AI Review Bot on PRs Fails
+04:53 4 Structural Fixes for the AI Review Bottleneck
+07:15 Metrics That Expose Review Strain
+08:49 The Modern Review Playbook, Recap & Outro

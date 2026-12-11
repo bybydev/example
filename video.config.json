@@ -30,23 +30,62 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The 5x Review Queue Trap",
       "paragraphs": [
         1
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-the-data-gap",
+      "title": "Velocity Up, Review Jammed",
       "paragraphs": [
-        2
+        2,
+        3
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "03-cognitive-ceiling",
+      "title": "Why Reading Code Doesn't Scale Like Writing It",
       "paragraphs": [
-        3
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "04-why-ai-bots-arent-enough",
+      "title": "Why Dropping an AI Review Bot on PRs Fails",
+      "paragraphs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "05-redesigning-review",
+      "title": "4 Structural Fixes for the AI Review Bottleneck",
+      "paragraphs": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "06-measuring-what-matters",
+      "title": "Metrics That Expose Review Strain",
+      "paragraphs": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "07-recap-and-outro",
+      "title": "The Modern Review Playbook, Recap & Outro",
+      "paragraphs": [
+        17,
+        18
       ]
     }
   ]
