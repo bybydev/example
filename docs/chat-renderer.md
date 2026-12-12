@@ -1,4 +1,4 @@
-# macOS Chat Renderer Assessment (`BYOKmac`)
+# Chat Renderer
 
 An assessment of the current macOS chat message renderer (`MacMarkdownMessageContent`, `MacStreamingRenderedContentView`, `MacStreamingAnswerRenderer`, `MacAnswerContentParser`, `MacAnswerContentParseCache`, `MacHorizontalPassthroughScrollView`, `MacRichMessageView`, and `MacAnswerSourcesPopover`), including features expected in a best-in-class desktop AI chat renderer.
 
