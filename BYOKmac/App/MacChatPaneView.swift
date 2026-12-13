@@ -311,11 +311,7 @@ struct MacChatPane: View {
               findScrollTarget: isCurrent ? findScrollTarget : nil,
               chooseTarget: { showingTargetPopover = true },
               manageProviders: manageProviders,
-              openChatSettings: openChatSettings,
-              configureTools: configureTools,
               openProjects: { openProjects(activeProject?.id) },
-              openPrompts: { modalState.showingPromptsPicker = true },
-              applyPromptPreset: applyPromptPreset,
               onInitialLayoutReady: {
                 if let id = retained.id {
                   revealedConversationIDs.insert(id)
@@ -1389,11 +1385,7 @@ struct MacTranscriptView: View {
   let findScrollTarget: MacTranscriptFindScrollTarget?
   let chooseTarget: () -> Void
   let manageProviders: () -> Void
-  let openChatSettings: () -> Void
-  let configureTools: () -> Void
   let openProjects: () -> Void
-  let openPrompts: () -> Void
-  let applyPromptPreset: (ProjectPromptPreset) -> Void
   let onInitialLayoutReady: () -> Void
   @State private var retainedConversation: ChatConversation?
   @State private var retainedBottomSpace: CGFloat
@@ -1402,7 +1394,6 @@ struct MacTranscriptView: View {
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(MacWorkspaceModel.self) private var workspace
-  @Environment(MacPreferencesModel.self) private var preferences
   @Environment(\.macToastCenter) private var toastCenter
   @State private var scrollState = MacTranscriptScrollState()
   @State private var transcriptContentWidth: CGFloat = 0
@@ -1444,11 +1435,7 @@ struct MacTranscriptView: View {
     findScrollTarget: MacTranscriptFindScrollTarget? = nil,
     chooseTarget: @escaping () -> Void,
     manageProviders: @escaping () -> Void,
-    openChatSettings: @escaping () -> Void,
-    configureTools: @escaping () -> Void,
     openProjects: @escaping () -> Void,
-    openPrompts: @escaping () -> Void,
-    applyPromptPreset: @escaping (ProjectPromptPreset) -> Void,
     onInitialLayoutReady: @escaping () -> Void
   ) {
     _providers = Bindable(wrappedValue: providers)
@@ -1464,11 +1451,7 @@ struct MacTranscriptView: View {
     self.findScrollTarget = findScrollTarget
     self.chooseTarget = chooseTarget
     self.manageProviders = manageProviders
-    self.openChatSettings = openChatSettings
-    self.configureTools = configureTools
     self.openProjects = openProjects
-    self.openPrompts = openPrompts
-    self.applyPromptPreset = applyPromptPreset
     self.onInitialLayoutReady = onInitialLayoutReady
     _retainedConversation = State(initialValue: initialConversation)
     _retainedBottomSpace = State(initialValue: bottomSpace)
@@ -1528,238 +1511,130 @@ struct MacTranscriptView: View {
       uniquingKeysWith: { first, _ in first }
     )
 
+    let isShowingEmptyState: Bool = if let conversationID {
+      conversation != nil && allMessages.isEmpty && !hasActiveMCPInteractions(for: conversationID)
+    } else {
+      true
+    }
+
     return ScrollViewReader { proxy in
       ZStack(alignment: .bottom) {
-        List {
-          transcriptRow(attachScrollAnchor: true) {
-            Color.clear
-              .frame(height: compactLayout ? 14 : MacDesignTokens.Spacing.transcriptTop)
-          }
-          .accessibilityHidden(true)
-
-          if conversationID == nil {
-            transcriptRow {
-              newConversationEmptyState
+        if isShowingEmptyState {
+          emptyStateContainer
+        } else {
+          List {
+            transcriptRow(attachScrollAnchor: true) {
+              Color.clear
+                .frame(height: compactLayout ? 14 : MacDesignTokens.Spacing.transcriptTop)
             }
-          } else if conversation != nil {
-            if allMessages.isEmpty {
-              transcriptRow {
-                existingEmptyConversationState
+            .accessibilityHidden(true)
+
+            if conversation != nil {
+              if !allMessages.isEmpty {
+                if hiddenEarlierCount > 0 {
+                  transcriptRow(bottomSpacing: 20) {
+                    loadEarlierMessagesButton(
+                      hiddenCount: hiddenEarlierCount,
+                      allMessages: allMessages,
+                      currentStartIndex: visibleRange.lowerBound,
+                      anchorMessageID: visibleMessages.first?.id
+                    )
+                  }
+                }
+
+                ForEach(visibleMessages) { message in
+                  let isLatestAssistant = message.id == latestAssistantID
+                  let rowBottomSpacing: CGFloat = compactLayout
+                    ? (message.role == .user ? 16 : 30)
+                    : (message.role == .user ? 22 : 48)
+                  transcriptRow(bottomSpacing: rowBottomSpacing) {
+                    MacTranscriptMessageRow(
+                      providers: providers,
+                      chats: chats,
+                      mcp: mcp,
+                      conversationID: conversationID,
+                      message: message,
+                      failureContext: failureContextLabel(for: message, accountsByID: accountsByID),
+                      isLatestAssistant: isLatestAssistant,
+                      onShowDetails: { modalState.activeRowSheet = .details($0) },
+                      onEditMessage: { modalState.activeRowSheet = .edit($0) },
+                      onPreviewAttachment: { attachment, owner in
+                        modalState.activeRowSheet = .previewAttachment(attachment, owner)
+                      },
+                      onSaveImages: { modalState.activeRowSheet = .saveImages(message, $0) },
+                      onRequestRegenerate: requestRegeneration
+                    )
+                  }
+                  .id(message.id.rawValue)
+                }
+              }
+
+              if let conversationID, hasActiveMCPInteractions(for: conversationID) {
+                transcriptRow(bottomSpacing: 48) {
+                  MacMCPInteractionStack(
+                    mcp: mcp,
+                    chats: chats,
+                    conversationID: conversationID
+                  )
+                }
               }
             } else {
-              if hiddenEarlierCount > 0 {
-                transcriptRow(bottomSpacing: 20) {
-                  loadEarlierMessagesButton(
-                    hiddenCount: hiddenEarlierCount,
-                    allMessages: allMessages,
-                    currentStartIndex: visibleRange.lowerBound,
-                    anchorMessageID: visibleMessages.first?.id
-                  )
-                }
-              }
-
-              ForEach(visibleMessages) { message in
-                let isLatestAssistant = message.id == latestAssistantID
-                let rowBottomSpacing: CGFloat = compactLayout
-                  ? (message.role == .user ? 16 : 30)
-                  : (message.role == .user ? 22 : 48)
-                transcriptRow(bottomSpacing: rowBottomSpacing) {
-                  MacTranscriptMessageRow(
-                    providers: providers,
-                    chats: chats,
-                    mcp: mcp,
-                    conversationID: conversationID,
-                    message: message,
-                    failureContext: failureContextLabel(for: message, accountsByID: accountsByID),
-                    isLatestAssistant: isLatestAssistant,
-                    onShowDetails: { modalState.activeRowSheet = .details($0) },
-                    onEditMessage: { modalState.activeRowSheet = .edit($0) },
-                    onPreviewAttachment: { attachment, owner in
-                      modalState.activeRowSheet = .previewAttachment(attachment, owner)
-                    },
-                    onSaveImages: { modalState.activeRowSheet = .saveImages(message, $0) },
-                    onRequestRegenerate: requestRegeneration
-                  )
-                }
-                .id(message.id.rawValue)
+              transcriptRow {
+                loadingState
               }
             }
 
-            if let conversationID, hasActiveMCPInteractions(for: conversationID) {
-              transcriptRow(bottomSpacing: 48) {
-                MacMCPInteractionStack(
-                  mcp: mcp,
-                  chats: chats,
-                  conversationID: conversationID
-                )
-              }
+            transcriptRow(attachScrollAnchor: true) {
+              Color.clear
+                .frame(height: effectiveBottomSpace)
             }
-          } else {
-            transcriptRow {
-              loadingState
-            }
+            .accessibilityHidden(true)
+            .id(ScrollTarget.bottom)
           }
-
-          transcriptRow(attachScrollAnchor: true) {
-            Color.clear
-              .frame(height: effectiveBottomSpace)
-          }
-          .accessibilityHidden(true)
-          .id(ScrollTarget.bottom)
-        }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .scrollIndicators(.automatic)
-        .scrollClipDisabled(false)
-        .clipped()
-        .opacity(hasRevealedInitialLayout ? 1 : 0)
-        .background {
-          MacTranscriptScrollObserver(isEnabled: isActive, connection: scrollConnection) { previous, current in
-            guard isActive else { return }
-            if previous == nil {
-              let log = OSLog(subsystem: "pro.byok.BYOKchat", category: "ChatSwitch")
-              os_signpost(.event, log: log, name: "Transcript Geometry Ready")
-            }
-            scrollState.isNearBottom = current.isNearBottom
-            scrollState.isUserDraggingTimeline = current.isUserScrolling
-            let shouldShow = MacTranscriptScrollPolicy.shouldShowJumpToLatest(
-              isNearBottom: current.isNearBottom,
-              hasCompletedInitialScroll: hasCompletedInitialScroll
-            )
-            if scrollState.showJumpToLatest != shouldShow {
-              scrollState.showJumpToLatest = shouldShow
-            }
-
-            if current.isNearBottom {
-              scrollState.followsLatest = true
-            } else if current.userDidScroll {
-              scrollState.followsLatest = false
-            }
-
-            if let previous,
-              previous.contentHeight != current.contentHeight,
-              !current.userDidScroll,
-              MacTranscriptScrollPolicy.shouldFollowContentGrowth(
-                hasCompletedInitialScroll: hasCompletedInitialScroll,
-                followsLatest: scrollState.followsLatest,
-                isUserDraggingTimeline: current.isUserScrolling,
-                isGenerating: chats.isGenerating(conversationID)
+          .listStyle(.plain)
+          .scrollContentBackground(.hidden)
+          .scrollIndicators(.automatic)
+          .scrollClipDisabled(false)
+          .clipped()
+          .opacity(hasRevealedInitialLayout ? 1 : 0)
+          .background {
+            MacTranscriptScrollObserver(isEnabled: isActive, connection: scrollConnection) { previous, current in
+              guard isActive else { return }
+              if previous == nil {
+                let log = OSLog(subsystem: "pro.byok.BYOKchat", category: "ChatSwitch")
+                os_signpost(.event, log: log, name: "Transcript Geometry Ready")
+              }
+              scrollState.isNearBottom = current.isNearBottom
+              scrollState.isUserDraggingTimeline = current.isUserScrolling
+              let shouldShow = MacTranscriptScrollPolicy.shouldShowJumpToLatest(
+                isNearBottom: current.isNearBottom,
+                hasCompletedInitialScroll: hasCompletedInitialScroll
               )
-            {
-              scrollToBottom(proxy, animated: false)
+              if scrollState.showJumpToLatest != shouldShow {
+                scrollState.showJumpToLatest = shouldShow
+              }
+
+              if current.isNearBottom {
+                scrollState.followsLatest = true
+              } else if current.userDidScroll {
+                scrollState.followsLatest = false
+              }
+
+              if let previous,
+                previous.contentHeight != current.contentHeight,
+                !current.userDidScroll,
+                MacTranscriptScrollPolicy.shouldFollowContentGrowth(
+                  hasCompletedInitialScroll: hasCompletedInitialScroll,
+                  followsLatest: scrollState.followsLatest,
+                  isUserDraggingTimeline: current.isUserScrolling,
+                  isGenerating: chats.isGenerating(conversationID)
+                )
+              {
+                scrollToBottom(proxy, animated: false)
+              }
             }
+            .allowsHitTesting(false)
           }
-          .allowsHitTesting(false)
-        }
-        .onChange(of: effectiveBottomSpace, initial: true) { _, value in
-          guard isActive else { return }
-          retainedBottomSpace = value
-        }
-        .onChange(of: conversation, initial: true) { _, value in
-          guard isActive else { return }
-          retainedConversation = value
-        }
-        .onChange(of: messages.count) { _, _ in
-          guard isActive else { return }
-          if scrollToPendingSourceMessageIfAvailable(proxy) { return }
-          guard scrollState.followsLatest, !scrollState.isUserDraggingTimeline else {
-            scrollState.showJumpToLatest = !scrollState.isNearBottom
-            return
-          }
-          scrollToBottom(proxy, animated: true)
-        }
-        .onChange(of: isActive ? mcp.pendingApprovals.count : 0) { _, _ in
-          guard isActive, scrollState.followsLatest, !scrollState.isUserDraggingTimeline else { return }
-          scrollToBottom(proxy, animated: true)
-        }
-        .onChange(of: isActive ? mcp.pendingElicitations.count : 0) { _, _ in
-          guard isActive, scrollState.followsLatest, !scrollState.isUserDraggingTimeline else { return }
-          scrollToBottom(proxy, animated: true)
-        }
-        .onChange(of: GenerationState(
-          isActive: isActive,
-          isGenerating: isActive && chats.isGenerating(conversationID)
-        )) { previous, current in
-          // Reactivating a streaming chat must preserve its previous reading
-          // position, rather than treating activation as a new generation.
-          guard previous.isActive, current.isActive else { return }
-          if current.isGenerating {
-            scrollState.followsLatest = true
-            scrollState.isUserDraggingTimeline = false
-            scrollState.showJumpToLatest = false
-          } else if scrollState.followsLatest {
-            // The live row can change height when its completed representation
-            // replaces it. Re-anchor explicitly rather than restoring a
-            // persistent scroll position into List's recycled rows.
-            scrollToBottom(proxy, animated: false)
-          } else if !scrollState.isNearBottom {
-            scrollState.showJumpToLatest = true
-          }
-        }
-        .onChange(of: navigationTarget, initial: true) { _, target in
-          guard let target, target.request.conversationID == conversationID,
-            target.token != lastNavigationToken
-          else { return }
-          lastNavigationToken = target.token
-          pendingSourceMessageID = target.request.messageID
-          if isActive, hasCompletedInitialScroll {
-            _ = scrollToPendingSourceMessageIfAvailable(proxy)
-          }
-        }
-        .onChange(of: findScrollTarget) { _, target in
-          guard isActive, let target else { return }
-          scrollState.followsLatest = false
-          pendingScrollTarget = PendingScrollTarget(messageID: target.messageID)
-        }
-        .task(id: pendingEarlierAnchorID) {
-          guard let anchorID = pendingEarlierAnchorID else { return }
-          await Task.yield()
-          guard !Task.isCancelled else { return }
-          proxy.scrollTo(anchorID.rawValue, anchor: .top)
-          pendingEarlierAnchorID = nil
-        }
-        .task(id: pendingScrollTarget) {
-          guard let target = pendingScrollTarget else { return }
-          await Task.yield()
-          guard !Task.isCancelled, isActive else { return }
-          let shouldAnimate = hasRevealedInitialLayout && !reduceMotion
-          let scroll = {
-            proxy.scrollTo(target.messageID.rawValue, anchor: .center)
-          }
-          if shouldAnimate {
-            withAnimation(.easeOut(duration: 0.18), scroll)
-          } else {
-            scroll()
-          }
-          if !hasRevealedInitialLayout {
-            await Task.yield()
-            guard !Task.isCancelled, isActive else { return }
-            hasCompletedInitialScroll = true
-            hasRevealedInitialLayout = true
-            onInitialLayoutReady()
-            scrollState.showJumpToLatest = !scrollState.isNearBottom
-          }
-          pendingScrollTarget = nil
-        }
-        .task(id: isActive) {
-          guard isActive else { return }
-          scrollState.isUserDraggingTimeline = false
-          await Task.yield()
-          guard !Task.isCancelled else { return }
-          if !scrollToPendingSourceMessageIfAvailable(proxy), scrollState.followsLatest {
-            scrollToBottom(proxy, animated: false)
-          }
-          // If navigating to an older message required expanding the visible
-          // window, let `pendingScrollTarget` finish scrolling before revealing.
-          guard pendingScrollTarget == nil else { return }
-          await Task.yield()
-          guard !Task.isCancelled else { return }
-          hasCompletedInitialScroll = true
-          if !hasRevealedInitialLayout {
-            hasRevealedInitialLayout = true
-          }
-          onInitialLayoutReady()
-          scrollState.showJumpToLatest = !scrollState.isNearBottom
         }
 
         if isActive, conversationID != nil, !messages.isEmpty {
@@ -1775,6 +1650,116 @@ struct MacTranscriptView: View {
             scrollToBottom(proxy, animated: true)
           }
         }
+      }
+      .onChange(of: effectiveBottomSpace, initial: true) { _, value in
+        guard isActive else { return }
+        retainedBottomSpace = value
+      }
+      .onChange(of: conversation, initial: true) { _, value in
+        guard isActive else { return }
+        retainedConversation = value
+      }
+      .onChange(of: messages.count) { _, _ in
+        guard isActive else { return }
+        if scrollToPendingSourceMessageIfAvailable(proxy) { return }
+        guard scrollState.followsLatest, !scrollState.isUserDraggingTimeline else {
+          scrollState.showJumpToLatest = !scrollState.isNearBottom
+          return
+        }
+        scrollToBottom(proxy, animated: true)
+      }
+      .onChange(of: isActive ? mcp.pendingApprovals.count : 0) { _, _ in
+        guard isActive, scrollState.followsLatest, !scrollState.isUserDraggingTimeline else { return }
+        scrollToBottom(proxy, animated: true)
+      }
+      .onChange(of: isActive ? mcp.pendingElicitations.count : 0) { _, _ in
+        guard isActive, scrollState.followsLatest, !scrollState.isUserDraggingTimeline else { return }
+        scrollToBottom(proxy, animated: true)
+      }
+      .onChange(of: GenerationState(
+        isActive: isActive,
+        isGenerating: isActive && chats.isGenerating(conversationID)
+      )) { previous, current in
+        // Reactivating a streaming chat must preserve its previous reading
+        // position, rather than treating activation as a new generation.
+        guard previous.isActive, current.isActive else { return }
+        if current.isGenerating {
+          scrollState.followsLatest = true
+          scrollState.isUserDraggingTimeline = false
+          scrollState.showJumpToLatest = false
+        } else if scrollState.followsLatest {
+          // The live row can change height when its completed representation
+          // replaces it. Re-anchor explicitly rather than restoring a
+          // persistent scroll position into List's recycled rows.
+          scrollToBottom(proxy, animated: false)
+        } else if !scrollState.isNearBottom {
+          scrollState.showJumpToLatest = true
+        }
+      }
+      .onChange(of: navigationTarget, initial: true) { _, target in
+        guard let target, target.request.conversationID == conversationID,
+          target.token != lastNavigationToken
+        else { return }
+        lastNavigationToken = target.token
+        pendingSourceMessageID = target.request.messageID
+        if isActive, hasCompletedInitialScroll {
+          _ = scrollToPendingSourceMessageIfAvailable(proxy)
+        }
+      }
+      .onChange(of: findScrollTarget) { _, target in
+        guard isActive, let target else { return }
+        scrollState.followsLatest = false
+        pendingScrollTarget = PendingScrollTarget(messageID: target.messageID)
+      }
+      .task(id: pendingEarlierAnchorID) {
+        guard let anchorID = pendingEarlierAnchorID else { return }
+        await Task.yield()
+        guard !Task.isCancelled else { return }
+        proxy.scrollTo(anchorID.rawValue, anchor: .top)
+        pendingEarlierAnchorID = nil
+      }
+      .task(id: pendingScrollTarget) {
+        guard let target = pendingScrollTarget else { return }
+        await Task.yield()
+        guard !Task.isCancelled, isActive else { return }
+        let shouldAnimate = hasRevealedInitialLayout && !reduceMotion
+        let scroll = {
+          proxy.scrollTo(target.messageID.rawValue, anchor: .center)
+        }
+        if shouldAnimate {
+          withAnimation(.easeOut(duration: 0.18), scroll)
+        } else {
+          scroll()
+        }
+        if !hasRevealedInitialLayout {
+          await Task.yield()
+          guard !Task.isCancelled, isActive else { return }
+          hasCompletedInitialScroll = true
+          hasRevealedInitialLayout = true
+          onInitialLayoutReady()
+          scrollState.showJumpToLatest = !scrollState.isNearBottom
+        }
+        pendingScrollTarget = nil
+      }
+      .task(id: isActive) {
+        guard isActive else { return }
+        scrollState.isUserDraggingTimeline = false
+        await Task.yield()
+        guard !Task.isCancelled else { return }
+        if !scrollToPendingSourceMessageIfAvailable(proxy), scrollState.followsLatest {
+          scrollToBottom(proxy, animated: false)
+        }
+        // If navigating to an older message required expanding the visible
+        // window, let `pendingScrollTarget` finish scrolling before revealing.
+        guard pendingScrollTarget == nil else { return }
+        await Task.yield()
+        guard !Task.isCancelled else { return }
+        hasCompletedInitialScroll = true
+        if !hasRevealedInitialLayout {
+          hasRevealedInitialLayout = true
+        }
+        onInitialLayoutReady()
+        scrollState.showJumpToLatest = !scrollState.isNearBottom
       }
       .environment(\.macTranscriptContentWidth, transcriptContentWidth)
       .onGeometryChange(for: CGFloat.self) { proxy in
@@ -1846,6 +1831,32 @@ struct MacTranscriptView: View {
       .listRowBackground(Color.clear)
   }
 
+  private var emptyStateContainer: some View {
+    GeometryReader { geometry in
+      ScrollView {
+        VStack(spacing: 0) {
+          Spacer(minLength: compactLayout ? 14 : 24)
+          Group {
+            if conversationID == nil {
+              newConversationEmptyState
+            } else {
+              existingEmptyConversationState
+            }
+          }
+          .frame(maxWidth: MacDesignTokens.Layout.transcriptMaximumWidth)
+          .frame(maxWidth: .infinity)
+          .padding(.horizontal, compactLayout ? 14 : MacDesignTokens.Spacing.large)
+          Spacer(minLength: compactLayout ? 14 : 24)
+        }
+        .frame(maxWidth: .infinity, minHeight: max(geometry.size.height - effectiveBottomSpace, 0))
+        .padding(.bottom, effectiveBottomSpace)
+      }
+      .scrollIndicators(.automatic)
+      .scrollBounceBehavior(.basedOnSize)
+    }
+    .opacity(hasRevealedInitialLayout ? 1 : 0)
+  }
+
   private var loadingState: some View {
     MacTranscriptSkeletonContent()
       .padding(.top, 12)
@@ -1878,7 +1889,6 @@ struct MacTranscriptView: View {
         }
       }
       .frame(maxWidth: .infinity)
-      .padding(.top, 72)
     } else {
       readyHeroView(subline: activeTargetSubline)
     }
@@ -1930,36 +1940,22 @@ struct MacTranscriptView: View {
         }
       }
       .frame(maxWidth: .infinity)
-      .padding(.top, 48)
     } else {
       fullReadyHeroView(subline: subline)
     }
   }
 
   private func fullReadyHeroView(subline: String?) -> some View {
-    VStack(spacing: 16) {
-      if let activeProject {
-        let accent = MacProjectAccentOption(rawValue: activeProject.accentID)?.color ?? .blue
-        Image(systemName: activeProject.symbolName)
-          .font(.system(size: 24, weight: .semibold))
-          .foregroundStyle(accent)
-          .frame(width: 52, height: 52)
-          .background(accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-          .accessibilityHidden(true)
+    VStack(spacing: 14) {
+      Image(systemName: "bubble.left.and.bubble.right")
+        .font(.system(size: 28, weight: .medium))
+        .foregroundStyle(MacDesignTokens.Colors.accent)
+        .accessibilityHidden(true)
 
-        Text(activeProject.name)
-          .font(.title2.weight(.semibold))
-          .accessibilityAddTraits(.isHeader)
-      } else {
-        Image(systemName: "bubble.left.and.bubble.right")
-          .font(.system(size: 28, weight: .medium))
-          .foregroundStyle(MacDesignTokens.Colors.accent)
-          .accessibilityHidden(true)
-
-        Text("How can I help?")
-          .font(.title2.weight(.semibold))
-          .accessibilityAddTraits(.isHeader)
-      }
+      Text("How can I help?")
+        .font(.title2.weight(.semibold))
+        .multilineTextAlignment(.center)
+        .accessibilityAddTraits(.isHeader)
 
       if let subline {
         Text(subline)
@@ -1967,69 +1963,8 @@ struct MacTranscriptView: View {
           .foregroundStyle(MacDesignTokens.Colors.textMuted)
           .multilineTextAlignment(.center)
       }
-
-      if let activeProject {
-        let trimmedInstructions = activeProject.instructions.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !trimmedInstructions.isEmpty {
-          Text(trimmedInstructions)
-            .font(.caption)
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
-            .lineLimit(2)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: 500)
-        }
-      }
-
-      let projectPrompts = activeProject.map { workspace.promptPresets(projectID: $0.id) } ?? []
-      let globalPrompts = preferences.globalPromptPresets
-      let starterPrompts = projectPrompts.isEmpty ? globalPrompts : projectPrompts
-      let totalAccessiblePrompts = projectPrompts.count + globalPrompts.count
-      if !starterPrompts.isEmpty {
-        VStack(spacing: 8) {
-          Text(projectPrompts.isEmpty ? "Prompts" : "Project Prompts")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
-
-          LazyVGrid(
-            columns: [GridItem(.adaptive(minimum: 180, maximum: 260), spacing: 8)],
-            spacing: 8
-          ) {
-            ForEach(starterPrompts.prefix(4)) { preset in
-              MacHoverablePromptCard(
-                title: preset.name,
-                prompt: preset.prompt,
-                titleSize: 12.5,
-                promptLineLimit: 2,
-                padding: 10
-              ) {
-                applyPromptPreset(preset)
-              }
-            }
-          }
-          .frame(maxWidth: 560)
-
-          if totalAccessiblePrompts > 4 || (!projectPrompts.isEmpty && !globalPrompts.isEmpty) {
-            Button("All Prompts (\(totalAccessiblePrompts))…", action: openPrompts)
-              .buttonStyle(.link)
-              .font(.caption)
-          }
-        }
-        .padding(.top, 4)
-      }
-
-      HStack(spacing: 8) {
-        Button("Switch Model", systemImage: "cpu", action: chooseTarget)
-        Button("Chat Settings", systemImage: "slider.horizontal.3", action: openChatSettings)
-        if !mcp.servers.isEmpty {
-          Button("Tools", systemImage: "wrench.and.screwdriver", action: configureTools)
-        }
-      }
-      .buttonStyle(MacSecondaryButtonStyle())
-      .font(.system(size: 11.5, weight: .medium))
-      .padding(.top, 4)
     }
     .frame(maxWidth: .infinity)
-    .padding(.top, 64)
   }
 
   private func guidedSetupHero(for readiness: MacChatSetupReadiness) -> some View {
@@ -2141,7 +2076,6 @@ struct MacTranscriptView: View {
       .frame(maxWidth: 580)
     }
     .frame(maxWidth: .infinity)
-    .padding(.top, 48)
   }
 
   private func setupInfoCard(

@@ -223,13 +223,7 @@ private struct MacQuickChatReadyView: View {
           findScrollTarget: nil,
           chooseTarget: { showingTargetPopover = true },
           manageProviders: { onOpenProvidersInMainWindow() },
-          openChatSettings: { onOpenInMainWindow(conversationID) },
-          configureTools: { onOpenInMainWindow(conversationID) },
           openProjects: { onOpenInMainWindow(conversationID) },
-          openPrompts: { onOpenSettings(.prompts) },
-          applyPromptPreset: { preset in
-            applyPromptPreset(preset)
-          },
           onInitialLayoutReady: {}
         )
         .id(conversationID?.rawValue ?? MacQuickChatModel.freshAttachmentKey)
@@ -488,24 +482,6 @@ private struct MacQuickChatReadyView: View {
   private func runOverflowAction(_ action: () -> Void) {
     showingOverflowPopover = false
     action()
-  }
-
-  private func applyPromptPreset(_ preset: ProjectPromptPreset) {
-    if let conversationID {
-      let current = chats.draft(for: conversationID)
-      guard let merged = MacComposerSupport.mergedPromptText(
-        current: current,
-        presetPrompt: preset.prompt
-      ) else { return }
-      chats.setDraft(merged, conversationID: conversationID)
-    } else {
-      guard let merged = MacComposerSupport.mergedPromptText(
-        current: quickChat.freshDraft,
-        presetPrompt: preset.prompt
-      ) else { return }
-      quickChat.freshDraft = merged
-    }
-    quickChat.requestComposerFocus()
   }
 
   private func runAttachmentImport(
