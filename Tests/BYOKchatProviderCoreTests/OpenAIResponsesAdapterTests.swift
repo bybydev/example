@@ -760,7 +760,12 @@ private func openAIResponsesAccount() -> ResolvedProviderAccount {
           role: .user,
           content: "Summarize",
           attachments: [
-            .init(filename: "doc.pdf", mimeType: "application/pdf", data: Data("%PDF-1.4".utf8))
+            .init(
+              kind: .file,
+              filename: "doc.pdf",
+              mimeType: "application/pdf",
+              data: Data("%PDF-1.4".utf8)
+            )
           ]
         )
       ],

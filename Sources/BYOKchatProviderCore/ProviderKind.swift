@@ -414,7 +414,7 @@ public extension ProviderKind {
       return ProviderDefinition(
         id: providerID,
         displayName: self.displayName,
-        apiFamily: apiFamily,
+        apiFamily: self.apiFamily,
         behavior: behaviorID,
         defaultBaseURL: defaultEndpoint ?? invalidEndpointPlaceholder,
         chatCompletionsPath: chat,

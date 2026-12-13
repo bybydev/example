@@ -264,7 +264,7 @@ final class MacProviderModel {
     do {
       let trimmedCredential = credential.trimmingCharacters(in: .whitespacesAndNewlines)
       let trimmedDefaultModel = defaultModel.trimmingCharacters(in: .whitespacesAndNewlines)
-      let resolvedAPIFamily =
+      let resolvedAPIFamily: ProviderAPIFamily? =
         kind == .openAICompatible
         ? (apiFamily?.normalizedOpenAICompatibleFamily ?? .openAIChatCompletions)
         : nil
