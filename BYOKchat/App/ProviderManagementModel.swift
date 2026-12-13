@@ -178,6 +178,7 @@ final class ProviderManagementModel {
     defaultModel: String,
     headers: [String: String],
     metadata: [String: String],
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String? = nil,
     modelsPath: String? = nil,
     authChoice: ProviderAuthentication? = nil,
@@ -196,6 +197,7 @@ final class ProviderManagementModel {
         kind: kind,
         label: label,
         credential: credential.isEmpty ? nil : credential,
+        apiFamily: apiFamily,
         chatCompletionsPath: chatCompletionsPath,
         modelsPath: modelsPath,
         authChoice: authChoice,
@@ -238,6 +240,7 @@ final class ProviderManagementModel {
     defaultModel: String,
     headers: [String: String],
     metadata: [String: String],
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String? = nil,
     modelsPath: String? = nil,
     authChoice: ProviderAuthentication? = nil,
@@ -251,6 +254,7 @@ final class ProviderManagementModel {
       defaultModel: defaultModel,
       headers: headers,
       metadata: metadata,
+      apiFamily: apiFamily,
       chatCompletionsPath: chatCompletionsPath,
       modelsPath: modelsPath,
       authChoice: authChoice,
@@ -295,6 +299,7 @@ final class ProviderManagementModel {
     baseURLString: String? = nil,
     headers: [String: String]? = nil,
     metadata: [String: String]? = nil,
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String? = nil,
     modelsPath: String? = nil,
     clearModelsPath: Bool = false,
@@ -329,6 +334,9 @@ final class ProviderManagementModel {
       if let headers { updated.additionalHeaders = headers }
       if let metadata { updated.metadata = metadata }
       if updated.kind == .openAICompatible {
+        if let apiFamily {
+          updated.apiFamily = apiFamily.normalizedOpenAICompatibleFamily
+        }
         if let chatCompletionsPath {
           updated.chatCompletionsPath = chatCompletionsPath.trimmingCharacters(
             in: .whitespacesAndNewlines)

@@ -305,6 +305,56 @@ struct MacProviderModelTests {
     #expect(model.preferredTarget()?.accountID == accountID)
   }
 
+  @Test("Custom OpenAI-compatible connection supports Responses API on local and remote hosts and updates cleanly")
+  func customOpenAICompatibleResponsesAPICreateAndUpdate() async throws {
+    let context = try await makeMacProviderTestContext()
+    defer { context.cleanup() }
+
+    let model = MacProviderModel(services: context.services)
+    try await model.load()
+
+    let createdID = await model.createConnection(
+      kind: .openAICompatible,
+      label: "Local Responses",
+      credential: "",
+      baseURL: "http://127.0.0.1:8000/v1",
+      defaultModel: "local-responses-1",
+      headers: [:],
+      metadata: [:],
+      apiFamily: .openAIResponses,
+      chatCompletionsPath: "",
+      modelsPath: nil,
+      authChoice: .bearer,
+      seedModelIDs: ["local-responses-1"]
+    )
+    let accountID = try #require(createdID)
+    let created = try #require(model.account(accountID))
+    #expect(created.apiFamily == .openAIResponses)
+    #expect(created.chatCompletionsPath == "/responses")
+    #expect(created.definition.apiFamily == .openAIResponses)
+    #expect(created.definition.allowsLocalHTTP)
+    #expect(model.isReady(created))
+
+    let updated = await model.updateConnection(
+      accountID: accountID,
+      label: "Remote Chat Completions",
+      newCredential: "remote-key",
+      baseURL: "https://gateway.example.test/v1",
+      headers: [:],
+      metadata: [:],
+      apiFamily: .openAIChatCompletions,
+      chatCompletionsPath: "",
+      modelsPath: "/models",
+      authChoice: .bearer,
+      seedModelIDs: ["remote-model-1"]
+    )
+    #expect(updated)
+    let persisted = try #require(model.account(accountID))
+    #expect(persisted.apiFamily == .openAIChatCompletions)
+    #expect(persisted.chatCompletionsPath == "/chat/completions")
+    #expect(persisted.definition.apiFamily == .openAIChatCompletions)
+  }
+
   @Test("Optional credentials can be removed and switching custom auth to none clears stored secrets")
   func optionalCredentialRemovalAndAuthNoneCleanup() async throws {
     let context = try await makeMacProviderTestContext()

@@ -42,6 +42,7 @@ public actor ProviderAccountManager {
     label: String,
     credential: String?,
     providerID: ProviderID? = nil,
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String? = nil,
     modelsPath: String? = nil,
     authChoice: ProviderAuthentication? = nil,
@@ -56,9 +57,12 @@ public actor ProviderAccountManager {
       ?? kind.defaultProviderID
       ?? ProviderID(rawValue: UUID().uuidString.lowercased())
     let normalizedBaseURL = baseURLOverride.map { kind.normalizedBaseURL($0) }
+    let resolvedCustomAPIFamily =
+      kind == .openAICompatible ? apiFamily?.normalizedOpenAICompatibleFamily : nil
     let definition = kind.definition(
       providerID: resolvedProviderID,
       displayName: label,
+      apiFamily: resolvedCustomAPIFamily,
       baseURLOverride: kind == .openAICompatible ? normalizedBaseURL : nil,
       chatPath: chatCompletionsPath,
       modelsPath: modelsPath,
@@ -86,6 +90,7 @@ public actor ProviderAccountManager {
       kind: kind,
       providerID: resolvedProviderID,
       label: trimmedLabel,
+      apiFamily: resolvedCustomAPIFamily,
       chatCompletionsPath: kind == .openAICompatible ? chatCompletionsPath : nil,
       modelsPath: kind == .openAICompatible ? modelsPath : nil,
       authChoice: kind == .openAICompatible ? authChoice : nil,
@@ -107,6 +112,8 @@ public actor ProviderAccountManager {
 
   public func updateAccount(_ account: ProviderAccount) async throws {
     var normalizedAccount = account
+    normalizedAccount.apiFamily =
+      account.kind == .openAICompatible ? account.apiFamily?.normalizedOpenAICompatibleFamily : nil
     normalizedAccount.baseURLOverride = account.baseURLOverride.map {
       account.kind.normalizedBaseURL($0)
     }
@@ -157,6 +164,7 @@ public actor ProviderAccountManager {
       baseURLOverride: account.baseURLOverride,
       additionalHeaders: account.additionalHeaders,
       metadata: account.metadata,
+      apiFamily: account.apiFamily,
       chatCompletionsPath: account.chatCompletionsPath,
       modelsPath: account.modelsPath,
       authChoice: account.authChoice,
@@ -257,9 +265,10 @@ public actor ProviderRuntime {
     // separate workspace read that could precede an account edit.
     let expectedAccount = ProviderAccount(
       kind: resolved.kind, id: resolved.id, providerID: resolved.providerID, label: resolved.label,
-      chatCompletionsPath: resolved.chatCompletionsPath, modelsPath: resolved.modelsPath,
-      authChoice: resolved.authChoice, baseURLOverride: resolved.baseURLOverride,
-      additionalHeaders: resolved.additionalHeaders, metadata: resolved.metadata
+      apiFamily: resolved.apiFamily, chatCompletionsPath: resolved.chatCompletionsPath,
+      modelsPath: resolved.modelsPath, authChoice: resolved.authChoice,
+      baseURLOverride: resolved.baseURLOverride, additionalHeaders: resolved.additionalHeaders,
+      metadata: resolved.metadata
     )
     let adapter = makeAdapter(for: resolved)
     let models = try await adapter.listModels(account: resolved)
@@ -314,15 +323,15 @@ public actor ProviderRuntime {
     try await makeAdapter(for: account).listModels(account: account)
   }
 
-  /// Adapter selection switches on the account's kind. The registry remains
-  /// consulted only for the derived definitions it still hosts; the account's
-  /// own kind spec is authoritative.
+  /// Adapter selection switches on the account's kind and derived API family.
+  /// Built-in kinds pin their API family; `.openAICompatible` accounts choose
+  /// between OpenAI Chat Completions and OpenAI Responses.
   private func makeAdapter(for account: ResolvedProviderAccount) -> any ProviderAdapter {
     if account.kind == .xAI {
       return XAIResponsesAdapter(definition: account.definition, transport: transport)
     }
 
-    switch account.kind.apiFamily {
+    switch account.definition.apiFamily {
     case .openAIChatCompletions:
       return OpenAICompatibleAdapter(definition: account.definition, transport: transport)
     case .openAIResponses:

@@ -241,6 +241,7 @@ final class MacProviderModel {
     defaultModel: String,
     headers: [String: String],
     metadata: [String: String],
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String? = nil,
     modelsPath: String? = nil,
     authChoice: ProviderAuthentication? = nil,
@@ -263,12 +264,20 @@ final class MacProviderModel {
     do {
       let trimmedCredential = credential.trimmingCharacters(in: .whitespacesAndNewlines)
       let trimmedDefaultModel = defaultModel.trimmingCharacters(in: .whitespacesAndNewlines)
+      let resolvedAPIFamily =
+        kind == .openAICompatible
+        ? (apiFamily?.normalizedOpenAICompatibleFamily ?? .openAIChatCompletions)
+        : nil
       account = try await accountManager.createAccount(
         kind: kind,
         label: normalizedLabel(label, kind: kind),
         credential: trimmedCredential.isEmpty ? nil : trimmedCredential,
+        apiFamily: resolvedAPIFamily,
         chatCompletionsPath: kind == .openAICompatible
-          ? normalizedPath(chatCompletionsPath, fallback: "/chat/completions")
+          ? normalizedPath(
+            chatCompletionsPath,
+            fallback: resolvedAPIFamily?.defaultOpenAICompatiblePath ?? "/chat/completions"
+          )
           : nil,
         modelsPath: kind == .openAICompatible ? normalizedOptionalPath(modelsPath) : nil,
         authChoice: kind == .openAICompatible ? authChoice : nil,
@@ -332,6 +341,7 @@ final class MacProviderModel {
     baseURL: String,
     headers: [String: String],
     metadata: [String: String],
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String?,
     modelsPath: String?,
     authChoice: ProviderAuthentication?,
@@ -388,7 +398,14 @@ final class MacProviderModel {
         updated.defaultModelID = defaultModelID
       }
       if updated.kind == .openAICompatible {
-        updated.chatCompletionsPath = normalizedPath(chatCompletionsPath, fallback: "/chat/completions")
+        let resolvedAPIFamily =
+          (apiFamily ?? updated.apiFamily ?? .openAIChatCompletions)
+          .normalizedOpenAICompatibleFamily
+        updated.apiFamily = resolvedAPIFamily
+        updated.chatCompletionsPath = normalizedPath(
+          chatCompletionsPath,
+          fallback: resolvedAPIFamily.defaultOpenAICompatiblePath
+        )
         updated.modelsPath = normalizedOptionalPath(modelsPath)
         updated.authChoice = authChoice ?? .bearer
         let normalizedSeeds = normalizedSeedModelIDs(seedModelIDs)

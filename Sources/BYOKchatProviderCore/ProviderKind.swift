@@ -326,6 +326,7 @@ public extension ProviderAccount {
     kind.definition(
       providerID: providerID,
       displayName: label,
+      apiFamily: apiFamily,
       baseURLOverride: baseURLOverride,
       chatPath: chatCompletionsPath,
       modelsPath: modelsPath,
@@ -343,6 +344,7 @@ public extension ResolvedProviderAccount {
     kind.definition(
       providerID: providerID,
       displayName: label,
+      apiFamily: apiFamily,
       baseURLOverride: baseURLOverride,
       chatPath: chatCompletionsPath,
       modelsPath: modelsPath,
@@ -373,6 +375,7 @@ public extension ProviderKind {
   func definition(
     providerID: ProviderID,
     displayName: String,
+    apiFamily: ProviderAPIFamily? = nil,
     baseURLOverride: URL?,
     chatPath: String?,
     modelsPath: String?,
@@ -381,12 +384,14 @@ public extension ProviderKind {
   ) -> ProviderDefinition {
     switch self {
     case .openAICompatible:
+      let resolvedAPIFamily = apiFamily?.normalizedOpenAICompatibleFamily ?? .openAIChatCompletions
       return ProviderDefinition(
         id: providerID,
         displayName: displayName,
+        apiFamily: resolvedAPIFamily,
         behavior: .genericOpenAICompatible,
         defaultBaseURL: baseURLOverride ?? invalidEndpointPlaceholder,
-        chatCompletionsPath: chatPath ?? "/chat/completions",
+        chatCompletionsPath: chatPath ?? resolvedAPIFamily.defaultOpenAICompatiblePath,
         modelsPath: modelsPath,
         authentication: authentication ?? .bearer,
         seedModels: (seedModelIDs ?? []).map {

@@ -324,6 +324,24 @@ public enum ProviderAPIFamily: String, Codable, Sendable {
   case openAIResponses
   case anthropicMessages
   case geminiGenerateContent
+
+  /// Wire protocols selectable for `.openAICompatible` custom connections.
+  public static var openAICompatibleFamilies: [ProviderAPIFamily] {
+    [.openAIChatCompletions, .openAIResponses]
+  }
+
+  /// Normalizes any API family to one supported by `.openAICompatible` connections.
+  public var normalizedOpenAICompatibleFamily: ProviderAPIFamily {
+    self == .openAIResponses ? .openAIResponses : .openAIChatCompletions
+  }
+
+  /// Default endpoint path for `.openAICompatible` connections using this API family.
+  public var defaultOpenAICompatiblePath: String {
+    switch self {
+    case .openAIResponses: "/responses"
+    default: "/chat/completions"
+    }
+  }
 }
 
 public enum ProviderBehaviorID: String, Codable, Sendable {
@@ -384,6 +402,7 @@ public struct ProviderAccount: Codable, Sendable, Identifiable, Equatable {
   public var kind: ProviderKind
   /// OpenAI-compatible-only configuration (folded in from custom provider
   /// definitions by migration, or set at creation). Nil for built-in kinds.
+  public var apiFamily: ProviderAPIFamily?
   public var chatCompletionsPath: String?
   public var modelsPath: String?
   public var authChoice: ProviderAuthentication?
@@ -403,6 +422,7 @@ public struct ProviderAccount: Codable, Sendable, Identifiable, Equatable {
     id: ProviderAccountID = ProviderAccountID(rawValue: UUID().uuidString.lowercased()),
     providerID: ProviderID? = nil,
     label: String,
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String? = nil,
     modelsPath: String? = nil,
     authChoice: ProviderAuthentication? = nil,
@@ -418,6 +438,7 @@ public struct ProviderAccount: Codable, Sendable, Identifiable, Equatable {
     self.kind = kind
     self.id = id
     self.providerID = providerID ?? kind.defaultProviderID ?? ProviderID(rawValue: id.rawValue)
+    self.apiFamily = apiFamily
     self.chatCompletionsPath = chatCompletionsPath
     self.modelsPath = modelsPath
     self.authChoice = authChoice
@@ -438,6 +459,7 @@ extension ProviderAccount {
   /// produced them. Presentation-only edits do not change that context.
   func hasSamePricingContext(as other: ProviderAccount) -> Bool {
     id == other.id && kind == other.kind && providerID == other.providerID
+      && apiFamily == other.apiFamily
       && baseURLOverride == other.baseURLOverride
       && chatCompletionsPath == other.chatCompletionsPath && modelsPath == other.modelsPath
       && authChoice == other.authChoice && additionalHeaders == other.additionalHeaders
@@ -454,6 +476,7 @@ public struct ResolvedProviderAccount: Sendable, Equatable {
   public var baseURLOverride: URL?
   public var additionalHeaders: [String: String]
   public var metadata: [String: String]
+  public var apiFamily: ProviderAPIFamily?
   public var chatCompletionsPath: String?
   public var modelsPath: String?
   public var authChoice: ProviderAuthentication?
@@ -467,6 +490,7 @@ public struct ResolvedProviderAccount: Sendable, Equatable {
     baseURLOverride: URL? = nil,
     additionalHeaders: [String: String] = [:],
     metadata: [String: String] = [:],
+    apiFamily: ProviderAPIFamily? = nil,
     chatCompletionsPath: String? = nil,
     modelsPath: String? = nil,
     authChoice: ProviderAuthentication? = nil,
@@ -480,6 +504,7 @@ public struct ResolvedProviderAccount: Sendable, Equatable {
     self.baseURLOverride = baseURLOverride
     self.additionalHeaders = additionalHeaders
     self.metadata = metadata
+    self.apiFamily = apiFamily
     self.chatCompletionsPath = chatCompletionsPath
     self.modelsPath = modelsPath
     self.authChoice = authChoice

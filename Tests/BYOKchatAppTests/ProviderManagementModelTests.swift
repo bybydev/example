@@ -122,6 +122,35 @@ struct ProviderManagementModelTests {
     #expect(environment.model.models(for: id).first?.model.id == "local-model")
   }
 
+  @Test("Compatible connection persists Responses API family and switches cleanly to Chat Completions")
+  func compatibleResponsesConnectionPersistsAcrossReload() async throws {
+    let environment = try await makeEnvironment()
+    let created = await environment.model.createConnection(
+      kind: .openAICompatible, label: "Local Responses", credential: "",
+      baseURL: "http://localhost:8000/v1", defaultModel: "local-responses-model",
+      headers: [:], metadata: [:], apiFamily: .openAIResponses,
+      chatCompletionsPath: "/responses", modelsPath: nil, authChoice: .bearer)
+    let id = try #require(created)
+    let account = try await environment.workspace.account(id: id)
+    #expect(account.apiFamily == .openAIResponses)
+    #expect(account.definition.apiFamily == .openAIResponses)
+    #expect(account.definition.chatCompletionsPath == "/responses")
+    #expect(environment.model.isReady(account))
+
+    let updated = await environment.model.updateAccount(
+      accountID: id,
+      apiFamily: .openAIChatCompletions,
+      chatCompletionsPath: "/chat/completions"
+    )
+    #expect(updated)
+    let reloaded = ProviderWorkspaceStore(persistence: environment.persistence)
+    try await reloaded.load()
+    let persisted = try await reloaded.account(id: id)
+    #expect(persisted.apiFamily == .openAIChatCompletions)
+    #expect(persisted.definition.apiFamily == .openAIChatCompletions)
+    #expect(persisted.definition.chatCompletionsPath == "/chat/completions")
+  }
+
   @Test("Preview uses draft configuration and does not change stored models")
   func previewDoesNotPersist() async throws {
     let transport = EditorDiscoveryTransport()

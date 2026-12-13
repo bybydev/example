@@ -23,8 +23,14 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     self.transport = transport
   }
 
+  private var isFirstPartyOpenAI: Bool {
+    definition.capabilityKind == .openai
+  }
+
   public func testConnection(account: ResolvedProviderAccount, model: ModelID) async throws {
-    let control = ModelCapabilityResolver.reasoningControl(kind: .openai, modelID: model)
+    let control = ModelCapabilityResolver.reasoningControl(
+      kind: definition.capabilityKind, modelID: model
+    )
     let probeReasoning: ReasoningOptions?
     let probeMaxTokens: Int
     if control.allowsOff {
@@ -61,6 +67,9 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     // models that cannot be used as normal chat targets.
     let models = try await OpenAICompatibleAdapter(definition: definition, transport: transport)
       .listModels(account: account)
+    guard isFirstPartyOpenAI else {
+      return models
+    }
     let seedIDs = Set(definition.seedModels.map(\.id))
     return models.compactMap { model in
       guard seedIDs.contains(model.id) || isResponsesChatModelID(model.id.rawValue) else {
@@ -74,8 +83,10 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     -> ProviderResponse
   {
     let validated = try validateRequest(request, account: account)
+    let baseURL = account.kind.normalizedBaseURL(
+      account.baseURLOverride ?? definition.defaultBaseURL)
     let url = try ProviderHTTP.endpoint(
-      baseURL: account.baseURLOverride ?? definition.defaultBaseURL,
+      baseURL: baseURL,
       path: definition.chatCompletionsPath,
       allowsLocalHTTP: definition.allowsLocalHTTP
     )
@@ -224,7 +235,7 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     let request = try ModelRequestPolicy.prepare(request, kind: definition.capabilityKind)
     let model = request.model.rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !model.isEmpty else { throw ProviderError.invalidModel }
-    if definition.authentication != .none {
+    if definition.requiresCredential {
       guard let key = account.apiKey?.trimmingCharacters(in: .whitespacesAndNewlines), !key.isEmpty
       else {
         throw ProviderError.missingCredential(definition.id)
@@ -288,7 +299,7 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
       throw ProviderError.invalidRequest("Attachments in one message cannot exceed 40 MB total.")
     }
     if let unsupported = attachments.first(where: {
-      $0.isImage && !ModelRequestPolicy.supportsImageMIME($0.mimeType, for: .openai)
+      $0.isImage && !ModelRequestPolicy.supportsImageMIME($0.mimeType, for: definition.capabilityKind)
     }) {
       throw ProviderError.invalidRequest(
         "Unsupported image type for \(unsupported.filename). Use PNG, JPEG, WebP, or GIF."
@@ -310,7 +321,7 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
       "store": .bool(false),
       "stream": .bool(streaming),
     ]
-    if modelSupportsReasoning(request.model.rawValue) {
+    if isFirstPartyOpenAI && modelSupportsReasoning(request.model.rawValue) {
       // Required to replay reasoning items when BYOKchat manages history locally.
       body["include"] = .array([.string("reasoning.encrypted_content")])
     }
@@ -321,14 +332,17 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     if let maxOutputTokens = request.options.maxOutputTokens {
       body["max_output_tokens"] = .number(Double(maxOutputTokens))
     }
-    if let cacheKey = request.promptCacheKey?.trimmingCharacters(in: .whitespacesAndNewlines),
+    if isFirstPartyOpenAI,
+      let cacheKey = request.promptCacheKey?.trimmingCharacters(in: .whitespacesAndNewlines),
       !cacheKey.isEmpty
     {
       body["prompt_cache_key"] = .string(String(cacheKey.prefix(64)))
     }
 
     let reasoning = reasoningValue(request.options.reasoning, control: request.capabilities?.reasoning
-      ?? ModelCapabilityResolver.reasoningControl(kind: .openai, modelID: request.model))
+      ?? ModelCapabilityResolver.reasoningControl(
+        kind: definition.capabilityKind, modelID: request.model
+      ))
     if let reasoning { body["reasoning"] = reasoning }
 
     if supportsSamplingControls(model: request.model.rawValue, reasoning: reasoning) {
@@ -401,7 +415,7 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
           "filename": .string(attachment.filename),
           "file_data": .string(attachment.dataURL),
         ]
-        if attachment.mimeType.lowercased() == "application/pdf" {
+        if isFirstPartyOpenAI, attachment.mimeType.lowercased() == "application/pdf" {
           fileObject["detail"] = .string("auto")
         }
         contentParts.append(.object(fileObject))
@@ -460,7 +474,10 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
   }
 
   private func modelSupportsReasoning(_ model: String) -> Bool {
-    let control = ModelCapabilityResolver.reasoningControl(kind: .openai, modelID: ModelID(rawValue: model))
+    guard isFirstPartyOpenAI else { return false }
+    let control = ModelCapabilityResolver.reasoningControl(
+      kind: definition.capabilityKind, modelID: ModelID(rawValue: model)
+    )
     return control.kind != .unknown && control.kind != .unsupported
   }
 
@@ -492,7 +509,8 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     guard case .object(let object) = root else { throw ProviderError.invalidResponse }
 
     if case .object(let error)? = object["error"] {
-      let message = error["message"]?.stringValue ?? "OpenAI returned an error."
+      let defaultMessage = isFirstPartyOpenAI ? "OpenAI returned an error." : "Provider returned an error."
+      let message = error["message"]?.stringValue ?? defaultMessage
       if isStreaming {
         throw ProviderError.midStreamProvider(
           code: error["code"]?.stringValue,

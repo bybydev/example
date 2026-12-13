@@ -282,6 +282,11 @@ public enum BYOKStorageBootstrap {
         // Custom provider account: fold definition configuration into the account.
         referencedDefinitionIDs.insert(providerID)
         account["kind"] = ProviderKind.openAICompatible.rawValue
+        if account["apiFamily"] == nil,
+          let apiFamily = definition["apiFamily"] as? String
+        {
+          account["apiFamily"] = apiFamily
+        }
         if account["chatCompletionsPath"] == nil,
           let chatPath = definition["chatCompletionsPath"] as? String
         {

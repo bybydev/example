@@ -2394,6 +2394,7 @@ struct MacConnectionEditorView: View {
     let headers: [String: String]
     let appTitle: String
     let referer: String
+    let apiFamily: ProviderAPIFamily
     let chatPath: String
     let modelsPath: String
     let authMode: String
@@ -2429,6 +2430,7 @@ struct MacConnectionEditorView: View {
   @State private var credential = ""
   @State private var isReplacingCredential = false
   @State private var baseURL: String
+  @State private var customAPIFamily: ProviderAPIFamily
   @State private var chatPath: String
   @State private var modelsPath: String
   @State private var authMode: String
@@ -2522,7 +2524,12 @@ struct MacConnectionEditorView: View {
       initialValue: account?.baseURLOverride?.absoluteString
         ?? (kind == .openAICompatible ? "" : kind.defaultEndpoint?.absoluteString ?? "")
     )
-    _chatPath = State(initialValue: account?.chatCompletionsPath ?? "/chat/completions")
+    let initialAPIFamily =
+      account?.apiFamily?.normalizedOpenAICompatibleFamily ?? .openAIChatCompletions
+    _customAPIFamily = State(initialValue: initialAPIFamily)
+    _chatPath = State(
+      initialValue: account?.chatCompletionsPath ?? initialAPIFamily.defaultOpenAICompatiblePath
+    )
     _modelsPath = State(initialValue: account == nil ? "/models" : (account?.modelsPath ?? ""))
     let authentication = account?.authChoice ?? kind.authSpec.fixedAuthentication ?? .bearer
     switch authentication {
@@ -2616,8 +2623,9 @@ struct MacConnectionEditorView: View {
     return kind.definition(
       providerID: existing?.providerID ?? kind.defaultProviderID ?? "custom",
       displayName: label.trimmingCharacters(in: .whitespacesAndNewlines),
+      apiFamily: isCustom ? customAPIFamily : nil,
       baseURLOverride: resolvedDraftEndpoint,
-      chatPath: trimmedChat.isEmpty ? "/chat/completions" : trimmedChat,
+      chatPath: trimmedChat.isEmpty ? customAPIFamily.defaultOpenAICompatiblePath : trimmedChat,
       modelsPath: trimmedModels.isEmpty ? nil : trimmedModels,
       authentication: effectiveAuthentication,
       seedModelIDs: parseSeedModels(seedModelsText)
@@ -2662,6 +2670,7 @@ struct MacConnectionEditorView: View {
       headers: additionalHeadersDictionary,
       appTitle: appTitle,
       referer: httpReferer,
+      apiFamily: customAPIFamily,
       chatPath: chatPath,
       modelsPath: modelsPath,
       authMode: authMode,
@@ -2798,9 +2807,13 @@ struct MacConnectionEditorView: View {
       if resolvedModelID != existing.defaultModelID { return true }
       if discoveredModels != nil || !manualIDs.isEmpty || !effectiveRemoved.isEmpty { return true }
       if isCustom {
-        let existingChat = existing.chatCompletionsPath ?? "/chat/completions"
+        let existingFamily = existing.definition.apiFamily
+        if customAPIFamily != existingFamily { return true }
+        let existingChat = existing.chatCompletionsPath ?? existingFamily.defaultOpenAICompatiblePath
         let trimmedChat = chatPath.trimmingCharacters(in: .whitespacesAndNewlines)
-        let normalizedChat = trimmedChat.isEmpty ? "/chat/completions" : (trimmedChat.hasPrefix("/") ? trimmedChat : "/\(trimmedChat)")
+        let normalizedChat = trimmedChat.isEmpty
+          ? customAPIFamily.defaultOpenAICompatiblePath
+          : (trimmedChat.hasPrefix("/") ? trimmedChat : "/\(trimmedChat)")
         if normalizedChat != existingChat { return true }
         let trimmedModels = modelsPath.trimmingCharacters(in: .whitespacesAndNewlines)
         let normalizedModels: String? = trimmedModels.isEmpty ? nil : (trimmedModels.hasPrefix("/") ? trimmedModels : "/\(trimmedModels)")
@@ -2817,6 +2830,7 @@ struct MacConnectionEditorView: View {
     if isCustom {
       if !baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return true }
       if authMode != "bearer" { return true }
+      if customAPIFamily != .openAIChatCompletions { return true }
       if chatPath.trimmingCharacters(in: .whitespacesAndNewlines) != "/chat/completions" { return true }
       if modelsPath.trimmingCharacters(in: .whitespacesAndNewlines) != "/models" { return true }
       if !parseSeedModels(seedModelsText).isEmpty { return true }
@@ -3370,8 +3384,27 @@ struct MacConnectionEditorView: View {
             .padding(.vertical, 9)
         }
         settingsDivider
-        settingsRow("Chat Path") {
-          TextField("Chat Path", text: $chatPath, prompt: Text("/chat/completions"))
+        settingsRow("API Format") {
+          Picker("API Format", selection: $customAPIFamily) {
+            Text("Chat Completions").tag(ProviderAPIFamily.openAIChatCompletions)
+            Text("Responses").tag(ProviderAPIFamily.openAIResponses)
+          }
+          .labelsHidden()
+          .frame(width: 170)
+          .onChange(of: customAPIFamily) { oldValue, newValue in
+            let trimmed = chatPath.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty || trimmed == oldValue.defaultOpenAICompatiblePath {
+              chatPath = newValue.defaultOpenAICompatiblePath
+            }
+          }
+        }
+        settingsDivider
+        settingsRow(customAPIFamily == .openAIResponses ? "Responses Path" : "Chat Path") {
+          TextField(
+            customAPIFamily == .openAIResponses ? "Responses Path" : "Chat Path",
+            text: $chatPath,
+            prompt: Text(customAPIFamily.defaultOpenAICompatiblePath)
+          )
             .textFieldStyle(.roundedBorder)
             .font(.system(size: 12.5, design: .monospaced))
             .frame(width: 220)
@@ -3804,6 +3837,7 @@ struct MacConnectionEditorView: View {
       label = nextSuggested
     }
     baseURL = newKind == .openAICompatible ? "" : (newKind.defaultEndpoint?.absoluteString ?? "")
+    customAPIFamily = .openAIChatCompletions
     chatPath = "/chat/completions"
     modelsPath = "/models"
     let authentication = newKind.authSpec.fixedAuthentication ?? .bearer
@@ -3926,6 +3960,7 @@ struct MacConnectionEditorView: View {
       baseURLOverride: endpoint,
       additionalHeaders: headers,
       metadata: draftMetadata,
+      apiFamily: isCustom ? customAPIFamily : nil,
       chatCompletionsPath: isCustom ? definition.chatCompletionsPath : nil,
       modelsPath: isCustom ? definition.modelsPath : nil,
       authChoice: isCustom ? definition.authentication : nil,
@@ -4083,7 +4118,9 @@ struct MacConnectionEditorView: View {
     clearCredential = false
     baseURL = account.baseURLOverride?.absoluteString
       ?? (account.kind == .openAICompatible ? "" : account.kind.defaultEndpoint?.absoluteString ?? "")
-    chatPath = account.chatCompletionsPath ?? "/chat/completions"
+    let accountFamily = account.apiFamily?.normalizedOpenAICompatibleFamily ?? .openAIChatCompletions
+    customAPIFamily = accountFamily
+    chatPath = account.chatCompletionsPath ?? accountFamily.defaultOpenAICompatiblePath
     modelsPath = account.modelsPath ?? ""
     let authentication = account.authChoice ?? account.kind.authSpec.fixedAuthentication ?? .bearer
     switch authentication {
@@ -4223,6 +4260,7 @@ struct MacConnectionEditorView: View {
           defaultModel: resolvedModelID?.rawValue ?? "",
           headers: headers,
           metadata: metadata,
+          apiFamily: isCustom ? customAPIFamily : nil,
           chatCompletionsPath: isCustom ? chatPath : nil,
           modelsPath: isCustom ? modelsPath : nil,
           authChoice: isCustom ? effectiveAuthentication : nil,
@@ -4256,6 +4294,7 @@ struct MacConnectionEditorView: View {
             baseURL: isCustom ? baseURL : normalizedBuiltInOverride,
             headers: headers,
             metadata: metadata,
+            apiFamily: isCustom ? customAPIFamily : nil,
             chatCompletionsPath: isCustom ? chatPath : nil,
             modelsPath: isCustom ? modelsPath : nil,
             authChoice: isCustom ? effectiveAuthentication : nil,

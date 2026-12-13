@@ -702,3 +702,128 @@ private func openAIResponsesAccount() -> ResolvedProviderAccount {
   #expect(result.usage?.cacheWriteTokens == 40)
   #expect(result.usage?.longCacheWriteTokens == 0)
 }
+
+@Test func customOpenAICompatibleResponsesWorksForRemoteAndLocalHostsWithoutOpenAIOnlyFields() async throws {
+  let modelsPayload = Data(
+    """
+    {"object":"list","data":[{"id":"my-custom-deployment","object":"model"},{"id":"qwen3-local","object":"model"}]}
+    """.utf8
+  )
+  let responsePayload = Data(
+    """
+    {"id":"resp_custom_1","model":"my-custom-deployment","status":"completed","output":[{"id":"msg_1","type":"message","role":"assistant","content":[{"type":"output_text","text":"Hello from custom responses"}]}],"usage":{"input_tokens":12,"output_tokens":6}}
+    """.utf8
+  )
+  let localPayload = Data(
+    """
+    {"id":"resp_local_1","model":"qwen3-local","status":"completed","output":[{"id":"msg_2","type":"message","role":"assistant","content":[{"type":"output_text","text":"Hello local"}]}],"usage":{"input_tokens":8,"output_tokens":3}}
+    """.utf8
+  )
+
+  let transport = OpenAIResponsesMockTransport(dataResponses: [
+    modelsPayload, responsePayload, localPayload,
+  ])
+  let registry = try ProviderRegistry.builtIn()
+  let workspace = ProviderWorkspaceStore(persistence: InMemoryProviderWorkspacePersistence())
+  try await workspace.load()
+  let manager = ProviderAccountManager(
+    registry: registry, workspace: workspace, vault: InMemoryCredentialVault()
+  )
+  let runtime = ProviderRuntime(
+    registry: registry, workspace: workspace, accounts: manager, transport: transport
+  )
+
+  // Remote HTTPS custom endpoint using Responses API with named header auth.
+  let remote = try await manager.createAccount(
+    kind: .openAICompatible,
+    label: "Azure Foundry",
+    credential: "azure-key",
+    apiFamily: .openAIResponses,
+    chatCompletionsPath: "/responses",
+    modelsPath: "/models",
+    authChoice: .header(name: "api-key"),
+    baseURLOverride: URL(string: "https://foundry.example.test/openai/v1")!
+  )
+  #expect(remote.apiFamily == .openAIResponses)
+  #expect(remote.definition.apiFamily == .openAIResponses)
+  #expect(remote.definition.chatCompletionsPath == "/responses")
+
+  let discovered = try await runtime.refreshModels(accountID: remote.id)
+  // Custom Responses discovery must not filter out non-OpenAI model IDs.
+  #expect(Set(discovered.map { $0.model.id.rawValue }) == ["my-custom-deployment", "qwen3-local"])
+
+  let remoteReply = try await runtime.generate(
+    request: ProviderRequest(
+      model: "my-custom-deployment",
+      messages: [
+        .init(
+          role: .user,
+          content: "Summarize",
+          attachments: [
+            .init(filename: "doc.pdf", mimeType: "application/pdf", data: Data("%PDF-1.4".utf8))
+          ]
+        )
+      ],
+      options: .init(temperature: 0.4, topP: 0.9, maxOutputTokens: 512),
+      promptCacheKey: "conv-123"
+    ),
+    accountID: remote.id
+  )
+  #expect(remoteReply.text == "Hello from custom responses")
+
+  let remoteReq = try #require(await transport.request(at: 1))
+  #expect(remoteReq.url?.absoluteString == "https://foundry.example.test/openai/v1/responses")
+  #expect(remoteReq.value(forHTTPHeaderField: "api-key") == "azure-key")
+  let remoteBody = try #require(remoteReq.httpBody)
+  let remoteRoot = try #require(
+    JSONDecoder.provider.decode(JSONValue.self, from: remoteBody).objectValue
+  )
+  #expect(remoteRoot["max_output_tokens"] == .number(512))
+  #expect(remoteRoot["temperature"] == .number(0.4))
+  #expect(remoteRoot["top_p"] == .number(0.9))
+  #expect(remoteRoot["include"] == nil)
+  #expect(remoteRoot["prompt_cache_key"] == nil)
+
+  // Local HTTP custom endpoint using Responses API without an API key (default Bearer auth).
+  let local = try await manager.createAccount(
+    kind: .openAICompatible,
+    label: "Local vLLM Responses",
+    credential: nil,
+    apiFamily: .openAIResponses,
+    chatCompletionsPath: nil,
+    modelsPath: nil,
+    authChoice: .bearer,
+    baseURLOverride: URL(string: "http://localhost:8000/v1")!
+  )
+  #expect(local.definition.apiFamily == .openAIResponses)
+  #expect(local.definition.chatCompletionsPath == "/responses")
+  #expect(local.definition.allowsLocalHTTP)
+  #expect(!local.definition.requiresCredential)
+
+  let localReply = try await runtime.generate(
+    request: ProviderRequest(
+      model: "qwen3-local",
+      messages: [.init(role: .user, content: "Ping")]
+    ),
+    accountID: local.id
+  )
+  #expect(localReply.text == "Hello local")
+  let localReq = try #require(await transport.request(at: 2))
+  #expect(localReq.url?.absoluteString == "http://localhost:8000/v1/responses")
+
+  // Switching API family changes the pricing context.
+  var switched = local
+  switched.apiFamily = .openAIChatCompletions
+  #expect(!local.hasSamePricingContext(as: switched))
+}
+
+@Test func customOpenAICompatibleDefaultsToChatCompletionsWhenAPIFamilyOmitted() throws {
+  let account = ProviderAccount(
+    kind: .openAICompatible,
+    label: "Legacy Custom",
+    baseURLOverride: URL(string: "https://proxy.example.test/v1")!
+  )
+  #expect(account.apiFamily == nil)
+  #expect(account.definition.apiFamily == .openAIChatCompletions)
+  #expect(account.definition.chatCompletionsPath == "/chat/completions")
+}

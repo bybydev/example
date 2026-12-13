@@ -28,6 +28,7 @@ struct ConnectionEditorView: View {
 
   // Provider & custom wire state
   @State private var selectedKind: ProviderKind
+  @State private var customAPIFamily: CustomAPIFamilyChoice = .chatCompletions
   @State private var customAuth: AuthenticationChoice = .bearer
   @State private var customHeaderName = "X-API-Key"
   @State private var customChatPath = "/chat/completions"
@@ -96,6 +97,9 @@ struct ConnectionEditorView: View {
       _httpReferer = State(initialValue: existing.metadata["httpReferer"] ?? "")
       if existing.kind == .openAICompatible {
         let definition = existing.definition
+        _customAPIFamily = State(
+          initialValue: definition.apiFamily == .openAIResponses ? .responses : .chatCompletions
+        )
         switch definition.authentication {
         case .bearer:
           _customAuth = State(initialValue: .bearer)
@@ -164,6 +168,7 @@ struct ConnectionEditorView: View {
     return kind.definition(
       providerID: existing?.providerID ?? kind.defaultProviderID ?? "custom",
       displayName: label.trimmingCharacters(in: .whitespacesAndNewlines),
+      apiFamily: isCustom ? customAPIFamily.apiFamily : nil,
       baseURLOverride: endpoint,
       chatPath: chatPath,
       modelsPath: modelsPath.isEmpty ? nil : modelsPath,
@@ -541,6 +546,7 @@ struct ConnectionEditorView: View {
     headerEditorTarget = nil
     appTitle = ""
     httpReferer = ""
+    customAPIFamily = .chatCompletions
     customAuth = .bearer
     customHeaderName = "X-API-Key"
     customChatPath = "/chat/completions"
@@ -686,8 +692,20 @@ struct ConnectionEditorView: View {
           .onChange(of: customHeaderName) { _, _ in isDirty = true }
       }
     }
-    LabeledContent("Chat Path") {
-      TextField("/chat/completions", text: $customChatPath)
+    Picker("API Format", selection: $customAPIFamily) {
+      ForEach(CustomAPIFamilyChoice.allCases) { choice in
+        Text(choice.title).tag(choice)
+      }
+    }
+    .onChange(of: customAPIFamily) { oldValue, newValue in
+      isDirty = true
+      let trimmed = customChatPath.trimmingCharacters(in: .whitespacesAndNewlines)
+      if trimmed.isEmpty || trimmed == oldValue.defaultPath {
+        customChatPath = newValue.defaultPath
+      }
+    }
+    LabeledContent(customAPIFamily == .responses ? "Responses Path" : "Chat Path") {
+      TextField(customAPIFamily.defaultPath, text: $customChatPath)
         .font(.callout.monospaced())
         .multilineTextAlignment(.trailing)
         .textInputAutocapitalization(.never)
@@ -1310,6 +1328,7 @@ struct ConnectionEditorView: View {
     let headers: [String: String]
     let appTitle: String
     let referer: String
+    let apiFamily: CustomAPIFamilyChoice
     let chatPath: String
     let modelsPath: String
     let auth: AuthenticationChoice
@@ -1320,8 +1339,8 @@ struct ConnectionEditorView: View {
     DiscoveryInput(
       kind: kind, endpoint: baseURL, credential: credential, clearCredential: clearCredential,
       headers: additionalHeadersDictionary, appTitle: appTitle, referer: httpReferer,
-      chatPath: customChatPath, modelsPath: customModelsPath, auth: customAuth,
-      headerName: customHeaderName)
+      apiFamily: customAPIFamily, chatPath: customChatPath, modelsPath: customModelsPath,
+      auth: customAuth, headerName: customHeaderName)
   }
 
   private var draftMetadata: [String: String] {
@@ -1375,6 +1394,7 @@ struct ConnectionEditorView: View {
       label: previewLabel,
       apiKey: trimmedCredential.isEmpty ? nil : trimmedCredential,
       baseURLOverride: endpoint, additionalHeaders: headers, metadata: draftMetadata,
+      apiFamily: isCustom ? customAPIFamily.apiFamily : nil,
       chatCompletionsPath: isCustom
         ? customChatPath.trimmingCharacters(in: .whitespacesAndNewlines) : nil,
       modelsPath: isCustom ? definition.modelsPath : nil,
@@ -1590,6 +1610,7 @@ struct ConnectionEditorView: View {
       let trimmedChat = customChatPath.trimmingCharacters(in: .whitespacesAndNewlines)
       let trimmedModels = customModelsPath.trimmingCharacters(in: .whitespacesAndNewlines)
       let normalizedModels: String? = trimmedModels.isEmpty ? nil : trimmedModels
+      if customAPIFamily.apiFamily != existingDef.apiFamily { return true }
       if trimmedChat != existingDef.chatCompletionsPath { return true }
       if normalizedModels != existingDef.modelsPath { return true }
       if draftAuthentication != existingDef.authentication { return true }
@@ -1665,6 +1686,7 @@ struct ConnectionEditorView: View {
           baseURLString: persistedBaseURL,
           headers: parsedHeaders,
           metadata: metadata,
+          apiFamily: isCustom ? customAPIFamily.apiFamily : nil,
           chatCompletionsPath: isCustom ? trimmedCustomChatPath : nil,
           modelsPath: isCustom && !trimmedCustomModelsPath.isEmpty ? trimmedCustomModelsPath : nil,
           clearModelsPath: isCustom && trimmedCustomModelsPath.isEmpty,
@@ -1692,6 +1714,7 @@ struct ConnectionEditorView: View {
         defaultModel: resolvedModelID?.rawValue ?? "",
         headers: parsedHeaders,
         metadata: metadata,
+        apiFamily: isCustom ? customAPIFamily.apiFamily : nil,
         chatCompletionsPath: isCustom ? trimmedCustomChatPath : nil,
         modelsPath: isCustom && !trimmedCustomModelsPath.isEmpty ? trimmedCustomModelsPath : nil,
         authChoice: isCustom ? effectiveAuth : nil,
@@ -1718,6 +1741,31 @@ struct ConnectionEditorView: View {
     case connectedVerified(modelID: String)
     case connectedNoModels
     case failed(String)
+  }
+
+  private enum CustomAPIFamilyChoice: String, CaseIterable, Identifiable {
+    case chatCompletions
+    case responses
+
+    var id: Self { self }
+
+    var apiFamily: ProviderAPIFamily {
+      switch self {
+      case .chatCompletions: .openAIChatCompletions
+      case .responses: .openAIResponses
+      }
+    }
+
+    var defaultPath: String {
+      apiFamily.defaultOpenAICompatiblePath
+    }
+
+    var title: String {
+      switch self {
+      case .chatCompletions: "Chat Completions"
+      case .responses: "Responses"
+      }
+    }
   }
 
   private enum AuthenticationChoice: String, CaseIterable, Identifiable {
