@@ -1337,7 +1337,7 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
     {
       "object": "list",
       "data": [
-        {"id": "deepseek-ai/deepseek-v4-flash", "object": "model", "owned_by": "deepseek-ai"},
+        {"id": "deepseek-ai/deepseek-v4.1-flash", "object": "model", "owned_by": "deepseek-ai"},
         {"id": "meta/llama-3.3-70b-instruct", "object": "model", "owned_by": "meta"},
         {"id": "nvidia/nemotron-3.5-embed-1b", "object": "model", "owned_by": "nvidia"},
         {"id": "nvidia/nemotron-3.5-rerank-8b", "object": "model", "owned_by": "nvidia"},
@@ -1356,7 +1356,7 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
   let models = try await adapter.listModels(account: account(providerID: "nvidia"))
 
   let ids = Set(models.map(\.id))
-  #expect(ids.contains("deepseek-ai/deepseek-v4-flash"))
+  #expect(ids.contains("deepseek-ai/deepseek-v4.1-flash"))
   #expect(ids.contains("meta/llama-3.3-70b-instruct"))
   #expect(!ids.contains("nvidia/nemotron-3.5-embed-1b"))
   #expect(!ids.contains("nvidia/nemotron-3.5-rerank-8b"))
@@ -1369,8 +1369,8 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
   #expect(!ids.contains("mit/diffdock"))
 
   // Minimal /v1/models entry retains curated seed capabilities on merge.
-  let flash = try #require(models.first { $0.id == "deepseek-ai/deepseek-v4-flash" })
-  #expect(flash.contextWindow == 1_000_000)
+  let flash = try #require(models.first { $0.id == "deepseek-ai/deepseek-v4.1-flash" })
+  #expect(flash.contextWindow == 1_048_576)
   #expect(flash.supportedParameters.contains("tools"))
   #expect(flash.inputModalities.contains("image"))
 

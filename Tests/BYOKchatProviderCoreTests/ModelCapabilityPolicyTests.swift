@@ -225,6 +225,13 @@ struct ModelCapabilityPolicyTests {
     #expect(qwen4Max.normalize(.init(enabled: true, effort: .xhigh))?.effort == .xhigh)
     #expect(qwen4Max.normalize(.init(enabled: true, effort: .medium)) == nil)
 
+    let qwen435B = ModelCapabilityResolver.reasoningControl(kind: .qwen, modelID: "qwen4-35b-a3b")
+    #expect(
+      qwen435B.choices == [.providerDefault, .off, .effort(.low), .effort(.high), .effort(.xhigh)]
+    )
+    #expect(qwen435B.label(for: nil) == "Default (High)")
+    #expect(qwen435B.normalize(.init(enabled: false))?.enabled == false)
+
     let qwen38Flash = ModelCapabilityResolver.reasoningControl(kind: .qwen, modelID: "qwen3.8-flash")
     #expect(
       qwen38Flash.choices
@@ -343,6 +350,14 @@ struct ModelCapabilityPolicyTests {
     #expect(haikuOff?.enabled == false)
     #expect(haikuOff?.effort == nil)
     #expect(haiku55.normalize(.init(enabled: true, effort: .xhigh))?.effort == .xhigh)
+
+    let astra63 = ModelCapabilityResolver.reasoningControl(kind: .openai, modelID: "gpt-6.3-astra")
+    #expect(
+      astra63.choices
+        == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh), .effort(.max)]
+    )
+    #expect(astra63.label(for: nil) == "Default (High)")
+    #expect(astra63.normalize(.init(enabled: false)) == nil)
 
     let astra62 = ModelCapabilityResolver.reasoningControl(kind: .openai, modelID: "gpt-6.2-astra")
     #expect(

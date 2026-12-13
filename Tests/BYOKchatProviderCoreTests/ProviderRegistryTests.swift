@@ -23,7 +23,8 @@ import Testing
   #expect(openAI.authentication == .bearer)
   #expect(openAI.modelsPath == "/models")
   #expect(openAI.chatCompletionsPath == "/responses")
-  #expect(openAI.seedModels.first?.id == "gpt-6.2-astra")
+  #expect(openAI.seedModels.first?.id == "gpt-6.3-astra")
+  #expect(openAI.seedModels.contains { $0.id == "gpt-6.3-astra" })
   #expect(openAI.seedModels.contains { $0.id == "gpt-6.2-astra" })
   #expect(openAI.seedModels.contains { $0.id == "gpt-6.2-sol" })
   #expect(openAI.seedModels.contains { $0.id == "gpt-6.1-terra" })
@@ -189,7 +190,7 @@ import Testing
   #expect(!ProviderKind.qwen.supportsDiscovery)
   #expect(
     qwen.seedModels.map(\.id)
-      == ["qwen4-max", "qwen3.8-max", "qwen3.8-flash", "qwen3.7-plus", "qwen3-coder-plus"]
+      == ["qwen4-max", "qwen4-35b-a3b", "qwen3.8-max", "qwen3.8-flash", "qwen3.7-plus"]
   )
   let qwen4Max = try #require(qwen.seedModels.first)
   #expect(qwen4Max.id == "qwen4-max")
@@ -197,6 +198,10 @@ import Testing
   #expect(qwen4Max.maxOutputTokens == 393_216)
   #expect(qwen4Max.inputModalities.contains("image"))
   #expect(qwen4Max.supportedParameters.contains("tools"))
+  let qwen435B = try #require(qwen.seedModels.first { $0.id == "qwen4-35b-a3b" })
+  #expect(qwen435B.contextWindow == 1_000_000)
+  #expect(qwen435B.maxOutputTokens == 256_000)
+  #expect(qwen435B.inputModalities.contains("image"))
 
   #expect(ProviderKind.catalog.contains(.qwen))
   #expect(ProviderKind.qwen.defaultProviderID == "qwen")
@@ -323,8 +328,8 @@ import Testing
   #expect(nvidia.chatCompletionsPath == "/chat/completions")
   #expect(nvidia.kind == .nvidia)
   #expect(ProviderKind.nvidia.supportsDiscovery)
-  let nvFlash = try #require(nvidia.seedModels.first { $0.id == "deepseek-ai/deepseek-v4-flash" })
-  #expect(nvFlash.contextWindow == 1_000_000)
+  let nvFlash = try #require(nvidia.seedModels.first { $0.id == "deepseek-ai/deepseek-v4.1-flash" })
+  #expect(nvFlash.contextWindow == 1_048_576)
   #expect(nvFlash.supportedParameters.contains("tools"))
   #expect(nvFlash.inputModalities.contains("image"))
   #expect(nvFlash.capabilityEvidence?.facts[.imageInput]?.support == .supported)
@@ -334,6 +339,11 @@ import Testing
   #expect(nvNemotron.contextWindow == 1_000_000)
   #expect(nvNemotron.supportedParameters.contains("tools"))
   #expect(!nvNemotron.inputModalities.contains("image"))
+  let nvSuperVL = try #require(
+    nvidia.seedModels.first { $0.id == "nvidia/nemotron-3.5-super-vl-120b-a12b" }
+  )
+  #expect(nvSuperVL.contextWindow == 1_048_576)
+  #expect(nvSuperVL.inputModalities.contains("image"))
   let nvQwen = try #require(nvidia.seedModels.first { $0.id == "qwen/qwen3.5-122b-a10b" })
   #expect(nvQwen.contextWindow == 262_144)
   #expect(nvQwen.inputModalities.contains("image"))
@@ -390,7 +400,7 @@ import Testing
   #expect(flash.supportedParameters.contains("temperature") == false)
   #expect(
     Set(gemini.seedModels.map(\.id))
-      == ["gemini-3.8-flash", "gemini-4-carbon", "gemini-4-argon", "gemini-4-neon", "gemini-4-hydrogen"]
+      == ["gemini-3.8-flash", "gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen"]
   )
 }
 

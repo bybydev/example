@@ -318,6 +318,13 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(qwen4Max.rates.output == "4.5")
   #expect(qwen4Max.rates.cachedInput == "0.075")
 
+  let qwen435B = try #require(
+    ModelPriceResolver.resolve(account: qwen, modelID: "qwen4-35b-a3b", model: nil)
+  )
+  #expect(qwen435B.rates.input == "0.06")
+  #expect(qwen435B.rates.output == "0.36")
+  #expect(qwen435B.rates.cachedInput == "0.003")
+
   let qwen38Flash = try #require(
     ModelPriceResolver.resolve(account: qwen, modelID: "qwen3.8-flash", model: nil)
   )
@@ -363,6 +370,18 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(deepSeekFlash.rates.input == "0.3")
   #expect(deepSeekFlash.rates.output == "1.2")
   #expect(deepSeekFlash.rates.cachedInput == "0.006")
+  #expect(
+    ModelPriceResolver.resolve(
+      account: together, modelID: "deepseek-ai/DeepSeek-V4.1-Flash-1017", model: nil
+    )?.rates.input == "0.3"
+  )
+
+  let glm53 = try #require(
+    ModelPriceResolver.resolve(account: together, modelID: "zai-org/GLM-5.3", model: nil)
+  )
+  #expect(glm53.rates.input == "1.26")
+  #expect(glm53.rates.output == "3.96")
+  #expect(glm53.rates.cachedInput == "0.234")
 
   let kimiPro = try #require(
     ModelPriceResolver.resolve(account: together, modelID: "moonshotai/Kimi-K3.1-Pro", model: nil)
@@ -719,6 +738,17 @@ func analyticsRangesClampHistoryAfterEntitlementLoss() {
 
 @Test func openAIGPT6PricingResolvesForAllSeedModels() throws {
   let account = ProviderAccount(kind: .openai, id: "oai", providerID: "openai", label: "OpenAI")
+
+  let astra63 = try #require(
+    ModelPriceResolver.resolve(account: account, modelID: "gpt-6.3-astra", model: nil)
+  )
+  #expect(astra63.source == "bundledCatalog")
+  #expect(astra63.rates.input == "8")
+  #expect(astra63.rates.output == "40")
+  #expect(astra63.rates.cachedInput == "0.4")
+  #expect(astra63.rates.cacheWrite == "10")
+  #expect(astra63.rates.longCacheWrite == "20")
+  #expect(astra63.longContextThreshold == 272_000)
 
   let astra62 = try #require(
     ModelPriceResolver.resolve(account: account, modelID: "gpt-6.2-astra", model: nil)

@@ -1,11 +1,21 @@
 {
   "schemaVersion": 1,
-  "revision": 2026121301,
+  "revision": 2026121302,
   "version": "2026-12-13",
   "generatedAt": "2026-12-13T00:00:00Z",
   "providers": {
     "openai": {
       "models": [
+        {
+          "id": "gpt-6.3-astra",
+          "displayName": "GPT-6.3 Astra",
+          "contextWindow": 1050000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+        },
         {
           "id": "gpt-6.2-astra",
           "displayName": "GPT-6.2 Astra",
@@ -89,6 +99,17 @@
             "defaultEffort": "medium",
             "allowsOff": true,
             "offWireValue": "none"
+          }
+        },
+        {
+          "match": {
+            "prefixAny": ["gpt-6.3"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["low", "medium", "high", "xhigh", "max"],
+            "defaultEffort": "high",
+            "allowsOff": false
           }
         },
         {
@@ -820,6 +841,16 @@
           "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
         },
         {
+          "id": "qwen4-35b-a3b",
+          "displayName": "Qwen 4 35B A3B",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 256000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+        },
+        {
           "id": "qwen3.8-max",
           "displayName": "Qwen 3.8 Max",
           "contextWindow": 1000000,
@@ -848,16 +879,6 @@
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
-        },
-        {
-          "id": "qwen3-coder-plus",
-          "displayName": "Qwen 3 Coder Plus",
-          "contextWindow": 1000000,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 65536,
-          "inputModalities": ["text"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
         }
       ],
       "reasoningRules": [
@@ -872,7 +893,7 @@
         },
         {
           "match": {
-            "prefixAny": ["qwen4-max"]
+            "prefixAny": ["qwen4-"]
           },
           "control": {
             "kind": "efforts",
@@ -1335,9 +1356,9 @@
     "nvidia": {
       "models": [
         {
-          "id": "deepseek-ai/deepseek-v4-flash",
-          "displayName": "DeepSeek V4 Flash",
-          "contextWindow": 1000000,
+          "id": "deepseek-ai/deepseek-v4.1-flash",
+          "displayName": "DeepSeek V4.1 Flash",
+          "contextWindow": 1048576,
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
@@ -1358,6 +1379,15 @@
           "contextWindow": 1000000,
           "contextWindowKind": "combined",
           "inputModalities": ["text"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "displayName": "Nemotron 3.5 Super VL 120B",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
         },
@@ -1597,16 +1627,6 @@
           "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"]
         },
         {
-          "id": "gemini-4-argon",
-          "displayName": "Gemini 4 Argon",
-          "contextWindow": 1048576,
-          "contextWindowKind": "inputOnly",
-          "maxOutputTokens": 65536,
-          "inputModalities": ["text", "image", "audio", "file"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"]
-        },
-        {
           "id": "gemini-4-neon",
           "displayName": "Gemini 4 Neon",
           "contextWindow": 1048576,
@@ -1801,6 +1821,24 @@
     "currency": "USD",
     "units": "USD per 1000000 tokens",
     "entries": [
+      {
+        "provider": "openai",
+        "modelIDs": [
+          "gpt-6.3-astra"
+        ],
+        "sourceURL": "https://developers.openai.com/api/docs/pricing",
+        "verifiedAt": "2026-12-13",
+        "rates": {
+          "input": "8",
+          "output": "40",
+          "cachedInput": "0.4",
+          "cacheWrite": "10",
+          "longCacheWrite": "20"
+        },
+        "longContextThreshold": 272000,
+        "longContextInputMultiplier": "2",
+        "longContextOutputMultiplier": "1.5"
+      },
       {
         "provider": "openai",
         "modelIDs": [
@@ -2436,6 +2474,19 @@
       {
         "provider": "qwen",
         "modelIDs": [
+          "qwen4-35b-a3b"
+        ],
+        "sourceURL": "https://www.alibabacloud.com/help/en/model-studio/models",
+        "verifiedAt": "2026-12-13",
+        "rates": {
+          "input": "0.06",
+          "output": "0.36",
+          "cachedInput": "0.003"
+        }
+      },
+      {
+        "provider": "qwen",
+        "modelIDs": [
           "qwen3.8-max"
         ],
         "sourceURL": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -2568,10 +2619,11 @@
       {
         "provider": "together",
         "modelIDs": [
-          "deepseek-ai/DeepSeek-V4.1-Flash"
+          "deepseek-ai/DeepSeek-V4.1-Flash",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017"
         ],
         "sourceURL": "https://docs.together.ai/docs/serverless-models",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-13",
         "rates": {
           "input": "0.3",
           "output": "1.2",
@@ -2623,11 +2675,11 @@
           "zai-org/GLM-5.3"
         ],
         "sourceURL": "https://docs.together.ai/docs/serverless-models",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-13",
         "rates": {
-          "input": "1.4",
-          "output": "4.4",
-          "cachedInput": "0.26"
+          "input": "1.26",
+          "output": "3.96",
+          "cachedInput": "0.234"
         }
       },
       {
