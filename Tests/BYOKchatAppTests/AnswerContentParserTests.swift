@@ -241,8 +241,14 @@ struct AnswerContentParserTests {
         == [MarkdownMathSegment(text: boldAndParens, useLaTeX: true)]
     )
 
-    // Code spans with `$` and odd-escaped backslashes are handled cleanly.
+    // Code spans with `$`/`\(` stay ignored as math while real equations in the same paragraph still render with LaTeX.
     #expect(!AnswerContentParser.containsInlineMath("Use `$PATH` or `$HOME` in shell."))
+    let derivativeSentence =
+      #"The **derivative definition** using `\( ... \)` delimiters is \(f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\), while *Euler's identity* links five fundamental constants in $e^{i\pi} + 1 = 0$ (see [Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_identity))."#
+    #expect(
+      AnswerContentParser.splitMarkdownForInlineMath(derivativeSentence)
+        == [MarkdownMathSegment(text: derivativeSentence, useLaTeX: true)]
+    )
     #expect(AnswerContentParser.isLikelyBalancedInlineMath(#"Line break \(x\\\)"#))
   }
 

@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hoangbkit/LaTeXSwiftUI",
       "state" : {
-        "revision" : "250f56b30636358d112f1906024b06d522a75619",
-        "version" : "2.0.2"
+        "revision" : "a626808a293ecbc13382673f616700dde7af9b34",
+        "version" : "2.0.3"
       }
     },
     {

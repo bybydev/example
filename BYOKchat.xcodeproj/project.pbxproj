@@ -1930,7 +1930,7 @@
 			repositoryURL = "https://github.com/hoangbkit/LaTeXSwiftUI";
 			requirement = {
 				kind = exactVersion;
-				version = 2.0.2;
+				version = 2.0.3;
 			};
 		};
 		2C5EDD21BE4977DEB76AD5DC /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {

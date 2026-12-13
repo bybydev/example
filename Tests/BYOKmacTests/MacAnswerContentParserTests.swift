@@ -163,10 +163,16 @@ struct MacAnswerContentParserTests {
       )
     )
 
-    // Inline code containing `$` is ignored as math and keeps LaTeX off when mixed with math.
+    // Inline code containing `$` or `\(` does not trigger math on its own, while real equations in the same paragraph render via LaTeXSwiftUI.
     #expect(!MacAnswerContentParser.containsInlineMath("Use `$PATH` or `$HOME` in shell."))
     let codeWithDollar = MacAnswerContentParser.splitMarkdownForInlineMath("Use `$x$` and $y^2$.")
-    #expect(codeWithDollar == [MacMarkdownMathSegment(text: "Use `$x$` and $y^2$.", useLaTeX: false)])
+    #expect(codeWithDollar == [MacMarkdownMathSegment(text: "Use `$x$` and $y^2$.", useLaTeX: true)])
+    let derivativeSentence =
+      #"The **derivative definition** using `\( ... \)` delimiters is \(f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\), while *Euler's identity* links five fundamental constants in $e^{i\pi} + 1 = 0$ (see [Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_identity))."#
+    #expect(
+      MacAnswerContentParser.splitMarkdownForInlineMath(derivativeSentence)
+        == [MacMarkdownMathSegment(text: derivativeSentence, useLaTeX: true)]
+    )
 
     // Formatting delimiters wrapping across an equation fall back to Markdown safely.
     let wrappedBold = MacAnswerContentParser.splitMarkdownForInlineMath("Result: **$E = mc^2$**.")

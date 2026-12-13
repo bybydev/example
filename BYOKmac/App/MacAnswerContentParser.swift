@@ -1040,10 +1040,10 @@ enum MacAnswerContentParser {
   }
 
   /// LaTeXSwiftUI renders inline Markdown (`**bold**`, `*italic*`, `` `code` ``,
-  /// `~~strike~~`, `[links](url)`) on text segments via `AttributedString(markdown:)`,
-  /// but cannot render Markdown images, cannot distinguish `$`/`\(` inside inline
-  /// code from math delimiters, and cannot style delimiters (`**`, `__`, `~~`)
-  /// that wrap across an equation boundary.
+  /// `~~strike~~`, `[links](url)`) on text segments via `AttributedString(markdown:)`
+  /// and skips matched backtick code spans during equation scanning, but cannot
+  /// render Markdown images or style delimiters (`**`, `__`, `~~`) that wrap
+  /// across an equation boundary.
   private static func canLaTeXRenderInlineMarkdown(_ text: String) -> Bool {
     if text.contains("![") {
       let outsideCode = text.contains("`") ? stripInlineCodeSpans(from: text) : text
@@ -1055,24 +1055,19 @@ enum MacAnswerContentParser {
       }
     }
 
-    if text.contains("`") {
-      for codeRange in inlineCodeSpanNSRanges(in: text) {
-        if let swiftRange = Range(codeRange, in: text) {
-          let slice = text[swiftRange]
-          if slice.contains("$") || slice.contains("\\(") {
-            return false
-          }
-        }
-      }
-    }
-
     if let inlineMathRegex,
       text.contains("**") || text.contains("__") || text.contains("~~")
     {
+      let codeRanges = text.contains("`") ? inlineCodeSpanNSRanges(in: text) : []
       let fullRange = NSRange(text.startIndex..<text.endIndex, in: text)
       let matches = inlineMathRegex.matches(in: text, range: fullRange)
       var cursor = text.startIndex
       for match in matches {
+        if !codeRanges.isEmpty,
+          codeRanges.contains(where: { NSIntersectionRange($0, match.range).length > 0 })
+        {
+          continue
+        }
         guard let range = Range(match.range, in: text) else { continue }
         if hasUnbalancedInlineDelimiters(String(text[cursor..<range.lowerBound])) {
           return false
