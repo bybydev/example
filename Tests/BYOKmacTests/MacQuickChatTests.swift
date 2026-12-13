@@ -164,4 +164,145 @@ struct MacQuickChatTests {
     #expect(freshPopOut.hasRequest == true)
     #expect(freshPopOut.conversationID == nil)
   }
+
+  @Test("Temporary Quick Chat toggles only when empty and ignores persisted reconciliation")
+  func temporaryModeToggleGuardsAndReconciliation() async {
+    let quickChat = MacQuickChatModel()
+    let tempID = ConversationID(rawValue: "temp-conv")
+    let persistedID = ConversationID(rawValue: "persisted-conv")
+
+    #expect(quickChat.isTemporary == false)
+    #expect(quickChat.canToggleTemporary == true)
+
+    quickChat.isTemporary = true
+    quickChat.conversationID = tempID
+    #expect(quickChat.canToggleTemporary == false)
+
+    // Main-window deletions must not clear an active temporary conversation.
+    await quickChat.reconcileDeletedConversations(validIDs: [persistedID], pendingStore: nil)
+    #expect(quickChat.isTemporary == true)
+    #expect(quickChat.conversationID == tempID)
+
+    // Popping out a persisted conversation exits temporary mode cleanly.
+    quickChat.openPersistedConversation(persistedID, temporaryChats: nil)
+    #expect(quickChat.isTemporary == false)
+    #expect(quickChat.conversationID == persistedID)
+
+    // New Quick Chat preserves temporary mode across resets.
+    await quickChat.startNewQuickChat(pendingStore: nil)
+    #expect(quickChat.conversationID == nil)
+    #expect(quickChat.canToggleTemporary == true)
+    quickChat.isTemporary = true
+    quickChat.conversationID = tempID
+    await quickChat.startNewQuickChat(pendingStore: nil)
+    #expect(quickChat.conversationID == nil)
+    #expect(quickChat.isTemporary == true)
+  }
+
+  @Test("Temporary Quick Chat keeps data off disk until explicitly saved")
+  func temporaryQuickChatIsolationAndPromotion() async throws {
+    let parent = FileManager.default.temporaryDirectory
+      .appendingPathComponent("byok-mac-quickchat-temp-\(UUID().uuidString)", isDirectory: true)
+    let root = parent.appendingPathComponent("Workspace", isDirectory: true)
+    let telemetry = parent.appendingPathComponent("Telemetry", isDirectory: true)
+    let suiteName = "byok-mac-quickchat-temp-\(UUID().uuidString)"
+    defer {
+      try? FileManager.default.removeItem(at: parent)
+      UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName)
+    }
+
+    let storage = BYOKStorageEnvironment(
+      rootDirectory: root,
+      userDefaultsSuiteName: suiteName,
+      credentialService: "tests.byok.mac.quickchat.credentials.\(UUID().uuidString)",
+      mcpCredentialService: "tests.byok.mac.quickchat.mcp.\(UUID().uuidString)",
+      telemetryDirectory: telemetry
+    )
+    let appModel = MacAppModel(
+      storageEnvironment: storage,
+      coreServicesFactory: { env in
+        try BYOKCoreServices(
+          environment: env,
+          credentialVault: InMemoryCredentialVault(),
+          mcpCredentialVault: InMemoryMCPCredentialVault()
+        )
+      }
+    )
+    await appModel.start()
+
+    let services = try #require(appModel.coreServices)
+    let persistedChats = try #require(appModel.chats)
+    let tempChats = try #require(appModel.temporaryQuickChats)
+    let pendingStore = try #require(appModel.pendingAttachmentStore)
+    let quickChat = appModel.quickChat
+
+    // Turning Temporary ON moves staged attachments out of the disk manifest into memory.
+    let payload = Data("ephemeral payload".utf8)
+    let staged = ChatAttachment(
+      kind: .file,
+      filename: "scratch.txt",
+      mimeType: "text/plain",
+      data: payload
+    )
+    await quickChat.appendAttachments([staged], targetConversationID: nil, appModel: appModel)
+    #expect(await pendingStore.attachments(for: MacQuickChatModel.freshAttachmentKey).count == 1)
+
+    await quickChat.setTemporary(true, appModel: appModel)
+    #expect(quickChat.isTemporary == true)
+    #expect(await pendingStore.attachments(for: MacQuickChatModel.freshAttachmentKey).isEmpty)
+    #expect(quickChat.pendingAttachments.count == 1)
+    #expect(quickChat.pendingAttachments.first?.data == payload)
+
+    // Appending another attachment in temporary mode never writes to pendingAttachmentStore.
+    let secondPayload = Data("second ephemeral payload".utf8)
+    let second = ChatAttachment(
+      kind: .file,
+      filename: "scratch-2.txt",
+      mimeType: "text/plain",
+      data: secondPayload
+    )
+    await quickChat.appendAttachments([second], targetConversationID: nil, appModel: appModel)
+    #expect(await pendingStore.attachments(for: MacQuickChatModel.freshAttachmentKey).isEmpty)
+    #expect(quickChat.pendingAttachments.count == 2)
+
+    // Simulate an active temporary conversation in temporaryQuickChats without touching disk.
+    let tempStore = ConversationStore(
+      persistence: InMemoryConversationWorkspacePersistence(),
+      blobs: InMemoryAttachmentBlobStore(),
+      searchIndex: nil
+    )
+    try await tempStore.load()
+    let tempConversation = try await tempStore.createConversation(
+      providerID: "deepseek",
+      accountID: "test-account",
+      modelID: "deepseek-v4-flash"
+    )
+    let turn = try await tempStore.beginTurn(
+      conversationID: tempConversation.id,
+      userText: "Keep this temporary note",
+      attachments: [second]
+    )
+    _ = try await tempStore.completeMessage(
+      conversationID: tempConversation.id,
+      messageID: turn.assistantMessage.id,
+      response: ProviderResponse(
+        text: "Saved response",
+        providerID: "deepseek",
+        accountID: "test-account",
+        modelID: "deepseek-v4-flash",
+        finishReason: "stop"
+      )
+    )
+    let exported = try await tempStore.conversationWithHydratedAttachments(id: tempConversation.id)
+
+    #expect(await services.conversationStore.conversationSummaries().isEmpty)
+    #expect(tempChats.isTemporary == true)
+    #expect(persistedChats.isTemporary == false)
+
+    // Promoting persists the conversation and its attachment bytes into the durable store.
+    let savedID = try #require(await persistedChats.saveConversationFromTemporary(exported))
+    #expect(await services.conversationStore.containsConversation(savedID))
+    #expect(await services.conversationStore.attachmentData(second.id) == secondPayload)
+    #expect(persistedChats.summary(savedID) != nil)
+  }
 }

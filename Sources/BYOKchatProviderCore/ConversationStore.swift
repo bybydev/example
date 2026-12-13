@@ -396,6 +396,58 @@ public actor ConversationStore {
     return value
   }
 
+  /// Persists a pre-built conversation (for example, promoting an in-memory
+  /// temporary chat into durable history). Any inline attachment bytes are
+  /// offloaded to the blob store, the shard and index are updated, and the
+  /// search index is synced when enabled.
+  @discardableResult
+  public func saveConversation(_ conversation: ChatConversation) async throws -> ChatConversation {
+    var value = conversation
+    let trimmedTitle = value.title.trimmingCharacters(in: .whitespacesAndNewlines)
+    if trimmedTitle.isEmpty {
+      value.title = "New Chat"
+    }
+    let existedInIndex = indexEntries[value.id] != nil
+    let previousCached = cachedByID[value.id]
+    let previousTombstone = tombstones.removeValue(forKey: value.id.rawValue)
+    storeInCache(value)
+    do {
+      try await persist(conversationIDs: [value.id])
+      return cachedByID[value.id] ?? value
+    } catch {
+      if let previousCached {
+        storeInCache(previousCached)
+      } else if !existedInIndex {
+        removeFromCache(value.id)
+      }
+      if let previousTombstone {
+        tombstones[value.id.rawValue] = previousTombstone
+      }
+      throw error
+    }
+  }
+
+  /// Returns a copy of the conversation with every available attachment's raw
+  /// bytes hydrated inline, suitable for transferring into another store
+  /// without mutating the cached metadata-only representation.
+  public func conversationWithHydratedAttachments(id: ConversationID) async throws -> ChatConversation {
+    var conversation = try await loadConversation(id: id, cache: true)
+    for messageIndex in conversation.messages.indices {
+      guard let attachments = conversation.messages[messageIndex].attachments,
+        !attachments.isEmpty
+      else { continue }
+      var hydrated = attachments
+      for attachmentIndex in hydrated.indices where hydrated[attachmentIndex].data.isEmpty {
+        if let data = try? await blobs.loadData(hydrated[attachmentIndex].id), !data.isEmpty {
+          hydrated[attachmentIndex].data = data
+          hydrated[attachmentIndex].declaredByteCount = data.count
+        }
+      }
+      conversation.messages[messageIndex].attachments = hydrated
+    }
+    return conversation
+  }
+
   /// Reads durable state without trusting optimistic/cache mutations. Cleanup
   /// callers must also exclude in-flight writes in their lifecycle coordinator.
   public func persistedConversation(id: ConversationID) async throws -> ChatConversation? {

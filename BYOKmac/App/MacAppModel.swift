@@ -144,6 +144,7 @@ final class MacAppModel {
   private(set) var coreServices: BYOKCoreServices?
   private(set) var providers: MacProviderModel?
   private(set) var chats: MacChatSessionModel?
+  private(set) var temporaryQuickChats: MacChatSessionModel?
   private(set) var workspace: MacWorkspaceModel?
   private(set) var mcp: MacMCPModel?
   private(set) var dataManagement: MacDataManagementModel?
@@ -257,10 +258,17 @@ final class MacAppModel {
   }
 
   func stopAllGenerations() async {
-    guard let chats else { return }
-    let activeIDs = Array(chats.activeConversationIDs)
-    for id in activeIDs {
-      await chats.stop(id)
+    if let chats {
+      let activeIDs = Array(chats.activeConversationIDs)
+      for id in activeIDs {
+        await chats.stop(id)
+      }
+    }
+    if let temporaryQuickChats {
+      let activeIDs = Array(temporaryQuickChats.activeConversationIDs)
+      for id in activeIDs {
+        await temporaryQuickChats.stop(id)
+      }
     }
   }
 
@@ -349,7 +357,13 @@ final class MacAppModel {
     let conversations = await conversationStore.conversationSummaries()
     let validConversationIDs = Set(conversations.map(\.id))
     try? await pendingStore.pruneConversationKeys(keeping: validConversationIDs)
-    if let quickChatConversationID = quickChat.conversationID,
+    if quickChat.isTemporary {
+      if let tempID = quickChat.conversationID {
+        await temporaryQuickChats?.stop(tempID)
+      }
+      quickChat.conversationID = nil
+      quickChat.pendingAttachments = []
+    } else if let quickChatConversationID = quickChat.conversationID,
       !validConversationIDs.contains(quickChatConversationID)
     {
       quickChat.conversationID = nil
@@ -366,6 +380,11 @@ final class MacAppModel {
       self?.scheduleOrphanFileSweep()
     }
     chats = chatModel
+    temporaryQuickChats = MacChatSessionModel.makeTemporary(
+      services: services,
+      providers: providerModel,
+      preferences: preferences
+    )
 
     try await projectWorkspace.reconcileConversationIDs(validConversationIDs)
 
@@ -603,6 +622,11 @@ final class MacAppModel {
         self?.scheduleOrphanFileSweep()
       }
       chats = chatModel
+      temporaryQuickChats = MacChatSessionModel.makeTemporary(
+        services: services,
+        providers: providerModel,
+        preferences: preferences
+      )
 
       currentStage = .reconciling
       startupState = .loading(currentStage)
@@ -775,6 +799,7 @@ final class MacAppModel {
     coreServices = nil
     providers = nil
     chats = nil
+    temporaryQuickChats = nil
     workspace = nil
     mcp = nil
     dataManagement = nil

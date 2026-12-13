@@ -125,8 +125,10 @@ final class MacChatSessionModel {
   var onSummariesChanged: (([ChatConversation]) -> Void)?
   var onFileReferencesChanged: (() -> Void)?
 
+  let isTemporary: Bool
   private let store: ConversationStore
   private let runtime: ChatRuntime
+  private let temporaryBlobs: InMemoryAttachmentBlobStore?
   private let providers: MacProviderModel
   private let preferences: MacPreferencesModel
   private let projectWorkspace: ProjectWorkspaceStore
@@ -148,18 +150,77 @@ final class MacChatSessionModel {
   private var queuedNewChatDraft: String?
   private var queuedNewChatTarget: MacChatTarget?
 
-  init(
+  convenience init(
     services: BYOKCoreServices,
     providers: MacProviderModel,
     preferences: MacPreferencesModel,
     initialSummaries: [ChatConversation]
   ) {
-    store = services.conversationStore
-    runtime = services.chatRuntime
-    projectWorkspace = services.projectWorkspace
-    mcpWorkspace = services.mcpWorkspace
+    self.init(
+      store: services.conversationStore,
+      runtime: services.chatRuntime,
+      projectWorkspace: services.projectWorkspace,
+      mcpWorkspace: services.mcpWorkspace,
+      providers: providers,
+      preferences: preferences,
+      initialSummaries: initialSummaries,
+      isTemporary: false,
+      temporaryBlobs: nil
+    )
+  }
+
+  /// Creates an isolated in-memory session for temporary Quick Chat threads.
+  /// Messages, drafts, attachments, and telemetry never touch durable storage.
+  static func makeTemporary(
+    services: BYOKCoreServices,
+    providers: MacProviderModel,
+    preferences: MacPreferencesModel
+  ) -> MacChatSessionModel {
+    let temporaryBlobs = InMemoryAttachmentBlobStore()
+    let temporaryStore = ConversationStore(
+      persistence: InMemoryConversationWorkspacePersistence(),
+      blobs: temporaryBlobs,
+      searchIndex: nil
+    )
+    let temporaryRuntime = ChatRuntime(
+      providerRuntime: services.providerRuntime,
+      providerWorkspace: services.providerWorkspace,
+      conversations: temporaryStore,
+      toolRuntime: nil,
+      telemetryRecorder: nil
+    )
+    return MacChatSessionModel(
+      store: temporaryStore,
+      runtime: temporaryRuntime,
+      projectWorkspace: services.projectWorkspace,
+      mcpWorkspace: services.mcpWorkspace,
+      providers: providers,
+      preferences: preferences,
+      initialSummaries: [],
+      isTemporary: true,
+      temporaryBlobs: temporaryBlobs
+    )
+  }
+
+  init(
+    store: ConversationStore,
+    runtime: ChatRuntime,
+    projectWorkspace: ProjectWorkspaceStore,
+    mcpWorkspace: MCPWorkspaceStore,
+    providers: MacProviderModel,
+    preferences: MacPreferencesModel,
+    initialSummaries: [ChatConversation],
+    isTemporary: Bool = false,
+    temporaryBlobs: InMemoryAttachmentBlobStore? = nil
+  ) {
+    self.store = store
+    self.runtime = runtime
+    self.projectWorkspace = projectWorkspace
+    self.mcpWorkspace = mcpWorkspace
     self.providers = providers
     self.preferences = preferences
+    self.isTemporary = isTemporary
+    self.temporaryBlobs = temporaryBlobs
     let sortedSummaries = Self.sorted(initialSummaries)
     conversationSummaries = sortedSummaries
     summariesByID = Dictionary(
@@ -171,7 +232,10 @@ final class MacChatSessionModel {
 
   var sendsOnReturn: Bool { preferences.sendOnReturn }
   var defaultSystemPrompt: String { preferences.defaultSystemPrompt }
-  var hasPendingStateToFlush: Bool { !draftTasks.isEmpty || !activeConversationIDs.isEmpty }
+  var hasPendingStateToFlush: Bool {
+    guard !isTemporary else { return false }
+    return !draftTasks.isEmpty || !activeConversationIDs.isEmpty
+  }
 
   func setFullTextSearchEnabled(_ enabled: Bool) async {
     await store.setFullTextSearchEnabled(enabled)
@@ -180,6 +244,7 @@ final class MacChatSessionModel {
   /// Flushes debounced draft writes and any in-flight streaming responses to
   /// durable storage (called on app deactivation and termination).
   func flushPendingState() async {
+    guard !isTemporary else { return }
     let pendingDraftIDs = Array(draftTasks.keys)
     for conversationID in pendingDraftIDs {
       let pendingValue = draftValues[conversationID] ?? ""
@@ -314,11 +379,13 @@ final class MacChatSessionModel {
     } catch is CancellationError {
       // Deletion cancels in-flight hydration.
     } catch {
-      MacAppAnalytics.reportError(
-        operation: "conv_load",
-        component: "chat_storage",
-        error: error
-      )
+      if !isTemporary {
+        MacAppAnalytics.reportError(
+          operation: "conv_load",
+          component: "chat_storage",
+          error: error
+        )
+      }
       errorMessage = error.localizedDescription
     }
   }
@@ -407,6 +474,7 @@ final class MacChatSessionModel {
     // conversation value on every keystroke: that invalidates transcript
     // readers even though no message content changed.
     draftValues[conversationID] = value
+    guard !isTemporary else { return }
 
     draftTasks[conversationID]?.cancel()
     let revision = (draftRevisions[conversationID] ?? 0) &+ 1
@@ -612,6 +680,25 @@ final class MacChatSessionModel {
   func deleteConversation(_ id: ConversationID) async -> Bool {
     await stop(id)
     errorMessage = nil
+
+    if isTemporary {
+      let attachmentIDs = Set(
+        (hydratedConversations[id]?.messages ?? []).flatMap { ($0.attachments ?? []).map(\.id) }
+      )
+      cancelDraftPersistence(for: id)
+      do {
+        try await store.deleteConversation(id)
+        if !attachmentIDs.isEmpty {
+          try? await temporaryBlobs?.deleteIDs(attachmentIDs)
+        }
+        clearPresentationState(for: id)
+        try? await reloadSummaries()
+        return true
+      } catch {
+        errorMessage = error.localizedDescription
+        return false
+      }
+    }
 
     let draftBeforeDelete = draft(for: id)
     cancelDraftPersistence(for: id)
@@ -1004,8 +1091,49 @@ final class MacChatSessionModel {
       startGeneration(conversationID: conversation.id, action: .send(trimmed, attachments))
       return conversation.id
     } catch {
+      if !isTemporary {
+        MacAppAnalytics.reportError(
+          operation: "conv_create",
+          component: "chat_storage",
+          error: error
+        )
+      }
+      errorMessage = error.localizedDescription
+      return nil
+    }
+  }
+
+  /// Exports a temporary conversation with its attachment bytes hydrated inline
+  /// so it can be promoted into durable history.
+  func exportTemporaryConversation(_ id: ConversationID) async -> ChatConversation? {
+    guard isTemporary, !isGenerating(id) else { return nil }
+    do {
+      var conversation = try await store.conversationWithHydratedAttachments(id: id)
+      let pendingDraft = draftValues[id] ?? ""
+      conversation.draftText = pendingDraft.isEmpty ? nil : pendingDraft
+      return conversation
+    } catch {
+      errorMessage = error.localizedDescription
+      return nil
+    }
+  }
+
+  /// Promotes an exported temporary conversation into durable history under a
+  /// fresh conversation ID, offloading any inline attachment bytes to disk.
+  @discardableResult
+  func saveConversationFromTemporary(_ source: ChatConversation) async -> ConversationID? {
+    guard !isTemporary else { return nil }
+    var promoted = source
+    promoted.id = ConversationID()
+    do {
+      let saved = try await store.saveConversation(promoted)
+      hydratedConversations[saved.id] = saved
+      draftValues[saved.id] = saved.draftText ?? ""
+      try await reloadSummaries()
+      return saved.id
+    } catch {
       MacAppAnalytics.reportError(
-        operation: "conv_create",
+        operation: "conv_save_temporary",
         component: "chat_storage",
         error: error
       )
@@ -1080,10 +1208,11 @@ final class MacChatSessionModel {
 
     let runtime = self.runtime
     let accumulator = streamAccumulator
+    let isTemporary = self.isTemporary
     generationTasks[conversationID] = Task.detached(priority: .userInitiated) { [weak self] in
       guard let self else { return }
       var didStartTurn = false
-      var didRecordAnalyticsOutcome = false
+      var didRecordAnalyticsOutcome = isTemporary
       var inlineFailedMessage: ChatMessage?
 
       do {
@@ -1111,7 +1240,9 @@ final class MacChatSessionModel {
         for try await event in stream {
           if case .turnStarted = event, !didStartTurn {
             didStartTurn = true
-            await self.trackAcceptedTurn(action)
+            if !isTemporary {
+              await self.trackAcceptedTurn(action)
+            }
           }
 
           // A terminal runtime event can be followed by a thrown error.

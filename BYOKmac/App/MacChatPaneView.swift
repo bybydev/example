@@ -1922,19 +1922,27 @@ struct MacTranscriptView: View {
   private func readyHeroView(subline: String?) -> some View {
     if compactLayout {
       VStack(spacing: 10) {
-        Image(systemName: "bubble.left.and.bubble.right")
+        Image(systemName: chats.isTemporary ? "eye.slash" : "bubble.left.and.bubble.right")
           .font(.system(size: 24, weight: .medium))
           .foregroundStyle(MacDesignTokens.Colors.accent)
           .accessibilityHidden(true)
 
-        Text("Quick Chat")
+        Text(chats.isTemporary ? "Temporary Chat" : "Quick Chat")
           .font(.title3.weight(.semibold))
           .foregroundStyle(MacDesignTokens.Colors.textPrimary)
           .accessibilityAddTraits(.isHeader)
 
+        if chats.isTemporary {
+          Text("Not saved to history, search, or backups. Prompts are still sent to your selected provider.")
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: 276)
+        }
+
         if let subline {
           Text(subline)
-            .font(.caption)
+            .font(chats.isTemporary ? .caption2 : .caption)
             .foregroundStyle(MacDesignTokens.Colors.textMuted)
             .multilineTextAlignment(.center)
         }
@@ -4442,6 +4450,7 @@ struct MacThemedPopoverActionRow: View {
   let systemImage: String
   var isDestructive: Bool = false
   var iconTint: Color? = nil
+  var isSelected: Bool = false
   var showsDisclosureChevron: Bool = false
   let action: () -> Void
 
@@ -4452,6 +4461,7 @@ struct MacThemedPopoverActionRow: View {
         systemImage: systemImage,
         isDestructive: isDestructive,
         iconTint: iconTint,
+        isSelected: isSelected,
         showsDisclosureChevron: showsDisclosureChevron
       )
     }
@@ -4464,6 +4474,7 @@ struct MacThemedPopoverActionRowLabel: View {
   let systemImage: String
   var isDestructive: Bool = false
   var iconTint: Color? = nil
+  var isSelected: Bool = false
   var showsDisclosureChevron: Bool = false
 
   @Environment(\.isEnabled) private var isEnabled
@@ -4484,7 +4495,11 @@ struct MacThemedPopoverActionRowLabel: View {
 
       Spacer(minLength: 4)
 
-      if showsDisclosureChevron {
+      if isSelected {
+        Image(systemName: "checkmark")
+          .font(.system(size: 10.5, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.accent)
+      } else if showsDisclosureChevron {
         Image(systemName: "chevron.right")
           .font(.system(size: 10, weight: .semibold))
           .foregroundStyle(MacDesignTokens.Colors.textMuted)

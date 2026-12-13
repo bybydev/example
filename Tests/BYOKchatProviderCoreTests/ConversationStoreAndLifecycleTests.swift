@@ -162,6 +162,76 @@ import Testing
   #expect(assistant.content == "Partial")
 }
 
+@Test func saveConversationPersistsHydratedTemporaryConversationAndAttachments() async throws {
+  let tempBlobs = InMemoryAttachmentBlobStore()
+  let tempStore = ConversationStore(
+    persistence: InMemoryConversationWorkspacePersistence(),
+    blobs: tempBlobs,
+    searchIndex: nil
+  )
+  try await tempStore.load()
+
+  let payload = Data("secret temporary attachment".utf8)
+  let attachment = ChatAttachment(
+    kind: .file,
+    filename: "notes.txt",
+    mimeType: "text/plain",
+    data: payload
+  )
+  let tempConversation = try await tempStore.createConversation(
+    providerID: "deepseek",
+    accountID: "account",
+    modelID: "model",
+    systemPrompt: "Be concise"
+  )
+  let turn = try await tempStore.beginTurn(
+    conversationID: tempConversation.id,
+    userText: "Summarize this note",
+    attachments: [attachment]
+  )
+  _ = try await tempStore.completeMessage(
+    conversationID: tempConversation.id,
+    messageID: turn.assistantMessage.id,
+    response: ProviderResponse(
+      text: "Short summary",
+      reasoning: "Quick thought",
+      providerID: "deepseek",
+      accountID: "account",
+      modelID: "model",
+      finishReason: "stop",
+      usage: ProviderUsage(inputTokens: 10, outputTokens: 5)
+    )
+  )
+
+  // Cached representation offloads attachment bytes, so transfer helper hydrates them.
+  let cachedTemp = try await tempStore.conversation(id: tempConversation.id)
+  #expect(cachedTemp.messages.first?.attachments?.first?.data.isEmpty == true)
+
+  var hydrated = try await tempStore.conversationWithHydratedAttachments(id: tempConversation.id)
+  #expect(hydrated.messages.first?.attachments?.first?.data == payload)
+
+  let durablePersistence = InMemoryConversationWorkspacePersistence()
+  let durableBlobs = InMemoryAttachmentBlobStore()
+  let durableStore = ConversationStore(persistence: durablePersistence, blobs: durableBlobs)
+  try await durableStore.load()
+
+  let promotedID = ConversationID()
+  hydrated.id = promotedID
+  let saved = try await durableStore.saveConversation(hydrated)
+  #expect(saved.id == promotedID)
+  #expect(saved.messages.count == 2)
+  #expect(saved.messages.last?.content == "Short summary")
+  #expect(await durableStore.attachmentData(attachment.id) == payload)
+
+  let reloaded = ConversationStore(persistence: durablePersistence, blobs: durableBlobs)
+  try await reloaded.load()
+  let persisted = try await reloaded.conversation(id: promotedID)
+  #expect(persisted.systemPrompt == "Be concise")
+  #expect(persisted.messages.count == 2)
+  #expect(persisted.messages.first?.attachments?.first?.filename == "notes.txt")
+  #expect(await reloaded.attachmentData(attachment.id) == payload)
+}
+
 actor PartialThenSuspendRuntime: ProviderStreamingRuntime {
   func stream(
     request: ProviderRequest,

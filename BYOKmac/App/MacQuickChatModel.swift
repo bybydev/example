@@ -196,6 +196,7 @@ final class MacQuickChatModel {
   static let freshAttachmentKey = "__quickchat_fresh__"
 
   var conversationID: ConversationID?
+  var isTemporary = false
   var freshDraft = ""
   var freshTarget: MacChatTarget?
   var pendingAttachments: [ChatAttachment] = []
@@ -209,6 +210,11 @@ final class MacQuickChatModel {
     importingAttachmentCount > 0
   }
 
+  /// Temporary mode can only be toggled before the first message is sent.
+  var canToggleTemporary: Bool {
+    conversationID == nil && !isSending
+  }
+
   var activeAttachmentKey: String {
     Self.attachmentKey(for: conversationID)
   }
@@ -218,8 +224,59 @@ final class MacQuickChatModel {
     return MacPendingAttachmentStore.key(for: conversationID)
   }
 
+  func activeChats(in appModel: MacAppModel) -> MacChatSessionModel? {
+    isTemporary ? appModel.temporaryQuickChats : appModel.chats
+  }
+
   func requestComposerFocus() {
     composerFocusRequestID &+= 1
+  }
+
+  func setTemporary(_ enabled: Bool, appModel: MacAppModel) async {
+    guard canToggleTemporary, isTemporary != enabled else { return }
+
+    if enabled {
+      // Switching Normal -> Temporary while empty: lift any staged attachments
+      // into memory using their full original bytes and clear the disk manifest.
+      if !pendingAttachments.isEmpty {
+        var inMemory: [ChatAttachment] = []
+        inMemory.reserveCapacity(pendingAttachments.count)
+        for var attachment in pendingAttachments {
+          if let fullData = await appModel.chats?.attachmentData(attachment.id), !fullData.isEmpty {
+            attachment.data = fullData
+            attachment.declaredByteCount = fullData.count
+          }
+          if !attachment.data.isEmpty {
+            inMemory.append(attachment)
+          }
+        }
+        pendingAttachments = inMemory
+      }
+      if let store = appModel.pendingAttachmentStore {
+        try? await store.clear(Self.freshAttachmentKey)
+      }
+      isTemporary = true
+    } else {
+      // Switching Temporary -> Normal while empty: persist staged attachments
+      // into the normal pending store if present.
+      let staged = pendingAttachments
+      isTemporary = false
+      if !staged.isEmpty, let store = appModel.pendingAttachmentStore {
+        do {
+          try await store.clear(Self.freshAttachmentKey)
+          pendingAttachments = try await store.append(staged, to: Self.freshAttachmentKey)
+        } catch {
+          MacAppAnalytics.reportError(
+            operation: "pend_attach_transfer",
+            component: "attachments",
+            error: error
+          )
+          appModel.chats?.errorMessage = error.localizedDescription
+        }
+      }
+    }
+
+    requestComposerFocus()
   }
 
   func effectiveTarget(
@@ -259,22 +316,52 @@ final class MacQuickChatModel {
     return true
   }
 
-  func startNewQuickChat(pendingStore: MacPendingAttachmentStore?) async {
+  func startNewQuickChat(
+    pendingStore: MacPendingAttachmentStore?,
+    temporaryChats: MacChatSessionModel? = nil
+  ) async {
     let previousID = conversationID
+    let wasTemporary = isTemporary
     conversationID = nil
     freshDraft = ""
     pendingAttachments = []
 
-    if previousID == nil, let pendingStore {
+    if wasTemporary {
+      if let previousID, let temporaryChats {
+        _ = await temporaryChats.deleteConversation(previousID)
+      }
+    } else if previousID == nil, let pendingStore {
       try? await pendingStore.clear(Self.freshAttachmentKey)
     }
     requestComposerFocus()
+  }
+
+  /// Switches Quick Chat to display a persisted conversation (e.g., when
+  /// popping out a conversation from the main window), discarding any active
+  /// temporary session first.
+  func openPersistedConversation(
+    _ id: ConversationID,
+    temporaryChats: MacChatSessionModel?
+  ) {
+    let previousTemporaryID = isTemporary ? conversationID : nil
+    if isTemporary {
+      isTemporary = false
+      pendingAttachments = []
+      freshDraft = ""
+    }
+    conversationID = id
+    if let previousTemporaryID, let temporaryChats {
+      Task { @MainActor in
+        _ = await temporaryChats.deleteConversation(previousTemporaryID)
+      }
+    }
   }
 
   func reconcileDeletedConversations(
     validIDs: [ConversationID],
     pendingStore: MacPendingAttachmentStore?
   ) async {
+    guard !isTemporary else { return }
     guard let activeID = conversationID, !validIDs.contains(activeID) else { return }
     conversationID = nil
     freshDraft = ""
@@ -288,6 +375,7 @@ final class MacQuickChatModel {
     for targetConversationID: ConversationID?,
     pendingStore: MacPendingAttachmentStore?
   ) async {
+    guard !isTemporary else { return }
     guard let pendingStore else {
       pendingAttachments = []
       return
@@ -302,15 +390,47 @@ final class MacQuickChatModel {
     targetConversationID: ConversationID?,
     appModel: MacAppModel
   ) async {
-    guard !additions.isEmpty, let chats = appModel.chats else { return }
+    guard !additions.isEmpty, let chats = activeChats(in: appModel) else { return }
+
+    if isTemporary {
+      do {
+        var hydratedAdditions: [ChatAttachment] = []
+        hydratedAdditions.reserveCapacity(additions.count)
+        for var attachment in additions {
+          if attachment.data.isEmpty,
+            let loaded = await appModel.chats?.attachmentData(attachment.id),
+            !loaded.isEmpty
+          {
+            attachment.data = loaded
+            attachment.declaredByteCount = loaded.count
+          }
+          guard !attachment.data.isEmpty else {
+            throw ProviderError.invalidRequest("\(attachment.filename) is no longer available.")
+          }
+          hydratedAdditions.append(attachment)
+        }
+        guard isTemporary, conversationID == targetConversationID else { return }
+        let existingIDs = Set(pendingAttachments.map(\.id))
+        let uniqueAdditions = hydratedAdditions.filter { !existingIDs.contains($0.id) }
+        guard !uniqueAdditions.isEmpty else { return }
+        pendingAttachments = try MacAttachmentImporter.validateCombined(
+          existing: pendingAttachments,
+          additions: uniqueAdditions
+        )
+      } catch {
+        chats.errorMessage = error.localizedDescription
+      }
+      return
+    }
+
     let key = Self.attachmentKey(for: targetConversationID)
     do {
       if let store = appModel.pendingAttachmentStore {
         let updated = try await store.append(additions, to: key)
-        if conversationID == targetConversationID {
+        if !isTemporary, conversationID == targetConversationID {
           pendingAttachments = updated
         }
-      } else if conversationID == targetConversationID {
+      } else if !isTemporary, conversationID == targetConversationID {
         var existing = pendingAttachments
         for item in additions where !existing.contains(where: { $0.id == item.id }) {
           existing.append(item)
@@ -331,7 +451,12 @@ final class MacQuickChatModel {
     _ id: String,
     appModel: MacAppModel
   ) async {
-    guard let chats = appModel.chats else { return }
+    guard let chats = activeChats(in: appModel) else { return }
+    if isTemporary {
+      pendingAttachments.removeAll { $0.id == id }
+      return
+    }
+
     let key = activeAttachmentKey
     do {
       if let store = appModel.pendingAttachmentStore {
@@ -355,11 +480,12 @@ final class MacQuickChatModel {
     appModel: MacAppModel
   ) async {
     guard !isSending,
-      let chats = appModel.chats,
+      let chats = activeChats(in: appModel),
       let providers = appModel.providers
     else { return }
 
     let sourceConversationID = conversationID
+    let sendIsTemporary = isTemporary
     isSending = true
     defer { isSending = false }
 
@@ -376,6 +502,7 @@ final class MacQuickChatModel {
         await replacePendingAttachments(
           preparedAttachments,
           conversationID: sourceConversationID,
+          isTemporary: sendIsTemporary,
           appModel: appModel
         )
       }
@@ -392,7 +519,9 @@ final class MacQuickChatModel {
 
     if sourceConversationID == nil {
       freshDraft = ""
-      await transferFreshAttachments(to: id, appModel: appModel)
+      if !sendIsTemporary {
+        await transferFreshAttachments(to: id, appModel: appModel)
+      }
       if conversationID == nil {
         conversationID = id
       }
@@ -402,17 +531,61 @@ final class MacQuickChatModel {
     await clearPersistedPendingAttachments(conversationID: id, appModel: appModel)
   }
 
-  func deleteActiveConversation(appModel: MacAppModel) async {
-    guard let activeID = conversationID, let chats = appModel.chats else { return }
-    if await chats.deleteConversation(activeID) {
-      await appModel.workspace?.reload()
-      await appModel.mcp?.reloadFromStorage()
-      if let store = appModel.pendingAttachmentStore {
-        try? await store.clear(Self.attachmentKey(for: activeID))
+  /// Promotes the active temporary conversation into durable history and
+  /// switches Quick Chat to that saved conversation.
+  @discardableResult
+  func saveTemporaryConversation(appModel: MacAppModel) async -> ConversationID? {
+    guard isTemporary,
+      let tempID = conversationID,
+      !isSending,
+      let tempChats = appModel.temporaryQuickChats,
+      let persistedChats = appModel.chats,
+      !tempChats.isGenerating(tempID)
+    else { return nil }
+
+    guard let exported = await tempChats.exportTemporaryConversation(tempID) else {
+      return nil
+    }
+    guard let savedID = await persistedChats.saveConversationFromTemporary(exported) else {
+      return nil
+    }
+
+    let stagedAttachments = pendingAttachments
+    _ = await tempChats.deleteConversation(tempID)
+
+    isTemporary = false
+    conversationID = savedID
+    if !stagedAttachments.isEmpty, let store = appModel.pendingAttachmentStore {
+      do {
+        pendingAttachments = try await store.append(
+          stagedAttachments,
+          to: Self.attachmentKey(for: savedID)
+        )
+      } catch {
+        pendingAttachments = []
       }
-      appModel.preferences.prunePinnedConversations(
-        keeping: Set(chats.conversationSummaries.map(\.id))
-      )
+    } else if stagedAttachments.isEmpty {
+      pendingAttachments = []
+    }
+
+    await persistedChats.loadConversation(savedID)
+    return savedID
+  }
+
+  func deleteActiveConversation(appModel: MacAppModel) async {
+    guard let activeID = conversationID, let chats = activeChats(in: appModel) else { return }
+    let wasTemporary = isTemporary
+    if await chats.deleteConversation(activeID) {
+      if !wasTemporary {
+        await appModel.workspace?.reload()
+        await appModel.mcp?.reloadFromStorage()
+        if let store = appModel.pendingAttachmentStore {
+          try? await store.clear(Self.attachmentKey(for: activeID))
+        }
+        appModel.preferences.prunePinnedConversations(
+          keeping: Set(chats.conversationSummaries.map(\.id))
+        )
+      }
       conversationID = nil
       freshDraft = ""
       pendingAttachments = []
@@ -420,26 +593,55 @@ final class MacQuickChatModel {
     }
   }
 
+  func clearPersistedPendingAttachments(
+    conversationID: ConversationID,
+    appModel: MacAppModel
+  ) async {
+    guard !pendingAttachments.isEmpty, let chats = activeChats(in: appModel) else { return }
+    let pendingIDs = Set(pendingAttachments.map(\.id))
+    let persistedIDs = Set(
+      chats.messages(for: conversationID)
+        .flatMap { $0.attachments ?? [] }
+        .map(\.id)
+    )
+    guard pendingIDs.isSubset(of: persistedIDs) else { return }
+
+    if !isTemporary, let store = appModel.pendingAttachmentStore {
+      try? await store.clear(Self.attachmentKey(for: conversationID))
+    }
+    if self.conversationID == conversationID {
+      pendingAttachments = []
+    }
+  }
+
   private func replacePendingAttachments(
     _ replacements: [ChatAttachment],
     conversationID: ConversationID?,
+    isTemporary: Bool,
     appModel: MacAppModel
   ) async {
+    if isTemporary {
+      if self.isTemporary, self.conversationID == conversationID {
+        pendingAttachments = replacements
+      }
+      return
+    }
+
     let key = Self.attachmentKey(for: conversationID)
     do {
       if let store = appModel.pendingAttachmentStore {
         try await store.clear(key)
         if replacements.isEmpty {
-          if self.conversationID == conversationID {
+          if !self.isTemporary, self.conversationID == conversationID {
             pendingAttachments = []
           }
         } else {
           let updated = try await store.append(replacements, to: key)
-          if self.conversationID == conversationID {
+          if !self.isTemporary, self.conversationID == conversationID {
             pendingAttachments = updated
           }
         }
-      } else if self.conversationID == conversationID {
+      } else if !self.isTemporary, self.conversationID == conversationID {
         pendingAttachments = replacements
       }
     } catch {
@@ -471,27 +673,6 @@ final class MacQuickChatModel {
         component: "attachments",
         error: error
       )
-    }
-  }
-
-  private func clearPersistedPendingAttachments(
-    conversationID: ConversationID,
-    appModel: MacAppModel
-  ) async {
-    guard !pendingAttachments.isEmpty, let chats = appModel.chats else { return }
-    let pendingIDs = Set(pendingAttachments.map(\.id))
-    let persistedIDs = Set(
-      chats.messages(for: conversationID)
-        .flatMap { $0.attachments ?? [] }
-        .map(\.id)
-    )
-    guard pendingIDs.isSubset(of: persistedIDs) else { return }
-
-    if let store = appModel.pendingAttachmentStore {
-      try? await store.clear(Self.attachmentKey(for: conversationID))
-    }
-    if self.conversationID == conversationID {
-      pendingAttachments = []
     }
   }
 }

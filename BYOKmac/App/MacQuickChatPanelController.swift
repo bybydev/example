@@ -65,8 +65,13 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
 
   func togglePopOut(conversationID: ConversationID?, anchorFrame: CGRect? = nil) {
     if isVisible {
-      if let conversationID, model.quickChat.conversationID != conversationID {
-        model.quickChat.conversationID = conversationID
+      if let conversationID,
+        model.quickChat.isTemporary || model.quickChat.conversationID != conversationID
+      {
+        model.quickChat.openPersistedConversation(
+          conversationID,
+          temporaryChats: model.temporaryQuickChats
+        )
         show(anchorFrame: anchorFrame, startNew: false)
       } else {
         hide()
@@ -75,7 +80,10 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
     }
 
     if let conversationID {
-      model.quickChat.conversationID = conversationID
+      model.quickChat.openPersistedConversation(
+        conversationID,
+        temporaryChats: model.temporaryQuickChats
+      )
     }
     show(anchorFrame: anchorFrame, startNew: false)
   }
@@ -85,7 +93,10 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
 
     if startNew {
       Task { @MainActor in
-        await model.quickChat.startNewQuickChat(pendingStore: model.pendingAttachmentStore)
+        await model.quickChat.startNewQuickChat(
+          pendingStore: model.pendingAttachmentStore,
+          temporaryChats: model.temporaryQuickChats
+        )
       }
     }
 
