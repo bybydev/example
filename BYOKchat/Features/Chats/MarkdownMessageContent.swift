@@ -23,7 +23,7 @@ nonisolated final class PreparedMarkdownMessage: @unchecked Sendable {
   enum Block: @unchecked Sendable {
     case markdown([Segment])
     case code(language: String?, content: String, isClosed: Bool)
-    case math(String)
+    case math(String, isClosed: Bool)
     case table(ParsedMarkdownTable, isClosed: Bool)
   }
 
@@ -56,7 +56,7 @@ nonisolated final class PreparedMarkdownMessage: @unchecked Sendable {
       case .code(let language, let content):
         return .code(language: language, content: content, isClosed: parsed.isClosed)
       case .math(let expression):
-        return .math(expression)
+        return .math(expression, isClosed: parsed.isClosed)
       case .table(let table):
         return .table(table, isClosed: parsed.isClosed)
       }
@@ -225,8 +225,8 @@ struct MarkdownMessageContent: View {
         HighlightedCodeBlock(language: language, content: content, isComplete: blockComplete)
       }
 
-    case .math(let expression):
-      MathAnswerView(expression: expression)
+    case .math(let expression, let isClosed):
+      MathAnswerView(expression: expression, isComplete: isClosed || !isStreaming)
 
     case .table(let table, let isClosed):
       let blockComplete = isClosed || !isStreaming

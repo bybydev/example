@@ -204,21 +204,22 @@ enum MacStreamingTailFormatter {
     guard !MacAnswerContentParser.isLikelyBalancedInlineMath(source) else { return source }
 
     var lastUnescapedDollar: String.Index?
-    var escaped = false
+    var backslashCount = 0
     for index in source.indices {
       let character = source[index]
-      if escaped {
-        escaped = false
+      if character == "\\" {
+        backslashCount += 1
         continue
       }
-      if character == "\\" {
-        escaped = true
-      } else if character == "$" {
+      if character == "$", backslashCount % 2 == 0 {
         lastUnescapedDollar = index
       }
+      backslashCount = 0
     }
 
-    if let start = lastUnescapedDollar {
+    if let start = lastUnescapedDollar,
+      !MacAnswerContentParser.isLikelyCompletedCurrency(startingAt: start, in: source)
+    {
       return String(source[..<start]) + "…"
     }
 

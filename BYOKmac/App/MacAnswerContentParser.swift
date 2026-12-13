@@ -353,8 +353,22 @@ enum MacAnswerContentParser {
     pattern: #"\[\^([A-Za-z0-9_.\-]{1,48})\](?!:)"#
   )
   private static let inlineMathRegex = try? NSRegularExpression(
-    pattern: #"(?<![\\$\d])\$(?![$\s])(?:\\.|[^$\n])+(?<!\s)(?<!\\)\$(?![$\d])|\\\((?:\\.|[^\\\n])+\\\)"#
+    pattern: #"(?<![\\$\d])\$(?![$\s])(?:\\.|[^$\n])+(?<!\s)(?<!\\)\$(?![$\d])|(?<![\\$\d])\$[ \t]+(?:(?:\\.|[^$\n])*?[\\^_={}+<>](?:\\.|[^$\n])*?)[ \t]+\$(?![$\d])|\\\((?:\\(?![)])|[^\\\n])+\\\)"#
   )
+  private static let displayMathEnvironments: Set<String> = [
+    "equation", "equation*",
+    "align", "align*",
+    "aligned",
+    "gather", "gather*",
+    "gathered",
+    "multline", "multline*",
+    "flalign", "flalign*",
+    "alignat", "alignat*",
+    "split",
+    "cases", "dcases", "rcases",
+    "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
+    "array",
+  ]
   private static let markdownLinkRegex = try? NSRegularExpression(
     pattern: #"(?<!!)\[([^\]]+)\]\(\s*<?((?i:https?)://(?:[^\s()<>]++|\([^\s()<>]*+\))++)>?(?:\s+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?\s*\)"#
   )
@@ -373,6 +387,7 @@ enum MacAnswerContentParser {
     case markdown
     case fence(startUTF8: Int, opening: FenceOpening)
     case math(startUTF8: Int, terminator: String)
+    case mathEnvironment(startUTF8: Int, openTag: String, closeTag: String, depth: Int)
     case details(startUTF8: Int)
   }
 
@@ -446,44 +461,12 @@ enum MacAnswerContentParser {
         continue
       }
 
-      if trimmed == "$$" || trimmed == "\\[" {
+      if let parsedMath = parseDisplayMathBlock(in: lines, startingAt: index) {
         flushMarkdown()
-        let terminator = trimmed == "$$" ? "$$" : "\\]"
-        index += 1
-        var mathLines: [String] = []
-        var isComplete = false
-        while index < lines.count {
-          let candidate = lines[index]
-          if candidate.trimmingCharacters(in: .whitespaces) == terminator {
-            isComplete = true
-            index += 1
-            break
-          }
-          mathLines.append(candidate)
-          index += 1
+        if !parsedMath.expression.isEmpty {
+          blocks.append(.math(parsedMath.expression, isComplete: parsedMath.isComplete))
         }
-        let math = trimBlankLines(mathLines.joined(separator: "\n"))
-        if !math.isEmpty { blocks.append(.math(math, isComplete: isComplete)) }
-        continue
-      }
-
-      if trimmed.hasPrefix("$$"), trimmed.hasSuffix("$$"), trimmed.count > 4 {
-        flushMarkdown()
-        let start = trimmed.index(trimmed.startIndex, offsetBy: 2)
-        let end = trimmed.index(trimmed.endIndex, offsetBy: -2)
-        let math = String(trimmed[start..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
-        if !math.isEmpty { blocks.append(.math(math, isComplete: true)) }
-        index += 1
-        continue
-      }
-
-      if trimmed.hasPrefix("\\["), trimmed.hasSuffix("\\]"), trimmed.count > 4 {
-        flushMarkdown()
-        let start = trimmed.index(trimmed.startIndex, offsetBy: 2)
-        let end = trimmed.index(trimmed.endIndex, offsetBy: -2)
-        let math = String(trimmed[start..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
-        if !math.isEmpty { blocks.append(.math(math, isComplete: true)) }
-        index += 1
+        index = parsedMath.nextIndex
         continue
       }
 
@@ -602,11 +585,31 @@ enum MacAnswerContentParser {
         continue
 
       case .math(_, let terminator):
-        if trimmed == terminator {
+        let candidate = stripOptionalDisplayMathTrailingPunctuation(trimmed)
+        if candidate == terminator
+          || (candidate.hasSuffix(terminator) && !isEscapedSuffix(terminator, in: candidate))
+        {
           stableEndUTF8 = line.endUTF8
           mode = .markdown
           markdownKind = nil
           blankSeenInContinuation = false
+        }
+        continue
+
+      case .mathEnvironment(let startUTF8, let openTag, let closeTag, let depth):
+        let nextDepth = depth + environmentTagDelta(in: trimmed, openTag: openTag, closeTag: closeTag)
+        if nextDepth <= 0 {
+          stableEndUTF8 = line.endUTF8
+          mode = .markdown
+          markdownKind = nil
+          blankSeenInContinuation = false
+        } else {
+          mode = .mathEnvironment(
+            startUTF8: startUTF8,
+            openTag: openTag,
+            closeTag: closeTag,
+            depth: nextDepth
+          )
         }
         continue
 
@@ -631,15 +634,56 @@ enum MacAnswerContentParser {
         continue
       }
 
-      if trimmed == "$$" || trimmed == "\\[" {
-        stableEndUTF8 = max(stableEndUTF8, line.startUTF8)
-        mode = .math(
-          startUTF8: line.startUTF8,
-          terminator: trimmed == "$$" ? "$$" : "\\]"
-        )
-        markdownKind = nil
-        blankSeenInContinuation = false
-        continue
+      if trimmed.hasPrefix("$$") || trimmed.hasPrefix("\\[") {
+        let openDelim = trimmed.hasPrefix("$$") ? "$$" : "\\["
+        let closeDelim = openDelim == "$$" ? "$$" : "\\]"
+        let candidate = stripOptionalDisplayMathTrailingPunctuation(trimmed)
+        let isSingleLineClosed: Bool = {
+          guard candidate.count > openDelim.count + closeDelim.count,
+            candidate.hasSuffix(closeDelim),
+            !isEscapedSuffix(closeDelim, in: candidate)
+          else { return false }
+          let start = candidate.index(candidate.startIndex, offsetBy: openDelim.count)
+          let end = candidate.index(candidate.endIndex, offsetBy: -closeDelim.count)
+          return !candidate[start..<end].contains(closeDelim)
+        }()
+        if isSingleLineClosed {
+          stableEndUTF8 = line.endUTF8
+          markdownKind = nil
+          blankSeenInContinuation = false
+          continue
+        }
+        let afterOpen = trimmed.dropFirst(openDelim.count)
+        if trimmed == openDelim || !afterOpen.contains(closeDelim) {
+          stableEndUTF8 = max(stableEndUTF8, line.startUTF8)
+          mode = .math(startUTF8: line.startUTF8, terminator: closeDelim)
+          markdownKind = nil
+          blankSeenInContinuation = false
+          continue
+        }
+      }
+
+      if let envName = standaloneMathEnvironmentName(starting: trimmed) {
+        let openTag = "\\begin{\(envName)}"
+        let closeTag = "\\end{\(envName)}"
+        let depth = environmentTagDelta(in: trimmed, openTag: openTag, closeTag: closeTag)
+        if depth > 0 {
+          stableEndUTF8 = max(stableEndUTF8, line.startUTF8)
+          mode = .mathEnvironment(
+            startUTF8: line.startUTF8,
+            openTag: openTag,
+            closeTag: closeTag,
+            depth: depth
+          )
+          markdownKind = nil
+          blankSeenInContinuation = false
+          continue
+        } else if stripOptionalDisplayMathTrailingPunctuation(trimmed).hasSuffix(closeTag) {
+          stableEndUTF8 = line.endUTF8
+          markdownKind = nil
+          blankSeenInContinuation = false
+          continue
+        }
       }
 
       if isDetailsOpening(trimmed) {
@@ -826,33 +870,53 @@ enum MacAnswerContentParser {
   }
 
   static func isLikelyBalancedInlineMath(_ text: String) -> Bool {
-    var escaped = false
+    let target = text.contains("`") ? stripInlineCodeSpans(from: text) : text
+    var backslashCount = 0
     var dollarCount = 0
     var openParens = 0
-    var index = text.startIndex
 
-    while index < text.endIndex {
-      let character = text[index]
-      if escaped {
-        escaped = false
-        index = text.index(after: index)
+    for character in target {
+      if character == "\\" {
+        backslashCount += 1
         continue
       }
-      if character == "\\" {
-        let next = text.index(after: index)
-        if next < text.endIndex {
-          let nextCharacter = text[next]
-          if nextCharacter == "(" { openParens += 1 }
-          if nextCharacter == ")" { openParens = max(0, openParens - 1) }
+      let isEscaped = backslashCount % 2 == 1
+      if isEscaped {
+        if character == "(" {
+          openParens += 1
+        } else if character == ")" {
+          openParens = max(0, openParens - 1)
         }
-        escaped = true
       } else if character == "$" {
         dollarCount += 1
       }
-      index = text.index(after: index)
+      backslashCount = 0
     }
 
     return dollarCount.isMultiple(of: 2) && openParens == 0
+  }
+
+  /// True when the substring starting at an unescaped `$` looks like a
+  /// completed currency figure (e.g. `$999 `, `$19.99.`, `$10-$20`) rather than
+  /// an unfinished inline LaTeX expression during streaming.
+  static func isLikelyCompletedCurrency(startingAt dollarIndex: String.Index, in text: String) -> Bool {
+    let afterDollar = text.index(after: dollarIndex)
+    guard afterDollar < text.endIndex, text[afterDollar].isASCII, text[afterDollar].isNumber else {
+      return false
+    }
+    var cursor = afterDollar
+    while cursor < text.endIndex {
+      let ch = text[cursor]
+      if (ch.isASCII && ch.isNumber) || ch == "," || ch == "." {
+        cursor = text.index(after: cursor)
+      } else {
+        break
+      }
+    }
+    guard cursor < text.endIndex else { return false }
+    let next = text[cursor]
+    return next.isWhitespace || next == "-" || next == "–" || next == "—" || next == "/"
+      || next == ")" || next == "]" || next == ";" || next == ":" || next == "!" || next == "?"
   }
 
   /// Strips inline Markdown syntax so table column widths and TSV export use
@@ -1052,6 +1116,160 @@ enum MacAnswerContentParser {
       }
     }
     return canLaTeXRenderInlineMarkdown(chunk)
+  }
+
+  private struct ParsedDisplayMathSlice {
+    let expression: String
+    let nextIndex: Int
+    let isComplete: Bool
+  }
+
+  private static func parseDisplayMathBlock(
+    in lines: [String],
+    startingAt startIndex: Int
+  ) -> ParsedDisplayMathSlice? {
+    let line = lines[startIndex]
+    let trimmed = line.trimmingCharacters(in: .whitespaces)
+
+    if trimmed.hasPrefix("$$") || trimmed.hasPrefix("\\[") {
+      let openDelim = trimmed.hasPrefix("$$") ? "$$" : "\\["
+      let closeDelim = openDelim == "$$" ? "$$" : "\\]"
+      let candidate = stripOptionalDisplayMathTrailingPunctuation(trimmed)
+
+      if candidate.count > openDelim.count + closeDelim.count,
+        candidate.hasSuffix(closeDelim),
+        !isEscapedSuffix(closeDelim, in: candidate)
+      {
+        let start = candidate.index(candidate.startIndex, offsetBy: openDelim.count)
+        let end = candidate.index(candidate.endIndex, offsetBy: -closeDelim.count)
+        let inner = candidate[start..<end]
+        if !inner.contains(closeDelim) {
+          let math = String(inner).trimmingCharacters(in: .whitespacesAndNewlines)
+          return ParsedDisplayMathSlice(expression: math, nextIndex: startIndex + 1, isComplete: true)
+        }
+      }
+
+      let afterOpen = trimmed.dropFirst(openDelim.count)
+      if trimmed == openDelim || !afterOpen.contains(closeDelim) {
+        var mathLines: [String] = []
+        if !afterOpen.trimmingCharacters(in: .whitespaces).isEmpty {
+          mathLines.append(String(afterOpen))
+        }
+        var index = startIndex + 1
+        var isComplete = false
+        while index < lines.count {
+          let nextLine = lines[index]
+          let nextTrimmed = nextLine.trimmingCharacters(in: .whitespaces)
+          let nextCandidate = stripOptionalDisplayMathTrailingPunctuation(nextTrimmed)
+          if nextCandidate == closeDelim {
+            isComplete = true
+            index += 1
+            break
+          }
+          if nextCandidate.hasSuffix(closeDelim), !isEscapedSuffix(closeDelim, in: nextCandidate) {
+            let beforeClose = String(nextCandidate.dropLast(closeDelim.count))
+            if !beforeClose.trimmingCharacters(in: .whitespaces).isEmpty {
+              mathLines.append(beforeClose)
+            }
+            isComplete = true
+            index += 1
+            break
+          }
+          mathLines.append(nextLine)
+          index += 1
+        }
+        let math = trimBlankLines(mathLines.joined(separator: "\n"))
+        return ParsedDisplayMathSlice(expression: math, nextIndex: index, isComplete: isComplete)
+      }
+    }
+
+    if let envName = standaloneMathEnvironmentName(starting: trimmed) {
+      let openTag = "\\begin{\(envName)}"
+      let closeTag = "\\end{\(envName)}"
+      var depth = environmentTagDelta(in: trimmed, openTag: openTag, closeTag: closeTag)
+      if depth <= 0 {
+        let candidate = stripOptionalDisplayMathTrailingPunctuation(trimmed)
+        guard candidate.hasSuffix(closeTag) else { return nil }
+        return ParsedDisplayMathSlice(
+          expression: String(candidate),
+          nextIndex: startIndex + 1,
+          isComplete: true
+        )
+      }
+      var mathLines = [line]
+      var index = startIndex + 1
+      var isComplete = false
+      while index < lines.count {
+        let nextLine = lines[index]
+        let nextTrimmed = nextLine.trimmingCharacters(in: .whitespaces)
+        depth += environmentTagDelta(in: nextTrimmed, openTag: openTag, closeTag: closeTag)
+        if depth <= 0 {
+          let nextCandidate = stripOptionalDisplayMathTrailingPunctuation(nextTrimmed)
+          mathLines.append(String(nextCandidate))
+          isComplete = true
+          index += 1
+          break
+        }
+        mathLines.append(nextLine)
+        index += 1
+      }
+      let math = trimBlankLines(mathLines.joined(separator: "\n"))
+      return ParsedDisplayMathSlice(expression: math, nextIndex: index, isComplete: isComplete)
+    }
+
+    return nil
+  }
+
+  private static func stripOptionalDisplayMathTrailingPunctuation(_ trimmed: String) -> Substring {
+    guard let last = trimmed.last, last == "." || last == "," || last == ";" || last == ":" else {
+      return trimmed[...]
+    }
+    let dropped = trimmed.dropLast()
+    if dropped.hasSuffix("$$") || dropped.hasSuffix("\\]") || dropped.hasSuffix("}") {
+      return dropped
+    }
+    return trimmed[...]
+  }
+
+  private static func isEscapedSuffix(_ suffix: String, in text: Substring) -> Bool {
+    guard text.hasSuffix(suffix) else { return false }
+    let suffixStart = text.index(text.endIndex, offsetBy: -suffix.count)
+    var backslashes = 0
+    var cursor = suffixStart
+    while cursor > text.startIndex {
+      cursor = text.index(before: cursor)
+      if text[cursor] == "\\" {
+        backslashes += 1
+      } else {
+        break
+      }
+    }
+    return backslashes % 2 == 1
+  }
+
+  private static func standaloneMathEnvironmentName(starting trimmed: String) -> String? {
+    guard trimmed.hasPrefix("\\begin{") else { return nil }
+    let nameStart = trimmed.index(trimmed.startIndex, offsetBy: 7)
+    guard let closeBrace = trimmed[nameStart...].firstIndex(of: "}") else { return nil }
+    let name = String(trimmed[nameStart..<closeBrace])
+    return displayMathEnvironments.contains(name) ? name : nil
+  }
+
+  private static func environmentTagDelta(
+    in text: String,
+    openTag: String,
+    closeTag: String
+  ) -> Int {
+    func count(_ token: String) -> Int {
+      var total = 0
+      var cursor = text.startIndex
+      while let range = text.range(of: token, range: cursor..<text.endIndex) {
+        total += 1
+        cursor = range.upperBound
+      }
+      return total
+    }
+    return count(openTag) - count(closeTag)
   }
 
   private static func parseTable(in lines: [String], startingAt index: Int) -> ParsedTableSlice? {

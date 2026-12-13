@@ -70,6 +70,11 @@ struct MacTranscriptRendererSupportTests {
     let stabilizedMath = MacStreamingTailFormatter.stabilizedSource("Value is $x + 1")
     #expect(stabilizedMath == "Value is …")
 
+    let currencyNotTruncated = MacStreamingTailFormatter.stabilizedSource(
+      "The laptop costs $999 and has 16GB RAM"
+    )
+    #expect(currencyNotTruncated == "The laptop costs $999 and has 16GB RAM")
+
     let formatted = MacStreamingTailFormatter.formattedAttributedString(
       "## Summary\n- Use `Task` with **actors**",
       textSize: 15,

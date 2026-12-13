@@ -225,6 +225,18 @@ final class MacScrollWheelRoutingTests: XCTestCase {
       MacMathAnswerView.renderedDisplayInput(for: withComment),
       "$$x = 1 % comment\ny = 2$$"
     )
+
+    let topLevelAlign = "\\begin{align}\nx &= 1 \\\\\ny &= 2\n\\end{align}"
+    XCTAssertEqual(
+      MacMathAnswerView.renderedDisplayInput(for: topLevelAlign),
+      "\\begin{align} x &= 1 \\\\ y &= 2 \\end{align}"
+    )
+
+    let topLevelEquation = "\\begin{equation*}\nE = mc^2\n\\end{equation*}"
+    XCTAssertEqual(
+      MacMathAnswerView.renderedDisplayInput(for: topLevelEquation),
+      "\\begin{equation*} E = mc^2 \\end{equation*}"
+    )
   }
 
   func testHorizontalTableScrollRequiresShift() {

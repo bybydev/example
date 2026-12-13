@@ -24,7 +24,7 @@ packages:
     exactVersion: 4.0.0
   LaTeXSwiftUI:
     url: https://github.com/hoangbkit/LaTeXSwiftUI
-    exactVersion: 2.0.1
+    exactVersion: 2.0.2
   BeautifulMermaid:
     url: https://github.com/lukilabs/beautiful-mermaid-swift
     exactVersion: 1.0.4

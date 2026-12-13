@@ -342,28 +342,107 @@ private struct FullScreenCodeView: View {
 
 struct MathAnswerView: View {
   let expression: String
+  var isComplete = true
 
   @Environment(\.appFoundationTheme) private var theme
   @ScaledMetric(relativeTo: .body) private var mathFontSize: CGFloat = 17
 
+  private nonisolated static let topLevelDisplayEnvironments: Set<String> = [
+    "equation", "equation*",
+    "align", "align*",
+    "gather", "gather*",
+    "multline", "multline*",
+    "flalign", "flalign*",
+    "alignat", "alignat*",
+  ]
+
+  /// Normalizes display math for `LaTeXSwiftUI`:
+  /// - Collapses newlines in multi-line blocks when there are no unescaped `%`
+  ///   TeX comments.
+  /// - Avoids wrapping standalone top-level display environments (`align`,
+  ///   `equation`, `gather`, `multline`, etc.) in `$$...$$`, which MathJax
+  ///   rejects with "Erroneous nesting of equation structures".
+  nonisolated static func renderedDisplayInput(for expression: String) -> String {
+    let trimmed = expression.trimmingCharacters(in: .whitespacesAndNewlines)
+    let normalized: String
+    if (trimmed.contains("\n") || trimmed.contains("\r")), !hasUnescapedTeXComment(in: trimmed) {
+      normalized = trimmed
+        .split(whereSeparator: \.isNewline)
+        .map { $0.trimmingCharacters(in: .whitespaces) }
+        .filter { !$0.isEmpty }
+        .joined(separator: " ")
+    } else {
+      normalized = trimmed
+    }
+
+    if isStandaloneTopLevelDisplayEnvironment(normalized) {
+      return normalized
+    }
+    return "$$\(normalized)$$"
+  }
+
+  private nonisolated static func isStandaloneTopLevelDisplayEnvironment(_ text: String) -> Bool {
+    guard text.hasPrefix("\\begin{") else { return false }
+    let nameStart = text.index(text.startIndex, offsetBy: 7)
+    guard let closeBrace = text[nameStart...].firstIndex(of: "}") else { return false }
+    let envName = String(text[nameStart..<closeBrace])
+    guard topLevelDisplayEnvironments.contains(envName) else { return false }
+    return text.hasSuffix("\\end{\(envName)}")
+  }
+
+  private nonisolated static func hasUnescapedTeXComment(in text: String) -> Bool {
+    var backslashCount = 0
+    for character in text {
+      if character == "\\" {
+        backslashCount += 1
+        continue
+      }
+      if character == "%", backslashCount % 2 == 0 {
+        return true
+      }
+      backslashCount = 0
+    }
+    return false
+  }
+
   var body: some View {
-    LaTeX("$$\(expression)$$")
-      .blockMode(.blockViews)
-      .renderingStyle(.redactedOriginal)
-      .renderingAnimation(.easeOut(duration: 0.18))
-      .errorMode(.original)
-      .imageRenderingMode(.template)
-      .imageAccessibility(.sre)
-      .font(.system(size: mathFontSize))
-      .foregroundStyle(theme.primaryForegroundColor)
-      .frame(maxWidth: .infinity, alignment: .center)
+    if isComplete {
+      LaTeX(Self.renderedDisplayInput(for: expression))
+        .blockMode(.blockViews)
+        .renderingStyle(.redactedOriginal)
+        .renderingAnimation(.easeOut(duration: 0.18))
+        .errorMode(.original)
+        .imageRenderingMode(.template)
+        .imageAccessibility(.sre)
+        .font(.system(size: mathFontSize))
+        .foregroundStyle(theme.primaryForegroundColor)
+        .frame(maxWidth: .infinity, alignment: .center)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 14)
+        .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(
+          RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .stroke(theme.borderColor, lineWidth: 0.75)
+        )
+    } else {
+      VStack(alignment: .leading, spacing: 6) {
+        Text("MATH")
+          .font(.system(size: 10, weight: .semibold, design: .monospaced))
+          .foregroundStyle(theme.secondaryForegroundColor)
+        Text(expression)
+          .font(.system(size: max(13, mathFontSize * 0.84), design: .monospaced))
+          .foregroundStyle(theme.primaryForegroundColor)
+          .fixedSize(horizontal: false, vertical: true)
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.horizontal, 12)
-      .padding(.vertical, 14)
+      .padding(.vertical, 12)
       .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
       .overlay(
         RoundedRectangle(cornerRadius: 14, style: .continuous)
           .stroke(theme.borderColor, lineWidth: 0.75)
       )
+    }
   }
 }
 

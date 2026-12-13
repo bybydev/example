@@ -266,15 +266,29 @@ struct AnswerSource: Identifiable, Hashable, Sendable {
 
 enum AnswerContentParser {
   private static let inlineMathRegex = try? NSRegularExpression(
-    pattern: #"(?<![\\$\d])\$(?![$\s])(?:\\.|[^$\n])+(?<!\s)(?<!\\)\$(?![$\d])|\\\((?:\\.|[^\\\n])+\\\)"#
+    pattern: #"(?<![\\$\d])\$(?![$\s])(?:\\.|[^$\n])+(?<!\s)(?<!\\)\$(?![$\d])|(?<![\\$\d])\$[ \t]+(?:(?:\\.|[^$\n])*?[\\^_={}+<>](?:\\.|[^$\n])*?)[ \t]+\$(?![$\d])|\\\((?:\\(?![)])|[^\\\n])+\\\)"#
   )
   private static let markdownLinkRegex = try? NSRegularExpression(
     pattern: #"(?<!!)\[([^\]]+)\]\((https?://(?:[^\s()]+|\([^\s()]*\))+)\)"#
   )
   private static let orderedListRegex = try? NSRegularExpression(pattern: #"^\d+[.)]\s"#)
-  private static let inlineMarkdownFormattingRegex = try? NSRegularExpression(
-    pattern: #"(?:`[^`\n]+`|\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|!?\[[^\]]+\]\([^)]+\))"#
+  private static let markdownImageSyntaxRegex = try? NSRegularExpression(
+    pattern: #"!\[[^\]]*\]\([^)]+\)"#
   )
+  private static let displayMathEnvironments: Set<String> = [
+    "equation", "equation*",
+    "align", "align*",
+    "aligned",
+    "gather", "gather*",
+    "gathered",
+    "multline", "multline*",
+    "flalign", "flalign*",
+    "alignat", "alignat*",
+    "split",
+    "cases", "dcases", "rcases",
+    "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
+    "array",
+  ]
 
   static func parse(_ text: String) -> [AnswerContentBlock] {
     parseDetailed(text).map(\.block)
@@ -324,50 +338,12 @@ enum AnswerContentParser {
         continue
       }
 
-      if trimmed == "$$" || trimmed == "\\[" {
+      if let parsedMath = parseDisplayMathBlock(in: lines, startingAt: index) {
         flushMarkdown()
-        let terminator = trimmed == "$$" ? "$$" : "\\]"
-        index += 1
-        var mathLines: [String] = []
-        var isClosed = false
-        while index < lines.count {
-          let candidate = lines[index]
-          if candidate.trimmingCharacters(in: .whitespaces) == terminator {
-            isClosed = true
-            break
-          }
-          mathLines.append(candidate)
-          index += 1
+        if !parsedMath.expression.isEmpty {
+          blocks.append(ParsedAnswerBlock(block: .math(parsedMath.expression), isClosed: parsedMath.isClosed))
         }
-        if isClosed, index < lines.count { index += 1 }
-        let math = trimBlankLines(mathLines.joined(separator: "\n"))
-        if !math.isEmpty {
-          blocks.append(ParsedAnswerBlock(block: .math(math), isClosed: isClosed))
-        }
-        continue
-      }
-
-      if trimmed.hasPrefix("$$"), trimmed.hasSuffix("$$"), trimmed.count > 4 {
-        flushMarkdown()
-        let start = trimmed.index(trimmed.startIndex, offsetBy: 2)
-        let end = trimmed.index(trimmed.endIndex, offsetBy: -2)
-        let math = String(trimmed[start..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
-        if !math.isEmpty {
-          blocks.append(ParsedAnswerBlock(block: .math(math), isClosed: true))
-        }
-        index += 1
-        continue
-      }
-
-      if trimmed.hasPrefix("\\["), trimmed.hasSuffix("\\]"), trimmed.count > 4 {
-        flushMarkdown()
-        let start = trimmed.index(trimmed.startIndex, offsetBy: 2)
-        let end = trimmed.index(trimmed.endIndex, offsetBy: -2)
-        let math = String(trimmed[start..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
-        if !math.isEmpty {
-          blocks.append(ParsedAnswerBlock(block: .math(math), isClosed: true))
-        }
-        index += 1
+        index = parsedMath.nextIndex
         continue
       }
 
@@ -419,27 +395,37 @@ enum AnswerContentParser {
   static func containsInlineMath(_ text: String) -> Bool {
     guard text.contains("$") || text.contains("\\(") else { return false }
     guard let inlineMathRegex else { return false }
-    let range = NSRange(text.startIndex..<text.endIndex, in: text)
-    return inlineMathRegex.firstMatch(in: text, range: range) != nil
+    var target = text.contains("data:image/") ? stripMarkdownImages(from: text) : text
+    if target.contains("`") {
+      target = stripInlineCodeSpans(from: target)
+    }
+    guard target.contains("$") || target.contains("\\(") else { return false }
+    let range = NSRange(target.startIndex..<target.endIndex, in: target)
+    return inlineMathRegex.firstMatch(in: target, range: range) != nil
   }
 
-  /// Splits a markdown chunk by blank-line paragraphs so plain inline-math
-  /// paragraphs can render with LaTeXSwiftUI without disabling math elsewhere
-  /// when a heading/list exists, and without breaking bold/code/links inside
-  /// rich paragraphs.
+  /// Splits a markdown block by blank-line paragraphs (and block-level line
+  /// boundaries inside paragraphs that contain inline math) so inline-math
+  /// paragraphs render with LaTeXSwiftUI even when preceded by headings,
+  /// lists, or bold labels like `**Inline math:**`.
   static func splitMarkdownForInlineMath(_ markdown: String) -> [MarkdownMathSegment] {
     guard containsInlineMath(markdown) else {
       return [MarkdownMathSegment(text: markdown, useLaTeX: false)]
     }
 
+    struct SplitChunk {
+      let text: String
+      let separatorBefore: String
+    }
+
     let lines = markdown.components(separatedBy: .newlines)
-    var chunks: [String] = []
+    var paragraphs: [String] = []
     var current: [String] = []
 
     for line in lines {
       if line.trimmingCharacters(in: .whitespaces).isEmpty {
         if !current.isEmpty {
-          chunks.append(current.joined(separator: "\n"))
+          paragraphs.append(current.joined(separator: "\n"))
           current.removeAll(keepingCapacity: true)
         }
       } else {
@@ -447,26 +433,63 @@ enum AnswerContentParser {
       }
     }
     if !current.isEmpty {
-      chunks.append(current.joined(separator: "\n"))
+      paragraphs.append(current.joined(separator: "\n"))
+    }
+
+    var chunks: [SplitChunk] = []
+    for paragraph in paragraphs {
+      guard containsInlineMath(paragraph) else {
+        chunks.append(SplitChunk(text: paragraph, separatorBefore: "\n\n"))
+        continue
+      }
+
+      let paragraphLines = paragraph.components(separatedBy: .newlines)
+      var subLines: [String] = []
+      var subIsBlockLevel: Bool?
+      var isFirstSubChunk = true
+
+      func flushSubChunk() {
+        guard !subLines.isEmpty else { return }
+        chunks.append(
+          SplitChunk(
+            text: subLines.joined(separator: "\n"),
+            separatorBefore: isFirstSubChunk ? "\n\n" : "\n"
+          )
+        )
+        subLines.removeAll(keepingCapacity: true)
+        subIsBlockLevel = nil
+        isFirstSubChunk = false
+      }
+
+      for line in paragraphLines {
+        let lineIsBlockLevel = isBlockLevelMarkdownLine(line)
+        if let subIsBlockLevel, subIsBlockLevel != lineIsBlockLevel {
+          flushSubChunk()
+        }
+        subLines.append(line)
+        subIsBlockLevel = lineIsBlockLevel
+      }
+      flushSubChunk()
     }
 
     var segments: [MarkdownMathSegment] = []
-    var pendingMarkdown: [String] = []
+    var pendingMarkdown = ""
 
     func flushPendingMarkdown() {
       guard !pendingMarkdown.isEmpty else { return }
-      segments.append(
-        MarkdownMathSegment(text: pendingMarkdown.joined(separator: "\n\n"), useLaTeX: false)
-      )
+      segments.append(MarkdownMathSegment(text: pendingMarkdown, useLaTeX: false))
       pendingMarkdown.removeAll(keepingCapacity: true)
     }
 
     for chunk in chunks {
-      if shouldRenderChunkAsInlineMath(chunk) {
+      if shouldRenderChunkAsInlineMath(chunk.text) {
         flushPendingMarkdown()
-        segments.append(MarkdownMathSegment(text: chunk, useLaTeX: true))
+        segments.append(MarkdownMathSegment(text: chunk.text, useLaTeX: true))
       } else {
-        pendingMarkdown.append(chunk)
+        if !pendingMarkdown.isEmpty {
+          pendingMarkdown.append(chunk.separatorBefore)
+        }
+        pendingMarkdown.append(chunk.text)
       }
     }
     flushPendingMarkdown()
@@ -497,14 +520,58 @@ enum AnswerContentParser {
   }
 
   static func shouldRenderCellAsInlineMath(_ cell: String) -> Bool {
-    guard containsInlineMath(cell) else { return false }
-    if let inlineMarkdownFormattingRegex {
-      let range = NSRange(cell.startIndex..<cell.endIndex, in: cell)
-      if inlineMarkdownFormattingRegex.firstMatch(in: cell, range: range) != nil {
-        return false
+    guard containsInlineMath(cell), isLikelyBalancedInlineMath(cell) else { return false }
+    return canLaTeXRenderInlineMarkdown(cell)
+  }
+
+  static func isLikelyBalancedInlineMath(_ text: String) -> Bool {
+    let target = text.contains("`") ? stripInlineCodeSpans(from: text) : text
+    var backslashCount = 0
+    var dollarCount = 0
+    var openParens = 0
+
+    for character in target {
+      if character == "\\" {
+        backslashCount += 1
+        continue
+      }
+      let isEscaped = backslashCount % 2 == 1
+      if isEscaped {
+        if character == "(" {
+          openParens += 1
+        } else if character == ")" {
+          openParens = max(0, openParens - 1)
+        }
+      } else if character == "$" {
+        dollarCount += 1
+      }
+      backslashCount = 0
+    }
+
+    return dollarCount.isMultiple(of: 2) && openParens == 0
+  }
+
+  /// True when the substring starting at an unescaped `$` looks like a
+  /// completed currency figure (e.g. `$999 `, `$19.99.`, `$10-$20`) rather than
+  /// an unfinished inline LaTeX expression during streaming.
+  static func isLikelyCompletedCurrency(startingAt dollarIndex: String.Index, in text: String) -> Bool {
+    let afterDollar = text.index(after: dollarIndex)
+    guard afterDollar < text.endIndex, text[afterDollar].isASCII, text[afterDollar].isNumber else {
+      return false
+    }
+    var cursor = afterDollar
+    while cursor < text.endIndex {
+      let ch = text[cursor]
+      if (ch.isASCII && ch.isNumber) || ch == "," || ch == "." {
+        cursor = text.index(after: cursor)
+      } else {
+        break
       }
     }
-    return true
+    guard cursor < text.endIndex else { return false }
+    let next = text[cursor]
+    return next.isWhitespace || next == "-" || next == "–" || next == "—" || next == "/"
+      || next == ")" || next == "]" || next == ";" || next == ":" || next == "!" || next == "?"
   }
 
   /// Strips inline Markdown syntax so table column widths and TSV export use
@@ -575,34 +642,383 @@ enum AnswerContentParser {
     return result
   }
 
-  private static func shouldRenderChunkAsInlineMath(_ chunk: String) -> Bool {
-    guard containsInlineMath(chunk) else { return false }
-    for line in chunk.components(separatedBy: .newlines) {
-      let trimmed = line.trimmingCharacters(in: .whitespaces)
-      if trimmed.hasPrefix("#")
-        || trimmed.hasPrefix(">")
-        || trimmed.hasPrefix("- ")
-        || trimmed.hasPrefix("* ")
-        || trimmed.hasPrefix("+ ")
-        || trimmed.hasPrefix("|")
-        || parseTableDelimiterRow(line) != nil
-      {
-        return false
+  private static func isBlockLevelMarkdownLine(_ line: String) -> Bool {
+    let trimmed = line.trimmingCharacters(in: .whitespaces)
+    guard !trimmed.isEmpty else { return false }
+    if trimmed.hasPrefix("#")
+      || trimmed.hasPrefix(">")
+      || trimmed.hasPrefix("- ")
+      || trimmed.hasPrefix("* ")
+      || trimmed.hasPrefix("+ ")
+      || trimmed.hasPrefix("|")
+      || isThematicBreak(trimmed)
+      || parseTableDelimiterRow(line) != nil
+    {
+      return true
+    }
+    if let orderedListRegex {
+      let range = NSRange(trimmed.startIndex..<trimmed.endIndex, in: trimmed)
+      if orderedListRegex.firstMatch(in: trimmed, range: range) != nil {
+        return true
       }
-      if let orderedListRegex {
-        let range = NSRange(trimmed.startIndex..<trimmed.endIndex, in: trimmed)
-        if orderedListRegex.firstMatch(in: trimmed, range: range) != nil {
+    }
+    return false
+  }
+
+  /// LaTeXSwiftUI renders inline Markdown (`**bold**`, `*italic*`, `` `code` ``,
+  /// `~~strike~~`, `[links](url)`) on text segments via `AttributedString(markdown:)`,
+  /// but cannot render Markdown images, cannot distinguish `$`/`\(` inside inline
+  /// code from math delimiters, and cannot style delimiters (`**`, `__`, `~~`)
+  /// that wrap across an equation boundary.
+  private static func canLaTeXRenderInlineMarkdown(_ text: String) -> Bool {
+    if text.contains("![") {
+      let outsideCode = text.contains("`") ? stripInlineCodeSpans(from: text) : text
+      if let markdownImageSyntaxRegex {
+        let range = NSRange(outsideCode.startIndex..<outsideCode.endIndex, in: outsideCode)
+        if markdownImageSyntaxRegex.firstMatch(in: outsideCode, range: range) != nil {
           return false
         }
       }
     }
-    if let inlineMarkdownFormattingRegex {
-      let range = NSRange(chunk.startIndex..<chunk.endIndex, in: chunk)
-      if inlineMarkdownFormattingRegex.firstMatch(in: chunk, range: range) != nil {
+
+    if text.contains("`") {
+      for codeRange in inlineCodeSpanNSRanges(in: text) {
+        if let swiftRange = Range(codeRange, in: text) {
+          let slice = text[swiftRange]
+          if slice.contains("$") || slice.contains("\\(") {
+            return false
+          }
+        }
+      }
+    }
+
+    if let inlineMathRegex,
+      text.contains("**") || text.contains("__") || text.contains("~~")
+    {
+      let fullRange = NSRange(text.startIndex..<text.endIndex, in: text)
+      let matches = inlineMathRegex.matches(in: text, range: fullRange)
+      var cursor = text.startIndex
+      for match in matches {
+        guard let range = Range(match.range, in: text) else { continue }
+        if hasUnbalancedInlineDelimiters(String(text[cursor..<range.lowerBound])) {
+          return false
+        }
+        cursor = range.upperBound
+      }
+      if cursor < text.endIndex,
+        hasUnbalancedInlineDelimiters(String(text[cursor..<text.endIndex]))
+      {
         return false
       }
     }
+
     return true
+  }
+
+  private static func hasUnbalancedInlineDelimiters(_ piece: String) -> Bool {
+    guard piece.contains("**") || piece.contains("__") || piece.contains("~~") else {
+      return false
+    }
+    let cleaned = piece.contains("`") ? stripInlineCodeSpans(from: piece) : piece
+    for token in ["**", "__", "~~"] {
+      var count = 0
+      var searchStart = cleaned.startIndex
+      while let found = cleaned.range(of: token, range: searchStart..<cleaned.endIndex) {
+        count += 1
+        searchStart = found.upperBound
+      }
+      if !count.isMultiple(of: 2) {
+        return true
+      }
+    }
+    return false
+  }
+
+  private static func shouldRenderChunkAsInlineMath(_ chunk: String) -> Bool {
+    guard containsInlineMath(chunk), isLikelyBalancedInlineMath(chunk) else { return false }
+    for line in chunk.components(separatedBy: .newlines) {
+      if isBlockLevelMarkdownLine(line) {
+        return false
+      }
+    }
+    return canLaTeXRenderInlineMarkdown(chunk)
+  }
+
+  private struct ParsedDisplayMathSlice {
+    let expression: String
+    let nextIndex: Int
+    let isClosed: Bool
+  }
+
+  private static func parseDisplayMathBlock(
+    in lines: [String],
+    startingAt startIndex: Int
+  ) -> ParsedDisplayMathSlice? {
+    let line = lines[startIndex]
+    let trimmed = line.trimmingCharacters(in: .whitespaces)
+
+    if trimmed.hasPrefix("$$") || trimmed.hasPrefix("\\[") {
+      let openDelim = trimmed.hasPrefix("$$") ? "$$" : "\\["
+      let closeDelim = openDelim == "$$" ? "$$" : "\\]"
+      let candidate = stripOptionalDisplayMathTrailingPunctuation(trimmed)
+
+      if candidate.count > openDelim.count + closeDelim.count,
+        candidate.hasSuffix(closeDelim),
+        !isEscapedSuffix(closeDelim, in: candidate)
+      {
+        let start = candidate.index(candidate.startIndex, offsetBy: openDelim.count)
+        let end = candidate.index(candidate.endIndex, offsetBy: -closeDelim.count)
+        let inner = candidate[start..<end]
+        if !inner.contains(closeDelim) {
+          let math = String(inner).trimmingCharacters(in: .whitespacesAndNewlines)
+          return ParsedDisplayMathSlice(expression: math, nextIndex: startIndex + 1, isClosed: true)
+        }
+      }
+
+      let afterOpen = trimmed.dropFirst(openDelim.count)
+      if trimmed == openDelim || !afterOpen.contains(closeDelim) {
+        var mathLines: [String] = []
+        if !afterOpen.trimmingCharacters(in: .whitespaces).isEmpty {
+          mathLines.append(String(afterOpen))
+        }
+        var index = startIndex + 1
+        var isClosed = false
+        while index < lines.count {
+          let nextLine = lines[index]
+          let nextTrimmed = nextLine.trimmingCharacters(in: .whitespaces)
+          let nextCandidate = stripOptionalDisplayMathTrailingPunctuation(nextTrimmed)
+          if nextCandidate == closeDelim {
+            isClosed = true
+            index += 1
+            break
+          }
+          if nextCandidate.hasSuffix(closeDelim), !isEscapedSuffix(closeDelim, in: nextCandidate) {
+            let beforeClose = String(nextCandidate.dropLast(closeDelim.count))
+            if !beforeClose.trimmingCharacters(in: .whitespaces).isEmpty {
+              mathLines.append(beforeClose)
+            }
+            isClosed = true
+            index += 1
+            break
+          }
+          mathLines.append(nextLine)
+          index += 1
+        }
+        let math = trimBlankLines(mathLines.joined(separator: "\n"))
+        return ParsedDisplayMathSlice(expression: math, nextIndex: index, isClosed: isClosed)
+      }
+    }
+
+    if let envName = standaloneMathEnvironmentName(starting: trimmed) {
+      let openTag = "\\begin{\(envName)}"
+      let closeTag = "\\end{\(envName)}"
+      var depth = environmentTagDelta(in: trimmed, openTag: openTag, closeTag: closeTag)
+      if depth <= 0 {
+        let candidate = stripOptionalDisplayMathTrailingPunctuation(trimmed)
+        guard candidate.hasSuffix(closeTag) else { return nil }
+        return ParsedDisplayMathSlice(
+          expression: String(candidate),
+          nextIndex: startIndex + 1,
+          isClosed: true
+        )
+      }
+      var mathLines = [line]
+      var index = startIndex + 1
+      var isClosed = false
+      while index < lines.count {
+        let nextLine = lines[index]
+        let nextTrimmed = nextLine.trimmingCharacters(in: .whitespaces)
+        depth += environmentTagDelta(in: nextTrimmed, openTag: openTag, closeTag: closeTag)
+        if depth <= 0 {
+          let nextCandidate = stripOptionalDisplayMathTrailingPunctuation(nextTrimmed)
+          mathLines.append(String(nextCandidate))
+          isClosed = true
+          index += 1
+          break
+        }
+        mathLines.append(nextLine)
+        index += 1
+      }
+      let math = trimBlankLines(mathLines.joined(separator: "\n"))
+      return ParsedDisplayMathSlice(expression: math, nextIndex: index, isClosed: isClosed)
+    }
+
+    return nil
+  }
+
+  private static func stripOptionalDisplayMathTrailingPunctuation(_ trimmed: String) -> Substring {
+    guard let last = trimmed.last, last == "." || last == "," || last == ";" || last == ":" else {
+      return trimmed[...]
+    }
+    let dropped = trimmed.dropLast()
+    if dropped.hasSuffix("$$") || dropped.hasSuffix("\\]") || dropped.hasSuffix("}") {
+      return dropped
+    }
+    return trimmed[...]
+  }
+
+  private static func isEscapedSuffix(_ suffix: String, in text: Substring) -> Bool {
+    guard text.hasSuffix(suffix) else { return false }
+    let suffixStart = text.index(text.endIndex, offsetBy: -suffix.count)
+    var backslashes = 0
+    var cursor = suffixStart
+    while cursor > text.startIndex {
+      cursor = text.index(before: cursor)
+      if text[cursor] == "\\" {
+        backslashes += 1
+      } else {
+        break
+      }
+    }
+    return backslashes % 2 == 1
+  }
+
+  private static func standaloneMathEnvironmentName(starting trimmed: String) -> String? {
+    guard trimmed.hasPrefix("\\begin{") else { return nil }
+    let nameStart = trimmed.index(trimmed.startIndex, offsetBy: 7)
+    guard let closeBrace = trimmed[nameStart...].firstIndex(of: "}") else { return nil }
+    let name = String(trimmed[nameStart..<closeBrace])
+    return displayMathEnvironments.contains(name) ? name : nil
+  }
+
+  private static func environmentTagDelta(
+    in text: String,
+    openTag: String,
+    closeTag: String
+  ) -> Int {
+    func count(_ token: String) -> Int {
+      var total = 0
+      var cursor = text.startIndex
+      while let range = text.range(of: token, range: cursor..<text.endIndex) {
+        total += 1
+        cursor = range.upperBound
+      }
+      return total
+    }
+    return count(openTag) - count(closeTag)
+  }
+
+  private static func inlineCodeSpanNSRanges(in text: String) -> [NSRange] {
+    guard text.contains("`") else { return [] }
+    var ranges: [NSRange] = []
+    var cursor = text.startIndex
+
+    while let tickRange = text.range(of: "`", range: cursor..<text.endIndex) {
+      var runEnd = tickRange.upperBound
+      var runLength = 1
+      while runEnd < text.endIndex, text[runEnd] == "`" {
+        runLength += 1
+        runEnd = text.index(after: runEnd)
+      }
+      if let closeEnd = findMatchingBacktickRunEnd(in: text, from: runEnd, length: runLength) {
+        ranges.append(NSRange(tickRange.lowerBound..<closeEnd, in: text))
+        cursor = closeEnd
+      } else {
+        cursor = runEnd
+      }
+    }
+    return ranges
+  }
+
+  static func stripInlineCodeSpans(from text: String) -> String {
+    guard text.contains("`") else { return text }
+    var output = ""
+    output.reserveCapacity(min(text.utf8.count, 64 * 1_024))
+    var cursor = text.startIndex
+
+    while let tickRange = text.range(of: "`", range: cursor..<text.endIndex) {
+      if tickRange.lowerBound > cursor {
+        output.append(contentsOf: text[cursor..<tickRange.lowerBound])
+      }
+      var runEnd = tickRange.upperBound
+      var runLength = 1
+      while runEnd < text.endIndex, text[runEnd] == "`" {
+        runLength += 1
+        runEnd = text.index(after: runEnd)
+      }
+      if let closeEnd = findMatchingBacktickRunEnd(in: text, from: runEnd, length: runLength) {
+        output.append(" ")
+        cursor = closeEnd
+      } else {
+        output.append(contentsOf: text[tickRange.lowerBound..<runEnd])
+        cursor = runEnd
+      }
+    }
+
+    if cursor < text.endIndex {
+      output.append(contentsOf: text[cursor..<text.endIndex])
+    }
+    return output
+  }
+
+  private static func findMatchingBacktickRunEnd(
+    in text: String,
+    from start: String.Index,
+    length: Int
+  ) -> String.Index? {
+    var cursor = start
+    while let tickRange = text.range(of: "`", range: cursor..<text.endIndex) {
+      var runEnd = tickRange.upperBound
+      var runLength = 1
+      while runEnd < text.endIndex, text[runEnd] == "`" {
+        runLength += 1
+        runEnd = text.index(after: runEnd)
+      }
+      if runLength == length { return runEnd }
+      cursor = runEnd
+    }
+    return nil
+  }
+
+  private static func stripMarkdownImages(from text: String) -> String {
+    guard text.contains("![") else { return text }
+    var output = ""
+    output.reserveCapacity(min(text.utf8.count, 64 * 1_024))
+    var cursor = text.startIndex
+
+    while let openRange = text.range(of: "![", range: cursor..<text.endIndex) {
+      guard let closeBracket = text[openRange.upperBound...].firstIndex(of: "]") else {
+        break
+      }
+      let afterBracket = text.index(after: closeBracket)
+      guard afterBracket < text.endIndex, text[afterBracket] == "(" else {
+        output.append(contentsOf: text[cursor..<afterBracket])
+        cursor = afterBracket
+        continue
+      }
+      let urlStart = text.index(after: afterBracket)
+      var idx = urlStart
+      var parenDepth = 0
+      var closedAt: String.Index?
+      while idx < text.endIndex {
+        let ch = text[idx]
+        if ch == "(" {
+          parenDepth += 1
+        } else if ch == ")" {
+          if parenDepth == 0 {
+            closedAt = text.index(after: idx)
+            break
+          }
+          parenDepth -= 1
+        } else if ch == "\n" {
+          break
+        }
+        idx = text.index(after: idx)
+      }
+      if let closedAt {
+        output.append(contentsOf: text[cursor..<openRange.lowerBound])
+        output.append(" ")
+        cursor = closedAt
+      } else {
+        output.append(contentsOf: text[cursor..<urlStart])
+        cursor = urlStart
+      }
+    }
+
+    if cursor < text.endIndex {
+      output.append(contentsOf: text[cursor..<text.endIndex])
+    }
+    return output
   }
 
   private struct ParsedTableSlice {

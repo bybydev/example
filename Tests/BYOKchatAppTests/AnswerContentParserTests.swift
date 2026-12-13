@@ -232,6 +232,60 @@ struct AnswerContentParserTests {
         useLaTeX: false
       )
     )
+
+    // Bold labels, multiple \(...\) on one line, and padded `$ E = mc^2 $` route to LaTeX cleanly.
+    #expect(AnswerContentParser.containsInlineMath("Einstein showed $ E = mc^2 $ here."))
+    let boldAndParens = "**Step 1:** Use \\(x + 1\\) and **Step 2:** use \\(y - 1\\)."
+    #expect(
+      AnswerContentParser.splitMarkdownForInlineMath(boldAndParens)
+        == [MarkdownMathSegment(text: boldAndParens, useLaTeX: true)]
+    )
+
+    // Code spans with `$` and odd-escaped backslashes are handled cleanly.
+    #expect(!AnswerContentParser.containsInlineMath("Use `$PATH` or `$HOME` in shell."))
+    #expect(AnswerContentParser.isLikelyBalancedInlineMath(#"Line break \(x\\\)"#))
+  }
+
+  @Test("Parses same-line multi-line display math, trailing punctuation, standalone environments, and normalizes MathAnswerView input")
+  func parsesFlexibleDisplayMathAndNormalizesForMathJax() {
+    let text = #"""
+    $$\begin{aligned}
+    a &= b \\
+    c &= d
+    \end{aligned}$$
+
+    $$E = mc^2$$.
+
+    \[ x + y
+    = z \],
+
+    \begin{align}
+    u &= 1 \\
+    v &= 2
+    \end{align}
+    """#
+
+    let blocks = AnswerContentParser.parseDetailed(text)
+    #expect(blocks.count == 4)
+    #expect(blocks.allSatisfy(\.isClosed))
+    #expect(blocks[0].block == .math("\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}"))
+    #expect(blocks[1].block == .math("E = mc^2"))
+    #expect(blocks[2].block == .math("x + y\n= z"))
+    #expect(blocks[3].block == .math("\\begin{align}\nu &= 1 \\\\\nv &= 2\n\\end{align}"))
+
+    // Inner environments stay wrapped in $$...$$ with newlines collapsed; top-level environments are not double-wrapped.
+    let alignedRendered = MathAnswerView.renderedDisplayInput(
+      for: "\\begin{aligned}\na &= 1 \\\\\nb &= 2\n\\end{aligned}"
+    )
+    #expect(alignedRendered == "$$\\begin{aligned} a &= 1 \\\\ b &= 2 \\end{aligned}$$")
+
+    let alignRendered = MathAnswerView.renderedDisplayInput(
+      for: "\\begin{align}\na &= 1 \\\\\nb &= 2\n\\end{align}"
+    )
+    #expect(alignRendered == "\\begin{align} a &= 1 \\\\ b &= 2 \\end{align}")
+
+    let withComment = MathAnswerView.renderedDisplayInput(for: "x = 1 % note\ny = 2")
+    #expect(withComment == "$$x = 1 % note\ny = 2$$")
   }
 
   @Test("Preserves balanced parentheses in URLs and rejects hostless browser URLs")

@@ -150,7 +150,7 @@ struct MacMarkdownMessageContent: View {
       }
 
     case .math(let expression, let isComplete):
-      if isComplete {
+      if isComplete || !isStreaming {
         MacMathAnswerView(expression: expression)
       } else {
         HStack(spacing: 8) {
@@ -297,21 +297,22 @@ struct MacMarkdownMessageContent: View {
     guard !MacAnswerContentParser.isLikelyBalancedInlineMath(source) else { return source }
 
     var lastUnescapedDollar: String.Index?
-    var escaped = false
+    var backslashCount = 0
     for index in source.indices {
       let character = source[index]
-      if escaped {
-        escaped = false
+      if character == "\\" {
+        backslashCount += 1
         continue
       }
-      if character == "\\" {
-        escaped = true
-      } else if character == "$" {
+      if character == "$", backslashCount % 2 == 0 {
         lastUnescapedDollar = index
       }
+      backslashCount = 0
     }
 
-    if let start = lastUnescapedDollar {
+    if let start = lastUnescapedDollar,
+      !MacAnswerContentParser.isLikelyCompletedCurrency(startingAt: start, in: source)
+    {
       return String(source[..<start]) + "…"
     }
 
@@ -3221,39 +3222,59 @@ struct MacMathAnswerView: View {
     textSize ?? transcriptFontSize
   }
 
+  private nonisolated static let topLevelDisplayEnvironments: Set<String> = [
+    "equation", "equation*",
+    "align", "align*",
+    "gather", "gather*",
+    "multline", "multline*",
+    "flalign", "flalign*",
+    "alignat", "alignat*",
+  ]
+
   /// Collapses line breaks inside multi-line display blocks (such as
   /// `\begin{aligned} ... \end{aligned}`) into spaces when there are no
-  /// unescaped TeX `%` line comments, so `LaTeXSwiftUI`'s `$$...$$` parser
-  /// matches the full block reliably while `copyExpression()` keeps the
-  /// original multi-line LaTeX intact.
+  /// unescaped TeX `%` line comments, and avoids wrapping standalone top-level
+  /// environments (`align`, `equation`, `gather`, etc.) in `$$...$$` so MathJax
+  /// does not reject nested equation structures.
   nonisolated static func renderedDisplayInput(for expression: String) -> String {
-    guard expression.contains("\n") || expression.contains("\r") else {
-      return "$$\(expression)$$"
+    let normalized: String
+    if (expression.contains("\n") || expression.contains("\r")),
+      !hasUnescapedTeXComment(in: expression)
+    {
+      normalized = expression
+        .split(whereSeparator: \.isNewline)
+        .map { $0.trimmingCharacters(in: .whitespaces) }
+        .filter { !$0.isEmpty }
+        .joined(separator: " ")
+    } else {
+      normalized = expression
     }
-    let hasUnescapedComment = hasUnescapedTeXComment(in: expression)
-    guard !hasUnescapedComment else {
-      return "$$\(expression)$$"
+    if isStandaloneTopLevelDisplayEnvironment(normalized.trimmingCharacters(in: .whitespacesAndNewlines)) {
+      return normalized.trimmingCharacters(in: .whitespacesAndNewlines)
     }
-    let normalized = expression
-      .split(whereSeparator: \.isNewline)
-      .map { $0.trimmingCharacters(in: .whitespaces) }
-      .filter { !$0.isEmpty }
-      .joined(separator: " ")
     return "$$\(normalized)$$"
   }
 
+  private nonisolated static func isStandaloneTopLevelDisplayEnvironment(_ text: String) -> Bool {
+    guard text.hasPrefix("\\begin{") else { return false }
+    let nameStart = text.index(text.startIndex, offsetBy: 7)
+    guard let closeBrace = text[nameStart...].firstIndex(of: "}") else { return false }
+    let envName = String(text[nameStart..<closeBrace])
+    guard topLevelDisplayEnvironments.contains(envName) else { return false }
+    return text.hasSuffix("\\end{\(envName)}")
+  }
+
   private nonisolated static func hasUnescapedTeXComment(in text: String) -> Bool {
-    var escaped = false
+    var backslashCount = 0
     for character in text {
-      if escaped {
-        escaped = false
+      if character == "\\" {
+        backslashCount += 1
         continue
       }
-      if character == "\\" {
-        escaped = true
-      } else if character == "%" {
+      if character == "%", backslashCount % 2 == 0 {
         return true
       }
+      backslashCount = 0
     }
     return false
   }

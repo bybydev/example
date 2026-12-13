@@ -171,6 +171,61 @@ struct MacAnswerContentParserTests {
     // Formatting delimiters wrapping across an equation fall back to Markdown safely.
     let wrappedBold = MacAnswerContentParser.splitMarkdownForInlineMath("Result: **$E = mc^2$**.")
     #expect(wrappedBold == [MacMarkdownMathSegment(text: "Result: **$E = mc^2$**.", useLaTeX: false)])
+
+    // Padded inline math and multiple \(...\) on one line with bold labels route to LaTeX cleanly.
+    #expect(MacAnswerContentParser.containsInlineMath("Einstein showed $ E = mc^2 $ here."))
+    let multiParens = "**Step 1:** Use \\(x + 1\\) and **Step 2:** use \\(y - 1\\)."
+    #expect(
+      MacAnswerContentParser.splitMarkdownForInlineMath(multiParens)
+        == [MacMarkdownMathSegment(text: multiParens, useLaTeX: true)]
+    )
+    #expect(MacAnswerContentParser.isLikelyBalancedInlineMath(#"Line break \(x\\\)"#))
+  }
+
+  @Test("Parses same-line multi-line display math, trailing punctuation, and standalone LaTeX environments")
+  func parsesFlexibleDisplayMathBlocksAndStreaming() {
+    let text = #"""
+    $$\begin{aligned}
+    a &= b \\
+    c &= d
+    \end{aligned}$$
+
+    $$E = mc^2$$.
+
+    \[ x + y
+    = z \],
+
+    \begin{align}
+    u &= 1 \\
+    v &= 2
+    \end{align}
+    """#
+
+    let blocks = MacAnswerContentParser.parse(text)
+    #expect(
+      blocks == [
+        .math("\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}", isComplete: true),
+        .math("E = mc^2", isComplete: true),
+        .math("x + y\n= z", isComplete: true),
+        .math("\\begin{align}\nu &= 1 \\\\\nv &= 2\n\\end{align}", isComplete: true),
+      ]
+    )
+
+    let openSameLine = MacAnswerContentParser.splitStreamingSource("Intro.\n\n$$\\begin{aligned}\na &= b")
+    #expect(openSameLine.stable == "Intro.\n\n")
+    #expect(openSameLine.tail == "$$\\begin{aligned}\na &= b")
+
+    let closedSameLine = MacAnswerContentParser.splitStreamingSource(
+      "$$\\begin{aligned}\na &= b\n\\end{aligned}$$\n"
+    )
+    #expect(closedSameLine.tail.isEmpty)
+
+    let openEnv = MacAnswerContentParser.splitStreamingSource("Intro.\n\n\\begin{align}\na &= b")
+    #expect(openEnv.stable == "Intro.\n\n")
+    #expect(openEnv.tail == "\\begin{align}\na &= b")
+
+    let closedEnv = MacAnswerContentParser.splitStreamingSource("\\begin{align}\na &= b\n\\end{align}\n")
+    #expect(closedEnv.tail.isEmpty)
   }
 
   @Test("Recognizes Mermaid language aliases and attribute suffixes")
