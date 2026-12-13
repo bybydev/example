@@ -92,6 +92,9 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     {
       return nil
     }
+    if definition.behavior == .meta, !Self.isLikelyMetaChatModel(id: wire.id) {
+      return nil
+    }
     if definition.behavior == .nvidia, !Self.isLikelyNVIDIAChatModel(id: wire.id) {
       return nil
     }
@@ -674,6 +677,24 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     let value = (raw ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     guard !value.isEmpty else { return .object([:]) }
     return try JSONValue.parseJSONString(value)
+  }
+
+  /// Meta's `GET /v1/models` mixes Muse chat/reasoning models with image
+  /// generation, speech transcription, and vision segmentation models.
+  private static func isLikelyMetaChatModel(id: String) -> Bool {
+    let lowered = id.lowercased()
+    let nonChatSubstrings = [
+      "image", "voice", "transcribe", "whisper", "embed", "rerank",
+      "moderation", "guard", "video",
+    ]
+    if nonChatSubstrings.contains(where: { lowered.contains($0) }) {
+      return false
+    }
+    let tokens = Set(
+      lowered.split { $0 == "/" || $0 == "-" || $0 == "_" || $0 == "." }.map(String.init)
+    )
+    let nonChatTokens: Set<String> = ["asr", "tts", "stt", "sam"]
+    return tokens.isDisjoint(with: nonChatTokens)
   }
 
   /// NVIDIA's `GET /v1/models` mixes chat/VLM LLMs with embeddings, rerankers,

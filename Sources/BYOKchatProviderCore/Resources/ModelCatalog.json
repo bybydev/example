@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 2026120601,
-  "version": "2026-12-06",
-  "generatedAt": "2026-12-06T00:00:00Z",
+  "revision": 2026121301,
+  "version": "2026-12-13",
+  "generatedAt": "2026-12-13T00:00:00Z",
   "providers": {
     "openai": {
       "models": [
@@ -392,6 +392,85 @@
           },
           "control": {
             "kind": "unsupported",
+            "allowsOff": false
+          }
+        }
+      ]
+    },
+    "meta": {
+      "models": [
+        {
+          "id": "muse-wonder-1.0",
+          "displayName": "Muse Wonder 1.0",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+        },
+        {
+          "id": "muse-spark-1.3",
+          "displayName": "Muse Spark 1.3",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 131072,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+        },
+        {
+          "id": "muse-spark-1.3-contributor",
+          "displayName": "Muse Spark 1.3 (Contributor)",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 131072,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+        },
+        {
+          "id": "muse-ember-1.1",
+          "displayName": "Muse Ember 1.1",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 524288,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+        }
+      ],
+      "reasoningRules": [
+        {
+          "match": {
+            "prefixAny": ["muse-"],
+            "containsAny": ["-contributor"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["minimal", "low", "medium", "high", "xhigh"],
+            "defaultEffort": "high",
+            "allowsOff": false
+          }
+        },
+        {
+          "match": {
+            "prefixAny": ["muse-wonder", "muse-ember"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],
+            "defaultEffort": "max",
+            "allowsOff": false
+          }
+        },
+        {
+          "match": {
+            "prefixAny": ["muse-spark"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],
+            "defaultEffort": "high",
             "allowsOff": false
           }
         }
@@ -2818,6 +2897,77 @@
         "longContextThreshold": 200000,
         "longContextInputMultiplier": "2",
         "longContextOutputMultiplier": "2"
+      },
+      {
+        "provider": "meta",
+        "modelIDs": [
+          "muse-wonder-1.0"
+        ],
+        "sourceURL": "https://dev.meta.ai/docs/pricing",
+        "verifiedAt": "2026-12-13",
+        "rates": {
+          "input": "4",
+          "output": "20",
+          "cachedInput": "0.2"
+        }
+      },
+      {
+        "provider": "meta",
+        "modelIDs": [
+          "muse-spark-1.3",
+          "muse-spark-1.2",
+          "muse-spark-1.1"
+        ],
+        "sourceURL": "https://dev.meta.ai/docs/pricing",
+        "verifiedAt": "2026-12-13",
+        "rates": {
+          "input": "1.25",
+          "output": "4.25",
+          "cachedInput": "0.15"
+        }
+      },
+      {
+        "provider": "meta",
+        "modelIDs": [
+          "muse-spark-1.3-contributor",
+          "muse-spark-1.2-contributor"
+        ],
+        "sourceURL": "https://dev.meta.ai/docs/pricing",
+        "verifiedAt": "2026-12-13",
+        "rates": {
+          "input": "0.1",
+          "output": "0.2",
+          "cachedInput": "0.002"
+        }
+      },
+      {
+        "provider": "meta",
+        "modelIDs": [
+          "muse-ember-1.1"
+        ],
+        "sourceURL": "https://dev.meta.ai/docs/pricing",
+        "verifiedAt": "2026-12-13",
+        "rates": {
+          "input": "0.07",
+          "output": "0.35",
+          "cachedInput": "0.002"
+        }
+      },
+      {
+        "provider": "meta",
+        "modelIDs": [
+          "muse-ember-1.0"
+        ],
+        "sourceURL": "https://dev.meta.ai/docs/pricing",
+        "verifiedAt": "2026-12-13",
+        "rates": {
+          "input": "0.1",
+          "output": "0.5",
+          "cachedInput": "0.004"
+        },
+        "longContextThreshold": 200000,
+        "longContextInputMultiplier": "3",
+        "longContextOutputMultiplier": "3"
       }
     ]
   }

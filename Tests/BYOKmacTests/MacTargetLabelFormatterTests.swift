@@ -398,6 +398,29 @@ struct MacTargetLabelFormatterTests {
     #expect(customFamily == "Fireworks · Glimpse 1.0")
   }
 
+  @Test("Meta AI Muse models recognize Muse family and explicit reasoning effort")
+  func metaMuseLabels() {
+    let spark = MacTargetLabelFormatter.make(
+      providerID: BuiltInProviders.metaID,
+      providerName: "Meta AI",
+      modelName: "muse-spark-1.3",
+      modelID: "muse-spark-1.3",
+      supportedParameters: ["reasoning_effort"],
+      reasoning: .init(enabled: true, effort: .xhigh)
+    )
+    #expect(spark == "Muse Spark 1.3 · X-High")
+
+    let wonder = MacTargetLabelFormatter.make(
+      providerID: BuiltInProviders.metaID,
+      providerName: "Meta AI",
+      modelName: "Muse Wonder 1.0",
+      modelID: "muse-wonder-1.0",
+      supportedParameters: ["reasoning_effort"],
+      reasoning: nil
+    )
+    #expect(wonder == "Muse Wonder 1.0")
+  }
+
   @Test("Local providers preserve Ollama and LM Studio short names for custom models")
   func localProviderShortNames() {
     let ollama = MacTargetLabelFormatter.make(

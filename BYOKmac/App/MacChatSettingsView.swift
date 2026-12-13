@@ -51,7 +51,7 @@ nonisolated enum MacChatSettingsSupport {
       return !id.hasPrefix("kimi-k3")
         && !id.hasPrefix("kimi-k2.6")
         && !id.hasPrefix("kimi-k2.5")
-    case .xAI, .openRouter, .zAI, .minimax, .qwen, .mistral, .groq, .together, .fireworks,
+    case .xAI, .meta, .openRouter, .zAI, .minimax, .qwen, .mistral, .groq, .together, .fireworks,
       .nvidia, .ollama, .lmStudio, .openAICompatible:
       return true
     }

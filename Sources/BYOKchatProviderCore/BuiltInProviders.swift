@@ -3,6 +3,7 @@ import Foundation
 public enum BuiltInProviders {
   public static let openAIID: ProviderID = "openai"
   public static let xAIID: ProviderID = "xai"
+  public static let metaID: ProviderID = "meta"
   public static let deepSeekID: ProviderID = "deepseek"
   public static let zAIID: ProviderID = "zai"
   public static let moonshotID: ProviderID = "moonshot"
@@ -48,6 +49,20 @@ public enum BuiltInProviders {
       seedModels: ProviderKind.xAI.seedModels,
       isBuiltIn: true,
       kind: .xAI
+    )
+  }
+
+  public static var meta: ProviderDefinition {
+    ProviderDefinition(
+      id: metaID,
+      displayName: "Meta AI",
+      behavior: .meta,
+      defaultBaseURL: URL(string: "https://api.meta.ai/v1")!,
+      modelsPath: "/models",
+      authentication: .bearer,
+      seedModels: ProviderKind.meta.seedModels,
+      isBuiltIn: true,
+      kind: .meta
     )
   }
 
@@ -267,7 +282,7 @@ public enum BuiltInProviders {
 
   public static var all: [ProviderDefinition] {
     [
-      openAI, xAI, deepSeek, zAI, moonshot, minimax, qwen, mistral, groq, together, fireworks,
+      openAI, xAI, meta, deepSeek, zAI, moonshot, minimax, qwen, mistral, groq, together, fireworks,
       openRouter, nvidia, anthropic, gemini, ollama, lmStudio,
     ]
   }

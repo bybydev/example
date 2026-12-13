@@ -22,6 +22,7 @@ SUPPORTED_SCHEMA_VERSION = 1
 KNOWN_PROVIDERS = {
     "openai",
     "xai",
+    "meta",
     "deepseek",
     "zai",
     "moonshot",

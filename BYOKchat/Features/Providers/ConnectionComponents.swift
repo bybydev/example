@@ -126,7 +126,7 @@ enum ProviderLogoCatalog {
     .init(
       "huggingface", aliases: ["huggingface", "hugging-face"],
       hosts: ["api-inference.huggingface.co"]),
-    .init("meta", aliases: ["meta", "meta-ai", "llama"]),
+    .init("meta", aliases: ["meta", "meta-ai", "muse", "llama"], hosts: ["api.meta.ai"]),
     .init("alibaba", aliases: ["alibaba", "alibaba-cloud"], hosts: ["dashscope.aliyuncs.com"]),
     .init(
       "qwen", aliases: ["qwen", "alibaba-qwen", "tongyi-qianwen"],

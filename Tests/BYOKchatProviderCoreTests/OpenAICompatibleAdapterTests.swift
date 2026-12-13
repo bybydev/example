@@ -2381,3 +2381,101 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
     #expect(message.contains("server_overloaded"))
   }
 }
+
+@Test func metaStreamSendsReasoningEffortAndMaxCompletionTokensAndNeverSendsNone() async throws {
+  let sse = """
+    data: {"id":"meta1","model":"muse-spark-1.3","choices":[{"delta":{"reasoning_content":"Thinking. "},"finish_reason":null}]}
+
+    data: {"id":"meta1","model":"muse-spark-1.3","choices":[{"delta":{"content":"Done"},"finish_reason":"stop"}]}
+
+    data: {"id":"meta1","model":"muse-spark-1.3","choices":[],"usage":{"prompt_tokens":120,"completion_tokens":40,"prompt_tokens_details":{"cached_tokens":60},"completion_tokens_details":{"reasoning_tokens":25}}}
+
+    data: [DONE]
+
+    """
+  let transport = MockTransport(streamChunks: [Data(sse.utf8)])
+  let adapter = OpenAICompatibleAdapter(definition: BuiltInProviders.meta, transport: transport)
+  var completed: ProviderResponse?
+  for try await event in adapter.stream(
+    request: ProviderRequest(
+      model: "muse-spark-1.3",
+      messages: [.init(role: .user, content: "Solve this")],
+      options: .init(maxOutputTokens: 2048, reasoning: .init(enabled: true, effort: .high))
+    ),
+    account: account(providerID: "meta")
+  ) {
+    if case .completed(let response) = event { completed = response }
+  }
+  let response = try #require(completed)
+  #expect(response.reasoning == "Thinking. ")
+  #expect(response.text == "Done")
+  #expect(response.usage?.inputTokens == 120)
+  #expect(response.usage?.cachedInputTokens == 60)
+  #expect(response.usage?.reasoningTokens == 25)
+
+  let sent = try #require(await transport.lastRequest())
+  #expect(sent.url?.absoluteString == "https://api.meta.ai/v1/chat/completions")
+  let bodyData = try #require(sent.httpBody)
+  guard case .object(let root) = try JSONDecoder.provider.decode(JSONValue.self, from: bodyData)
+  else {
+    Issue.record("Expected JSON object request body")
+    return
+  }
+  #expect(root["reasoning_effort"] == .string("high"))
+  #expect(root["max_completion_tokens"] == .number(2048))
+  #expect(root["max_tokens"] == nil)
+  #expect(root["stream_options"] == .object(["include_usage": .bool(true)]))
+
+  // Meta Muse models always reason (reasoning_effort: "none" returns HTTP 400).
+  let probeTransport = MockTransport(
+    data: Data(
+      #"{"id":"meta2","model":"muse-wonder-1.0","choices":[{"message":{"content":"OK"},"finish_reason":"stop"}]}"#
+        .utf8
+    )
+  )
+  let probeAdapter = OpenAICompatibleAdapter(definition: BuiltInProviders.meta, transport: probeTransport)
+  try await probeAdapter.testConnection(account: account(providerID: "meta"), model: "muse-wonder-1.0")
+  let probeBody = try #require(await probeTransport.lastRequest()?.httpBody)
+  guard case .object(let probeRoot) = try JSONDecoder.provider.decode(JSONValue.self, from: probeBody)
+  else {
+    Issue.record("Expected JSON object request body")
+    return
+  }
+  #expect(probeRoot["reasoning_effort"] == .string("minimal"))
+  #expect(probeRoot["max_completion_tokens"] == .number(1024))
+}
+
+@Test func metaListModelsFiltersNonChatModelsAndPreservesSeedCapabilities() async throws {
+  let payload = """
+    {
+      "object": "list",
+      "data": [
+        {"id": "muse-wonder-1.0", "object": "model", "owned_by": "meta"},
+        {"id": "muse-spark-1.3", "object": "model", "owned_by": "meta"},
+        {"id": "muse-ember-1.1", "object": "model", "owned_by": "meta"},
+        {"id": "muse-image-1.0", "object": "model", "owned_by": "meta"},
+        {"id": "muse-voice-transcribe-1.0", "object": "model", "owned_by": "meta"},
+        {"id": "sam-3-1", "object": "model", "owned_by": "meta"}
+      ]
+    }
+    """
+  let transport = MockTransport(data: Data(payload.utf8))
+  let adapter = OpenAICompatibleAdapter(definition: BuiltInProviders.meta, transport: transport)
+  let models = try await adapter.listModels(account: account(providerID: "meta"))
+
+  let ids = Set(models.map(\.id))
+  #expect(ids.contains("muse-wonder-1.0"))
+  #expect(ids.contains("muse-spark-1.3"))
+  #expect(ids.contains("muse-ember-1.1"))
+  #expect(!ids.contains("muse-image-1.0"))
+  #expect(!ids.contains("muse-voice-transcribe-1.0"))
+  #expect(!ids.contains("sam-3-1"))
+
+  let spark = try #require(models.first { $0.id == "muse-spark-1.3" })
+  #expect(spark.contextWindow == 1_048_576)
+  #expect(spark.maxOutputTokens == 131_072)
+  #expect(spark.inputModalities.contains("image"))
+
+  let req = try #require(await transport.lastRequest())
+  #expect(req.url?.absoluteString == "https://api.meta.ai/v1/models")
+}

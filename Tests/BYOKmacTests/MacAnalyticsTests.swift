@@ -9,13 +9,14 @@ import Testing
 struct MacAnalyticsTests {
   // MARK: - Provider & Model Display Name Resolution
 
-  @Test("macUsageDisplayName resolves all 18 ProviderKinds, account labels, and UUID fallbacks")
+  @Test("macUsageDisplayName resolves all 19 ProviderKinds, account labels, and UUID fallbacks")
   func usageDisplayNameCoversAllProviderKindsAndAccounts() {
     let expectedBuiltInNames: [(ProviderKind, String)] = [
       (.anthropic, "Anthropic"),
       (.openai, "OpenAI"),
       (.xAI, "xAI"),
       (.gemini, "Gemini"),
+      (.meta, "Meta AI"),
       (.deepSeek, "DeepSeek"),
       (.zAI, "Z.ai"),
       (.moonshot, "Moonshot AI"),

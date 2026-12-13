@@ -583,7 +583,7 @@ enum ComposerTargetLabelFormatter {
   /// Only match the beginning of the model name, not an arbitrary substring.
   private static let recognizableFamilies = [
     "gpt", "o1", "o3", "o4", "claude", "sonnet", "opus", "haiku",
-    "gemini", "deepseek", "glm", "qwen", "llama", "mistral", "codestral",
+    "gemini", "deepseek", "glm", "qwen", "llama", "muse", "mistral", "codestral",
     "devstral", "magistral", "ministral", "grok", "kimi",
     "nemotron", "phi", "command r", "minimax",
   ]
@@ -721,7 +721,8 @@ enum ComposerTargetLabelFormatter {
       "claude": "Claude", "sonnet": "Sonnet", "opus": "Opus", "haiku": "Haiku",
       "gemini": "Gemini", "deepseek": "DeepSeek", "glm": "GLM", "gpt": "GPT", "gpt-oss": "GPT-OSS",
       "qwen": "Qwen", "qwq": "QwQ",
-      "llama": "Llama", "mistral": "Mistral", "codestral": "Codestral",
+      "llama": "Llama", "muse": "Muse", "wonder": "Wonder", "spark": "Spark", "ember": "Ember",
+      "contributor": "Contributor", "mistral": "Mistral", "codestral": "Codestral",
       "devstral": "Devstral", "magistral": "Magistral", "ministral": "Ministral", "grok": "Grok",
       "kimi": "Kimi", "nemotron": "Nemotron", "phi": "Phi", "minimax": "MiniMax",
       "flash": "Flash", "flashx": "FlashX", "air": "Air", "airx": "AirX",
@@ -815,6 +816,7 @@ enum ComposerTargetLabelFormatter {
     case BuiltInProviders.openRouterID: return "OR"
     case BuiltInProviders.nvidiaID: return "NV"
     case BuiltInProviders.deepSeekID: return "DS"
+    case BuiltInProviders.metaID: return "Meta"
     case BuiltInProviders.zAIID: return "Z.ai"
     case BuiltInProviders.moonshotID: return "Moonshot"
     case BuiltInProviders.minimaxID: return "MiniMax"

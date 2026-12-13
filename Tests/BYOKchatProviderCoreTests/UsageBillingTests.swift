@@ -230,13 +230,57 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   let date = try #require(ISO8601DateFormatter().date(from: "2026-10-07T02:00:00Z"))
   let account = ProviderAccount(kind: .deepSeek, id: "d", providerID: "deepseek", label: "D")
   let peak = try #require(ModelPriceResolver.resolve(account: account, modelID: "deepseek-v4-flash", model: nil, at: date))
-  #expect(peak.rates.input == "0.3" && peak.version == "2026-12-06:peak")
+  #expect(peak.rates.input == "0.3" && peak.version == "2026-12-13:peak")
   #expect(peak.timeRule != nil)
   let offPeakDate = try #require(ISO8601DateFormatter().date(from: "2026-10-07T04:00:00Z"))
   #expect(ModelPriceResolver.resolve(account: account, modelID: "deepseek-v4-flash", model: nil, at: offPeakDate)?.rates.input == "0.15")
   let gemini = ProviderAccount(kind: .gemini, id: "g", providerID: "gemini", label: "G")
   let expiry = try #require(ISO8601DateFormatter().date(from: "2027-01-01T00:00:00Z"))
   #expect(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-3.6-flash", model: nil, at: expiry) == nil)
+}
+
+@Test func metaCatalogPricingResolvesMuseStandardContributorAndLongContextTiers() throws {
+  let meta = ProviderAccount(kind: .meta, id: "meta", providerID: "meta", label: "Meta AI")
+
+  let wonder = try #require(
+    ModelPriceResolver.resolve(account: meta, modelID: "muse-wonder-1.0", model: nil)
+  )
+  #expect(wonder.rates.input == "4")
+  #expect(wonder.rates.output == "20")
+  #expect(wonder.rates.cachedInput == "0.2")
+
+  let spark = try #require(
+    ModelPriceResolver.resolve(account: meta, modelID: "muse-spark-1.3", model: nil)
+  )
+  #expect(spark.rates.input == "1.25")
+  #expect(spark.rates.output == "4.25")
+  #expect(spark.rates.cachedInput == "0.15")
+
+  let sparkContributor = try #require(
+    ModelPriceResolver.resolve(account: meta, modelID: "muse-spark-1.3-contributor", model: nil)
+  )
+  #expect(sparkContributor.rates.input == "0.1")
+  #expect(sparkContributor.rates.output == "0.2")
+  #expect(sparkContributor.rates.cachedInput == "0.002")
+
+  let ember11 = try #require(
+    ModelPriceResolver.resolve(account: meta, modelID: "muse-ember-1.1", model: nil)
+  )
+  #expect(ember11.rates.input == "0.07")
+  #expect(ember11.rates.output == "0.35")
+  #expect(ember11.rates.cachedInput == "0.002")
+
+  let ember10 = try #require(
+    ModelPriceResolver.resolve(account: meta, modelID: "muse-ember-1.0", model: nil)
+  )
+  let ember10Standard = ember10.rates(for: ProviderUsage(inputTokens: 199_999, outputTokens: 1_000))
+  #expect(ember10Standard.input == "0.1")
+  #expect(ember10Standard.output == "0.5")
+  #expect(ember10Standard.cachedInput == "0.004")
+  let ember10Long = ember10.rates(for: ProviderUsage(inputTokens: 200_000, outputTokens: 1_000))
+  #expect(ember10Long.input == "0.3")
+  #expect(ember10Long.output == "1.5")
+  #expect(ember10Long.cachedInput == "0.012")
 }
 
 @Test func groqCatalogPricingResolvesVerifiedModels() throws {

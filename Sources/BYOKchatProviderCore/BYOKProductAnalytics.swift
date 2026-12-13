@@ -28,7 +28,7 @@ public enum BYOKProductAnalyticsEvent: String, CaseIterable, Sendable {
 
 /// Only fixed categories may be uploaded; never content or resource identifiers.
 public enum BYOKProductAnalyticsDimension: String, Sendable {
-  case anthropic, openai, xai, gemini, deepseek, zai, moonshot, minimax, qwen, mistral, groq, together, fireworks, openrouter, nvidia, ollama, lmstudio, custom
+  case anthropic, openai, xai, gemini, meta, deepseek, zai, moonshot, minimax, qwen, mistral, groq, together, fireworks, openrouter, nvidia, ollama, lmstudio, custom
   case image, file, mixed
   case message, code, diagram, reasoning
   case providers, library, projects, mcp, analytics, settings, themes
@@ -42,6 +42,7 @@ public enum BYOKProductAnalyticsDimension: String, Sendable {
     case .openai: self = .openai
     case .xAI: self = .xai
     case .gemini: self = .gemini
+    case .meta: self = .meta
     case .deepSeek: self = .deepseek
     case .zAI: self = .zai
     case .moonshot: self = .moonshot

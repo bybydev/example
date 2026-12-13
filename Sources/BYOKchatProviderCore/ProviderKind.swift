@@ -11,6 +11,7 @@ public enum ProviderKind: String, Codable, CaseIterable, Sendable {
   case openai
   case xAI = "xai"
   case gemini
+  case meta
   case deepSeek
   case zAI = "zai"
   case moonshot
@@ -28,7 +29,7 @@ public enum ProviderKind: String, Codable, CaseIterable, Sendable {
 
   /// Cloud providers shown under the "Cloud Providers" group in pickers.
   public static var cloudCatalog: [ProviderKind] {
-    [.anthropic, .openai, .xAI, .gemini, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia]
+    [.anthropic, .openai, .xAI, .gemini, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia]
   }
 
   /// Local and custom providers shown under the "Local & Custom" group in pickers.
@@ -50,6 +51,7 @@ public enum ProviderKind: String, Codable, CaseIterable, Sendable {
     case .openai: "openai"
     case .xAI: "xai"
     case .gemini: "gemini"
+    case .meta: "meta"
     case .deepSeek: "deepseek"
     case .zAI: "zai"
     case .moonshot: "moonshot"
@@ -126,6 +128,7 @@ public extension ProviderKind {
     case .openai: "OpenAI"
     case .xAI: "xAI"
     case .gemini: "Gemini"
+    case .meta: "Meta AI"
     case .deepSeek: "DeepSeek"
     case .zAI: "Z.ai"
     case .moonshot: "Moonshot AI"
@@ -148,7 +151,7 @@ public extension ProviderKind {
     case .anthropic: .anthropicMessages
     case .openai, .xAI: .openAIResponses
     case .gemini: .geminiGenerateContent
-    case .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: .openAIChatCompletions
+    case .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: .openAIChatCompletions
     }
   }
 
@@ -156,7 +159,7 @@ public extension ProviderKind {
     switch self {
     case .anthropic: .header(name: "x-api-key")
     case .gemini: .header(name: "x-goog-api-key")
-    case .openai, .xAI, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio: .bearer
+    case .openai, .xAI, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio: .bearer
     case .openAICompatible: .userChoice
     }
   }
@@ -226,6 +229,7 @@ public extension ProviderKind {
     case .anthropic: .fixed(chat: "/v1/messages", models: "/v1/models")
     case .openai, .xAI: .fixed(chat: "/responses", models: "/models")
     case .gemini: .fixed(chat: "/models", models: "/models")
+    case .meta: .fixed(chat: "/chat/completions", models: "/models")
     case .deepSeek: .fixed(chat: "/chat/completions", models: "/models")
     case .zAI: .fixed(chat: "/chat/completions", models: "/models")
     case .moonshot: .fixed(chat: "/chat/completions", models: "/models")
@@ -258,6 +262,7 @@ public extension ProviderKind {
     case .openai: .brand(assetName: "provider.openai")
     case .xAI: .brand(assetName: "provider.xai")
     case .gemini: .brand(assetName: "provider.gemini")
+    case .meta: .brand(assetName: "provider.meta")
     case .deepSeek: .brand(assetName: "provider.deepseek")
     case .zAI: .brand(assetName: "provider.zai")
     case .moonshot: .brand(assetName: "provider.moonshot")
@@ -281,14 +286,14 @@ public extension ProviderKind {
     switch self {
     case .deepSeek, .anthropic, .xAI: .init(enabled: true, effort: .high)
     case .gemini: .init(enabled: true, effort: .medium)
-    case .openai, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: nil
+    case .openai, .meta, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: nil
     }
   }
 
   var contextWindowKind: ProviderContextWindowKind {
     switch self {
     case .anthropic, .gemini: .inputOnly
-    case .openai, .xAI, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: .combined
+    case .openai, .xAI, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: .combined
     }
   }
 
@@ -429,6 +434,7 @@ public extension ProviderKind {
     case .openai: URL(string: "https://api.openai.com/v1")
     case .xAI: URL(string: "https://api.x.ai/v1")
     case .gemini: URL(string: "https://generativelanguage.googleapis.com/v1beta")
+    case .meta: URL(string: "https://api.meta.ai/v1")
     case .deepSeek: URL(string: "https://api.deepseek.com")
     case .zAI: URL(string: "https://api.z.ai/api/paas/v4")
     case .moonshot: URL(string: "https://api.moonshot.ai/v1")
@@ -451,6 +457,7 @@ public extension ProviderKind {
     case .anthropic: .anthropic
     case .openai, .xAI: .genericOpenAICompatible
     case .gemini: .gemini
+    case .meta: .meta
     case .deepSeek: .deepSeek
     case .zAI: .zAI
     case .moonshot: .moonshot

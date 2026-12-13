@@ -143,7 +143,7 @@ extension OpenAICompatibleAdapter {
       if let value = request.options.topP { body["top_p"] = .number(value) }
     }
     if let value = request.options.maxOutputTokens {
-      if definition.behavior == .groq {
+      if definition.behavior == .groq || definition.behavior == .meta {
         body["max_completion_tokens"] = .number(Double(value))
       } else {
         body["max_tokens"] = .number(Double(value))
@@ -151,6 +151,16 @@ extension OpenAICompatibleAdapter {
     }
 
     switch definition.behavior {
+    case .meta:
+      if let reasoning = request.options.reasoning,
+        reasoning.enabled != false,
+        let effort = reasoning.effort
+      {
+        body["reasoning_effort"] = .string(effort.rawValue)
+      }
+      if streaming {
+        body["stream_options"] = .object(["include_usage": .bool(true)])
+      }
     case .deepSeek, .zAI:
       if let reasoning = request.options.reasoning {
         if let enabled = reasoning.enabled {

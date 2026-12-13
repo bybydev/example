@@ -116,6 +116,42 @@ struct ModelCapabilityPolicyTests {
     let fixed = ModelCapabilityResolver.reasoningControl(kind: .xAI, modelID: "grok-4.20-0309-reasoning")
     #expect(fixed.choices == [.providerDefault, .on])
 
+    let museWonder = ModelCapabilityResolver.reasoningControl(kind: .meta, modelID: "muse-wonder-1.0")
+    #expect(
+      museWonder.choices
+        == [.providerDefault, .effort(.minimal), .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh), .effort(.max)]
+    )
+    #expect(museWonder.label(for: nil) == "Default (Max)")
+    #expect(museWonder.normalize(.init(enabled: false)) == nil)
+    #expect(museWonder.normalize(.init(enabled: true, effort: .max))?.effort == .max)
+
+    let museSpark = ModelCapabilityResolver.reasoningControl(kind: .meta, modelID: "muse-spark-1.3")
+    #expect(
+      museSpark.choices
+        == [.providerDefault, .effort(.minimal), .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh), .effort(.max)]
+    )
+    #expect(museSpark.label(for: nil) == "Default (High)")
+    #expect(museSpark.normalize(.init(enabled: false)) == nil)
+
+    let museSparkContributor = ModelCapabilityResolver.reasoningControl(
+      kind: .meta, modelID: "muse-spark-1.3-contributor"
+    )
+    #expect(
+      museSparkContributor.choices
+        == [.providerDefault, .effort(.minimal), .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh)]
+    )
+    #expect(museSparkContributor.label(for: nil) == "Default (High)")
+    #expect(museSparkContributor.normalize(.init(enabled: true, effort: .max)) == nil)
+    #expect(museSparkContributor.normalize(.init(enabled: true, effort: .xhigh))?.effort == .xhigh)
+
+    let museEmber = ModelCapabilityResolver.reasoningControl(kind: .meta, modelID: "muse-ember-1.1")
+    #expect(
+      museEmber.choices
+        == [.providerDefault, .effort(.minimal), .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh), .effort(.max)]
+    )
+    #expect(museEmber.label(for: nil) == "Default (Max)")
+    #expect(museEmber.normalize(.init(enabled: false)) == nil)
+
     let glm54 = ModelCapabilityResolver.reasoningControl(kind: .zAI, modelID: "glm-5.4")
     #expect(glm54.choices == [.providerDefault, .effort(.low), .effort(.high), .effort(.max)])
     #expect(glm54.label(for: nil) == "Default (Max)")

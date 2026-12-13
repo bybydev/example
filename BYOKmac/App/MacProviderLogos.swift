@@ -132,7 +132,7 @@ enum MacProviderLogoCatalog {
     .init(
       "huggingface", aliases: ["huggingface", "hugging-face"],
       hosts: ["api-inference.huggingface.co"]),
-    .init("meta", aliases: ["meta", "meta-ai", "llama"]),
+    .init("meta", aliases: ["meta", "meta-ai", "muse", "llama"], hosts: ["api.meta.ai"]),
     .init("alibaba", aliases: ["alibaba", "alibaba-cloud"], hosts: ["dashscope.aliyuncs.com"]),
     .init(
       "qwen", aliases: ["qwen", "alibaba-qwen", "tongyi-qianwen"],
@@ -213,6 +213,7 @@ extension ProviderKind {
     case .xAI: "Grok models"
     case .anthropic: "Claude models"
     case .gemini: "Gemini models"
+    case .meta: "Muse models"
     case .deepSeek: "DeepSeek models"
     case .zAI: "GLM models"
     case .moonshot: "Kimi models"

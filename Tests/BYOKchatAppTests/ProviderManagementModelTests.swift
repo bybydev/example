@@ -654,6 +654,9 @@ struct ProviderLogoCatalogTests {
       ProviderLogoCatalog.assetName(for: BuiltInProviders.anthropic)
         == "provider.anthropic")
     #expect(
+      ProviderLogoCatalog.assetName(for: BuiltInProviders.meta)
+        == "provider.meta")
+    #expect(
       ProviderLogoCatalog.assetName(for: BuiltInProviders.zAI)
         == "provider.zai")
     #expect(
@@ -695,6 +698,8 @@ struct ProviderLogoCatalogTests {
   func customProviderEndpoint() {
     let definition = customDefinition(name: "Fast inference", url: "https://api.groq.com/openai/v1")
     #expect(ProviderLogoCatalog.assetName(for: definition) == "provider.groq")
+    let metaDefinition = customDefinition(name: "Muse endpoint", url: "https://api.meta.ai/v1")
+    #expect(ProviderLogoCatalog.assetName(for: metaDefinition) == "provider.meta")
   }
 
   @Test("Unknown custom provider keeps the monogram fallback")

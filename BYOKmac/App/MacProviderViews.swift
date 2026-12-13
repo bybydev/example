@@ -4516,6 +4516,7 @@ func providerSymbol(_ kind: ProviderKind) -> String {
   case .openai: "circle.hexagongrid.fill"
   case .xAI: "bolt.horizontal.circle.fill"
   case .gemini: "sparkles"
+  case .meta: "infinity"
   case .deepSeek: "wave.3.right.circle.fill"
   case .zAI: "z.circle.fill"
   case .moonshot: "moon.stars.fill"

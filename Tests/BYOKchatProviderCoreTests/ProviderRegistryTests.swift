@@ -9,8 +9,8 @@ import Testing
   #expect(
     Set(definitions.map(\.id))
       == [
-        "openai", "xai", "deepseek", "zai", "moonshot", "minimax", "qwen", "mistral", "groq",
-        "together", "fireworks", "openrouter", "nvidia", "anthropic", "gemini", "ollama",
+        "openai", "xai", "meta", "deepseek", "zai", "moonshot", "minimax", "qwen", "mistral",
+        "groq", "together", "fireworks", "openrouter", "nvidia", "anthropic", "gemini", "ollama",
         "lmstudio",
       ]
   )
@@ -54,6 +54,37 @@ import Testing
   #expect(ProviderKind.xAI.defaultProviderID == "xai")
   #expect(ProviderKind.xAI.logo == .brand(assetName: "provider.xai"))
   #expect(ProviderKind.xAI.reasoningDefault == .init(enabled: true, effort: .high))
+
+  let meta = try #require(definitions.first { $0.id == "meta" })
+  #expect(meta.defaultBaseURL.absoluteString == "https://api.meta.ai/v1")
+  #expect(meta.apiFamily == .openAIChatCompletions)
+  #expect(meta.behavior == .meta)
+  #expect(meta.authentication == .bearer)
+  #expect(meta.modelsPath == "/models")
+  #expect(meta.chatCompletionsPath == "/chat/completions")
+  #expect(meta.kind == .meta)
+  #expect(ProviderKind.meta.supportsDiscovery)
+  #expect(
+    meta.seedModels.map(\.id)
+      == ["muse-wonder-1.0", "muse-spark-1.3", "muse-spark-1.3-contributor", "muse-ember-1.1"]
+  )
+  let museWonder = try #require(meta.seedModels.first { $0.id == "muse-wonder-1.0" })
+  #expect(museWonder.contextWindow == 1_048_576)
+  #expect(museWonder.inputModalities.contains("image"))
+  #expect(museWonder.inputModalities.contains("file"))
+  #expect(museWonder.supportedParameters.contains("reasoning_effort"))
+  #expect(museWonder.supportedParameters.contains("tools"))
+  let museSpark = try #require(meta.seedModels.first { $0.id == "muse-spark-1.3" })
+  #expect(museSpark.contextWindow == 1_048_576)
+  #expect(museSpark.maxOutputTokens == 131_072)
+  let museEmber = try #require(meta.seedModels.first { $0.id == "muse-ember-1.1" })
+  #expect(museEmber.contextWindow == 1_048_576)
+  #expect(museEmber.maxOutputTokens == 524_288)
+
+  #expect(ProviderKind.catalog.contains(.meta))
+  #expect(ProviderKind.meta.defaultProviderID == "meta")
+  #expect(ProviderKind.meta.logo == .brand(assetName: "provider.meta"))
+  #expect(ProviderKind.meta.reasoningDefault == nil)
 
   let deepSeek = try #require(definitions.first { $0.id == "deepseek" })
   #expect(deepSeek.defaultBaseURL.absoluteString == "https://api.deepseek.com")

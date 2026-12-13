@@ -320,6 +320,7 @@ extension ProviderDefinition {
   var capabilityKind: ProviderKind {
     if let kind { return kind }
     switch behavior {
+    case .meta: return .meta
     case .deepSeek: return .deepSeek
     case .zAI: return .zAI
     case .moonshot: return .moonshot
