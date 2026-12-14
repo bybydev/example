@@ -265,6 +265,13 @@ extension ChatView {
         ForEach(visibleMessages) { stored in
           let displayed = chats.displayMessage(stored)
           let isLatest = stored.id == latestAssistantMessageID
+          let connectProviderAction: (() -> Void)? =
+            providers.accounts.isEmpty && StarterPreviewTarget.isStarterFailure(displayed)
+            ? {
+              BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+              showConnections = true
+            }
+            : nil
           ChatMessageView(
             message: displayed,
             accountLabel: stored.accountID.flatMap { accountsByID[$0]?.label },
@@ -283,6 +290,7 @@ extension ChatView {
             onOpenAttachment: openAttachment,
             hasActiveToolCalls: isLatest && !activeTools.isEmpty,
             toolDisplayName: { mcp.toolDisplayName($0) },
+            connectProvider: connectProviderAction,
             edit: {
               editText = stored.content
               editTarget = stored
@@ -2272,6 +2280,11 @@ extension ChatView {
     guard StarterPreviewTarget.isStarterConversation(conversation) else { return nil }
     if let readyAccount = preferredReadyProviderAccount() {
       return .switchToConnectedProvider(accountLabel: readyAccount.label)
+    }
+    if let latestAssistant = conversation.messages.last(where: { $0.role == .assistant }),
+      StarterPreviewTarget.isStarterFailure(latestAssistant)
+    {
+      return nil
     }
     guard let starter = appModel?.starterPreview else { return nil }
     if starter.isExhausted {

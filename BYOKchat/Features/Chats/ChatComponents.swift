@@ -510,6 +510,7 @@ struct ChatMessageView: View {
   var onOpenAttachment: ((ChatAttachment) -> Void)? = nil
   var hasActiveToolCalls: Bool = false
   var toolDisplayName: (String) -> String = { $0 }
+  var connectProvider: (() -> Void)? = nil
   let edit: () -> Void
   let regenerate: () -> Void
   let copy: () -> Void
@@ -942,6 +943,10 @@ struct ChatMessageView: View {
   @ViewBuilder
   private var failureFooter: some View {
     let description = message.errorDescription ?? "Something went wrong. Try again."
+    let isStarterFailure = StarterPreviewTarget.isStarterFailure(message)
+    let isStarterQuotaExhausted = StarterPreviewTarget.isStarterQuotaExhausted(message)
+    let showConnectProvider = isStarterFailure && connectProvider != nil
+    let showRetry = (isLatestAssistant || canRegenerate) && !isStarterQuotaExhausted
 
     HStack(alignment: .top, spacing: 10) {
       Image(systemName: "xmark.octagon.fill")
@@ -951,7 +956,7 @@ struct ChatMessageView: View {
         .background(Color.red.opacity(0.12), in: Circle())
         .accessibilityHidden(true)
 
-      VStack(alignment: .leading, spacing: 8) {
+      VStack(alignment: .leading, spacing: 10) {
         if let failureContext, !failureContext.isEmpty {
           Text(failureContext)
             .font(.system(size: 11.5, weight: .semibold))
@@ -964,20 +969,41 @@ struct ChatMessageView: View {
           .fixedSize(horizontal: false, vertical: true)
           .textSelection(.enabled)
 
-        if isLatestAssistant || canRegenerate {
-          Button(action: regenerate) {
-            Label("Retry", systemImage: "arrow.clockwise")
-              .font(.system(size: 13, weight: .semibold))
-              .foregroundStyle(canRegenerate ? theme.accentColor : theme.secondaryForegroundColor)
-              .padding(.horizontal, 12)
-              .padding(.vertical, 7)
-              .background(theme.elevatedSurfaceColor, in: Capsule())
-              .overlay(Capsule().stroke(theme.borderColor, lineWidth: 0.75))
-              .opacity(canRegenerate ? 1 : 0.45)
+        if showConnectProvider || showRetry {
+          HStack(spacing: 8) {
+            if showConnectProvider, let connectProvider {
+              Button(action: connectProvider) {
+                Text("Connect Provider")
+                  .font(.system(size: 13, weight: .semibold))
+                  .lineLimit(1)
+                  .padding(.horizontal, 4)
+                  .padding(.vertical, 2)
+              }
+              .buttonStyle(.borderedProminent)
+              .buttonBorderShape(.capsule)
+              .controlSize(.small)
+              .tint(theme.accentColor)
+              .fixedSize(horizontal: true, vertical: false)
+            }
+
+            if showRetry {
+              Button(action: regenerate) {
+                Label("Retry", systemImage: "arrow.clockwise")
+                  .font(.system(size: 13, weight: .semibold))
+                  .lineLimit(1)
+                  .foregroundStyle(canRegenerate ? theme.accentColor : theme.secondaryForegroundColor)
+                  .padding(.horizontal, 12)
+                  .padding(.vertical, 7)
+                  .background(theme.elevatedSurfaceColor, in: Capsule())
+                  .overlay(Capsule().stroke(theme.borderColor, lineWidth: 0.75))
+                  .opacity(canRegenerate ? 1 : 0.45)
+              }
+              .buttonStyle(.plain)
+              .fixedSize(horizontal: true, vertical: false)
+              .disabled(!canRegenerate)
+              .accessibilityLabel("Retry")
+            }
           }
-          .buttonStyle(.plain)
-          .disabled(!canRegenerate)
-          .accessibilityLabel("Retry")
         }
       }
     }

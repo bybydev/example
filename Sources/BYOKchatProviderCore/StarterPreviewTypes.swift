@@ -23,6 +23,20 @@ public enum StarterPreviewTarget {
     isStarterAccount(conversation.accountID) || isStarterProvider(conversation.providerID)
   }
 
+  public static func isStarterQuotaExhausted(_ message: ChatMessage) -> Bool {
+    message.status == .failed && message.errorCode == "starterQuotaExhausted"
+  }
+
+  public static func isStarterFailure(_ message: ChatMessage) -> Bool {
+    guard message.status == .failed else { return false }
+    if let errorCode = message.errorCode,
+      errorCode == "starterQuotaExhausted" || errorCode.hasPrefix("starterUnavailable(")
+    {
+      return true
+    }
+    return message.accountID.map(isStarterAccount) ?? false
+  }
+
   /// Fixed text-only capability profile used by `ChatRuntime` and context
   /// budgeting when streaming through Starter Preview.
   public static var resolvedCapabilities: ResolvedModelCapabilities {

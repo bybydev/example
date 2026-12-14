@@ -503,6 +503,12 @@ struct MacChatPane: View {
     {
       return .switchToConnectedProvider(accountLabel: account.label)
     }
+    if let conversationID,
+      let latestAssistant = chats.conversation(conversationID)?.messages.last(where: { $0.role == .assistant }),
+      StarterPreviewTarget.isStarterFailure(latestAssistant)
+    {
+      return nil
+    }
     guard let starter = chats.starterPreview else { return nil }
     if starter.isExhausted {
       return .exhausted
@@ -1613,6 +1619,13 @@ struct MacTranscriptView: View {
                   let rowBottomSpacing: CGFloat = compactLayout
                     ? (message.role == .user ? 16 : 30)
                     : (message.role == .user ? 22 : 48)
+                  let connectProviderAction: (() -> Void)? =
+                    providers.accounts.isEmpty && StarterPreviewTarget.isStarterFailure(message)
+                    ? {
+                      MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+                      manageProviders()
+                    }
+                    : nil
                   transcriptRow(bottomSpacing: rowBottomSpacing) {
                     MacTranscriptMessageRow(
                       providers: providers,
@@ -1628,7 +1641,8 @@ struct MacTranscriptView: View {
                         modalState.activeRowSheet = .previewAttachment(attachment, owner)
                       },
                       onSaveImages: { modalState.activeRowSheet = .saveImages(message, $0) },
-                      onRequestRegenerate: requestRegeneration
+                      onRequestRegenerate: requestRegeneration,
+                      onConnectProvider: connectProviderAction
                     )
                   }
                   .id(message.id.rawValue)
@@ -3727,6 +3741,7 @@ private struct MacTranscriptMessageRow: View {
   let onPreviewAttachment: (ChatAttachment, ChatMessage) -> Void
   let onSaveImages: ([MacResponseImageCandidate]) -> Void
   let onRequestRegenerate: () -> Void
+  var onConnectProvider: (() -> Void)? = nil
 
   @Environment(\.macTranscriptFind) private var findContext
   @Environment(\.macAppTheme) private var theme
@@ -3777,7 +3792,8 @@ private struct MacTranscriptMessageRow: View {
               hideEmptyContentActions: message.status == .failed,
               onShowDetails: { onShowDetails(message) },
               onSaveImages: onSaveImages,
-              onRequestRegenerate: onRequestRegenerate
+              onRequestRegenerate: onRequestRegenerate,
+              onConnectProvider: onConnectProvider
             )
           }
         }
@@ -4106,6 +4122,7 @@ private struct MacAssistantMessageActions: View {
   let onShowDetails: () -> Void
   let onSaveImages: ([MacResponseImageCandidate]) -> Void
   let onRequestRegenerate: () -> Void
+  var onConnectProvider: (() -> Void)? = nil
 
   @State private var copied = false
   @State private var copyResetTask: Task<Void, Never>?
@@ -4173,7 +4190,9 @@ private struct MacAssistantMessageActions: View {
 
   var body: some View {
     let sources = extractedSources
-    HStack(spacing: 2) {
+    let isStarterQuotaExhausted = StarterPreviewTarget.isStarterQuotaExhausted(message)
+    let showConnectProvider = StarterPreviewTarget.isStarterFailure(message) && onConnectProvider != nil
+    HStack(spacing: showConnectProvider ? 6 : 2) {
       if showContentActions {
         Button {
           copyResponse()
@@ -4188,7 +4207,12 @@ private struct MacAssistantMessageActions: View {
         .accessibilityLabel(copied ? "Response copied" : "Copy response")
       }
 
-      if includeRetry && isLatestAssistant {
+      if showConnectProvider, let onConnectProvider {
+        Button("Connect Provider", action: onConnectProvider)
+          .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+      }
+
+      if includeRetry && isLatestAssistant && !isStarterQuotaExhausted {
         if message.status == .failed {
           MacInlineRetryActionButton(
             isEnabled: canRetry,
@@ -4242,7 +4266,7 @@ private struct MacAssistantMessageActions: View {
     }
     // Pulls the leading glyph back over its centered frame's inset so the
     // first icon's visual edge lines up with the message text above.
-    .padding(.leading, -6)
+    .padding(.leading, showConnectProvider && !showContentActions ? 0 : -6)
     .onDisappear {
       copyResetTask?.cancel()
       copyResetTask = nil

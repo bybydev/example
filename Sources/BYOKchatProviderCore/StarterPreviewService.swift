@@ -51,7 +51,7 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
   }
 
   private static let outageMessage =
-    "BYOKCloud preview is temporarily unavailable. Connect your own API key (free tiers on Gemini, Groq, and OpenRouter) or a local server to keep chatting—your direct providers aren't affected."
+    "BYOKCloud preview is temporarily unavailable. Connect your own API key or local server to keep chatting."
 
   @discardableResult
   public func refreshStatus() async -> StarterPreviewAvailability {

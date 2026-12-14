@@ -154,7 +154,7 @@ struct MacStarterPreviewHandoffCard: View {
   private var message: String {
     switch kind {
     case .exhausted:
-      "You've used all your free Starter Preview messages. Connect your own API key (free tiers on Gemini, Groq, and OpenRouter) or a local Ollama / LM Studio server to keep chatting."
+      "You've used all free preview messages. Connect your own API key (free tiers on Gemini, Groq, OpenRouter) or a local server to keep chatting."
     case .unavailable(let text):
       text
     case .switchToConnectedProvider(let label):
@@ -165,7 +165,7 @@ struct MacStarterPreviewHandoffCard: View {
   private var buttonTitle: String {
     switch kind {
     case .exhausted, .unavailable:
-      "Add Provider Connection"
+      "Connect Provider"
     case .switchToConnectedProvider(let label):
       "Continue with \(label)"
     }

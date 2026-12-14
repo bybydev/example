@@ -134,7 +134,7 @@ public enum ProviderError: Error, LocalizedError, Sendable, Equatable {
     case .permissionDenied: "The provider denied this request."
     case .insufficientCredits: "The provider account has insufficient credit or quota."
     case .starterQuotaExhausted:
-      "You've used all your free Starter Preview messages. Add your own API key to continue chatting."
+      "Starter Preview limit reached. Connect your own API key or local server to keep chatting."
     case .starterUnavailable(let message): message
     case .rateLimited: "The provider rate limited this request."
     case .modelUnavailable: "The selected model is unavailable."

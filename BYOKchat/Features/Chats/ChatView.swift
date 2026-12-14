@@ -663,7 +663,7 @@ struct ChatView: View {
           BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterInfo)
           showConnections = true
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
       }
     }
