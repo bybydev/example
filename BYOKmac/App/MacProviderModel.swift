@@ -189,6 +189,9 @@ final class MacProviderModel {
   }
 
   func capabilities(accountID: ProviderAccountID, modelID: ModelID) -> ResolvedModelCapabilities {
+    if StarterPreviewTarget.isStarterAccount(accountID) {
+      return StarterPreviewTarget.resolvedCapabilities
+    }
     let record = modelRecord(for: accountID, modelID: modelID)
     return ModelCapabilityResolver.resolve(
       kind: account(accountID)?.kind ?? .openAICompatible,

@@ -830,6 +830,39 @@ final class ChatManagementModel {
     }
   }
 
+  func updateStarterSettings(
+    conversationID: ConversationID,
+    systemPrompt: String,
+    options: ProviderRequestOptions
+  ) async -> Bool {
+    guard beginConfiguration(conversationID, key: "target") else { return false }
+    var succeeded = false
+    defer { endConfiguration(conversationID, key: "target", succeeded: succeeded) }
+    do {
+      var normalizedOptions = options
+      normalizedOptions.reasoning = StarterPreviewTarget.resolvedCapabilities.reasoning.normalize(options.reasoning)
+      try await conversationStore.updateTarget(
+        conversationID,
+        providerID: StarterPreviewTarget.providerID,
+        accountID: StarterPreviewTarget.accountID,
+        modelID: StarterPreviewTarget.modelID,
+        systemPrompt: systemPrompt,
+        options: normalizedOptions
+      )
+      try await reloadSnapshot()
+      succeeded = true
+      return true
+    } catch {
+      BYOKAppAnalytics.reportError(
+        operation: "conv_target",
+        component: "chat_storage",
+        error: error
+      )
+      errorMessage = error.localizedDescription
+      return false
+    }
+  }
+
   func resetSystemPrompt(_ conversationID: ConversationID) async {
     guard let conversation = conversation(conversationID) else { return }
     guard

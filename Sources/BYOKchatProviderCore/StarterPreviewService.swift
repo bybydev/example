@@ -106,6 +106,15 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       throw ProviderError.starterQuotaExhausted
     }
 
+    if let latestUser = request.messages.last(where: { $0.role == .user }),
+      let attachments = latestUser.attachments,
+      !attachments.isEmpty
+    {
+      throw ProviderError.invalidRequest(
+        "Starter Preview supports text only. Connect a provider to send images or files."
+      )
+    }
+
     let installationID = try await installationIDStore.loadOrCreateInstallationID()
     let url = try ProviderHTTP.endpoint(
       baseURL: configuration.baseURL,

@@ -395,6 +395,17 @@ struct MacChatPane: View {
             findScrollTarget = nil
           }
         }
+        .onChange(of: providers.preferredTarget()) { oldTarget, newTarget in
+          guard oldTarget == nil,
+            newTarget != nil,
+            let conversationID,
+            let activeConversation = chats.conversation(conversationID) ?? chats.summary(conversationID),
+            StarterPreviewTarget.isStarterConversation(activeConversation)
+          else { return }
+          Task { @MainActor in
+            _ = await chats.migrateStarterConversationToPreferredProvider(conversationID)
+          }
+        }
 
         VStack(spacing: 10) {
           if let issue = configurationIssue {
@@ -403,8 +414,6 @@ struct MacChatPane: View {
               switchModel: { showingTargetPopover = true },
               openProviders: manageProviders
             )
-          } else if let handoff = starterHandoffKind {
-            starterHandoffCard(for: handoff)
           }
 
           MacComposerView(
@@ -447,76 +456,6 @@ struct MacChatPane: View {
         applyPromptPreset: applyPromptPreset
       )
     }
-  }
-
-  private func starterHandoffCard(for handoff: MacStarterPreviewHandoffCard.Kind) -> some View {
-    let secondaryTitle = handoff.allowsModelChoice ? "Choose Model" : "Try Again"
-    let secondaryAction: (() -> Void)?
-    switch handoff {
-    case .switchToConnectedProvider:
-      secondaryAction = { showingTargetPopover = true }
-    case .unavailable:
-      secondaryAction = {
-        Task { @MainActor in
-          await chats.starterPreview?.forceRefresh()
-        }
-      }
-    case .exhausted:
-      secondaryAction = nil
-    }
-    return MacStarterPreviewHandoffCard(
-      kind: handoff,
-      primaryAction: {
-        switch handoff {
-        case .exhausted, .unavailable:
-          MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
-          manageProviders()
-        case .switchToConnectedProvider:
-          guard let conversationID else { return }
-          Task { @MainActor in
-            _ = await chats.migrateStarterConversationToPreferredProvider(conversationID)
-          }
-        }
-      },
-      secondaryTitle: secondaryTitle,
-      secondaryAction: secondaryAction
-    )
-  }
-
-  private var starterHandoffKind: MacStarterPreviewHandoffCard.Kind? {
-    let resolvedTarget = chats.target(for: conversationID)
-    guard let resolvedTarget, StarterPreviewTarget.isStarterAccount(resolvedTarget.accountID) else {
-      // On an untouched empty new chat when BYOKCloud is unavailable,
-      // `guidedSetupHero(.noConnection)` already shows the clean "Connect your AI"
-      // screen without stacking a duplicate outage banner above the composer.
-      if conversationID == nil,
-        activeProject == nil,
-        providers.accounts.isEmpty,
-        chats.starterPreview?.isExhausted == true
-      {
-        return .exhausted
-      }
-      return nil
-    }
-    if let preferred = providers.preferredTarget(),
-      let account = providers.account(preferred.accountID)
-    {
-      return .switchToConnectedProvider(accountLabel: account.label)
-    }
-    if let conversationID,
-      let latestAssistant = chats.conversation(conversationID)?.messages.last(where: { $0.role == .assistant }),
-      StarterPreviewTarget.isStarterFailure(latestAssistant)
-    {
-      return nil
-    }
-    guard let starter = chats.starterPreview else { return nil }
-    if starter.isExhausted {
-      return .exhausted
-    }
-    if let message = starter.unavailableMessage {
-      return .unavailable(message)
-    }
-    return nil
   }
 
   private func applyPromptPreset(_ preset: ProjectPromptPreset) {
@@ -2011,12 +1950,16 @@ struct MacTranscriptView: View {
 
   @ViewBuilder
   private func readyHeroView(subline: String?) -> some View {
-    if activeTargetIsStarter {
-      MacStarterPreviewEmptyHero(
-        availability: chats.starterPreview?.availability ?? .unknown,
-        compactLayout: compactLayout,
-        onAddProvider: manageProviders
-      )
+    if activeTargetIsStarter, providers.accounts.isEmpty {
+      if chats.starterPreview?.canSend == true {
+        MacStarterPreviewEmptyHero(
+          availability: chats.starterPreview?.availability ?? .unknown,
+          compactLayout: compactLayout,
+          onAddProvider: manageProviders
+        )
+      } else {
+        guidedSetupHero(for: .noConnection)
+      }
     } else if compactLayout {
       VStack(spacing: 10) {
         Image(systemName: chats.isTemporary ? "eye.slash" : "bubble.left.and.bubble.right")
@@ -2747,13 +2690,8 @@ struct MacComposerView: View {
     target.map { StarterPreviewTarget.isStarterAccount($0.accountID) } ?? false
   }
 
-  private var isStarterBlocked: Bool {
-    guard isStarterTarget else { return false }
-    return !(providers.accounts.isEmpty && chats.starterPreview?.canSend == true)
-  }
-
   private var isAttachmentEditingDisabled: Bool {
-    isStreaming || isSending || target == nil || isStarterTarget
+    isStreaming || isSending || target == nil
   }
 
   private var isAtAttachmentLimit: Bool {
@@ -2769,11 +2707,12 @@ struct MacComposerView: View {
   }
 
   private var attachmentCompatibilityWarning: String? {
-    guard let target, let account = selectedAccount, !attachments.isEmpty else { return nil }
+    guard let target, !attachments.isEmpty else { return nil }
     let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
+    let providerKind = selectedAccount?.kind ?? .openAICompatible
     return MacComposerSupport.attachmentCompatibilityWarning(
       attachments: attachments,
-      providerKind: account.kind,
+      providerKind: providerKind,
       capabilities: capabilities
     )
   }
@@ -2792,7 +2731,6 @@ struct MacComposerView: View {
     (!draftBinding.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       || !attachments.isEmpty)
       && target != nil
-      && !isStarterBlocked
       && !hasConfigurationIssue
       && attachmentCompatibilityWarning == nil
       && !isStreaming
@@ -2825,7 +2763,7 @@ struct MacComposerView: View {
   }
 
   private var enabledToolCount: Int {
-    guard showsToolsAndProjects, !isStarterTarget else { return 0 }
+    guard showsToolsAndProjects else { return 0 }
     let configuration: MCPChatToolConfiguration
     if let conversationID {
       configuration = mcp.chatConfiguration(for: conversationID)
@@ -3453,7 +3391,6 @@ struct MacComposerView: View {
     let text = draftBinding.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines)
     guard (!text.isEmpty || !attachments.isEmpty),
       target != nil,
-      !isStarterBlocked,
       !hasConfigurationIssue,
       attachmentCompatibilityWarning == nil,
       !isStreaming,

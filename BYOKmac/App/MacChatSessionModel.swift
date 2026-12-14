@@ -965,7 +965,7 @@ final class MacChatSessionModel {
       starterPreview?.canSend == true
     {
       guard attachments.isEmpty else {
-        errorMessage = "Connect a provider to attach images and files."
+        errorMessage = "Starter Preview supports text only. Connect a provider to send images or files."
         newChatDraft = trimmed
         return nil
       }
@@ -1149,7 +1149,7 @@ final class MacChatSessionModel {
       starterPreview?.canSend == true
     {
       guard attachments.isEmpty else {
-        errorMessage = "Connect a provider to attach images and files."
+        errorMessage = "Starter Preview supports text only. Connect a provider to send images or files."
         return nil
       }
       do {

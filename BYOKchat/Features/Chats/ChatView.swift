@@ -531,10 +531,7 @@ struct ChatView: View {
           Button("Tools", systemImage: "wrench.and.screwdriver") {
             showToolSettings = true
           }
-          .disabled(
-            conversation == nil
-              || conversation.map(StarterPreviewTarget.isStarterConversation) == true
-          )
+          .disabled(conversation == nil)
           if project != nil {
             Button("Project Settings", systemImage: "folder.badge.gearshape") {
               showProjectEditorSheet = true
@@ -828,7 +825,13 @@ struct ChatView: View {
   // MARK: Connection setup fallback (no configurable staged chat)
 
   private func freshContent(_ projectID: ProjectID?) -> some View {
-    ZStack {
+    let takePhotoAction: (() -> Void)? = CameraAuthorizationSupport.isCameraAvailable
+      ? { openCamera() }
+      : nil
+    let openPromptsAction: (() -> Void)? = appModel != nil
+      ? { showPromptsPicker = true }
+      : nil
+    return ZStack {
       theme.backgroundColor.ignoresSafeArea()
       VStack(spacing: 0) {
         Spacer(minLength: 52)
@@ -842,6 +845,31 @@ struct ChatView: View {
     .contentShape(Rectangle())
     .onTapGesture {
       dismissKeyboard()
+    }
+    .safeAreaInset(edge: .bottom, spacing: 0) {
+      ChatInputComposer(
+        draft: $draft,
+        attachments: pendingAttachments,
+        activity: .idle,
+        isImportingAttachments: isImportingAttachments,
+        canSend: false,
+        targetSummary: "Set Up Provider",
+        targetDetails: "Set up a provider connection",
+        openTarget: { showConnections = true },
+        takePhoto: takePhotoAction,
+        pickPhoto: openPhotoPicker,
+        pickFile: openFileImporter,
+        pickFromLibrary: { openLibraryPicker() },
+        openPrompts: openPromptsAction,
+        projectFiles: project?.projectFiles ?? [],
+        attachProjectFile: { file in
+          Task { @MainActor in
+            await self.attachProjectFile(file)
+          }
+        },
+        removeAttachment: removePendingAttachment,
+        send: { showConnections = true }
+      )
     }
     .toolbarBackground(.hidden, for: .navigationBar)
     .toolbar {
@@ -864,14 +892,35 @@ struct ChatView: View {
           .accessibilityElement(children: .ignore)
           .accessibilityLabel("Project \(project.name)")
         }
+      }
 
-        ToolbarItemGroup(placement: .topBarTrailing) {
-          Button("Project Settings", systemImage: "folder.badge.gearshape") {
-            showProjectEditorSheet = true
-          }
+      ToolbarItemGroup(placement: .topBarTrailing) {
+        Button("New Chat", systemImage: "square.and.pencil", action: startNewChat)
           .labelStyle(.iconOnly)
-          .accessibilityLabel("Project settings")
+
+        Menu {
+          if appModel != nil {
+            Button("Prompts", systemImage: "text.bubble") {
+              showPromptsPicker = true
+            }
+          }
+          Button("Chat Settings", systemImage: "slider.horizontal.3") {
+            showChatSettings = true
+          }
+          .disabled(true)
+          Button("Tools", systemImage: "wrench.and.screwdriver") {
+            showToolSettings = true
+          }
+          .disabled(true)
+          if project != nil {
+            Button("Project Settings", systemImage: "folder.badge.gearshape") {
+              showProjectEditorSheet = true
+            }
+          }
+        } label: {
+          Image(systemName: "ellipsis")
         }
+        .accessibilityLabel("More options")
       }
     }
     .sheet(isPresented: $showConnections) {
@@ -1792,6 +1841,8 @@ private struct ChatSettingsView: View {
   @State private var openRouterProviderOrderText: String
 
   @State private var showTargetPicker = false
+  @State private var showStarterPreviewInfo = false
+  @State private var showConnections = false
   @State private var isSaving = false
   @State private var saveError: String?
   @FocusState private var focusedField: FocusField?
@@ -1840,6 +1891,10 @@ private struct ChatSettingsView: View {
     projects.project(for: initialConversation.id)
   }
 
+  private var isStarterConversation: Bool {
+    StarterPreviewTarget.isStarterConversation(liveConversation)
+  }
+
   private var account: ProviderAccount? {
     providers.accounts.first { $0.id == liveConversation.accountID && $0.isEnabled }
   }
@@ -1855,6 +1910,9 @@ private struct ChatSettingsView: View {
   }
 
   private var capabilities: ResolvedModelCapabilities? {
+    if isStarterConversation {
+      return StarterPreviewTarget.resolvedCapabilities
+    }
     guard let account, hasModelID else { return nil }
     return ModelCapabilityResolver.resolve(
       kind: account.kind,
@@ -1923,12 +1981,15 @@ private struct ChatSettingsView: View {
   private var canSave: Bool {
     !isSaving
       && !isGenerating
-      && account != nil
+      && (account != nil || isStarterConversation)
       && hasModelID
       && maxOutputTokensValidation.error == nil
   }
 
   private var modelDisplayTitle: String {
+    if isStarterConversation {
+      return StarterPreviewTarget.modelDisplayName
+    }
     if let record = modelRecord {
       return record.model.displayName
     }
@@ -1939,6 +2000,9 @@ private struct ChatSettingsView: View {
   }
 
   private var modelSubtitle: String {
+    if isStarterConversation {
+      return "\(StarterPreviewTarget.providerDisplayName) · \(appModel.starterPreview.badgeText)"
+    }
     var parts: [String] = []
     if let account {
       parts.append(account.label)
@@ -2007,6 +2071,20 @@ private struct ChatSettingsView: View {
         )
         .presentationDragIndicator(.visible)
       }
+      .sheet(isPresented: $showStarterPreviewInfo) {
+        StarterPreviewInfoSheet(availability: appModel.starterPreview.availability) {
+          BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterInfo)
+          showConnections = true
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+      }
+      .sheet(isPresented: $showConnections) {
+        ChatConnectionsSheet(providers: providers) {
+          showConnections = false
+        }
+        .presentationDragIndicator(.visible)
+      }
       .onChange(of: account?.kind) { _, newKind in
         temperature = ChatSettingsSupport.clampedTemperature(temperature, for: newKind)
       }
@@ -2029,7 +2107,11 @@ private struct ChatSettingsView: View {
     Section {
       Button {
         focusedField = nil
-        showTargetPicker = true
+        if isStarterConversation && providers.accounts.isEmpty {
+          showStarterPreviewInfo = true
+        } else {
+          showTargetPicker = true
+        }
       } label: {
         HStack(spacing: 12) {
           VStack(alignment: .leading, spacing: 3) {
@@ -2055,7 +2137,7 @@ private struct ChatSettingsView: View {
       Text("Model & Reasoning")
         .foregroundStyle(theme.secondaryForegroundColor)
     } footer: {
-      if account == nil || !hasModelID {
+      if !isStarterConversation && (account == nil || !hasModelID) {
         Text("Choose an enabled connection and model before saving chat settings.")
           .foregroundStyle(.orange)
       } else if isGenerating {
@@ -2305,8 +2387,7 @@ private struct ChatSettingsView: View {
   }
 
   private func save() async {
-    guard canSave, let account, hasModelID else { return }
-    let modelID = liveConversation.modelID
+    guard canSave, hasModelID else { return }
     focusedField = nil
     isSaving = true
     defer { isSaving = false }
@@ -2316,24 +2397,36 @@ private struct ChatSettingsView: View {
     var updatedOptions = liveConversation.options
     if supportsSamplingControls {
       updatedOptions.temperature = useCustomTemperature
-        ? ChatSettingsSupport.clampedTemperature(temperature, for: account.kind)
+        ? ChatSettingsSupport.clampedTemperature(temperature, for: account?.kind)
         : nil
       updatedOptions.topP = useCustomTopP
         ? ChatSettingsSupport.clampedTopP(topP)
         : nil
     }
     updatedOptions.maxOutputTokens = maxOutputTokensValidation.value
-    updatedOptions.openRouterRouting = account.kind == .openRouter
-      ? buildOpenRouterRouting()
-      : nil
 
-    let saved = await chats.updateTarget(
-      conversationID: liveConversation.id,
-      account: account,
-      modelID: modelID,
-      systemPrompt: normalizedSystemPrompt,
-      options: updatedOptions
-    )
+    let saved: Bool
+    if isStarterConversation {
+      updatedOptions.openRouterRouting = nil
+      saved = await chats.updateStarterSettings(
+        conversationID: liveConversation.id,
+        systemPrompt: normalizedSystemPrompt,
+        options: updatedOptions
+      )
+    } else if let account {
+      updatedOptions.openRouterRouting = account.kind == .openRouter
+        ? buildOpenRouterRouting()
+        : nil
+      saved = await chats.updateTarget(
+        conversationID: liveConversation.id,
+        account: account,
+        modelID: liveConversation.modelID,
+        systemPrompt: normalizedSystemPrompt,
+        options: updatedOptions
+      )
+    } else {
+      saved = false
+    }
 
     if saved {
       dismiss()

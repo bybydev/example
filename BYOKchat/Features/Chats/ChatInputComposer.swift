@@ -73,8 +73,6 @@ struct ChatComposer: View {
   let targetSummary: String
   let targetDetails: String
   let openTarget: () -> Void
-  /// False in Starter Preview mode where attachments are disabled.
-  let allowsAttachments: Bool
   /// Presents direct camera capture. Hidden from the menu when nil.
   var takePhoto: (() -> Void)?
   let pickPhoto: () -> Void
@@ -108,7 +106,6 @@ struct ChatComposer: View {
     targetSummary: String,
     targetDetails: String,
     openTarget: @escaping () -> Void,
-    allowsAttachments: Bool = true,
     takePhoto: (() -> Void)? = nil,
     pickPhoto: @escaping () -> Void,
     pickFile: @escaping () -> Void,
@@ -128,7 +125,6 @@ struct ChatComposer: View {
     self.targetSummary = targetSummary
     self.targetDetails = targetDetails
     self.openTarget = openTarget
-    self.allowsAttachments = allowsAttachments
     self.takePhoto = takePhoto
     self.pickPhoto = pickPhoto
     self.pickFile = pickFile
@@ -173,7 +169,6 @@ struct ChatComposer: View {
       let badge = starterBadgeText ?? "Free"
       targetSummary = "\(StarterPreviewTarget.modelDisplayName) · \(badge)"
       targetDetails = "\(StarterPreviewTarget.providerDisplayName) · \(StarterPreviewTarget.modelDisplayName) · \(badge)"
-      allowsAttachments = false
     } else {
       let account = providers.accounts.first { $0.id == conversation.accountID }
       let model = providers.models(for: conversation.accountID, includeHidden: true)
@@ -200,7 +195,6 @@ struct ChatComposer: View {
         model?.displayName ?? conversation.modelID.rawValue,
         reasoningDetail,
       ].filter { !$0.isEmpty }.joined(separator: " · ")
-      allowsAttachments = true
     }
     openTarget = openChatSettings
     self.takePhoto = takePhoto
@@ -227,8 +221,7 @@ struct ChatComposer: View {
   }
 
   private var canAddMoreAttachments: Bool {
-    allowsAttachments
-      && activity != .creating
+    activity != .creating
       && !isImportingAttachments
       && attachments.count < ChatComposerLayoutPolicy.maxAttachmentCount
   }
@@ -427,40 +420,36 @@ struct ChatComposer: View {
 
   private var optionsButton: some View {
     Menu {
-      if allowsAttachments {
-        if let takePhoto {
-          Button("Camera", systemImage: "camera", action: takePhoto)
-            .disabled(!canAddMoreAttachments)
-        }
-        Button("Photo", systemImage: "photo", action: pickPhoto)
+      if let takePhoto {
+        Button("Camera", systemImage: "camera", action: takePhoto)
           .disabled(!canAddMoreAttachments)
-        Button("File", systemImage: "doc", action: pickFile)
+      }
+      Button("Photo", systemImage: "photo", action: pickPhoto)
+        .disabled(!canAddMoreAttachments)
+      Button("File", systemImage: "doc", action: pickFile)
+        .disabled(!canAddMoreAttachments)
+      if let pickFromLibrary {
+        Button("From Library…", systemImage: "books.vertical", action: pickFromLibrary)
           .disabled(!canAddMoreAttachments)
-        if let pickFromLibrary {
-          Button("From Library…", systemImage: "books.vertical", action: pickFromLibrary)
-            .disabled(!canAddMoreAttachments)
-        }
-        if !projectFiles.isEmpty {
-          let attachedIDs = Set(attachments.map(\.id))
-          Menu("Project Files", systemImage: "folder.badge.plus") {
-            ForEach(projectFiles) { file in
-              let isAttached = attachedIDs.contains(file.id)
-              Button {
-                attachProjectFile(file)
-              } label: {
-                if isAttached {
-                  Label(file.filename, systemImage: "checkmark")
-                } else {
-                  Text(file.filename)
-                }
+      }
+      if !projectFiles.isEmpty {
+        let attachedIDs = Set(attachments.map(\.id))
+        Menu("Project Files", systemImage: "folder.badge.plus") {
+          ForEach(projectFiles) { file in
+            let isAttached = attachedIDs.contains(file.id)
+            Button {
+              attachProjectFile(file)
+            } label: {
+              if isAttached {
+                Label(file.filename, systemImage: "checkmark")
+              } else {
+                Text(file.filename)
               }
-              .disabled(isAttached || !canAddMoreAttachments)
             }
+            .disabled(isAttached || !canAddMoreAttachments)
           }
-          .disabled(!canAddMoreAttachments)
         }
-      } else {
-        Text("Connect a provider to attach images & files")
+        .disabled(!canAddMoreAttachments)
       }
       if let openPrompts {
         Divider()

@@ -131,27 +131,14 @@ extension ChatView {
 
   private func chatComposer(for conversation: ChatConversation, isGenerating: Bool) -> some View {
     let isStarter = StarterPreviewTarget.isStarterConversation(conversation)
-    let starterAllowed = !isStarter || (providers.accounts.isEmpty && appModel?.starterPreview.canSend == true)
-    let canSend = configurationIssue(conversation) == nil && starterAllowed && chats.canSend(conversation.id)
-    let projectFiles = isStarter ? [] : (projects.project(for: conversationID)?.projectFiles ?? [])
-    let takePhotoAction: (() -> Void)?
-    if !isStarter && CameraAuthorizationSupport.isCameraAvailable {
-      takePhotoAction = { openCamera() }
-    } else {
-      takePhotoAction = nil
-    }
-    let openPromptsAction: (() -> Void)?
-    if appModel != nil {
-      openPromptsAction = { showPromptsPicker = true }
-    } else {
-      openPromptsAction = nil
-    }
-    let pickFromLibraryAction: (() -> Void)?
-    if isStarter {
-      pickFromLibraryAction = nil
-    } else {
-      pickFromLibraryAction = { openLibraryPicker() }
-    }
+    let canSend = configurationIssue(conversation) == nil && chats.canSend(conversation.id)
+    let projectFiles = projects.project(for: conversationID)?.projectFiles ?? []
+    let takePhotoAction: (() -> Void)? = CameraAuthorizationSupport.isCameraAvailable
+      ? { openCamera() }
+      : nil
+    let openPromptsAction: (() -> Void)? = appModel != nil
+      ? { showPromptsPicker = true }
+      : nil
 
     return ChatInputComposer(
       draft: $draft,
@@ -172,7 +159,7 @@ extension ChatView {
       takePhoto: takePhotoAction,
       pickPhoto: openPhotoPicker,
       pickFile: openFileImporter,
-      pickFromLibrary: pickFromLibraryAction,
+      pickFromLibrary: { openLibraryPicker() },
       openPrompts: openPromptsAction,
       projectFiles: projectFiles,
       attachProjectFile: { file in
@@ -331,11 +318,6 @@ extension ChatView {
             isWaitingForApproval: approvalCallIDs.contains(call.id)
           )
           .chatTimelineRow()
-        }
-
-        if let handoff = starterHandoffKind(for: conversation) {
-          starterHandoffCard(for: handoff)
-            .chatTimelineRow()
         }
 
         Color.clear
@@ -2221,79 +2203,25 @@ extension ChatView {
   /// lives in the nav pill only.
   @ViewBuilder
   func existingEmptyState(_ conversation: ChatConversation) -> some View {
-    if StarterPreviewTarget.isStarterConversation(conversation) {
-      if providers.accounts.isEmpty, appModel?.starterPreview.unavailableMessage != nil {
-        setupContent
-      } else if let handoff = starterHandoffKind(for: conversation) {
-        starterHandoffCard(for: handoff)
-          .frame(maxWidth: 460)
-      } else {
+    if StarterPreviewTarget.isStarterConversation(conversation), providers.accounts.isEmpty {
+      if appModel?.starterPreview.canSend == true {
         StarterPreviewEmptyHero(
           badgeText: appModel?.starterPreview.badgeText ?? "Free",
-          isExhausted: appModel?.starterPreview.isExhausted ?? false,
+          isExhausted: false,
           onOpenInfo: { showStarterPreviewInfo = true },
           onAddProvider: {
             BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterHero)
             showConnections = true
           }
         )
+      } else {
+        setupContent
       }
     } else if let issue = configurationIssue(conversation) {
       existingIssueCard(issue)
     } else {
       readyChatContent(subline: "Using \(targetLabel(conversation))")
     }
-  }
-
-  private func starterHandoffCard(for handoff: StarterPreviewHandoffCard.Kind) -> some View {
-    let secondaryTitle = handoff.allowsModelChoice ? "Choose Model" : "Try Again"
-    let secondaryAction: (() -> Void)?
-    switch handoff {
-    case .switchToConnectedProvider:
-      secondaryAction = { showTargetSettings = true }
-    case .unavailable:
-      secondaryAction = {
-        Task { @MainActor in
-          await appModel?.starterPreview.forceRefresh()
-        }
-      }
-    case .exhausted:
-      secondaryAction = nil
-    }
-    return StarterPreviewHandoffCard(
-      kind: handoff,
-      primaryAction: {
-        switch handoff {
-        case .exhausted, .unavailable:
-          BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
-          showConnections = true
-        case .switchToConnectedProvider:
-          migrateStarterConversationToConnectedProviderIfNeeded()
-        }
-      },
-      secondaryTitle: secondaryTitle,
-      secondaryAction: secondaryAction
-    )
-  }
-
-  func starterHandoffKind(for conversation: ChatConversation) -> StarterPreviewHandoffCard.Kind? {
-    guard StarterPreviewTarget.isStarterConversation(conversation) else { return nil }
-    if let readyAccount = preferredReadyProviderAccount() {
-      return .switchToConnectedProvider(accountLabel: readyAccount.label)
-    }
-    if let latestAssistant = conversation.messages.last(where: { $0.role == .assistant }),
-      StarterPreviewTarget.isStarterFailure(latestAssistant)
-    {
-      return nil
-    }
-    guard let starter = appModel?.starterPreview else { return nil }
-    if starter.isExhausted {
-      return .exhausted
-    }
-    if let message = starter.unavailableMessage {
-      return .unavailable(message)
-    }
-    return nil
   }
 
   private func preferredReadyProviderAccount() -> ProviderAccount? {
