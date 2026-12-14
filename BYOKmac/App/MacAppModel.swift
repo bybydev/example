@@ -143,6 +143,7 @@ final class MacAppModel {
   private(set) var startupState: MacStartupState = .idle
   private(set) var coreServices: BYOKCoreServices?
   private(set) var providers: MacProviderModel?
+  private(set) var starterPreview: MacStarterPreviewModel?
   private(set) var chats: MacChatSessionModel?
   private(set) var temporaryQuickChats: MacChatSessionModel?
   private(set) var workspace: MacWorkspaceModel?
@@ -611,12 +612,30 @@ final class MacAppModel {
       pendingAttachmentStore = pendingStore
       providers = providerModel
 
+      let starterPreviewModel = MacStarterPreviewModel(
+        service: services.starterPreviewService,
+        defaults: storageEnvironment.makeUserDefaults()
+      )
+      providerModel.onAccountCreated = { [weak starterPreviewModel] kind in
+        starterPreviewModel?.recordConnectionCreated(kind: kind)
+      }
+      starterPreview = starterPreviewModel
+      if providerModel.accounts.isEmpty {
+        Task { @MainActor [weak starterPreviewModel, weak providerModel] in
+          guard let starterPreviewModel, let providerModel else { return }
+          await starterPreviewModel.refreshIfNeeded(
+            hasConfiguredProviders: !providerModel.accounts.isEmpty
+          )
+        }
+      }
+
       let conversations = await conversationStore.conversationSummaries()
       let chatModel = MacChatSessionModel(
         services: services,
         providers: providerModel,
         preferences: preferences,
-        initialSummaries: conversations
+        initialSummaries: conversations,
+        starterPreview: starterPreviewModel
       )
       chatModel.onFileReferencesChanged = { [weak self] in
         self?.scheduleOrphanFileSweep()
@@ -625,7 +644,8 @@ final class MacAppModel {
       temporaryQuickChats = MacChatSessionModel.makeTemporary(
         services: services,
         providers: providerModel,
-        preferences: preferences
+        preferences: preferences,
+        starterPreview: starterPreviewModel
       )
 
       currentStage = .reconciling
@@ -798,6 +818,7 @@ final class MacAppModel {
     mcp?.stopInteractionObservers()
     coreServices = nil
     providers = nil
+    starterPreview = nil
     chats = nil
     temporaryQuickChats = nil
     workspace = nil

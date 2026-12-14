@@ -42,6 +42,9 @@ targets:
         CFBundleDisplayName: BYOK Chat
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        BYOKStarterProxyBaseURL: $(BYOK_STARTER_PROXY_URL)
+        BYOKStarterAppID: $(BYOK_STARTER_APP_ID)
+        BYOKStarterAppKey: $(AI_PROXY_APP_KEY_BYOKCHAT)
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: BYOK Chat uses the camera so you can take photos and attach them to your chats.
         NSPhotoLibraryAddUsageDescription: BYOK Chat saves images to your photo library when you choose Save Image.
@@ -68,6 +71,9 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: 1.6
         CURRENT_PROJECT_VERSION: 1
+        BYOK_STARTER_PROXY_URL: https://api.133043.xyz
+        BYOK_STARTER_APP_ID: byokchat
+        AI_PROXY_APP_KEY_BYOKCHAT: ""
         SWIFT_VERSION: 6.0
         SWIFT_STRICT_CONCURRENCY: complete
         GENERATE_INFOPLIST_FILE: NO
@@ -103,6 +109,9 @@ targets:
         CFBundleName: BYOK Chat
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        BYOKStarterProxyBaseURL: $(BYOK_STARTER_PROXY_URL)
+        BYOKStarterAppID: $(BYOK_STARTER_APP_ID)
+        BYOKStarterAppKey: $(AI_PROXY_APP_KEY_BYOKCHAT)
         LSApplicationCategoryType: public.app-category.productivity
         ITSAppUsesNonExemptEncryption: false
         NSLocalNetworkUsageDescription: BYOK Chat uses your local network to connect to local AI servers such as Ollama or LM Studio on your network.
@@ -128,6 +137,9 @@ targets:
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: NO
         MARKETING_VERSION: 1.2
         CURRENT_PROJECT_VERSION: 1
+        BYOK_STARTER_PROXY_URL: https://api.133043.xyz
+        BYOK_STARTER_APP_ID: byokchat
+        AI_PROXY_APP_KEY_BYOKCHAT: ""
         SWIFT_VERSION: 6.0
         SWIFT_STRICT_CONCURRENCY: complete
         GENERATE_INFOPLIST_FILE: NO

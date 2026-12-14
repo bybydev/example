@@ -20,6 +20,7 @@ struct ProvidersView: View {
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.dismiss) private var dismiss
   @State private var showAddConnection = false
+  @State private var selectedInitialKind: ProviderKind?
   @State private var showProUpsell = false
   @State private var showPaywall = false
   @State private var showSupportedProviders = false
@@ -88,10 +89,11 @@ struct ProvidersView: View {
     .onChange(of: model.accounts.count) { _, _ in
       autoPresentSetupIfNeeded()
     }
-    .sheet(isPresented: $showAddConnection) {
+    .sheet(isPresented: $showAddConnection, onDismiss: { selectedInitialKind = nil }) {
       NavigationStack {
         ConnectionEditorView(
           model: model,
+          initialKind: selectedInitialKind,
           onFinished: finishConnectionSetup
         )
       }
@@ -334,13 +336,92 @@ struct ProvidersView: View {
   }
 
   private var emptyState: some View {
-    ContentUnavailableView {
-      Label("Connect your AI", systemImage: "link")
-    } description: {
-      Text("Add a connection to use your own AI provider and API key in BYOKchat.")
-    } actions: {
-      Button("Add Connection", action: addConnection)
-        .buttonStyle(.borderedProminent)
+    ScrollView {
+      VStack(spacing: 20) {
+        VStack(spacing: 10) {
+          Image(systemName: "key.horizontal")
+            .font(.system(size: 32, weight: .medium))
+            .foregroundStyle(theme.accentColor)
+          Text("Connect your AI")
+            .font(.title2.weight(.semibold))
+          Text(
+            "Bring your own API key from any cloud provider, or connect a local server like Ollama or LM Studio."
+          )
+          .font(.subheadline)
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .multilineTextAlignment(.center)
+          .frame(maxWidth: 420)
+        }
+        .padding(.top, 20)
+
+        VStack(alignment: .leading, spacing: 10) {
+          Text("FREE TO START")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .padding(.horizontal, 4)
+
+          ForEach(StarterProviderGuide.freeToStart) { guide in
+            Button {
+              addConnection(initialKind: guide.kind)
+            } label: {
+              HStack(spacing: 12) {
+                ProviderLogoView(kind: guide.kind, size: 32)
+                VStack(alignment: .leading, spacing: 2) {
+                  HStack(spacing: 6) {
+                    Text(guide.kind.displayName)
+                      .font(.subheadline.weight(.semibold))
+                      .foregroundStyle(theme.primaryForegroundColor)
+                    Text(guide.badge)
+                      .font(.caption2.weight(.semibold))
+                      .foregroundStyle(theme.accentColor)
+                      .padding(.horizontal, 6)
+                      .padding(.vertical, 2)
+                      .background(theme.accentColor.opacity(0.12), in: Capsule())
+                  }
+                  Text(guide.summary)
+                    .font(.caption)
+                    .foregroundStyle(theme.secondaryForegroundColor)
+                    .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                  .font(.caption.weight(.semibold))
+                  .foregroundStyle(theme.secondaryForegroundColor.opacity(0.7))
+              }
+              .padding(12)
+              .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+              .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                  .strokeBorder(theme.borderColor, lineWidth: 0.75)
+              )
+            }
+            .buttonStyle(.plain)
+          }
+        }
+        .frame(maxWidth: 480)
+
+        VStack(spacing: 10) {
+          Button {
+            addConnection()
+          } label: {
+            Label("Choose From All Providers", systemImage: "plus.circle.fill")
+              .font(.subheadline.weight(.semibold))
+              .frame(maxWidth: 320)
+              .padding(.vertical, 6)
+          }
+          .buttonStyle(.borderedProminent)
+          .tint(theme.accentColor)
+
+          Button("Browse Supported Providers") {
+            showSupportedProviders = true
+          }
+          .font(.subheadline)
+          .tint(theme.accentColor)
+        }
+        .padding(.bottom, 24)
+      }
+      .padding(.horizontal, 20)
+      .frame(maxWidth: .infinity)
     }
   }
 
@@ -351,7 +432,6 @@ struct ProvidersView: View {
       !showAddConnection
     else { return }
     didHandleInitialSetup = true
-    addConnection()
   }
 
   private func finishEditSetup(accountID: ProviderAccountID) {
@@ -373,11 +453,12 @@ struct ProvidersView: View {
     }
   }
 
-  private func addConnection() {
+  private func addConnection(initialKind: ProviderKind? = nil) {
     if BYOKProAccess.canCreateProviderAccount(
       currentCount: model.accounts.count,
       hasPro: purchaseManager.hasPro
     ) {
+      selectedInitialKind = initialKind
       showAddConnection = true
     } else {
       showProUpsell = true

@@ -17,6 +17,8 @@ extension ChatMessage {
       "authenticationFailed",
       "permissionDenied",
       "insufficientCredits",
+      "starterQuotaExhausted",
+      "starterUnavailable(",
       "rateLimited",
       "modelUnavailable",
       "invalidEndpoint",

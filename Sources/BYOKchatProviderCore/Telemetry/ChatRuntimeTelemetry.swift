@@ -360,6 +360,10 @@ struct ChatRuntimeTelemetry: Sendable {
       return .init(errorCode: "permission_denied", classification: "permission", httpStatus: 403)
     case .insufficientCredits:
       return .init(errorCode: "insufficient_credits", classification: "quota")
+    case .starterQuotaExhausted:
+      return .init(errorCode: "starter_quota_exhausted", classification: "quota", httpStatus: 429)
+    case .starterUnavailable:
+      return .init(errorCode: "starter_unavailable", classification: "provider", httpStatus: 503)
     case .rateLimited(let retryAfter):
       return .init(
         errorCode: "rate_limited",

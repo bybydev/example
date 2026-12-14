@@ -73,6 +73,8 @@ struct ChatComposer: View {
   let targetSummary: String
   let targetDetails: String
   let openTarget: () -> Void
+  /// False in Starter Preview mode where attachments are disabled.
+  let allowsAttachments: Bool
   /// Presents direct camera capture. Hidden from the menu when nil.
   var takePhoto: (() -> Void)?
   let pickPhoto: () -> Void
@@ -106,6 +108,7 @@ struct ChatComposer: View {
     targetSummary: String,
     targetDetails: String,
     openTarget: @escaping () -> Void,
+    allowsAttachments: Bool = true,
     takePhoto: (() -> Void)? = nil,
     pickPhoto: @escaping () -> Void,
     pickFile: @escaping () -> Void,
@@ -125,6 +128,7 @@ struct ChatComposer: View {
     self.targetSummary = targetSummary
     self.targetDetails = targetDetails
     self.openTarget = openTarget
+    self.allowsAttachments = allowsAttachments
     self.takePhoto = takePhoto
     self.pickPhoto = pickPhoto
     self.pickFile = pickFile
@@ -145,6 +149,7 @@ struct ChatComposer: View {
     canSend: Bool,
     conversation: ChatConversation,
     providers: ProviderManagementModel,
+    starterBadgeText: String? = nil,
     openChatSettings: @escaping () -> Void,
     takePhoto: (() -> Void)? = nil,
     pickPhoto: @escaping () -> Void,
@@ -163,31 +168,40 @@ struct ChatComposer: View {
     self.isImportingAttachments = isImportingAttachments
     self.canSend = canSend
 
-    let account = providers.accounts.first { $0.id == conversation.accountID }
-    let model = providers.models(for: conversation.accountID, includeHidden: true)
-      .first { $0.model.id == conversation.modelID }?.model
-    let providerName = providers.provider(for: conversation.providerID)?.displayName
-      ?? account?.label
-      ?? conversation.providerID.rawValue
+    let isStarterPreview = StarterPreviewTarget.isStarterConversation(conversation)
+    if isStarterPreview {
+      let badge = starterBadgeText ?? "Free"
+      targetSummary = "\(StarterPreviewTarget.displayName) · \(badge)"
+      targetDetails = "\(StarterPreviewTarget.displayName) · \(badge)"
+      allowsAttachments = false
+    } else {
+      let account = providers.accounts.first { $0.id == conversation.accountID }
+      let model = providers.models(for: conversation.accountID, includeHidden: true)
+        .first { $0.model.id == conversation.modelID }?.model
+      let providerName = providers.provider(for: conversation.providerID)?.displayName
+        ?? account?.label
+        ?? conversation.providerID.rawValue
 
-    let capabilities = providers.capabilities(
-      accountID: conversation.accountID, modelID: conversation.modelID
-    )
-    targetSummary = ComposerTargetLabelFormatter.make(
-      providerID: conversation.providerID,
-      providerName: providerName,
-      modelName: model?.displayName ?? conversation.modelID.rawValue,
-      modelID: conversation.modelID.rawValue,
-      supportedParameters: model?.supportedParameters ?? [],
-      reasoning: conversation.options.reasoning,
-      capabilities: capabilities
-    )
-    let reasoningDetail = capabilities.reasoning.label(for: conversation.options.reasoning)
-    targetDetails = [
-      account?.label ?? providerName,
-      model?.displayName ?? conversation.modelID.rawValue,
-      reasoningDetail,
-    ].filter { !$0.isEmpty }.joined(separator: " · ")
+      let capabilities = providers.capabilities(
+        accountID: conversation.accountID, modelID: conversation.modelID
+      )
+      targetSummary = ComposerTargetLabelFormatter.make(
+        providerID: conversation.providerID,
+        providerName: providerName,
+        modelName: model?.displayName ?? conversation.modelID.rawValue,
+        modelID: conversation.modelID.rawValue,
+        supportedParameters: model?.supportedParameters ?? [],
+        reasoning: conversation.options.reasoning,
+        capabilities: capabilities
+      )
+      let reasoningDetail = capabilities.reasoning.label(for: conversation.options.reasoning)
+      targetDetails = [
+        account?.label ?? providerName,
+        model?.displayName ?? conversation.modelID.rawValue,
+        reasoningDetail,
+      ].filter { !$0.isEmpty }.joined(separator: " · ")
+      allowsAttachments = true
+    }
     openTarget = openChatSettings
     self.takePhoto = takePhoto
     self.pickPhoto = pickPhoto
@@ -213,7 +227,8 @@ struct ChatComposer: View {
   }
 
   private var canAddMoreAttachments: Bool {
-    activity != .creating
+    allowsAttachments
+      && activity != .creating
       && !isImportingAttachments
       && attachments.count < ChatComposerLayoutPolicy.maxAttachmentCount
   }
@@ -412,36 +427,40 @@ struct ChatComposer: View {
 
   private var optionsButton: some View {
     Menu {
-      if let takePhoto {
-        Button("Camera", systemImage: "camera", action: takePhoto)
-          .disabled(!canAddMoreAttachments)
-      }
-      Button("Photo", systemImage: "photo", action: pickPhoto)
-        .disabled(!canAddMoreAttachments)
-      Button("File", systemImage: "doc", action: pickFile)
-        .disabled(!canAddMoreAttachments)
-      if let pickFromLibrary {
-        Button("From Library…", systemImage: "books.vertical", action: pickFromLibrary)
-          .disabled(!canAddMoreAttachments)
-      }
-      if !projectFiles.isEmpty {
-        let attachedIDs = Set(attachments.map(\.id))
-        Menu("Project Files", systemImage: "folder.badge.plus") {
-          ForEach(projectFiles) { file in
-            let isAttached = attachedIDs.contains(file.id)
-            Button {
-              attachProjectFile(file)
-            } label: {
-              if isAttached {
-                Label(file.filename, systemImage: "checkmark")
-              } else {
-                Text(file.filename)
-              }
-            }
-            .disabled(isAttached || !canAddMoreAttachments)
-          }
+      if allowsAttachments {
+        if let takePhoto {
+          Button("Camera", systemImage: "camera", action: takePhoto)
+            .disabled(!canAddMoreAttachments)
         }
-        .disabled(!canAddMoreAttachments)
+        Button("Photo", systemImage: "photo", action: pickPhoto)
+          .disabled(!canAddMoreAttachments)
+        Button("File", systemImage: "doc", action: pickFile)
+          .disabled(!canAddMoreAttachments)
+        if let pickFromLibrary {
+          Button("From Library…", systemImage: "books.vertical", action: pickFromLibrary)
+            .disabled(!canAddMoreAttachments)
+        }
+        if !projectFiles.isEmpty {
+          let attachedIDs = Set(attachments.map(\.id))
+          Menu("Project Files", systemImage: "folder.badge.plus") {
+            ForEach(projectFiles) { file in
+              let isAttached = attachedIDs.contains(file.id)
+              Button {
+                attachProjectFile(file)
+              } label: {
+                if isAttached {
+                  Label(file.filename, systemImage: "checkmark")
+                } else {
+                  Text(file.filename)
+                }
+              }
+              .disabled(isAttached || !canAddMoreAttachments)
+            }
+          }
+          .disabled(!canAddMoreAttachments)
+        }
+      } else {
+        Text("Connect a provider to attach images & files")
       }
       if let openPrompts {
         Divider()

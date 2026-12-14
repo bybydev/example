@@ -97,12 +97,19 @@ jobs:
         if: ${{ inputs.platform == 'iOS' || inputs.platform == 'both' }}
         env:
           BUILD_CONFIGURATION: ${{ inputs.configuration }}
+          AI_PROXY_APP_KEY_BYOKCHAT: ${{ secrets.AI_PROXY_APP_KEY_BYOKCHAT }}
         shell: bash
         run: |
           set -euo pipefail
           SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
           ARTIFACTS="$GITHUB_WORKSPACE/artifacts"
           mkdir -p "$ARTIFACTS"
+
+          if [[ -n "$AI_PROXY_APP_KEY_BYOKCHAT" ]]; then
+            echo "AI_PROXY_APP_KEY_BYOKCHAT is configured; Starter Preview will be enabled in iOS build."
+          else
+            echo "AI_PROXY_APP_KEY_BYOKCHAT is not set; Starter Preview will be disabled in iOS build."
+          fi
 
           case "$BUILD_CONFIGURATION" in
             Debug) configurations=(Debug) ;;
@@ -126,6 +133,7 @@ jobs:
               -archivePath "$IOS_ARCHIVE" \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
+              AI_PROXY_APP_KEY_BYOKCHAT="$AI_PROXY_APP_KEY_BYOKCHAT" \
               archive
 
             test -d "$IOS_ARCHIVE"
@@ -133,6 +141,14 @@ jobs:
             if [[ "$IOS_APP_COUNT" != "1" ]]; then
               echo "error: expected exactly one iOS app in $CONFIGURATION archive, found $IOS_APP_COUNT" >&2
               exit 1
+            fi
+            if [[ -n "$AI_PROXY_APP_KEY_BYOKCHAT" ]]; then
+              IOS_APP="$(find "$IOS_ARCHIVE/Products/Applications" -maxdepth 1 -type d -name '*.app' -print)"
+              PLIST_KEY="$(/usr/libexec/PlistBuddy -c 'Print :BYOKStarterAppKey' "$IOS_APP/Info.plist" 2>/dev/null || true)"
+              if [[ -z "$PLIST_KEY" || "$PLIST_KEY" == *'$('* ]]; then
+                echo "error: BYOKStarterAppKey was not embedded in iOS Info.plist for $CONFIGURATION" >&2
+                exit 1
+              fi
             fi
 
             CONFIGURATION_LOWER="$(echo "$CONFIGURATION" | tr '[:upper:]' '[:lower:]')"
@@ -147,12 +163,19 @@ jobs:
         if: ${{ inputs.platform == 'macOS' || inputs.platform == 'both' }}
         env:
           BUILD_CONFIGURATION: ${{ inputs.configuration }}
+          AI_PROXY_APP_KEY_BYOKCHAT: ${{ secrets.AI_PROXY_APP_KEY_BYOKCHAT }}
         shell: bash
         run: |
           set -euo pipefail
           SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
           ARTIFACTS="$GITHUB_WORKSPACE/artifacts"
           mkdir -p "$ARTIFACTS"
+
+          if [[ -n "$AI_PROXY_APP_KEY_BYOKCHAT" ]]; then
+            echo "AI_PROXY_APP_KEY_BYOKCHAT is configured; Starter Preview will be enabled in macOS build."
+          else
+            echo "AI_PROXY_APP_KEY_BYOKCHAT is not set; Starter Preview will be disabled in macOS build."
+          fi
 
           case "$BUILD_CONFIGURATION" in
             Debug) configurations=(Debug) ;;
@@ -176,6 +199,7 @@ jobs:
               ONLY_ACTIVE_ARCH=NO \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
+              AI_PROXY_APP_KEY_BYOKCHAT="$AI_PROXY_APP_KEY_BYOKCHAT" \
               build
 
             MAC_PRODUCTS="$MAC_DERIVED/Build/Products/$CONFIGURATION"
@@ -185,6 +209,13 @@ jobs:
               exit 1
             fi
             MAC_APP="$(find "$MAC_PRODUCTS" -maxdepth 1 -type d -name '*.app' -print)"
+            if [[ -n "$AI_PROXY_APP_KEY_BYOKCHAT" ]]; then
+              PLIST_KEY="$(/usr/libexec/PlistBuddy -c 'Print :BYOKStarterAppKey' "$MAC_APP/Contents/Info.plist" 2>/dev/null || true)"
+              if [[ -z "$PLIST_KEY" || "$PLIST_KEY" == *'$('* ]]; then
+                echo "error: BYOKStarterAppKey was not embedded in macOS Info.plist for $CONFIGURATION" >&2
+                exit 1
+              fi
+            fi
 
             MAC_EXECUTABLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$MAC_APP/Contents/Info.plist")"
             MAC_ARCHS="$(lipo -archs "$MAC_APP/Contents/MacOS/$MAC_EXECUTABLE")"

@@ -34,6 +34,7 @@ final class MacProviderModel {
   private(set) var defaultAccountID: ProviderAccountID?
   var isBusy = false
   var errorMessage: String?
+  var onAccountCreated: ((ProviderKind) -> Void)?
 
   @ObservationIgnored private var catalogRefreshTasks: [ProviderAccountID: Task<Void, Error>] = [:]
   @ObservationIgnored private var catalogRefreshFailures: [ProviderAccountID: Date] = [:]
@@ -330,6 +331,7 @@ final class MacProviderModel {
       errorMessage = "Connection was saved, but the provider list could not refresh: \(error.localizedDescription)"
     }
     MacAppAnalytics.track(.connectionCreated, dimension: .init(providerKind: kind))
+    onAccountCreated?(kind)
     return account.id
   }
 

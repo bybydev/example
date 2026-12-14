@@ -130,10 +130,12 @@ extension ChatView {
   }
 
   private func chatComposer(for conversation: ChatConversation, isGenerating: Bool) -> some View {
-    let canSend = configurationIssue(conversation) == nil && chats.canSend(conversation.id)
-    let projectFiles = projects.project(for: conversationID)?.projectFiles ?? []
+    let isStarter = StarterPreviewTarget.isStarterConversation(conversation)
+    let starterAllowed = !isStarter || (providers.accounts.isEmpty && appModel?.starterPreview.canSend == true)
+    let canSend = configurationIssue(conversation) == nil && starterAllowed && chats.canSend(conversation.id)
+    let projectFiles = isStarter ? [] : (projects.project(for: conversationID)?.projectFiles ?? [])
     let takePhotoAction: (() -> Void)?
-    if CameraAuthorizationSupport.isCameraAvailable {
+    if !isStarter && CameraAuthorizationSupport.isCameraAvailable {
       takePhotoAction = { openCamera() }
     } else {
       takePhotoAction = nil
@@ -153,11 +155,18 @@ extension ChatView {
       canSend: canSend,
       conversation: conversation,
       providers: providers,
-      openChatSettings: { showTargetSettings = true },
+      starterBadgeText: appModel?.starterPreview.badgeText,
+      openChatSettings: {
+        if isStarter && providers.accounts.isEmpty {
+          showStarterPreviewInfo = true
+        } else {
+          showTargetSettings = true
+        }
+      },
       takePhoto: takePhotoAction,
       pickPhoto: openPhotoPicker,
       pickFile: openFileImporter,
-      pickFromLibrary: openLibraryPicker,
+      pickFromLibrary: isStarter ? nil : openLibraryPicker,
       openPrompts: openPromptsAction,
       projectFiles: projectFiles,
       attachProjectFile: { file in
@@ -306,6 +315,27 @@ extension ChatView {
             call: call,
             displayName: mcp.toolDisplayName(call.name),
             isWaitingForApproval: approvalCallIDs.contains(call.id)
+          )
+          .chatTimelineRow()
+        }
+
+        if let handoff = starterHandoffKind(for: conversation) {
+          let chooseModelAction: (() -> Void)? = if case .switchToConnectedProvider = handoff {
+            { showTargetSettings = true }
+          } else {
+            nil
+          }
+          StarterPreviewHandoffCard(
+            kind: handoff,
+            primaryAction: {
+              switch handoff {
+              case .exhausted, .unavailable:
+                showConnections = true
+              case .switchToConnectedProvider:
+                migrateStarterConversationToConnectedProviderIfNeeded()
+              }
+            },
+            secondaryAction: chooseModelAction
           )
           .chatTimelineRow()
         }
@@ -601,6 +631,10 @@ extension ChatView {
   }
 
   private func targetLabel(_ conversation: ChatConversation) -> String {
+    if StarterPreviewTarget.isStarterConversation(conversation) {
+      let badge = appModel?.starterPreview.badgeText ?? "Free"
+      return "\(StarterPreviewTarget.displayName) · \(badge)"
+    }
     let accountName = providers.accounts.first(where: { $0.id == conversation.accountID })?.label
       ?? conversation.providerID.rawValue
     let modelName = providers.models(for: conversation.accountID, includeHidden: true)
@@ -640,6 +674,9 @@ extension ChatView {
 
   func configurationIssue(_ conversation: ChatConversation) -> String? {
     if let issue = chats.pendingConfigurationIssue(conversation.id) { return issue }
+    if StarterPreviewTarget.isStarterConversation(conversation) {
+      return nil
+    }
     guard providers.definitions.contains(where: { $0.id == conversation.providerID }) else {
       return "This conversation references a provider that is no longer configured."
     }
@@ -2157,6 +2194,9 @@ extension ChatView {
   }
 
   var readiness: ChatReadiness {
+    if project == nil, providers.accounts.isEmpty, appModel?.starterPreview.canSend == true {
+      return .ready
+    }
     guard defaultAccount != nil else { return .noConnection }
     if let account = defaultAccount,
       providerRequiresCredential(account.providerID),
@@ -2183,10 +2223,86 @@ extension ChatView {
   /// lives in the nav pill only.
   @ViewBuilder
   func existingEmptyState(_ conversation: ChatConversation) -> some View {
-    if let issue = configurationIssue(conversation) {
+    if StarterPreviewTarget.isStarterConversation(conversation) {
+      if let handoff = starterHandoffKind(for: conversation) {
+        let chooseModelAction: (() -> Void)? = if case .switchToConnectedProvider = handoff {
+          { showTargetSettings = true }
+        } else {
+          nil
+        }
+        StarterPreviewHandoffCard(
+          kind: handoff,
+          primaryAction: {
+            switch handoff {
+            case .exhausted, .unavailable:
+              showConnections = true
+            case .switchToConnectedProvider:
+              migrateStarterConversationToConnectedProviderIfNeeded()
+            }
+          },
+          secondaryAction: chooseModelAction
+        )
+        .frame(maxWidth: 460)
+      } else {
+        StarterPreviewEmptyHero(
+          badgeText: appModel?.starterPreview.badgeText ?? "10 free",
+          isExhausted: appModel?.starterPreview.isExhausted ?? false,
+          onSelectPrompt: { prompt in
+            draft = prompt
+            send()
+          },
+          onOpenInfo: { showStarterPreviewInfo = true },
+          onAddProvider: { showConnections = true }
+        )
+      }
+    } else if let issue = configurationIssue(conversation) {
       existingIssueCard(issue)
     } else {
       readyChatContent(subline: "Using \(targetLabel(conversation))")
+    }
+  }
+
+  func starterHandoffKind(for conversation: ChatConversation) -> StarterPreviewHandoffCard.Kind? {
+    guard StarterPreviewTarget.isStarterConversation(conversation) else { return nil }
+    if let readyAccount = preferredReadyProviderAccount() {
+      return .switchToConnectedProvider(accountLabel: readyAccount.label)
+    }
+    guard let starter = appModel?.starterPreview else { return nil }
+    if starter.isExhausted {
+      return .exhausted
+    }
+    if let message = starter.unavailableMessage {
+      return .unavailable(message)
+    }
+    return nil
+  }
+
+  private func preferredReadyProviderAccount() -> ProviderAccount? {
+    let enabled = providers.accounts.filter(\.isEnabled)
+    if let resolved = providers.resolvedDefaultAccount, resolved.isEnabled, providers.isReady(resolved) {
+      return resolved
+    }
+    return enabled.first(where: { providers.isReady($0) })
+  }
+
+  func migrateStarterConversationToConnectedProviderIfNeeded() {
+    guard let conversation,
+      StarterPreviewTarget.isStarterConversation(conversation),
+      let account = preferredReadyProviderAccount()
+    else { return }
+    let availableModels = providers.models(for: account.id).filter(\.isAvailable)
+    guard
+      let modelID = availableModels.first(where: { $0.model.id == account.defaultModelID })?.model.id
+        ?? availableModels.first?.model.id
+    else { return }
+    Task { @MainActor in
+      _ = await chats.updateTarget(
+        conversationID: conversation.id,
+        account: account,
+        modelID: modelID,
+        systemPrompt: conversation.systemPrompt,
+        options: conversation.options
+      )
     }
   }
 

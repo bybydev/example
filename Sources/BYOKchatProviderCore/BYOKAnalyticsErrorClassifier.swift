@@ -362,6 +362,10 @@ public enum BYOKAnalyticsErrorClassifier: Sendable {
       return .init(reason: "permission_403", severity: .warning)
     case .insufficientCredits:
       return .init(reason: "insufficient_credits", severity: .warning)
+    case .starterQuotaExhausted:
+      return .init(reason: "starter_quota_exhausted", severity: .warning)
+    case .starterUnavailable:
+      return .init(reason: "starter_unavailable", severity: .warning)
     case .rateLimited:
       return .init(reason: "rate_limit_429", severity: .warning)
     case .modelUnavailable:

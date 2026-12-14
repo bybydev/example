@@ -242,14 +242,23 @@ public actor ChatRuntime {
       telemetry.turnStarted(turn, operation: operationName)
 
       let conversation = try await conversations.conversation(id: conversationID)
-      let providerState = await providerWorkspace.snapshot()
-      guard let account = providerState.accounts.first(where: { $0.id == conversation.accountID }) else {
-        throw ProviderError.accountNotFound(conversation.accountID)
+      let isStarterPreview = StarterPreviewTarget.isStarterAccount(conversation.accountID)
+      let resolvedKind: ProviderKind
+      let capabilities: ResolvedModelCapabilities
+      if isStarterPreview {
+        resolvedKind = .openAICompatible
+        capabilities = StarterPreviewTarget.resolvedCapabilities
+      } else {
+        let providerState = await providerWorkspace.snapshot()
+        guard let account = providerState.accounts.first(where: { $0.id == conversation.accountID }) else {
+          throw ProviderError.accountNotFound(conversation.accountID)
+        }
+        let model = providerState.modelRecords.first {
+          $0.accountID == conversation.accountID && $0.model.id == conversation.modelID
+        }?.model
+        resolvedKind = account.kind
+        capabilities = ModelCapabilityResolver.resolve(kind: account.kind, modelID: conversation.modelID, model: model)
       }
-      let model = providerState.modelRecords.first {
-        $0.accountID == conversation.accountID && $0.model.id == conversation.modelID
-      }?.model
-      let capabilities = ModelCapabilityResolver.resolve(kind: account.kind, modelID: conversation.modelID, model: model)
       let contextWindowKind = capabilities.contextWindowKind
       var effectiveOptions = conversation.options
       effectiveOptions.reasoning = capabilities.reasoning.normalize(effectiveOptions.reasoning)
@@ -268,7 +277,7 @@ public actor ChatRuntime {
         modelMaxOutputTokens: capabilities.maxOutputTokens,
         tools: tools,
         capabilities: capabilities,
-        providerKind: account.kind
+        providerKind: resolvedKind
       )
       try await conversations.setContextOmissionCount(
         context.omittedMessageCount,
@@ -329,16 +338,34 @@ public actor ChatRuntime {
         // A tool round can resume after an account edit. Read account and
         // discovery prices together for every request, rather than reuse the
         // turn's original cached model rates.
-        let pricingState = await providerWorkspace.snapshot()
-        guard let pricingAccount = pricingState.accounts.first(where: { $0.id == conversation.accountID }) else {
-          throw ProviderError.accountNotFound(conversation.accountID)
+        let pricingAccount: ProviderAccount?
+        let pricing: ModelPricingSnapshot?
+        if isStarterPreview {
+          pricingAccount = nil
+          pricing = ModelPricingSnapshot(
+            source: "starter-preview",
+            modelID: StarterPreviewTarget.modelID.rawValue,
+            rates: ModelPricingRates(
+              input: "0",
+              output: "0",
+              cachedInput: "0",
+              cacheWrite: "0",
+              longCacheWrite: "0"
+            )
+          )
+        } else {
+          let pricingState = await providerWorkspace.snapshot()
+          guard let resolvedAccount = pricingState.accounts.first(where: { $0.id == conversation.accountID }) else {
+            throw ProviderError.accountNotFound(conversation.accountID)
+          }
+          let pricingModel = pricingState.modelRecords.first {
+            $0.accountID == conversation.accountID && $0.model.id == conversation.modelID
+          }?.model
+          pricingAccount = resolvedAccount
+          pricing = ModelPriceResolver.resolve(
+            account: resolvedAccount, modelID: conversation.modelID, model: pricingModel, at: pricingDate
+          )
         }
-        let pricingModel = pricingState.modelRecords.first {
-          $0.accountID == conversation.accountID && $0.model.id == conversation.modelID
-        }?.model
-        let pricing = ModelPriceResolver.resolve(
-          account: pricingAccount, modelID: conversation.modelID, model: pricingModel, at: pricingDate
-        )
         billingRequests.append(ChatBilling.requestBilling(metadata: [:], usage: nil, pricing: pricing))
         billingRequests[billingRequests.count - 1].requestedAt = pricingDate
         try await conversations.updateBillingMetadata(
@@ -421,14 +448,20 @@ public actor ChatRuntime {
               if pricing?.coversRequest(startedAt: pricingDate, endedAt: completedAt) == false {
                 completedStepUsage?.hasUnpricedCharges = true
               }
-              let currentAccount = try? await providerWorkspace.account(id: conversation.accountID)
-              billingRequests[billingRequests.count - 1] = ChatBilling.requestBilling(
-                metadata: completedResponse.metadata, usage: completedStepUsage, pricing: pricing,
-                modelMatches: ModelPriceResolver.responseModelMatches(
+              let modelMatches: Bool
+              if let pricingAccount {
+                let currentAccount = try? await providerWorkspace.account(id: conversation.accountID)
+                modelMatches = ModelPriceResolver.responseModelMatches(
                   account: pricingAccount, requestedModelID: conversation.modelID,
                   responseModelID: completedResponse.modelID
                 )
                   && currentAccount?.hasSamePricingContext(as: pricingAccount) == true
+              } else {
+                modelMatches = true
+              }
+              billingRequests[billingRequests.count - 1] = ChatBilling.requestBilling(
+                metadata: completedResponse.metadata, usage: completedStepUsage, pricing: pricing,
+                modelMatches: modelMatches
               )
               billingRequests[billingRequests.count - 1].requestedAt = pricingDate
               billingRequests[billingRequests.count - 1].completedAt = completedAt

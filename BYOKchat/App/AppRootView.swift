@@ -791,6 +791,9 @@ struct AppRootView: View {
   /// instead of triggering an error alert and false storage telemetry.
   private var canCreateStandaloneChat: Bool {
     let enabledAccounts = model.providers.accounts.filter(\.isEnabled)
+    if enabledAccounts.isEmpty {
+      return model.starterPreview.canSend
+    }
     let resolvedAccount: ProviderAccount?
     if let defaultAccount = model.providers.resolvedDefaultAccount, defaultAccount.isEnabled {
       resolvedAccount = defaultAccount

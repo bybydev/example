@@ -316,6 +316,9 @@ struct MacChatPane: View {
                 if let id = retained.id {
                   revealedConversationIDs.insert(id)
                 }
+              },
+              onSelectStarterPrompt: { prompt in
+                send(prompt, [])
               }
             )
             .environment(\.macPreparedAnswers, retained.answers)
@@ -403,6 +406,27 @@ struct MacChatPane: View {
               switchModel: { showingTargetPopover = true },
               openProviders: manageProviders
             )
+          } else if let handoff = starterHandoffKind {
+            let chooseModelAction: (() -> Void)? = if case .switchToConnectedProvider = handoff {
+              { showingTargetPopover = true }
+            } else {
+              nil
+            }
+            MacStarterPreviewHandoffCard(
+              kind: handoff,
+              primaryAction: {
+                switch handoff {
+                case .exhausted, .unavailable:
+                  manageProviders()
+                case .switchToConnectedProvider:
+                  guard let conversationID else { return }
+                  Task { @MainActor in
+                    _ = await chats.migrateStarterConversationToPreferredProvider(conversationID)
+                  }
+                }
+              },
+              secondaryAction: chooseModelAction
+            )
           }
 
           MacComposerView(
@@ -445,6 +469,34 @@ struct MacChatPane: View {
         applyPromptPreset: applyPromptPreset
       )
     }
+  }
+
+  private var starterHandoffKind: MacStarterPreviewHandoffCard.Kind? {
+    let resolvedTarget = chats.target(for: conversationID)
+    guard let resolvedTarget, StarterPreviewTarget.isStarterAccount(resolvedTarget.accountID) else {
+      if conversationID == nil,
+        activeProject == nil,
+        providers.accounts.isEmpty,
+        let starter = chats.starterPreview
+      {
+        if starter.isExhausted { return .exhausted }
+        if let message = starter.unavailableMessage { return .unavailable(message) }
+      }
+      return nil
+    }
+    if let preferred = providers.preferredTarget(),
+      let account = providers.account(preferred.accountID)
+    {
+      return .switchToConnectedProvider(accountLabel: account.label)
+    }
+    guard let starter = chats.starterPreview else { return nil }
+    if starter.isExhausted {
+      return .exhausted
+    }
+    if let message = starter.unavailableMessage {
+      return .unavailable(message)
+    }
+    return nil
   }
 
   private func applyPromptPreset(_ preset: ProjectPromptPreset) {
@@ -1387,6 +1439,7 @@ struct MacTranscriptView: View {
   let manageProviders: () -> Void
   let openProjects: () -> Void
   let onInitialLayoutReady: () -> Void
+  let onSelectStarterPrompt: ((String) -> Void)?
   @State private var retainedConversation: ChatConversation?
   @State private var retainedBottomSpace: CGFloat
   @State private var lastNavigationToken: UUID?
@@ -1436,7 +1489,8 @@ struct MacTranscriptView: View {
     chooseTarget: @escaping () -> Void,
     manageProviders: @escaping () -> Void,
     openProjects: @escaping () -> Void,
-    onInitialLayoutReady: @escaping () -> Void
+    onInitialLayoutReady: @escaping () -> Void,
+    onSelectStarterPrompt: ((String) -> Void)? = nil
   ) {
     _providers = Bindable(wrappedValue: providers)
     _chats = Bindable(wrappedValue: chats)
@@ -1453,6 +1507,7 @@ struct MacTranscriptView: View {
     self.manageProviders = manageProviders
     self.openProjects = openProjects
     self.onInitialLayoutReady = onInitialLayoutReady
+    self.onSelectStarterPrompt = onSelectStarterPrompt
     _retainedConversation = State(initialValue: initialConversation)
     _retainedBottomSpace = State(initialValue: bottomSpace)
     _hasRevealedInitialLayout = State(
@@ -1905,11 +1960,22 @@ struct MacTranscriptView: View {
     }
   }
 
+  private var activeTargetIsStarter: Bool {
+    let resolvedTarget = conversationID == nil
+      ? (targetOverride ?? chats.target(for: nil))
+      : chats.target(for: conversationID)
+    return resolvedTarget.map { StarterPreviewTarget.isStarterAccount($0.accountID) } ?? false
+  }
+
   private var activeTargetSubline: String? {
     let resolvedTarget = conversationID == nil
       ? (targetOverride ?? chats.target(for: nil))
       : chats.target(for: conversationID)
     guard let target = resolvedTarget else { return nil }
+    if StarterPreviewTarget.isStarterAccount(target.accountID) {
+      let badge = chats.starterPreview?.badgeText ?? "Free"
+      return "Using \(StarterPreviewTarget.displayName) · \(badge)"
+    }
     let accountName = providers.account(target.accountID)?.label
       ?? conversation?.providerID.rawValue
       ?? "Provider"
@@ -1920,7 +1986,21 @@ struct MacTranscriptView: View {
 
   @ViewBuilder
   private func readyHeroView(subline: String?) -> some View {
-    if compactLayout {
+    if activeTargetIsStarter {
+      MacStarterPreviewEmptyHero(
+        badgeText: chats.starterPreview?.badgeText ?? "10 free",
+        isExhausted: chats.starterPreview?.isExhausted ?? false,
+        compactLayout: compactLayout,
+        onSelectPrompt: { prompt in
+          if let onSelectStarterPrompt {
+            onSelectStarterPrompt(prompt)
+          } else {
+            chats.setDraft(prompt, conversationID: conversationID)
+          }
+        },
+        onAddProvider: manageProviders
+      )
+    } else if compactLayout {
       VStack(spacing: 10) {
         Image(systemName: chats.isTemporary ? "eye.slash" : "bubble.left.and.bubble.right")
           .font(.system(size: 24, weight: .medium))
@@ -2619,6 +2699,7 @@ struct MacComposerView: View {
   @State private var showingFileImporter = false
   @State private var showingLibraryPicker = false
   @State private var previewingAttachment: ChatAttachment?
+  @State private var showingStarterInfoPopover = false
   @State private var suppressComposerRefocusOnPopoverDismiss = false
 
   private var fileDropTargeted: Bool {
@@ -2645,8 +2726,17 @@ struct MacComposerView: View {
     chats.isGenerating(conversationID)
   }
 
+  private var isStarterTarget: Bool {
+    target.map { StarterPreviewTarget.isStarterAccount($0.accountID) } ?? false
+  }
+
+  private var isStarterBlocked: Bool {
+    guard isStarterTarget else { return false }
+    return !(providers.accounts.isEmpty && chats.starterPreview?.canSend == true)
+  }
+
   private var isAttachmentEditingDisabled: Bool {
-    isStreaming || isSending || target == nil
+    isStreaming || isSending || target == nil || isStarterTarget
   }
 
   private var isAtAttachmentLimit: Bool {
@@ -2685,6 +2775,7 @@ struct MacComposerView: View {
     (!draftBinding.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       || !attachments.isEmpty)
       && target != nil
+      && !isStarterBlocked
       && !hasConfigurationIssue
       && attachmentCompatibilityWarning == nil
       && !isStreaming
@@ -2717,7 +2808,7 @@ struct MacComposerView: View {
   }
 
   private var enabledToolCount: Int {
-    guard showsToolsAndProjects else { return 0 }
+    guard showsToolsAndProjects, !isStarterTarget else { return 0 }
     let configuration: MCPChatToolConfiguration
     if let conversationID {
       configuration = mcp.chatConfiguration(for: conversationID)
@@ -3232,8 +3323,18 @@ struct MacComposerView: View {
       editorFocused = false
       if target == nil {
         manageProviders()
+      } else if isStarterTarget && providers.accounts.isEmpty {
+        showingStarterInfoPopover.toggle()
       } else {
         showingTargetPopover.toggle()
+      }
+    }
+    .popover(isPresented: $showingStarterInfoPopover, arrowEdge: .top) {
+      if let starterPreview = chats.starterPreview {
+        MacStarterPreviewInfoPopover(availability: starterPreview.availability) {
+          showingStarterInfoPopover = false
+          manageProviders()
+        }
       }
     }
     .popover(isPresented: $showingTargetPopover, arrowEdge: .top) {
@@ -3303,11 +3404,19 @@ struct MacComposerView: View {
 
   private var targetDetails: String {
     guard target != nil else { return "No provider configured" }
+    if isStarterTarget {
+      let badge = chats.starterPreview?.badgeText ?? "Free"
+      return "\(StarterPreviewTarget.displayName) · \(badge)"
+    }
     return "\(accountLabel) · \(modelLabel)"
   }
 
   private var targetLabel: String {
     guard let target else { return "No model" }
+    if isStarterTarget {
+      let badge = chats.starterPreview?.badgeText ?? "Free"
+      return "\(StarterPreviewTarget.displayName) · \(badge)"
+    }
     let providerID = selectedAccount?.providerID ?? selectedAccount?.kind.defaultProviderID
       ?? ProviderID(rawValue: target.modelID.rawValue)
     return MacTargetLabelFormatter.make(
@@ -3326,6 +3435,7 @@ struct MacComposerView: View {
     let text = draftBinding.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines)
     guard (!text.isEmpty || !attachments.isEmpty),
       target != nil,
+      !isStarterBlocked,
       !hasConfigurationIssue,
       attachmentCompatibilityWarning == nil,
       !isStreaming,

@@ -7,6 +7,7 @@ import Observation
 @Observable
 final class AppModel {
   let providers: ProviderManagementModel
+  let starterPreview: StarterPreviewModel
   let chats: ChatManagementModel
   let library: LibraryManagementModel
   let projects: ProjectManagementModel
@@ -73,6 +74,10 @@ final class AppModel {
       stateStore: UserDefaultsThemeStateStore(storageKey: "byokchat.themeState.v1")
     )
 
+    let starterPreviewModel = StarterPreviewModel(
+      service: coreServices.starterPreviewService,
+      defaults: defaults
+    )
     let providerModel = ProviderManagementModel(
       registry: coreServices.providerRegistry,
       workspace: coreServices.providerWorkspace,
@@ -90,6 +95,15 @@ final class AppModel {
       projectWorkspace: coreServices.projectWorkspace,
       resolveDefaultAccountID: { [weak providerModel] in providerModel?.defaultAccountID }
     )
+    chatModel.canUseStarterPreview = { [weak starterPreviewModel] in
+      starterPreviewModel?.canSend ?? false
+    }
+    chatModel.onStarterMessageSent = { [weak starterPreviewModel] in
+      starterPreviewModel?.recordStarterMessageSent()
+    }
+    providerModel.onAccountCreated = { [weak starterPreviewModel] kind in
+      starterPreviewModel?.recordConnectionCreated(kind: kind)
+    }
     let libraryModel = LibraryManagementModel(store: coreServices.libraryStore)
     let mcpModel = MCPManagementModel(
       runtime: coreServices.mcpRuntime,
@@ -100,6 +114,7 @@ final class AppModel {
     )
 
     providers = providerModel
+    starterPreview = starterPreviewModel
     projects = projectModel
     chats = chatModel
     let backgroundKeeper = BackgroundActivityKeeper { [weak chatModel] in
@@ -216,6 +231,14 @@ final class AppModel {
     guard !hasLoaded, startupCompositionFailure == nil else { return }
     await providers.load()
     guard providers.errorMessage == nil else { return }
+    if providers.accounts.isEmpty {
+      Task { @MainActor [weak self] in
+        guard let self else { return }
+        await self.starterPreview.refreshIfNeeded(
+          hasConfiguredProviders: !self.providers.accounts.isEmpty
+        )
+      }
+    }
     await projects.load()
     guard projects.errorMessage == nil else { return }
     await mcp.load()

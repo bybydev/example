@@ -16,6 +16,8 @@ public struct BYOKCoreServices {
   public let credentialVault: any CredentialVault
   public let accountManager: ProviderAccountManager
   public let providerRuntime: ProviderRuntime
+  public let starterPreviewService: StarterPreviewService?
+  public let streamingRuntime: any ProviderStreamingRuntime
 
   public let fileBlobStore: FileAttachmentBlobStore
   public let conversationSearchIndex: ConversationSearchIndexStore
@@ -43,7 +45,8 @@ public struct BYOKCoreServices {
     mcpCredentialVault: any MCPCredentialVault,
     toolRuntime: ToolRuntime = ToolRuntime(),
     telemetryRecorder: TelemetryRecorder? = nil,
-    modelCatalog: ModelCatalogStore? = nil
+    modelCatalog: ModelCatalogStore? = nil,
+    starterPreviewService: StarterPreviewService? = nil
   ) throws {
     let providerRegistry = try ProviderRegistry.builtIn()
     self.init(
@@ -53,7 +56,8 @@ public struct BYOKCoreServices {
       mcpCredentialVault: mcpCredentialVault,
       toolRuntime: toolRuntime,
       telemetryRecorder: telemetryRecorder,
-      modelCatalog: modelCatalog
+      modelCatalog: modelCatalog,
+      starterPreviewService: starterPreviewService
     )
   }
 
@@ -68,7 +72,8 @@ public struct BYOKCoreServices {
     mcpCredentialVault: any MCPCredentialVault,
     toolRuntime: ToolRuntime = ToolRuntime(),
     telemetryRecorder: TelemetryRecorder? = nil,
-    modelCatalog: ModelCatalogStore? = nil
+    modelCatalog: ModelCatalogStore? = nil,
+    starterPreviewService: StarterPreviewService? = nil
   ) {
     self.environment = environment
     let telemetryRecorder = telemetryRecorder ?? environment.makeTelemetryRecorder()
@@ -102,6 +107,7 @@ public struct BYOKCoreServices {
       accounts: accountManager
     )
     self.providerRuntime = providerRuntime
+    self.starterPreviewService = starterPreviewService
 
     let fileBlobStore = FileAttachmentBlobStore(directory: layout.filesDirectory)
     self.fileBlobStore = fileBlobStore
@@ -162,8 +168,16 @@ public struct BYOKCoreServices {
     )
     self.conversationToolRuntime = conversationToolRuntime
 
+    let streamingRuntime: any ProviderStreamingRuntime =
+      starterPreviewService != nil
+      ? RoutingProviderStreamingRuntime(
+        primary: providerRuntime,
+        starterPreview: starterPreviewService
+      )
+      : providerRuntime
+    self.streamingRuntime = streamingRuntime
     let chatRuntime = ChatRuntime(
-      providerRuntime: providerRuntime,
+      providerRuntime: streamingRuntime,
       providerWorkspace: providerWorkspace,
       conversations: conversationStore,
       toolRuntime: conversationToolRuntime,
@@ -210,16 +224,27 @@ public struct BYOKCoreServices {
     public static func secure(
       environment: BYOKStorageEnvironment,
       toolRuntime: ToolRuntime = ToolRuntime(),
-      telemetryRecorder: TelemetryRecorder? = nil
+      telemetryRecorder: TelemetryRecorder? = nil,
+      starterPreviewConfiguration: StarterPreviewConfiguration? = .fromBundle()
     ) throws -> BYOKCoreServices {
-      try BYOKCoreServices(
+      let starterPreviewService: StarterPreviewService? = starterPreviewConfiguration.map { config in
+        let installationStore = UserDefaultsStarterInstallationIDStore(
+          suiteName: environment.userDefaultsSuiteName
+        )
+        return StarterPreviewService(
+          configuration: config,
+          installationIDStore: installationStore
+        )
+      }
+      return try BYOKCoreServices(
         environment: environment,
         credentialVault: KeychainCredentialVault(service: environment.credentialService),
         mcpCredentialVault: KeychainMCPCredentialVault(
           service: environment.mcpCredentialService
         ),
         toolRuntime: toolRuntime,
-        telemetryRecorder: telemetryRecorder
+        telemetryRecorder: telemetryRecorder,
+        starterPreviewService: starterPreviewService
       )
     }
 

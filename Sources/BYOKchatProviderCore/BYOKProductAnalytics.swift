@@ -24,11 +24,16 @@ public enum BYOKProductAnalyticsEvent: String, CaseIterable, Sendable {
   case featureOpened = "feature_opened"
   case analyticsRangeSelected = "analytics_range_selected"
   case upgradeRequested = "upgrade_requested"
+  case starterPreviewFirstMessageSent = "starter_preview_first_message_sent"
+  case starterPreviewQuotaExhausted = "starter_preview_quota_exhausted"
+  case starterPreviewGetKeyOpened = "starter_preview_get_key_opened"
+  case connectionCreatedAfterStarter = "connection_created_after_starter"
 }
 
 /// Only fixed categories may be uploaded; never content or resource identifiers.
 public enum BYOKProductAnalyticsDimension: String, Sendable {
   case anthropic, openai, xai, gemini, meta, deepseek, zai, moonshot, minimax, qwen, mistral, groq, together, fireworks, openrouter, nvidia, ollama, lmstudio, custom
+  case starterPreview = "starter_preview"
   case image, file, mixed
   case message, code, diagram, reasoning
   case providers, library, projects, mcp, analytics, settings, themes
@@ -61,7 +66,10 @@ public enum BYOKProductAnalyticsDimension: String, Sendable {
   }
 
   public static func provider(_ id: ProviderID?) -> Self {
-    Self(providerKind: id.map { ProviderKind(providerID: $0) } ?? .openAICompatible)
+    if let id, StarterPreviewTarget.isStarterProvider(id) {
+      return .starterPreview
+    }
+    return Self(providerKind: id.map { ProviderKind(providerID: $0) } ?? .openAICompatible)
   }
 
   public init(range: UsageAnalyticsRange) {

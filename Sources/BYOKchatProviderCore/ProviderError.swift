@@ -89,6 +89,8 @@ public enum ProviderError: Error, LocalizedError, Sendable, Equatable {
   case authenticationFailed
   case permissionDenied
   case insufficientCredits
+  case starterQuotaExhausted
+  case starterUnavailable(String)
   case rateLimited(retryAfter: String?)
   case modelUnavailable
   case invalidEndpoint
@@ -131,6 +133,9 @@ public enum ProviderError: Error, LocalizedError, Sendable, Equatable {
     case .authenticationFailed: "The provider rejected the API key."
     case .permissionDenied: "The provider denied this request."
     case .insufficientCredits: "The provider account has insufficient credit or quota."
+    case .starterQuotaExhausted:
+      "You've used all your free Starter Preview messages. Add your own API key to continue chatting."
+    case .starterUnavailable(let message): message
     case .rateLimited: "The provider rate limited this request."
     case .modelUnavailable: "The selected model is unavailable."
     case .invalidEndpoint: "The provider endpoint could not be found."

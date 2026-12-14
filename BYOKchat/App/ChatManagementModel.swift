@@ -35,6 +35,8 @@ final class ChatManagementModel {
   var onFileReferencesChanged: (() -> Void)?
   var onNewChatDiscarded: (() async -> Void)?
   var onTurnOutcome: ((ConversationID, Bool, Bool) -> Void)?
+  var canUseStarterPreview: () -> Bool = { false }
+  var onStarterMessageSent: (() -> Void)?
   var backgroundKeeper: BackgroundActivityKeeper?
 
   private static let maxHydratedConversations = 12
@@ -620,6 +622,24 @@ final class ChatManagementModel {
     var createdID: ConversationID?
     do {
       let accounts = await providerWorkspace.allAccounts().filter(\.isEnabled)
+      if accounts.isEmpty, projectID == nil, canUseStarterPreview() {
+        let systemPrompt = AppPreferencesModel.normalizedSystemPrompt(preferences.defaultSystemPrompt)
+        let id = ConversationID()
+        createdID = id
+        if managedNewChat { ownedNewChatIDs.insert(id) }
+        let conversation = try await conversationStore.createConversation(
+          providerID: StarterPreviewTarget.providerID,
+          accountID: StarterPreviewTarget.accountID,
+          modelID: StarterPreviewTarget.modelID,
+          systemPrompt: systemPrompt,
+          options: .init(),
+          id: id,
+          isIOSNewChat: managedNewChat ? true : nil
+        )
+        setHydratedConversation(conversation)
+        try await reloadSnapshot()
+        return conversation.id
+      }
       guard !accounts.isEmpty else {
         throw ProviderError.invalidRequest("Configure a provider account before creating a chat.")
       }
@@ -1067,6 +1087,11 @@ final class ChatManagementModel {
             reportedPersistence = true
             finishSendPreparation(conversationID, committed: true, action: action)
             onMessagePersisted?(true)
+            let activeProviderID = hydratedConversations[conversationID]?.providerID
+              ?? summary(conversationID)?.providerID
+            if let activeProviderID, StarterPreviewTarget.isStarterProvider(activeProviderID) {
+              onStarterMessageSent?()
+            }
             switch action {
             case .send(_, let attachments, _):
               if !attachments.isEmpty {

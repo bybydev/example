@@ -28,6 +28,7 @@ final class ProviderManagementModel {
   private(set) var defaultAccountID: ProviderAccountID?
   var isBusy = false
   var errorMessage: String?
+  var onAccountCreated: ((ProviderKind) -> Void)?
 
   private let registry: ProviderRegistry
   private let workspace: ProviderWorkspaceStore
@@ -216,6 +217,7 @@ final class ProviderManagementModel {
       )
       try await reloadSnapshot()
       BYOKAppAnalytics.track(.connectionCreated, dimension: .init(providerKind: kind))
+      onAccountCreated?(kind)
       return account.id
     } catch {
       BYOKAppAnalytics.reportError(

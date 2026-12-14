@@ -20,6 +20,12 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>BYOKStarterProxyBaseURL</key>
+	<string>$(BYOK_STARTER_PROXY_URL)</string>
+	<key>BYOKStarterAppID</key>
+	<string>$(BYOK_STARTER_APP_ID)</string>
+	<key>BYOKStarterAppKey</key>
+	<string>$(AI_PROXY_APP_KEY_BYOKCHAT)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSAppTransportSecurity</key>

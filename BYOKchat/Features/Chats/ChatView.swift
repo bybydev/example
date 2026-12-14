@@ -151,6 +151,7 @@ struct ChatView: View {
   @State var activeAttachmentImportCount = 0
   @State var attachmentImportGeneration = 0
   @State var showConnections = false
+  @State var showStarterPreviewInfo = false
   @State var showProjectEditorSheet = false
   @State var showChatSettings = false
   @State var showTargetSettings = false
@@ -530,7 +531,10 @@ struct ChatView: View {
           Button("Tools", systemImage: "wrench.and.screwdriver") {
             showToolSettings = true
           }
-          .disabled(conversation == nil)
+          .disabled(
+            conversation == nil
+              || conversation.map(StarterPreviewTarget.isStarterConversation) == true
+          )
           if project != nil {
             Button("Project Settings", systemImage: "folder.badge.gearshape") {
               showProjectEditorSheet = true
@@ -652,6 +656,23 @@ struct ChatView: View {
             }
         }
       }
+    }
+    .sheet(isPresented: $showStarterPreviewInfo) {
+      if let starterPreview = appModel?.starterPreview {
+        StarterPreviewInfoSheet(availability: starterPreview.availability) {
+          showConnections = true
+        }
+        .presentationDetents([.medium])
+        .presentationDragIndicator(.visible)
+      }
+    }
+    .sheet(isPresented: $showConnections) {
+      NavigationStack {
+        ProvidersView(model: providers) {
+          migrateStarterConversationToConnectedProviderIfNeeded()
+        }
+      }
+      .presentationDragIndicator(.visible)
     }
     .sheet(item: $editTarget) { message in
       let blockedReason: String? = {

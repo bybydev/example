@@ -121,7 +121,14 @@ final class MacChatSessionModel {
   private(set) var newChatSystemPromptOverride: String?
   private(set) var newChatOptions = ProviderRequestOptions()
   private(set) var newChatMCPConfiguration: MCPChatToolConfiguration?
+  static let starterTarget = MacChatTarget(
+    accountID: StarterPreviewTarget.accountID,
+    modelID: StarterPreviewTarget.modelID,
+    reasoning: nil
+  )
+
   var errorMessage: String?
+  var starterPreview: MacStarterPreviewModel?
   var onSummariesChanged: (([ChatConversation]) -> Void)?
   var onFileReferencesChanged: (() -> Void)?
 
@@ -154,7 +161,8 @@ final class MacChatSessionModel {
     services: BYOKCoreServices,
     providers: MacProviderModel,
     preferences: MacPreferencesModel,
-    initialSummaries: [ChatConversation]
+    initialSummaries: [ChatConversation],
+    starterPreview: MacStarterPreviewModel? = nil
   ) {
     self.init(
       store: services.conversationStore,
@@ -165,7 +173,8 @@ final class MacChatSessionModel {
       preferences: preferences,
       initialSummaries: initialSummaries,
       isTemporary: false,
-      temporaryBlobs: nil
+      temporaryBlobs: nil,
+      starterPreview: starterPreview
     )
   }
 
@@ -174,7 +183,8 @@ final class MacChatSessionModel {
   static func makeTemporary(
     services: BYOKCoreServices,
     providers: MacProviderModel,
-    preferences: MacPreferencesModel
+    preferences: MacPreferencesModel,
+    starterPreview: MacStarterPreviewModel? = nil
   ) -> MacChatSessionModel {
     let temporaryBlobs = InMemoryAttachmentBlobStore()
     let temporaryStore = ConversationStore(
@@ -183,7 +193,7 @@ final class MacChatSessionModel {
       searchIndex: nil
     )
     let temporaryRuntime = ChatRuntime(
-      providerRuntime: services.providerRuntime,
+      providerRuntime: services.streamingRuntime,
       providerWorkspace: services.providerWorkspace,
       conversations: temporaryStore,
       toolRuntime: nil,
@@ -198,7 +208,8 @@ final class MacChatSessionModel {
       preferences: preferences,
       initialSummaries: [],
       isTemporary: true,
-      temporaryBlobs: temporaryBlobs
+      temporaryBlobs: temporaryBlobs,
+      starterPreview: starterPreview
     )
   }
 
@@ -211,7 +222,8 @@ final class MacChatSessionModel {
     preferences: MacPreferencesModel,
     initialSummaries: [ChatConversation],
     isTemporary: Bool = false,
-    temporaryBlobs: InMemoryAttachmentBlobStore? = nil
+    temporaryBlobs: InMemoryAttachmentBlobStore? = nil,
+    starterPreview: MacStarterPreviewModel? = nil
   ) {
     self.store = store
     self.runtime = runtime
@@ -221,6 +233,7 @@ final class MacChatSessionModel {
     self.preferences = preferences
     self.isTemporary = isTemporary
     self.temporaryBlobs = temporaryBlobs
+    self.starterPreview = starterPreview
     let sortedSummaries = Self.sorted(initialSummaries)
     conversationSummaries = sortedSummaries
     summariesByID = Dictionary(
@@ -293,6 +306,9 @@ final class MacChatSessionModel {
   }
 
   func configurationIssue(for conversation: ChatConversation) -> MacChatConfigurationIssue? {
+    if StarterPreviewTarget.isStarterConversation(conversation) {
+      return nil
+    }
     guard providers.definitions.contains(where: { $0.id == conversation.providerID }) else {
       return .providerMissing
     }
@@ -338,6 +354,10 @@ final class MacChatSessionModel {
       } else if availableModels.isEmpty {
         return .noModel(accountLabel: account.label)
       }
+      return .ready
+    }
+
+    if project == nil, providers.accounts.isEmpty, starterPreview?.canSend == true {
       return .ready
     }
 
@@ -741,11 +761,20 @@ final class MacChatSessionModel {
 
   func target(for conversationID: ConversationID?) -> MacChatTarget? {
     guard let conversationID else {
-      return newChatTarget ?? providers.preferredTarget()
+      if let explicit = newChatTarget ?? providers.preferredTarget() {
+        return explicit
+      }
+      if newChatProjectID == nil, providers.accounts.isEmpty, starterPreview?.canSend == true {
+        return Self.starterTarget
+      }
+      return nil
     }
 
     let conversation = hydratedConversations[conversationID] ?? summary(conversationID)
     guard let conversation else { return providers.preferredTarget() }
+    if StarterPreviewTarget.isStarterConversation(conversation) {
+      return Self.starterTarget
+    }
     let reasoning = providers.capabilities(accountID: conversation.accountID, modelID: conversation.modelID)
       .reasoning.normalize(conversation.options.reasoning)
     return MacChatTarget(
@@ -753,6 +782,11 @@ final class MacChatSessionModel {
       modelID: conversation.modelID,
       reasoning: reasoning
     )
+  }
+
+  func migrateStarterConversationToPreferredProvider(_ conversationID: ConversationID) async -> Bool {
+    guard let preferred = providers.preferredTarget() else { return false }
+    return await applyTarget(preferred, conversationID: conversationID)
   }
 
   func applyTarget(_ target: MacChatTarget, conversationID: ConversationID?) async -> Bool {
@@ -926,6 +960,44 @@ final class MacChatSessionModel {
     if let conversationID {
       await loadConversation(conversationID)
       guard hydratedConversations[conversationID] != nil else { return nil }
+    } else if newChatProjectID == nil,
+      providers.accounts.isEmpty,
+      starterPreview?.canSend == true
+    {
+      guard attachments.isEmpty else {
+        errorMessage = "Connect a provider to attach images and files."
+        newChatDraft = trimmed
+        return nil
+      }
+      do {
+        let systemPrompt = newChatSystemPromptOverride
+          ?? preferences.defaultSystemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        let conversation = try await store.createConversation(
+          providerID: StarterPreviewTarget.providerID,
+          accountID: StarterPreviewTarget.accountID,
+          modelID: StarterPreviewTarget.modelID,
+          systemPrompt: systemPrompt,
+          options: ProviderRequestOptions()
+        )
+        hydratedConversations[conversation.id] = conversation
+        draftValues[conversation.id] = trimmed
+        newChatDraft = ""
+        newChatProjectID = nil
+        newChatSystemPromptOverride = nil
+        newChatOptions = ProviderRequestOptions()
+        newChatMCPConfiguration = nil
+        effectiveID = conversation.id
+        try await reloadSummaries()
+      } catch {
+        MacAppAnalytics.reportError(
+          operation: "conv_create",
+          component: "chat_storage",
+          error: error
+        )
+        errorMessage = error.localizedDescription
+        newChatDraft = trimmed
+        return nil
+      }
     } else {
       guard let target = validatedNewChatTarget(),
         let account = providers.account(target.accountID), providers.isReady(account)
@@ -1045,7 +1117,13 @@ final class MacChatSessionModel {
         .reasoning.normalize(current.reasoning)
       return current
     }
-    return providers.preferredTarget()
+    if let preferred = providers.preferredTarget() {
+      return preferred
+    }
+    if providers.accounts.isEmpty, starterPreview?.canSend == true {
+      return Self.starterTarget
+    }
+    return nil
   }
 
   /// Sends a message from Quick Chat without mutating the main window's fresh
@@ -1064,7 +1142,44 @@ final class MacChatSessionModel {
     let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty || !attachments.isEmpty else { return nil }
 
-    guard let effectiveTarget = validateQuickChatTarget(target),
+    let effectiveTarget = validateQuickChatTarget(target)
+    if let effectiveTarget,
+      StarterPreviewTarget.isStarterAccount(effectiveTarget.accountID),
+      providers.accounts.isEmpty,
+      starterPreview?.canSend == true
+    {
+      guard attachments.isEmpty else {
+        errorMessage = "Connect a provider to attach images and files."
+        return nil
+      }
+      do {
+        let systemPrompt = preferences.defaultSystemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        let conversation = try await store.createConversation(
+          providerID: StarterPreviewTarget.providerID,
+          accountID: StarterPreviewTarget.accountID,
+          modelID: StarterPreviewTarget.modelID,
+          systemPrompt: systemPrompt,
+          options: ProviderRequestOptions()
+        )
+        hydratedConversations[conversation.id] = conversation
+        try await reloadSummaries()
+        setDraft("", conversationID: conversation.id)
+        startGeneration(conversationID: conversation.id, action: .send(trimmed, attachments))
+        return conversation.id
+      } catch {
+        if !isTemporary {
+          MacAppAnalytics.reportError(
+            operation: "conv_create",
+            component: "chat_storage",
+            error: error
+          )
+        }
+        errorMessage = error.localizedDescription
+        return nil
+      }
+    }
+
+    guard let effectiveTarget,
       let account = providers.account(effectiveTarget.accountID),
       providers.isReady(account)
     else {
@@ -1240,6 +1355,7 @@ final class MacChatSessionModel {
         for try await event in stream {
           if case .turnStarted = event, !didStartTurn {
             didStartTurn = true
+            await self.recordStarterMessageSentIfNeeded(conversationID: conversationID)
             if !isTemporary {
               await self.trackAcceptedTurn(action)
             }
@@ -1379,6 +1495,13 @@ final class MacChatSessionModel {
       }
       await self.finishGeneration(conversationID)
     }
+  }
+
+  private func recordStarterMessageSentIfNeeded(conversationID: ConversationID) {
+    guard let resolvedProviderID = analyticsProviderID(conversationID: conversationID),
+      StarterPreviewTarget.isStarterProvider(resolvedProviderID)
+    else { return }
+    starterPreview?.recordStarterMessageSent()
   }
 
   private func analyticsProviderID(
