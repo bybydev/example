@@ -602,7 +602,7 @@ public actor ChatRuntime {
             tools: tools,
             requiredTailMessages: continuationMessages,
             capabilities: capabilities,
-            providerKind: account.kind
+            providerKind: resolvedKind
           )
           requestMessages = continuedContext.messages
           // Tool-round continuations rebuild context; the newest fetched bytes
