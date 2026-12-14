@@ -130,8 +130,10 @@ struct StarterPreviewTests {
         statusCode: 200,
         headers: [
           "content-type": "text/event-stream",
-          "x-quota-remaining": "9",
-          "x-quota-limit": "10",
+          "x-ai-proxy-usage-used": "1",
+          "x-ai-proxy-usage-remaining": "9",
+          "x-ai-proxy-usage-limit": "10",
+          "x-ai-proxy-usage-period": "lifetime",
         ],
         chunks: makeChunkStream(sseChunks)
       )
@@ -178,8 +180,10 @@ struct StarterPreviewTests {
       Issue.record("Expected updated available quota, got \(availability)")
       return
     }
+    #expect(quota.used == 1)
     #expect(quota.remaining == 9)
     #expect(quota.limit == 10)
+    #expect(quota.period == "lifetime")
   }
 
   @Test("Lifetime quota exceeded transitions availability to exhausted")
@@ -234,8 +238,10 @@ struct StarterPreviewTests {
         statusCode: 200,
         headers: [
           "content-type": "text/event-stream",
-          "x-quota-remaining": "9",
-          "x-quota-limit": "10",
+          "x-ai-proxy-usage-used": "1",
+          "x-ai-proxy-usage-remaining": "9",
+          "x-ai-proxy-usage-limit": "10",
+          "x-ai-proxy-usage-period": "lifetime",
         ],
         chunks: makeChunkStream(sseChunks)
       )

@@ -536,22 +536,28 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
     fallbackLimit: Int
   ) -> StarterPreviewQuota? {
     let rawRemaining =
-      headerValue("x-quota-remaining", in: headers)
+      headerValue("x-ai-proxy-usage-remaining", in: headers)
+      ?? headerValue("x-quota-remaining", in: headers)
       ?? headerValue("x-starter-remaining", in: headers)
     guard let rawRemaining, let remaining = Int(rawRemaining.trimmingCharacters(in: .whitespaces)) else {
       return nil
     }
     let rawLimit =
-      headerValue("x-quota-limit", in: headers)
+      headerValue("x-ai-proxy-usage-limit", in: headers)
+      ?? headerValue("x-quota-limit", in: headers)
       ?? headerValue("x-starter-limit", in: headers)
     let limit = rawLimit.flatMap { Int($0.trimmingCharacters(in: .whitespaces)) } ?? fallbackLimit
-    let used = max(0, limit - remaining)
+    let rawUsed = headerValue("x-ai-proxy-usage-used", in: headers)
+    let used = rawUsed.flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+      ?? max(0, limit - remaining)
+    let period = headerValue("x-ai-proxy-usage-period", in: headers)?
+      .trimmingCharacters(in: .whitespacesAndNewlines)
     return StarterPreviewQuota(
       limit: limit,
       used: used,
       remaining: remaining,
       totalRemaining: remaining,
-      period: "lifetime"
+      period: (period?.isEmpty == false ? period : "lifetime")
     )
   }
 
@@ -689,7 +695,7 @@ private struct ProxyErrorEnvelopeWire: Decodable {
   let error: ProxyErrorBodyWire?
 }
 
-private struct UsageWire: Decodable {
+private struct StarterUsageWire: Decodable {
   struct PromptTokensDetailsWire: Decodable {
     let cachedTokens: Int?
     enum CodingKeys: String, CodingKey {
@@ -706,12 +712,14 @@ private struct UsageWire: Decodable {
 
   let promptTokens: Int?
   let completionTokens: Int?
+  let promptCacheHitTokens: Int?
   let promptTokensDetails: PromptTokensDetailsWire?
   let completionTokensDetails: CompletionTokensDetailsWire?
 
   enum CodingKeys: String, CodingKey {
     case promptTokens = "prompt_tokens"
     case completionTokens = "completion_tokens"
+    case promptCacheHitTokens = "prompt_cache_hit_tokens"
     case promptTokensDetails = "prompt_tokens_details"
     case completionTokensDetails = "completion_tokens_details"
   }
@@ -720,7 +728,7 @@ private struct UsageWire: Decodable {
     ProviderUsage(
       inputTokens: promptTokens,
       outputTokens: completionTokens,
-      cachedInputTokens: promptTokensDetails?.cachedTokens,
+      cachedInputTokens: promptCacheHitTokens ?? promptTokensDetails?.cachedTokens,
       reasoningTokens: completionTokensDetails?.reasoningTokens
     )
   }
@@ -752,7 +760,7 @@ private struct ChatCompletionChunkWire: Decodable {
   let id: String?
   let model: String?
   let choices: [ChoiceWire]?
-  let usage: UsageWire?
+  let usage: StarterUsageWire?
   let error: ProxyErrorBodyWire?
 }
 
@@ -782,5 +790,5 @@ private struct ChatCompletionResponseWire: Decodable {
   let id: String?
   let model: String?
   let choices: [ChoiceWire]?
-  let usage: UsageWire?
+  let usage: StarterUsageWire?
 }
