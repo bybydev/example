@@ -27,7 +27,6 @@ public enum BYOKProductAnalyticsEvent: String, CaseIterable, Sendable {
   case starterPreviewFirstMessageSent = "starter_preview_first_message_sent"
   case starterPreviewQuotaExhausted = "starter_preview_quota_exhausted"
   case starterPreviewUnavailable = "starter_preview_unavailable"
-  case starterPreviewGetKeyOpened = "starter_preview_get_key_opened"
   case connectProviderOpened = "connect_provider_opened"
   case providerSetupStarted = "provider_setup_started"
   case connectionCreatedAfterStarter = "connection_created_after_starter"

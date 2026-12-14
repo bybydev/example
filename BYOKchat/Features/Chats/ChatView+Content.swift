@@ -74,23 +74,22 @@ private extension View {
 
 extension ChatView {
   private static let bottomAnchorID = "chat.timeline.bottom"
+  var freshChatContent: some View {
+    emptyChatContainer {
+      emptyStateContent
+    }
+    .safeAreaInset(edge: .bottom, spacing: 0) {
+      freshChatComposer
+    }
+  }
+
   @ViewBuilder
   func chatContent(_ conversation: ChatConversation) -> some View {
     let isUntouched = conversation.messages.isEmpty && !chats.isGenerating(conversation.id)
     Group {
       if isUntouched {
-        // An untouched chat has no scroll view: the empty state *is* the content
-        // area, centered between the nav bar and the composer.
-        VStack(spacing: 0) {
-          Spacer(minLength: 0)
+        emptyChatContainer {
           existingEmptyState(conversation)
-            .padding(.horizontal, 24)
-          Spacer(minLength: 0)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .contentShape(Rectangle())
-        .onTapGesture {
-          dismissKeyboard()
         }
       } else {
         scrollViewContent(conversation)
@@ -105,6 +104,60 @@ extension ChatView {
     .safeAreaInset(edge: .bottom, spacing: 0) {
       chatComposer(for: conversation, isGenerating: !isUntouched && chats.isGenerating(conversationID))
     }
+  }
+
+  private func emptyChatContainer<Content: View>(
+    @ViewBuilder content: @escaping () -> Content
+  ) -> some View {
+    GeometryReader { geometry in
+      ScrollView(.vertical) {
+        VStack(spacing: 0) {
+          content()
+            .padding(.horizontal, 24)
+            .padding(.vertical, 16)
+        }
+        .frame(maxWidth: .infinity, minHeight: geometry.size.height, alignment: .center)
+      }
+      .scrollIndicators(.hidden)
+      .scrollBounceBehavior(.basedOnSize)
+      .scrollDismissesKeyboard(.interactively)
+      .contentShape(Rectangle())
+      .onTapGesture {
+        dismissKeyboard()
+      }
+    }
+  }
+
+  private var freshChatComposer: some View {
+    let takePhotoAction: (() -> Void)? = CameraAuthorizationSupport.isCameraAvailable
+      ? { openCamera() }
+      : nil
+    let openPromptsAction: (() -> Void)? = appModel != nil
+      ? { showPromptsPicker = true }
+      : nil
+    return ChatInputComposer(
+      draft: $draft,
+      attachments: pendingAttachments,
+      activity: .idle,
+      isImportingAttachments: isImportingAttachments,
+      canSend: false,
+      targetSummary: "Set Up Provider",
+      targetDetails: "Set up a provider connection",
+      openTarget: { showConnections = true },
+      takePhoto: takePhotoAction,
+      pickPhoto: openPhotoPicker,
+      pickFile: openFileImporter,
+      pickFromLibrary: { openLibraryPicker() },
+      openPrompts: openPromptsAction,
+      projectFiles: project?.projectFiles ?? [],
+      attachProjectFile: { file in
+        Task { @MainActor in
+          await self.attachProjectFile(file)
+        }
+      },
+      removeAttachment: removePendingAttachment,
+      send: { showConnections = true }
+    )
   }
 
   private var jumpToLatestButton: some View {

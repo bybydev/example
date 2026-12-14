@@ -3562,28 +3562,6 @@ struct MacConnectionEditorView: View {
           }
         }
       }
-
-      if isCreate, let keyURL = StarterProviderGuide.keyURL(for: kind) {
-        settingsRow("") {
-          HStack(spacing: 8) {
-            Button {
-              MacAppAnalytics.track(
-                .starterPreviewGetKeyOpened,
-                dimension: .init(providerKind: kind)
-              )
-              NSWorkspace.shared.open(keyURL)
-            } label: {
-              Label("Get \(kind.displayName) API Key", systemImage: "arrow.up.right.square")
-                .font(.caption.weight(.medium))
-            }
-            .buttonStyle(.link)
-
-            Text("1. Create key → 2. Paste above")
-              .font(.caption)
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          }
-        }
-      }
     }
   }
 

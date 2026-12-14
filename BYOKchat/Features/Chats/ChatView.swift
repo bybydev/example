@@ -258,14 +258,7 @@ struct ChatView: View {
   }
 
   var body: some View {
-    Group {
-      switch subject {
-      case .fresh(let projectID):
-        freshContent(projectID)
-      case .existing:
-        existingContent
-      }
-    }
+    chatSurface
     .fullScreenCover(isPresented: $showCameraPicker) {
       CameraCaptureView(
         onCapture: { image in
@@ -455,11 +448,13 @@ struct ChatView: View {
     }
   }
 
-  /// The persisted-conversation surface. Everything here assumes the store
-  /// knows this conversation.
-  private var existingContent: some View {
+  /// Unified chat surface for both persisted chats and the no-provider setup
+  /// state so background, toolbar, composer, and keyboard layout stay identical.
+  private var chatSurface: some View {
     Group {
-      if let conversation {
+      if isFresh {
+        freshChatContent
+      } else if let conversation {
         chatContent(conversation)
       } else if chats.hasConversation(conversationID) && chats.failedToLoad(conversationID) {
         ContentUnavailableView {
@@ -522,7 +517,7 @@ struct ChatView: View {
             Button("Prompts", systemImage: "text.bubble") {
               showPromptsPicker = true
             }
-            .disabled(conversation == nil)
+            .disabled(!isFresh && conversation == nil)
           }
           Button("Chat Settings", systemImage: "slider.horizontal.3") {
             showChatSettings = true
@@ -539,7 +534,7 @@ struct ChatView: View {
           }
           // Use committed history state, so drafts and optimistic UI edits
           // cannot expose actions that need saved conversation content.
-          if chats.historyConversations.contains(where: { $0.id == conversationID }) {
+          if !isFresh, chats.historyConversations.contains(where: { $0.id == conversationID }) {
             Button("Usage", systemImage: "chart.bar.xaxis") {
               showUsage = true
             }
@@ -762,7 +757,8 @@ struct ChatView: View {
         chats.errorMessage = error.localizedDescription
       }
     }
-    .task(id: conversationID) {
+    .task(id: isFresh ? nil : conversationID) {
+      guard !isFresh else { return }
       let isSwitchingConversation = restoredDraftConversationID != nil
         && restoredDraftConversationID != conversationID
       if isSwitchingConversation {
@@ -796,8 +792,11 @@ struct ChatView: View {
       }
     }
     .onChange(of: draft) { _, value in
-      guard restoredDraftConversationID == conversationID else { return }
+      guard !isFresh, restoredDraftConversationID == conversationID else { return }
       chats.saveDraft(value, conversationID: conversationID)
+    }
+    .onChange(of: readiness, initial: true) { _, value in
+      if isFresh, value == .ready { onReadyForConversation() }
     }
   }
 
@@ -819,140 +818,6 @@ struct ChatView: View {
       } else {
         onDeleted(sourceProjectID)
       }
-    }
-  }
-
-  // MARK: Connection setup fallback (no configurable staged chat)
-
-  private func freshContent(_ projectID: ProjectID?) -> some View {
-    let takePhotoAction: (() -> Void)? = CameraAuthorizationSupport.isCameraAvailable
-      ? { openCamera() }
-      : nil
-    let openPromptsAction: (() -> Void)? = appModel != nil
-      ? { showPromptsPicker = true }
-      : nil
-    return ZStack {
-      theme.backgroundColor.ignoresSafeArea()
-      VStack(spacing: 0) {
-        Spacer(minLength: 52)
-        emptyStateContent
-          .padding(.horizontal, 24)
-        Spacer(minLength: 24)
-      }
-      .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .contentShape(Rectangle())
-    .onTapGesture {
-      dismissKeyboard()
-    }
-    .safeAreaInset(edge: .bottom, spacing: 0) {
-      ChatInputComposer(
-        draft: $draft,
-        attachments: pendingAttachments,
-        activity: .idle,
-        isImportingAttachments: isImportingAttachments,
-        canSend: false,
-        targetSummary: "Set Up Provider",
-        targetDetails: "Set up a provider connection",
-        openTarget: { showConnections = true },
-        takePhoto: takePhotoAction,
-        pickPhoto: openPhotoPicker,
-        pickFile: openFileImporter,
-        pickFromLibrary: { openLibraryPicker() },
-        openPrompts: openPromptsAction,
-        projectFiles: project?.projectFiles ?? [],
-        attachProjectFile: { file in
-          Task { @MainActor in
-            await self.attachProjectFile(file)
-          }
-        },
-        removeAttachment: removePendingAttachment,
-        send: { showConnections = true }
-      )
-    }
-    .toolbarBackground(.hidden, for: .navigationBar)
-    .toolbar {
-      ToolbarItem(placement: .topBarLeading) {
-        if !pushedFromStack {
-          Button("Open Sidebar", systemImage: "text.alignleft", action: openSidebar)
-            .labelStyle(.iconOnly)
-            .accessibilityLabel("Open sidebar")
-        }
-      }
-
-      if let project {
-        ToolbarItem(placement: .principal) {
-          HStack(spacing: 6) {
-            ProjectIconView(project: project, size: 20)
-            Text(project.name)
-              .font(.subheadline.weight(.semibold))
-              .lineLimit(1)
-          }
-          .accessibilityElement(children: .ignore)
-          .accessibilityLabel("Project \(project.name)")
-        }
-      }
-
-      ToolbarItemGroup(placement: .topBarTrailing) {
-        Button("New Chat", systemImage: "square.and.pencil", action: startNewChat)
-          .labelStyle(.iconOnly)
-
-        Menu {
-          if appModel != nil {
-            Button("Prompts", systemImage: "text.bubble") {
-              showPromptsPicker = true
-            }
-          }
-          Button("Chat Settings", systemImage: "slider.horizontal.3") {
-            showChatSettings = true
-          }
-          .disabled(true)
-          Button("Tools", systemImage: "wrench.and.screwdriver") {
-            showToolSettings = true
-          }
-          .disabled(true)
-          if project != nil {
-            Button("Project Settings", systemImage: "folder.badge.gearshape") {
-              showProjectEditorSheet = true
-            }
-          }
-        } label: {
-          Image(systemName: "ellipsis")
-        }
-        .accessibilityLabel("More options")
-      }
-    }
-    .sheet(isPresented: $showConnections) {
-      // Repair/setup from the chat: finishing returns straight to the
-      // now-ready composer instead of opening Settings.
-      ChatConnectionsSheet(providers: providers) {
-        showConnections = false
-      }
-      .presentationDragIndicator(.visible)
-    }
-    .sheet(isPresented: $showProjectEditorSheet) {
-      if let project {
-        ProjectEditorView(
-          project: project,
-          projects: projects,
-          providers: providers,
-          mcp: mcp
-        )
-        .presentationDragIndicator(.visible)
-      } else {
-        NavigationStack {
-          ContentUnavailableView("Project Unavailable", systemImage: "folder")
-            .toolbar {
-              ToolbarItem(placement: .confirmationAction) {
-                Button("Done") { showProjectEditorSheet = false }
-              }
-            }
-        }
-      }
-    }
-    .onChange(of: readiness, initial: true) { _, value in
-      if value == .ready { onReadyForConversation() }
     }
   }
 

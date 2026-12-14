@@ -23,7 +23,6 @@ struct ConnectionEditorView: View {
   let onFinished: (() -> Void)?
 
   @Environment(\.dismiss) private var dismiss
-  @Environment(\.openURL) private var openURL
   @Environment(\.appFoundationTheme) private var theme
   @FocusState private var focusedField: FocusRequest?
 
@@ -782,24 +781,6 @@ struct ConnectionEditorView: View {
     if isCreate {
       if showsCredentialField {
         credentialField
-        if let keyURL = StarterProviderGuide.keyURL(for: kind) {
-          Button {
-            BYOKAppAnalytics.track(
-              .starterPreviewGetKeyOpened,
-              dimension: .init(providerKind: kind)
-            )
-            openURL(keyURL)
-          } label: {
-            HStack {
-              Label("Get \(kind.displayName) API Key", systemImage: "arrow.up.right.square")
-              Spacer()
-              Text("1. Create key → 2. Paste above")
-                .font(.caption)
-                .foregroundStyle(theme.secondaryForegroundColor)
-            }
-          }
-          .tint(theme.accentColor)
-        }
       } else {
         Label("No API key required", systemImage: "checkmark.shield")
           .foregroundStyle(theme.secondaryForegroundColor)

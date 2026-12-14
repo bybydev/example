@@ -372,13 +372,11 @@ public struct StarterProviderGuide: Identifiable, Sendable, Equatable {
   public let kind: ProviderKind
   public let badge: String
   public let summary: String
-  public let keyURL: URL
 
-  public init(kind: ProviderKind, badge: String, summary: String, keyURL: URL) {
+  public init(kind: ProviderKind, badge: String, summary: String) {
     self.kind = kind
     self.badge = badge
     self.summary = summary
-    self.keyURL = keyURL
   }
 
   /// Beginner-friendly providers with free tiers shown in the "Free to start"
@@ -387,43 +385,17 @@ public struct StarterProviderGuide: Identifiable, Sendable, Equatable {
     .init(
       kind: .gemini,
       badge: "Free tier",
-      summary: "Fast Gemini models with a generous free AI Studio key.",
-      keyURL: URL(string: "https://aistudio.google.com/apikey")!
+      summary: "Fast Gemini models with a generous free AI Studio key."
     ),
     .init(
       kind: .groq,
       badge: "Free tier",
-      summary: "Ultra-fast open models with instant free API access.",
-      keyURL: URL(string: "https://console.groq.com/keys")!
+      summary: "Ultra-fast open models with instant free API access."
     ),
     .init(
       kind: .openRouter,
       badge: "Free models",
-      summary: "One key for hundreds of models, including free tiers.",
-      keyURL: URL(string: "https://openrouter.ai/keys")!
+      summary: "One key for hundreds of models, including free tiers."
     ),
   ]
-
-  /// Direct API key management URL for built-in cloud providers.
-  public static func keyURL(for kind: ProviderKind) -> URL? {
-    switch kind {
-    case .openai: URL(string: "https://platform.openai.com/api-keys")
-    case .anthropic: URL(string: "https://console.anthropic.com/settings/keys")
-    case .gemini: URL(string: "https://aistudio.google.com/apikey")
-    case .xAI: URL(string: "https://console.x.ai")
-    case .deepSeek: URL(string: "https://platform.deepseek.com/api_keys")
-    case .openRouter: URL(string: "https://openrouter.ai/keys")
-    case .groq: URL(string: "https://console.groq.com/keys")
-    case .mistral: URL(string: "https://console.mistral.ai/api-keys")
-    case .together: URL(string: "https://api.together.xyz/settings/api-keys")
-    case .fireworks: URL(string: "https://fireworks.ai/account/api-keys")
-    case .nvidia: URL(string: "https://build.nvidia.com")
-    case .moonshot: URL(string: "https://platform.moonshot.ai/console/api-keys")
-    case .qwen: URL(string: "https://dashscope.console.aliyun.com/apiKey")
-    case .zAI: URL(string: "https://z.ai")
-    case .minimax: URL(string: "https://platform.minimax.io")
-    case .meta: URL(string: "https://llama.developer.meta.com")
-    case .ollama, .lmStudio, .openAICompatible: nil
-    }
-  }
 }
