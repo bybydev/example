@@ -146,6 +146,12 @@ extension ChatView {
     } else {
       openPromptsAction = nil
     }
+    let pickFromLibraryAction: (() -> Void)?
+    if isStarter {
+      pickFromLibraryAction = nil
+    } else {
+      pickFromLibraryAction = { openLibraryPicker() }
+    }
 
     return ChatInputComposer(
       draft: $draft,
@@ -166,7 +172,7 @@ extension ChatView {
       takePhoto: takePhotoAction,
       pickPhoto: openPhotoPicker,
       pickFile: openFileImporter,
-      pickFromLibrary: isStarter ? nil : openLibraryPicker,
+      pickFromLibrary: pickFromLibraryAction,
       openPrompts: openPromptsAction,
       projectFiles: projectFiles,
       attachProjectFile: { file in
@@ -320,11 +326,9 @@ extension ChatView {
         }
 
         if let handoff = starterHandoffKind(for: conversation) {
-          let chooseModelAction: (() -> Void)? = if case .switchToConnectedProvider = handoff {
-            { showTargetSettings = true }
-          } else {
-            nil
-          }
+          let chooseModelAction: (() -> Void)? = handoff.allowsModelChoice
+            ? { showTargetSettings = true }
+            : nil
           StarterPreviewHandoffCard(
             kind: handoff,
             primaryAction: {
@@ -2225,11 +2229,9 @@ extension ChatView {
   func existingEmptyState(_ conversation: ChatConversation) -> some View {
     if StarterPreviewTarget.isStarterConversation(conversation) {
       if let handoff = starterHandoffKind(for: conversation) {
-        let chooseModelAction: (() -> Void)? = if case .switchToConnectedProvider = handoff {
-          { showTargetSettings = true }
-        } else {
-          nil
-        }
+        let chooseModelAction: (() -> Void)? = handoff.allowsModelChoice
+          ? { showTargetSettings = true }
+          : nil
         StarterPreviewHandoffCard(
           kind: handoff,
           primaryAction: {

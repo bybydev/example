@@ -365,7 +365,7 @@ struct ProvidersView: View {
               addConnection(initialKind: guide.kind)
             } label: {
               HStack(spacing: 12) {
-                ProviderLogoView(kind: guide.kind, size: 32)
+                ConnectionProviderMark(kind: guide.kind, size: 32)
                 VStack(alignment: .leading, spacing: 2) {
                   HStack(spacing: 6) {
                     Text(guide.kind.displayName)

@@ -407,11 +407,9 @@ struct MacChatPane: View {
               openProviders: manageProviders
             )
           } else if let handoff = starterHandoffKind {
-            let chooseModelAction: (() -> Void)? = if case .switchToConnectedProvider = handoff {
-              { showingTargetPopover = true }
-            } else {
-              nil
-            }
+            let chooseModelAction: (() -> Void)? = handoff.allowsModelChoice
+              ? { showingTargetPopover = true }
+              : nil
             MacStarterPreviewHandoffCard(
               kind: handoff,
               primaryAction: {

@@ -310,7 +310,7 @@ struct MacProviderManagementView: View {
                 route = .create(guide.kind, returnTo: .list)
               } label: {
                 HStack(spacing: 12) {
-                  MacProviderLogoView(kind: guide.kind, size: 30)
+                  MacProviderMark(kind: guide.kind, size: 30, isReady: true)
                   VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                       Text(guide.kind.displayName)

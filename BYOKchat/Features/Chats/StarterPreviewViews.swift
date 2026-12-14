@@ -124,6 +124,11 @@ struct StarterPreviewHandoffCard: View {
     case exhausted
     case unavailable(String)
     case switchToConnectedProvider(accountLabel: String)
+
+    var allowsModelChoice: Bool {
+      if case .switchToConnectedProvider = self { return true }
+      return false
+    }
   }
 
   let kind: Kind
