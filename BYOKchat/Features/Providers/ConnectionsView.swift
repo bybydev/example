@@ -458,6 +458,9 @@ struct ProvidersView: View {
       currentCount: model.accounts.count,
       hasPro: purchaseManager.hasPro
     ) {
+      if let initialKind {
+        BYOKAppAnalytics.track(.providerSetupStarted, dimension: .init(providerKind: initialKind))
+      }
       selectedInitialKind = initialKind
       showAddConnection = true
     } else {
@@ -693,6 +696,7 @@ private struct SupportedProvidersCatalogView: View {
         currentCount: model.accounts.count,
         hasPro: purchaseManager.hasPro
       ) {
+        BYOKAppAnalytics.track(.providerSetupStarted, dimension: .init(providerKind: candidate))
         pendingCreate = KindSelection(kind: candidate)
       } else {
         showProUpsell = true
@@ -722,6 +726,224 @@ private struct SupportedProvidersCatalogView: View {
             .background(Color.green.opacity(0.14), in: Capsule())
             .fixedSize()
         }
+      }
+      .padding(.vertical, 2)
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .listRowBackground(theme.surfaceColor)
+    .listRowSeparatorTint(theme.borderColor)
+  }
+}
+
+/// Sheet wrapper that locks its initial root (`ConnectProviderPickerView` when
+/// empty, `ProvidersView` otherwise) so creating the first account does not
+/// swap the root view mid-dismissal.
+struct ChatConnectionsSheet: View {
+  @Bindable var providers: ProviderManagementModel
+  let onConnectionReady: () -> Void
+  @State private var startsWithPicker: Bool
+
+  init(
+    providers: ProviderManagementModel,
+    onConnectionReady: @escaping () -> Void
+  ) {
+    self.providers = providers
+    self.onConnectionReady = onConnectionReady
+    _startsWithPicker = State(initialValue: providers.accounts.isEmpty)
+  }
+
+  var body: some View {
+    NavigationStack {
+      if startsWithPicker {
+        ConnectProviderPickerView(model: providers, onConnectionReady: onConnectionReady)
+      } else {
+        ProvidersView(model: providers, onConnectionReady: onConnectionReady)
+      }
+    }
+  }
+}
+
+/// Direct searchable provider picker presented when connecting a first provider
+/// from an empty or Starter Preview chat. Tapping any provider pushes straight
+/// into `ConnectionEditorView` without nested sheets.
+struct ConnectProviderPickerView: View {
+  @Bindable var model: ProviderManagementModel
+  let onConnectionReady: () -> Void
+
+  @Environment(\.dismiss) private var dismiss
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var searchText = ""
+  @State private var selectedKind: ProviderKind?
+
+  private var trimmedQuery: String {
+    searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private var freeGuideKinds: Set<ProviderKind> {
+    Set(StarterProviderGuide.freeToStart.map(\.kind))
+  }
+
+  private var filteredFreeGuides: [StarterProviderGuide] {
+    let query = trimmedQuery
+    guard !query.isEmpty else { return StarterProviderGuide.freeToStart }
+    return StarterProviderGuide.freeToStart.filter {
+      $0.kind.matchesProviderSearch(query)
+        || $0.badge.localizedCaseInsensitiveContains(query)
+        || $0.summary.localizedCaseInsensitiveContains(query)
+    }
+  }
+
+  private var filteredCloud: [ProviderKind] {
+    let query = trimmedQuery
+    let base = query.isEmpty
+      ? ProviderKind.cloudCatalog.filter { !freeGuideKinds.contains($0) }
+      : ProviderKind.cloudCatalog.filter { !freeGuideKinds.contains($0) && $0.matchesProviderSearch(query) }
+    return base
+  }
+
+  private var filteredLocalAndCustom: [ProviderKind] {
+    let query = trimmedQuery
+    guard !query.isEmpty else { return ProviderKind.localAndCustomCatalog }
+    return ProviderKind.localAndCustomCatalog.filter { $0.matchesProviderSearch(query) }
+  }
+
+  var body: some View {
+    List {
+      if filteredFreeGuides.isEmpty && filteredCloud.isEmpty && filteredLocalAndCustom.isEmpty {
+        ContentUnavailableView.search(text: searchText)
+          .listRowBackground(Color.clear)
+      } else {
+        if !filteredFreeGuides.isEmpty {
+          Section {
+            ForEach(filteredFreeGuides) { guide in
+              freeGuideRow(guide)
+            }
+          } header: {
+            Text("Free to Start")
+              .foregroundStyle(theme.secondaryForegroundColor)
+          }
+        }
+
+        if !filteredCloud.isEmpty {
+          Section {
+            ForEach(filteredCloud, id: \.self) { candidate in
+              providerRow(candidate)
+            }
+          } header: {
+            Text("Cloud Providers")
+              .foregroundStyle(theme.secondaryForegroundColor)
+          }
+        }
+
+        if !filteredLocalAndCustom.isEmpty {
+          Section {
+            ForEach(filteredLocalAndCustom, id: \.self) { candidate in
+              providerRow(candidate)
+            }
+          } header: {
+            Text("Local & Custom")
+              .foregroundStyle(theme.secondaryForegroundColor)
+          }
+        }
+      }
+    }
+    .listStyle(.insetGrouped)
+    .scrollContentBackground(.hidden)
+    .foregroundStyle(theme.primaryForegroundColor)
+    .background(AppThemeBackground(theme: theme))
+    .navigationTitle("Connect Provider")
+    .navigationBarTitleDisplayMode(.inline)
+    .searchable(text: $searchText, prompt: "Search providers")
+    .toolbar {
+      ToolbarItem(placement: .cancellationAction) {
+        Button("Close") { dismiss() }
+      }
+    }
+    .task {
+      if model.definitions.isEmpty {
+        await model.load()
+      }
+    }
+    .navigationDestination(item: $selectedKind) { kind in
+      ConnectionEditorView(
+        model: model,
+        initialKind: kind,
+        onFinished: {
+          selectedKind = nil
+          onConnectionReady()
+          Task { @MainActor in
+            await Task.yield()
+            dismiss()
+          }
+        }
+      )
+      .navigationBarBackButtonHidden(true)
+    }
+  }
+
+  private func freeGuideRow(_ guide: StarterProviderGuide) -> some View {
+    Button {
+      BYOKAppAnalytics.track(.providerSetupStarted, dimension: .init(providerKind: guide.kind))
+      selectedKind = guide.kind
+    } label: {
+      HStack(spacing: 12) {
+        ConnectionProviderMark(kind: guide.kind, size: 32)
+        VStack(alignment: .leading, spacing: 2) {
+          HStack(spacing: 6) {
+            Text(guide.kind.pickerTitle)
+              .font(.body.weight(.medium))
+              .foregroundStyle(theme.primaryForegroundColor)
+              .lineLimit(1)
+            Text(guide.badge)
+              .font(.caption2.weight(.semibold))
+              .foregroundStyle(theme.accentColor)
+              .padding(.horizontal, 6)
+              .padding(.vertical, 2)
+              .background(theme.accentColor.opacity(0.12), in: Capsule())
+              .fixedSize()
+          }
+          Text(guide.summary)
+            .font(.caption)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .lineLimit(2)
+        }
+        Spacer(minLength: 8)
+        Image(systemName: "chevron.right")
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(theme.secondaryForegroundColor.opacity(0.65))
+      }
+      .padding(.vertical, 2)
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .listRowBackground(theme.surfaceColor)
+    .listRowSeparatorTint(theme.borderColor)
+  }
+
+  private func providerRow(_ candidate: ProviderKind) -> some View {
+    Button {
+      BYOKAppAnalytics.track(.providerSetupStarted, dimension: .init(providerKind: candidate))
+      selectedKind = candidate
+    } label: {
+      HStack(spacing: 12) {
+        ConnectionProviderMark(kind: candidate, size: 32)
+        VStack(alignment: .leading, spacing: 2) {
+          Text(candidate.pickerTitle)
+            .font(.body.weight(.medium))
+            .foregroundStyle(theme.primaryForegroundColor)
+            .lineLimit(1)
+          if let subtitle = candidate.pickerSubtitle {
+            Text(subtitle)
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .lineLimit(1)
+          }
+        }
+        Spacer(minLength: 8)
+        Image(systemName: "chevron.right")
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(theme.secondaryForegroundColor.opacity(0.65))
       }
       .padding(.vertical, 2)
       .contentShape(Rectangle())

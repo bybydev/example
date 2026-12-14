@@ -305,6 +305,11 @@ final class MacAppModel {
   func handleApplicationDidBecomeActive() {
     guard isReady, let providers else { return }
     scheduleBackgroundCatalogRefresh(for: providers)
+    if providers.accounts.isEmpty, let starterPreview {
+      Task { @MainActor in
+        await starterPreview.refreshIfNeeded(hasConfiguredProviders: false)
+      }
+    }
   }
 
   /// Refreshes product models after an import or destructive data mutation while

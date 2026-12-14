@@ -311,6 +311,9 @@ final class ChatManagementModel {
       let conversation = hydratedConversations[conversationID] ?? summary(conversationID)
     else { return nil }
     let resolvedProviderID = providerID ?? conversation.providerID
+    if StarterPreviewTarget.isStarterProvider(resolvedProviderID) {
+      return "\(StarterPreviewTarget.providerDisplayName) · \(StarterPreviewTarget.modelDisplayName)"
+    }
     let kind = ProviderKind(providerID: resolvedProviderID)
     let providerName = kind.displayName.isEmpty ? resolvedProviderID.rawValue : kind.displayName
     let modelID = conversation.modelID

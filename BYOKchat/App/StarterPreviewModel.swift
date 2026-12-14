@@ -20,6 +20,7 @@ final class StarterPreviewModel {
 
   private(set) var availability: StarterPreviewAvailability
   private(set) var isRefreshing = false
+  @ObservationIgnored private var didTrackUnavailableThisSession = false
 
   init(service: StarterPreviewService?, defaults: UserDefaults) {
     self.service = service
@@ -53,7 +54,7 @@ final class StarterPreviewModel {
     availability.remainingMessages
   }
 
-  var limitMessages: Int {
+  var limitMessages: Int? {
     availability.limitMessages
   }
 
@@ -110,6 +111,9 @@ final class StarterPreviewModel {
     if next.isExhausted, !defaults.bool(forKey: Self.quotaExhaustedTrackedKey) {
       defaults.set(true, forKey: Self.quotaExhaustedTrackedKey)
       BYOKAppAnalytics.track(.starterPreviewQuotaExhausted, dimension: .starterPreview)
+    } else if case .unavailable = next, !didTrackUnavailableThisSession {
+      didTrackUnavailableThisSession = true
+      BYOKAppAnalytics.track(.starterPreviewUnavailable, dimension: .starterPreview)
     }
   }
 }

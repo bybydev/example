@@ -316,9 +316,6 @@ struct MacChatPane: View {
                 if let id = retained.id {
                   revealedConversationIDs.insert(id)
                 }
-              },
-              onSelectStarterPrompt: { prompt in
-                send(prompt, [])
               }
             )
             .environment(\.macPreparedAnswers, retained.answers)
@@ -407,24 +404,7 @@ struct MacChatPane: View {
               openProviders: manageProviders
             )
           } else if let handoff = starterHandoffKind {
-            let chooseModelAction: (() -> Void)? = handoff.allowsModelChoice
-              ? { showingTargetPopover = true }
-              : nil
-            MacStarterPreviewHandoffCard(
-              kind: handoff,
-              primaryAction: {
-                switch handoff {
-                case .exhausted, .unavailable:
-                  manageProviders()
-                case .switchToConnectedProvider:
-                  guard let conversationID else { return }
-                  Task { @MainActor in
-                    _ = await chats.migrateStarterConversationToPreferredProvider(conversationID)
-                  }
-                }
-              },
-              secondaryAction: chooseModelAction
-            )
+            starterHandoffCard(for: handoff)
           }
 
           MacComposerView(
@@ -469,16 +449,52 @@ struct MacChatPane: View {
     }
   }
 
+  private func starterHandoffCard(for handoff: MacStarterPreviewHandoffCard.Kind) -> some View {
+    let secondaryTitle = handoff.allowsModelChoice ? "Choose Model" : "Try Again"
+    let secondaryAction: (() -> Void)?
+    switch handoff {
+    case .switchToConnectedProvider:
+      secondaryAction = { showingTargetPopover = true }
+    case .unavailable:
+      secondaryAction = {
+        Task { @MainActor in
+          await chats.starterPreview?.forceRefresh()
+        }
+      }
+    case .exhausted:
+      secondaryAction = nil
+    }
+    return MacStarterPreviewHandoffCard(
+      kind: handoff,
+      primaryAction: {
+        switch handoff {
+        case .exhausted, .unavailable:
+          MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+          manageProviders()
+        case .switchToConnectedProvider:
+          guard let conversationID else { return }
+          Task { @MainActor in
+            _ = await chats.migrateStarterConversationToPreferredProvider(conversationID)
+          }
+        }
+      },
+      secondaryTitle: secondaryTitle,
+      secondaryAction: secondaryAction
+    )
+  }
+
   private var starterHandoffKind: MacStarterPreviewHandoffCard.Kind? {
     let resolvedTarget = chats.target(for: conversationID)
     guard let resolvedTarget, StarterPreviewTarget.isStarterAccount(resolvedTarget.accountID) else {
+      // On an untouched empty new chat when BYOKCloud is unavailable,
+      // `guidedSetupHero(.noConnection)` already shows the clean "Connect your AI"
+      // screen without stacking a duplicate outage banner above the composer.
       if conversationID == nil,
         activeProject == nil,
         providers.accounts.isEmpty,
-        let starter = chats.starterPreview
+        chats.starterPreview?.isExhausted == true
       {
-        if starter.isExhausted { return .exhausted }
-        if let message = starter.unavailableMessage { return .unavailable(message) }
+        return .exhausted
       }
       return nil
     }
@@ -1437,7 +1453,6 @@ struct MacTranscriptView: View {
   let manageProviders: () -> Void
   let openProjects: () -> Void
   let onInitialLayoutReady: () -> Void
-  let onSelectStarterPrompt: ((String) -> Void)?
   @State private var retainedConversation: ChatConversation?
   @State private var retainedBottomSpace: CGFloat
   @State private var lastNavigationToken: UUID?
@@ -1487,8 +1502,7 @@ struct MacTranscriptView: View {
     chooseTarget: @escaping () -> Void,
     manageProviders: @escaping () -> Void,
     openProjects: @escaping () -> Void,
-    onInitialLayoutReady: @escaping () -> Void,
-    onSelectStarterPrompt: ((String) -> Void)? = nil
+    onInitialLayoutReady: @escaping () -> Void
   ) {
     _providers = Bindable(wrappedValue: providers)
     _chats = Bindable(wrappedValue: chats)
@@ -1505,7 +1519,6 @@ struct MacTranscriptView: View {
     self.manageProviders = manageProviders
     self.openProjects = openProjects
     self.onInitialLayoutReady = onInitialLayoutReady
-    self.onSelectStarterPrompt = onSelectStarterPrompt
     _retainedConversation = State(initialValue: initialConversation)
     _retainedBottomSpace = State(initialValue: bottomSpace)
     _hasRevealedInitialLayout = State(
@@ -1972,7 +1985,7 @@ struct MacTranscriptView: View {
     guard let target = resolvedTarget else { return nil }
     if StarterPreviewTarget.isStarterAccount(target.accountID) {
       let badge = chats.starterPreview?.badgeText ?? "Free"
-      return "Using \(StarterPreviewTarget.displayName) · \(badge)"
+      return "Using \(StarterPreviewTarget.providerDisplayName) · \(StarterPreviewTarget.modelDisplayName) · \(badge)"
     }
     let accountName = providers.account(target.accountID)?.label
       ?? conversation?.providerID.rawValue
@@ -1986,16 +1999,8 @@ struct MacTranscriptView: View {
   private func readyHeroView(subline: String?) -> some View {
     if activeTargetIsStarter {
       MacStarterPreviewEmptyHero(
-        badgeText: chats.starterPreview?.badgeText ?? "10 free",
-        isExhausted: chats.starterPreview?.isExhausted ?? false,
+        availability: chats.starterPreview?.availability ?? .unknown,
         compactLayout: compactLayout,
-        onSelectPrompt: { prompt in
-          if let onSelectStarterPrompt {
-            onSelectStarterPrompt(prompt)
-          } else {
-            chats.setDraft(prompt, conversationID: conversationID)
-          }
-        },
         onAddProvider: manageProviders
       )
     } else if compactLayout {
@@ -3331,6 +3336,7 @@ struct MacComposerView: View {
       if let starterPreview = chats.starterPreview {
         MacStarterPreviewInfoPopover(availability: starterPreview.availability) {
           showingStarterInfoPopover = false
+          MacAppAnalytics.track(.connectProviderOpened, dimension: .starterInfo)
           manageProviders()
         }
       }
@@ -3404,7 +3410,7 @@ struct MacComposerView: View {
     guard target != nil else { return "No provider configured" }
     if isStarterTarget {
       let badge = chats.starterPreview?.badgeText ?? "Free"
-      return "\(StarterPreviewTarget.displayName) · \(badge)"
+      return "\(StarterPreviewTarget.providerDisplayName) · \(StarterPreviewTarget.modelDisplayName) · \(badge)"
     }
     return "\(accountLabel) · \(modelLabel)"
   }
@@ -3413,7 +3419,7 @@ struct MacComposerView: View {
     guard let target else { return "No model" }
     if isStarterTarget {
       let badge = chats.starterPreview?.badgeText ?? "Free"
-      return "\(StarterPreviewTarget.displayName) · \(badge)"
+      return "\(StarterPreviewTarget.modelDisplayName) · \(badge)"
     }
     let providerID = selectedAccount?.providerID ?? selectedAccount?.kind.defaultProviderID
       ?? ProviderID(rawValue: target.modelID.rawValue)

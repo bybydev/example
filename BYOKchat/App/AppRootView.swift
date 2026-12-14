@@ -264,6 +264,11 @@ struct AppRootView: View {
         Task(priority: .utility) {
           await model.providers.refreshModelCatalogIfNeeded()
         }
+        if model.providers.accounts.isEmpty {
+          Task {
+            await model.starterPreview.refreshIfNeeded(hasConfiguredProviders: false)
+          }
+        }
       }
     }
     .sheet(isPresented: $isSettingsPresented) {

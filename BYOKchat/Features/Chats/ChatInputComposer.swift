@@ -171,8 +171,8 @@ struct ChatComposer: View {
     let isStarterPreview = StarterPreviewTarget.isStarterConversation(conversation)
     if isStarterPreview {
       let badge = starterBadgeText ?? "Free"
-      targetSummary = "\(StarterPreviewTarget.displayName) · \(badge)"
-      targetDetails = "\(StarterPreviewTarget.displayName) · \(badge)"
+      targetSummary = "\(StarterPreviewTarget.modelDisplayName) · \(badge)"
+      targetDetails = "\(StarterPreviewTarget.providerDisplayName) · \(StarterPreviewTarget.modelDisplayName) · \(badge)"
       allowsAttachments = false
     } else {
       let account = providers.accounts.first { $0.id == conversation.accountID }

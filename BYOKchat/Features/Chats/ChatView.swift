@@ -660,6 +660,7 @@ struct ChatView: View {
     .sheet(isPresented: $showStarterPreviewInfo) {
       if let starterPreview = appModel?.starterPreview {
         StarterPreviewInfoSheet(availability: starterPreview.availability) {
+          BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterInfo)
           showConnections = true
         }
         .presentationDetents([.medium])
@@ -667,10 +668,9 @@ struct ChatView: View {
       }
     }
     .sheet(isPresented: $showConnections) {
-      NavigationStack {
-        ProvidersView(model: providers) {
-          migrateStarterConversationToConnectedProviderIfNeeded()
-        }
+      ChatConnectionsSheet(providers: providers) {
+        showConnections = false
+        migrateStarterConversationToConnectedProviderIfNeeded()
       }
       .presentationDragIndicator(.visible)
     }
@@ -875,13 +875,10 @@ struct ChatView: View {
       }
     }
     .sheet(isPresented: $showConnections) {
-      NavigationStack {
-        // Repair/setup from the chat: finishing returns straight to the
-        // now-ready composer instead of opening Settings.
-        ProvidersView(model: providers) {
-          // Intentionally no further navigation; the sheet dismissal is the
-          // return path.
-        }
+      // Repair/setup from the chat: finishing returns straight to the
+      // now-ready composer instead of opening Settings.
+      ChatConnectionsSheet(providers: providers) {
+        showConnections = false
       }
       .presentationDragIndicator(.visible)
     }

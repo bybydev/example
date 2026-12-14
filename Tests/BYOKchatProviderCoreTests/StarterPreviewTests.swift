@@ -172,6 +172,8 @@ struct StarterPreviewTests {
     #expect(completed?.text == "Hello world!")
     #expect(completed?.providerID == StarterPreviewTarget.providerID)
     #expect(completed?.accountID == StarterPreviewTarget.accountID)
+    #expect(completed?.modelID == StarterPreviewTarget.modelID)
+    #expect(UsageAnalyticsFormatting.providerDisplayName(StarterPreviewTarget.providerID.rawValue) == "BYOKCloud")
     #expect(completed?.usage?.inputTokens == 12)
     #expect(completed?.usage?.outputTokens == 4)
 
@@ -340,5 +342,60 @@ struct StarterPreviewTests {
     let secondStore = UserDefaultsStarterInstallationIDStore(suiteName: suiteName)
     let secondID = await secondStore.loadOrCreateInstallationID()
     #expect(secondID == firstID)
+  }
+
+  @Test("Hard 5xx outage degrades to unavailable and recovers when status succeeds")
+  func outageDegradesAndRecovers() async {
+    let transport = MockStarterHTTPTransport(
+      dataResponse: ProviderHTTPResponse(
+        statusCode: 502,
+        headers: ["content-type": "text/html"],
+        data: Data("<html>Bad Gateway</html>".utf8)
+      )
+    )
+    let service = StarterPreviewService(
+      configuration: makeConfig(),
+      installationIDStore: InMemoryStarterInstallationIDStore(installationID: "install-uuid-12345678"),
+      transport: transport
+    )
+
+    let duringOutage = await service.refreshStatus()
+    if case .unavailable = duringOutage {
+      #expect(!duringOutage.canSend)
+    } else {
+      Issue.record("Expected unavailable during 502 outage, got \(duringOutage)")
+    }
+
+    let recoveredJSON = """
+      {
+        "app": { "id": "byokchat", "displayName": "BYOKchat" },
+        "enabled": true,
+        "plan": "free",
+        "usage": {
+          "limit": 10,
+          "used": 2,
+          "remaining": 8,
+          "period": "lifetime",
+          "resetsAt": null,
+          "credits": { "balance": 0 },
+          "totalRemaining": 8
+        }
+      }
+      """
+    await transport.setDataResponse(
+      ProviderHTTPResponse(
+        statusCode: 200,
+        headers: ["content-type": "application/json"],
+        data: Data(recoveredJSON.utf8)
+      )
+    )
+
+    let recovered = await service.refreshStatus()
+    guard case .available(let quota) = recovered else {
+      Issue.record("Expected recovered available quota, got \(recovered)")
+      return
+    }
+    #expect(recovered.canSend)
+    #expect(quota.remaining == 8)
   }
 }

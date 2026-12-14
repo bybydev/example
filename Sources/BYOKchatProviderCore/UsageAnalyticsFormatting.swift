@@ -97,6 +97,9 @@ public enum UsageAnalyticsFormatting {
     fallbackLabel: String? = nil
   ) -> String {
     let trimmedRaw = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    if StarterPreviewTarget.isStarterProvider(ProviderID(rawValue: trimmedRaw.lowercased())) {
+      return StarterPreviewTarget.providerDisplayName
+    }
     let kind = ProviderKind(providerID: ProviderID(rawValue: trimmedRaw.lowercased()))
     if !kind.displayName.isEmpty {
       return kind.displayName
@@ -124,6 +127,9 @@ public enum UsageAnalyticsFormatting {
   ) -> String {
     let trimmedID = rawModelID.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmedID.isEmpty else { return rawModelID }
+    if trimmedID == StarterPreviewTarget.modelID.rawValue {
+      return StarterPreviewTarget.modelDisplayName
+    }
 
     let sortedAccountIDs = modelsByAccount.keys.sorted { $0.rawValue < $1.rawValue }
     var manualFallback: String?

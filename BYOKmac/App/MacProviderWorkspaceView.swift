@@ -161,7 +161,7 @@ struct MacProviderManagementView: View {
           MacProviderKindPickerSheet(
             presentation: .embedded(backTitle: "AI Providers", onBack: { route = .list })
           ) { kind in
-            route = .create(kind, returnTo: .pickProvider)
+            startCreateProvider(kind, returnTo: .pickProvider)
           }
         case .supportedProviders:
           MacSupportedProvidersCatalogView(
@@ -169,7 +169,7 @@ struct MacProviderManagementView: View {
             backTitle: "AI Providers",
             onBack: { route = .list }
           ) { kind in
-            route = .create(kind, returnTo: .supportedProviders)
+            startCreateProvider(kind, returnTo: .supportedProviders)
           }
         case .create(let kind, let returnTo):
           MacConnectionEditorView(
@@ -307,7 +307,7 @@ struct MacProviderManagementView: View {
             ForEach(StarterProviderGuide.freeToStart) { guide in
               Button {
                 guard MacProAccess.requireProviderAccountCapacity(currentCount: model.accounts.count) else { return }
-                route = .create(guide.kind, returnTo: .list)
+                startCreateProvider(guide.kind, returnTo: .list)
               } label: {
                 HStack(spacing: 12) {
                   MacProviderMark(kind: guide.kind, size: 30, isReady: true)
@@ -352,12 +352,12 @@ struct MacProviderManagementView: View {
               .buttonStyle(MacActionButtonStyle(.primary))
             Button("Connect Ollama", systemImage: "desktopcomputer") {
               guard MacProAccess.requireProviderAccountCapacity(currentCount: model.accounts.count) else { return }
-              route = .create(.ollama, returnTo: .list)
+              startCreateProvider(.ollama, returnTo: .list)
             }
             .buttonStyle(MacActionButtonStyle(.secondary))
             Button("Connect LM Studio", systemImage: "server.rack") {
               guard MacProAccess.requireProviderAccountCapacity(currentCount: model.accounts.count) else { return }
-              route = .create(.lmStudio, returnTo: .list)
+              startCreateProvider(.lmStudio, returnTo: .list)
             }
             .buttonStyle(MacActionButtonStyle(.secondary))
           }
@@ -603,6 +603,14 @@ struct MacProviderManagementView: View {
   private func beginAddProvider() {
     guard MacProAccess.requireProviderAccountCapacity(currentCount: model.accounts.count) else { return }
     route = .pickProvider
+  }
+
+  private func startCreateProvider(
+    _ kind: ProviderKind,
+    returnTo: MacProviderWorkspaceRoute.CreateReturnDestination
+  ) {
+    MacAppAnalytics.track(.providerSetupStarted, dimension: .init(providerKind: kind))
+    route = .create(kind, returnTo: returnTo)
   }
 
   private func testConnection(_ account: ProviderAccount) {

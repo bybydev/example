@@ -40,14 +40,13 @@ struct StarterPreviewBadgePill: View {
 struct StarterPreviewEmptyHero: View {
   let badgeText: String
   let isExhausted: Bool
-  let onSelectPrompt: (String) -> Void
   let onOpenInfo: () -> Void
   let onAddProvider: () -> Void
 
   @Environment(\.appFoundationTheme) private var theme
 
   var body: some View {
-    VStack(spacing: 18) {
+    VStack(spacing: 16) {
       StarterPreviewBadgePill(
         text: badgeText,
         isExhausted: isExhausted,
@@ -58,64 +57,25 @@ struct StarterPreviewEmptyHero: View {
         .font(.system(size: 30, weight: .semibold))
         .multilineTextAlignment(.center)
 
-      Text(
-        "Try BYOK Chat right away with free Starter Preview messages. Connect your own API key anytime for unlimited models, images, and tools."
-      )
-      .font(.system(size: 14))
-      .foregroundStyle(theme.secondaryForegroundColor)
-      .multilineTextAlignment(.center)
-      .frame(maxWidth: 420)
+      Text("Try a few free preview messages now, or connect your own API key.")
+        .font(.system(size: 15))
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: 320)
 
-      if !isExhausted {
-        VStack(spacing: 10) {
-          ForEach(StarterPreviewPromptSuggestion.defaults) { suggestion in
-            Button {
-              onSelectPrompt(suggestion.prompt)
-            } label: {
-              HStack(spacing: 12) {
-                Image(systemName: suggestion.systemImage)
-                  .font(.system(size: 14, weight: .semibold))
-                  .foregroundStyle(theme.accentColor)
-                  .frame(width: 28, height: 28)
-                  .background(theme.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
-                VStack(alignment: .leading, spacing: 2) {
-                  Text(suggestion.title)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(theme.primaryForegroundColor)
-                  Text(suggestion.subtitle)
-                    .font(.system(size: 12))
-                    .foregroundStyle(theme.secondaryForegroundColor)
-                }
-                Spacer(minLength: 8)
-                Image(systemName: "arrow.up.right")
-                  .font(.system(size: 12, weight: .semibold))
-                  .foregroundStyle(theme.secondaryForegroundColor.opacity(0.75))
-              }
-              .padding(.horizontal, 14)
-              .padding(.vertical, 10)
-              .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-              .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                  .strokeBorder(theme.borderColor, lineWidth: 0.75)
-              )
-            }
-            .buttonStyle(.plain)
-          }
-        }
-        .frame(maxWidth: 420)
+      Button(action: onAddProvider) {
+        Label("Connect Provider", systemImage: "key.horizontal")
+          .font(.system(size: 15, weight: .semibold))
+          .padding(.horizontal, 18)
+          .padding(.vertical, 8)
       }
-
-      Button {
-        onAddProvider()
-      } label: {
-        Label("Already have an API key? Connect Provider", systemImage: "key.horizontal")
-          .font(.system(size: 13.5, weight: .medium))
-      }
-      .buttonStyle(.borderless)
+      .buttonStyle(.borderedProminent)
+      .buttonBorderShape(.capsule)
       .tint(theme.accentColor)
+      .padding(.top, 4)
     }
     .frame(maxWidth: .infinity)
-    .padding(.horizontal, 16)
+    .padding(.horizontal, 24)
   }
 }
 
@@ -133,6 +93,7 @@ struct StarterPreviewHandoffCard: View {
 
   let kind: Kind
   let primaryAction: () -> Void
+  var secondaryTitle: String = "Choose Model"
   var secondaryAction: (() -> Void)? = nil
 
   @Environment(\.appFoundationTheme) private var theme
@@ -150,7 +111,7 @@ struct StarterPreviewHandoffCard: View {
     case .exhausted:
       "Starter Preview complete"
     case .unavailable:
-      "Starter Preview unavailable"
+      "BYOKCloud preview is temporarily unavailable"
     case .switchToConnectedProvider:
       "Continue with your provider"
     }
@@ -159,7 +120,7 @@ struct StarterPreviewHandoffCard: View {
   private var message: String {
     switch kind {
     case .exhausted:
-      "You've used all 10 free Starter Preview messages. Connect your own API key (free tiers available on Gemini, Groq, and OpenRouter) or a local Ollama / LM Studio server to keep chatting."
+      "You've used all your free Starter Preview messages. Connect your own API key (free tiers available on Gemini, Groq, and OpenRouter) or a local Ollama / LM Studio server to keep chatting."
     case .unavailable(let text):
       text
     case .switchToConnectedProvider(let label):
@@ -203,7 +164,7 @@ struct StarterPreviewHandoffCard: View {
         .tint(theme.accentColor)
 
         if let secondaryAction {
-          Button("Choose Model", action: secondaryAction)
+          Button(secondaryTitle, action: secondaryAction)
             .font(.system(size: 13.5, weight: .medium))
             .buttonStyle(.bordered)
             .tint(theme.accentColor)
@@ -237,7 +198,7 @@ struct StarterPreviewInfoSheet: View {
             HStack(spacing: 8) {
               Image(systemName: "sparkles")
                 .foregroundStyle(theme.accentColor)
-              Text("Starter Preview")
+              Text("\(StarterPreviewTarget.providerDisplayName) · \(StarterPreviewTarget.modelDisplayName)")
                 .font(.headline)
               Spacer()
               Text(availability.badgeText)
@@ -245,10 +206,26 @@ struct StarterPreviewInfoSheet: View {
                 .foregroundStyle(availability.isExhausted ? Color.orange : theme.accentColor)
             }
             Text(
-              "Includes up to \(availability.limitMessages) lifetime free messages so you can try BYOK Chat before setting up an API key."
+              "Starter Preview is for preview purposes only and includes just a small number of free messages so you can try BYOK Chat before adding an API key."
             )
             .font(.subheadline)
             .foregroundStyle(theme.secondaryForegroundColor)
+
+            HStack(alignment: .top, spacing: 8) {
+              Image(systemName: "exclamationmark.triangle.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.orange)
+                .padding(.top, 2)
+              Text(
+                "For everyday use, connect your own API key or local server. Starter Preview quota is strictly limited and may change."
+              )
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.orange.opacity(0.10), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
           }
           .padding(.vertical, 4)
         }
@@ -257,7 +234,7 @@ struct StarterPreviewInfoSheet: View {
         Section("Good to know") {
           Label("Text-only preview (no image/file attachments or MCP tools)", systemImage: "text.bubble")
           Label(
-            "Routed through BYOK Chat’s preview relay without storing prompts",
+            "Routed through BYOKCloud without storing prompts",
             systemImage: "lock.shield"
           )
           Label(
@@ -284,7 +261,7 @@ struct StarterPreviewInfoSheet: View {
       }
       .scrollContentBackground(.hidden)
       .background(AppThemeBackground(theme: theme))
-      .navigationTitle("Starter Preview")
+      .navigationTitle(StarterPreviewTarget.providerDisplayName)
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .confirmationAction) {

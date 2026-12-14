@@ -50,6 +50,9 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
     }
   }
 
+  private static let outageMessage =
+    "BYOKCloud preview is temporarily unavailable. Connect your own API key (free tiers on Gemini, Groq, and OpenRouter) or a local server to keep chatting—your direct providers aren't affected."
+
   @discardableResult
   public func refreshStatus() async -> StarterPreviewAvailability {
     do {
@@ -61,16 +64,14 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       )
       var request = URLRequest(url: url)
       request.httpMethod = "GET"
-      request.timeoutInterval = 20
+      request.timeoutInterval = 15
       applyAuthHeaders(to: &request, installationID: installationID, requestID: nil, acceptsEventStream: false)
 
       let response = try await transport.data(for: request)
       if (200..<300).contains(response.statusCode) {
         let decoded = try JSONDecoder().decode(StatusResponseWire.self, from: response.data)
         if !decoded.enabled {
-          let next = StarterPreviewAvailability.unavailable(
-            message: "Starter Preview is temporarily unavailable. Add your own API key to chat."
-          )
+          let next = StarterPreviewAvailability.unavailable(message: Self.outageMessage)
           updateAvailability(next)
           return next
         }
@@ -83,11 +84,12 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       }
 
       let mapped = mapErrorResponse(status: response.statusCode, data: response.data, headers: response.headers)
-      applyAvailabilitySideEffect(for: mapped.code, message: mapped.message)
+      applyAvailabilitySideEffect(for: mapped.error, code: mapped.code, message: mapped.message)
+      return availability
+    } catch is CancellationError {
       return availability
     } catch {
-      // Keep `.unknown` or prior known state on transient transport failures so
-      // offline/flaky startup does not permanently hide Starter Preview.
+      markUnavailable(Self.outageMessage)
       return availability
     }
   }
@@ -145,7 +147,15 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       acceptsEventStream: true
     )
 
-    let httpStream = try await transport.stream(for: urlRequest)
+    let httpStream: ProviderHTTPByteStream
+    do {
+      httpStream = try await transport.stream(for: urlRequest)
+    } catch is CancellationError {
+      throw CancellationError()
+    } catch {
+      markUnavailable(Self.outageMessage)
+      throw ProviderError.starterUnavailable(Self.outageMessage)
+    }
 
     guard (200..<300).contains(httpStream.statusCode) else {
       var errorBody = Data()
@@ -158,7 +168,7 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
         data: errorBody,
         headers: httpStream.headers
       )
-      applyAvailabilitySideEffect(for: mapped.code, message: mapped.message)
+      applyAvailabilitySideEffect(for: mapped.error, code: mapped.code, message: mapped.message)
       throw mapped.error
     }
 
@@ -197,7 +207,6 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
           var accumulatedText = ""
           var accumulatedReasoning = ""
           var responseID: String?
-          var responseModelID: ModelID = StarterPreviewTarget.modelID
           var finishReason: String?
           var latestUsage: ProviderUsage?
           var sawDone = false
@@ -224,9 +233,6 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
 
               if let id = chunk.id, !id.isEmpty {
                 responseID = id
-              }
-              if let model = chunk.model, !model.isEmpty {
-                responseModelID = ModelID(rawValue: model)
               }
               if let usage = chunk.usage?.toProviderUsage() {
                 latestUsage = usage
@@ -271,7 +277,7 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
             reasoning: accumulatedReasoning,
             providerID: StarterPreviewTarget.providerID,
             accountID: accountID,
-            modelID: responseModelID,
+            modelID: StarterPreviewTarget.modelID,
             finishReason: finishReason,
             usage: latestUsage
           )
@@ -322,15 +328,6 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       )
       updateAvailability(nextQuota.isExhausted ? .exhausted(nextQuota) : .available(nextQuota))
     case .unknown:
-      let limit = StarterPreviewTarget.defaultLimit
-      let nextQuota = StarterPreviewQuota(
-        limit: limit,
-        used: 1,
-        remaining: max(0, limit - 1),
-        totalRemaining: max(0, limit - 1),
-        period: "lifetime"
-      )
-      updateAvailability(nextQuota.isExhausted ? .exhausted(nextQuota) : .available(nextQuota))
       Task { _ = await self.refreshStatus() }
     case .exhausted, .disabled, .unavailable:
       break
@@ -338,13 +335,13 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
   }
 
   private func markExhausted() {
-    let limit = availability.limitMessages
+    let limit = availability.limitMessages ?? 0
     let exhausted = StarterPreviewQuota(
       limit: limit,
       used: limit,
       remaining: 0,
       totalRemaining: 0,
-      period: "lifetime"
+      period: availability.quota?.period
     )
     updateAvailability(.exhausted(exhausted))
   }
@@ -379,7 +376,19 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
     )
   }
 
-  private func applyAvailabilitySideEffect(for code: String?, message: String) {
+  private func applyAvailabilitySideEffect(
+    for error: ProviderError,
+    code: String?,
+    message: String
+  ) {
+    if case .starterQuotaExhausted = error {
+      markExhausted()
+      return
+    }
+    if case .starterUnavailable(let unavailableMessage) = error {
+      markUnavailable(unavailableMessage)
+      return
+    }
     switch code {
     case "lifetime_quota_exceeded", "monthly_quota_exceeded":
       markExhausted()
@@ -422,10 +431,8 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       "installation_disabled", "unauthorized":
       return .init(
         code: code,
-        message: "Starter Preview is temporarily unavailable. Connect your own API key to continue chatting.",
-        error: .starterUnavailable(
-          "Starter Preview is temporarily unavailable. Connect your own API key to continue chatting."
-        )
+        message: Self.outageMessage,
+        error: .starterUnavailable(Self.outageMessage)
       )
     case "rate_limited", "provider_rate_limited":
       return .init(
@@ -439,13 +446,11 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       if status == 429 {
         return .init(code: code, message: message, error: .rateLimited(retryAfter: retryAfter))
       }
-      if status == 401 || status == 403 {
+      if status == 401 || status == 403 || status >= 500 {
         return .init(
           code: code,
-          message: "Starter Preview is unavailable in this build. Connect your own API key to chat.",
-          error: .starterUnavailable(
-            "Starter Preview is unavailable in this build. Connect your own API key to chat."
-          )
+          message: Self.outageMessage,
+          error: .starterUnavailable(Self.outageMessage)
         )
       }
       return .init(code: code, message: message, error: .provider(status: status, message: message))
@@ -459,9 +464,7 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       return .starterQuotaExhausted
     case "app_budget_reached", "global_budget_reached", "service_disabled",
       "app_disabled", "capability_disabled", "model_unavailable":
-      return .starterUnavailable(
-        "Starter Preview is temporarily unavailable. Connect your own API key to continue chatting."
-      )
+      return .starterUnavailable(Self.outageMessage)
     case "rate_limited", "provider_rate_limited":
       return .rateLimited(retryAfter: error.retryAfter)
     default:
@@ -533,7 +536,7 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
 
   private static func parseQuotaHeaders(
     _ headers: [String: String],
-    fallbackLimit: Int
+    fallbackLimit: Int?
   ) -> StarterPreviewQuota? {
     let rawRemaining =
       headerValue("x-ai-proxy-usage-remaining", in: headers)
@@ -546,10 +549,12 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       headerValue("x-ai-proxy-usage-limit", in: headers)
       ?? headerValue("x-quota-limit", in: headers)
       ?? headerValue("x-starter-limit", in: headers)
-    let limit = rawLimit.flatMap { Int($0.trimmingCharacters(in: .whitespaces)) } ?? fallbackLimit
     let rawUsed = headerValue("x-ai-proxy-usage-used", in: headers)
-    let used = rawUsed.flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }
-      ?? max(0, limit - remaining)
+    let parsedUsed = rawUsed.flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+    let limit = rawLimit.flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+      ?? fallbackLimit
+      ?? (parsedUsed.map { $0 + remaining } ?? remaining)
+    let used = parsedUsed ?? max(0, limit - remaining)
     let period = headerValue("x-ai-proxy-usage-period", in: headers)?
       .trimmingCharacters(in: .whitespacesAndNewlines)
     return StarterPreviewQuota(
@@ -557,7 +562,7 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       used: used,
       remaining: remaining,
       totalRemaining: remaining,
-      period: (period?.isEmpty == false ? period : "lifetime")
+      period: (period?.isEmpty == false ? period : nil)
     )
   }
 
@@ -593,7 +598,7 @@ public actor StarterPreviewService: ProviderStreamingRuntime {
       reasoning: reasoning,
       providerID: StarterPreviewTarget.providerID,
       accountID: accountID,
-      modelID: decoded.model.map(ModelID.init(rawValue:)) ?? StarterPreviewTarget.modelID,
+      modelID: StarterPreviewTarget.modelID,
       finishReason: first.finishReason,
       usage: decoded.usage?.toProviderUsage()
     )

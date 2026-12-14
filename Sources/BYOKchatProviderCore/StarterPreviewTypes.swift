@@ -7,9 +7,9 @@ public enum StarterPreviewTarget {
   public static let providerID = ProviderID("starter-preview")
   public static let accountID = ProviderAccountID("starter-preview")
   public static let modelID = ModelID("starter-preview")
-  public static let displayName = "Starter Preview"
+  public static let providerDisplayName = "BYOKCloud"
   public static let modelDisplayName = "Starter Preview"
-  public static let defaultLimit = 10
+  public static let displayName = "BYOKCloud"
 
   public static func isStarterAccount(_ accountID: ProviderAccountID) -> Bool {
     accountID == Self.accountID
@@ -198,8 +198,8 @@ public enum StarterPreviewAvailability: Sendable, Equatable {
     quota?.totalRemaining
   }
 
-  public var limitMessages: Int {
-    quota?.limit ?? StarterPreviewTarget.defaultLimit
+  public var limitMessages: Int? {
+    quota?.limit
   }
 
   public var isExhausted: Bool {
@@ -236,7 +236,7 @@ public enum StarterPreviewAvailability: Sendable, Equatable {
     case .exhausted:
       return "0 left"
     case .unknown:
-      return "\(StarterPreviewTarget.defaultLimit) free"
+      return "Free"
     case .disabled, .unavailable:
       return "Unavailable"
     }

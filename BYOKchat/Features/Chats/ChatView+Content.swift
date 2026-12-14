@@ -326,22 +326,8 @@ extension ChatView {
         }
 
         if let handoff = starterHandoffKind(for: conversation) {
-          let chooseModelAction: (() -> Void)? = handoff.allowsModelChoice
-            ? { showTargetSettings = true }
-            : nil
-          StarterPreviewHandoffCard(
-            kind: handoff,
-            primaryAction: {
-              switch handoff {
-              case .exhausted, .unavailable:
-                showConnections = true
-              case .switchToConnectedProvider:
-                migrateStarterConversationToConnectedProviderIfNeeded()
-              }
-            },
-            secondaryAction: chooseModelAction
-          )
-          .chatTimelineRow()
+          starterHandoffCard(for: handoff)
+            .chatTimelineRow()
         }
 
         Color.clear
@@ -637,7 +623,7 @@ extension ChatView {
   private func targetLabel(_ conversation: ChatConversation) -> String {
     if StarterPreviewTarget.isStarterConversation(conversation) {
       let badge = appModel?.starterPreview.badgeText ?? "Free"
-      return "\(StarterPreviewTarget.displayName) · \(badge)"
+      return "\(StarterPreviewTarget.providerDisplayName) · \(StarterPreviewTarget.modelDisplayName) · \(badge)"
     }
     let accountName = providers.accounts.first(where: { $0.id == conversation.accountID })?.label
       ?? conversation.providerID.rawValue
@@ -2228,33 +2214,20 @@ extension ChatView {
   @ViewBuilder
   func existingEmptyState(_ conversation: ChatConversation) -> some View {
     if StarterPreviewTarget.isStarterConversation(conversation) {
-      if let handoff = starterHandoffKind(for: conversation) {
-        let chooseModelAction: (() -> Void)? = handoff.allowsModelChoice
-          ? { showTargetSettings = true }
-          : nil
-        StarterPreviewHandoffCard(
-          kind: handoff,
-          primaryAction: {
-            switch handoff {
-            case .exhausted, .unavailable:
-              showConnections = true
-            case .switchToConnectedProvider:
-              migrateStarterConversationToConnectedProviderIfNeeded()
-            }
-          },
-          secondaryAction: chooseModelAction
-        )
-        .frame(maxWidth: 460)
+      if providers.accounts.isEmpty, appModel?.starterPreview.unavailableMessage != nil {
+        setupContent
+      } else if let handoff = starterHandoffKind(for: conversation) {
+        starterHandoffCard(for: handoff)
+          .frame(maxWidth: 460)
       } else {
         StarterPreviewEmptyHero(
-          badgeText: appModel?.starterPreview.badgeText ?? "10 free",
+          badgeText: appModel?.starterPreview.badgeText ?? "Free",
           isExhausted: appModel?.starterPreview.isExhausted ?? false,
-          onSelectPrompt: { prompt in
-            draft = prompt
-            send()
-          },
           onOpenInfo: { showStarterPreviewInfo = true },
-          onAddProvider: { showConnections = true }
+          onAddProvider: {
+            BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterHero)
+            showConnections = true
+          }
         )
       }
     } else if let issue = configurationIssue(conversation) {
@@ -2262,6 +2235,37 @@ extension ChatView {
     } else {
       readyChatContent(subline: "Using \(targetLabel(conversation))")
     }
+  }
+
+  private func starterHandoffCard(for handoff: StarterPreviewHandoffCard.Kind) -> some View {
+    let secondaryTitle = handoff.allowsModelChoice ? "Choose Model" : "Try Again"
+    let secondaryAction: (() -> Void)?
+    switch handoff {
+    case .switchToConnectedProvider:
+      secondaryAction = { showTargetSettings = true }
+    case .unavailable:
+      secondaryAction = {
+        Task { @MainActor in
+          await appModel?.starterPreview.forceRefresh()
+        }
+      }
+    case .exhausted:
+      secondaryAction = nil
+    }
+    return StarterPreviewHandoffCard(
+      kind: handoff,
+      primaryAction: {
+        switch handoff {
+        case .exhausted, .unavailable:
+          BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+          showConnections = true
+        case .switchToConnectedProvider:
+          migrateStarterConversationToConnectedProviderIfNeeded()
+        }
+      },
+      secondaryTitle: secondaryTitle,
+      secondaryAction: secondaryAction
+    )
   }
 
   func starterHandoffKind(for conversation: ChatConversation) -> StarterPreviewHandoffCard.Kind? {

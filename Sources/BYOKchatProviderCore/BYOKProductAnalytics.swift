@@ -26,7 +26,10 @@ public enum BYOKProductAnalyticsEvent: String, CaseIterable, Sendable {
   case upgradeRequested = "upgrade_requested"
   case starterPreviewFirstMessageSent = "starter_preview_first_message_sent"
   case starterPreviewQuotaExhausted = "starter_preview_quota_exhausted"
+  case starterPreviewUnavailable = "starter_preview_unavailable"
   case starterPreviewGetKeyOpened = "starter_preview_get_key_opened"
+  case connectProviderOpened = "connect_provider_opened"
+  case providerSetupStarted = "provider_setup_started"
   case connectionCreatedAfterStarter = "connection_created_after_starter"
 }
 
@@ -34,6 +37,9 @@ public enum BYOKProductAnalyticsEvent: String, CaseIterable, Sendable {
 public enum BYOKProductAnalyticsDimension: String, Sendable {
   case anthropic, openai, xai, gemini, meta, deepseek, zai, moonshot, minimax, qwen, mistral, groq, together, fireworks, openrouter, nvidia, ollama, lmstudio, custom
   case starterPreview = "starter_preview"
+  case starterHero = "starter_hero"
+  case starterInfo = "starter_info"
+  case starterExhausted = "starter_exhausted"
   case image, file, mixed
   case message, code, diagram, reasoning
   case providers, library, projects, mcp, analytics, settings, themes
