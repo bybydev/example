@@ -407,7 +407,8 @@ struct MathAnswerView: View {
 
   var body: some View {
     if isComplete {
-      LaTeX(Self.renderedDisplayInput(for: expression))
+      let renderedInput = Self.renderedDisplayInput(for: expression)
+      LaTeX(renderedInput)
         .blockMode(.blockViews)
         .renderingStyle(.redactedOriginal)
         .renderingAnimation(.easeOut(duration: 0.18))
@@ -424,6 +425,7 @@ struct MathAnswerView: View {
           RoundedRectangle(cornerRadius: 14, style: .continuous)
             .stroke(theme.borderColor, lineWidth: 0.75)
         )
+        .id(LaTeXRenderIdentity(text: renderedInput, fontSize: mathFontSize))
     } else {
       VStack(alignment: .leading, spacing: 6) {
         Text("MATH")

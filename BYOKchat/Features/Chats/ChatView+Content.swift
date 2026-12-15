@@ -255,43 +255,18 @@ extension ChatView {
       uniquingKeysWith: { first, _ in first }
     )
 
+    let bottomBanners = conversationBottomBanners(
+      for: conversation,
+      isGenerating: isGenerating,
+      latestDisplayedMessage: visibleMessages.last.map { chats.displayMessage($0) }
+    )
+
     // Use a plain List (UICollectionView-backed) rather than ScrollView + LazyVStack:
     // UICollectionView recycles self-sizing variable-height Markdown cells reliably,
     // never lands in an unrealized blank viewport on open, and resolves scrollTo(id)
     // across arbitrarily tall chats.
     return ScrollViewReader { proxy in
       List {
-        if let issue = configurationIssue(conversation) {
-          RepairBanner(message: issue) { showTargetSettings = true }
-            .chatTimelineRow()
-        }
-
-        if conversation.lastContextOmittedMessageCount > 0 {
-          let omitted = conversation.lastContextOmittedMessageCount
-          HStack(spacing: 8) {
-            Image(systemName: "text.badge.minus")
-              .font(.system(size: 12, weight: .semibold))
-              .foregroundStyle(Color.orange)
-              .accessibilityHidden(true)
-
-            Text(
-              "\(omitted) earlier \(omitted == 1 ? "message was" : "messages were") omitted from the latest request."
-            )
-            .font(.system(size: 12))
-            .foregroundStyle(theme.secondaryForegroundColor)
-            .fixedSize(horizontal: false, vertical: true)
-          }
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.horizontal, 12)
-          .padding(.vertical, 9)
-          .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-          .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-              .stroke(theme.borderColor, lineWidth: 0.7)
-          )
-          .chatTimelineRow()
-        }
-
         if hiddenEarlierCount > 0 {
           loadEarlierMessagesButton(
             hiddenCount: hiddenEarlierCount,
@@ -371,6 +346,13 @@ extension ChatView {
             isWaitingForApproval: approvalCallIDs.contains(call.id)
           )
           .chatTimelineRow()
+        }
+
+        if !bottomBanners.isEmpty {
+          ChatBottomBannerView(banners: bottomBanners)
+            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 12, trailing: 0))
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
         }
 
         Color.clear
@@ -492,6 +474,7 @@ extension ChatView {
       .task(id: conversationID) {
         hasCompletedInitialScroll = false
         visibleMessageLimit = ChatMessageWindowPolicy.initialVisibleCount
+        dismissedBottomBannerIDs = []
         isLoadingEarlierMessages = false
         pendingEarlierAnchorID = nil
         scrollCoordinator.reset(followsLatest: initialScrollMessageID == nil)
@@ -735,6 +718,186 @@ extension ChatView {
     guard model.isAvailable else {
       return "The selected model is no longer reported by the provider."
     }
+    return nil
+  }
+
+  /// Prioritized list of subtle, dismissible footer notices attached below the last message.
+  /// Hidden while streaming and re-evaluated once streaming finishes.
+  func conversationBottomBanners(
+    for conversation: ChatConversation,
+    isGenerating: Bool,
+    latestDisplayedMessage: ChatMessage?
+  ) -> [ChatConversationBanner] {
+    guard !isGenerating else { return [] }
+
+    var banners: [ChatConversationBanner] = []
+
+    func appendIfNotDismissed(
+      id: String,
+      title: String,
+      description: String,
+      actions: [ChatConversationBanner.Action]
+    ) {
+      guard !dismissedBottomBannerIDs.contains(id) else { return }
+      banners.append(
+        ChatConversationBanner(
+          id: id,
+          title: title,
+          description: description,
+          actions: actions,
+          onDismiss: {
+            dismissedBottomBannerIDs.insert(id)
+          }
+        )
+      )
+    }
+
+    if let configNotice = configurationIssueBannerSpec(for: conversation) {
+      appendIfNotDismissed(
+        id: configNotice.id,
+        title: configNotice.title,
+        description: configNotice.description,
+        actions: configNotice.actions
+      )
+    }
+
+    if StarterPreviewTarget.isStarterConversation(conversation),
+      providers.accounts.isEmpty,
+      appModel?.starterPreview.canSend == false,
+      !(latestDisplayedMessage.map { StarterPreviewTarget.isStarterQuotaExhausted($0) } ?? false)
+    {
+      appendIfNotDismissed(
+        id: "starter.exhausted",
+        title: "Free preview ended",
+        description: "Connect your own provider API key to continue this conversation.",
+        actions: [
+          ChatConversationBanner.Action(title: "Connect provider") {
+            BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+            showConnections = true
+          }
+        ]
+      )
+    }
+
+    let omitted = conversation.lastContextOmittedMessageCount
+    if omitted > 0 {
+      appendIfNotDismissed(
+        id: "context.omitted.\(omitted)",
+        title: "Context trimmed",
+        description:
+          "\(omitted) earlier \(omitted == 1 ? "message was" : "messages were") omitted from the latest request to fit the context window.",
+        actions: [
+          ChatConversationBanner.Action(title: "View usage") {
+            showUsage = true
+          }
+        ]
+      )
+    }
+
+    return banners
+  }
+
+  private func configurationIssueBannerSpec(
+    for conversation: ChatConversation
+  ) -> (id: String, title: String, description: String, actions: [ChatConversationBanner.Action])? {
+    if chats.pendingConfigurationIssue(conversation.id) != nil {
+      return (
+        id: "config.pending",
+        title: "Settings didn't save",
+        description: "Chat settings couldn't be saved. Review your settings before sending.",
+        actions: [
+          ChatConversationBanner.Action(title: "Chat settings") {
+            showChatSettings = true
+          }
+        ]
+      )
+    }
+
+    if StarterPreviewTarget.isStarterConversation(conversation) {
+      return nil
+    }
+
+    let hasEnabledAccount = providers.accounts.contains(where: \.isEnabled)
+
+    guard providers.definitions.contains(where: { $0.id == conversation.providerID }) else {
+      return (
+        id: "config.provider_missing.\(conversation.providerID.rawValue)",
+        title: "Provider unavailable",
+        description: "This chat references a provider that is no longer configured. Choose another model to continue.",
+        actions: [
+          hasEnabledAccount
+            ? ChatConversationBanner.Action(title: "Switch model") { showTargetSettings = true }
+            : ChatConversationBanner.Action(title: "Connect provider") { showConnections = true }
+        ]
+      )
+    }
+
+    guard let account = providers.accounts.first(where: { $0.id == conversation.accountID }) else {
+      return (
+        id: "config.account_deleted.\(conversation.accountID.rawValue)",
+        title: "Connection removed",
+        description: "The provider account used by this chat was deleted. Choose another connection to continue.",
+        actions: [
+          hasEnabledAccount
+            ? ChatConversationBanner.Action(title: "Switch model") { showTargetSettings = true }
+            : ChatConversationBanner.Action(title: "Connect provider") { showConnections = true }
+        ]
+      )
+    }
+
+    guard account.isEnabled else {
+      return (
+        id: "config.account_disabled.\(account.id.rawValue)",
+        title: "Connection disabled",
+        description: "\"\(account.label)\" is turned off. Switch models or re-enable it in Connections.",
+        actions: [
+          ChatConversationBanner.Action(title: "Switch model") { showTargetSettings = true },
+          ChatConversationBanner.Action(title: "Connections") { showConnections = true },
+        ]
+      )
+    }
+
+    guard
+      providers.credentialAccountIDs.contains(account.id)
+        || !(providers.provider(for: account.providerID)?.requiresCredential ?? account.definition.requiresCredential)
+    else {
+      return (
+        id: "config.missing_credential.\(account.id.rawValue)",
+        title: "API key required",
+        description: "\"\(account.label)\" is missing its API key. Add a key or switch models to continue.",
+        actions: [
+          ChatConversationBanner.Action(title: "Add API key") { showConnections = true },
+          ChatConversationBanner.Action(title: "Switch model") { showTargetSettings = true },
+        ]
+      )
+    }
+
+    guard
+      let model = providers.models(for: account.id, includeHidden: true).first(where: {
+        $0.model.id == conversation.modelID
+      })
+    else {
+      return (
+        id: "config.model_missing.\(conversation.modelID.rawValue)",
+        title: "Model unavailable",
+        description: "The model used in this chat was removed. Choose another model to continue.",
+        actions: [
+          ChatConversationBanner.Action(title: "Switch model") { showTargetSettings = true }
+        ]
+      )
+    }
+
+    guard model.isAvailable else {
+      return (
+        id: "config.model_unavailable.\(conversation.modelID.rawValue)",
+        title: "Model unavailable",
+        description: "The model used in this chat is no longer available. Choose another model to continue.",
+        actions: [
+          ChatConversationBanner.Action(title: "Switch model") { showTargetSettings = true }
+        ]
+      )
+    }
+
     return nil
   }
 

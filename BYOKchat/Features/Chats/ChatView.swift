@@ -166,6 +166,7 @@ struct ChatView: View {
   @State var isDeleting = false
   @State var scrollCoordinator = ChatScrollCoordinator()
   @State var showJumpToLatest = false
+  @State var dismissedBottomBannerIDs: Set<String> = []
   @State var hasCompletedInitialScroll = false
   @State var scrollToBottomRequest = ChatScrollToBottomRequest()
   @State var visibleMessageLimit = ChatMessageWindowPolicy.initialVisibleCount

@@ -657,4 +657,66 @@ struct AnswerContentParserTests {
     #expect(singleReasoning.usesSummaryWrapper == false)
     #expect(singleReasoning.steps.count == 1)
   }
+
+  @Test("Defers inline LaTeX only for the actively streaming trailing segment")
+  func streamingInlineLaTeXGating() {
+    // Completed messages always allow inline LaTeX on every segment.
+    #expect(
+      MarkdownMessageContent.allowsInlineLaTeX(
+        isStreaming: false,
+        isTrailingBlock: true,
+        segmentIndex: 0,
+        segmentCount: 1
+      ) == true
+    )
+
+    // Completed earlier blocks during streaming allow inline LaTeX even on their last segment.
+    #expect(
+      MarkdownMessageContent.allowsInlineLaTeX(
+        isStreaming: true,
+        isTrailingBlock: false,
+        segmentIndex: 1,
+        segmentCount: 2
+      ) == true
+    )
+
+    // Within the trailing streaming block, completed earlier segments render with LaTeX,
+    // while the still-streaming final segment stays on Markdown until closed or finished.
+    #expect(
+      MarkdownMessageContent.allowsInlineLaTeX(
+        isStreaming: true,
+        isTrailingBlock: true,
+        segmentIndex: 0,
+        segmentCount: 2
+      ) == true
+    )
+    #expect(
+      MarkdownMessageContent.allowsInlineLaTeX(
+        isStreaming: true,
+        isTrailingBlock: true,
+        segmentIndex: 1,
+        segmentCount: 2
+      ) == false
+    )
+    #expect(
+      MarkdownMessageContent.allowsInlineLaTeX(
+        isStreaming: true,
+        isTrailingBlock: true,
+        segmentIndex: 0,
+        segmentCount: 1
+      ) == false
+    )
+  }
+
+  @Test("LaTeX render identity tracks input text and scaled font size")
+  func latexRenderIdentityEquality() {
+    let base = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$.", fontSize: 17)
+    let same = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$.", fontSize: 17)
+    let differentText = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$, i.e., small.", fontSize: 17)
+    let differentFont = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$.", fontSize: 20)
+
+    #expect(base == same)
+    #expect(base != differentText)
+    #expect(base != differentFont)
+  }
 }

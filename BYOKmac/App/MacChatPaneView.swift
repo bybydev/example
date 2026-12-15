@@ -118,7 +118,6 @@ struct MacChatPane: View {
   @State private var composerHeight: CGFloat = 0
   @State private var modalState = MacChatPaneModalState()
   @State private var showingTargetPopover = false
-  @State private var dismissedOmittedBannerKey: String?
   @State private var revealedConversationIDs: Set<ConversationID> = []
   @State private var showingInChatFind = false
   @State private var inChatFindQuery = ""
@@ -204,20 +203,6 @@ struct MacChatPane: View {
     chats.configurationIssue(for: conversationID)
   }
 
-  private var omittedMessageCount: Int {
-    activeConversation?.lastContextOmittedMessageCount ?? 0
-  }
-
-  private var omittedBannerKey: String? {
-    guard let conversationID, omittedMessageCount > 0 else { return nil }
-    return "\(conversationID.rawValue)::\(omittedMessageCount)::\(activeConversation?.messages.count ?? 0)"
-  }
-
-  private var showOmittedBanner: Bool {
-    guard let omittedBannerKey else { return false }
-    return dismissedOmittedBannerKey != omittedBannerKey
-  }
-
   private var enabledToolCount: Int {
     let configuration: MCPChatToolConfiguration
     if let conversationID {
@@ -268,17 +253,6 @@ struct MacChatPane: View {
       .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: headerConversationID)
       .zIndex(1)
 
-      if showOmittedBanner {
-        MacContextOmittedBanner(
-          omittedCount: omittedMessageCount,
-          startNewChat: startNewChat,
-          dismiss: { dismissedOmittedBannerKey = omittedBannerKey }
-        )
-        .frame(maxWidth: MacDesignTokens.Layout.transcriptMaximumWidth)
-        .padding(.horizontal, MacDesignTokens.Spacing.large)
-        .padding(.vertical, 8)
-      }
-
       let currentMessages = chats.conversation(conversationID)?.messages ?? []
       let findIndex = showingInChatFind
         ? MacTranscriptFindSupport.search(query: inChatFindQuery, in: currentMessages)
@@ -312,6 +286,7 @@ struct MacChatPane: View {
               chooseTarget: { showingTargetPopover = true },
               manageProviders: manageProviders,
               openProjects: { openProjects(activeProject?.id) },
+              openAnalytics: openAnalytics,
               onInitialLayoutReady: {
                 if let id = retained.id {
                   revealedConversationIDs.insert(id)
@@ -407,33 +382,23 @@ struct MacChatPane: View {
           }
         }
 
-        VStack(spacing: 10) {
-          if let issue = configurationIssue {
-            MacConfigurationRepairBanner(
-              issue: issue,
-              switchModel: { showingTargetPopover = true },
-              openProviders: manageProviders
-            )
-          }
-
-          MacComposerView(
-            providers: providers,
-            chats: chats,
-            mcp: mcp,
-            conversationID: conversationID,
-            hasConfigurationIssue: configurationIssue != nil,
-            focusRequestID: composerFocusRequestID,
-            attachments: attachments,
-            isSending: isSending,
-            isImportingAttachments: isImportingAttachments,
-            showingTargetPopover: $showingTargetPopover,
-            manageProviders: manageProviders,
-            configureTools: configureTools,
-            runAttachmentImport: runAttachmentImport,
-            removeAttachment: removeAttachment,
-            send: send
-          )
-        }
+        MacComposerView(
+          providers: providers,
+          chats: chats,
+          mcp: mcp,
+          conversationID: conversationID,
+          hasConfigurationIssue: configurationIssue != nil,
+          focusRequestID: composerFocusRequestID,
+          attachments: attachments,
+          isSending: isSending,
+          isImportingAttachments: isImportingAttachments,
+          showingTargetPopover: $showingTargetPopover,
+          manageProviders: manageProviders,
+          configureTools: configureTools,
+          runAttachmentImport: runAttachmentImport,
+          removeAttachment: removeAttachment,
+          send: send
+        )
         .frame(maxWidth: MacDesignTokens.Layout.composerMaximumWidth)
         .onGeometryChange(for: CGFloat.self) { geometry in
           geometry.size.height
@@ -910,102 +875,251 @@ private struct MacCappedWidthLayout: Layout {
   }
 }
 
-private struct MacContextOmittedBanner: View {
-  let omittedCount: Int
-  let startNewChat: () -> Void
-  let dismiss: () -> Void
+struct MacConversationBanner: Identifiable {
+  struct Action: Identifiable {
+    let id: String
+    let title: String
+    let handler: () -> Void
+
+    init(id: String? = nil, title: String, handler: @escaping () -> Void) {
+      self.id = id ?? title
+      self.title = title
+      self.handler = handler
+    }
+  }
+
+  let id: String
+  let title: String
+  let description: String
+  let actions: [Action]
+  let onDismiss: (() -> Void)?
+
+  init(
+    id: String,
+    title: String,
+    description: String,
+    actions: [Action] = [],
+    onDismiss: (() -> Void)? = nil
+  ) {
+    self.id = id
+    self.title = title
+    self.description = description
+    self.actions = actions
+    self.onDismiss = onDismiss
+  }
+}
+
+private struct MacBannerPillButtonStyle: ButtonStyle {
+  let isPrimary: Bool
+
+  func makeBody(configuration: Configuration) -> some View {
+    MacBannerPillButtonBody(
+      label: configuration.label,
+      isPressed: configuration.isPressed,
+      isPrimary: isPrimary
+    )
+  }
+}
+
+private struct MacBannerPillButtonBody<Label: View>: View {
+  let label: Label
+  let isPressed: Bool
+  let isPrimary: Bool
+
+  @Environment(\.isEnabled) private var isEnabled
+  @State private var isHovered = false
+
+  private var activeHover: Bool { isEnabled && isHovered }
+  private var activePress: Bool { isEnabled && isPressed }
 
   var body: some View {
-    HStack(spacing: 10) {
-      Image(systemName: "text.badge.minus")
-        .font(.system(size: 13, weight: .semibold))
-        .foregroundStyle(.orange)
-        .accessibilityHidden(true)
-
-      Text(
-        "\(omittedCount) earlier \(omittedCount == 1 ? "message was" : "messages were") omitted from the latest request to fit the context window."
-      )
-      .font(.caption)
-      .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-      .fixedSize(horizontal: false, vertical: true)
-
-      Spacer(minLength: 8)
-
-      Button("Start New Chat", action: startNewChat)
-        .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
-
-      Button(action: dismiss) {
-        Image(systemName: "xmark")
-          .font(.system(size: 10.5, weight: .semibold))
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          .frame(width: 22, height: 22)
-          .contentShape(Rectangle())
+    let shape = Capsule()
+    label
+      .font(.system(size: 12, weight: isPrimary ? .semibold : .medium))
+      .lineLimit(1)
+      .padding(.horizontal, 12)
+      .frame(height: 28)
+      .foregroundStyle(isPrimary ? Color.white : MacDesignTokens.Colors.textPrimary)
+      .background(background, in: shape)
+      .overlay {
+        if !isPrimary {
+          shape.stroke(
+            MacDesignTokens.Colors.separator.opacity(activeHover ? 1 : 0.8),
+            lineWidth: 0.75
+          )
+        }
       }
-      .buttonStyle(.plain)
-      .help("Dismiss")
-      .accessibilityLabel("Dismiss context warning")
-    }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 8)
-    .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-    .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .stroke(Color.orange.opacity(0.38), lineWidth: 0.75)
+      .scaleEffect(activePress ? 0.98 : 1)
+      .contentShape(shape)
+      .opacity(isEnabled ? 1 : MacDesignTokens.Control.disabledOpacity)
+      .focusEffectDisabled(false)
+      .onHover { isHovered = $0 }
+      .animation(
+        .easeOut(duration: MacDesignTokens.Control.interactionDuration),
+        value: isHovered
+      )
+      .animation(
+        .easeOut(duration: MacDesignTokens.Control.interactionDuration),
+        value: isPressed
+      )
+  }
+
+  private var background: Color {
+    if isPrimary {
+      MacDesignTokens.Colors.accent.opacity(activePress ? 0.82 : activeHover ? 0.90 : 1.0)
+    } else {
+      Color.primary.opacity(activePress ? 0.11 : activeHover ? 0.075 : 0.045)
     }
   }
 }
 
-struct MacConfigurationRepairBanner: View {
-  let issue: MacChatConfigurationIssue
-  let switchModel: () -> Void
-  let openProviders: () -> Void
+private struct MacBannerIconControlButton: View {
+  let systemImage: String
+  let helpText: String
+  let accessibilityLabel: String
+  let isDisabled: Bool
+  let action: () -> Void
+
+  @State private var isHovered = false
 
   var body: some View {
-    HStack(alignment: .center, spacing: 12) {
-      Image(systemName: "wrench.and.screwdriver.fill")
-        .font(.system(size: 14, weight: .semibold))
-        .foregroundStyle(.orange)
-        .frame(width: 30, height: 30)
-        .background(
-          Color.orange.opacity(0.14),
-          in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+    Button(action: action) {
+      Image(systemName: systemImage)
+        .font(.system(size: 10.5, weight: .semibold))
+        .foregroundStyle(
+          isHovered && !isDisabled
+            ? MacDesignTokens.Colors.textPrimary
+            : MacDesignTokens.Colors.textMuted
         )
-        .accessibilityHidden(true)
+        .frame(width: 22, height: 22)
+        .background(
+          Color.primary.opacity(isHovered && !isDisabled ? MacDesignTokens.Control.hoverOpacity : 0),
+          in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+        )
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .disabled(isDisabled)
+    .opacity(isDisabled ? 0.3 : 1)
+    .onHover { isHovered = $0 }
+    .help(helpText)
+    .accessibilityLabel(accessibilityLabel)
+  }
+}
 
-      VStack(alignment: .leading, spacing: 2) {
-        Text("Chat configuration needs attention")
-          .font(.system(size: 12.5, weight: .semibold))
-          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-        Text(issue.message)
-          .font(.caption)
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          .fixedSize(horizontal: false, vertical: true)
-      }
+/// Subtle, borderless conversation banner attached below the last message.
+/// Supports multiple prioritized notices in a single slot via a compact `1 / N` switcher.
+struct MacBottomBannerView: View {
+  let banners: [MacConversationBanner]
 
-      Spacer(minLength: 8)
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @State private var selectedID: String?
 
-      HStack(spacing: 8) {
-        if issue.prefersProviderRepair {
-          Button("Switch Model", action: switchModel)
-            .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
-          Button("Fix Connection", action: openProviders)
-            .buttonStyle(MacActionButtonStyle(.primary, size: .small))
-        } else {
-          Button("Open Providers", action: openProviders)
-            .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
-          Button("Switch Model", action: switchModel)
-            .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+  private var resolvedIndex: Int {
+    guard !banners.isEmpty else { return 0 }
+    if let selectedID, let index = banners.firstIndex(where: { $0.id == selectedID }) {
+      return index
+    }
+    return 0
+  }
+
+  var body: some View {
+    if !banners.isEmpty {
+      let index = resolvedIndex
+      let banner = banners[index]
+
+      VStack(alignment: .leading, spacing: 0) {
+        Rectangle()
+          .fill(MacDesignTokens.Colors.separator.opacity(0.75))
+          .frame(height: 0.5)
+          .padding(.bottom, 14)
+
+        VStack(alignment: .leading, spacing: 4) {
+          HStack(alignment: .center, spacing: 8) {
+            Text(banner.title)
+              .font(.system(size: 13.5, weight: .semibold))
+              .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+              .lineLimit(2)
+
+            Spacer(minLength: 8)
+
+            if banners.count > 1 {
+              pagerControls(index: index)
+            }
+
+            if let onDismiss = banner.onDismiss {
+              MacBannerIconControlButton(
+                systemImage: "xmark",
+                helpText: "Dismiss",
+                accessibilityLabel: "Dismiss notice",
+                isDisabled: false,
+                action: onDismiss
+              )
+            }
+          }
+
+          Text(banner.description)
+            .font(.system(size: 12.5))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .lineSpacing(2)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+
+        if !banner.actions.isEmpty {
+          ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .center, spacing: 8) {
+              ForEach(Array(banner.actions.enumerated()), id: \.element.id) { offset, action in
+                Button(action.title, action: action.handler)
+                  .buttonStyle(MacBannerPillButtonStyle(isPrimary: offset == 0))
+                  .fixedSize(horizontal: true, vertical: false)
+              }
+            }
+            .padding(.vertical, 2)
+          }
+          .padding(.top, 10)
         }
       }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .animation(reduceMotion ? nil : .easeInOut(duration: 0.16), value: banner.id)
+      .onChange(of: banners.map(\.id)) { _, ids in
+        if let selectedID, !ids.contains(selectedID) {
+          self.selectedID = ids.first
+        }
+      }
+      .accessibilityElement(children: .contain)
     }
-    .padding(.horizontal, 14)
-    .padding(.vertical, 10)
-    .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-    .overlay {
-      RoundedRectangle(cornerRadius: 14, style: .continuous)
-        .stroke(Color.orange.opacity(0.42), lineWidth: 0.85)
+  }
+
+  private func pagerControls(index: Int) -> some View {
+    let canGoPrevious = index > 0
+    let canGoNext = index + 1 < banners.count
+
+    return HStack(spacing: 2) {
+      Text("\(index + 1) / \(banners.count)")
+        .font(.system(size: 11.5, weight: .medium).monospacedDigit())
+        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        .padding(.trailing, 3)
+
+      MacBannerIconControlButton(
+        systemImage: "chevron.left",
+        helpText: "Previous notice",
+        accessibilityLabel: "Previous notice",
+        isDisabled: !canGoPrevious
+      ) {
+        guard canGoPrevious else { return }
+        selectedID = banners[index - 1].id
+      }
+
+      MacBannerIconControlButton(
+        systemImage: "chevron.right",
+        helpText: "Next notice",
+        accessibilityLabel: "Next notice",
+        isDisabled: !canGoNext
+      ) {
+        guard canGoNext else { return }
+        selectedID = banners[index + 1].id
+      }
     }
-    .shadow(color: .black.opacity(0.08), radius: 10, y: 3)
   }
 }
 
@@ -1397,11 +1511,13 @@ struct MacTranscriptView: View {
   let chooseTarget: () -> Void
   let manageProviders: () -> Void
   let openProjects: () -> Void
+  let openAnalytics: (() -> Void)?
   let onInitialLayoutReady: () -> Void
   @State private var retainedConversation: ChatConversation?
   @State private var retainedBottomSpace: CGFloat
   @State private var lastNavigationToken: UUID?
   @State private var scrollConnection = MacTranscriptScrollConnection()
+  @State private var dismissedBottomBannerIDs: Set<String> = []
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(MacWorkspaceModel.self) private var workspace
@@ -1447,6 +1563,7 @@ struct MacTranscriptView: View {
     chooseTarget: @escaping () -> Void,
     manageProviders: @escaping () -> Void,
     openProjects: @escaping () -> Void,
+    openAnalytics: (() -> Void)? = nil,
     onInitialLayoutReady: @escaping () -> Void
   ) {
     _providers = Bindable(wrappedValue: providers)
@@ -1463,6 +1580,7 @@ struct MacTranscriptView: View {
     self.chooseTarget = chooseTarget
     self.manageProviders = manageProviders
     self.openProjects = openProjects
+    self.openAnalytics = openAnalytics
     self.onInitialLayoutReady = onInitialLayoutReady
     _retainedConversation = State(initialValue: initialConversation)
     _retainedBottomSpace = State(initialValue: bottomSpace)
@@ -1521,9 +1639,17 @@ struct MacTranscriptView: View {
       providers.accounts.map { ($0.id, $0) },
       uniquingKeysWith: { first, _ in first }
     )
+    let hasActiveInteractions = conversationID.map { hasActiveMCPInteractions(for: $0) } ?? false
+    let bottomBanners = conversation.map {
+      conversationBottomBanners(
+        for: $0,
+        isGenerating: chats.isGenerating(conversationID),
+        latestMessage: allMessages.last
+      )
+    } ?? []
 
     let isShowingEmptyState: Bool = if let conversationID {
-      conversation != nil && allMessages.isEmpty && !hasActiveMCPInteractions(for: conversationID)
+      conversation != nil && allMessages.isEmpty && !hasActiveInteractions
     } else {
       true
     }
@@ -1553,11 +1679,19 @@ struct MacTranscriptView: View {
                   }
                 }
 
+                let lastVisibleID = visibleMessages.last?.id
                 ForEach(visibleMessages) { message in
                   let isLatestAssistant = message.id == latestAssistantID
-                  let rowBottomSpacing: CGFloat = compactLayout
-                    ? (message.role == .user ? 16 : 30)
-                    : (message.role == .user ? 22 : 48)
+                  let attachesBottomBanner =
+                    message.id == lastVisibleID && !hasActiveInteractions && !bottomBanners.isEmpty
+                  let rowBottomSpacing: CGFloat =
+                    if attachesBottomBanner {
+                      compactLayout ? 12 : 14
+                    } else if compactLayout {
+                      message.role == .user ? 16 : 30
+                    } else {
+                      message.role == .user ? 22 : 48
+                    }
                   let connectProviderAction: (() -> Void)? =
                     providers.accounts.isEmpty && StarterPreviewTarget.isStarterFailure(message)
                     ? {
@@ -1588,13 +1722,19 @@ struct MacTranscriptView: View {
                 }
               }
 
-              if let conversationID, hasActiveMCPInteractions(for: conversationID) {
-                transcriptRow(bottomSpacing: 48) {
+              if let conversationID, hasActiveInteractions {
+                transcriptRow(bottomSpacing: bottomBanners.isEmpty ? 48 : 14) {
                   MacMCPInteractionStack(
                     mcp: mcp,
                     chats: chats,
                     conversationID: conversationID
                   )
+                }
+              }
+
+              if !bottomBanners.isEmpty {
+                transcriptRow(bottomSpacing: compactLayout ? 16 : 24) {
+                  MacBottomBannerView(banners: bottomBanners)
                 }
               }
             } else {
@@ -1780,6 +1920,9 @@ struct MacTranscriptView: View {
         onInitialLayoutReady()
         scrollState.showJumpToLatest = !scrollState.isNearBottom
       }
+      .onChange(of: conversationID) { _, _ in
+        dismissedBottomBannerIDs = []
+      }
       .environment(\.macTranscriptContentWidth, transcriptContentWidth)
       .onGeometryChange(for: CGFloat.self) { proxy in
         let horizontalPadding: CGFloat = compactLayout ? 14 : MacDesignTokens.Spacing.large
@@ -1825,6 +1968,160 @@ struct MacTranscriptView: View {
       _ = await chats.regenerate(
         conversationID: conversationID,
         confirmingUncertainCompletion: confirmingUncertainCompletion
+      )
+    }
+  }
+
+  /// Prioritized list of subtle, dismissible footer notices attached below the last message.
+  /// Hidden while streaming and re-evaluated once streaming finishes.
+  private func conversationBottomBanners(
+    for conversation: ChatConversation,
+    isGenerating: Bool,
+    latestMessage: ChatMessage?
+  ) -> [MacConversationBanner] {
+    guard !isGenerating else { return [] }
+
+    var banners: [MacConversationBanner] = []
+
+    func appendIfNotDismissed(
+      id: String,
+      title: String,
+      description: String,
+      actions: [MacConversationBanner.Action]
+    ) {
+      guard !dismissedBottomBannerIDs.contains(id) else { return }
+      banners.append(
+        MacConversationBanner(
+          id: id,
+          title: title,
+          description: description,
+          actions: actions,
+          onDismiss: {
+            dismissedBottomBannerIDs.insert(id)
+          }
+        )
+      )
+    }
+
+    if let issue = chats.configurationIssue(for: conversation) {
+      let spec = configurationIssueBannerSpec(for: issue, conversation: conversation)
+      appendIfNotDismissed(
+        id: spec.id,
+        title: spec.title,
+        description: spec.description,
+        actions: spec.actions
+      )
+    }
+
+    if StarterPreviewTarget.isStarterConversation(conversation),
+      providers.accounts.isEmpty,
+      chats.starterPreview?.canSend == false,
+      !(latestMessage.map { StarterPreviewTarget.isStarterQuotaExhausted($0) } ?? false)
+    {
+      appendIfNotDismissed(
+        id: "starter.exhausted",
+        title: "Free preview ended",
+        description: "Connect your own provider API key to continue this conversation.",
+        actions: [
+          MacConversationBanner.Action(title: "Connect provider") {
+            MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+            manageProviders()
+          }
+        ]
+      )
+    }
+
+    let omitted = conversation.lastContextOmittedMessageCount
+    if omitted > 0 {
+      var actions: [MacConversationBanner.Action] = []
+      if let openAnalytics {
+        actions.append(
+          MacConversationBanner.Action(title: "View usage", handler: openAnalytics)
+        )
+      }
+      appendIfNotDismissed(
+        id: "context.omitted.\(omitted)",
+        title: "Context trimmed",
+        description:
+          "\(omitted) earlier \(omitted == 1 ? "message was" : "messages were") omitted from the latest request to fit the context window.",
+        actions: actions
+      )
+    }
+
+    return banners
+  }
+
+  private func configurationIssueBannerSpec(
+    for issue: MacChatConfigurationIssue,
+    conversation: ChatConversation
+  ) -> (id: String, title: String, description: String, actions: [MacConversationBanner.Action]) {
+    let hasEnabledAccount = providers.accounts.contains(where: \.isEnabled)
+
+    switch issue {
+    case .providerMissing:
+      return (
+        id: "config.provider_missing.\(conversation.providerID.rawValue)",
+        title: "Provider unavailable",
+        description: "This chat references a provider that is no longer configured. Choose another model to continue.",
+        actions: [
+          hasEnabledAccount
+            ? MacConversationBanner.Action(title: "Switch model", handler: chooseTarget)
+            : MacConversationBanner.Action(title: "Connect provider", handler: manageProviders)
+        ]
+      )
+
+    case .accountMissing:
+      return (
+        id: "config.account_deleted.\(conversation.accountID.rawValue)",
+        title: "Connection removed",
+        description: "The provider account used by this chat was deleted. Choose another connection to continue.",
+        actions: [
+          hasEnabledAccount
+            ? MacConversationBanner.Action(title: "Switch model", handler: chooseTarget)
+            : MacConversationBanner.Action(title: "Connect provider", handler: manageProviders)
+        ]
+      )
+
+    case .accountDisabled(let label):
+      return (
+        id: "config.account_disabled.\(conversation.accountID.rawValue)",
+        title: "Connection disabled",
+        description: "\"\(label)\" is turned off. Switch models or re-enable it in Providers.",
+        actions: [
+          MacConversationBanner.Action(title: "Switch model", handler: chooseTarget),
+          MacConversationBanner.Action(title: "Providers", handler: manageProviders),
+        ]
+      )
+
+    case .missingCredential(let label):
+      return (
+        id: "config.missing_credential.\(conversation.accountID.rawValue)",
+        title: "API key required",
+        description: "\"\(label)\" is missing its API key. Add a key or switch models to continue.",
+        actions: [
+          MacConversationBanner.Action(title: "Add API key", handler: manageProviders),
+          MacConversationBanner.Action(title: "Switch model", handler: chooseTarget),
+        ]
+      )
+
+    case .modelMissing(let modelID):
+      return (
+        id: "config.model_missing.\(modelID.rawValue)",
+        title: "Model unavailable",
+        description: "The model used in this chat was removed. Choose another model to continue.",
+        actions: [
+          MacConversationBanner.Action(title: "Switch model", handler: chooseTarget)
+        ]
+      )
+
+    case .modelUnavailable(let modelName):
+      return (
+        id: "config.model_unavailable.\(conversation.modelID.rawValue)",
+        title: "Model unavailable",
+        description: "\"\(modelName)\" is no longer available. Choose another model to continue.",
+        actions: [
+          MacConversationBanner.Action(title: "Switch model", handler: chooseTarget)
+        ]
       )
     }
   }

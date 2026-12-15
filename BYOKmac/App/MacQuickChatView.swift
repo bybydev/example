@@ -252,49 +252,39 @@ private struct MacQuickChatReadyView: View {
         .environment(\.macTranscriptIsActive, true)
         .environment(\.macTranscriptFind, .empty)
 
-        VStack(spacing: 8) {
-          if let issue = configurationIssue {
-            MacConfigurationRepairBanner(
-              issue: issue,
-              switchModel: { showingTargetPopover = true },
-              openProviders: { onOpenProvidersInMainWindow() }
-            )
-          }
-
-          MacComposerView(
-            providers: providers,
-            chats: activeChats,
-            mcp: mcp,
-            conversationID: conversationID,
-            hasConfigurationIssue: configurationIssue != nil,
-            focusRequestID: quickChat.composerFocusRequestID,
-            attachments: quickChat.pendingAttachments,
-            isSending: quickChat.isSending,
-            isImportingAttachments: quickChat.isImportingAttachments,
-            showingTargetPopover: $showingTargetPopover,
-            compactLayout: true,
-            showsToolsAndProjects: false,
-            draftOverride: conversationID == nil ? $quickChat.freshDraft : nil,
-            targetOverride: conversationID == nil ? effectiveTarget : nil,
-            onApplyTargetOverride: { newTarget in
-              await quickChat.applyTarget(newTarget, providers: providers, chats: activeChats)
-            },
-            openGlobalPrompts: { onOpenSettings(.prompts) },
-            manageProviders: { onOpenProvidersInMainWindow() },
-            configureTools: { onOpenInMainWindow(quickChat.isTemporary ? nil : conversationID) },
-            runAttachmentImport: runAttachmentImport,
-            removeAttachment: { id in
-              Task { @MainActor in
-                await quickChat.removeAttachment(id, appModel: model)
-              }
-            },
-            send: { text, attachments in
-              Task { @MainActor in
-                await quickChat.send(text: text, attachments: attachments, appModel: model)
-              }
+        MacComposerView(
+          providers: providers,
+          chats: activeChats,
+          mcp: mcp,
+          conversationID: conversationID,
+          hasConfigurationIssue: configurationIssue != nil,
+          focusRequestID: quickChat.composerFocusRequestID,
+          attachments: quickChat.pendingAttachments,
+          isSending: quickChat.isSending,
+          isImportingAttachments: quickChat.isImportingAttachments,
+          showingTargetPopover: $showingTargetPopover,
+          compactLayout: true,
+          showsToolsAndProjects: false,
+          draftOverride: conversationID == nil ? $quickChat.freshDraft : nil,
+          targetOverride: conversationID == nil ? effectiveTarget : nil,
+          onApplyTargetOverride: { newTarget in
+            await quickChat.applyTarget(newTarget, providers: providers, chats: activeChats)
+          },
+          openGlobalPrompts: { onOpenSettings(.prompts) },
+          manageProviders: { onOpenProvidersInMainWindow() },
+          configureTools: { onOpenInMainWindow(quickChat.isTemporary ? nil : conversationID) },
+          runAttachmentImport: runAttachmentImport,
+          removeAttachment: { id in
+            Task { @MainActor in
+              await quickChat.removeAttachment(id, appModel: model)
             }
-          )
-        }
+          },
+          send: { text, attachments in
+            Task { @MainActor in
+              await quickChat.send(text: text, attachments: attachments, appModel: model)
+            }
+          }
+        )
         .onGeometryChange(for: CGFloat.self) { geometry in
           geometry.size.height
         } action: { height in

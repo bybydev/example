@@ -164,6 +164,20 @@ nonisolated final class MarkdownParseCache: @unchecked Sendable {
   }
 }
 
+/// Stable identity for `LaTeXSwiftUI.LaTeX` views. Keying `LaTeX` on its
+/// rendered input and scaled font size forces a fresh `Renderer` and `.task`
+/// if the input or Dynamic Type size ever changes, preventing `LaTeXSwiftUI`'s
+/// `.onChange` reset from stranding the view on its redacted placeholder.
+nonisolated struct LaTeXRenderIdentity: Hashable, Sendable {
+  let text: String
+  let fontSizeTenths: Int
+
+  init(text: String, fontSize: CGFloat) {
+    self.text = text
+    self.fontSizeTenths = Int((fontSize * 10).rounded())
+  }
+}
+
 struct MarkdownMessageContent: View {
   let text: String
   /// Stretch every block to the offered width. Off inside right-hugging user
@@ -181,9 +195,11 @@ struct MarkdownMessageContent: View {
       ? PreparedMarkdownMessage(source: text)
       : MarkdownParseCache.shared.prepare(for: text)
 
+    let blockCount = prepared.blocks.count
+
     VStack(alignment: .leading, spacing: 12) {
-      ForEach(Array(prepared.blocks.enumerated()), id: \.offset) { _, block in
-        blockView(block)
+      ForEach(Array(prepared.blocks.enumerated()), id: \.offset) { offset, block in
+        blockView(block, isTrailingBlock: offset == blockCount - 1)
       }
     }
     .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
@@ -203,16 +219,49 @@ struct MarkdownMessageContent: View {
     }
   }
 
+  /// While a message is actively streaming, hold off mounting `LaTeX` on the
+  /// mutable trailing segment so `LaTeXSwiftUI` only renders completed inline
+  /// math paragraphs once their text is final.
+  nonisolated static func allowsInlineLaTeX(
+    isStreaming: Bool,
+    isTrailingBlock: Bool,
+    segmentIndex: Int,
+    segmentCount: Int
+  ) -> Bool {
+    guard isStreaming, isTrailingBlock else { return true }
+    return segmentIndex < segmentCount - 1
+  }
+
   @ViewBuilder
-  private func blockView(_ block: PreparedMarkdownMessage.Block) -> some View {
+  private func blockView(
+    _ block: PreparedMarkdownMessage.Block,
+    isTrailingBlock: Bool
+  ) -> some View {
     switch block {
     case .markdown(let segments):
-      if segments.count == 1, let only = segments.first {
-        markdownSegmentView(only)
+      let segmentCount = segments.count
+      if segmentCount == 1, let only = segments.first {
+        markdownSegmentView(
+          only,
+          allowLaTeX: Self.allowsInlineLaTeX(
+            isStreaming: isStreaming,
+            isTrailingBlock: isTrailingBlock,
+            segmentIndex: 0,
+            segmentCount: segmentCount
+          )
+        )
       } else {
         VStack(alignment: .leading, spacing: 10) {
-          ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
-            markdownSegmentView(segment)
+          ForEach(Array(segments.enumerated()), id: \.offset) { offset, segment in
+            markdownSegmentView(
+              segment,
+              allowLaTeX: Self.allowsInlineLaTeX(
+                isStreaming: isStreaming,
+                isTrailingBlock: isTrailingBlock,
+                segmentIndex: offset,
+                segmentCount: segmentCount
+              )
+            )
           }
         }
       }
@@ -239,8 +288,11 @@ struct MarkdownMessageContent: View {
   }
 
   @ViewBuilder
-  private func markdownSegmentView(_ segment: PreparedMarkdownMessage.Segment) -> some View {
-    if segment.useLaTeX {
+  private func markdownSegmentView(
+    _ segment: PreparedMarkdownMessage.Segment,
+    allowLaTeX: Bool
+  ) -> some View {
+    if segment.useLaTeX, allowLaTeX {
       LaTeX(segment.text)
         .parsingMode(.onlyEquations)
         .blockMode(.blockViews)
@@ -254,6 +306,7 @@ struct MarkdownMessageContent: View {
         .foregroundStyle(theme.primaryForegroundColor)
         .textSelection(.enabled)
         .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+        .id(LaTeXRenderIdentity(text: segment.text, fontSize: bodyFontSize))
     } else {
       Markdown(segment.markdownContent ?? MarkdownContent(segment.text))
         .markdownImageProvider(MarkdownResponseImageProvider())
@@ -559,7 +612,8 @@ struct MarkdownTableView: View {
           columnWidths: metrics.columnWidths,
           totalWidth: metrics.totalWidth,
           fontSize: cellFontSize,
-          palette: palette
+          palette: palette,
+          allowLaTeX: isComplete
         )
         .padding(.bottom, metrics.overflowsViewport ? 6 : 0)
       }
@@ -686,6 +740,7 @@ private struct MarkdownTableGrid: View {
   let totalWidth: CGFloat
   let fontSize: CGFloat
   let palette: MarkdownTablePalette
+  var allowLaTeX = true
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
@@ -750,7 +805,8 @@ private struct MarkdownTableGrid: View {
           isHeader: isHeader,
           fontSize: isHeader ? max(11.5, fontSize * 0.96) : fontSize,
           columnWidth: columnWidth,
-          codeChipBackground: palette.codeChipBackground
+          codeChipBackground: palette.codeChipBackground,
+          allowLaTeX: allowLaTeX
         )
       }
     }
@@ -765,6 +821,7 @@ private struct MarkdownTableCellView: View {
   let fontSize: CGFloat
   let columnWidth: CGFloat
   let codeChipBackground: Color
+  var allowLaTeX = true
 
   @Environment(\.appFoundationTheme) private var theme
 
@@ -818,7 +875,7 @@ private struct MarkdownTableCellView: View {
         )
         .textSelection(.enabled)
         .tint(theme.accentColor)
-    } else if AnswerContentParser.shouldRenderCellAsInlineMath(text) {
+    } else if allowLaTeX, AnswerContentParser.shouldRenderCellAsInlineMath(text) {
       LaTeX(text)
         .parsingMode(.onlyEquations)
         .blockMode(.blockViews)
@@ -831,6 +888,7 @@ private struct MarkdownTableCellView: View {
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .foregroundStyle(theme.primaryForegroundColor)
         .textSelection(.enabled)
+        .id(LaTeXRenderIdentity(text: text, fontSize: fontSize))
     } else if let attributed = MarkdownTableCellFormatter.attributedString(
       for: text,
       fontSize: fontSize,

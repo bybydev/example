@@ -14,7 +14,7 @@ struct CopyButton: View {
     var width: CGFloat? {
       switch self {
       case .regular: 40
-      case .messageAction: 40
+      case .messageAction: 34
       case .compact: 40
       case .toolbar: nil
       }
@@ -23,7 +23,7 @@ struct CopyButton: View {
     var height: CGFloat? {
       switch self {
       case .regular: 40
-      case .messageAction: 42
+      case .messageAction: 34
       case .compact: 38
       case .toolbar: nil
       }
@@ -82,7 +82,7 @@ struct CopyButton: View {
       }
       onCopied?()
     } label: {
-      Image(systemName: isCopied ? "checkmark" : "doc.on.doc")
+      Image(systemName: isCopied ? "checkmark" : "square.on.square")
         .contentTransition(.symbolEffect(.replace))
         .foregroundStyle(
           isCopied ? theme.accentColor :

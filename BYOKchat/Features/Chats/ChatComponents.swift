@@ -4,54 +4,193 @@ import Foundation
 import SwiftUI
 import UIKit
 
-struct RepairBanner: View {
-  let message: String
-  let repair: () -> Void
+struct ChatConversationBanner: Identifiable {
+  struct Action: Identifiable {
+    let id: String
+    let title: String
+    let handler: () -> Void
+
+    init(id: String? = nil, title: String, handler: @escaping () -> Void) {
+      self.id = id ?? title
+      self.title = title
+      self.handler = handler
+    }
+  }
+
+  let id: String
+  let title: String
+  let description: String
+  let actions: [Action]
+  let onDismiss: (() -> Void)?
+
+  init(
+    id: String,
+    title: String,
+    description: String,
+    actions: [Action] = [],
+    onDismiss: (() -> Void)? = nil
+  ) {
+    self.id = id
+    self.title = title
+    self.description = description
+    self.actions = actions
+    self.onDismiss = onDismiss
+  }
+}
+
+/// Subtle, borderless conversation banner attached below the last message.
+/// Supports multiple prioritized notices in a single slot via a compact `1 / N` switcher.
+struct ChatBottomBannerView: View {
+  let banners: [ChatConversationBanner]
+  var horizontalInset: CGFloat = 20
 
   @Environment(\.appFoundationTheme) private var theme
+  @State private var selectedID: String?
+
+  private var resolvedIndex: Int {
+    guard !banners.isEmpty else { return 0 }
+    if let selectedID, let index = banners.firstIndex(where: { $0.id == selectedID }) {
+      return index
+    }
+    return 0
+  }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 12) {
-      HStack(alignment: .top, spacing: 10) {
-        Image(systemName: "wrench.and.screwdriver.fill")
-          .font(.system(size: 14, weight: .semibold))
-          .foregroundStyle(Color.orange)
-          .frame(width: 32, height: 32)
-          .background(
-            Color.orange.opacity(0.14),
-            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-          )
-          .accessibilityHidden(true)
+    if !banners.isEmpty {
+      let index = resolvedIndex
+      let banner = banners[index]
 
-        VStack(alignment: .leading, spacing: 3) {
-          Text("Chat configuration needs attention")
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(theme.primaryForegroundColor)
+      VStack(alignment: .leading, spacing: 0) {
+        Rectangle()
+          .fill(theme.borderColor.opacity(0.75))
+          .frame(height: 0.5)
+          .padding(.horizontal, horizontalInset)
+          .padding(.bottom, 14)
 
-          Text(message)
-            .font(.footnote)
+        VStack(alignment: .leading, spacing: 4) {
+          HStack(alignment: .center, spacing: 8) {
+            Text(banner.title)
+              .font(.system(size: 14.5, weight: .semibold))
+              .foregroundStyle(theme.primaryForegroundColor)
+              .lineLimit(2)
+
+            Spacer(minLength: 8)
+
+            if banners.count > 1 {
+              pagerControls(index: index)
+            }
+
+            if let onDismiss = banner.onDismiss {
+              Button(action: onDismiss) {
+                Image(systemName: "xmark")
+                  .font(.system(size: 11.5, weight: .semibold))
+                  .foregroundStyle(theme.secondaryForegroundColor)
+                  .frame(width: 26, height: 26)
+                  .contentShape(Rectangle())
+              }
+              .buttonStyle(.plain)
+              .accessibilityLabel("Dismiss")
+            }
+          }
+
+          Text(banner.description)
+            .font(.system(size: 13.5))
             .foregroundStyle(theme.secondaryForegroundColor)
+            .lineSpacing(2)
             .fixedSize(horizontal: false, vertical: true)
         }
-      }
+        .padding(.horizontal, horizontalInset)
 
-      Button(action: repair) {
-        Label("Repair Chat Configuration", systemImage: "wrench.and.screwdriver")
-          .font(.subheadline.weight(.semibold))
-          .frame(maxWidth: .infinity)
-          .padding(.vertical, 3)
+        if !banner.actions.isEmpty {
+          ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .center, spacing: 8) {
+              ForEach(Array(banner.actions.enumerated()), id: \.element.id) { offset, action in
+                if offset == 0 {
+                  Button(action: action.handler) {
+                    Text(action.title)
+                      .font(.system(size: 13, weight: .semibold))
+                      .lineLimit(1)
+                      .padding(.horizontal, 6)
+                      .padding(.vertical, 2)
+                  }
+                  .buttonStyle(.borderedProminent)
+                  .buttonBorderShape(.capsule)
+                  .controlSize(.small)
+                  .tint(theme.accentColor)
+                  .fixedSize(horizontal: true, vertical: false)
+                } else {
+                  Button(action: action.handler) {
+                    Text(action.title)
+                      .font(.system(size: 13, weight: .medium))
+                      .lineLimit(1)
+                      .foregroundStyle(theme.primaryForegroundColor)
+                      .padding(.horizontal, 13)
+                      .padding(.vertical, 7)
+                      .background(theme.surfaceColor, in: Capsule())
+                      .overlay(Capsule().stroke(theme.borderColor, lineWidth: 0.6))
+                  }
+                  .buttonStyle(.plain)
+                  .fixedSize(horizontal: true, vertical: false)
+                }
+              }
+            }
+            .padding(.horizontal, horizontalInset)
+            .padding(.vertical, 2)
+          }
+          .padding(.top, 10)
+        }
       }
-      .buttonStyle(.borderedProminent)
-      .tint(theme.accentColor)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .animation(.easeInOut(duration: 0.16), value: banner.id)
+      .onChange(of: banners.map(\.id)) { _, ids in
+        if let selectedID, !ids.contains(selectedID) {
+          self.selectedID = ids.first
+        }
+      }
+      .accessibilityElement(children: .contain)
     }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .padding(14)
-    .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-    .overlay(
-      RoundedRectangle(cornerRadius: 16, style: .continuous)
-        .stroke(Color.orange.opacity(0.38), lineWidth: 0.85)
-    )
-    .accessibilityElement(children: .contain)
+  }
+
+  private func pagerControls(index: Int) -> some View {
+    let canGoPrevious = index > 0
+    let canGoNext = index + 1 < banners.count
+
+    return HStack(spacing: 2) {
+      Text("\(index + 1) / \(banners.count)")
+        .font(.system(size: 12, weight: .medium).monospacedDigit())
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .padding(.trailing, 2)
+
+      Button {
+        guard canGoPrevious else { return }
+        selectedID = banners[index - 1].id
+      } label: {
+        Image(systemName: "chevron.left")
+          .font(.system(size: 11, weight: .semibold))
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .frame(width: 24, height: 24)
+          .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .disabled(!canGoPrevious)
+      .opacity(canGoPrevious ? 1 : 0.3)
+      .accessibilityLabel("Previous notice")
+
+      Button {
+        guard canGoNext else { return }
+        selectedID = banners[index + 1].id
+      } label: {
+        Image(systemName: "chevron.right")
+          .font(.system(size: 11, weight: .semibold))
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .frame(width: 24, height: 24)
+          .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .disabled(!canGoNext)
+      .opacity(canGoNext ? 1 : 0.3)
+      .accessibilityLabel("Next notice")
+    }
   }
 }
 
@@ -563,7 +702,7 @@ struct ChatMessageView: View {
     if hasContextActions {
       row.contextMenu {
         if !message.content.isEmpty {
-          Button("Copy", systemImage: "doc.on.doc") {
+          Button("Copy", systemImage: "square.on.square") {
             copy()
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             toastCenter.success("Copied")
@@ -719,7 +858,7 @@ struct ChatMessageView: View {
     let showContentActions = !hideEmptyContentActions || !message.content.isEmpty
     return HStack(spacing: 4) {
       if showContentActions {
-        CopyButton(text: message.content, size: .messageAction, alignment: .leading)
+        CopyButton(text: message.content, size: .messageAction)
       }
 
       if includeRetry {
@@ -733,8 +872,7 @@ struct ChatMessageView: View {
           Image(systemName: "square.and.arrow.up")
             .frame(
               width: CopyButton.Size.messageAction.width,
-              height: CopyButton.Size.messageAction.height,
-              alignment: .leading
+              height: CopyButton.Size.messageAction.height
             )
             .contentShape(Rectangle())
         }
@@ -757,7 +895,7 @@ struct ChatMessageView: View {
           finalReasoning: message.reasoning
         )
         if !combinedReasoning.isEmpty {
-          Button("Copy Reasoning", systemImage: "doc.on.doc") {
+          Button("Copy Reasoning", systemImage: "square.on.square") {
             UIPasteboard.general.string = combinedReasoning
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             toastCenter.success("Reasoning copied")
@@ -768,16 +906,17 @@ struct ChatMessageView: View {
         Image(systemName: "ellipsis")
           .frame(
             width: CopyButton.Size.messageAction.width,
-            height: CopyButton.Size.messageAction.height,
-            alignment: .leading
+            height: CopyButton.Size.messageAction.height
           )
           .contentShape(Rectangle())
       }
       .accessibilityLabel("More")
     }
-    .font(.system(size: 17))
+    .font(.system(size: 15, weight: .medium))
     .foregroundStyle(theme.secondaryForegroundColor)
     .buttonStyle(.plain)
+    .padding(.leading, -9)
+    .padding(.top, -6)
     .frame(maxWidth: .infinity, alignment: .leading)
   }
 
@@ -896,8 +1035,7 @@ struct ChatMessageView: View {
       Image(systemName: systemImage)
         .frame(
           width: CopyButton.Size.messageAction.width,
-          height: CopyButton.Size.messageAction.height,
-          alignment: .leading
+          height: CopyButton.Size.messageAction.height
         )
         .contentShape(Rectangle())
     }
