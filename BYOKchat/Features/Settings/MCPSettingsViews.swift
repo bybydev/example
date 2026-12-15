@@ -47,9 +47,12 @@ struct MCPServerListView: View {
   var openSidebar: (() -> Void)? = nil
 
   @Environment(PurchaseManager.self) private var purchaseManager
+  @Environment(AppModel.self) private var appModel: AppModel?
   @Environment(\.appFoundationTheme) private var theme
   @State private var showAddServer = false
   @State private var showProUpsell = false
+  @State private var showPaywall = false
+  @State private var showSuggestedServers = false
   @State private var pendingDelete: MCPRemoteServer?
   @State private var errorPresenterID = UUID()
 
@@ -76,9 +79,19 @@ struct MCPServerListView: View {
           } description: {
             Text("Add a remote Streamable HTTP MCP endpoint to discover its tools.")
           } actions: {
-            Button("Add MCP Server", action: requestAddServer)
-              .buttonStyle(.borderedProminent)
-              .disabled(model.isBusy)
+            VStack(spacing: 10) {
+              Button("Add MCP Server", action: requestAddServer)
+                .buttonStyle(.borderedProminent)
+                .disabled(model.isBusy)
+
+              if MCPServerCatalog.bundled != nil {
+                Button("Browse Popular Servers") {
+                  showSuggestedServers = true
+                }
+                .buttonStyle(.bordered)
+                .tint(theme.accentColor)
+              }
+            }
           }
         } else {
           serverList
@@ -110,6 +123,18 @@ struct MCPServerListView: View {
     }
     .sheet(isPresented: $showProUpsell) {
       BYOKProUpsellFlow(feature: .mcpServers)
+    }
+    .sheet(isPresented: $showPaywall) {
+      ProPaywallView(
+        purchases: purchaseManager,
+        configuration: BYOKPurchaseStore.paywallConfiguration,
+        initialSelectedProductID: BYOKPurchaseStore.yearlyProductID
+      )
+      .environment(purchaseManager)
+      .presentationDragIndicator(.visible)
+    }
+    .navigationDestination(isPresented: $showSuggestedServers) {
+      SuggestedMCPServersCatalogView(model: model)
     }
     .alert(
       "MCP Error",
@@ -167,8 +192,91 @@ struct MCPServerListView: View {
     }
   }
 
+  private var requiresProUpgrade: Bool {
+    !BYOKProAccess.canCreateMCPServer(
+      currentCount: model.servers.count,
+      hasPro: purchaseManager.hasPro
+    )
+  }
+
+  private var showsBannerSection: Bool {
+    requiresProUpgrade || MCPServerCatalog.bundled != nil
+  }
+
+  private var bannerTitle: String {
+    requiresProUpgrade ? "Free includes 1 MCP server" : "Popular MCP Servers"
+  }
+
+  private var bannerMessage: String {
+    if requiresProUpgrade {
+      return "Upgrade to BYOK Pro to connect unlimited remote MCP servers, or browse popular servers."
+    }
+    return "Browse curated remote MCP servers for docs, search, cloud, and developer tools."
+  }
+
+  private var bannerSection: some View {
+    Section {
+      VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 4) {
+          Text(bannerTitle)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(theme.primaryForegroundColor)
+          Text(bannerMessage)
+            .font(.subheadline)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+
+        ViewThatFits(in: .horizontal) {
+          HStack(spacing: 8) {
+            if requiresProUpgrade {
+              upgradeButton
+            }
+            if MCPServerCatalog.bundled != nil {
+              browseSuggestedServersButton
+            }
+          }
+          VStack(alignment: .leading, spacing: 8) {
+            if requiresProUpgrade {
+              upgradeButton
+            }
+            if MCPServerCatalog.bundled != nil {
+              browseSuggestedServersButton
+            }
+          }
+        }
+      }
+      .padding(.vertical, 4)
+    }
+    .listRowBackground(theme.surfaceColor)
+  }
+
+  private var upgradeButton: some View {
+    Button("Upgrade") {
+      appModel?.reviewPrompt.recordPaywallShown()
+      BYOKAppAnalytics.track(.upgradeRequested, dimension: .init(feature: .mcpServers))
+      showPaywall = true
+    }
+    .buttonStyle(.borderedProminent)
+    .tint(theme.accentColor)
+    .controlSize(.small)
+  }
+
+  private var browseSuggestedServersButton: some View {
+    Button("Browse Servers") {
+      showSuggestedServers = true
+    }
+    .buttonStyle(.bordered)
+    .tint(theme.accentColor)
+    .controlSize(.small)
+  }
+
   private var serverList: some View {
     List {
+      if showsBannerSection {
+        bannerSection
+      }
+
       if !enabledServers.isEmpty {
         Section {
           ForEach(enabledServers) { server in
@@ -176,7 +284,7 @@ struct MCPServerListView: View {
           }
           .listRowSeparatorTint(theme.borderColor)
         } header: {
-          if !disabledServers.isEmpty {
+          if !disabledServers.isEmpty || showsBannerSection {
             Text("Active")
               .foregroundStyle(theme.secondaryForegroundColor)
           }
@@ -303,10 +411,11 @@ struct MCPServerListView: View {
 
 private struct MCPServerIconView: View {
   let color: Color
+  var symbolName: String = "puzzlepiece.extension.fill"
   var size: CGFloat = 36
 
   var body: some View {
-    Image(systemName: "puzzlepiece.extension.fill")
+    Image(systemName: symbolName)
       .font(.system(size: size * 0.45, weight: .semibold))
       .foregroundStyle(color)
       .frame(width: size, height: size)
@@ -315,6 +424,280 @@ private struct MCPServerIconView: View {
         in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous)
       )
       .accessibilityHidden(true)
+  }
+}
+
+private struct SuggestedMCPServersCatalogView: View {
+  @Bindable var model: MCPManagementModel
+
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var searchText = ""
+
+  private let catalog = MCPServerCatalog.bundled
+
+  private var filteredSections: [MCPServerCatalog.CategorySection] {
+    catalog?.sections(matching: searchText) ?? []
+  }
+
+  var body: some View {
+    List {
+      if filteredSections.isEmpty {
+        ContentUnavailableView.search(text: searchText)
+          .listRowBackground(Color.clear)
+      } else {
+        ForEach(filteredSections) { section in
+          Section {
+            ForEach(section.servers) { entry in
+              NavigationLink {
+                SuggestedMCPServerDetailView(
+                  model: model,
+                  entry: entry,
+                  category: section.category
+                )
+              } label: {
+                suggestedServerRow(entry: entry, category: section.category)
+              }
+              .listRowBackground(theme.surfaceColor)
+              .listRowSeparatorTint(theme.borderColor)
+            }
+          } header: {
+            Text(section.category.title)
+              .foregroundStyle(theme.secondaryForegroundColor)
+          }
+        }
+      }
+    }
+    .listStyle(.insetGrouped)
+    .scrollContentBackground(.hidden)
+    .foregroundStyle(theme.primaryForegroundColor)
+    .background(AppThemeBackground(theme: theme))
+    .navigationTitle("Suggested MCP Servers")
+    .navigationBarTitleDisplayMode(.inline)
+    .searchable(text: $searchText, prompt: "Search MCP servers")
+  }
+
+  @ViewBuilder
+  private func suggestedServerRow(
+    entry: MCPServerCatalog.Entry,
+    category: MCPServerCatalog.Category
+  ) -> some View {
+    let isConnected = model.servers.contains { entry.matches(server: $0) }
+    HStack(spacing: 12) {
+      MCPServerIconView(
+        color: theme.accentColor,
+        symbolName: category.symbolName,
+        size: 34
+      )
+
+      VStack(alignment: .leading, spacing: 3) {
+        HStack(spacing: 6) {
+          Text(entry.name)
+            .font(.body.weight(.semibold))
+            .foregroundStyle(theme.primaryForegroundColor)
+            .lineLimit(1)
+          Spacer(minLength: 4)
+          if isConnected {
+            Text("Connected")
+              .font(.caption2.weight(.semibold))
+              .foregroundStyle(.green)
+              .padding(.horizontal, 7)
+              .padding(.vertical, 2)
+              .background(Color.green.opacity(0.14), in: Capsule())
+              .fixedSize()
+          } else {
+            Text(entry.authenticationBadgeTitle)
+              .font(.caption2.weight(.medium))
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .padding(.horizontal, 7)
+              .padding(.vertical, 2)
+              .background(theme.elevatedSurfaceColor, in: Capsule())
+              .fixedSize()
+          }
+        }
+        Text(entry.summary)
+          .font(.caption)
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .lineLimit(2)
+      }
+    }
+    .padding(.vertical, 2)
+    .contentShape(Rectangle())
+  }
+}
+
+private struct SuggestedMCPServerDetailView: View {
+  @Bindable var model: MCPManagementModel
+  let entry: MCPServerCatalog.Entry
+  let category: MCPServerCatalog.Category?
+
+  @Environment(PurchaseManager.self) private var purchaseManager
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var showAddPrefilled = false
+  @State private var showProUpsell = false
+
+  private var configuredServer: MCPRemoteServer? {
+    model.servers.first { entry.matches(server: $0) }
+  }
+
+  private var docsLinkTitle: String {
+    entry.authentication.kind == .none ? "Documentation" : "Documentation & API Key"
+  }
+
+  var body: some View {
+    List {
+      Section {
+        VStack(alignment: .leading, spacing: 12) {
+          HStack(spacing: 12) {
+            MCPServerIconView(
+              color: theme.accentColor,
+              symbolName: category?.symbolName ?? "puzzlepiece.extension.fill",
+              size: 42
+            )
+
+            VStack(alignment: .leading, spacing: 3) {
+              HStack(spacing: 8) {
+                Text(entry.name)
+                  .font(.headline)
+                  .foregroundStyle(theme.primaryForegroundColor)
+                if configuredServer != nil {
+                  Text("Connected")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.green)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 2)
+                    .background(Color.green.opacity(0.14), in: Capsule())
+                    .fixedSize()
+                }
+              }
+              if let categoryTitle = category?.title {
+                Text(categoryTitle)
+                  .font(.caption)
+                  .foregroundStyle(theme.secondaryForegroundColor)
+              }
+            }
+          }
+
+          Text(entry.summary)
+            .font(.subheadline)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 4)
+      }
+      .listRowBackground(theme.surfaceColor)
+
+      Section {
+        HStack(alignment: .center, spacing: 10) {
+          VStack(alignment: .leading, spacing: 3) {
+            Text("Endpoint")
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+            Text(entry.endpoint.absoluteString)
+              .font(.footnote.monospaced())
+              .foregroundStyle(theme.primaryForegroundColor)
+              .textSelection(.enabled)
+          }
+          Spacer(minLength: 8)
+          CopyButton(
+            text: entry.endpoint.absoluteString,
+            accessibilityTitle: "Copy endpoint URL",
+            size: .compact,
+            triggersReviewCheck: false
+          )
+        }
+        .padding(.vertical, 2)
+
+        LabeledContent("Authentication", value: entry.authenticationDisplayName)
+        LabeledContent("Transport", value: "Streamable HTTP")
+      } header: {
+        Text("Connection")
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+      .listRowBackground(theme.surfaceColor)
+      .listRowSeparatorTint(theme.borderColor)
+
+      if entry.credentialNote != nil || entry.documentationURL != nil {
+        Section {
+          if let credentialNote = entry.credentialNote {
+            Text(credentialNote)
+              .font(.subheadline)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+          if let documentationURL = entry.documentationURL {
+            Link(destination: documentationURL) {
+              HStack {
+                Text(docsLinkTitle)
+                  .foregroundStyle(theme.accentColor)
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                  .font(.caption.weight(.semibold))
+                  .foregroundStyle(theme.secondaryForegroundColor)
+              }
+            }
+          }
+        } header: {
+          Text("Setup")
+            .foregroundStyle(theme.secondaryForegroundColor)
+        }
+        .listRowBackground(theme.surfaceColor)
+        .listRowSeparatorTint(theme.borderColor)
+      }
+
+      Section {
+        Button {
+          requestAddServer()
+        } label: {
+          Label(
+            configuredServer == nil ? "Add Server" : "Add Another Copy",
+            systemImage: "plus.circle.fill"
+          )
+          .font(.body.weight(.semibold))
+          .frame(maxWidth: .infinity)
+          .padding(.vertical, 4)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(theme.accentColor)
+        .disabled(model.isBusy)
+        .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+
+        if let configuredServer {
+          NavigationLink {
+            MCPServerEditorView(model: model, server: configuredServer)
+          } label: {
+            Label("Open Configured Server", systemImage: "slider.horizontal.3")
+          }
+        }
+      }
+      .listRowBackground(theme.surfaceColor)
+      .listRowSeparatorTint(theme.borderColor)
+    }
+    .listStyle(.insetGrouped)
+    .scrollContentBackground(.hidden)
+    .foregroundStyle(theme.primaryForegroundColor)
+    .background(AppThemeBackground(theme: theme))
+    .navigationTitle(entry.name)
+    .navigationBarTitleDisplayMode(.inline)
+    .sheet(isPresented: $showAddPrefilled) {
+      NavigationStack {
+        MCPServerEditorView(model: model, server: nil, prefill: entry)
+      }
+      .presentationDragIndicator(.visible)
+    }
+    .sheet(isPresented: $showProUpsell) {
+      BYOKProUpsellFlow(feature: .mcpServers)
+    }
+  }
+
+  private func requestAddServer() {
+    if BYOKProAccess.canCreateMCPServer(
+      currentCount: model.servers.count,
+      hasPro: purchaseManager.hasPro
+    ) {
+      showAddPrefilled = true
+    } else {
+      showProUpsell = true
+    }
   }
 }
 
@@ -334,17 +717,37 @@ struct MCPServerEditorView: View {
   @State private var isEnabled: Bool
   @State private var errorPresenterID = UUID()
 
+  private let initialName: String
+  private let initialEndpoint: String
+  private let initialAuthenticationKind: MCPAuthenticationKind
+  private let initialAuthenticationHeader: String
   private let initialAdditionalHeaders: [String: String]
+  private let setupNote: String?
+  private let documentationURL: URL?
 
-  init(model: MCPManagementModel, server: MCPRemoteServer?) {
+  init(
+    model: MCPManagementModel,
+    server: MCPRemoteServer?,
+    prefill: MCPServerCatalog.Entry? = nil
+  ) {
     self.model = model
     self.server = server
-    let savedHeaders = server?.additionalHeaders ?? [:]
+    let savedHeaders = server?.additionalHeaders ?? prefill?.additionalHeaders ?? [:]
+    let startName = server?.name ?? prefill?.name ?? ""
+    let startEndpoint = server?.endpoint.absoluteString ?? prefill?.endpoint.absoluteString ?? "https://"
+    let startAuthKind = server?.authentication.kind ?? prefill?.authentication.kind ?? .none
+    let startAuthHeader = server?.authentication.headerName ?? prefill?.authentication.headerName ?? "X-API-Key"
+    initialName = startName
+    initialEndpoint = startEndpoint
+    initialAuthenticationKind = startAuthKind
+    initialAuthenticationHeader = startAuthHeader
     initialAdditionalHeaders = savedHeaders
-    _name = State(initialValue: server?.name ?? "")
-    _endpoint = State(initialValue: server?.endpoint.absoluteString ?? "https://")
-    _authenticationKind = State(initialValue: server?.authentication.kind ?? .none)
-    _authenticationHeader = State(initialValue: server?.authentication.headerName ?? "X-API-Key")
+    setupNote = server == nil ? prefill?.credentialNote : nil
+    documentationURL = server == nil ? prefill?.documentationURL : nil
+    _name = State(initialValue: startName)
+    _endpoint = State(initialValue: startEndpoint)
+    _authenticationKind = State(initialValue: startAuthKind)
+    _authenticationHeader = State(initialValue: startAuthHeader)
     _additionalHeaders = State(initialValue: AdditionalHeaderItem.items(from: savedHeaders))
     _isEnabled = State(initialValue: server?.isEnabled ?? true)
   }
@@ -365,18 +768,12 @@ struct MCPServerEditorView: View {
   }
 
   private var hasConnectionChanges: Bool {
-    guard let server else {
-      return endpoint.trimmingCharacters(in: .whitespacesAndNewlines) != "https://"
-        || authenticationKind != .none
-        || !credential.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        || !additionalHeaders.isEmpty
-    }
     let trimmedEndpoint = endpoint.trimmingCharacters(in: .whitespacesAndNewlines)
     let trimmedHeader = authenticationHeader.trimmingCharacters(in: .whitespacesAndNewlines)
     let headerChanged = authenticationKind == .customHeader
-      && trimmedHeader != (server.authentication.headerName ?? "")
-    return trimmedEndpoint != server.endpoint.absoluteString
-      || authenticationKind != server.authentication.kind
+      && trimmedHeader != initialAuthenticationHeader
+    return trimmedEndpoint != initialEndpoint
+      || authenticationKind != initialAuthenticationKind
       || headerChanged
       || !credential.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       || AdditionalHeaderItem.dictionary(from: additionalHeaders) != initialAdditionalHeaders
@@ -384,7 +781,7 @@ struct MCPServerEditorView: View {
 
   private var hasUnsavedChanges: Bool {
     guard let server else {
-      return !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      return name.trimmingCharacters(in: .whitespacesAndNewlines) != initialName
         || !isEnabled
         || hasConnectionChanges
     }
@@ -488,8 +885,22 @@ struct MCPServerEditorView: View {
       Text("Authentication")
         .foregroundStyle(theme.secondaryForegroundColor)
     } footer: {
-      Text("Credentials are stored in Keychain and are never written to the MCP server configuration file.")
-        .foregroundStyle(theme.secondaryForegroundColor)
+      VStack(alignment: .leading, spacing: 6) {
+        if let setupNote {
+          Text(setupNote)
+            .foregroundStyle(theme.secondaryForegroundColor)
+        }
+        if let documentationURL {
+          Link(
+            authenticationKind == .none ? "Open documentation" : "Get API key & documentation",
+            destination: documentationURL
+          )
+          .font(.footnote)
+          .tint(theme.accentColor)
+        }
+        Text("Credentials are stored in Keychain and are never written to the MCP server configuration file.")
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
     }
     .listRowBackground(theme.surfaceColor)
   }

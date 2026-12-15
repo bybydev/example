@@ -35,12 +35,15 @@ enum MacMCPConfigurationContext: Equatable {
 nonisolated enum MacMCPWorkspaceRoute: Equatable, Sendable {
   case list
   case addServer
+  case suggestedServers
+  case suggestedServerDetail(MCPServerCatalog.Entry)
+  case addSuggestedServer(MCPServerCatalog.Entry)
   case server(MCPServerID)
   case serverTools(MCPServerID)
 
   var activeServerID: MCPServerID? {
     switch self {
-    case .list, .addServer: nil
+    case .list, .addServer, .suggestedServers, .suggestedServerDetail, .addSuggestedServer: nil
     case .server(let id), .serverTools(let id): id
     }
   }
@@ -125,6 +128,45 @@ struct MacMCPServerManagementView: View {
           requestDelete: nil
         )
         .id("add-mcp-server")
+      case .suggestedServers:
+        MacSuggestedMCPServersCatalogView(
+          mcp: mcp,
+          back: { route = .list },
+          onSelect: { entry in
+            route = .suggestedServerDetail(entry)
+          }
+        )
+      case .suggestedServerDetail(let entry):
+        MacSuggestedMCPServerDetailView(
+          mcp: mcp,
+          entry: entry,
+          back: { route = .suggestedServers },
+          onAdd: {
+            beginAddSuggestedServer(entry)
+          },
+          onOpenConfigured: { serverID in
+            route = .server(serverID)
+          }
+        )
+        .id("suggested-detail-\(entry.id)")
+      case .addSuggestedServer(let entry):
+        MacMCPServerSettingsView(
+          mcp: mcp,
+          server: nil,
+          prefill: entry,
+          backTitle: entry.name,
+          back: { route = .suggestedServerDetail(entry) },
+          onCreated: { createdID in
+            if let createdID {
+              route = .server(createdID)
+            } else {
+              route = .suggestedServerDetail(entry)
+            }
+          },
+          openTools: nil,
+          requestDelete: nil
+        )
+        .id("add-suggested-\(entry.id)")
       case .server(let serverID):
         if let server = server(for: serverID) {
           MacMCPServerSettingsView(
@@ -206,11 +248,20 @@ struct MacMCPServerManagementView: View {
       } description: {
         Text("Add a remote Streamable HTTP MCP endpoint to discover its tools.")
       } actions: {
-        Button("Add Server", systemImage: "plus") {
-          beginAddServer()
+        HStack(spacing: 10) {
+          Button("Add Server", systemImage: "plus") {
+            beginAddServer()
+          }
+          .buttonStyle(MacActionButtonStyle(.primary))
+          .disabled(isCheckingEntitlement)
+
+          if MCPServerCatalog.bundled != nil {
+            Button("Browse Popular Servers") {
+              route = .suggestedServers
+            }
+            .buttonStyle(MacActionButtonStyle(.secondary))
+          }
         }
-        .buttonStyle(MacActionButtonStyle(.primary))
-        .disabled(isCheckingEntitlement)
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
     } else {
@@ -239,9 +290,13 @@ struct MacMCPServerManagementView: View {
 
         ScrollView {
           VStack(alignment: .leading, spacing: 18) {
+            if showsBanner {
+              mcpBanner
+            }
+
             if !partition.active.isEmpty {
               serverGroup(
-                title: partition.showsSectionHeaders ? "Active" : nil,
+                title: (partition.showsSectionHeaders || showsBanner) ? "Active" : nil,
                 servers: partition.active
               )
             }
@@ -310,9 +365,507 @@ struct MacMCPServerManagementView: View {
     )
   }
 
+  private var requiresProUpgrade: Bool {
+    MacProAccess.mcpServerCapacityDecision(currentCount: mcp.servers.count) == .requiresPro
+  }
+
+  private var showsBanner: Bool {
+    requiresProUpgrade || MCPServerCatalog.bundled != nil
+  }
+
+  private var mcpBanner: some View {
+    HStack(alignment: .center, spacing: 14) {
+      Image(systemName: requiresProUpgrade ? "crown.fill" : "shippingbox.fill")
+        .font(.system(size: 16, weight: .semibold))
+        .foregroundStyle(MacDesignTokens.Colors.accent)
+        .frame(width: 32, height: 32)
+        .background(MacDesignTokens.Colors.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+        .accessibilityHidden(true)
+
+      VStack(alignment: .leading, spacing: 3) {
+        Text(requiresProUpgrade ? "Free includes 1 MCP server" : "Popular MCP Servers")
+          .font(.system(size: 13.5, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        Text(
+          requiresProUpgrade
+            ? "Upgrade to BYOK Pro to connect unlimited remote MCP servers, or browse popular servers."
+            : "Browse curated remote MCP servers for docs, search, cloud, and developer tools."
+        )
+        .font(.caption)
+        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      }
+
+      Spacer(minLength: 12)
+
+      HStack(spacing: 8) {
+        if MCPServerCatalog.bundled != nil {
+          Button("Browse Servers") {
+            route = .suggestedServers
+          }
+          .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
+        }
+
+        if requiresProUpgrade {
+          Button("Upgrade") {
+            MacProAccess.requestUpgrade(.mcpServers)
+          }
+          .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+        }
+      }
+    }
+    .padding(13)
+    .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 10))
+    .overlay {
+      RoundedRectangle(cornerRadius: 10)
+        .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.5)
+    }
+  }
+
   private func beginAddServer() {
     guard MacProAccess.requireMCPServerCapacity(currentCount: mcp.servers.count) else { return }
     route = .addServer
+  }
+
+  private func beginAddSuggestedServer(_ entry: MCPServerCatalog.Entry) {
+    guard MacProAccess.requireMCPServerCapacity(currentCount: mcp.servers.count) else { return }
+    route = .addSuggestedServer(entry)
+  }
+}
+
+private struct MacMCPSearchField: View {
+  let placeholder: String
+  @Binding var text: String
+
+  var body: some View {
+    HStack(spacing: 7) {
+      Image(systemName: "magnifyingglass")
+        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      TextField(placeholder, text: $text)
+        .textFieldStyle(.plain)
+      if !text.isEmpty {
+        Button {
+          text = ""
+        } label: {
+          Image(systemName: "xmark.circle.fill")
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Clear search")
+      }
+    }
+    .padding(.horizontal, 10)
+    .frame(height: 32)
+    .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 8))
+    .overlay {
+      RoundedRectangle(cornerRadius: 8)
+        .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.5)
+    }
+  }
+}
+
+private struct MacMCPCategoryIcon: View {
+  let symbolName: String
+  let size: CGFloat
+
+  var body: some View {
+    Image(systemName: symbolName)
+      .font(.system(size: size * 0.44, weight: .semibold))
+      .foregroundStyle(MacDesignTokens.Colors.accent)
+      .frame(width: size, height: size)
+      .background(
+        MacDesignTokens.Colors.accent.opacity(0.13),
+        in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+      )
+      .accessibilityHidden(true)
+  }
+}
+
+private struct MacSuggestedMCPServersCatalogView: View {
+  @Bindable var mcp: MacMCPModel
+  let back: () -> Void
+  let onSelect: (MCPServerCatalog.Entry) -> Void
+
+  @State private var searchText = ""
+
+  private let catalog = MCPServerCatalog.bundled
+
+  private var filteredSections: [MCPServerCatalog.CategorySection] {
+    catalog?.sections(matching: searchText) ?? []
+  }
+
+  var body: some View {
+    VStack(spacing: 0) {
+      HStack(spacing: 12) {
+        Button(action: back) {
+          Label("MCP Servers", systemImage: "chevron.left")
+            .foregroundStyle(MacDesignTokens.Colors.accent)
+        }
+        .buttonStyle(MacActionButtonStyle(.subtle, size: .small))
+        .keyboardShortcut(.cancelAction)
+
+        Divider().frame(height: 24)
+
+        VStack(alignment: .leading, spacing: 2) {
+          Text("Suggested MCP Servers")
+            .font(.headline)
+          Text("Curated remote Streamable HTTP MCP servers.")
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        }
+
+        Spacer()
+
+        MacMCPSearchField(placeholder: "Search MCP servers", text: $searchText)
+          .frame(maxWidth: 260)
+      }
+      .padding(.horizontal, 18)
+      .frame(height: 62)
+      .background(MacDesignTokens.Colors.surface.opacity(0.45))
+
+      Divider()
+
+      if filteredSections.isEmpty {
+        ContentUnavailableView.search(text: searchText)
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+      } else {
+        ScrollView {
+          VStack(alignment: .leading, spacing: 18) {
+            ForEach(filteredSections) { section in
+              categoryGroup(section)
+            }
+          }
+          .padding(18)
+        }
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(MacDesignTokens.Colors.canvas)
+  }
+
+  private func categoryGroup(_ section: MCPServerCatalog.CategorySection) -> some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Text(section.category.title)
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        .textCase(.uppercase)
+        .accessibilityAddTraits(.isHeader)
+
+      LazyVGrid(
+        columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)],
+        spacing: 10
+      ) {
+        ForEach(section.servers) { entry in
+          serverCard(entry: entry, category: section.category)
+        }
+      }
+    }
+  }
+
+  private func serverCard(
+    entry: MCPServerCatalog.Entry,
+    category: MCPServerCatalog.Category
+  ) -> some View {
+    let isConnected = mcp.servers.contains { entry.matches(server: $0) }
+    return Button {
+      onSelect(entry)
+    } label: {
+      HStack(alignment: .top, spacing: 11) {
+        MacMCPCategoryIcon(symbolName: category.symbolName, size: 34)
+
+        VStack(alignment: .leading, spacing: 4) {
+          HStack(spacing: 6) {
+            Text(entry.name)
+              .font(.system(size: 13.5, weight: .semibold))
+              .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+              .lineLimit(1)
+
+            Spacer(minLength: 4)
+
+            if isConnected {
+              Text("Connected")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.green)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(Color.green.opacity(0.14), in: Capsule())
+                .fixedSize()
+            } else {
+              Text(entry.authenticationBadgeTitle)
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(MacDesignTokens.Colors.surface, in: Capsule())
+                .overlay {
+                  Capsule().stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.5)
+                }
+                .fixedSize()
+            }
+
+            Image(systemName: "chevron.right")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(MacDesignTokens.Colors.textMuted.opacity(0.65))
+          }
+
+          Text(entry.summary)
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .multilineTextAlignment(.leading)
+            .lineLimit(2)
+        }
+      }
+      .padding(12)
+      .frame(maxWidth: .infinity, minHeight: 74, alignment: .topLeading)
+    }
+    .buttonStyle(MacCardButtonStyle(cornerRadius: 10))
+  }
+}
+
+private struct MacSuggestedMCPServerDetailView: View {
+  @Bindable var mcp: MacMCPModel
+  let entry: MCPServerCatalog.Entry
+  let back: () -> Void
+  let onAdd: () -> Void
+  let onOpenConfigured: (MCPServerID) -> Void
+
+  @Environment(PurchaseManager.self) private var purchaseManager
+  @Environment(\.macToastCenter) private var toastCenter
+  @State private var copiedEndpoint = false
+
+  private var isCheckingEntitlement: Bool {
+    purchaseManager.entitlementState == .checking
+  }
+
+  private var category: MCPServerCatalog.Category? {
+    MCPServerCatalog.bundled?.category(for: entry.categoryID)
+  }
+
+  private var configuredServer: MCPRemoteServer? {
+    mcp.servers.first { entry.matches(server: $0) }
+  }
+
+  private var subtitle: String {
+    if let title = category?.title {
+      return "\(title) · \(entry.authenticationDisplayName)"
+    }
+    return entry.authenticationDisplayName
+  }
+
+  private var docsLinkTitle: String {
+    entry.authentication.kind == .none ? "Documentation" : "Documentation & API Key"
+  }
+
+  var body: some View {
+    VStack(spacing: 0) {
+      HStack(spacing: 12) {
+        Button(action: back) {
+          Label("Suggested", systemImage: "chevron.left")
+            .foregroundStyle(MacDesignTokens.Colors.accent)
+        }
+        .buttonStyle(MacActionButtonStyle(.subtle, size: .small))
+        .keyboardShortcut(.cancelAction)
+
+        Divider().frame(height: 24)
+
+        MacMCPCategoryIcon(
+          symbolName: category?.symbolName ?? "shippingbox",
+          size: 34
+        )
+
+        VStack(alignment: .leading, spacing: 2) {
+          HStack(spacing: 8) {
+            Text(entry.name)
+              .font(.system(size: 14.5, weight: .semibold))
+              .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+              .lineLimit(1)
+
+            if configuredServer != nil {
+              Text("Connected")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.green)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(Color.green.opacity(0.14), in: Capsule())
+                .fixedSize()
+            }
+          }
+          Text(subtitle)
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .lineLimit(1)
+        }
+
+        Spacer()
+
+        if let configuredServer {
+          Button("Open Server") {
+            onOpenConfigured(configuredServer.id)
+          }
+          .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
+        }
+
+        Button(
+          configuredServer == nil ? "Add Server" : "Add Another",
+          systemImage: "plus",
+          action: onAdd
+        )
+        .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+        .disabled(isCheckingEntitlement || mcp.isBusy)
+      }
+      .padding(.horizontal, 18)
+      .frame(height: 62)
+      .background(MacDesignTokens.Colors.surface.opacity(0.45))
+
+      Divider()
+
+      ScrollView {
+        VStack(alignment: .leading, spacing: 18) {
+          VStack(alignment: .leading, spacing: 7) {
+            detailSectionHeader("Overview")
+            MacMCPInsetGroup {
+              Text(entry.summary)
+                .font(.system(size: 13))
+                .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(14)
+            }
+          }
+
+          VStack(alignment: .leading, spacing: 7) {
+            detailSectionHeader("Connection")
+            MacMCPInsetGroup {
+              detailRow("Endpoint") {
+                HStack(spacing: 8) {
+                  Text(entry.endpoint.absoluteString)
+                    .font(.system(size: 12.5, design: .monospaced))
+                    .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                    .textSelection(.enabled)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+
+                  Button {
+                    copyEndpoint(entry.endpoint.absoluteString)
+                  } label: {
+                    Image(systemName: copiedEndpoint ? "checkmark" : "doc.on.doc")
+                      .font(.system(size: 11.5, weight: .medium))
+                      .foregroundStyle(
+                        copiedEndpoint
+                          ? MacDesignTokens.Colors.accent
+                          : MacDesignTokens.Colors.textMuted
+                      )
+                  }
+                  .buttonStyle(MacIconButtonStyle())
+                  .help("Copy endpoint URL")
+                  .accessibilityLabel("Copy endpoint URL")
+                }
+              }
+
+              detailDivider
+
+              detailRow("Authentication") {
+                Text(entry.authenticationDisplayName)
+                  .font(.system(size: 12.5))
+                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
+              }
+
+              detailDivider
+
+              detailRow("Transport") {
+                Text("Streamable HTTP")
+                  .font(.system(size: 12.5))
+                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
+              }
+            }
+          }
+
+          if entry.credentialNote != nil || entry.documentationURL != nil {
+            VStack(alignment: .leading, spacing: 7) {
+              detailSectionHeader("Setup")
+              MacMCPInsetGroup {
+                if let credentialNote = entry.credentialNote {
+                  Text(credentialNote)
+                    .font(.system(size: 13))
+                    .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(14)
+                }
+
+                if entry.credentialNote != nil && entry.documentationURL != nil {
+                  detailDivider
+                }
+
+                if let documentationURL = entry.documentationURL {
+                  Link(destination: documentationURL) {
+                    HStack(spacing: 12) {
+                      Text(docsLinkTitle)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(MacDesignTokens.Colors.accent)
+                      Spacer()
+                      Image(systemName: "arrow.up.right")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+                    .contentShape(Rectangle())
+                  }
+                }
+              }
+            }
+          }
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 16)
+        .frame(maxWidth: 600, alignment: .leading)
+        .frame(maxWidth: .infinity)
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(MacDesignTokens.Colors.canvas)
+  }
+
+  private func detailSectionHeader(_ title: String) -> some View {
+    Text(title)
+      .font(.system(size: 11, weight: .semibold))
+      .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      .textCase(.uppercase)
+      .tracking(0.4)
+      .padding(.leading, 4)
+      .accessibilityAddTraits(.isHeader)
+  }
+
+  private var detailDivider: some View {
+    Rectangle()
+      .fill(MacDesignTokens.Colors.separator.opacity(0.6))
+      .frame(height: 0.5)
+      .padding(.leading, 14)
+  }
+
+  private func detailRow<Content: View>(
+    _ title: String,
+    @ViewBuilder content: () -> Content
+  ) -> some View {
+    HStack(alignment: .center, spacing: 12) {
+      Text(title)
+        .font(.system(size: 13, weight: .medium))
+        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+      Spacer(minLength: 12)
+      content()
+    }
+    .padding(.horizontal, 14)
+    .padding(.vertical, 9)
+    .frame(minHeight: 42)
+  }
+
+  private func copyEndpoint(_ value: String) {
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(value, forType: .string)
+    copiedEndpoint = true
+    toastCenter?.success("Copied endpoint URL")
+    Task { @MainActor in
+      try? await Task.sleep(for: .seconds(1.5))
+      copiedEndpoint = false
+    }
   }
 }
 
@@ -580,6 +1133,7 @@ struct MacMCPServerSettingsView: View {
 
   @Bindable var mcp: MacMCPModel
   let server: MCPRemoteServer?
+  let prefill: MCPServerCatalog.Entry?
   let backTitle: String
   let back: () -> Void
   let onCreated: ((MCPServerID?) -> Void)?
@@ -604,11 +1158,18 @@ struct MacMCPServerSettingsView: View {
   @State private var pendingNavigation: PendingNavigation?
   @State private var isToolsRowHovered = false
 
+  private let initialName: String
+  private let initialEndpoint: String
+  private let initialAuthenticationKind: MCPAuthenticationKind
+  private let initialAuthenticationHeader: String
+  private let initialAdditionalHeaders: [String: String]
+
   private var isCreate: Bool { server == nil }
 
   init(
     mcp: MacMCPModel,
     server: MCPRemoteServer?,
+    prefill: MCPServerCatalog.Entry? = nil,
     backTitle: String,
     back: @escaping () -> Void,
     onCreated: ((MCPServerID?) -> Void)?,
@@ -617,16 +1178,35 @@ struct MacMCPServerSettingsView: View {
   ) {
     self.mcp = mcp
     self.server = server
+    self.prefill = server == nil ? prefill : nil
     self.backTitle = backTitle
     self.back = back
     self.onCreated = onCreated
     self.openTools = openTools
     self.requestDelete = requestDelete
-    let savedHeaders = server?.additionalHeaders ?? [:]
-    _name = State(initialValue: server?.name ?? "")
-    _endpoint = State(initialValue: server?.endpoint.absoluteString ?? "https://")
-    _authenticationKind = State(initialValue: server?.authentication.kind ?? .none)
-    _authenticationHeader = State(initialValue: server?.authentication.headerName ?? "X-API-Key")
+    let savedHeaders = server?.additionalHeaders ?? (server == nil ? prefill?.additionalHeaders : nil) ?? [:]
+    let startName = server?.name ?? (server == nil ? prefill?.name : nil) ?? ""
+    let startEndpoint =
+      server?.endpoint.absoluteString
+      ?? (server == nil ? prefill?.endpoint.absoluteString : nil)
+      ?? "https://"
+    let startAuthKind =
+      server?.authentication.kind
+      ?? (server == nil ? prefill?.authentication.kind : nil)
+      ?? .none
+    let startAuthHeader =
+      server?.authentication.headerName
+      ?? (server == nil ? prefill?.authentication.headerName : nil)
+      ?? "X-API-Key"
+    initialName = startName
+    initialEndpoint = startEndpoint
+    initialAuthenticationKind = startAuthKind
+    initialAuthenticationHeader = startAuthHeader
+    initialAdditionalHeaders = savedHeaders
+    _name = State(initialValue: startName)
+    _endpoint = State(initialValue: startEndpoint)
+    _authenticationKind = State(initialValue: startAuthKind)
+    _authenticationHeader = State(initialValue: startAuthHeader)
     _additionalHeaders = State(initialValue: MacAdditionalHeaderItem.items(from: savedHeaders))
     _showingAdvanced = State(initialValue: !savedHeaders.isEmpty)
   }
@@ -728,11 +1308,16 @@ struct MacMCPServerSettingsView: View {
       return false
     }
 
-    return !trimmedName.isEmpty
-      || (!trimmedEndpoint.isEmpty && trimmedEndpoint != "https://")
-      || authenticationKind != .none
-      || !trimmedCredential.isEmpty
-      || !additionalHeaders.isEmpty
+    if hasInvalidAdditionalHeaders { return true }
+    if trimmedName != initialName { return true }
+    if trimmedEndpoint != initialEndpoint { return true }
+    if authenticationKind != initialAuthenticationKind { return true }
+    if authenticationKind == .customHeader && trimmedAuthHeader != initialAuthenticationHeader {
+      return true
+    }
+    if !trimmedCredential.isEmpty { return true }
+    if additionalHeadersDictionary != initialAdditionalHeaders { return true }
+    return false
   }
 
   private var canSave: Bool {
@@ -800,7 +1385,7 @@ struct MacMCPServerSettingsView: View {
     .background(MacDesignTokens.Colors.canvas)
     .interactiveDismissDisabled(isSaving || hasUnsavedChanges)
     .onAppear {
-      if isCreate {
+      if isCreate && prefill == nil {
         nameFocused = true
       }
     }
@@ -858,7 +1443,11 @@ struct MacMCPServerSettingsView: View {
       )
 
       VStack(alignment: .leading, spacing: 2) {
-        Text(isCreate ? "New MCP Server" : (server?.name ?? name))
+        Text(
+          isCreate
+            ? (prefill.map { "Add \($0.name)" } ?? "New MCP Server")
+            : (server?.name ?? name)
+        )
           .font(.system(size: 14.5, weight: .semibold))
           .foregroundStyle(MacDesignTokens.Colors.textPrimary)
           .lineLimit(1)
@@ -1226,10 +1815,25 @@ struct MacMCPServerSettingsView: View {
         }
       }
 
-      Text("Credentials are stored securely in Keychain.")
-        .font(.caption)
-        .foregroundStyle(MacDesignTokens.Colors.textMuted)
-        .padding(.leading, 4)
+      VStack(alignment: .leading, spacing: 4) {
+        if let credentialNote = prefill?.credentialNote {
+          Text(credentialNote)
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        }
+        if let documentationURL = prefill?.documentationURL {
+          Link(
+            authenticationKind == .none ? "Open documentation" : "Get API key & documentation",
+            destination: documentationURL
+          )
+          .font(.caption)
+          .foregroundStyle(MacDesignTokens.Colors.accent)
+        }
+        Text("Credentials are stored securely in Keychain.")
+          .font(.caption)
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      }
+      .padding(.leading, 4)
     }
   }
 

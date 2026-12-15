@@ -16,7 +16,7 @@ public enum MCPAuthenticationKind: String, Codable, Sendable, CaseIterable {
   case customHeader
 }
 
-public struct MCPAuthentication: Codable, Sendable, Equatable {
+public struct MCPAuthentication: Codable, Sendable, Equatable, Hashable {
   public var kind: MCPAuthenticationKind
   public var headerName: String?
 

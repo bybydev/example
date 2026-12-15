@@ -439,14 +439,22 @@ struct MacMCPToolsFeatureTests {
     #expect(project.guidance.contains("project defaults"))
   }
 
-  @Test("MCP workspace routes unify inline server settings with pushed tools")
-  func mcpWorkspaceRoutes() {
+  @Test("MCP workspace routes unify inline server settings with pushed tools and suggested catalog")
+  func mcpWorkspaceRoutes() throws {
     let serverID = MCPServerID(rawValue: "mcp-1")
+    let sampleEntry = try #require(MCPServerCatalog.bundled?.servers.first)
     #expect(MacMCPWorkspaceRoute.list.activeServerID == nil)
     #expect(MacMCPWorkspaceRoute.addServer.activeServerID == nil)
+    #expect(MacMCPWorkspaceRoute.suggestedServers.activeServerID == nil)
+    #expect(MacMCPWorkspaceRoute.suggestedServerDetail(sampleEntry).activeServerID == nil)
+    #expect(MacMCPWorkspaceRoute.addSuggestedServer(sampleEntry).activeServerID == nil)
     #expect(MacMCPWorkspaceRoute.server(serverID).activeServerID == serverID)
     #expect(MacMCPWorkspaceRoute.serverTools(serverID).activeServerID == serverID)
     #expect(MacMCPWorkspaceRoute.server(serverID) != .serverTools(serverID))
+    #expect(
+      MacMCPWorkspaceRoute.suggestedServerDetail(sampleEntry)
+        != .addSuggestedServer(sampleEntry)
+    )
   }
 
   @Test("Server presentation distinguishes disabled, undiscovered, and discovered states")

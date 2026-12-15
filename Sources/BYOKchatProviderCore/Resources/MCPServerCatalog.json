@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "revision": 2026121501,
+  "version": "2026-12-15",
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "categories": [
+    {
+      "id": "docs-knowledge",
+      "title": "Docs & Knowledge",
+      "symbolName": "book.closed.fill"
+    },
+    {
+      "id": "search-data",
+      "title": "Search & Data",
+      "symbolName": "magnifyingglass"
+    },
+    {
+      "id": "developer-cloud",
+      "title": "Developer & Cloud",
+      "symbolName": "chevron.left.forwardslash.chevron.right"
+    },
+    {
+      "id": "work-finance",
+      "title": "Work & Finance",
+      "symbolName": "briefcase.fill"
+    }
+  ],
+  "servers": [
+    {
+      "id": "deepwiki",
+      "name": "DeepWiki",
+      "categoryID": "docs-knowledge",
+      "summary": "Browse architecture documentation and ask questions about public GitHub repositories.",
+      "endpoint": "https://mcp.deepwiki.com/mcp",
+      "authentication": {
+        "kind": "none"
+      },
+      "documentationURL": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+      "credentialNote": "Public GitHub repositories work with no API key required.",
+      "aliases": ["devin", "github", "wiki", "repos", "documentation"]
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "categoryID": "docs-knowledge",
+      "summary": "Fetch up-to-date, version-specific library documentation and code examples.",
+      "endpoint": "https://mcp.context7.com/mcp",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://context7.com/dashboard",
+      "credentialNote": "Create a free API key in the Context7 dashboard and enter it as a Bearer token.",
+      "aliases": ["upstash", "docs", "libraries", "sdk", "reference"]
+    },
+    {
+      "id": "microsoft-learn",
+      "name": "Microsoft Learn",
+      "categoryID": "docs-knowledge",
+      "summary": "Search official Microsoft, Azure, .NET, and developer documentation.",
+      "endpoint": "https://learn.microsoft.com/api/mcp",
+      "authentication": {
+        "kind": "none"
+      },
+      "documentationURL": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "credentialNote": "Free public endpoint with no authentication required.",
+      "aliases": ["azure", "dotnet", "mslearn", "typescript", "docs"]
+    },
+    {
+      "id": "aws-knowledge",
+      "name": "AWS Knowledge",
+      "categoryID": "docs-knowledge",
+      "summary": "Query official AWS documentation, API references, and regional service availability.",
+      "endpoint": "https://knowledge-mcp.global.api.aws",
+      "authentication": {
+        "kind": "none"
+      },
+      "documentationURL": "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server/",
+      "credentialNote": "Free public endpoint with no authentication required.",
+      "aliases": ["amazon", "cloud", "cloudformation", "docs"]
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "categoryID": "search-data",
+      "summary": "Neural web search, code search, and live webpage content extraction.",
+      "endpoint": "https://mcp.exa.ai/mcp",
+      "authentication": {
+        "kind": "none"
+      },
+      "documentationURL": "https://docs.exa.ai/reference/exa-mcp",
+      "credentialNote": "Works without a key with rate limits. Switch authentication to Bearer Token with an Exa API key for higher limits.",
+      "aliases": ["web", "search", "research", "crawl"]
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "categoryID": "search-data",
+      "summary": "Real-time web search and structured content extraction built for AI assistants.",
+      "endpoint": "https://mcp.tavily.com/mcp/",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://docs.tavily.com/documentation/mcp",
+      "credentialNote": "Requires a Tavily API key (tvly-...) passed as a Bearer token.",
+      "aliases": ["web", "search", "research", "news"]
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "categoryID": "search-data",
+      "summary": "Search models, datasets, Spaces, and AI research papers on the Hugging Face Hub.",
+      "endpoint": "https://huggingface.co/mcp",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://huggingface.co/settings/mcp",
+      "credentialNote": "Requires a Hugging Face User Access Token (hf_...) passed as a Bearer token.",
+      "aliases": ["hf", "models", "datasets", "spaces", "papers", "ai"]
+    },
+    {
+      "id": "coingecko",
+      "name": "CoinGecko",
+      "categoryID": "search-data",
+      "summary": "Live cryptocurrency prices, market caps, and token analytics.",
+      "endpoint": "https://mcp.api.coingecko.com/mcp",
+      "authentication": {
+        "kind": "none"
+      },
+      "documentationURL": "https://docs.coingecko.com/docs/mcp-server",
+      "credentialNote": "Free public beta endpoint with no authentication required.",
+      "aliases": ["crypto", "bitcoin", "ethereum", "markets", "finance"]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "categoryID": "developer-cloud",
+      "summary": "Search repositories, inspect issues and pull requests, and read code.",
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://github.com/github/github-mcp-server",
+      "credentialNote": "Requires a GitHub Personal Access Token (PAT) with scopes for the repositories you want to access.",
+      "aliases": ["git", "code", "repos", "issues", "pull requests", "pr"]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "categoryID": "developer-cloud",
+      "summary": "Inspect and manage Cloudflare Workers, DNS, KV, R2, and account resources.",
+      "endpoint": "https://mcp.cloudflare.com/mcp",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "credentialNote": "Requires a scoped Cloudflare API token passed as a Bearer token.",
+      "aliases": ["workers", "r2", "kv", "dns", "edge", "cdn"]
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "categoryID": "developer-cloud",
+      "summary": "Inspect database schemas, run SQL queries, manage Edge Functions, and search docs.",
+      "endpoint": "https://mcp.supabase.com/mcp",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://supabase.com/docs/guides/getting-started/mcp",
+      "credentialNote": "Requires a Supabase Personal Access Token. You can append ?read_only=true to the endpoint URL for read-only access.",
+      "aliases": ["postgres", "database", "sql", "auth", "storage"]
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "categoryID": "developer-cloud",
+      "summary": "Manage Neon serverless Postgres projects, branches, and SQL queries.",
+      "endpoint": "https://mcp.neon.tech/mcp",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://neon.com/docs/ai/neon-mcp-server",
+      "credentialNote": "Requires a Neon API key passed as a Bearer token.",
+      "aliases": ["postgres", "postgresql", "database", "sql", "serverless"]
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "categoryID": "work-finance",
+      "summary": "Search, create, and update Linear issues, projects, and cycles.",
+      "endpoint": "https://mcp.linear.app/mcp",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://linear.app/docs/mcp",
+      "credentialNote": "Requires a Linear personal API key passed as a Bearer token.",
+      "aliases": ["issues", "tickets", "tasks", "sprints", "project management"]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "categoryID": "work-finance",
+      "summary": "Search Stripe documentation and inspect customers, invoices, and payments.",
+      "endpoint": "https://mcp.stripe.com",
+      "authentication": {
+        "kind": "bearer"
+      },
+      "documentationURL": "https://docs.stripe.com/mcp",
+      "credentialNote": "Requires a Stripe API key passed as a Bearer token. A restricted key with minimal permissions is recommended.",
+      "aliases": ["payments", "billing", "invoices", "subscriptions", "revenue"]
+    }
+  ]
+}
