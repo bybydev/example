@@ -71,7 +71,7 @@ public actor AppleSpeechBackend: VoiceSpeechBackend {
 
     if #available(iOS 26.0, macOS 26.0, *),
       SpeechTranscriber.isAvailable,
-      let supportedLocale = await SpeechTranscriber.supportedLocale(equivalentTo: locale)
+      let supportedLocale = await Self.resolveSpeechTranscriberLocale(for: locale)
     {
       let session = SpeechAnalyzerSession(continuation: continuation)
       activeSession = session
@@ -82,6 +82,20 @@ public actor AppleSpeechBackend: VoiceSpeechBackend {
     let session = LegacySFSpeechSession(continuation: continuation)
     activeSession = session
     await session.start(locale: locale)
+  }
+
+  @available(iOS 26.0, macOS 26.0, *)
+  private static func resolveSpeechTranscriberLocale(for locale: Locale) async -> Locale? {
+    if let exact = await SpeechTranscriber.supportedLocale(equivalentTo: locale) {
+      return exact
+    }
+    if let languageCode = locale.language.languageCode?.identifier {
+      let languageOnly = Locale(identifier: languageCode)
+      if let matched = await SpeechTranscriber.supportedLocale(equivalentTo: languageOnly) {
+        return matched
+      }
+    }
+    return nil
   }
 
   private static func ensureMicrophonePermission() async -> Bool {
@@ -452,13 +466,24 @@ private final class LegacyAudioTapBridge: @unchecked Sendable {
   }
 }
 
+private struct LegacyRecognitionSnapshot: Sendable {
+  let text: String?
+  let isFinal: Bool
+  let firstSegmentTimestamp: TimeInterval?
+  let lastSegmentEndTimestamp: TimeInterval?
+  let receivedAt: TimeInterval
+  let errorMessage: String?
+}
+
 private actor LegacySFSpeechSession: ActiveVoiceSession {
   private let continuation: AsyncStream<VoiceInputEvent>.Continuation
   private var audioEngine: AVAudioEngine?
   private var tapBridge: LegacyAudioTapBridge?
   private var recognitionTask: SFSpeechRecognitionTask?
+  private var callbackContinuation: AsyncStream<LegacyRecognitionSnapshot>.Continuation?
+  private var callbackTask: Task<Void, Never>?
   private var finalDrainContinuation: CheckedContinuation<Void, Never>?
-  private var latestTranscript = ""
+  private var accumulator = VoiceUtteranceAccumulator()
   private var isFinishing = false
   private var isEnded = false
 
@@ -515,17 +540,27 @@ private actor LegacySFSpeechSession: ActiveVoiceSession {
       self.audioEngine = engine
       self.tapBridge = bridge
 
-      self.recognitionTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
-        let text = result?.bestTranscription.formattedString
-        let isFinal = result?.isFinal ?? false
-        let errorMessage = error?.localizedDescription
-        Task {
-          await self?.handleRecognitionCallback(
-            text: text,
-            isFinal: isFinal,
-            errorMessage: errorMessage
-          )
+      let (callbackStream, callbackContinuation) = AsyncStream.makeStream(
+        of: LegacyRecognitionSnapshot.self
+      )
+      self.callbackContinuation = callbackContinuation
+      self.callbackTask = Task { [weak self] in
+        for await snapshot in callbackStream {
+          await self?.handleRecognitionCallback(snapshot)
         }
+      }
+
+      self.recognitionTask = recognizer.recognitionTask(with: request) { result, error in
+        let segments = result?.bestTranscription.segments ?? []
+        let snapshot = LegacyRecognitionSnapshot(
+          text: result?.bestTranscription.formattedString,
+          isFinal: result?.isFinal ?? false,
+          firstSegmentTimestamp: segments.first?.timestamp,
+          lastSegmentEndTimestamp: segments.last.map { $0.timestamp + $0.duration },
+          receivedAt: CFAbsoluteTimeGetCurrent(),
+          errorMessage: error?.localizedDescription
+        )
+        callbackContinuation.yield(snapshot)
       }
 
       continuation.yield(.started)
@@ -551,8 +586,9 @@ private actor LegacySFSpeechSession: ActiveVoiceSession {
     guard !isEnded else { return }
     isEnded = true
     recognitionTask?.cancel()
+    let finalTranscript = accumulator.fullTranscript
     cleanupAfterStop()
-    continuation.yield(.finished(latestTranscript))
+    continuation.yield(.finished(finalTranscript))
     continuation.finish()
   }
 
@@ -566,34 +602,49 @@ private actor LegacySFSpeechSession: ActiveVoiceSession {
     continuation.finish()
   }
 
-  private func handleRecognitionCallback(text: String?, isFinal: Bool, errorMessage: String?) {
+  private func handleRecognitionCallback(_ snapshot: LegacyRecognitionSnapshot) {
     guard !isEnded else { return }
 
-    if let text {
-      latestTranscript = text
-      continuation.yield(.transcript(text))
+    if let text = snapshot.text {
+      let combined = accumulator.ingest(
+        text: text,
+        isFinal: snapshot.isFinal,
+        firstSegmentTimestamp: snapshot.firstSegmentTimestamp,
+        lastSegmentEndTimestamp: snapshot.lastSegmentEndTimestamp,
+        now: snapshot.receivedAt
+      )
+      continuation.yield(.transcript(combined))
     }
 
-    if isFinal {
+    if snapshot.isFinal {
       if isFinishing {
         resumeDrainIfNeeded()
       } else {
         isEnded = true
         stopAudioCapture()
+        let finalTranscript = accumulator.fullTranscript
         cleanupAfterStop()
-        continuation.yield(.finished(latestTranscript))
+        continuation.yield(.finished(finalTranscript))
         continuation.finish()
       }
       return
     }
 
-    if let errorMessage {
+    if let errorMessage = snapshot.errorMessage {
       if isFinishing {
         resumeDrainIfNeeded()
       } else {
-        fail(.recognitionFailed(errorMessage))
+        fail(Self.mapRecognitionError(errorMessage))
       }
     }
+  }
+
+  private static func mapRecognitionError(_ message: String) -> VoiceInputError {
+    let lowered = message.lowercased()
+    if lowered.contains("siri and dictation are disabled") || lowered.contains("dictation is disabled") {
+      return .dictationDisabled
+    }
+    return .recognitionFailed(message)
   }
 
   private func resumeDrainIfNeeded() {
@@ -623,6 +674,10 @@ private actor LegacySFSpeechSession: ActiveVoiceSession {
   }
 
   private func cleanupAfterStop() {
+    callbackContinuation?.finish()
+    callbackContinuation = nil
+    callbackTask?.cancel()
+    callbackTask = nil
     audioEngine = nil
     tapBridge = nil
     recognitionTask = nil

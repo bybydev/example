@@ -127,14 +127,22 @@ public final class VoiceInputController {
     }
   }
 
-  public static func openPrivacySettings() {
+  public static func openPrivacySettings(for error: VoiceInputError? = nil) {
     #if os(iOS)
       guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
       UIApplication.shared.open(url)
     #elseif os(macOS)
-      guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") else {
-        return
+      let targetURLString: String
+      switch error {
+      case .speechRecognitionPermissionDenied:
+        targetURLString = "x-apple.systempreferences:com.apple.preference.security?Privacy_SpeechRecognition"
+      case .dictationDisabled:
+        targetURLString = "x-apple.systempreferences:com.apple.Keyboard-Settings.extension"
+      case .microphonePermissionDenied, .speechRecognitionUnavailable, .unsupportedLocale,
+        .audioSessionFailed, .recognitionFailed, .none:
+        targetURLString = "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"
       }
+      guard let url = URL(string: targetURLString) else { return }
       NSWorkspace.shared.open(url)
     #endif
   }

@@ -3,6 +3,7 @@ import Foundation
 public enum VoiceInputError: Error, Equatable, Sendable, LocalizedError {
   case microphonePermissionDenied
   case speechRecognitionPermissionDenied
+  case dictationDisabled
   case speechRecognitionUnavailable
   case unsupportedLocale
   case audioSessionFailed(String)
@@ -10,19 +11,46 @@ public enum VoiceInputError: Error, Equatable, Sendable, LocalizedError {
 
   public var isPermissionError: Bool {
     switch self {
-    case .microphonePermissionDenied, .speechRecognitionPermissionDenied:
+    case .microphonePermissionDenied, .speechRecognitionPermissionDenied, .dictationDisabled:
       return true
     case .speechRecognitionUnavailable, .unsupportedLocale, .audioSessionFailed, .recognitionFailed:
       return false
     }
   }
 
+  public var alertTitle: String {
+    switch self {
+    case .microphonePermissionDenied:
+      return "Microphone Access Needed"
+    case .speechRecognitionPermissionDenied:
+      return "Speech Recognition Needed"
+    case .dictationDisabled:
+      return "Dictation Is Disabled"
+    case .speechRecognitionUnavailable, .unsupportedLocale, .audioSessionFailed, .recognitionFailed:
+      return "Voice Input Unavailable"
+    }
+  }
+
   public var errorDescription: String? {
     switch self {
     case .microphonePermissionDenied:
-      return "Microphone access is off. Enable it in Settings to use voice input."
+      #if os(macOS)
+        return "Microphone access is off. Enable BYOK Chat in System Settings → Privacy & Security → Microphone."
+      #else
+        return "Microphone access is off. Enable it in Settings to use voice input."
+      #endif
     case .speechRecognitionPermissionDenied:
-      return "Speech Recognition access is off. Enable it in Settings to use voice input."
+      #if os(macOS)
+        return "Speech Recognition access is off. Enable BYOK Chat in System Settings → Privacy & Security → Speech Recognition."
+      #else
+        return "Speech Recognition access is off. Enable it in Settings to use voice input."
+      #endif
+    case .dictationDisabled:
+      #if os(macOS)
+        return "Dictation is off. Turn on Dictation in System Settings → Keyboard."
+      #else
+        return "Dictation is off. Turn on Enable Dictation in Settings → General → Keyboard."
+      #endif
     case .speechRecognitionUnavailable:
       return "Speech recognition isn't available right now."
     case .unsupportedLocale:

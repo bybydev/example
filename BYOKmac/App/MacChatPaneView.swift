@@ -3148,12 +3148,19 @@ struct MacComposerView: View {
     return MacDesignTokens.Colors.separator.opacity(0.8)
   }
 
+  private var isShowingVoiceErrorAlert: Binding<Bool> {
+    Binding(
+      get: { voiceController.phase.failure != nil },
+      set: { isPresented in
+        if !isPresented {
+          voiceController.dismissError()
+        }
+      }
+    )
+  }
+
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      if let voiceError = voiceController.errorMessage {
-        voiceErrorBar(voiceError)
-      }
-
       if let warning = attachmentCompatibilityWarning {
         attachmentWarningBar(warning)
       }
@@ -3306,6 +3313,31 @@ struct MacComposerView: View {
     .onDisappear {
       registerVoiceCancelHandler?(nil)
       voiceController.handleInterruption()
+    }
+    .alert(
+      voiceController.phase.failure?.alertTitle ?? "Voice Input Unavailable",
+      isPresented: isShowingVoiceErrorAlert,
+      presenting: voiceController.phase.failure
+    ) { error in
+      if error.isPermissionError {
+        Button("Open System Settings") {
+          voiceController.dismissError()
+          VoiceInputController.openPrivacySettings(for: error)
+        }
+        Button("Cancel", role: .cancel) {
+          voiceController.dismissError()
+        }
+      } else {
+        Button("Try Again") {
+          voiceController.dismissError()
+          startVoiceInput()
+        }
+        Button("OK", role: .cancel) {
+          voiceController.dismissError()
+        }
+      }
+    } message: { error in
+      Text(error.localizedDescription)
     }
   }
 
@@ -3573,49 +3605,6 @@ struct MacComposerView: View {
       .accessibilityLabel("Recording voice input, \(voiceController.formattedElapsed)")
     case .idle, .failed:
       EmptyView()
-    }
-  }
-
-  private func voiceErrorBar(_ message: String) -> some View {
-    HStack(spacing: 8) {
-      Image(systemName: "exclamationmark.triangle.fill")
-        .font(.system(size: 11.5, weight: .semibold))
-        .foregroundStyle(.orange)
-        .accessibilityHidden(true)
-
-      Text(message)
-        .font(.caption)
-        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-        .fixedSize(horizontal: false, vertical: true)
-
-      Spacer(minLength: 6)
-
-      if voiceController.isPermissionError {
-        Button("Open Settings") {
-          VoiceInputController.openPrivacySettings()
-        }
-        .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
-      }
-
-      Button {
-        voiceController.dismissError()
-      } label: {
-        Image(systemName: "xmark")
-          .font(.system(size: 10, weight: .semibold))
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          .frame(width: 22, height: 22)
-          .contentShape(Circle())
-      }
-      .buttonStyle(.plain)
-      .accessibilityLabel("Dismiss voice input warning")
-    }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 8)
-    .background(Color.orange.opacity(0.10))
-    .overlay(alignment: .bottom) {
-      Rectangle()
-        .fill(Color.orange.opacity(0.28))
-        .frame(height: 0.75)
     }
   }
 

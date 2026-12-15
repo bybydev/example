@@ -276,7 +276,18 @@ struct ChatComposer: View {
       draftIsEmpty: draft.isEmpty,
       hasAttachments: !attachments.isEmpty,
       activity: activity,
-      isVoiceInputActive: voiceController.isActive || voiceController.errorMessage != nil
+      isVoiceInputActive: voiceController.isActive
+    )
+  }
+
+  private var isShowingVoiceErrorAlert: Binding<Bool> {
+    Binding(
+      get: { voiceController.phase.failure != nil },
+      set: { isPresented in
+        if !isPresented {
+          voiceController.dismissError()
+        }
+      }
     )
   }
 
@@ -316,10 +327,6 @@ struct ChatComposer: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      if let errorMessage = voiceController.errorMessage {
-        voiceErrorBanner(errorMessage)
-      }
-
       if !attachments.isEmpty {
         ChatAttachmentStrip(
           attachments: attachments,
@@ -374,6 +381,31 @@ struct ChatComposer: View {
     .onDisappear {
       isEditorFocused = false
       voiceController.handleInterruption()
+    }
+    .alert(
+      voiceController.phase.failure?.alertTitle ?? "Voice Input Unavailable",
+      isPresented: isShowingVoiceErrorAlert,
+      presenting: voiceController.phase.failure
+    ) { error in
+      if error.isPermissionError {
+        Button("Open Settings") {
+          voiceController.dismissError()
+          VoiceInputController.openPrivacySettings(for: error)
+        }
+        Button("Cancel", role: .cancel) {
+          voiceController.dismissError()
+        }
+      } else {
+        Button("Try Again") {
+          voiceController.dismissError()
+          startVoiceInput()
+        }
+        Button("OK", role: .cancel) {
+          voiceController.dismissError()
+        }
+      }
+    } message: { error in
+      Text(error.localizedDescription)
     }
   }
 
@@ -612,51 +644,6 @@ struct ChatComposer: View {
     .disabled(!canStartVoiceInput)
     .accessibilityLabel("Voice input")
     .accessibilityHint("Double-tap to dictate your message.")
-  }
-
-  private func voiceErrorBanner(_ message: String) -> some View {
-    HStack(spacing: 8) {
-      Image(systemName: "exclamationmark.triangle.fill")
-        .font(.system(size: 12, weight: .semibold))
-        .foregroundStyle(.orange)
-        .accessibilityHidden(true)
-
-      Text(message)
-        .font(.caption)
-        .foregroundStyle(theme.primaryForegroundColor)
-        .fixedSize(horizontal: false, vertical: true)
-
-      Spacer(minLength: 4)
-
-      if voiceController.isPermissionError {
-        Button("Settings") {
-          VoiceInputController.openPrivacySettings()
-        }
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(theme.accentColor)
-        .buttonStyle(.plain)
-      }
-
-      Button {
-        voiceController.dismissError()
-      } label: {
-        Image(systemName: "xmark")
-          .font(.system(size: 11, weight: .semibold))
-          .foregroundStyle(theme.secondaryForegroundColor)
-          .frame(width: 24, height: 24)
-          .contentShape(Circle())
-      }
-      .buttonStyle(.plain)
-      .accessibilityLabel("Dismiss voice input warning")
-    }
-    .padding(.horizontal, 14)
-    .padding(.vertical, 8)
-    .background(Color.orange.opacity(0.10))
-    .overlay(alignment: .bottom) {
-      Rectangle()
-        .fill(Color.orange.opacity(0.24))
-        .frame(height: 0.65)
-    }
   }
 
   private var voiceConfirmForeground: Color {

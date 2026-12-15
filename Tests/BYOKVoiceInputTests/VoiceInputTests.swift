@@ -52,6 +52,85 @@ struct VoiceDraftMergerTests {
   }
 }
 
+@Suite("Voice utterance accumulator")
+struct VoiceUtteranceAccumulatorTests {
+  @Test("Concatenates phrases when recognizer resets after a pause without duplicating live revisions")
+  func pauseConcatenationAndLiveRevision() {
+    var accumulator = VoiceUtteranceAccumulator()
+
+    #expect(accumulator.ingest(text: "hello", isFinal: false, now: 1.0) == "hello")
+    #expect(accumulator.ingest(text: "hello world", isFinal: false, now: 1.3) == "hello world")
+    // Live capitalization/punctuation refinement should replace in-place, not duplicate.
+    #expect(accumulator.ingest(text: "Hello, world.", isFinal: false, now: 1.5) == "Hello, world.")
+
+    // Pause > 0.9s, then recognizer resets formattedString to a new phrase.
+    #expect(accumulator.ingest(text: "How", isFinal: false, now: 3.1) == "Hello, world. How")
+    #expect(accumulator.ingest(text: "How are you?", isFinal: true, now: 3.6) == "Hello, world. How are you?")
+  }
+
+  @Test("Commits previous phrase when recognizer emits an empty reset between utterances")
+  func emptyResetCommitsPriorUtterance() {
+    var accumulator = VoiceUtteranceAccumulator()
+
+    #expect(accumulator.ingest(text: "First phrase", isFinal: false, now: 1.0) == "First phrase")
+    #expect(accumulator.ingest(text: "", isFinal: false, now: 2.0) == "First phrase")
+    #expect(accumulator.ingest(text: "First again", isFinal: false, now: 2.3) == "First phrase First again")
+  }
+
+  @Test("Commits previous phrase when segment timestamps jump forward or reset")
+  func timestampDiscontinuityCommitsPriorUtterance() {
+    var accumulator = VoiceUtteranceAccumulator()
+
+    #expect(
+      accumulator.ingest(
+        text: "The weather is nice",
+        isFinal: false,
+        firstSegmentTimestamp: 0.2,
+        lastSegmentEndTimestamp: 2.1,
+        now: 2.1
+      ) == "The weather is nice"
+    )
+    // New utterance starts at 2.8s (past prior end 2.1s) even if wall-clock gap is short.
+    #expect(
+      accumulator.ingest(
+        text: "Today is sunny",
+        isFinal: false,
+        firstSegmentTimestamp: 2.8,
+        lastSegmentEndTimestamp: 3.9,
+        now: 2.6
+      ) == "The weather is nice Today is sunny"
+    )
+    // Timestamp resets back to 0.1s -> treated as another utterance.
+    #expect(
+      accumulator.ingest(
+        text: "Let's go outside",
+        isFinal: true,
+        firstSegmentTimestamp: 0.1,
+        lastSegmentEndTimestamp: 1.2,
+        now: 3.0
+      ) == "The weather is nice Today is sunny Let's go outside"
+    )
+  }
+
+  @Test("Concatenates after a pause even when the next sentence starts with the same word")
+  func sameOpeningWordAfterPauseConcatenates() {
+    var accumulator = VoiceUtteranceAccumulator()
+
+    #expect(accumulator.ingest(text: "I want to check the logs", isFinal: false, now: 1.0) == "I want to check the logs")
+    #expect(accumulator.ingest(text: "I", isFinal: false, now: 2.3) == "I want to check the logs I")
+    #expect(accumulator.ingest(text: "I also need a summary", isFinal: true, now: 2.9) == "I want to check the logs I also need a summary")
+  }
+
+  @Test("Allows rapid single-word live correction without duplicating")
+  func rapidSingleWordRevisionDoesNotDuplicate() {
+    var accumulator = VoiceUtteranceAccumulator()
+
+    #expect(accumulator.ingest(text: "to", isFinal: false, now: 1.0) == "to")
+    #expect(accumulator.ingest(text: "two", isFinal: false, now: 1.2) == "two")
+    #expect(accumulator.ingest(text: "two apples", isFinal: true, now: 1.5) == "two apples")
+  }
+}
+
 private actor MockVoiceSpeechBackend: VoiceSpeechBackend {
   private var continuation: AsyncStream<VoiceInputEvent>.Continuation?
   private var pendingEvents: [VoiceInputEvent] = []
