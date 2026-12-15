@@ -667,15 +667,22 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
           switch stringValue(content["type"]) {
           case "output_text":
             let baseOffset = text.utf16.count
-            text += stringValue(content["text"]) ?? ""
+            let chunk = stringValue(content["text"]) ?? ""
+            text += chunk
             for annotation in arrayValue(content["annotations"]) ?? [] {
               guard case .object(let ann) = annotation,
                 stringValue(ann["type"]) == "url_citation",
                 let url = stringValue(ann["url"]),
                 !url.isEmpty
               else { continue }
-              let startIndex = intValue(ann["start_index"]).map { baseOffset + $0 }
-              let endIndex = intValue(ann["end_index"]).map { baseOffset + $0 }
+              let startIndex = intValue(ann["start_index"]).flatMap { raw in
+                ChatCitationOffsets.utf16Offset(fromUnicodeScalarOffset: raw, in: chunk)
+                  .map { baseOffset + $0 }
+              }
+              let endIndex = intValue(ann["end_index"]).flatMap { raw in
+                ChatCitationOffsets.utf16Offset(fromUnicodeScalarOffset: raw, in: chunk)
+                  .map { baseOffset + $0 }
+              }
               citations.append(
                 ChatCitation(
                   url: url,

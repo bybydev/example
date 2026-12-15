@@ -556,8 +556,14 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
                 let url = ann["url"]?.stringValue,
                 !url.isEmpty
               else { continue }
-              let startIndex = ann["start_index"]?.intValue.map { baseOffset + $0 }
-              let endIndex = ann["end_index"]?.intValue.map { baseOffset + $0 }
+              let startIndex = ann["start_index"]?.intValue.flatMap { raw in
+                ChatCitationOffsets.utf16Offset(fromUnicodeScalarOffset: raw, in: chunk)
+                  .map { baseOffset + $0 }
+              }
+              let endIndex = ann["end_index"]?.intValue.flatMap { raw in
+                ChatCitationOffsets.utf16Offset(fromUnicodeScalarOffset: raw, in: chunk)
+                  .map { baseOffset + $0 }
+              }
               citations.append(
                 ChatCitation(
                   url: url,

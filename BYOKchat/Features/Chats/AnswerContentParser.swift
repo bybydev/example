@@ -1,3 +1,4 @@
+import BYOKchatProviderCore
 import CoreGraphics
 import Foundation
 
@@ -1457,7 +1458,7 @@ enum AnswerContentParser {
     return url
   }
 
-  private static func normalizedURLKey(_ url: URL) -> String {
+  static func normalizedURLKey(_ url: URL) -> String {
     var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
     components?.fragment = nil
     if components?.path == "/" { components?.path = "" }
@@ -1477,5 +1478,119 @@ enum AnswerContentParser {
 
   private static func trimTrailingNewlines(_ value: String) -> String {
     value.replacingOccurrences(of: #"\n+$"#, with: "", options: .regularExpression)
+  }
+}
+
+enum AnswerCitationSupport {
+  static func mergedSources(
+    structuredCitations: [ChatCitation]?,
+    extractedSources: [AnswerSource],
+    limit: Int = 50
+  ) -> [AnswerSource] {
+    guard limit > 0 else { return [] }
+    var values: [AnswerSource] = []
+    var indexByKey: [String: Int] = [:]
+
+    func appendSource(_ source: AnswerSource) {
+      let key = AnswerContentParser.normalizedURLKey(source.url)
+      if let existingIndex = indexByKey[key] {
+        let existing = values[existingIndex]
+        let mergedTitle = existing.title ?? source.title
+        if mergedTitle != existing.title {
+          values[existingIndex] = AnswerSource(url: existing.url, title: mergedTitle)
+        }
+        return
+      }
+      guard values.count < limit else { return }
+      indexByKey[key] = values.count
+      values.append(source)
+    }
+
+    for citation in structuredCitations ?? [] {
+      let rawURL = citation.url.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard let url = URL(string: rawURL),
+        AnswerContentParser.isValidBrowsableURL(url)
+      else { continue }
+      let cleanTitle = citation.title?.trimmingCharacters(in: .whitespacesAndNewlines)
+      appendSource(
+        AnswerSource(
+          url: url,
+          title: (cleanTitle?.isEmpty == false) ? cleanTitle : nil
+        )
+      )
+    }
+
+    for source in extractedSources {
+      appendSource(source)
+    }
+
+    return values
+  }
+
+  static func annotateInlineCitations(
+    in markdown: String,
+    citations: [ChatCitation]?,
+    mergedSources: [AnswerSource]
+  ) -> String {
+    guard let citations, !citations.isEmpty, !markdown.isEmpty else { return markdown }
+
+    var numberByKey: [String: Int] = [:]
+    for (idx, source) in mergedSources.enumerated() {
+      numberByKey[AnswerContentParser.normalizedURLKey(source.url)] = idx + 1
+    }
+
+    struct Insertion {
+      let offset: Int
+      let badge: String
+      let number: Int
+    }
+
+    let utf16Length = markdown.utf16.count
+    var insertionsByOffset: [Int: [Insertion]] = [:]
+    var seenOffsetAndNumber = Set<String>()
+
+    for citation in citations {
+      guard let resolvedIndex = ChatCitationOffsets.resolvedInsertionIndex(for: citation, in: markdown),
+        let url = URL(string: citation.url.trimmingCharacters(in: .whitespacesAndNewlines)),
+        AnswerContentParser.isValidBrowsableURL(url)
+      else { continue }
+
+      let resolvedOffset = resolvedIndex.utf16Offset(in: markdown)
+      guard resolvedOffset > 0, resolvedOffset <= utf16Length else { continue }
+
+      let key = AnswerContentParser.normalizedURLKey(url)
+      guard let number = numberByKey[key] else { continue }
+      let dedup = "\(resolvedOffset):\(number)"
+      guard seenOffsetAndNumber.insert(dedup).inserted else { continue }
+
+      let windowStart = max(0, resolvedOffset - 16)
+      let windowEnd = min(utf16Length, resolvedOffset + citation.url.utf16.count + 16)
+      let startUTF16 = markdown.utf16.index(markdown.utf16.startIndex, offsetBy: windowStart)
+      let endUTF16 = markdown.utf16.index(markdown.utf16.startIndex, offsetBy: windowEnd)
+      let startIdx = startUTF16.samePosition(in: markdown) ?? String.Index(utf16Offset: windowStart, in: markdown)
+      let endIdx = endUTF16.samePosition(in: markdown) ?? String.Index(utf16Offset: windowEnd, in: markdown)
+      if startIdx <= endIdx, markdown[startIdx..<endIdx].contains(citation.url) {
+        continue
+      }
+
+      insertionsByOffset[resolvedOffset, default: []].append(
+        Insertion(offset: resolvedOffset, badge: " [\(number)](\(url.absoluteString))", number: number)
+      )
+    }
+
+    guard !insertionsByOffset.isEmpty else { return markdown }
+
+    var result = markdown
+    for offset in insertionsByOffset.keys.sorted(by: >) {
+      guard offset <= result.utf16.count else { continue }
+      let utf16Idx = result.utf16.index(result.utf16.startIndex, offsetBy: offset)
+      let index = utf16Idx.samePosition(in: result) ?? String.Index(utf16Offset: offset, in: result)
+      let badges = insertionsByOffset[offset]!
+        .sorted { $0.number < $1.number }
+        .map(\.badge)
+        .joined()
+      result.insert(contentsOf: badges, at: index)
+    }
+    return result
   }
 }

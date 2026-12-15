@@ -148,6 +148,158 @@ public struct ChatCitation: Codable, Sendable, Equatable, Hashable, Identifiable
   }
 }
 
+/// Normalizes provider-specific citation text indices to canonical UTF-16 code-unit
+/// offsets and resolves safe Markdown insertion positions that never split words
+/// or multi-scalar characters (such as emojis).
+public enum ChatCitationOffsets {
+  /// Converts a Unicode scalar (code point) offset (OpenAI, xAI, OpenRouter, DeepSeek)
+  /// into a UTF-16 code-unit offset in `text`.
+  public static func utf16Offset(fromUnicodeScalarOffset offset: Int, in text: String) -> Int? {
+    guard offset >= 0 else { return nil }
+    let scalars = text.unicodeScalars
+    if let scalarIdx = scalars.index(
+      scalars.startIndex,
+      offsetBy: offset,
+      limitedBy: scalars.endIndex
+    ) {
+      return scalarIdx.utf16Offset(in: text)
+    }
+    // Fallback if a custom compatible provider already supplied a UTF-16 offset.
+    if offset <= text.utf16.count {
+      return offset
+    }
+    return nil
+  }
+
+  /// Converts a UTF-8 byte offset (Google Gemini `groundingSupports[].segment`)
+  /// into a UTF-16 code-unit offset in `text`.
+  public static func utf16Offset(fromUTF8Offset offset: Int, in text: String) -> Int? {
+    guard offset >= 0 else { return nil }
+    let utf8 = text.utf8
+    guard let utf8Idx = utf8.index(
+      utf8.startIndex,
+      offsetBy: offset,
+      limitedBy: utf8.endIndex
+    ) else { return nil }
+    if let same = utf8Idx.samePosition(in: text.utf16) {
+      return text.utf16.distance(from: text.utf16.startIndex, to: same)
+    }
+    var cursor = utf8Idx
+    while cursor < utf8.endIndex, cursor.samePosition(in: text.utf16) == nil {
+      cursor = utf8.index(after: cursor)
+    }
+    guard let aligned = cursor.samePosition(in: text.utf16) else { return nil }
+    return text.utf16.distance(from: text.utf16.startIndex, to: aligned)
+  }
+
+  /// Resolves a safe `String.Index` for inserting an inline citation marker in `markdown`.
+  /// Assumes `citation.endIndex` is UTF-16, self-heals legacy persisted Unicode-scalar
+  /// offsets when UTF-16 lands mid-word, and snaps past split words / trailing sentence punctuation.
+  public static func resolvedInsertionIndex(
+    for citation: ChatCitation,
+    in markdown: String
+  ) -> String.Index? {
+    guard let rawEnd = citation.endIndex, rawEnd > 0, !markdown.isEmpty else { return nil }
+
+    let utf16Candidate = alignedCharacterIndex(utf16Offset: rawEnd, in: markdown)
+    let scalarCandidate = alignedCharacterIndex(unicodeScalarOffset: rawEnd, in: markdown)
+
+    var chosen: String.Index
+    if let utf16Candidate {
+      if let scalarCandidate,
+        scalarCandidate != utf16Candidate,
+        isMidWord(utf16Candidate, in: markdown),
+        !isMidWord(scalarCandidate, in: markdown)
+      {
+        chosen = scalarCandidate
+      } else {
+        chosen = utf16Candidate
+      }
+    } else if let scalarCandidate {
+      chosen = scalarCandidate
+    } else {
+      return nil
+    }
+
+    chosen = snapToCleanBoundary(from: chosen, in: markdown)
+    return chosen
+  }
+
+  private static func alignedCharacterIndex(utf16Offset offset: Int, in text: String) -> String.Index? {
+    guard offset >= 0, offset <= text.utf16.count else { return nil }
+    let utf16Idx = text.utf16.index(text.utf16.startIndex, offsetBy: offset)
+    if let exact = utf16Idx.samePosition(in: text) {
+      return exact
+    }
+    var cursor = utf16Idx
+    while cursor < text.utf16.endIndex, cursor.samePosition(in: text) == nil {
+      cursor = text.utf16.index(after: cursor)
+    }
+    return cursor.samePosition(in: text) ?? text.endIndex
+  }
+
+  private static func alignedCharacterIndex(
+    unicodeScalarOffset offset: Int,
+    in text: String
+  ) -> String.Index? {
+    guard offset >= 0 else { return nil }
+    let scalars = text.unicodeScalars
+    guard let scalarIdx = scalars.index(
+      scalars.startIndex,
+      offsetBy: offset,
+      limitedBy: scalars.endIndex
+    ) else { return nil }
+    if let exact = scalarIdx.samePosition(in: text) {
+      return exact
+    }
+    var cursor = scalarIdx
+    while cursor < scalars.endIndex, cursor.samePosition(in: text) == nil {
+      cursor = scalars.index(after: cursor)
+    }
+    return cursor.samePosition(in: text) ?? text.endIndex
+  }
+
+  private static func isWordCharacter(_ character: Character) -> Bool {
+    character.isLetter || character.isNumber
+  }
+
+  private static func isMidWord(_ index: String.Index, in text: String) -> Bool {
+    guard index > text.startIndex, index < text.endIndex else { return false }
+    let prev = text[text.index(before: index)]
+    let next = text[index]
+    return isWordCharacter(prev) && isWordCharacter(next)
+  }
+
+  private static let trailingClosingPunctuation: Set<Character> = [
+    ".", "!", "?", ",", ";", ":", "\"", "”", "'", "’", ")", "*", "_",
+  ]
+
+  private static func snapToCleanBoundary(from index: String.Index, in text: String) -> String.Index {
+    var cursor = index
+
+    // Never split an identifier/word in half.
+    if isMidWord(cursor, in: text) {
+      while cursor < text.endIndex, isWordCharacter(text[cursor]) {
+        cursor = text.index(after: cursor)
+      }
+    }
+
+    // If immediately followed by closing punctuation/emphasis right before whitespace or
+    // end-of-line/string, step past it so citations sit cleanly after "boom." rather than "boom .".
+    var lookahead = cursor
+    while lookahead < text.endIndex, trailingClosingPunctuation.contains(text[lookahead]) {
+      lookahead = text.index(after: lookahead)
+    }
+    if lookahead > cursor {
+      if lookahead == text.endIndex || text[lookahead].isWhitespace {
+        cursor = lookahead
+      }
+    }
+
+    return cursor
+  }
+}
+
 public enum ChatWebSearchStatus: String, Codable, Sendable, Equatable, Hashable {
   case searching
   case completed

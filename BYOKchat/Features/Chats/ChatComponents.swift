@@ -627,6 +627,7 @@ struct ChatMessageView: View {
     let role: ChatMessageRole
     let isStreaming: Bool
     let content: String
+    let citations: [ChatCitation]?
     let hasLibraryContext: Bool
   }
 
@@ -674,7 +675,32 @@ struct ChatMessageView: View {
       role: message.role,
       isStreaming: isMessageStreaming,
       content: isMessageStreaming ? "" : message.content,
+      citations: isMessageStreaming ? nil : message.citations,
       hasLibraryContext: library != nil && conversationID != nil
+    )
+  }
+
+  private var providerCitationSources: [AnswerSource] {
+    guard let citations = message.citations, !citations.isEmpty else { return [] }
+    return AnswerCitationSupport.mergedSources(
+      structuredCitations: citations,
+      extractedSources: []
+    )
+  }
+
+  private var effectiveSources: [AnswerSource] {
+    cachedSources.isEmpty ? providerCitationSources : cachedSources
+  }
+
+  private var displayAssistantContent: String {
+    guard !isMessageStreaming,
+      let citations = message.citations,
+      !citations.isEmpty
+    else { return message.content }
+    return AnswerCitationSupport.annotateInlineCitations(
+      in: message.content,
+      citations: citations,
+      mergedSources: providerCitationSources
     )
   }
 
@@ -809,10 +835,15 @@ struct ChatMessageView: View {
         return
       }
       let content = key.content
+      let citations = key.citations
       let hasLibraryContext = key.hasLibraryContext
       let analyzed = await Task.detached(priority: .utility) {
         let blocks = AnswerContentParser.parse(content)
-        let sources = AnswerContentParser.sources(in: blocks)
+        let extracted = AnswerContentParser.sources(in: blocks)
+        let sources = AnswerCitationSupport.mergedSources(
+          structuredCitations: citations,
+          extractedSources: extracted
+        )
         let hasImages = hasLibraryContext
           ? ResponseImageScanner.hasImageCandidates(in: content)
           : false
@@ -830,7 +861,7 @@ struct ChatMessageView: View {
       MessageInfoView(message: message, accountLabel: accountLabel)
     }
     .sheet(isPresented: $showSourcesSheet) {
-      AnswerSourcesSheet(sources: cachedSources)
+      AnswerSourcesSheet(sources: effectiveSources)
     }
     .sheet(isPresented: $showImageSaveSheet, onDismiss: {
       imageSaveCandidates = []
@@ -881,14 +912,34 @@ struct ChatMessageView: View {
         .accessibilityLabel("Share")
       }
 
+      if !effectiveSources.isEmpty {
+        let count = effectiveSources.count
+        Button {
+          showSourcesSheet = true
+        } label: {
+          HStack(spacing: 4) {
+            Image(systemName: "globe")
+              .font(.system(size: 12, weight: .medium))
+            Text("\(count) \(count == 1 ? "Source" : "Sources")")
+              .font(.system(size: 12.5, weight: .medium))
+              .lineLimit(1)
+          }
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .padding(.horizontal, 10)
+          .frame(height: 28)
+          .background(theme.surfaceColor, in: Capsule())
+          .overlay(
+            Capsule()
+              .stroke(theme.borderColor, lineWidth: 0.6)
+          )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(count) \(count == 1 ? "source" : "sources")")
+      }
+
       Menu {
         Button("Message Info", systemImage: "info.circle") {
           showMessageInfo = true
-        }
-        if !cachedSources.isEmpty {
-          Button("Sources", systemImage: "link") {
-            showSourcesSheet = true
-          }
         }
         let combinedReasoning = ChatAssistantActivityTimeline.combinedReasoning(
           rounds: message.toolRounds ?? [],
@@ -999,7 +1050,7 @@ struct ChatMessageView: View {
     }
 
     if !message.content.isEmpty {
-      MarkdownMessageContent(text: message.content, isStreaming: isMessageStreaming)
+      MarkdownMessageContent(text: displayAssistantContent, isStreaming: isMessageStreaming)
     } else if isActivityStreaming
       && (message.attachments?.isEmpty ?? true)
       && !summaryShowsLiveActivity

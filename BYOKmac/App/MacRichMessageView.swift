@@ -182,7 +182,6 @@ struct MacRichMessageView: View {
   }
 
   private var assistantMessage: some View {
-    let citationSources = providerCitationSources
     let renderedMarkdown = displayAssistantContent
     let activitySummary = MacAssistantActivityTimeline.build(
       rounds: toolRounds,
@@ -244,10 +243,6 @@ struct MacRichMessageView: View {
             findQuery: findContext.query,
             activeFindOccurrence: activeFindOccurrenceForMessage
           )
-        }
-
-        if !isStreaming, !citationSources.isEmpty {
-          MacInlineCitationChipsRow(sources: citationSources)
         }
       } else if isStreaming && attachments.isEmpty && !summaryShowsLiveActivity && !hasActiveToolCalls {
         HStack(spacing: 7) {

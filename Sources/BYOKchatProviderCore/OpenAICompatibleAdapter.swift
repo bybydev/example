@@ -361,6 +361,7 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
       : nil
     var citations: [ChatCitation] = []
     appendCitations(from: message?.annotations, topLevelURLs: decoded.citations, into: &citations)
+    citations = Self.normalizeCitationOffsets(citations, in: text)
     var webSearches: [ChatWebSearchActivity] = []
     for (index, wire) in serverToolWires.enumerated() {
       let id = wire.id?.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -551,6 +552,7 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
             usage = resolvedUsage
             continuation.yield(.usage(resolvedUsage))
           }
+          let resolvedCitations = Self.normalizeCitationOffsets(citations, in: text)
           continuation.yield(
             .completed(
               .init(
@@ -565,7 +567,7 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
                 metadata: metadata,
                 toolCalls: toolCalls,
                 toolContinuation: toolContinuation,
-                citations: citations,
+                citations: resolvedCitations,
                 webSearches: webSearches
               )
             )
@@ -774,6 +776,29 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     default: defaultStatus
     }
     return ChatWebSearchActivity(id: id, query: inputQuery, status: status)
+  }
+
+  private static func normalizeCitationOffsets(
+    _ citations: [ChatCitation],
+    in text: String
+  ) -> [ChatCitation] {
+    guard !citations.isEmpty, !text.isEmpty else { return citations }
+    return citations.map { citation in
+      var normalized = citation
+      if let rawStart = citation.startIndex {
+        normalized.startIndex = ChatCitationOffsets.utf16Offset(
+          fromUnicodeScalarOffset: rawStart,
+          in: text
+        )
+      }
+      if let rawEnd = citation.endIndex {
+        normalized.endIndex = ChatCitationOffsets.utf16Offset(
+          fromUnicodeScalarOffset: rawEnd,
+          in: text
+        )
+      }
+      return normalized
+    }
   }
 
   private func appendCitations(

@@ -414,7 +414,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       }
     }
     if let grounding = decoded.candidates.first?.groundingMetadata {
-      for citation in extractCitations(from: grounding) where !citations.contains(citation) {
+      for citation in extractCitations(from: grounding, in: text) where !citations.contains(citation) {
         citations.append(citation)
       }
       for search in extractWebSearches(from: grounding) {
@@ -791,7 +791,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       }
     }
     let grounding = response.candidates.first?.groundingMetadata
-    let citations = grounding.map { extractCitations(from: $0) } ?? []
+    let citations = grounding.map { extractCitations(from: $0, in: text) } ?? []
     let webSearches = grounding.map { extractWebSearches(from: $0) } ?? []
     return (text, reasoning, toolCalls, signatures, citations, webSearches)
   }
@@ -827,7 +827,10 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     return searches
   }
 
-  private func extractCitations(from metadata: GeminiGroundingMetadata) -> [ChatCitation] {
+  private func extractCitations(
+    from metadata: GeminiGroundingMetadata,
+    in text: String
+  ) -> [ChatCitation] {
     let chunks = metadata.groundingChunks ?? []
     guard !chunks.isEmpty else { return [] }
 
@@ -835,8 +838,12 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     var supportedChunkIndices = Set<Int>()
 
     for support in metadata.groundingSupports ?? [] {
-      let startIndex = support.segment?.startIndex
-      let endIndex = support.segment?.endIndex
+      let startIndex = support.segment?.startIndex.flatMap {
+        ChatCitationOffsets.utf16Offset(fromUTF8Offset: $0, in: text)
+      }
+      let endIndex = support.segment?.endIndex.flatMap {
+        ChatCitationOffsets.utf16Offset(fromUTF8Offset: $0, in: text)
+      }
       let snippet = support.segment?.text
       for chunkIndex in support.groundingChunkIndices ?? [] {
         guard chunkIndex >= 0, chunkIndex < chunks.count,

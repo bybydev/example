@@ -677,21 +677,22 @@ enum MacCitationSupport {
     var seenOffsetAndNumber = Set<String>()
 
     for citation in citations {
-      guard let endIndex = citation.endIndex,
-        endIndex > 0,
-        endIndex <= utf16Length,
+      guard let resolvedIndex = ChatCitationOffsets.resolvedInsertionIndex(for: citation, in: markdown),
         let url = URL(string: citation.url.trimmingCharacters(in: .whitespacesAndNewlines)),
         MacAnswerContentParser.isValidBrowsableURL(url)
       else { continue }
 
+      let resolvedOffset = resolvedIndex.utf16Offset(in: markdown)
+      guard resolvedOffset > 0, resolvedOffset <= utf16Length else { continue }
+
       let key = MacAnswerContentParser.normalizedURLKey(url)
       guard let number = numberByKey[key] else { continue }
-      let dedup = "\(endIndex):\(number)"
+      let dedup = "\(resolvedOffset):\(number)"
       guard seenOffsetAndNumber.insert(dedup).inserted else { continue }
 
-      // Avoid inserting a duplicate link if the URL is already right at endIndex.
-      let windowStart = max(0, endIndex - 16)
-      let windowEnd = min(utf16Length, endIndex + citation.url.utf16.count + 16)
+      // Avoid inserting a duplicate link if the URL is already right at the resolved position.
+      let windowStart = max(0, resolvedOffset - 16)
+      let windowEnd = min(utf16Length, resolvedOffset + citation.url.utf16.count + 16)
       let startUTF16 = markdown.utf16.index(markdown.utf16.startIndex, offsetBy: windowStart)
       let endUTF16 = markdown.utf16.index(markdown.utf16.startIndex, offsetBy: windowEnd)
       let startIdx = startUTF16.samePosition(in: markdown) ?? String.Index(utf16Offset: windowStart, in: markdown)
@@ -700,8 +701,8 @@ enum MacCitationSupport {
         continue
       }
 
-      insertionsByOffset[endIndex, default: []].append(
-        Insertion(offset: endIndex, badge: " [\(number)](\(url.absoluteString))", number: number)
+      insertionsByOffset[resolvedOffset, default: []].append(
+        Insertion(offset: resolvedOffset, badge: " [\(number)](\(url.absoluteString))", number: number)
       )
     }
 

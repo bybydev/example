@@ -91,7 +91,7 @@ struct MacTranscriptRendererSupportTests {
   }
 
   @Test("Structured provider citations merge cleanly with extracted links and annotate offsets")
-  func structuredCitationsMergeAndAnnotate() {
+  func structuredCitationsMergeAndAnnotate() throws {
     let structured = [
       ChatCitation(
         url: "https://swift.org/concurrency",
@@ -130,6 +130,52 @@ struct MacTranscriptRendererSupportTests {
       mergedSources: merged
     )
     #expect(annotated.contains("[1](https://swift.org/concurrency)"))
+
+    let emojiMarkdown = """
+    ### 📉 Major Outages
+    * First story.
+
+    ### 💼 AI Moves
+    * Nvidia debt boom.
+
+    ### 📱 Hardware
+    * Crease-free display.
+
+    ### 💡 Other
+    * Buzz in Los Angeles.
+    """
+    let boomRange = try #require(emojiMarkdown.range(of: "boom"))
+    let laRange = try #require(emojiMarkdown.range(of: "Los Angeles"))
+    let emojiCitations = [
+      // Legacy raw Unicode scalar offset (used to split "bo 1om.").
+      ChatCitation(
+        url: "https://www.theinformation.com",
+        title: "The Information",
+        endIndex: emojiMarkdown.unicodeScalars.distance(
+          from: emojiMarkdown.unicodeScalars.startIndex,
+          to: boomRange.upperBound
+        )
+      ),
+      // Normalized UTF-16 offset.
+      ChatCitation(
+        url: "https://www.axios.com",
+        title: "Axios",
+        endIndex: laRange.upperBound.utf16Offset(in: emojiMarkdown)
+      ),
+    ]
+    let emojiSources = MacCitationSupport.mergedSources(
+      structuredCitations: emojiCitations,
+      extractedSources: []
+    )
+    let emojiAnnotated = MacCitationSupport.annotateInlineCitations(
+      in: emojiMarkdown,
+      citations: emojiCitations,
+      mergedSources: emojiSources
+    )
+    #expect(emojiAnnotated.contains("Nvidia debt boom. [1](https://www.theinformation.com)"))
+    #expect(emojiAnnotated.contains("Buzz in Los Angeles. [2](https://www.axios.com)"))
+    #expect(!emojiAnnotated.contains("bo [1]"))
+    #expect(!emojiAnnotated.contains("Ang [2]"))
   }
 
   @Test("Selectable Markdown builds attributed document and extracts Copy as Markdown")

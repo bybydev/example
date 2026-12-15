@@ -496,6 +496,120 @@ private func sampleFunctionTool() -> ChatToolDefinition {
   #expect(UsageAnalyticsFormatting.webSearchCountLabel(2) == "2 web searches")
 }
 
+@Test func citationOffsetsNormalizeUnicodeScalarsAndUTF8BytesAcrossEmojis() throws {
+  let markdown = """
+  ### 📉 Outages
+
+  ### 💼 AI Moves
+  * Nvidia debt boom.
+
+  ### 📱 Hardware
+  * Shipments in June–July.
+
+  ### 💡 Other
+  * Buzz in Los Angeles.
+  """
+
+  // Verify Unicode scalar -> UTF-16 conversion (OpenAI / OpenRouter / xAI / DeepSeek).
+  let boomRange = try #require(markdown.range(of: "boom"))
+  let boomScalarEnd = markdown.unicodeScalars.distance(
+    from: markdown.unicodeScalars.startIndex,
+    to: boomRange.upperBound
+  )
+  let boomUTF16End = boomRange.upperBound.utf16Offset(in: markdown)
+  #expect(boomUTF16End == boomScalarEnd + 2)
+  #expect(
+    ChatCitationOffsets.utf16Offset(fromUnicodeScalarOffset: boomScalarEnd, in: markdown)
+      == boomUTF16End
+  )
+
+  // Verify UTF-8 byte -> UTF-16 conversion (Gemini groundingSupports).
+  let julyRange = try #require(markdown.range(of: "June–July."))
+  let julyUTF8End = markdown.utf8.distance(
+    from: markdown.utf8.startIndex,
+    to: julyRange.upperBound
+  )
+  let julyUTF16End = julyRange.upperBound.utf16Offset(in: markdown)
+  #expect(julyUTF8End > julyUTF16End)
+  #expect(
+    ChatCitationOffsets.utf16Offset(fromUTF8Offset: julyUTF8End, in: markdown)
+      == julyUTF16End
+  )
+
+  // Legacy saved chat with raw Unicode scalar endIndex self-heals instead of splitting "bo|om.".
+  let legacyBoom = ChatCitation(
+    url: "https://www.theinformation.com",
+    endIndex: boomScalarEnd
+  )
+  let resolvedBoom = try #require(
+    ChatCitationOffsets.resolvedInsertionIndex(for: legacyBoom, in: markdown)
+  )
+  #expect(markdown[..<resolvedBoom].hasSuffix("boom."))
+
+  let laRange = try #require(markdown.range(of: "Los Angeles"))
+  let laScalarEnd = markdown.unicodeScalars.distance(
+    from: markdown.unicodeScalars.startIndex,
+    to: laRange.upperBound
+  )
+  let legacyLA = ChatCitation(
+    url: "https://example.com/la",
+    endIndex: laScalarEnd
+  )
+  let resolvedLA = try #require(
+    ChatCitationOffsets.resolvedInsertionIndex(for: legacyLA, in: markdown)
+  )
+  #expect(markdown[..<resolvedLA].hasSuffix("Los Angeles."))
+}
+
+@Test func openRouterAndGeminiAdaptersNormalizeCitationIndicesToUTF16() async throws {
+  let content = "### 📉 News\n### 💼 AI\nDebt boom."
+  let boomRange = try #require(content.range(of: "boom"))
+  let scalarEnd = content.unicodeScalars.distance(
+    from: content.unicodeScalars.startIndex,
+    to: boomRange.upperBound
+  )
+  let expectedUTF16End = boomRange.upperBound.utf16Offset(in: content)
+
+  let openRouterJSON = Data(
+    """
+    {"id":"gen_emoji","model":"deepseek-ai/deepseek-v4.1-flash","choices":[{"message":{"role":"assistant","content":"### 📉 News\\n### 💼 AI\\nDebt boom.","annotations":[{"type":"url_citation","url_citation":{"url":"https://www.theinformation.com","title":"The Information","end_index":\(scalarEnd)}}]},"finish_reason":"stop"}]}
+    """.utf8
+  )
+  let openRouterAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.openRouter,
+    transport: WebSearchMockTransport(data: openRouterJSON)
+  )
+  let openRouterResponse = try await openRouterAdapter.generate(
+    request: ProviderRequest(
+      model: "deepseek-ai/deepseek-v4.1-flash",
+      messages: [.init(role: .user, content: "News?")],
+      options: .init(webSearch: .init(enabled: true))
+    ),
+    account: webSearchAccount(kind: .openRouter, providerID: BuiltInProviders.openRouterID)
+  )
+  #expect(openRouterResponse.citations.first?.endIndex == expectedUTF16End)
+
+  let utf8End = content.utf8.distance(from: content.utf8.startIndex, to: boomRange.upperBound)
+  let geminiJSON = Data(
+    """
+    {"candidates":[{"content":{"parts":[{"text":"### 📉 News\\n### 💼 AI\\nDebt boom."}]},"finishReason":"STOP","groundingMetadata":{"webSearchQueries":["ai news"],"groundingChunks":[{"web":{"uri":"https://www.theinformation.com","title":"The Information"}}],"groundingSupports":[{"segment":{"endIndex":\(utf8End),"text":"Debt boom"},"groundingChunkIndices":[0]}]}}]}
+    """.utf8
+  )
+  let geminiAdapter = GeminiGenerateContentAdapter(
+    definition: BuiltInProviders.gemini,
+    transport: WebSearchMockTransport(data: geminiJSON)
+  )
+  let geminiResponse = try await geminiAdapter.generate(
+    request: ProviderRequest(
+      model: "gemini-2.5-flash",
+      messages: [.init(role: .user, content: "News?")],
+      options: .init(webSearch: .init(enabled: true))
+    ),
+    account: webSearchAccount(kind: .gemini, providerID: BuiltInProviders.geminiID)
+  )
+  #expect(geminiResponse.citations.first?.endIndex == expectedUTF16End)
+}
+
 private extension JSONValue {
   var arrayValue: [JSONValue]? {
     guard case .array(let value) = self else { return nil }
