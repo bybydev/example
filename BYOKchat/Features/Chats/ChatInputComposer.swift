@@ -1,7 +1,9 @@
 import AppFoundation
+import BYOKVoiceInput
 import BYOKchatProviderCore
 import Foundation
 import SwiftUI
+import UIKit
 
 enum ChatComposerActivity: Equatable {
   case idle
@@ -35,9 +37,10 @@ enum ChatComposerLayoutPolicy {
     isFocused: Bool,
     draftIsEmpty: Bool,
     hasAttachments: Bool,
-    activity: ChatComposerActivity
+    activity: ChatComposerActivity,
+    isVoiceInputActive: Bool = false
   ) -> Bool {
-    !isFocused && draftIsEmpty && !hasAttachments && activity == .idle
+    !isFocused && draftIsEmpty && !hasAttachments && activity == .idle && !isVoiceInputActive
   }
 
   /// Auto-scroll to the bottom only when appending text at the end of the draft,
@@ -97,11 +100,15 @@ struct ChatComposer: View {
   let removeAttachment: (String) -> Void
   let send: () -> Void
   let stop: (() -> Void)?
+  var voiceSessionScope: ConversationID? = nil
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.scenePhase) private var scenePhase
   @FocusState private var isEditorFocused: Bool
   @State private var measuredContentHeight: CGFloat = 0
+  @State private var voiceController = VoiceInputController()
+  @State private var isRecordingPulseExpanded = false
   @ScaledMetric(relativeTo: .body) private var messageLineHeight: CGFloat = 22
   @ScaledMetric(relativeTo: .body) private var compactContentHeight: CGFloat = 50
   @ScaledMetric(relativeTo: .body) private var minimumExpandedContentHeight: CGFloat = 54
@@ -128,7 +135,8 @@ struct ChatComposer: View {
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
     removeAttachment: @escaping (String) -> Void,
     send: @escaping () -> Void,
-    stop: (() -> Void)? = nil
+    stop: (() -> Void)? = nil,
+    voiceSessionScope: ConversationID? = nil
   ) {
     _draft = draft
     self.attachments = attachments
@@ -150,6 +158,7 @@ struct ChatComposer: View {
     self.removeAttachment = removeAttachment
     self.send = send
     self.stop = stop
+    self.voiceSessionScope = voiceSessionScope
   }
 
   init(
@@ -226,6 +235,7 @@ struct ChatComposer: View {
     self.removeAttachment = removeAttachment
     self.send = send
     self.stop = stop
+    self.voiceSessionScope = conversation.id
   }
 
   private var normalizedDraft: String {
@@ -235,19 +245,28 @@ struct ChatComposer: View {
   private var canSubmit: Bool {
     activity == .idle
       && !isImportingAttachments
+      && !voiceController.isActive
       && canSend
       && (!normalizedDraft.isEmpty || !attachments.isEmpty)
+  }
+
+  private var canStartVoiceInput: Bool {
+    activity != .creating
+      && !isImportingAttachments
+      && !voiceController.isActive
   }
 
   private var canAddMoreAttachments: Bool {
     activity != .creating
       && !isImportingAttachments
+      && !voiceController.isActive
       && attachments.count < ChatComposerLayoutPolicy.maxAttachmentCount
   }
 
   private var canOpenOptionsMenu: Bool {
     activity != .creating
       && !isImportingAttachments
+      && !voiceController.isActive
       && (canAddMoreAttachments || openPrompts != nil || webSearch != nil || openTools != nil)
   }
 
@@ -256,8 +275,16 @@ struct ChatComposer: View {
       isFocused: isEditorFocused,
       draftIsEmpty: draft.isEmpty,
       hasAttachments: !attachments.isEmpty,
-      activity: activity
+      activity: activity,
+      isVoiceInputActive: voiceController.isActive || voiceController.errorMessage != nil
     )
+  }
+
+  private var composerBorderColor: Color {
+    if voiceController.isRecording {
+      return theme.accentColor.opacity(0.65)
+    }
+    return theme.borderColor
   }
 
   private var textHeightCap: CGFloat {
@@ -289,6 +316,10 @@ struct ChatComposer: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
+      if let errorMessage = voiceController.errorMessage {
+        voiceErrorBanner(errorMessage)
+      }
+
       if !attachments.isEmpty {
         ChatAttachmentStrip(
           attachments: attachments,
@@ -310,20 +341,39 @@ struct ChatComposer: View {
       contentViewport
 
       if !isCompact {
-        bottomControls
+        if voiceController.isActive {
+          voiceRecordingControls
+        } else {
+          bottomControls
+        }
       }
     }
     .foregroundStyle(theme.primaryForegroundColor)
     .background(theme.elevatedSurfaceColor, in: composerShape)
     .clipShape(composerShape)
-    .overlay(composerShape.stroke(theme.borderColor, lineWidth: 0.65))
+    .overlay(
+      composerShape.stroke(
+        composerBorderColor,
+        lineWidth: voiceController.isRecording ? 1.1 : 0.65
+      )
+    )
     .shadow(color: theme.appearance.shadow.color, radius: 14, y: 6)
     .padding(.horizontal, 14)
     .padding(.top, 6)
     .padding(.bottom, 8)
     .animation(.snappy(duration: 0.2), value: isCompact)
+    .animation(.snappy(duration: 0.2), value: voiceController.phase)
+    .onChange(of: scenePhase) { _, newPhase in
+      if newPhase != .active {
+        voiceController.handleInterruption()
+      }
+    }
+    .onChange(of: voiceSessionScope) { _, _ in
+      voiceController.handleInterruption()
+    }
     .onDisappear {
       isEditorFocused = false
+      voiceController.handleInterruption()
     }
   }
 
@@ -346,7 +396,7 @@ struct ChatComposer: View {
           )
           .frame(maxWidth: .infinity, minHeight: contentViewportHeight, alignment: .topLeading)
           .background {
-            if !isEditorFocused && !draft.isEmpty {
+            if !isEditorFocused && !draft.isEmpty && !voiceController.isActive {
               Color.clear
                 .contentShape(Rectangle())
                 .onTapGesture {
@@ -361,7 +411,7 @@ struct ChatComposer: View {
       .scrollBounceBehavior(.basedOnSize)
       .frame(height: contentViewportHeight)
       .overlay {
-        if !isEditorFocused && draft.isEmpty {
+        if !isEditorFocused && draft.isEmpty && !voiceController.isActive {
           Color.clear
             .contentShape(Rectangle())
             .onTapGesture {
@@ -398,7 +448,8 @@ struct ChatComposer: View {
     TextField(
       "",
       text: $draft,
-      prompt: Text("Message…").foregroundStyle(theme.secondaryForegroundColor.opacity(0.75)),
+      prompt: Text(voiceController.isRecording ? "Listening…" : "Message…")
+        .foregroundStyle(theme.secondaryForegroundColor.opacity(0.75)),
       axis: .vertical
     )
       .font(.body)
@@ -408,6 +459,7 @@ struct ChatComposer: View {
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: .infinity, minHeight: max(40, compactContentHeight - 10), alignment: .leading)
       .focused($isEditorFocused)
+      .disabled(voiceController.isActive)
       .accessibilityLabel("Message")
   }
 
@@ -415,7 +467,7 @@ struct ChatComposer: View {
     HStack(spacing: 6) {
       optionsButton
       Spacer(minLength: 8)
-      sendButton
+      voiceInputButton(isCompactSlot: true)
     }
     .padding(.horizontal, 10)
     .padding(.vertical, 5)
@@ -427,10 +479,211 @@ struct ChatComposer: View {
       targetButton
         .layoutPriority(-1)
       Spacer(minLength: 8)
+      voiceInputButton(isCompactSlot: false)
       sendButton
     }
     .padding(.horizontal, 10)
     .padding(.bottom, 8)
+  }
+
+  private var voiceRecordingControls: some View {
+    HStack(spacing: 10) {
+      Button(action: cancelVoiceInput) {
+        Image(systemName: "xmark")
+          .font(.system(size: 14, weight: .semibold))
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .frame(width: 38, height: 38)
+          .background(
+            colorScheme == .light ? theme.backgroundColor : theme.surfaceColor,
+            in: Circle()
+          )
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("Cancel voice input")
+
+      Spacer(minLength: 4)
+
+      voiceStatusView
+
+      Spacer(minLength: 4)
+
+      Button(action: commitVoiceInput) {
+        Group {
+          if voiceController.phase == .finalizing {
+            ProgressView()
+              .controlSize(.small)
+              .tint(voiceConfirmForeground)
+          } else {
+            Image(systemName: "checkmark")
+              .font(.system(size: 15, weight: .bold))
+          }
+        }
+        .frame(width: 40, height: 40)
+        .background(theme.accentColor, in: Circle())
+        .foregroundStyle(voiceConfirmForeground)
+      }
+      .buttonStyle(.plain)
+      .disabled(voiceController.phase == .finalizing)
+      .accessibilityLabel(voiceController.phase == .finalizing ? "Finalizing voice input" : "Done speaking")
+    }
+    .padding(.horizontal, 10)
+    .padding(.bottom, 8)
+  }
+
+  @ViewBuilder
+  private var voiceStatusView: some View {
+    switch voiceController.phase {
+    case .requestingPermission:
+      HStack(spacing: 8) {
+        ProgressView()
+          .controlSize(.small)
+        Text("Starting microphone…")
+          .font(.footnote.weight(.medium))
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+    case .preparingModel:
+      HStack(spacing: 8) {
+        ProgressView()
+          .controlSize(.small)
+        Text("Preparing on-device speech…")
+          .font(.footnote.weight(.medium))
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+    case .finalizing:
+      HStack(spacing: 8) {
+        ProgressView()
+          .controlSize(.small)
+        Text("Finalizing…")
+          .font(.footnote.weight(.medium))
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+    case .recording:
+      HStack(spacing: 10) {
+        HStack(spacing: 6) {
+          Circle()
+            .fill(Color.red)
+            .frame(width: 8, height: 8)
+            .scaleEffect(isRecordingPulseExpanded ? 1.18 : 0.85)
+            .opacity(isRecordingPulseExpanded ? 1 : 0.55)
+            .onAppear {
+              withAnimation(.easeInOut(duration: 0.75).repeatForever(autoreverses: true)) {
+                isRecordingPulseExpanded = true
+              }
+            }
+            .onDisappear {
+              isRecordingPulseExpanded = false
+            }
+          Text(voiceController.formattedElapsed)
+            .font(.footnote.weight(.semibold).monospacedDigit())
+            .foregroundStyle(theme.primaryForegroundColor)
+        }
+        VoiceWaveformView(
+          levels: voiceController.audioLevels,
+          tint: theme.accentColor,
+          barWidth: 2.5,
+          barSpacing: 2.5,
+          minBarHeight: 3,
+          maxBarHeight: 16
+        )
+      }
+      .accessibilityElement(children: .combine)
+      .accessibilityLabel("Recording voice input, \(voiceController.formattedElapsed)")
+    case .idle, .failed:
+      EmptyView()
+    }
+  }
+
+  private func voiceInputButton(isCompactSlot: Bool) -> some View {
+    Button(action: startVoiceInput) {
+      Image(systemName: "mic.fill")
+        .font(.system(size: isCompactSlot ? 16 : 15, weight: .semibold))
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .opacity(canStartVoiceInput ? 1 : 0.45)
+        .frame(width: isCompactSlot ? 40 : 38, height: isCompactSlot ? 40 : 38)
+        .background(
+          isCompactSlot
+            ? (colorScheme == .light ? theme.backgroundColor : theme.surfaceColor)
+            : Color.clear,
+          in: Circle()
+        )
+        .contentShape(Circle())
+    }
+    .buttonStyle(.plain)
+    .disabled(!canStartVoiceInput)
+    .accessibilityLabel("Voice input")
+    .accessibilityHint("Double-tap to dictate your message.")
+  }
+
+  private func voiceErrorBanner(_ message: String) -> some View {
+    HStack(spacing: 8) {
+      Image(systemName: "exclamationmark.triangle.fill")
+        .font(.system(size: 12, weight: .semibold))
+        .foregroundStyle(.orange)
+        .accessibilityHidden(true)
+
+      Text(message)
+        .font(.caption)
+        .foregroundStyle(theme.primaryForegroundColor)
+        .fixedSize(horizontal: false, vertical: true)
+
+      Spacer(minLength: 4)
+
+      if voiceController.isPermissionError {
+        Button("Settings") {
+          VoiceInputController.openPrivacySettings()
+        }
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(theme.accentColor)
+        .buttonStyle(.plain)
+      }
+
+      Button {
+        voiceController.dismissError()
+      } label: {
+        Image(systemName: "xmark")
+          .font(.system(size: 11, weight: .semibold))
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .frame(width: 24, height: 24)
+          .contentShape(Circle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("Dismiss voice input warning")
+    }
+    .padding(.horizontal, 14)
+    .padding(.vertical, 8)
+    .background(Color.orange.opacity(0.10))
+    .overlay(alignment: .bottom) {
+      Rectangle()
+        .fill(Color.orange.opacity(0.24))
+        .frame(height: 0.65)
+    }
+  }
+
+  private var voiceConfirmForeground: Color {
+    colorScheme == .light ? Color.white : theme.backgroundColor
+  }
+
+  private func startVoiceInput() {
+    guard canStartVoiceInput else { return }
+    isEditorFocused = false
+    voiceController.dismissError()
+    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    voiceController.start(
+      currentDraft: draft,
+      onDraftChange: { updated in
+        draft = updated
+      }
+    )
+  }
+
+  private func commitVoiceInput() {
+    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    voiceController.stopAndCommit()
+  }
+
+  private func cancelVoiceInput() {
+    UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+    voiceController.cancel()
   }
 
   private var composerShape: RoundedRectangle {
@@ -607,7 +860,7 @@ struct ChatComposer: View {
   }
 
   private func scrollToTextIfNeeded(_ proxy: ScrollViewProxy) {
-    guard isEditorFocused else { return }
+    guard isEditorFocused || voiceController.isActive else { return }
     Task { @MainActor in
       await Task.yield()
       proxy.scrollTo(Self.textAnchor, anchor: .bottom)

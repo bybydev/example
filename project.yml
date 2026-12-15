@@ -47,6 +47,8 @@ targets:
         BYOKStarterAppKey: $(AI_PROXY_APP_KEY_BYOKCHAT)
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: BYOK Chat uses the camera so you can take photos and attach them to your chats.
+        NSMicrophoneUsageDescription: BYOK Chat uses the microphone for voice input in the message composer.
+        NSSpeechRecognitionUsageDescription: BYOK Chat uses speech recognition to transcribe your voice into the message composer.
         NSPhotoLibraryAddUsageDescription: BYOK Chat saves images to your photo library when you choose Save Image.
         NSLocalNetworkUsageDescription: BYOK Chat uses your local network to connect to local AI servers such as Ollama or LM Studio on your Wi-Fi network.
         NSAppTransportSecurity:
@@ -81,6 +83,8 @@ targets:
     dependencies:
       - package: BYOKchatProviderCore
         product: BYOKchatProviderCore
+      - package: BYOKchatProviderCore
+        product: BYOKVoiceInput
       - package: AppFoundation
         product: AppFoundation
       - package: MarkdownUI
@@ -114,6 +118,8 @@ targets:
         BYOKStarterAppKey: $(AI_PROXY_APP_KEY_BYOKCHAT)
         LSApplicationCategoryType: public.app-category.productivity
         ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: BYOK Chat uses the microphone for voice input in the message composer.
+        NSSpeechRecognitionUsageDescription: BYOK Chat uses speech recognition to transcribe your voice into the message composer.
         NSLocalNetworkUsageDescription: BYOK Chat uses your local network to connect to local AI servers such as Ollama or LM Studio on your network.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
@@ -149,7 +155,7 @@ targets:
         ENABLE_INCOMING_NETWORK_CONNECTIONS: NO
         ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
         ENABLE_USER_SELECTED_FILES: readwrite
-        ENABLE_RESOURCE_ACCESS_AUDIO_INPUT: NO
+        ENABLE_RESOURCE_ACCESS_AUDIO_INPUT: YES
         ENABLE_RESOURCE_ACCESS_BLUETOOTH: NO
         ENABLE_RESOURCE_ACCESS_CALENDARS: NO
         ENABLE_RESOURCE_ACCESS_CAMERA: NO
@@ -160,6 +166,8 @@ targets:
     dependencies:
       - package: BYOKchatProviderCore
         product: BYOKchatProviderCore
+      - package: BYOKchatProviderCore
+        product: BYOKVoiceInput
       - package: MacAppFoundation
         product: MacAppFoundation
       - package: MarkdownUI
@@ -177,6 +185,7 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - path: Tests/BYOKchatProviderCoreTests
+      - path: Tests/BYOKVoiceInputTests
       - path: Tests/BYOKchatAppTests
     settings:
       base:
@@ -189,6 +198,8 @@ targets:
       - target: BYOKchat
       - package: BYOKchatProviderCore
         product: BYOKchatProviderCore
+      - package: BYOKchatProviderCore
+        product: BYOKVoiceInput
 
   BYOKmacTests:
     type: bundle.unit-test
@@ -196,6 +207,7 @@ targets:
     deploymentTarget: "15.0"
     sources:
       - path: Tests/BYOKmacTests
+      - path: Tests/BYOKVoiceInputTests
     settings:
       base:
         DEVELOPMENT_TEAM: J458WW3452
@@ -208,6 +220,8 @@ targets:
       - target: BYOKmac
       - package: BYOKchatProviderCore
         product: BYOKchatProviderCore
+      - package: BYOKchatProviderCore
+        product: BYOKVoiceInput
 
   BYOKchatUITests:
     type: bundle.ui-testing

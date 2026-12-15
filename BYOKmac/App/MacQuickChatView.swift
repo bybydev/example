@@ -162,6 +162,7 @@ private struct MacQuickChatReadyView: View {
   @State private var confirmDelete = false
   @State private var isSavingTemporary = false
   @State private var preparedAnswers: [MacAnswerCacheKey: MacPreparedAnswer] = [:]
+  @State private var voiceInterruptRequestID = 0
 
   private var activeChats: MacChatSessionModel {
     quickChat.isTemporary ? temporaryChats : chats
@@ -271,6 +272,10 @@ private struct MacQuickChatReadyView: View {
             await quickChat.applyTarget(newTarget, providers: providers, chats: activeChats)
           },
           openGlobalPrompts: { onOpenSettings(.prompts) },
+          voiceInterruptRequestID: voiceInterruptRequestID,
+          registerVoiceCancelHandler: { handler in
+            quickChat.cancelActiveVoiceInput = handler
+          },
           manageProviders: { onOpenProvidersInMainWindow() },
           configureTools: { onOpenInMainWindow(quickChat.isTemporary ? nil : conversationID) },
           runAttachmentImport: runAttachmentImport,
@@ -346,6 +351,11 @@ private struct MacQuickChatReadyView: View {
           validIDs: ids,
           pendingStore: model.pendingAttachmentStore
         )
+      }
+    }
+    .onChange(of: quickChat.isPanelVisible) { _, isVisible in
+      if !isVisible {
+        voiceInterruptRequestID += 1
       }
     }
     .onChange(of: chats.errorMessage) { _, message in

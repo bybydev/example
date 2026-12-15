@@ -12,6 +12,10 @@ let package = Package(
       name: "BYOKchatProviderCore",
       targets: ["BYOKchatProviderCore"]
     ),
+    .library(
+      name: "BYOKVoiceInput",
+      targets: ["BYOKVoiceInput"]
+    ),
   ],
   dependencies: [
     .package(url: "https://github.com/weichsel/ZIPFoundation.git", exact: "0.9.20"),
@@ -30,10 +34,19 @@ let package = Package(
       path: "Sources/BYOKchatProviderCore",
       resources: [.process("Resources")]
     ),
+    .target(
+      name: "BYOKVoiceInput",
+      path: "Sources/BYOKVoiceInput"
+    ),
     .testTarget(
       name: "BYOKchatProviderCoreTests",
       dependencies: ["BYOKchatProviderCore"],
       path: "Tests/BYOKchatProviderCoreTests"
+    ),
+    .testTarget(
+      name: "BYOKVoiceInputTests",
+      dependencies: ["BYOKVoiceInput"],
+      path: "Tests/BYOKVoiceInputTests"
     ),
   ],
   swiftLanguageModes: [.v6]

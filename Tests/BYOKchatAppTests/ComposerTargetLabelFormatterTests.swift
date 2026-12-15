@@ -454,6 +454,19 @@ struct ChatComposerLayoutPolicyTests {
     }
   }
 
+  @Test("Active voice input forces the composer out of compact mode")
+  func activeVoiceInputExpandsComposer() {
+    #expect(
+      !ChatComposerLayoutPolicy.shouldUseCompact(
+        isFocused: false,
+        draftIsEmpty: true,
+        hasAttachments: false,
+        activity: .idle,
+        isVoiceInputActive: true
+      )
+    )
+  }
+
   @Test("Text viewport caps at six lines without attachments and three with attachments")
   func visibleTextLineCaps() {
     #expect(ChatComposerLayoutPolicy.visibleTextLineCap(hasAttachments: false) == 6)

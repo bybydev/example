@@ -205,6 +205,7 @@ final class MacQuickChatModel {
   var isPanelVisible = false
   var composerFocusRequestID = 0
   var hotkeyConflictMessage: String?
+  @ObservationIgnored var cancelActiveVoiceInput: (@MainActor () -> Bool)?
 
   var isImportingAttachments: Bool {
     importingAttachmentCount > 0

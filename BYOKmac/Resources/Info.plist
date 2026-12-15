@@ -30,6 +30,10 @@
 	<string>public.app-category.productivity</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>BYOK Chat uses the microphone for voice input in the message composer.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>BYOK Chat uses speech recognition to transcribe your voice into the message composer.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>BYOK Chat uses your local network to connect to local AI servers such as Ollama or LM Studio on your network.</string>
 	<key>NSAppTransportSecurity</key>

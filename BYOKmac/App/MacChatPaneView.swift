@@ -1,4 +1,5 @@
 import AppKit
+import BYOKVoiceInput
 import BYOKchatProviderCore
 import MacAppFoundation
 import Observation
@@ -2932,6 +2933,8 @@ struct MacComposerView: View {
   var targetOverride: MacChatTarget? = nil
   var onApplyTargetOverride: (@MainActor (MacChatTarget) async -> Bool)? = nil
   var openGlobalPrompts: (() -> Void)? = nil
+  var voiceInterruptRequestID = 0
+  var registerVoiceCancelHandler: (@MainActor ((@MainActor () -> Bool)?) -> Void)? = nil
   let manageProviders: () -> Void
   let configureTools: () -> Void
   let runAttachmentImport: (@escaping @MainActor () async -> [ChatAttachment]?) -> Void
@@ -2958,6 +2961,8 @@ struct MacComposerView: View {
   @State private var previewingAttachment: ChatAttachment?
   @State private var showingStarterInfoPopover = false
   @State private var suppressComposerRefocusOnPopoverDismiss = false
+  @State private var voiceController = VoiceInputController()
+  @State private var isRecordingPulseExpanded = false
 
   private var fileDropTargeted: Bool {
     urlDropTargeted || imageDropTargeted
@@ -3033,6 +3038,14 @@ struct MacComposerView: View {
       && !isStreaming
       && !isSending
       && !isImportingAttachments
+      && !voiceController.isActive
+  }
+
+  private var canStartVoiceInput: Bool {
+    target != nil
+      && !isSending
+      && !isImportingAttachments
+      && !voiceController.isActive
   }
 
   private var projectFiles: [ProjectFile] {
@@ -3126,6 +3139,9 @@ struct MacComposerView: View {
     if fileDropTargeted {
       return MacDesignTokens.Colors.accent
     }
+    if voiceController.isRecording {
+      return MacDesignTokens.Colors.accent.opacity(0.75)
+    }
     if editorFocused {
       return MacDesignTokens.Colors.accent.opacity(0.55)
     }
@@ -3134,6 +3150,10 @@ struct MacComposerView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
+      if let voiceError = voiceController.errorMessage {
+        voiceErrorBar(voiceError)
+      }
+
       if let warning = attachmentCompatibilityWarning {
         attachmentWarningBar(warning)
       }
@@ -3178,9 +3198,15 @@ struct MacComposerView: View {
         .padding(.top, attachments.isEmpty ? 8 : 2)
         .padding(.bottom, 3)
 
-      bottomControls
-        .padding(.horizontal, 10)
-        .padding(.bottom, 8)
+      Group {
+        if voiceController.isActive {
+          voiceRecordingControls
+        } else {
+          bottomControls
+        }
+      }
+      .padding(.horizontal, 10)
+      .padding(.bottom, 8)
     }
     .background(
       fileDropTargeted ? MacDesignTokens.Colors.accentSoft : MacDesignTokens.Colors.surface,
@@ -3189,7 +3215,10 @@ struct MacComposerView: View {
     .clipShape(composerShape)
     .overlay {
       composerShape
-        .stroke(borderColor, lineWidth: fileDropTargeted ? 1.5 : (editorFocused ? 1 : 0.75))
+        .stroke(
+          borderColor,
+          lineWidth: fileDropTargeted ? 1.5 : ((editorFocused || voiceController.isRecording) ? 1 : 0.75)
+        )
     }
     .overlay {
       if fileDropTargeted {
@@ -3199,6 +3228,7 @@ struct MacComposerView: View {
     .shadow(color: .black.opacity(0.10), radius: 14, y: 5)
     .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: editorFocused)
     .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: fileDropTargeted)
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: voiceController.phase)
     .fileImporter(
       isPresented: $showingFileImporter,
       allowedContentTypes: [.item],
@@ -3250,15 +3280,32 @@ struct MacComposerView: View {
       imageDropTargeted = targeted && !isAttachmentEditingDisabled
     }
     .onChange(of: focusRequestID) { _, _ in
-      editorFocused = true
+      if !voiceController.isActive {
+        editorFocused = true
+      }
     }
     .onChange(of: conversationID) { _, _ in
       urlDropTargeted = false
       imageDropTargeted = false
+      voiceController.handleInterruption()
       if showingTargetPopover {
         suppressComposerRefocusOnPopoverDismiss = true
         showingTargetPopover = false
       }
+    }
+    .onChange(of: voiceInterruptRequestID) { _, _ in
+      voiceController.handleInterruption()
+    }
+    .onAppear {
+      registerVoiceCancelHandler? {
+        guard voiceController.isActive else { return false }
+        voiceController.cancel()
+        return true
+      }
+    }
+    .onDisappear {
+      registerVoiceCancelHandler?(nil)
+      voiceController.handleInterruption()
     }
   }
 
@@ -3325,7 +3372,9 @@ struct MacComposerView: View {
     TextField(
       target == nil
         ? "Set up a provider to chat…"
-        : (isStreaming ? "Draft a follow-up message…" : "Message…"),
+        : (voiceController.isRecording
+          ? "Listening…"
+          : (isStreaming ? "Draft a follow-up message…" : "Message…")),
       text: draftBinding,
       axis: .vertical
     )
@@ -3335,7 +3384,7 @@ struct MacComposerView: View {
     .focused($editorFocused)
     .padding(.horizontal, 3)
     .padding(.vertical, 6)
-    .disabled(target == nil)
+    .disabled(target == nil || voiceController.isActive)
     .accessibilityLabel("Message")
     .accessibilityHint(
       target == nil
@@ -3393,9 +3442,201 @@ struct MacComposerView: View {
       }
 
       Spacer(minLength: 10)
+      voiceButton
       sendButton
     }
     .frame(minHeight: 34)
+  }
+
+  private var voiceButton: some View {
+    MacComposerVoiceButton(
+      isDisabled: !canStartVoiceInput,
+      action: startVoiceInput
+    )
+    .keyboardShortcut("m", modifiers: [.command, .shift])
+  }
+
+  private var voiceRecordingControls: some View {
+    HStack(spacing: 10) {
+      Button {
+        voiceController.cancel()
+      } label: {
+        Image(systemName: "xmark")
+          .font(.system(size: 12.5, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          .frame(width: 30, height: 30)
+          .background(Color.primary.opacity(0.06), in: Circle())
+          .contentShape(Circle())
+      }
+      .buttonStyle(.plain)
+      .keyboardShortcut(.cancelAction)
+      .help("Cancel voice input (Esc)")
+      .accessibilityLabel("Cancel voice input")
+
+      Spacer(minLength: 6)
+
+      macVoiceStatusView
+
+      Spacer(minLength: 6)
+
+      if voiceController.isRecording {
+        Text(compactLayout ? "Esc · ↵" : "Esc cancel · ↵ done")
+          .font(.system(size: 11, weight: .medium))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          .lineLimit(1)
+      }
+
+      Button {
+        voiceController.stopAndCommit()
+      } label: {
+        Group {
+          if voiceController.phase == .finalizing {
+            ProgressView()
+              .controlSize(.small)
+              .tint(.white)
+          } else {
+            Image(systemName: "checkmark")
+              .font(.system(size: 13, weight: .bold))
+              .foregroundStyle(.white)
+          }
+        }
+        .frame(width: 34, height: 34)
+        .background(MacDesignTokens.Colors.accent, in: Circle())
+        .contentShape(Circle())
+      }
+      .buttonStyle(.plain)
+      .disabled(voiceController.phase == .finalizing)
+      .keyboardShortcut(.defaultAction)
+      .help("Finish voice input (Return)")
+      .accessibilityLabel(voiceController.phase == .finalizing ? "Finalizing voice input" : "Done speaking")
+    }
+    .frame(minHeight: 34)
+  }
+
+  @ViewBuilder
+  private var macVoiceStatusView: some View {
+    switch voiceController.phase {
+    case .requestingPermission:
+      HStack(spacing: 8) {
+        ProgressView()
+          .controlSize(.small)
+        Text("Starting microphone…")
+          .font(.system(size: 12, weight: .medium))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      }
+    case .preparingModel:
+      HStack(spacing: 8) {
+        ProgressView()
+          .controlSize(.small)
+        Text("Preparing on-device speech…")
+          .font(.system(size: 12, weight: .medium))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      }
+    case .finalizing:
+      HStack(spacing: 8) {
+        ProgressView()
+          .controlSize(.small)
+        Text("Finalizing…")
+          .font(.system(size: 12, weight: .medium))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      }
+    case .recording:
+      HStack(spacing: 10) {
+        HStack(spacing: 6) {
+          Circle()
+            .fill(Color.red)
+            .frame(width: 7.5, height: 7.5)
+            .scaleEffect(isRecordingPulseExpanded ? 1.18 : 0.85)
+            .opacity(isRecordingPulseExpanded ? 1 : 0.55)
+            .onAppear {
+              withAnimation(.easeInOut(duration: 0.75).repeatForever(autoreverses: true)) {
+                isRecordingPulseExpanded = true
+              }
+            }
+            .onDisappear {
+              isRecordingPulseExpanded = false
+            }
+          Text(voiceController.formattedElapsed)
+            .font(.system(size: 12, weight: .semibold).monospacedDigit())
+            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        }
+        VoiceWaveformView(
+          levels: voiceController.audioLevels,
+          tint: MacDesignTokens.Colors.accent,
+          barWidth: 2.2,
+          barSpacing: 2.2,
+          minBarHeight: 3,
+          maxBarHeight: 15
+        )
+      }
+      .accessibilityElement(children: .combine)
+      .accessibilityLabel("Recording voice input, \(voiceController.formattedElapsed)")
+    case .idle, .failed:
+      EmptyView()
+    }
+  }
+
+  private func voiceErrorBar(_ message: String) -> some View {
+    HStack(spacing: 8) {
+      Image(systemName: "exclamationmark.triangle.fill")
+        .font(.system(size: 11.5, weight: .semibold))
+        .foregroundStyle(.orange)
+        .accessibilityHidden(true)
+
+      Text(message)
+        .font(.caption)
+        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        .fixedSize(horizontal: false, vertical: true)
+
+      Spacer(minLength: 6)
+
+      if voiceController.isPermissionError {
+        Button("Open Settings") {
+          VoiceInputController.openPrivacySettings()
+        }
+        .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
+      }
+
+      Button {
+        voiceController.dismissError()
+      } label: {
+        Image(systemName: "xmark")
+          .font(.system(size: 10, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          .frame(width: 22, height: 22)
+          .contentShape(Circle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("Dismiss voice input warning")
+    }
+    .padding(.horizontal, 12)
+    .padding(.vertical, 8)
+    .background(Color.orange.opacity(0.10))
+    .overlay(alignment: .bottom) {
+      Rectangle()
+        .fill(Color.orange.opacity(0.28))
+        .frame(height: 0.75)
+    }
+  }
+
+  private func startVoiceInput() {
+    guard canStartVoiceInput else { return }
+    editorFocused = false
+    showingAttachmentPopover = false
+    showingTargetPopover = false
+    voiceController.dismissError()
+    let binding = draftBinding
+    voiceController.start(
+      currentDraft: binding.wrappedValue,
+      onDraftChange: { updated in
+        binding.wrappedValue = updated
+      },
+      onCommitComplete: { didAppendText in
+        if didAppendText {
+          editorFocused = true
+        }
+      }
+    )
   }
 
   private var attachmentMenu: some View {
@@ -3775,7 +4016,8 @@ struct MacComposerView: View {
       attachmentCompatibilityWarning == nil,
       !isStreaming,
       !isSending,
-      !isImportingAttachments
+      !isImportingAttachments,
+      !voiceController.isActive
     else { return }
     send(text, attachments)
   }
@@ -4047,6 +4289,39 @@ private struct MacComposerToolsPillButton: View {
     .opacity(isDisabled ? MacDesignTokens.Control.disabledOpacity : 1)
     .onHover { isHovered = $0 }
     .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
+  }
+}
+
+private struct MacComposerVoiceButton: View {
+  let isDisabled: Bool
+  let action: () -> Void
+
+  @State private var isHovered = false
+
+  var body: some View {
+    Button(action: action) {
+      Image(systemName: "mic.fill")
+        .font(.system(size: 13.5, weight: .semibold))
+        .foregroundStyle(
+          isHovered && !isDisabled
+            ? MacDesignTokens.Colors.textPrimary
+            : MacDesignTokens.Colors.textMuted
+        )
+        .frame(width: 34, height: 34)
+        .background(
+          Color.primary.opacity(isHovered && !isDisabled ? MacDesignTokens.Control.hoverOpacity : 0),
+          in: Circle()
+        )
+        .contentShape(Circle())
+    }
+    .buttonStyle(.plain)
+    .disabled(isDisabled)
+    .opacity(isDisabled ? MacDesignTokens.Control.disabledOpacity : 1)
+    .onHover { isHovered = $0 }
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
+    .help("Voice input (⇧⌘M)")
+    .accessibilityLabel("Voice input")
+    .accessibilityHint("Starts dictating into the message composer")
   }
 }
 

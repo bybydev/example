@@ -6,11 +6,15 @@ import SwiftUI
 @MainActor
 final class MacQuickChatPanel: NSPanel {
   var onEscapeHide: (@MainActor () -> Void)?
+  var onEscapeIntercept: (@MainActor () -> Bool)?
 
   override var canBecomeKey: Bool { true }
   override var canBecomeMain: Bool { false }
 
   override func cancelOperation(_ sender: Any?) {
+    if onEscapeIntercept?() == true {
+      return
+    }
     let hasOpenPopoverOrSheet =
       attachedSheet != nil
       || (childWindows?.contains(where: { $0.isVisible }) == true)
@@ -164,6 +168,9 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
     created.minSize = MacQuickChatFramePolicy.minimumSize
     created.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
     created.delegate = self
+    created.onEscapeIntercept = { [weak self] in
+      self?.model.quickChat.cancelActiveVoiceInput?() == true
+    }
     created.onEscapeHide = { [weak self] in
       self?.hide()
     }
