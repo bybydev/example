@@ -969,12 +969,14 @@ struct ChatMessageView: View {
   private var messageBody: some View {
     let activitySummary = ChatAssistantActivityTimeline.build(
       rounds: message.toolRounds ?? [],
-      finalReasoning: message.reasoning
+      finalReasoning: message.reasoning,
+      webSearches: message.webSearches ?? []
     )
     let isActivityStreaming = isMessageStreaming && message.content.isEmpty
     let summaryShowsLiveActivity =
       isActivityStreaming
       && (activitySummary.usesSummaryWrapper
+        || activitySummary.activeWebSearchCount > 0
         || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
 
     if !activitySummary.isEmpty {
@@ -1391,12 +1393,14 @@ nonisolated enum ChatAssistantActivityTimeline {
     case reasoning(id: String, text: String, isFinal: Bool)
     case narration(id: String, text: String)
     case toolCall(id: String, call: ChatToolCall, result: ChatToolResult?, roundNote: String)
+    case webSearch(id: String, activity: ChatWebSearchActivity)
 
     var id: String {
       switch self {
       case .reasoning(let id, _, _),
         .narration(let id, _),
-        .toolCall(let id, _, _, _):
+        .toolCall(let id, _, _, _),
+        .webSearch(let id, _):
         return id
       }
     }
@@ -1408,6 +1412,9 @@ nonisolated enum ChatAssistantActivityTimeline {
     let toolCallCount: Int
     let failedToolCallCount: Int
     let narrationCount: Int
+    let webSearchCount: Int
+    let activeWebSearchCount: Int
+    let failedWebSearchCount: Int
     let hasFinalReasoning: Bool
 
     var isEmpty: Bool { steps.isEmpty }
@@ -1417,7 +1424,7 @@ nonisolated enum ChatAssistantActivityTimeline {
     }
 
     var hasFailures: Bool {
-      failedToolCallCount > 0
+      failedToolCallCount > 0 || failedWebSearchCount > 0
     }
 
     var allToolCallsFailed: Bool {
@@ -1427,13 +1434,17 @@ nonisolated enum ChatAssistantActivityTimeline {
 
   static func build(
     rounds: [ChatToolRound],
-    finalReasoning: String
+    finalReasoning: String,
+    webSearches: [ChatWebSearchActivity] = []
   ) -> Summary {
     var steps: [Step] = []
     var reasoningCount = 0
     var toolCallCount = 0
     var failedToolCallCount = 0
     var narrationCount = 0
+    var webSearchCount = 0
+    var activeWebSearchCount = 0
+    var failedWebSearchCount = 0
 
     for round in rounds {
       if !round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -1475,6 +1486,21 @@ nonisolated enum ChatAssistantActivityTimeline {
       }
     }
 
+    for (searchIndex, search) in webSearches.enumerated() {
+      steps.append(
+        .webSearch(
+          id: "web-search-\(search.id)-\(searchIndex)",
+          activity: search
+        )
+      )
+      webSearchCount += 1
+      if search.status == .searching {
+        activeWebSearchCount += 1
+      } else if search.status == .failed {
+        failedWebSearchCount += 1
+      }
+    }
+
     let hasFinalReasoning = !finalReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     if hasFinalReasoning {
       steps.append(
@@ -1493,6 +1519,9 @@ nonisolated enum ChatAssistantActivityTimeline {
       toolCallCount: toolCallCount,
       failedToolCallCount: failedToolCallCount,
       narrationCount: narrationCount,
+      webSearchCount: webSearchCount,
+      activeWebSearchCount: activeWebSearchCount,
+      failedWebSearchCount: failedWebSearchCount,
       hasFinalReasoning: hasFinalReasoning
     )
   }
@@ -1532,8 +1561,18 @@ nonisolated enum ChatAssistantActivityTimeline {
       } else {
         parts.append("Thought")
       }
-    } else if isStreaming {
+    } else if isStreaming, summary.activeWebSearchCount == 0 {
       parts.append("Working…")
+    }
+
+    if summary.activeWebSearchCount > 0 {
+      parts.append("Searching the web…")
+    } else if summary.webSearchCount > 0 {
+      if summary.reasoningCount == 0 && summary.toolCallCount == 0 && summary.webSearchCount == 1 {
+        parts.append("Searched the web")
+      } else {
+        parts.append(UsageAnalyticsFormatting.webSearchCountLabel(summary.webSearchCount))
+      }
     }
 
     if summary.toolCallCount > 0 {
@@ -1542,8 +1581,9 @@ nonisolated enum ChatAssistantActivityTimeline {
     }
 
     let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
+    let totalFailed = summary.failedToolCallCount + summary.failedWebSearchCount
     let failureNote =
-      summary.failedToolCallCount > 0 ? "(\(summary.failedToolCallCount) failed)" : nil
+      totalFailed > 0 ? "(\(totalFailed) failed)" : nil
     return (primary, failureNote)
   }
 
@@ -1637,6 +1677,10 @@ private struct ChatAssistantActivityTimelineView: View {
           Image(systemName: "checkmark")
             .font(.system(size: 11, weight: .semibold))
             .foregroundStyle(Color.green.opacity(0.85))
+        } else if summary.webSearchCount > 0 && summary.reasoningCount == 0 {
+          Image(systemName: "globe")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         } else {
           Image(systemName: "brain")
             .font(.system(size: 12, weight: .semibold))
@@ -1687,6 +1731,9 @@ private struct ChatAssistantActivityTimelineView: View {
         displayName: displayName(call.name),
         roundNote: roundNote
       )
+
+    case .webSearch(_, let activity):
+      ChatWebSearchActivityRow(activity: activity)
     }
   }
 
@@ -1710,6 +1757,58 @@ private struct ChatAssistantActivityTimelineView: View {
         .textSelection(.enabled)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+  }
+}
+
+private struct ChatWebSearchActivityRow: View {
+  let activity: ChatWebSearchActivity
+
+  @Environment(\.appFoundationTheme) private var theme
+
+  private var labelText: String {
+    if activity.status == .searching {
+      if let query = activity.query, !query.isEmpty {
+        return "Searching “\(query)”…"
+      }
+      return "Searching the web…"
+    }
+    if let query = activity.query, !query.isEmpty {
+      return "Searched “\(query)”"
+    }
+    return activity.status == .failed ? "Web search failed" : "Searched the web"
+  }
+
+  var body: some View {
+    HStack(spacing: 6) {
+      Group {
+        if activity.status == .searching {
+          ProgressView()
+            .controlSize(.mini)
+        } else if activity.status == .failed {
+          Image(systemName: "exclamationmark.triangle")
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Color.orange)
+        } else {
+          Image(systemName: "globe")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(theme.secondaryForegroundColor)
+        }
+      }
+      .frame(width: 14, height: 14)
+
+      Text(labelText)
+        .font(.system(size: 13, weight: .medium))
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .lineLimit(2)
+
+      if let count = activity.resultCount, count > 0, activity.status == .completed {
+        Text("· \(count) \(count == 1 ? "result" : "results")")
+          .font(.system(size: 12.5))
+          .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
+          .lineLimit(1)
+      }
+    }
+    .padding(.vertical, 3)
   }
 }
 

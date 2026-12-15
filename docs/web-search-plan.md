@@ -1,6 +1,6 @@
 # Web Search Support Plan (iOS & macOS)
 
-> **Status:** Proposal / Design Draft — not yet implemented.
+> **Status:** Phase 1 Finalized (Ready for Implementation); Phases 2–3 Future Roadmap.
 > **Scope:** Shared core (`BYOKchatProviderCore`), iOS (`BYOKchat`), and macOS (`BYOKmac`).
 
 This document lays out a three-phase architecture for adding web search to BYOKchat across iOS and macOS, covering native provider search, client-side built-in search & URL reading, and remote MCP search integration.
@@ -33,8 +33,8 @@ A large portion of web search infrastructure is already built and shared between
 
 | Phase | Mechanism | Target Providers / Models | User Setup | Primary Value |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1** | **Native provider web search** (server-side) | OpenAI, Anthropic, Gemini, xAI, OpenRouter | **Zero** (uses existing provider API key) | Highest ROI; single-toggle search with native citations already rendered |
-| **Phase 2** | **Built-in client tools** (`web_search` + `fetch_url`) via `ToolRuntime` | Any tool-capable model (DeepSeek, Ollama, LM Studio, Groq, Together, custom OpenAI-compatible, etc.) | Optional BYOK search key (Brave, Tavily, Exa) or self-hosted SearXNG; zero setup for `fetch_url` | Cross-provider parity, local/privacy-friendly search, direct URL reading |
+| **Phase 1** | **Native provider web search** (server-side, model-decided) | OpenAI, Anthropic, Gemini, xAI, OpenRouter, DeepSeek | **Zero** (uses existing provider API key) | Highest ROI; sticky per-chat toggle in Tools with unified timeline & native citations |
+| **Phase 2** | **Built-in client tools** (`web_search` + `fetch_url`) via `ToolRuntime` | Any tool-capable model without native search (Ollama, LM Studio, Together, Fireworks, NVIDIA, custom OpenAI-compatible, etc.) | Optional BYOK search key (Brave, Tavily, Exa) or self-hosted SearXNG; zero setup for `fetch_url` | Cross-provider parity, local/privacy-friendly search, direct URL reading |
 | **Phase 3** | **Remote MCP search polish & coexistence** | Any tool-capable model via Streamable HTTP MCP | 1-click preset + server API key/token | Power-user extensibility (Exa/Tavily/Firecrawl/custom MCP) without colliding with Phase 1/2 |
 
 ### Unified Resolution Policy (When Phases 1–3 All Exist)
@@ -44,92 +44,115 @@ When the user turns on the single **"Web Search"** toggle in a chat:
 1. **Auto (Recommended Default):**
    * If the active provider + model supports **native server-side web search**, use Phase 1 native search.
    * Otherwise, if the model supports tool calling (`capabilities[.tools] != .unsupported`) and the user has configured a **built-in search provider** (Phase 2), expose the local `web_search` tool for that turn.
-   * Otherwise, disable/explain the toggle cleanly (e.g., *"Configure a search provider in Settings to search with DeepSeek / Ollama"*).
+   * Otherwise, disable/explain the toggle cleanly (e.g., *"Configure a search provider in Settings to search with Ollama / LM Studio"*).
 2. **Override Option (Phase 2+):** Allow users in Settings to choose **Auto (Prefer Native)** vs. **Always Use Configured Search Provider** (useful for users who want consistent Brave/SearXNG privacy or want to avoid OpenAI/Anthropic per-search fees).
 3. **Coexistence with MCP (Phase 3):** If a user manually enables an MCP server that provides search tools *and* toggles native/built-in web search on, surface a subtle non-blocking hint in the Tools popover rather than silently disabling either.
 
 ---
 
-## 3. Phase 1 — Native Provider Web Search (Server-Side)
+## 3. Phase 1 — Native Provider Web Search (Finalized Implementation Plan)
 
-### 3.1 Goal & Scope
-Give users a one-tap **Web Search** toggle in chat (and optionally project defaults) that works out of the box with their existing OpenAI, Anthropic, Gemini, xAI, and OpenRouter keys—reusing the existing citation parser and Sources UI.
+### 3.1 Locked-In Product & UX Decisions
+* **6 supported providers (all 100% server-side, model-decided):** OpenAI, Anthropic, Gemini, xAI, OpenRouter (`openrouter:web_search` server tool), and DeepSeek (`deepseek_web_search`).
+* **Scope:** Strictly **sticky per-chat**, **Off by default** for new chats (no Project Settings default in v1).
+* **Canonical toggle home (iOS & macOS):** A top **"Built-in"** section inside **`Tools`** (`ConversationToolsView` on iOS, `MacChatToolsView` on macOS) above **"MCP Servers"**.
+* **Cost & availability disclosure:** No transcript footer notice banner—just a **1-line muted description label directly below the `Web Search` toggle** explaining provider search fees (or unavailability/conflict reason).
+* **Composer chrome:**
+  * **macOS:** Show a compact removable **`Web`** pill (`globe` + `Web` + `xmark`) in the composer bar beside `toolsPillButton` when active & supported; keep `Tools` in the `+` popover.
+  * **iOS:** Keep the composer clean (no web pill). Add a **`Tools`** shortcut to the composer `+` `Menu` (in addition to top-right `…`).
+* **Transcript presentation:** Blend live search progress (`Searching the web…`) and completed search steps (queries, count) into the **unified activity timeline** (`ChatAssistantActivityTimeline` / `MacAssistantActivityTimeline`) above the answer, while keeping clickable **Sources** chips/popovers below the answer.
 
-### 3.2 Core Data Model & Capabilities (`BYOKchatProviderCore`)
+### 3.2 Core Data Model, Capabilities & Billing (`BYOKchatProviderCore`)
 
-1. **Request options ([ProviderTypes.swift](../Sources/BYOKchatProviderCore/ProviderTypes.swift)):**
-   Add an optional `webSearch: WebSearchOptions?` property to `ProviderRequestOptions` (optional so existing conversation shards and backup archives decode cleanly without bumping `ConversationShardRecord.currentSchemaVersion`):
-   ```swift
-   public enum WebSearchContextSize: String, Codable, Sendable, CaseIterable {
-     case low, medium, high
-   }
-
-   public struct WebSearchOptions: Codable, Sendable, Equatable {
-     public var enabled: Bool
-     public var searchContextSize: WebSearchContextSize? // optional; provider default when nil
-     public var maxUses: Int?                            // optional; e.g. Anthropic max_uses
-   }
-   ```
-   *(Keep v1 UI as a simple on/off toggle; expose `searchContextSize` / `maxUses` only in Chat Settings or defer until needed.)*
+1. **Request options, usage & activity models ([ProviderTypes.swift](../Sources/BYOKchatProviderCore/ProviderTypes.swift), [ConversationTypes.swift](../Sources/BYOKchatProviderCore/ConversationTypes.swift)):**
+   * Add optional `webSearch: WebSearchOptions?` to `ProviderRequestOptions` (optional so existing conversation shards and backup archives decode cleanly without bumping `ConversationShardRecord.currentSchemaVersion`):
+     ```swift
+     public struct WebSearchOptions: Codable, Sendable, Equatable {
+       public var enabled: Bool
+       public var maxUses: Int? // optional cap, e.g. Anthropic max_uses (default 5)
+     }
+     ```
+   * Add a persisted `ChatWebSearchActivity` (`id: String`, `query: String?`, `status: Status` [`.searching`, `.completed`, `.failed`], `resultCount: Int?`) stored as optional `webSearches: [ChatWebSearchActivity]?` on `ChatMessage` and `webSearches: [ChatWebSearchActivity]` on `ProviderResponse`.
+   * **Isolation rule:** Keep `webSearches` strictly separate from `ChatToolRound` so server-side searches are never replayed as client `role: "tool"` messages on subsequent turns; blend them only in the UI activity timeline builder.
+   * Extend `ProviderStreamEvent` and `ChatRuntimeEvent` with:
+     * `ProviderStreamEvent.webSearchActivity(ChatWebSearchActivity)`
+     * `ChatRuntimeEvent.webSearchActivity(messageID: ChatMessageID, value: ChatWebSearchActivity)`
+   * Add optional `webSearchCount: Int?` to `ProviderUsage`.
 
 2. **Model capabilities ([ModelCapabilities.swift](../Sources/BYOKchatProviderCore/ModelCapabilities.swift)):**
-   * Add `.webSearch` to `ModelCapability` (or a dedicated `ModelWebSearchSupport` enum: `.unsupported`, `.native`, `.alwaysOn` for models like Perplexity Sonar or OpenRouter `:online` variants).
-   * Resolve support conservatively per `ProviderKind` + model family in `ModelCapabilityResolver`:
-     * **OpenAI (`.openai`):** Supported on Responses API chat/reasoning models that support `web_search` (exclude image-only, audio-only, or legacy models that reject the tool).
-     * **Anthropic (`.anthropic`):** Supported on Claude 3.5 / 3.7 / 4.x models supporting `web_search_20250305`.
-     * **Gemini (`.gemini`):** Supported on Gemini 2.0 / 2.5 / 3.x text models supporting `google_search`.
-     * **xAI (`.xAI`):** Supported on Grok models exposed via `/v1/responses`.
-     * **OpenRouter (`.openRouter`):** Supported broadly via `plugins: [{"id": "web"}]`.
-     * **All other providers:** `.unsupported` in Phase 1 (unlocked in Phase 2 via fallback).
+   * Add `.webSearch` to `ModelCapability` and resolve conservatively per `ProviderKind` + model family in `ModelCapabilityResolver`:
+     * **OpenAI (`.openai`):** Responses API chat/reasoning models (exclude image-only, audio-only, or legacy models that reject `web_search`).
+     * **Anthropic (`.anthropic`):** Claude models supporting `web_search_20250305`.
+     * **Gemini (`.gemini`):** Gemini 2.0 / 2.5 / 3.x text models supporting `google_search`, plus a capability helper (`allowsWebSearchWithFunctionTools`) flagging older Gemini models that reject combining `google_search` with MCP `functionDeclarations`.
+     * **xAI (`.xAI`):** Grok models exposed via `/v1/responses`.
+     * **OpenRouter (`.openRouter`):** Supported via `openrouter:web_search` server tool.
+     * **DeepSeek (`.deepSeek`):** DeepSeek models supporting `deepseek_web_search`.
+     * **All other providers:** `.unsupported` in Phase 1 (covered in Phase 2 via client-side fallback).
+   * Provide a shared subtitle helper in core returning consistent toggle caption copy across iOS and macOS:
+     * Paid-search providers (`OpenAI`, `Anthropic`, `Gemini`, `xAI`): separate provider search fees apply on top of token costs.
+     * `OpenRouter`: search fees are included in OpenRouter's reported cost.
+     * `DeepSeek`: billed as standard token usage (no separate search fee).
+     * Unsupported / incompatible: explains why the toggle is disabled.
 
-3. **Streaming activity feedback (`ProviderStreamEvent` & `ChatRuntimeEvent`):**
-   * Currently `ProviderStreamEvent` only emits `.textDelta`, `.reasoningDelta`, `.usage`, and `.completed`.
-   * During native web search, providers pause text generation for 2–10 seconds while searching. Add a lightweight status event (e.g., `ProviderStreamEvent.status(.searchingWeb(query: String?))`) so both iOS and macOS can display *"Searching the web…"* instead of an idle spinner:
-     * **OpenAI / xAI Responses SSE:** `response.web_search_call.in_progress`, `response.web_search_call.searching`, `response.web_search_call.completed`.
-     * **Anthropic Messages SSE:** `content_block_start` where `content_block.type == "server_tool_use"` and `name == "web_search"`.
-     * **Gemini SSE:** `groundingMetadata.webSearchQueries` arriving on chunks.
+3. **Billing & Analytics ([UsageBilling.swift](../Sources/BYOKchatProviderCore/UsageBilling.swift), [UsageAnalytics.swift](../Sources/BYOKchatProviderCore/UsageAnalytics.swift), [UsageAnalyticsFormatting.swift](../Sources/BYOKchatProviderCore/UsageAnalyticsFormatting.swift)):**
+   * Track and aggregate `webSearchCount` in `ChatUsageAggregate` and per-request `ChatRequestBilling`.
+   * Set `hasUnpricedCharges = true` **only** when searches actually executed *and* the provider charges unpriced separate fees (`OpenAI`, `Anthropic`, `Gemini`, `xAI`, or `OpenRouter` when `usage.cost` is missing). Leave `hasUnpricedCharges` false for `DeepSeek` (token-billed) and `OpenRouter` when `usage.cost` is present.
+   * Format costs cleanly when `webSearchCount > 0` (e.g., `~$0.0004 + 2 web searches` in Message Info/Details, plus a **`Web Searches`** counter in Usage Analytics).
 
-### 3.3 Provider Adapter Wire Details
+### 3.3 Provider Adapter Wire Details (6 Providers)
 
-| Adapter | Request Serialization When `webSearch?.enabled == true` | Billing & Edge Cases to Handle |
+| Adapter | Request Serialization When `webSearch?.enabled == true` | Streaming, Billing & Edge Cases |
 | :--- | :--- | :--- |
-| **`OpenAIResponsesAdapter`** | Append `{"type": "web_search"}` (plus optional `search_context_size`) to `body["tools"]`. Keep existing `function` tools in the same array. | Detect `web_search_call` items in `response.output` and set `usage.hasUnpricedCharges = true` so estimated USD cost is clearly marked partial (OpenAI bills search separately from tokens). |
-| **`AnthropicMessagesAdapter`** | Append `{"type": "web_search_20250305", "name": "web_search"}` (plus optional `max_uses`) to `body["tools"]`. | Preserve Anthropic's prompt-cache breakpoint limit (<= 3 markers; put `cache_control` on the last *function* tool or verify server tool cache behavior). `server_tool_use` already sets `hasUnpricedCharges = true`. Handle `stop_reason == "pause_turn"` cleanly if Anthropic pauses mid-search loop. |
-| **`GeminiGenerateContentAdapter`** | Append `{"google_search": {}}` to `body["tools"]`. | **Important edge case:** Older Gemini models reject requests that combine `google_search` and `functionDeclarations` in the same `tools` array. Gate combining MCP/client tools with `google_search` by model family, or show an inline note / fallback if both are enabled on an incompatible model. Set `usage.hasUnpricedCharges = true` when `groundingMetadata.webSearchQueries` is non-empty. |
-| **`XAIResponsesAdapter`** | Append `{"type": "web_search"}` to `body["tools"]` (optionally expose an xAI-specific `x_search` toggle later, not in v1). | Detect `web_search_call` items in `output` and set `usage.hasUnpricedCharges = true`. |
-| **`OpenAICompatibleAdapter+Support`** (`.openRouter`) | Add `body["plugins"] = .array([.object(["id": .string("web")])])` (avoid mutating the stored `modelID` with `:online` so model pricing lookup and catalog matching keep working). | OpenRouter reports actual total cost in `usage.cost` when available; if absent, mark `hasUnpricedCharges = true`. |
+| **`OpenAIResponsesAdapter`** | Append `{"type": "web_search"}` to `body["tools"]` alongside any MCP `function` tools. | Parse `response.web_search_call.in_progress` / `.searching` / `.completed` and `web_search_call` output items (`action.query`). Populate `webSearches`, `usage.webSearchCount`, and `hasUnpricedCharges = true` when executed. |
+| **`AnthropicMessagesAdapter`** | Append `{"type": "web_search_20250305", "name": "web_search", "max_uses": maxUses ?? 5}` to `body["tools"]`. | Preserve prompt-cache breakpoint limit (<= 3 markers). Parse `content_block_start` (`server_tool_use` / `web_search`), `input_json_delta` query, `web_search_tool_result`, and `usage.server_tool_use.web_search_requests`. Handle `stop_reason == "pause_turn"` cleanly. |
+| **`GeminiGenerateContentAdapter`** | Append `{"google_search": {}}` to `body["tools"]`. | Guard older Gemini models that reject combining `google_search` + MCP `functionDeclarations`. Parse `groundingMetadata.webSearchQueries` into `webSearches`, `usage.webSearchCount = queries.count`, and `hasUnpricedCharges = true` when non-empty. |
+| **`XAIResponsesAdapter`** | Append `{"type": "web_search"}` to `body["tools"]` alongside any `function` tools. | Parse `web_search_call` stream/output items into `webSearches`, `usage.webSearchCount`, and `hasUnpricedCharges = true` when executed. |
+| **`OpenAICompatibleAdapter` / `+Support`** (`.openRouter`) | Append `{"type": "openrouter:web_search"}` to `body["tools"]` (model-decided server tool; do not mutate `modelID` with `:online` and do not use forced legacy `plugins`). | Parse search activity/citations (fall back to a completed search item if citations arrived without streamed tool events). Keep `hasUnpricedCharges` off when `usage.cost` is present; set `true` only if `usage.cost` is absent and search ran. |
+| **`OpenAICompatibleAdapter` / `+Support`** (`.deepSeek`) | Append `{"type": "deepseek_web_search", "name": "deepseek_web_search"}` to `body["tools"]` (only `deepseek_web_search`, not `deepseek_read_url`). | Parse server-side search activity and citations while ensuring server tool calls **never** enter `ProviderResponse.toolCalls` (never trigger a client MCP tool loop). Populate `webSearchCount`; leave `hasUnpricedCharges = false` (token-billed). |
 
-### 3.4 Billing, Telemetry & Persistence
-* **Billing (`UsageBilling.swift`):** Already handles `hasUnpricedCharges == true` by marking spend as lower-bound/partial and displaying `"additional provider charges"` in message details—ensure all 5 adapters set this flag whenever native search actually executes (not merely when enabled, if the provider reports whether search ran).
-* **Telemetry:** Add `web_search_mode` (`"off"` / `"native"` / `"local"`) and `citation_count` attributes on `ChatRuntimeTelemetry` turn events (no query text logged, preserving `TelemetryPrivacy`).
-* **Project inheritance (optional in Phase 1):** Allow `ChatProject` ([ProjectWorkspace.swift](../Sources/BYOKchatProviderCore/ProjectWorkspace.swift)) to store a default `webSearchEnabled: Bool?` (optional field, backward-compatible with `projects-v1.json`) so Research projects start with Web Search on automatically.
+### 3.4 Runtime, Persistence, Portability & Telemetry (`BYOKchatProviderCore`)
+* **[ChatRuntime.swift](../Sources/BYOKchatProviderCore/ChatRuntime.swift):** Automatically suppress `options.webSearch` when the active model's `.webSearch` capability is `.unsupported` (so switching a chat from OpenAI to Ollama never sends invalid parameters). Forward `.webSearchActivity` events, merge/deduplicate `message.webSearches`, and aggregate `usage.webSearchCount` across multi-step tool rounds.
+* **[ConversationStore+Portability.swift](../Sources/BYOKchatProviderCore/ConversationStore+Portability.swift):** Export/import optional `webSearches` backward-compatibly.
+* **[ChatRuntimeTelemetry.swift](../Sources/BYOKchatProviderCore/Telemetry/ChatRuntimeTelemetry.swift):** Add `web_search_enabled`, `web_search_count`, and `citation_count` attributes on turn events (never log query text, preserving `TelemetryPrivacy`).
 
-### 3.5 UI / UX — iOS & macOS
+### 3.5 Platform UI — macOS (`BYOKmac`) & iOS (`BYOKchat`)
+
+* **macOS (`BYOKmac`):**
+  * **Draft & Session State ([MacChatSessionModel.swift](../BYOKmac/App/MacChatSessionModel.swift), [MacLiveMessagePresentation.swift](../BYOKmac/App/MacLiveMessagePresentation.swift)):** Add `newChatWebSearch: WebSearchOptions?` draft state for unsent new chats (`conversationID == nil`, mirroring `newChatMCPConfiguration`), copy into the new conversation on first send, reset on new chat, and propagate live `.webSearchActivity` events into `MacLiveMessagePresentation`.
+  * **Tools Sheet ([MacMCPViews.swift](../BYOKmac/App/MacMCPViews.swift) — `MacChatToolsView`):** Add top **"Built-in"** section above **"MCP Servers"** containing the `Web Search` `Toggle` and 1-line muted description label directly below it.
+  * **Composer Bar ([MacChatPaneView.swift](../BYOKmac/App/MacChatPaneView.swift)):** Show a compact removable **`Web`** pill in `bottomControls` next to `toolsPillButton` when active & supported (`xmark` turns it off; clicking the pill body opens `Tools`). Keep `Tools` in the `+` popover.
+  * **Unified Activity Timeline & Details ([MacRichMessageView.swift](../BYOKmac/App/MacRichMessageView.swift), [MacAnalyticsView.swift](../BYOKmac/App/MacAnalyticsView.swift)):**
+    * Add `.webSearch` step to `MacAssistantActivityTimeline`: live spinner + `Searching the web…` (or `Thinking · Searching the web…`), collapsed completed label (`Thought for 6s · 2 web searches` / `Searched the web` with `globe` icon), expanded query list when present (avoid empty disclosure when a lone step has no query text).
+    * Keep `MacInlineCitationChipsRow` and `MacAnswerSourcesPopover` below the answer unchanged.
+    * Display `webSearchCount` in Message Details and `Web Searches` in `MacAnalyticsView`.
 
 * **iOS (`BYOKchat`):**
-  * Add a compact globe icon toggle button in [ChatInputComposer.swift](../BYOKchat/Features/Chats/ChatInputComposer.swift) and [NewChatInputComposer.swift](../BYOKchat/Features/Chats/NewChatInputComposer.swift) (accent-highlighted when active, dimmed/hidden or showing an explanatory popover when the selected model doesn't support it).
-  * Show a single-line live status pill (*"Searching the web…"*) above the streaming message while waiting for text tokens.
-  * Reuse existing Sources pills / sheet in [AnswerPresentationViews.swift](../BYOKchat/Features/Chats/AnswerPresentationViews.swift).
-* **macOS (`BYOKmac`):**
-  * Add a matching globe toggle in the composer toolbar of [MacChatPaneView.swift](../BYOKmac/App/MacChatPaneView.swift) (and optionally Quick Chat in `MacQuickChatView.swift`—note that temporary Quick Chat still passes `ProviderRequestOptions`, so Phase 1 native search works there even though `toolRuntime` is `nil`).
-  * Show inline *"Searching the web…"* status in live message presentation (`MacLiveMessagePresentation.swift`).
-  * Reuse `MacAnswerSourcesPopover` ([MacAnswerSourcesSheet.swift](../BYOKmac/App/MacAnswerSourcesSheet.swift)).
-* **Discoverability & Cost Transparency:**
-  * First time a user toggles Web Search on for a paid native provider, show a brief one-time inline footnote: *"Uses [Provider]'s built-in web search. Provider search fees may apply."*
+  * **Session State ([ChatManagementModel.swift](../BYOKchat/App/ChatManagementModel.swift)):** Handle `.webSearchActivity` during streaming and add a mutator to toggle `conversation.options.webSearch` (new chats on iOS already create a real `ChatConversation` immediately, so no separate draft state is needed).
+  * **Tools Sheet & `+` Shortcut ([ChatView.swift](../BYOKchat/Features/Chats/ChatView.swift) — `ConversationToolsView`, [ChatInputComposer.swift](../BYOKchat/Features/Chats/ChatInputComposer.swift)):**
+    * Add top **"Built-in"** section in `ConversationToolsView` above **"MCP Servers"** with the `Web Search` `Toggle` and 1-line muted subtitle directly below it.
+    * Keep the iOS composer bar completely clean (no web pill).
+    * Add a **`Tools`** shortcut button inside the composer `+` `Menu` (matching macOS) in addition to the top-right `…` menu.
+  * **Unified Activity Timeline & Info ([ChatComponents.swift](../BYOKchat/Features/Chats/ChatComponents.swift), [MessageInfoView.swift](../BYOKchat/Features/Chats/MessageInfoView.swift), [UsageAnalyticsComponents.swift](../BYOKchat/Features/Chats/UsageAnalyticsComponents.swift)):**
+    * Mirror `.webSearch` step in `ChatAssistantActivityTimeline` with the same live, collapsed, and expanded rules as macOS.
+    * Keep existing Sources views ([AnswerPresentationViews.swift](../BYOKchat/Features/Chats/AnswerPresentationViews.swift)) below the answer unchanged.
+    * Display `webSearchCount` in `MessageInfoView` and Usage Analytics views.
 
-### 3.6 Testing Strategy (Phase 1)
-* Unit tests in `Tests/BYOKchatProviderCoreTests` for each of the 5 adapters:
-  * Request JSON serialization with `webSearch.enabled == true` vs `false` vs `nil`.
-  * Coexistence with client `tools` (including Anthropic cache breakpoints and Gemini compatibility guard).
-  * Streaming status event emission + `hasUnpricedCharges` flagging + citation deduplication.
-  * Backward-compatible decoding of old `ChatConversation` JSON lacking `options.webSearch`.
+### 3.6 Testing Strategy (Phase 1 — CI Verification)
+* **`Tests/BYOKchatProviderCoreTests`:**
+  * Request JSON serialization and MCP `tools` coexistence for all 6 providers (`OpenAI`, `Anthropic`, `Gemini`, `xAI`, `OpenRouter`, `DeepSeek`), plus automatic suppression on unsupported providers (e.g. Ollama) and Gemini tool-conflict guard.
+  * Streaming & non-streaming parsing of `webSearches`, `webSearchCount`, `citations`, and `hasUnpricedCharges` (verifying `DeepSeek` and `OpenRouter`-with-cost do not set `hasUnpricedCharges`, and `DeepSeek` server tool calls never enter the client tool loop).
+  * Backward-compatible decoding of old `ChatConversation`, `ChatMessage`, and backup archive JSON lacking `webSearch` / `webSearches` / `webSearchCount`.
+  * `ChatBilling` and `ChatUsageAggregate` tests for `webSearchCount` tracking and formatting.
+* **`Tests/BYOKmacTests`:**
+  * `MacAssistantActivityTimeline` summary labels and step rendering for search-only, reasoning + search, search + MCP tools, and live streaming states.
+  * `MacChatSessionModel` draft `newChatWebSearch` persistence on first send and reset on new chat.
 
 ---
 
 ## 4. Phase 2 — Client-Side Built-In Search (`ToolRuntime`) + Free / BYOK Providers & URL Reader
 
 ### 4.1 Goal & Scope
-Achieve **cross-provider parity** so models without native search (DeepSeek, Ollama, LM Studio, Groq, Fireworks, Together, NVIDIA, custom OpenAI-compatible servers) can search the web and read webpages cleanly on both iOS and macOS—without needing MCP setup.
+Achieve **cross-provider parity** so models without native search (Ollama, LM Studio, Together, Fireworks, NVIDIA, custom OpenAI-compatible servers) can search the web and read webpages cleanly on both iOS and macOS—without needing MCP setup.
 
 ### 4.2 Search Provider Options (Free vs. BYOK Reality)
 
@@ -263,11 +286,15 @@ Looking at [BYOKProPolicy.swift](../Sources/BYOKchatProviderCore/BYOKProPolicy.s
 
 ---
 
-## 7. Open Questions to Decide Before Implementing
+## 7. Resolved Phase 1 Decisions & Remaining Future Questions
 
-1. **Phase 1 Scope:** Ship all 5 native providers (`OpenAI`, `Anthropic`, `Gemini`, `xAI`, `OpenRouter`) together, or start with `OpenAI + Anthropic + Gemini` first?
-2. **Gemini + MCP Tools Conflict:** When a user enables both Gemini native `google_search` and MCP tools on a Gemini model that rejects combining them, should BYOKchat (a) disable native search with a tooltip when MCP tools are active, (b) route search through Phase 2 client tools if configured, or (c) surface a clear inline warning?
-3. **Default Toggle State:** Should Web Search default to **Off** per new chat (saves user API search fees and latency—recommended), with an optional global/project preference to default **On**?
-4. **Phase 2 Priority:** Do you want `byok_fetch_url` bundled with Phase 2 search, or shipped even earlier as a standalone free built-in tool alongside Phase 1?
-5. **macOS Quick Chat:** Should temporary Quick Chat support Phase 1 native search only, or also Phase 2 built-in search tools?
-6. **Direct (Non-App-Store) macOS Build:** Any plans for a notarized direct-download macOS build later? If not, staying 100% HTTP/sandbox-native across all 3 phases keeps `BYOKchat` and `BYOKmac` cleanly unified with zero platform divergence.
+### Resolved for Phase 1
+1. **Providers:** Ship all 6 native providers together — `OpenAI`, `Anthropic`, `Gemini`, `xAI`, `OpenRouter` (`openrouter:web_search`), and `DeepSeek` (`deepseek_web_search`).
+2. **Scope & default state:** Strictly **sticky per-chat**, **Off by default** (no Project Settings default in v1).
+3. **Toggle placement & notice:** Top **"Built-in"** section inside **`Tools`** on both platforms with a 1-line muted description label directly below the toggle (no footer banner). Removable **`Web`** pill in composer on macOS only; clean composer + `+` menu **`Tools`** shortcut on iOS.
+4. **Streaming & transcript:** Blend live status and search steps into the unified activity timeline above the answer; keep clickable Sources below the answer.
+
+### Open Questions for Phases 2–3
+1. **Phase 2 Priority:** Bundle `byok_fetch_url` with Phase 2 search, or ship it earlier as a standalone built-in tool?
+2. **macOS Quick Chat:** Should temporary Quick Chat support Phase 1 native search only, or also Phase 2 built-in search tools?
+3. **Direct (Non-App-Store) macOS Build:** Any plans for a notarized direct-download macOS build later? If not, staying 100% HTTP/sandbox-native across all 3 phases keeps `BYOKchat` and `BYOKmac` cleanly unified with zero platform divergence.

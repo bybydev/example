@@ -81,6 +81,8 @@ struct ChatComposer: View {
   var pickFromLibrary: (() -> Void)?
   /// Presents the reusable prompts picker. Hidden from the menu when nil.
   var openPrompts: (() -> Void)?
+  /// Presents the chat tools sheet. Hidden from the menu when nil.
+  var openTools: (() -> Void)?
   let projectFiles: [ProjectFile]
   let attachProjectFile: (ProjectFile) -> Void
   let removeAttachment: (String) -> Void
@@ -111,6 +113,7 @@ struct ChatComposer: View {
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
     openPrompts: (() -> Void)? = nil,
+    openTools: (() -> Void)? = nil,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
     removeAttachment: @escaping (String) -> Void,
@@ -130,6 +133,7 @@ struct ChatComposer: View {
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
     self.openPrompts = openPrompts
+    self.openTools = openTools
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
     self.removeAttachment = removeAttachment
@@ -152,6 +156,7 @@ struct ChatComposer: View {
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
     openPrompts: (() -> Void)? = nil,
+    openTools: (() -> Void)? = nil,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
     removeAttachment: @escaping (String) -> Void,
@@ -202,6 +207,7 @@ struct ChatComposer: View {
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
     self.openPrompts = openPrompts
+    self.openTools = openTools
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
     self.removeAttachment = removeAttachment
@@ -229,7 +235,7 @@ struct ChatComposer: View {
   private var canOpenOptionsMenu: Bool {
     activity != .creating
       && !isImportingAttachments
-      && (canAddMoreAttachments || openPrompts != nil)
+      && (canAddMoreAttachments || openPrompts != nil || openTools != nil)
   }
 
   private var isCompact: Bool {
@@ -451,9 +457,14 @@ struct ChatComposer: View {
         }
         .disabled(!canAddMoreAttachments)
       }
-      if let openPrompts {
+      if openPrompts != nil || openTools != nil {
         Divider()
-        Button("Prompts", systemImage: "text.bubble", action: openPrompts)
+        if let openPrompts {
+          Button("Prompts", systemImage: "text.bubble", action: openPrompts)
+        }
+        if let openTools {
+          Button("Tools", systemImage: "wrench.and.screwdriver", action: openTools)
+        }
       }
     } label: {
       Group {

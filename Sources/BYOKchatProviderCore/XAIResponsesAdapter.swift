@@ -412,7 +412,17 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
     if modelUsesReasoning(request.model.rawValue) {
       body["include"] = .array([.string("reasoning.encrypted_content")])
     }
-    if !request.tools.isEmpty { body["tools"] = .array(request.tools.map(toolValue)) }
+    var tools = request.tools.map(toolValue)
+    if ModelCapabilityResolver.effectiveWebSearchOptions(
+      request.options.webSearch,
+      kind: .xAI,
+      modelID: request.model,
+      capabilities: request.capabilities,
+      hasActiveClientTools: !request.tools.isEmpty
+    ) != nil {
+      tools.append(.object(["type": .string("web_search")]))
+    }
+    if !tools.isEmpty { body["tools"] = .array(tools) }
     if let maxOutputTokens = request.options.maxOutputTokens {
       body["max_output_tokens"] = .number(Double(maxOutputTokens))
     }
@@ -646,6 +656,7 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
     var reasoning = ""
     var toolCalls: [ChatToolCall] = []
     var citations: [ChatCitation] = []
+    var webSearches: [ChatWebSearchActivity] = []
 
     for item in output {
       guard case .object(let value) = item else { continue }
@@ -718,6 +729,10 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
           ? JSONValue.object([:])
           : try JSONValue.parseJSONString(rawArguments)
         toolCalls.append(.init(id: callID, name: name, arguments: arguments))
+      case "web_search_call":
+        if let activity = webSearchActivity(from: value, fallbackIndex: webSearches.count) {
+          webSearches.append(activity)
+        }
       default:
         break
       }
@@ -766,7 +781,16 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       throw ProviderError.emptyOutput
     }
 
-    let usage = usageValue(object["usage"])
+    var usage = usageValue(object["usage"])
+    let executedSearchCount = webSearches.filter { $0.status != .failed }.count
+    if executedSearchCount > 0 {
+      var resolvedUsage = usage ?? ProviderUsage()
+      resolvedUsage.webSearchCount = executedSearchCount
+      if reportedTicks == nil {
+        resolvedUsage.hasUnpricedCharges = true
+      }
+      usage = resolvedUsage
+    }
     let finishReason: String? = {
       if let incompleteReason { return incompleteReason }
       if !toolCalls.isEmpty { return "tool_calls" }
@@ -801,19 +825,45 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       metadata: metadata,
       toolCalls: toolCalls,
       toolContinuation: providerContinuation,
-      citations: citations
+      citations: citations,
+      webSearches: webSearches
     )
+  }
+
+  private func webSearchActivity(
+    from object: [String: JSONValue],
+    fallbackIndex: Int
+  ) -> ChatWebSearchActivity? {
+    let rawID = stringValue(object["id"])?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let id = (rawID?.isEmpty == false ? rawID : nil) ?? "xai-web-search-\(fallbackIndex)"
+    let action = object["action"]?.objectValue
+    let rawQuery = (stringValue(action?["query"]) ?? stringValue(object["query"]))?
+      .trimmingCharacters(in: .whitespacesAndNewlines)
+    let query = rawQuery?.isEmpty == false ? rawQuery : nil
+    let rawStatus = stringValue(object["status"])?.lowercased()
+    let status: ChatWebSearchStatus = switch rawStatus {
+    case "failed", "incomplete": .failed
+    case "in_progress", "searching": .searching
+    default: .completed
+    }
+    return ChatWebSearchActivity(id: id, query: query, status: status)
   }
 
   private static func replayableOutputItems(_ items: [JSONValue]) -> [JSONValue] {
     // Under `store: false`, Responses APIs reject `reasoning` items that lack
-    // `encrypted_content` or are not followed by an output item.
+    // `encrypted_content` or are not followed by an output item, as well as
+    // server-side `web_search_call` items.
     var sanitized: [JSONValue] = []
     sanitized.reserveCapacity(items.count)
     for item in items {
-      if case .object(let obj) = item, case .string("reasoning")? = obj["type"] {
-        guard case .string(let encrypted)? = obj["encrypted_content"], !encrypted.isEmpty else {
+      if case .object(let obj) = item {
+        if case .string("web_search_call")? = obj["type"] {
           continue
+        }
+        if case .string("reasoning")? = obj["type"] {
+          guard case .string(let encrypted)? = obj["encrypted_content"], !encrypted.isEmpty else {
+            continue
+          }
         }
       }
       sanitized.append(item)
@@ -885,6 +935,44 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       if let delta = stringValue(object["delta"]), !delta.isEmpty {
         reasoningSummary += delta
         continuation.yield(.reasoningDelta(delta))
+      }
+    case "response.output_item.added":
+      if let item = object["item"]?.objectValue, stringValue(item["type"]) == "web_search_call",
+        let activity = webSearchActivity(from: item, fallbackIndex: 0)
+      {
+        var live = activity
+        if live.status == .completed { live.status = .searching }
+        continuation.yield(.webSearchActivity(live))
+      }
+    case "response.web_search_call.in_progress", "response.web_search_call.searching":
+      let id = stringValue(object["item_id"]) ?? stringValue(object["id"]) ?? "xai-web-search-live"
+      let rawQuery = stringValue(object["query"])?.trimmingCharacters(in: .whitespacesAndNewlines)
+      continuation.yield(
+        .webSearchActivity(
+          ChatWebSearchActivity(
+            id: id,
+            query: rawQuery?.isEmpty == false ? rawQuery : nil,
+            status: .searching
+          )
+        )
+      )
+    case "response.web_search_call.completed":
+      let id = stringValue(object["item_id"]) ?? stringValue(object["id"]) ?? "xai-web-search-live"
+      let rawQuery = stringValue(object["query"])?.trimmingCharacters(in: .whitespacesAndNewlines)
+      continuation.yield(
+        .webSearchActivity(
+          ChatWebSearchActivity(
+            id: id,
+            query: rawQuery?.isEmpty == false ? rawQuery : nil,
+            status: .completed
+          )
+        )
+      )
+    case "response.output_item.done":
+      if let item = object["item"]?.objectValue, stringValue(item["type"]) == "web_search_call",
+        let activity = webSearchActivity(from: item, fallbackIndex: 0)
+      {
+        continuation.yield(.webSearchActivity(activity))
       }
     case "response.completed", "response.incomplete":
       guard let responseObject = object["response"] else { throw ProviderError.invalidResponse }

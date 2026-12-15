@@ -163,6 +163,10 @@ public enum UsageAnalyticsFormatting {
     count == 1 ? "1 request" : "\(count.formatted()) requests"
   }
 
+  public static func webSearchCountLabel(_ count: Int) -> String {
+    count == 1 ? "1 web search" : "\(count.formatted()) web searches"
+  }
+
   public static func tokenCount(_ value: Int) -> String {
     value.formatted(.number.grouping(.automatic))
   }

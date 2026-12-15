@@ -5,7 +5,7 @@ public enum CapabilitySupport: String, Codable, Hashable, Sendable {
 }
 
 public enum ModelCapability: String, Codable, CaseIterable, Hashable, Sendable {
-  case textInput, textOutput, imageInput, imageOutput, audioInput, audioOutput, fileInput, tools, reasoning
+  case textInput, textOutput, imageInput, imageOutput, audioInput, audioOutput, fileInput, tools, reasoning, webSearch
 }
 
 public enum CapabilitySource: Int, Codable, Hashable, Sendable {
@@ -282,6 +282,10 @@ public enum ModelCapabilityResolver {
     facts[.imageOutput] = .init(.unsupported, source: .adapter)
     facts[.audioOutput] = .init(.unsupported, source: .adapter)
     if kind != .gemini { facts[.audioInput] = .init(.unsupported, source: .adapter) }
+    facts[.webSearch] = .init(
+      nativeWebSearchSupport(kind: kind, modelID: modelID, facts: facts),
+      source: .adapter
+    )
     let seed = kind.seedModels.first(where: { $0.id == modelID })
     if var budget = reasoning.budget, let maximum = model?.maxOutputTokens ?? seed?.maxOutputTokens {
       budget.maximum = min(budget.maximum ?? Int.max, max(0, maximum - (kind == .anthropic ? 1 : 0)))
@@ -312,6 +316,127 @@ public enum ModelCapabilityResolver {
       return .init()
     default:
       return ModelCatalogRegistry.current?.reasoningControl(kind: kind, modelID: modelID) ?? .init()
+    }
+  }
+
+  /// Whether a provider + model supports native server-side web search in BYOKchat.
+  public static func nativeWebSearchSupport(
+    kind: ProviderKind,
+    modelID: ModelID,
+    facts: [ModelCapability: CapabilityFact] = [:]
+  ) -> CapabilitySupport {
+    let raw = modelID.rawValue.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    guard !raw.isEmpty else { return .unsupported }
+
+    switch kind {
+    case .openai:
+      let excluded = [
+        "dall-e", "gpt-image", "whisper", "tts", "embedding", "moderation",
+        "realtime", "transcribe", "sora", "babbage", "davinci", "omni-moderation",
+      ]
+      if excluded.contains(where: { raw.contains($0) }) { return .unsupported }
+      return .supported
+
+    case .anthropic:
+      let legacyUnsupported = [
+        "claude-2", "claude-instant", "claude-3-opus", "claude-3-sonnet", "claude-3-haiku",
+      ]
+      if legacyUnsupported.contains(where: { raw.hasPrefix($0) }) { return .unsupported }
+      return raw.contains("claude") ? .supported : .unsupported
+
+    case .gemini:
+      let excluded = [
+        "imagen", "veo", "embedding", "aqa", "gemma", "learnlm", "tts", "image-generation",
+        "gemini-1.",
+      ]
+      if excluded.contains(where: { raw.contains($0) }) { return .unsupported }
+      return raw.contains("gemini") ? .supported : .unsupported
+
+    case .xAI:
+      let excluded = ["image", "imagine", "embedding", "tts", "audio"]
+      if excluded.contains(where: { raw.contains($0) }) { return .unsupported }
+      return raw.contains("grok") ? .supported : .unsupported
+
+    case .openRouter:
+      if facts[.tools]?.support == .unsupported { return .unsupported }
+      let excluded = ["dall-e", "flux", "imagen", "whisper", "tts", "embedding", "moderation"]
+      if excluded.contains(where: { raw.contains($0) }) { return .unsupported }
+      return .supported
+
+    case .deepSeek:
+      return raw.contains("deepseek") ? .supported : .unsupported
+
+    default:
+      return .unsupported
+    }
+  }
+
+  /// Older Gemini 2.0 models reject combining `google_search` with client `functionDeclarations`.
+  public static func allowsWebSearchWithFunctionTools(
+    kind: ProviderKind,
+    modelID: ModelID
+  ) -> Bool {
+    guard kind == .gemini else { return true }
+    let raw = modelID.rawValue.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    if raw.contains("gemini-2.0") || raw.contains("gemini-1.") {
+      return false
+    }
+    return true
+  }
+
+  /// Resolves the effective native web search options for a turn, suppressing
+  /// requests when the model is unsupported or hits a known tool-coexistence limit.
+  public static func effectiveWebSearchOptions(
+    _ options: WebSearchOptions?,
+    kind: ProviderKind,
+    modelID: ModelID,
+    capabilities: ResolvedModelCapabilities? = nil,
+    hasActiveClientTools: Bool = false
+  ) -> WebSearchOptions? {
+    guard let options, options.enabled else { return nil }
+    let resolved = capabilities ?? resolve(kind: kind, modelID: modelID)
+    guard resolved[.webSearch] == .supported else { return nil }
+    if hasActiveClientTools, !allowsWebSearchWithFunctionTools(kind: kind, modelID: modelID) {
+      return nil
+    }
+    return options
+  }
+
+  /// Shared 1-line subtitle displayed below the Web Search toggle in Tools on iOS & macOS.
+  public static func webSearchToggleDescription(
+    kind: ProviderKind,
+    modelID: ModelID,
+    capabilities: ResolvedModelCapabilities? = nil,
+    hasActiveClientTools: Bool = false
+  ) -> String {
+    let resolved = capabilities ?? resolve(kind: kind, modelID: modelID)
+    if resolved[.webSearch] != .supported {
+      switch kind {
+      case .openai, .anthropic, .gemini, .xAI, .openRouter, .deepSeek:
+        return "Not supported by this model."
+      default:
+        let name = kind.displayName.isEmpty ? "this provider" : kind.displayName
+        return "Not supported natively by \(name)."
+      }
+    }
+    if hasActiveClientTools, !allowsWebSearchWithFunctionTools(kind: kind, modelID: modelID) {
+      return "Can't combine Google Search with active MCP tools on this Gemini model."
+    }
+    switch kind {
+    case .openai:
+      return "Uses OpenAI's built-in search. Separate per-search fees apply on top of token costs."
+    case .anthropic:
+      return "Uses Anthropic's built-in search. Separate per-search fees apply on top of token costs."
+    case .gemini:
+      return "Uses Google Search grounding. Separate per-search fees may apply beyond the free tier."
+    case .xAI:
+      return "Uses xAI's built-in search. Separate per-search fees apply on top of token costs."
+    case .openRouter:
+      return "Uses OpenRouter's web search tool. Search fees are included in reported cost."
+    case .deepSeek:
+      return "Uses DeepSeek's built-in search. Billed as standard token usage."
+    default:
+      return "Not supported natively by this provider."
     }
   }
 }
@@ -416,6 +541,7 @@ extension ProviderModel {
       case .textOutput: update(&result.outputModalities, "text", supported: supported)
       case .imageOutput: update(&result.outputModalities, "image", supported: supported)
       case .audioOutput: update(&result.outputModalities, "audio", supported: supported)
+      case .webSearch: break
       }
     }
     return result

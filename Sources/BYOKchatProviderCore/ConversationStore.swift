@@ -1081,6 +1081,7 @@ public actor ConversationStore {
       message.providerContinuation = response.toolContinuation
       message.metadata = response.metadata
       message.citations = response.citations.isEmpty ? nil : response.citations
+      message.webSearches = response.webSearches.isEmpty ? nil : response.webSearches
       message.status = .complete
       message.errorCode = nil
       message.errorDescription = nil

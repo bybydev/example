@@ -268,6 +268,13 @@ public actor ChatRuntime {
       } else {
         tools = []
       }
+      effectiveOptions.webSearch = ModelCapabilityResolver.effectiveWebSearchOptions(
+        effectiveOptions.webSearch,
+        kind: resolvedKind,
+        modelID: conversation.modelID,
+        capabilities: capabilities,
+        hasActiveClientTools: !tools.isEmpty
+      )
 
       let context = try ChatContextBuilder.build(
         conversation: conversation,
@@ -299,6 +306,7 @@ public actor ChatRuntime {
       try await hydrateAttachments(into: &requestMessages)
       var continuationMessages: [ProviderMessage] = []
       var accumulatedUsage: ProviderUsage?
+      var accumulatedWebSearches: [ChatWebSearchActivity] = []
       var billingRequests: [ChatRequestBilling] = []
       var toolRoundCount = 0
       var totalToolCallCount = 0
@@ -419,6 +427,12 @@ public actor ChatRuntime {
                   milliseconds: milliseconds
                 )
               }
+            case .webSearchActivity(let activity):
+              try Task.checkCancellation()
+              Self.upsertWebSearch(activity, into: &accumulatedWebSearches)
+              continuation.yield(
+                .webSearchActivity(messageID: turn.assistantMessage.id, value: activity)
+              )
             case .usage(let value):
               try Task.checkCancellation()
               stepUsage = value
@@ -481,6 +495,9 @@ public actor ChatRuntime {
                 usage: visibleUsage
               )
               finalResponse = completedResponse
+              for search in completedResponse.webSearches {
+                Self.upsertWebSearch(search, into: &accumulatedWebSearches)
+              }
               telemetry.providerRequestCompleted(
                 conversation: conversation,
                 messageID: turn.assistantMessage.id,
@@ -632,6 +649,10 @@ public actor ChatRuntime {
         }
 
         response.usage = addingUsage(accumulatedUsage, completedStepUsage)
+        for index in accumulatedWebSearches.indices where accumulatedWebSearches[index].status == .searching {
+          accumulatedWebSearches[index].status = .completed
+        }
+        response.webSearches = accumulatedWebSearches
         response.metadata = ChatBilling.metadata(
           existing: response.metadata, requests: billingRequests, toolCallCount: totalToolCallCount
         )
@@ -647,7 +668,8 @@ public actor ChatRuntime {
           operation: operationName,
           durationMilliseconds: ChatRuntimeTelemetry.milliseconds(
             turnStartedAt.duration(to: turnClock.now)
-          )
+          ),
+          webSearchEnabled: effectiveOptions.webSearch?.enabled == true
         )
         continuation.finish()
         return
@@ -749,8 +771,24 @@ public actor ChatRuntime {
       cacheWriteTokens: adding(lhs?.cacheWriteTokens, rhs?.cacheWriteTokens),
       longCacheWriteTokens: adding(lhs?.longCacheWriteTokens, rhs?.longCacheWriteTokens),
       hasUnpricedCharges: lhs?.hasUnpricedCharges == true || rhs?.hasUnpricedCharges == true
-        ? true : (lhs?.hasUnpricedCharges ?? rhs?.hasUnpricedCharges)
+        ? true : (lhs?.hasUnpricedCharges ?? rhs?.hasUnpricedCharges),
+      webSearchCount: adding(lhs?.webSearchCount, rhs?.webSearchCount)
     )
+  }
+
+  private static func upsertWebSearch(
+    _ activity: ChatWebSearchActivity,
+    into searches: inout [ChatWebSearchActivity]
+  ) {
+    if let index = searches.firstIndex(where: { $0.id == activity.id }) {
+      var merged = searches[index]
+      if let query = activity.query, !query.isEmpty { merged.query = query }
+      merged.status = activity.status
+      if let count = activity.resultCount { merged.resultCount = count }
+      searches[index] = merged
+    } else {
+      searches.append(activity)
+    }
   }
 
   private func adding(_ lhs: Int?, _ rhs: Int?) -> Int? {

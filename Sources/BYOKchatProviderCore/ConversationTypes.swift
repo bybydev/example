@@ -148,6 +148,31 @@ public struct ChatCitation: Codable, Sendable, Equatable, Hashable, Identifiable
   }
 }
 
+public enum ChatWebSearchStatus: String, Codable, Sendable, Equatable, Hashable {
+  case searching
+  case completed
+  case failed
+}
+
+public struct ChatWebSearchActivity: Codable, Sendable, Equatable, Hashable, Identifiable {
+  public var id: String
+  public var query: String?
+  public var status: ChatWebSearchStatus
+  public var resultCount: Int?
+
+  public init(
+    id: String = UUID().uuidString.lowercased(),
+    query: String? = nil,
+    status: ChatWebSearchStatus = .searching,
+    resultCount: Int? = nil
+  ) {
+    self.id = id
+    self.query = query
+    self.status = status
+    self.resultCount = resultCount
+  }
+}
+
 public struct ChatMessage: Codable, Sendable, Equatable, Identifiable {
   public var id: ChatMessageID
   public var role: ChatMessageRole
@@ -156,6 +181,7 @@ public struct ChatMessage: Codable, Sendable, Equatable, Identifiable {
   public var attachments: [ChatAttachment]?
   public var toolRounds: [ChatToolRound]?
   public var citations: [ChatCitation]?
+  public var webSearches: [ChatWebSearchActivity]?
   public var createdAt: Date
   public var updatedAt: Date
   public var status: ChatMessageStatus
@@ -178,6 +204,7 @@ public struct ChatMessage: Codable, Sendable, Equatable, Identifiable {
     attachments: [ChatAttachment]? = nil,
     toolRounds: [ChatToolRound]? = nil,
     citations: [ChatCitation]? = nil,
+    webSearches: [ChatWebSearchActivity]? = nil,
     createdAt: Date = .now,
     updatedAt: Date = .now,
     status: ChatMessageStatus,
@@ -199,6 +226,7 @@ public struct ChatMessage: Codable, Sendable, Equatable, Identifiable {
     self.attachments = attachments
     self.toolRounds = toolRounds
     self.citations = citations
+    self.webSearches = webSearches
     self.createdAt = createdAt
     self.updatedAt = updatedAt
     self.status = status
@@ -608,6 +636,7 @@ public enum ChatRuntimeEvent: Sendable, Equatable {
   case turnStarted(ChatTurnStart)
   case textDelta(messageID: ChatMessageID, value: String)
   case reasoningDelta(messageID: ChatMessageID, value: String)
+  case webSearchActivity(messageID: ChatMessageID, value: ChatWebSearchActivity)
   case usage(messageID: ChatMessageID, value: ProviderUsage)
   case toolCallsStarted(messageID: ChatMessageID, value: [ChatToolCall])
   case toolRound(messageID: ChatMessageID, value: ChatToolRound)

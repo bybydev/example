@@ -124,6 +124,10 @@ struct ProviderConsoleView: View {
           switch event {
           case .textDelta(let value): visibleText += value
           case .reasoningDelta(let value): reasoningText += value
+          case .webSearchActivity(let activity):
+            if activity.status == .searching {
+              status = "Searching the web…"
+            }
           case .usage(let value):
             status = "\(value.inputTokens ?? 0) input · \(value.outputTokens ?? 0) output"
           case .completed(let response):

@@ -8,6 +8,7 @@ final class MacLiveMessagePresentation {
   private(set) var content = ""
   private(set) var reasoning = ""
   private(set) var usage: ProviderUsage?
+  private(set) var webSearches: [ChatWebSearchActivity] = []
   private(set) var answerSnapshot = MacStreamingAnswerSnapshot.empty
   private(set) var reasoningSnapshot = MacStreamingAnswerSnapshot.empty
 
@@ -47,17 +48,20 @@ final class MacLiveMessagePresentation {
     content: String,
     reasoning: String,
     usage: ProviderUsage?,
+    webSearches: [ChatWebSearchActivity] = [],
     complete: Bool = false
   ) -> Bool {
     let contentChanged = self.content != content || complete
     let reasoningChanged = self.reasoning != reasoning || complete
     let usageChanged = self.usage != usage
+    let webSearchesChanged = self.webSearches != webSearches
 
-    guard contentChanged || reasoningChanged || usageChanged else { return false }
+    guard contentChanged || reasoningChanged || usageChanged || webSearchesChanged else { return false }
 
     self.content = content
     self.reasoning = reasoning
     self.usage = usage
+    self.webSearches = webSearches
 
     if contentChanged {
       answerRenderRevision &+= 1
@@ -79,6 +83,9 @@ final class MacLiveMessagePresentation {
     result.content = content
     result.reasoning = reasoning
     result.usage = usage ?? stored.usage
+    if !webSearches.isEmpty {
+      result.webSearches = webSearches
+    }
     result.status = .streaming
     return result
   }

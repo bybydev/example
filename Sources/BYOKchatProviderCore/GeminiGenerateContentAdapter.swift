@@ -194,6 +194,14 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       throw ProviderError.emptyOutput
     }
 
+    var normalizedUsage = decoded.usageMetadata?.normalized
+    if !output.webSearches.isEmpty {
+      var resolved = normalizedUsage ?? ProviderUsage()
+      resolved.webSearchCount = output.webSearches.count
+      resolved.hasUnpricedCharges = true
+      normalizedUsage = resolved
+    }
+
     return ProviderResponse(
       id: decoded.responseID,
       text: output.text,
@@ -202,14 +210,15 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       accountID: account.id,
       modelID: validated.model,
       finishReason: decoded.candidates.first?.finishReason,
-      usage: decoded.usageMetadata?.normalized,
+      usage: normalizedUsage,
       metadata: decoded.modelVersion.map { ["modelVersion": $0] } ?? [:],
       toolCalls: output.toolCalls,
       toolContinuation: geminiContinuation(
         signatures: output.toolSignatures,
         hasToolCalls: !output.toolCalls.isEmpty
       ),
-      citations: output.citations
+      citations: output.citations,
+      webSearches: output.webSearches
     )
   }
 
@@ -248,6 +257,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
           var toolCalls: [ChatToolCall] = []
           var toolSignatures: [String: String] = [:]
           var citations: [ChatCitation] = []
+          var webSearches: [ChatWebSearchActivity] = []
 
           for try await chunk in stream.chunks {
             try Task.checkCancellation()
@@ -265,7 +275,8 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
                 completed: &completed,
                 toolCalls: &toolCalls,
                 toolSignatures: &toolSignatures,
-                citations: &citations
+                citations: &citations,
+                webSearches: &webSearches
               )
             }
           }
@@ -283,7 +294,8 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
               completed: &completed,
               toolCalls: &toolCalls,
               toolSignatures: &toolSignatures,
-              citations: &citations
+              citations: &citations,
+              webSearches: &webSearches
             )
           }
 
@@ -303,6 +315,14 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
             throw ProviderError.emptyOutput
           }
 
+          if !webSearches.isEmpty {
+            var resolved = usage ?? ProviderUsage()
+            resolved.webSearchCount = webSearches.count
+            resolved.hasUnpricedCharges = true
+            usage = resolved
+            continuation.yield(.usage(resolved))
+          }
+
           continuation.yield(
             .completed(
               ProviderResponse(
@@ -320,7 +340,8 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
                   signatures: toolSignatures,
                   hasToolCalls: !toolCalls.isEmpty
                 ),
-                citations: citations
+                citations: citations,
+                webSearches: webSearches
               )
             )
           )
@@ -346,7 +367,8 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     completed: inout Bool,
     toolCalls: inout [ChatToolCall],
     toolSignatures: inout [String: String],
-    citations: inout [ChatCitation]
+    citations: inout [ChatCitation],
+    webSearches: inout [ChatWebSearchActivity]
   ) throws {
     guard let payload = event.data.data(using: .utf8) else { throw ProviderError.invalidResponse }
     let decoded: GeminiGenerateResponse
@@ -394,6 +416,12 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     if let grounding = decoded.candidates.first?.groundingMetadata {
       for citation in extractCitations(from: grounding) where !citations.contains(citation) {
         citations.append(citation)
+      }
+      for search in extractWebSearches(from: grounding) {
+        if !webSearches.contains(where: { $0.id == search.id }) {
+          webSearches.append(search)
+          continuation.yield(.webSearchActivity(search))
+        }
       }
     }
     if let finish = decoded.candidates.first?.finishReason {
@@ -486,8 +514,9 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
         "parts": .array([.object(["text": .string(system)])])
       ])
     }
+    var toolsArray: [JSONValue] = []
     if !request.tools.isEmpty {
-      body["tools"] = .array([
+      toolsArray.append(
         .object([
           "functionDeclarations": .array(request.tools.map { tool in
             .object([
@@ -498,7 +527,19 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
             ])
           })
         ])
-      ])
+      )
+    }
+    if ModelCapabilityResolver.effectiveWebSearchOptions(
+      request.options.webSearch,
+      kind: .gemini,
+      modelID: request.model,
+      capabilities: request.capabilities,
+      hasActiveClientTools: !request.tools.isEmpty
+    ) != nil {
+      toolsArray.append(.object(["google_search": .object([:])]))
+    }
+    if !toolsArray.isEmpty {
+      body["tools"] = .array(toolsArray)
     }
 
     var generation: [String: JSONValue] = [:]
@@ -730,7 +771,8 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
     reasoning: String,
     toolCalls: [ChatToolCall],
     toolSignatures: [String: String],
-    citations: [ChatCitation]
+    citations: [ChatCitation],
+    webSearches: [ChatWebSearchActivity]
   ) {
     var text = ""
     var reasoning = ""
@@ -748,9 +790,41 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
         }
       }
     }
-    let citations = response.candidates.first?.groundingMetadata
-      .map { extractCitations(from: $0) } ?? []
-    return (text, reasoning, toolCalls, signatures, citations)
+    let grounding = response.candidates.first?.groundingMetadata
+    let citations = grounding.map { extractCitations(from: $0) } ?? []
+    let webSearches = grounding.map { extractWebSearches(from: $0) } ?? []
+    return (text, reasoning, toolCalls, signatures, citations, webSearches)
+  }
+
+  private func extractWebSearches(from metadata: GeminiGroundingMetadata) -> [ChatWebSearchActivity] {
+    var searches: [ChatWebSearchActivity] = []
+    for rawQuery in metadata.webSearchQueries ?? [] {
+      let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard !query.isEmpty else { continue }
+      let id = "gemini-search-\(query.lowercased())"
+      if !searches.contains(where: { $0.id == id }) {
+        searches.append(
+          ChatWebSearchActivity(id: id, query: query, status: .completed)
+        )
+      }
+    }
+    if searches.isEmpty {
+      let webChunkCount = (metadata.groundingChunks ?? []).filter {
+        let uri = $0.web?.uri?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return !uri.isEmpty
+      }.count
+      if webChunkCount > 0 {
+        searches.append(
+          ChatWebSearchActivity(
+            id: "gemini-search-grounded",
+            query: nil,
+            status: .completed,
+            resultCount: webChunkCount
+          )
+        )
+      }
+    }
+    return searches
   }
 
   private func extractCitations(from metadata: GeminiGroundingMetadata) -> [ChatCitation] {
@@ -989,6 +1063,7 @@ private struct GeminiCandidate: Decodable {
 }
 
 private struct GeminiGroundingMetadata: Decodable {
+  var webSearchQueries: [String]?
   var groundingChunks: [GeminiGroundingChunk]?
   var groundingSupports: [GeminiGroundingSupport]?
 }

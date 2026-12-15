@@ -249,7 +249,7 @@ struct UsageAnalyticsTokenMixCard: View {
           }
         }
 
-        if mix.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 {
+        if mix.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 || aggregate.webSearchCount > 0 {
           Divider()
             .overlay(theme.borderColor.opacity(0.6))
 
@@ -266,6 +266,13 @@ struct UsageAnalyticsTokenMixCard: View {
                 icon: "wrench.and.screwdriver",
                 label: "Tool calls",
                 value: aggregate.toolCallCount.formatted()
+              )
+            }
+            if aggregate.webSearchCount > 0 {
+              compactBadgeStat(
+                icon: "globe",
+                label: "Web searches",
+                value: aggregate.webSearchCount.formatted()
               )
             }
             Spacer(minLength: 0)

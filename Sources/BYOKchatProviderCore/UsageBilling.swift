@@ -13,6 +13,7 @@ public struct ChatBillingSnapshot: Sendable, Equatable {
   public var outputPricePerToken: Decimal?
   public var modelRequestCount: Int
   public var toolCallCount: Int
+  public var webSearchCount: Int = 0
   public var isComplete: Bool = false
   public var isLowerBound: Bool = false
   public var requests: [ChatRequestBilling] = []
@@ -43,6 +44,7 @@ public struct ChatUsageAggregate: Sendable, Equatable {
   public var reasoningTokens = 0
   public var modelRequestCount = 0
   public var toolCallCount = 0
+  public var webSearchCount = 0
   public var knownCostMessageCount = 0
   public var incompleteCostMessageCount = 0
   public var estimatedCostMessageCount = 0
@@ -79,6 +81,7 @@ public struct ChatUsageAggregate: Sendable, Equatable {
 
     modelRequestCount += billing.modelRequestCount
     toolCallCount += billing.toolCallCount
+    webSearchCount += billing.webSearchCount
     if !billing.isComplete { incompleteCostMessageCount += 1 }
     if message.metadata[ChatBilling.scopedProviderCostKey] == "true"
       || (rawRequests?.contains("provider billing scope") == true)
@@ -225,6 +228,8 @@ public enum ChatBilling {
     )
     snapshot.isComplete = cost != nil && (metadata[completenessKey].map { $0 == "true" } ?? legacyComplete)
     snapshot.isLowerBound = cost != nil && !snapshot.isComplete && accuracy == .providerReported
+    let completedSearches = message.webSearches?.filter { $0.status != .failed }.count ?? 0
+    snapshot.webSearchCount = max(0, message.usage?.webSearchCount ?? completedSearches)
     return snapshot
   }
 

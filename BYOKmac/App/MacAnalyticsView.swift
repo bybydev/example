@@ -1091,7 +1091,7 @@ struct MacAnalyticsView: View {
           }
         }
 
-        if mix.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 {
+        if mix.cacheWriteTokens > 0 || aggregate.toolCallCount > 0 || aggregate.webSearchCount > 0 {
           Rectangle()
             .fill(theme.separator.opacity(0.55))
             .frame(height: 1)
@@ -1109,6 +1109,13 @@ struct MacAnalyticsView: View {
                 icon: "wrench.and.screwdriver",
                 label: "Tool calls",
                 value: aggregate.toolCallCount.formatted()
+              )
+            }
+            if aggregate.webSearchCount > 0 {
+              compactBadgeStat(
+                icon: "globe",
+                label: "Web searches",
+                value: aggregate.webSearchCount.formatted()
               )
             }
             Spacer(minLength: 0)
@@ -2615,7 +2622,9 @@ nonisolated private func macAnalyticsOverviewMetrics(
     .init(title: "Cache Write", value: macUsageCompactTokens(aggregate.cacheWriteTokens), symbol: "square.and.arrow.down"),
     .init(title: "Reasoning", value: macUsageCompactTokens(aggregate.reasoningTokens), symbol: "brain"),
     .init(title: "Tool Calls", value: aggregate.toolCallCount.formatted(), symbol: "wrench.and.screwdriver"),
-  ]
+  ] + (aggregate.webSearchCount > 0
+    ? [.init(title: "Web Searches", value: aggregate.webSearchCount.formatted(), symbol: "globe")]
+    : [])
 }
 
 nonisolated private func macAnalyticsConversationMetrics(
@@ -2644,7 +2653,9 @@ nonisolated private func macAnalyticsConversationMetrics(
     .init(title: "Cache Write", value: macUsageCompactTokens(aggregate.cacheWriteTokens), symbol: "square.and.arrow.down"),
     .init(title: "Reasoning", value: macUsageCompactTokens(aggregate.reasoningTokens), symbol: "brain"),
     .init(title: "Tool Calls", value: aggregate.toolCallCount.formatted(), symbol: "wrench.and.screwdriver"),
-  ]
+  ] + (aggregate.webSearchCount > 0
+    ? [.init(title: "Web Searches", value: aggregate.webSearchCount.formatted(), symbol: "globe")]
+    : [])
 }
 
 nonisolated func macUsageDisplayName(

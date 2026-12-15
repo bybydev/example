@@ -298,6 +298,48 @@ final class MacChatSessionModel {
     newChatMCPConfiguration = nil
   }
 
+  func isWebSearchEnabled(for conversationID: ConversationID?) -> Bool {
+    effectiveOptions(for: conversationID).webSearch?.enabled == true
+  }
+
+  @discardableResult
+  func setWebSearchEnabled(_ enabled: Bool, for conversationID: ConversationID?) async -> Bool {
+    let nextValue: WebSearchOptions? = enabled ? WebSearchOptions(enabled: true) : nil
+    guard let conversationID else {
+      newChatOptions.webSearch = nextValue
+      return true
+    }
+
+    if generationTasks[conversationID] != nil {
+      errorMessage = "Wait for the current response to finish before changing tools."
+      return false
+    }
+
+    await loadConversation(conversationID)
+    guard var conversation = hydratedConversations[conversationID] else { return false }
+    var updatedOptions = conversation.options
+    updatedOptions.webSearch = nextValue
+
+    do {
+      try await store.updateTarget(
+        conversationID,
+        providerID: conversation.providerID,
+        accountID: conversation.accountID,
+        modelID: conversation.modelID,
+        systemPrompt: conversation.systemPrompt,
+        options: updatedOptions
+      )
+      conversation.options = updatedOptions
+      conversation.updatedAt = .now
+      hydratedConversations[conversationID] = conversation
+      try await reloadSummaries()
+      return true
+    } catch {
+      errorMessage = error.localizedDescription
+      return false
+    }
+  }
+
   func configurationIssue(for conversationID: ConversationID?) -> MacChatConfigurationIssue? {
     guard let conversationID,
       let conversation = conversation(conversationID) ?? summary(conversationID)
@@ -861,6 +903,7 @@ final class MacChatSessionModel {
         updatedOptions.openRouterRouting = nil
       }
       updatedOptions.reasoning = currentTarget?.reasoning
+      updatedOptions.webSearch = newChatOptions.webSearch
       newChatSystemPromptOverride = normalizedPrompt
       newChatOptions = updatedOptions
       return true
@@ -876,6 +919,7 @@ final class MacChatSessionModel {
 
     do {
       var updatedOptions = options
+      updatedOptions.webSearch = conversation.options.webSearch
       if providers.account(conversation.accountID)?.kind != .openRouter {
         updatedOptions.openRouterRouting = nil
       }
@@ -1395,6 +1439,10 @@ final class MacChatSessionModel {
             if await accumulator.appendReasoning(value, to: messageID) {
               await self.scheduleStreamPresentation(messageID, conversationID: conversationID)
             }
+          case .webSearchActivity(let messageID, let value):
+            if await accumulator.upsertWebSearch(value, for: messageID) {
+              await self.scheduleStreamPresentation(messageID, conversationID: conversationID)
+            }
           case .usage(let messageID, let value):
             if await accumulator.setUsage(value, for: messageID) {
               await self.scheduleStreamPresentation(messageID, conversationID: conversationID)
@@ -1605,7 +1653,7 @@ final class MacChatSessionModel {
       try? await reloadSummaries()
       advanceStreamRevision(for: conversationID)
 
-    case .textDelta, .reasoningDelta, .usage:
+    case .textDelta, .reasoningDelta, .webSearchActivity, .usage:
       // Raw deltas are consumed by the detached stream task and accumulator.
       break
 
@@ -1670,7 +1718,8 @@ final class MacChatSessionModel {
     guard presentation.apply(
       content: target.content,
       reasoning: target.reasoning,
-      usage: target.usage
+      usage: target.usage,
+      webSearches: target.webSearches
     ) else { return }
     advanceStreamRevision(for: conversationID)
   }

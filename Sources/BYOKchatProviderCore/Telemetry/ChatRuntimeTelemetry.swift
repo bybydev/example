@@ -239,9 +239,21 @@ struct ChatRuntimeTelemetry: Sendable {
     _ message: ChatMessage,
     conversationID: ConversationID,
     operation: String,
-    durationMilliseconds: Double
+    durationMilliseconds: Double,
+    webSearchEnabled: Bool = false
   ) {
     let billing = ChatBilling.snapshot(for: message)
+    var metadata: [String: String] = [
+      "operation": operation,
+      "webSearchEnabled": String(webSearchEnabled),
+    ]
+    if billing.webSearchCount > 0 {
+      metadata["webSearchCount"] = String(billing.webSearchCount)
+    }
+    let citationCount = message.citations?.count ?? 0
+    if citationCount > 0 {
+      metadata["citationCount"] = String(citationCount)
+    }
     emit(
       TelemetryEvent(
         dataClass: .analytics,
@@ -260,7 +272,7 @@ struct ChatRuntimeTelemetry: Sendable {
         reasoningTokens: message.usage?.reasoningTokens,
         modelRequestCount: billing.modelRequestCount,
         toolCallCount: billing.toolCallCount,
-        metadata: ["operation": operation]
+        metadata: metadata
       )
     )
   }

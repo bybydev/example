@@ -3073,6 +3073,20 @@ struct MacComposerView: View {
     return mcp.activeToolCount(for: configuration)
   }
 
+  private var showsWebSearchPill: Bool {
+    guard showsToolsAndProjects, !isStarterTarget, let target else { return false }
+    guard chats.isWebSearchEnabled(for: conversationID) else { return false }
+    let kind = selectedAccount?.kind ?? .openAICompatible
+    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
+    return ModelCapabilityResolver.effectiveWebSearchOptions(
+      WebSearchOptions(enabled: true),
+      kind: kind,
+      modelID: target.modelID,
+      capabilities: capabilities,
+      hasActiveClientTools: enabledToolCount > 0
+    ) != nil
+  }
+
   private var borderColor: Color {
     if fileDropTargeted {
       return MacDesignTokens.Colors.accent
@@ -3334,6 +3348,10 @@ struct MacComposerView: View {
     HStack(spacing: 8) {
       attachmentMenu
       targetButton
+
+      if showsWebSearchPill {
+        webSearchPillButton
+      }
 
       if enabledToolCount > 0 {
         toolsPillButton
@@ -3622,6 +3640,19 @@ struct MacComposerView: View {
     .accessibilityValue(targetDetails)
   }
 
+  private var webSearchPillButton: some View {
+    MacComposerWebSearchPillButton(
+      isDisabled: isStreaming || isSending,
+      openTools: configureTools,
+      remove: {
+        Task { @MainActor in
+          _ = await chats.setWebSearchEnabled(false, for: conversationID)
+        }
+      }
+    )
+    .help("Web Search is on for this chat — click to configure or remove")
+  }
+
   private var toolsPillButton: some View {
     MacComposerToolsPillButton(
       count: enabledToolCount,
@@ -3860,6 +3891,67 @@ private struct MacComposerTargetPillButton: View {
     }
     .buttonStyle(.plain)
     .disabled(isDisabled)
+    .opacity(isDisabled ? MacDesignTokens.Control.disabledOpacity : 1)
+    .onHover { isHovered = $0 }
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
+  }
+}
+
+private struct MacComposerWebSearchPillButton: View {
+  let isDisabled: Bool
+  let openTools: () -> Void
+  let remove: () -> Void
+
+  @State private var isHovered = false
+  @State private var isRemoveHovered = false
+
+  var body: some View {
+    HStack(spacing: 4) {
+      Button(action: openTools) {
+        HStack(spacing: 4) {
+          Image(systemName: "globe")
+            .font(.system(size: 10.5, weight: .semibold))
+            .foregroundStyle(MacDesignTokens.Colors.accent)
+          Text("Web")
+            .font(.system(size: 11.5, weight: .semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        }
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .disabled(isDisabled)
+      .accessibilityLabel("Web Search active, configure tools")
+
+      Button(action: remove) {
+        Image(systemName: "xmark")
+          .font(.system(size: 8.5, weight: .bold))
+          .foregroundStyle(
+            isRemoveHovered && !isDisabled
+              ? MacDesignTokens.Colors.textPrimary
+              : MacDesignTokens.Colors.textMuted
+          )
+          .frame(width: 14, height: 14)
+          .contentShape(Circle())
+      }
+      .buttonStyle(.plain)
+      .disabled(isDisabled)
+      .onHover { isRemoveHovered = $0 }
+      .accessibilityLabel("Turn off Web Search")
+    }
+    .padding(.leading, 9)
+    .padding(.trailing, 6)
+    .frame(height: 26)
+    .background(
+      MacDesignTokens.Colors.accentSoft.opacity(isHovered && !isDisabled ? 0.95 : 0.65),
+      in: Capsule()
+    )
+    .overlay {
+      Capsule()
+        .stroke(
+          MacDesignTokens.Colors.accent.opacity(isHovered && !isDisabled ? 0.55 : 0.30),
+          lineWidth: 0.75
+        )
+    }
     .opacity(isDisabled ? MacDesignTokens.Control.disabledOpacity : 1)
     .onHover { isHovered = $0 }
     .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)

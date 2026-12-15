@@ -147,12 +147,14 @@ struct ChatCompletionMessageWire: Decodable {
   var reasoningContent: String?
   var reasoningDetails: [ReasoningDetailWire]?
   var toolCalls: [ToolCallWire]?
+  var serverToolCalls: [ServerToolCallWire]?
   var annotations: [MessageAnnotationWire]?
   enum CodingKeys: String, CodingKey {
     case content, reasoning, annotations
     case reasoningContent = "reasoning_content"
     case reasoningDetails = "reasoning_details"
     case toolCalls = "tool_calls"
+    case serverToolCalls = "server_tool_calls"
   }
   var textContent: String? { content?.text }
   var normalizedReasoning: String? {
@@ -235,6 +237,39 @@ struct ToolCallWire: Decodable {
   var id: String?
   var type: String?
   var function: ToolFunctionWire?
+
+  var isServerManagedToolCall: Bool {
+    let loweredType = type?.lowercased()
+    if let loweredType,
+      ["deepseek_web_search", "openrouter:web_search", "server_tool_use", "web_search"]
+        .contains(loweredType)
+    {
+      return true
+    }
+    let loweredName = function?.name?.lowercased()
+    if let loweredName,
+      ["deepseek_web_search", "openrouter:web_search"].contains(loweredName)
+    {
+      return true
+    }
+    return false
+  }
+}
+
+struct ServerToolCallWire: Decodable {
+  var id: String?
+  var type: String?
+  var name: String?
+  var status: String?
+  var query: String?
+  var arguments: String?
+  var input: JSONValue?
+
+  var isWebSearch: Bool {
+    let loweredType = type?.lowercased() ?? ""
+    let loweredName = name?.lowercased() ?? ""
+    return loweredType.contains("web_search") || loweredName.contains("web_search")
+  }
 }
 
 struct ToolFunctionWire: Decodable {
@@ -264,10 +299,12 @@ struct ChatCompletionDeltaWire: Decodable {
   var reasoningContent: String?
   var reasoningDetails: [ReasoningDetailWire]?
   var toolCalls: [ToolCallWire]?
+  var serverToolCalls: [ServerToolCallWire]?
   var annotations: [MessageAnnotationWire]?
   init(
     content: MessageContentWire? = nil, reasoning: String? = nil, reasoningContent: String? = nil,
     reasoningDetails: [ReasoningDetailWire]? = nil, toolCalls: [ToolCallWire]? = nil,
+    serverToolCalls: [ServerToolCallWire]? = nil,
     annotations: [MessageAnnotationWire]? = nil
   ) {
     self.content = content
@@ -275,6 +312,7 @@ struct ChatCompletionDeltaWire: Decodable {
     self.reasoningContent = reasoningContent
     self.reasoningDetails = reasoningDetails
     self.toolCalls = toolCalls
+    self.serverToolCalls = serverToolCalls
     self.annotations = annotations
   }
   enum CodingKeys: String, CodingKey {
@@ -282,6 +320,7 @@ struct ChatCompletionDeltaWire: Decodable {
     case reasoningContent = "reasoning_content"
     case reasoningDetails = "reasoning_details"
     case toolCalls = "tool_calls"
+    case serverToolCalls = "server_tool_calls"
   }
   var textDelta: String? { content?.text }
   var reasoningFragments: [String] {
@@ -308,9 +347,11 @@ struct UsageWire: Decodable {
   var completionTokensDetails: CompletionTokensDetailsWire?
   var cost: BillingAmountWire?
   var isBYOK: Bool?
+  var serverToolUse: [String: JSONValue]?
   enum CodingKeys: String, CodingKey {
     case cost
     case isBYOK = "is_byok"
+    case serverToolUse = "server_tool_use"
     case promptTokens = "prompt_tokens"
     case cachedTokens = "cached_tokens"
     case promptCacheHitTokens = "prompt_cache_hit_tokens"
@@ -319,7 +360,18 @@ struct UsageWire: Decodable {
     case completionTokensDetails = "completion_tokens_details"
   }
   var normalized: ProviderUsage {
-    .init(
+    let searchCount: Int? = {
+      guard let serverToolUse else { return nil }
+      let keys = ["web_search_requests", "deepseek_web_search", "openrouter:web_search", "web_search"]
+      var total = 0
+      for key in keys {
+        if case .number(let value)? = serverToolUse[key], value > 0 {
+          total += Int(value)
+        }
+      }
+      return total > 0 ? total : nil
+    }()
+    return .init(
       inputTokens: promptTokens,
       outputTokens: completionTokens,
       cachedInputTokens: promptTokensDetails?.cachedTokens ?? cachedTokens ?? promptCacheHitTokens,
@@ -328,7 +380,8 @@ struct UsageWire: Decodable {
         ?? promptTokensDetails?.cacheCreationInputTokens,
       hasUnpricedCharges: (promptTokensDetails?.audioTokens ?? 0) > 0
         || (completionTokensDetails?.audioTokens ?? 0) > 0
-        || (completionTokensDetails?.imageTokens ?? 0) > 0 ? true : nil
+        || (completionTokensDetails?.imageTokens ?? 0) > 0 ? true : nil,
+      webSearchCount: searchCount
     )
   }
 }

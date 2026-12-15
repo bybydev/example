@@ -164,6 +164,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     let reasoning = decoded.content.compactMap { $0.type == "thinking" ? $0.thinking : nil }.joined()
     let toolCalls = try decoded.content.compactMap(normalizedToolCall)
     let citations = collectAnthropicCitations(from: decoded.content)
+    let webSearches = collectAnthropicWebSearches(from: decoded.content)
     let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     if decoded.stopReason == "refusal", !hasVisibleText, toolCalls.isEmpty {
@@ -176,6 +177,17 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       throw ProviderError.emptyOutput
     }
 
+    var normalizedUsage = decoded.usage?.normalized
+    let completedSearches = webSearches.filter { $0.status != .failed }.count
+    if completedSearches > 0 {
+      var resolved = normalizedUsage ?? ProviderUsage()
+      if resolved.webSearchCount == nil || (resolved.webSearchCount ?? 0) == 0 {
+        resolved.webSearchCount = completedSearches
+      }
+      resolved.hasUnpricedCharges = true
+      normalizedUsage = resolved
+    }
+
     return ProviderResponse(
       id: decoded.id,
       text: text,
@@ -184,10 +196,11 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       accountID: account.id,
       modelID: ModelID(rawValue: decoded.model ?? validated.model.rawValue),
       finishReason: decoded.stopReason,
-      usage: decoded.usage?.normalized,
+      usage: normalizedUsage,
       toolCalls: toolCalls,
       toolContinuation: anthropicContinuation(content: decoded.content, hasToolCalls: !toolCalls.isEmpty),
-      citations: citations
+      citations: citations,
+      webSearches: webSearches
     )
   }
 
@@ -221,7 +234,9 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
           var completed = false
           var toolFragments: [Int: AnthropicToolAccumulator] = [:]
           var thinkingFragments: [Int: AnthropicThinkingAccumulator] = [:]
+          var serverSearchFragments: [Int: AnthropicServerSearchAccumulator] = [:]
           var citations: [ChatCitation] = []
+          var webSearches: [ChatWebSearchActivity] = []
 
           for try await chunk in stream.chunks {
             try Task.checkCancellation()
@@ -239,7 +254,9 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
                 completed: &completed,
                 toolFragments: &toolFragments,
                 thinkingFragments: &thinkingFragments,
-                citations: &citations
+                serverSearchFragments: &serverSearchFragments,
+                citations: &citations,
+                webSearches: &webSearches
               )
             }
           }
@@ -257,11 +274,16 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
               completed: &completed,
               toolFragments: &toolFragments,
               thinkingFragments: &thinkingFragments,
-              citations: &citations
+              serverSearchFragments: &serverSearchFragments,
+              citations: &citations,
+              webSearches: &webSearches
             )
           }
 
           guard completed else { throw ProviderError.prematureStreamEnd }
+          for index in webSearches.indices where webSearches[index].status == .searching {
+            webSearches[index].status = .completed
+          }
           let toolCalls = try normalizedToolCalls(toolFragments)
           let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
           let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -275,6 +297,17 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
             throw ProviderError.emptyOutput
           }
 
+          var normalizedUsage = rawUsage?.normalized
+          let completedSearches = webSearches.filter { $0.status != .failed }.count
+          if completedSearches > 0 {
+            var resolved = normalizedUsage ?? ProviderUsage()
+            if resolved.webSearchCount == nil || (resolved.webSearchCount ?? 0) == 0 {
+              resolved.webSearchCount = completedSearches
+            }
+            resolved.hasUnpricedCharges = true
+            normalizedUsage = resolved
+          }
+
           continuation.yield(
             .completed(
               ProviderResponse(
@@ -285,13 +318,14 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
                 accountID: account.id,
                 modelID: modelID,
                 finishReason: finishReason,
-                usage: rawUsage?.normalized,
+                usage: normalizedUsage,
                 toolCalls: toolCalls,
                 toolContinuation: anthropicContinuation(
                   thinkingFragments: thinkingFragments,
                   hasToolCalls: !toolCalls.isEmpty
                 ),
-                citations: citations
+                citations: citations,
+                webSearches: webSearches
               )
             )
           )
@@ -317,7 +351,9 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     completed: inout Bool,
     toolFragments: inout [Int: AnthropicToolAccumulator],
     thinkingFragments: inout [Int: AnthropicThinkingAccumulator],
-    citations: inout [ChatCitation]
+    serverSearchFragments: inout [Int: AnthropicServerSearchAccumulator],
+    citations: inout [ChatCitation],
+    webSearches: inout [ChatWebSearchActivity]
   ) throws {
     guard let payload = event.data.data(using: .utf8) else { throw ProviderError.invalidResponse }
     let decoded: AnthropicStreamEvent
@@ -342,6 +378,33 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       if let index = decoded.index, let block = decoded.contentBlock {
         if block.type == "tool_use" {
           toolFragments[index] = AnthropicToolAccumulator(id: block.id, name: block.name)
+        } else if block.type == "server_tool_use", block.name == "web_search" {
+          let searchID = block.id ?? "anthropic-web-search-\(index)"
+          let initialQuery = Self.queryString(from: block.input)
+          serverSearchFragments[index] = AnthropicServerSearchAccumulator(
+            id: searchID,
+            query: initialQuery
+          )
+          let activity = ChatWebSearchActivity(
+            id: searchID,
+            query: initialQuery,
+            status: .searching
+          )
+          Self.upsertWebSearch(activity, into: &webSearches)
+          continuation.yield(.webSearchActivity(activity))
+        } else if block.type == "web_search_tool_result" {
+          let searchID = block.toolUseID ?? webSearches.last(where: { $0.status == .searching })?.id
+            ?? "anthropic-web-search-\(index)"
+          let (status, resultCount) = Self.webSearchResultOutcome(from: block.content)
+          let existingQuery = webSearches.first(where: { $0.id == searchID })?.query
+          let activity = ChatWebSearchActivity(
+            id: searchID,
+            query: existingQuery,
+            status: status,
+            resultCount: resultCount
+          )
+          Self.upsertWebSearch(activity, into: &webSearches)
+          continuation.yield(.webSearchActivity(activity))
         } else if block.type == "thinking" {
           thinkingFragments[index] = AnthropicThinkingAccumulator(
             kind: .thinking,
@@ -390,9 +453,17 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         let index = decoded.index,
         let value = delta.partialJSON
       {
-        var accumulator = toolFragments[index] ?? AnthropicToolAccumulator()
-        accumulator.arguments += value
-        toolFragments[index] = accumulator
+        if var searchAcc = serverSearchFragments[index] {
+          searchAcc.partialJSON += value
+          if let parsed = Self.queryString(fromJSONString: searchAcc.partialJSON) {
+            searchAcc.query = parsed
+          }
+          serverSearchFragments[index] = searchAcc
+        } else {
+          var accumulator = toolFragments[index] ?? AnthropicToolAccumulator()
+          accumulator.arguments += value
+          toolFragments[index] = accumulator
+        }
       }
     case "message_delta":
       if let stop = decoded.delta?.stopReason { finishReason = stop }
@@ -410,7 +481,25 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         code: decoded.error?.type,
         message: (rawMessage?.isEmpty == false ? rawMessage : nil) ?? "Anthropic stream failed."
       )
-    case "ping", "content_block_stop":
+    case "content_block_stop":
+      if let index = decoded.index, var searchAcc = serverSearchFragments[index] {
+        if searchAcc.query == nil,
+          let parsed = Self.queryString(fromJSONString: searchAcc.partialJSON)
+        {
+          searchAcc.query = parsed
+          serverSearchFragments[index] = searchAcc
+        }
+        let existing = webSearches.first(where: { $0.id == searchAcc.id })
+        let activity = ChatWebSearchActivity(
+          id: searchAcc.id,
+          query: searchAcc.query ?? existing?.query,
+          status: existing?.status ?? .searching,
+          resultCount: existing?.resultCount
+        )
+        Self.upsertWebSearch(activity, into: &webSearches)
+        continuation.yield(.webSearchActivity(activity))
+      }
+    case "ping":
       break
     default:
       break
@@ -507,19 +596,40 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       "stream": .bool(streaming),
     ]
 
+    var toolObjects: [JSONValue] = []
     if !request.tools.isEmpty {
       let lastToolIndex = request.tools.count - 1
-      body["tools"] = .array(request.tools.enumerated().map { index, tool in
-        var object: [String: JSONValue] = [
-          "name": .string(tool.name),
-          "description": .string(tool.description),
-          "input_schema": tool.inputSchema,
-        ]
-        if index == lastToolIndex {
-          object["cache_control"] = Self.ephemeralCacheControl
+      toolObjects.append(
+        contentsOf: request.tools.enumerated().map { index, tool in
+          var object: [String: JSONValue] = [
+            "name": .string(tool.name),
+            "description": .string(tool.description),
+            "input_schema": tool.inputSchema,
+          ]
+          if index == lastToolIndex {
+            object["cache_control"] = Self.ephemeralCacheControl
+          }
+          return .object(object)
         }
-        return .object(object)
-      })
+      )
+    }
+    if let webSearch = ModelCapabilityResolver.effectiveWebSearchOptions(
+      request.options.webSearch,
+      kind: definition.capabilityKind,
+      modelID: request.model,
+      capabilities: request.capabilities,
+      hasActiveClientTools: !request.tools.isEmpty
+    ) {
+      toolObjects.append(
+        .object([
+          "type": .string("web_search_20250305"),
+          "name": .string("web_search"),
+          "max_uses": .number(Double(max(1, webSearch.maxUses ?? 5))),
+        ])
+      )
+    }
+    if !toolObjects.isEmpty {
+      body["tools"] = .array(toolObjects)
     }
 
     let system = request.messages
@@ -866,6 +976,88 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     return citations
   }
 
+  private func collectAnthropicWebSearches(
+    from blocks: [AnthropicContentBlock]
+  ) -> [ChatWebSearchActivity] {
+    var searches: [ChatWebSearchActivity] = []
+    for (index, block) in blocks.enumerated() {
+      if block.type == "server_tool_use", block.name == "web_search" {
+        let id = block.id ?? "anthropic-web-search-\(index)"
+        let query = Self.queryString(from: block.input)
+        Self.upsertWebSearch(
+          ChatWebSearchActivity(id: id, query: query, status: .completed),
+          into: &searches
+        )
+      } else if block.type == "web_search_tool_result" {
+        let id = block.toolUseID ?? searches.last?.id ?? "anthropic-web-search-\(index)"
+        let (status, resultCount) = Self.webSearchResultOutcome(from: block.content)
+        let existingQuery = searches.first(where: { $0.id == id })?.query
+        Self.upsertWebSearch(
+          ChatWebSearchActivity(
+            id: id,
+            query: existingQuery,
+            status: status,
+            resultCount: resultCount
+          ),
+          into: &searches
+        )
+      }
+    }
+    return searches
+  }
+
+  private static func upsertWebSearch(
+    _ activity: ChatWebSearchActivity,
+    into searches: inout [ChatWebSearchActivity]
+  ) {
+    if let index = searches.firstIndex(where: { $0.id == activity.id }) {
+      var merged = searches[index]
+      if let query = activity.query, !query.isEmpty { merged.query = query }
+      merged.status = activity.status
+      if let count = activity.resultCount { merged.resultCount = count }
+      searches[index] = merged
+    } else {
+      searches.append(activity)
+    }
+  }
+
+  private static func queryString(from value: JSONValue?) -> String? {
+    guard case .object(let dict)? = value,
+      case .string(let raw)? = dict["query"]
+    else { return nil }
+    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    return trimmed.isEmpty ? nil : trimmed
+  }
+
+  private static func queryString(fromJSONString raw: String) -> String? {
+    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty, let parsed = try? JSONValue.parseJSONString(trimmed) else { return nil }
+    return queryString(from: parsed)
+  }
+
+  private static func webSearchResultOutcome(
+    from content: JSONValue?
+  ) -> (ChatWebSearchStatus, Int?) {
+    switch content {
+    case .object(let dict)?:
+      if case .string(let type)? = dict["type"], type.contains("error") {
+        return (.failed, nil)
+      }
+      return (.completed, nil)
+    case .array(let items)?:
+      let count = items.reduce(into: 0) { total, item in
+        if case .object(let dict) = item,
+          case .string("web_search_result")? = dict["type"]
+        {
+          total += 1
+        }
+      }
+      return (.completed, count > 0 ? count : items.count)
+    default:
+      return (.completed, nil)
+    }
+  }
+
   private static func refusalMessage(stopDetails: AnthropicStopDetails?) -> String {
     if let explanation = stopDetails?.explanation?.trimmingCharacters(in: .whitespacesAndNewlines),
       !explanation.isEmpty
@@ -874,6 +1066,12 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     }
     return "Anthropic refused to answer this request."
   }
+}
+
+private struct AnthropicServerSearchAccumulator: Sendable {
+  var id: String
+  var query: String?
+  var partialJSON = ""
 }
 
 private struct AnthropicToolAccumulator: Sendable {
@@ -992,7 +1190,14 @@ private struct AnthropicContentBlock: Decodable {
   var id: String?
   var name: String?
   var input: JSONValue?
+  var toolUseID: String?
+  var content: JSONValue?
   var citations: [AnthropicCitationWire]?
+
+  enum CodingKeys: String, CodingKey {
+    case type, text, thinking, signature, data, id, name, input, content, citations
+    case toolUseID = "tool_use_id"
+  }
 }
 
 private struct AnthropicUsage: Decodable, Sendable {
@@ -1079,6 +1284,9 @@ private struct AnthropicUsage: Decodable, Sendable {
     let hasServerToolCharges: Bool? = serverToolUse.map { entries in
       entries.values.contains { (Self.numericValue($0) ?? 0) > 0 }
     }
+    let webSearchRequests: Int? = Self.numericValue(serverToolUse?["web_search_requests"])
+      .map { Int($0) }
+      .flatMap { $0 > 0 ? $0 : nil }
     return ProviderUsage(
       inputTokens: inputTokens == nil ? nil : totalInput,
       outputTokens: outputTokens,
@@ -1086,7 +1294,8 @@ private struct AnthropicUsage: Decodable, Sendable {
       reasoningTokens: outputTokensDetails?.thinkingTokens,
       cacheWriteTokens: cacheCreationInputTokens ?? (inputTokens == nil ? nil : 0),
       longCacheWriteTokens: resolvedLongCacheWriteTokens,
-      hasUnpricedCharges: hasServerToolCharges
+      hasUnpricedCharges: hasServerToolCharges,
+      webSearchCount: webSearchRequests
     )
   }
 }

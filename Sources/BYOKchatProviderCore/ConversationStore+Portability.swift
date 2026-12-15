@@ -123,6 +123,7 @@ extension ConversationStore {
             reasoning: assistant.reasoning,
             toolRounds: assistant.toolRounds,
             citations: assistant.citations,
+            webSearches: assistant.webSearches,
             createdAt: assistant.createdAt,
             updatedAt: assistant.updatedAt,
             status: .complete,
@@ -142,6 +143,7 @@ extension ConversationStore {
             reasoning: assistant.reasoning,
             toolRounds: assistant.toolRounds,
             citations: assistant.citations,
+            webSearches: assistant.webSearches,
             createdAt: assistant.createdAt,
             updatedAt: assistant.updatedAt,
             status: .cancelled,
@@ -162,6 +164,7 @@ extension ConversationStore {
             reasoning: assistant.reasoning,
             toolRounds: assistant.toolRounds,
             citations: assistant.citations,
+            webSearches: assistant.webSearches,
             createdAt: assistant.createdAt,
             updatedAt: assistant.updatedAt,
             status: .failed,
@@ -267,6 +270,7 @@ private struct PortableMessageFingerprint: Encodable {
   var attachments: [PortableAttachmentFingerprint]?
   var toolRounds: [ChatToolRound]?
   var citations: [ChatCitation]?
+  var webSearches: [ChatWebSearchActivity]?
   var status: ChatMessageStatus
   var providerID: ProviderID?
   var accountID: ProviderAccountID?
@@ -289,6 +293,7 @@ private struct PortableMessageFingerprint: Encodable {
     attachments = mappedAttachments?.isEmpty == true ? nil : mappedAttachments
     toolRounds = message.toolRounds
     citations = message.citations
+    webSearches = message.webSearches
     status = switch message.status {
     case .complete: .complete
     case .cancelled: .cancelled

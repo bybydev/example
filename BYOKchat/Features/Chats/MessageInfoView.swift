@@ -488,6 +488,9 @@ struct MessageInfoView: View {
         if billing.toolCallCount > 0 {
           UsageAnalyticsLabeledRow("Tool calls", value: String(billing.toolCallCount))
         }
+        if billing.webSearchCount > 0 {
+          UsageAnalyticsLabeledRow("Web searches", value: String(billing.webSearchCount))
+        }
         if omittedContextCount > 0 {
           HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("Context trimmed")
@@ -631,7 +634,13 @@ struct MessageInfoView: View {
   private var costValue: String {
     guard let cost = billing.costUSD else { return "Unavailable" }
     let prefix = billing.isLowerBound ? "≥" : (billing.accuracy == .calculated ? "~" : "")
-    return prefix + usageFormatUSD(cost) + (billing.isComplete ? "" : " (partial)")
+    let suffix: String = {
+      guard !billing.isComplete, billing.accuracy == .calculated, billing.webSearchCount > 0 else {
+        return billing.isComplete ? "" : " (partial)"
+      }
+      return " + \(UsageAnalyticsFormatting.webSearchCountLabel(billing.webSearchCount))"
+    }()
+    return prefix + usageFormatUSD(cost) + suffix
   }
 
   private var costFootnote: String {
@@ -652,6 +661,9 @@ struct MessageInfoView: View {
       }
       if missing.contains("supported billing context") {
         reasons.append("The provider used a billing mode that the saved pricing rule does not support.")
+      }
+      if missing.contains("additional provider charges"), billing.webSearchCount > 0 {
+        reasons.append("Separate provider web search fees are billed on top of the estimated token cost.")
       }
       if !reasons.isEmpty {
         return reasons.joined(separator: " ") + " Saved costs are estimates and may differ from provider charges."

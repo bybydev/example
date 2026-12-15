@@ -124,8 +124,30 @@ extension OpenAICompatibleAdapter {
       "stream": .bool(streaming),
     ]
 
-    if !request.tools.isEmpty {
-      body["tools"] = .array(request.tools.map(toolValue))
+    var tools = request.tools.map(toolValue)
+    if ModelCapabilityResolver.effectiveWebSearchOptions(
+      request.options.webSearch,
+      kind: definition.capabilityKind,
+      modelID: request.model,
+      capabilities: request.capabilities,
+      hasActiveClientTools: !request.tools.isEmpty
+    ) != nil {
+      switch definition.behavior {
+      case .openRouter:
+        tools.append(.object(["type": .string("openrouter:web_search")]))
+      case .deepSeek:
+        tools.append(
+          .object([
+            "type": .string("deepseek_web_search"),
+            "name": .string("deepseek_web_search"),
+          ])
+        )
+      default:
+        break
+      }
+    }
+    if !tools.isEmpty {
+      body["tools"] = .array(tools)
     }
 
     let normalizedModelID = request.model.rawValue.lowercased().replacingOccurrences(of: "_", with: "-")

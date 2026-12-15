@@ -214,6 +214,7 @@ extension ChatView {
       pickFile: openFileImporter,
       pickFromLibrary: { openLibraryPicker() },
       openPrompts: openPromptsAction,
+      openTools: { showToolSettings = true },
       projectFiles: projectFiles,
       attachProjectFile: { file in
         Task { @MainActor in

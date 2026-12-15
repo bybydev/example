@@ -778,6 +778,48 @@ struct MacMCPModelTests {
     #expect(singleToolNoReasoning.usesSummaryWrapper == false)
     #expect(singleToolNoReasoning.steps.count == 1)
   }
+
+  @Test func activityTimelineBlendsLiveAndCompletedWebSearches() {
+    let searching = ChatWebSearchActivity(id: "ws1", query: "swift 6.2", status: .searching)
+    let liveSummary = MacAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "Checking latest docs.",
+      webSearches: [searching]
+    )
+    #expect(liveSummary.webSearchCount == 1)
+    #expect(liveSummary.activeWebSearchCount == 1)
+    #expect(
+      MacAssistantActivityTimeline.summaryLabel(for: liveSummary, isStreaming: true)
+        == "Thinking… · Searching the web…"
+    )
+
+    let completedSearches = [
+      ChatWebSearchActivity(id: "ws1", query: "swift 6.2", status: .completed, resultCount: 4),
+      ChatWebSearchActivity(id: "ws2", query: "xcode 26", status: .completed, resultCount: 3),
+    ]
+    let combined = MacAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "Verified release notes.",
+      webSearches: completedSearches
+    )
+    #expect(combined.usesSummaryWrapper == true)
+    #expect(combined.webSearchCount == 2)
+    #expect(
+      MacAssistantActivityTimeline.summaryLabel(
+        for: combined,
+        persistedDurationSeconds: 5,
+        isStreaming: false
+      ) == "Thought for 5s · 2 web searches"
+    )
+
+    let searchOnly = MacAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "",
+      webSearches: [ChatWebSearchActivity(id: "ws1", query: nil, status: .completed)]
+    )
+    #expect(searchOnly.usesSummaryWrapper == false)
+    #expect(MacAssistantActivityTimeline.summaryLabel(for: searchOnly) == "Searched the web")
+  }
 }
 
 @MainActor

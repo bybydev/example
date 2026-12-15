@@ -117,24 +117,37 @@ public struct OpenRouterRoutingOptions: Codable, Sendable, Equatable {
   }
 }
 
+public struct WebSearchOptions: Codable, Sendable, Equatable, Hashable {
+  public var enabled: Bool
+  public var maxUses: Int?
+
+  public init(enabled: Bool = false, maxUses: Int? = nil) {
+    self.enabled = enabled
+    self.maxUses = maxUses
+  }
+}
+
 public struct ProviderRequestOptions: Codable, Sendable, Equatable {
   public var temperature: Double?
   public var topP: Double?
   public var maxOutputTokens: Int?
   public var reasoning: ReasoningOptions?
   public var openRouterRouting: OpenRouterRoutingOptions?
+  public var webSearch: WebSearchOptions?
   public init(
     temperature: Double? = nil,
     topP: Double? = nil,
     maxOutputTokens: Int? = nil,
     reasoning: ReasoningOptions? = nil,
-    openRouterRouting: OpenRouterRoutingOptions? = nil
+    openRouterRouting: OpenRouterRoutingOptions? = nil,
+    webSearch: WebSearchOptions? = nil
   ) {
     self.temperature = temperature
     self.topP = topP
     self.maxOutputTokens = maxOutputTokens
     self.reasoning = reasoning
     self.openRouterRouting = openRouterRouting
+    self.webSearch = webSearch
   }
 }
 
@@ -173,12 +186,14 @@ public struct ProviderUsage: Codable, Sendable, Equatable {
   public var cacheWriteTokens: Int?
   public var longCacheWriteTokens: Int?
   public var hasUnpricedCharges: Bool?
+  public var webSearchCount: Int?
   public init(
     inputTokens: Int? = nil, outputTokens: Int? = nil, cachedInputTokens: Int? = nil,
     reasoningTokens: Int? = nil,
     cacheWriteTokens: Int? = nil,
     longCacheWriteTokens: Int? = nil,
-    hasUnpricedCharges: Bool? = nil
+    hasUnpricedCharges: Bool? = nil,
+    webSearchCount: Int? = nil
   ) {
     self.inputTokens = inputTokens
     self.outputTokens = outputTokens
@@ -187,6 +202,7 @@ public struct ProviderUsage: Codable, Sendable, Equatable {
     self.cacheWriteTokens = cacheWriteTokens
     self.longCacheWriteTokens = longCacheWriteTokens
     self.hasUnpricedCharges = hasUnpricedCharges
+    self.webSearchCount = webSearchCount
   }
 }
 
@@ -203,6 +219,7 @@ public struct ProviderResponse: Sendable, Equatable {
   public var toolCalls: [ChatToolCall]
   public var toolContinuation: ProviderToolContinuation?
   public var citations: [ChatCitation]
+  public var webSearches: [ChatWebSearchActivity]
   public init(
     id: String? = nil,
     text: String,
@@ -215,7 +232,8 @@ public struct ProviderResponse: Sendable, Equatable {
     metadata: [String: String] = [:],
     toolCalls: [ChatToolCall] = [],
     toolContinuation: ProviderToolContinuation? = nil,
-    citations: [ChatCitation] = []
+    citations: [ChatCitation] = [],
+    webSearches: [ChatWebSearchActivity] = []
   ) {
     self.id = id
     self.text = text
@@ -229,12 +247,14 @@ public struct ProviderResponse: Sendable, Equatable {
     self.toolCalls = toolCalls
     self.toolContinuation = toolContinuation
     self.citations = citations
+    self.webSearches = webSearches
   }
 }
 
 public enum ProviderStreamEvent: Sendable, Equatable {
   case textDelta(String)
   case reasoningDelta(String)
+  case webSearchActivity(ChatWebSearchActivity)
   case usage(ProviderUsage)
   case completed(ProviderResponse)
 }

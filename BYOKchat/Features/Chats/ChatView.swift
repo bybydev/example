@@ -1184,24 +1184,107 @@ private struct ConversationToolsView: View {
     mcp.isBusy || isGenerating
   }
 
-  private var modelDoesNotSupportTools: Bool {
+  private var activeAccount: ProviderAccount? {
+    guard let conversation else { return nil }
+    return providers.accounts.first(where: { $0.id == conversation.accountID })
+  }
+
+  private var resolvedCapabilities: ResolvedModelCapabilities? {
     guard let conversation,
       !conversation.modelID.rawValue.isEmpty,
-      let account = providers.accounts.first(where: { $0.id == conversation.accountID })
-    else { return false }
+      let account = activeAccount
+    else { return nil }
     let record = providers.models(for: conversation.accountID, includeHidden: true)
       .first { $0.model.id == conversation.modelID }
-    let capabilities = ModelCapabilityResolver.resolve(
+    return ModelCapabilityResolver.resolve(
       kind: account.kind,
       modelID: conversation.modelID,
       model: record?.model
     )
-    return capabilities[.tools] == .unsupported
+  }
+
+  private var modelDoesNotSupportTools: Bool {
+    resolvedCapabilities?[.tools] == .unsupported
+  }
+
+  private var hasActiveClientTools: Bool {
+    let config = mcp.chatConfiguration(for: conversationID)
+    return mcp.servers.contains { server in
+      server.isEnabled
+        && config.isServerEnabled(server.id)
+        && mcp.tools(for: server.id).contains { config.policy(for: $0.exposedName) != .disabled }
+    }
+  }
+
+  private var isStarterConversation: Bool {
+    conversation.map { StarterPreviewTarget.isStarterConversation($0) } ?? false
+  }
+
+  private var webSearchSupported: Bool {
+    guard let conversation, !isStarterConversation, let account = activeAccount,
+      let capabilities = resolvedCapabilities
+    else { return false }
+    guard capabilities[.webSearch] == .supported else { return false }
+    if hasActiveClientTools,
+      !ModelCapabilityResolver.allowsWebSearchWithFunctionTools(
+        kind: account.kind,
+        modelID: conversation.modelID
+      )
+    {
+      return false
+    }
+    return true
+  }
+
+  private var webSearchDescription: String {
+    guard let conversation, !isStarterConversation, let account = activeAccount else {
+      return "Connect a supported provider to use native web search."
+    }
+    return ModelCapabilityResolver.webSearchToggleDescription(
+      kind: account.kind,
+      modelID: conversation.modelID,
+      capabilities: resolvedCapabilities,
+      hasActiveClientTools: hasActiveClientTools
+    )
+  }
+
+  private var webSearchBinding: Binding<Bool> {
+    Binding(
+      get: { webSearchSupported && conversation?.options.webSearch?.enabled == true },
+      set: { enabled in
+        Task { @MainActor in
+          _ = await chats.setWebSearchEnabled(enabled, conversationID: conversationID)
+        }
+      }
+    )
   }
 
   var body: some View {
     NavigationStack {
       List {
+        Section {
+          VStack(alignment: .leading, spacing: 6) {
+            Toggle(isOn: webSearchBinding) {
+              Label("Web Search", systemImage: "globe")
+                .foregroundStyle(
+                  webSearchSupported
+                    ? theme.primaryForegroundColor
+                    : theme.secondaryForegroundColor
+                )
+            }
+            .tint(theme.accentColor)
+            .disabled(isGenerating || !webSearchSupported)
+
+            Text(webSearchDescription)
+              .font(.footnote)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+          .padding(.vertical, 2)
+        } header: {
+          Text("Built-in")
+        }
+
         Section {
           Label(
             "Only tools enabled here are sent to the model for this chat. New tools default to Ask.",

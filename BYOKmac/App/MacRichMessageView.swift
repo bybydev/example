@@ -186,12 +186,14 @@ struct MacRichMessageView: View {
     let renderedMarkdown = displayAssistantContent
     let activitySummary = MacAssistantActivityTimeline.build(
       rounds: toolRounds,
-      finalReasoning: message.reasoning
+      finalReasoning: message.reasoning,
+      webSearches: message.webSearches ?? []
     )
     let isActivityStreaming = isStreaming && message.content.isEmpty
     let summaryShowsLiveActivity =
       isActivityStreaming
       && (activitySummary.usesSummaryWrapper
+        || activitySummary.activeWebSearchCount > 0
         || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
     let hasActiveToolCalls = !chats.activeToolCalls(for: conversationID).isEmpty
 
@@ -514,12 +516,14 @@ nonisolated enum MacAssistantActivityTimeline {
     case reasoning(id: String, text: String, isFinal: Bool)
     case narration(id: String, text: String)
     case toolCall(id: String, call: ChatToolCall, result: ChatToolResult?, roundNote: String)
+    case webSearch(id: String, activity: ChatWebSearchActivity)
 
     var id: String {
       switch self {
       case .reasoning(let id, _, _),
         .narration(let id, _),
-        .toolCall(let id, _, _, _):
+        .toolCall(let id, _, _, _),
+        .webSearch(let id, _):
         return id
       }
     }
@@ -531,6 +535,9 @@ nonisolated enum MacAssistantActivityTimeline {
     let toolCallCount: Int
     let failedToolCallCount: Int
     let narrationCount: Int
+    let webSearchCount: Int
+    let activeWebSearchCount: Int
+    let failedWebSearchCount: Int
     let hasFinalReasoning: Bool
 
     var isEmpty: Bool { steps.isEmpty }
@@ -540,7 +547,7 @@ nonisolated enum MacAssistantActivityTimeline {
     }
 
     var hasFailures: Bool {
-      failedToolCallCount > 0
+      failedToolCallCount > 0 || failedWebSearchCount > 0
     }
 
     var allToolCallsFailed: Bool {
@@ -550,13 +557,17 @@ nonisolated enum MacAssistantActivityTimeline {
 
   static func build(
     rounds: [ChatToolRound],
-    finalReasoning: String
+    finalReasoning: String,
+    webSearches: [ChatWebSearchActivity] = []
   ) -> Summary {
     var steps: [Step] = []
     var reasoningCount = 0
     var toolCallCount = 0
     var failedToolCallCount = 0
     var narrationCount = 0
+    var webSearchCount = 0
+    var activeWebSearchCount = 0
+    var failedWebSearchCount = 0
 
     for round in rounds {
       if !round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -598,6 +609,21 @@ nonisolated enum MacAssistantActivityTimeline {
       }
     }
 
+    for (searchIndex, search) in webSearches.enumerated() {
+      steps.append(
+        .webSearch(
+          id: "web-search-\(search.id)-\(searchIndex)",
+          activity: search
+        )
+      )
+      webSearchCount += 1
+      if search.status == .searching {
+        activeWebSearchCount += 1
+      } else if search.status == .failed {
+        failedWebSearchCount += 1
+      }
+    }
+
     let hasFinalReasoning = !finalReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     if hasFinalReasoning {
       steps.append(
@@ -616,6 +642,9 @@ nonisolated enum MacAssistantActivityTimeline {
       toolCallCount: toolCallCount,
       failedToolCallCount: failedToolCallCount,
       narrationCount: narrationCount,
+      webSearchCount: webSearchCount,
+      activeWebSearchCount: activeWebSearchCount,
+      failedWebSearchCount: failedWebSearchCount,
       hasFinalReasoning: hasFinalReasoning
     )
   }
@@ -655,8 +684,18 @@ nonisolated enum MacAssistantActivityTimeline {
       } else {
         parts.append("Thought")
       }
-    } else if isStreaming {
+    } else if isStreaming, summary.activeWebSearchCount == 0 {
       parts.append("Working…")
+    }
+
+    if summary.activeWebSearchCount > 0 {
+      parts.append("Searching the web…")
+    } else if summary.webSearchCount > 0 {
+      if summary.reasoningCount == 0 && summary.toolCallCount == 0 && summary.webSearchCount == 1 {
+        parts.append("Searched the web")
+      } else {
+        parts.append(UsageAnalyticsFormatting.webSearchCountLabel(summary.webSearchCount))
+      }
     }
 
     if summary.toolCallCount > 0 {
@@ -665,8 +704,9 @@ nonisolated enum MacAssistantActivityTimeline {
     }
 
     let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
+    let totalFailed = summary.failedToolCallCount + summary.failedWebSearchCount
     let failureNote =
-      summary.failedToolCallCount > 0 ? "(\(summary.failedToolCallCount) failed)" : nil
+      totalFailed > 0 ? "(\(totalFailed) failed)" : nil
     return (primary, failureNote)
   }
 
@@ -777,6 +817,10 @@ private struct MacAssistantActivityTimelineView: View {
           Image(systemName: "checkmark")
             .font(.system(size: 10.5, weight: .semibold))
             .foregroundStyle(theme.success.opacity(0.85))
+        } else if summary.webSearchCount > 0 && summary.reasoningCount == 0 {
+          Image(systemName: "globe")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
         } else {
           Image(systemName: "brain")
             .font(.caption.weight(.semibold))
@@ -840,7 +884,62 @@ private struct MacAssistantActivityTimelineView: View {
         displayName: displayName(call.name),
         roundNote: roundNote
       )
+
+    case .webSearch(_, let activity):
+      MacWebSearchActivityRow(activity: activity)
     }
+  }
+}
+
+private struct MacWebSearchActivityRow: View {
+  let activity: ChatWebSearchActivity
+
+  @Environment(\.macAppTheme) private var theme
+
+  private var labelText: String {
+    if activity.status == .searching {
+      if let query = activity.query, !query.isEmpty {
+        return "Searching “\(query)”…"
+      }
+      return "Searching the web…"
+    }
+    if let query = activity.query, !query.isEmpty {
+      return "Searched “\(query)”"
+    }
+    return activity.status == .failed ? "Web search failed" : "Searched the web"
+  }
+
+  var body: some View {
+    HStack(spacing: 6) {
+      Group {
+        if activity.status == .searching {
+          ProgressView()
+            .controlSize(.mini)
+        } else if activity.status == .failed {
+          Image(systemName: "exclamationmark.triangle")
+            .font(.system(size: 10.5, weight: .semibold))
+            .foregroundStyle(Color.orange)
+        } else {
+          Image(systemName: "globe")
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(theme.textMuted)
+        }
+      }
+      .frame(width: 13, height: 13)
+
+      Text(labelText)
+        .font(.caption.weight(.medium))
+        .foregroundStyle(theme.textMuted)
+        .lineLimit(2)
+
+      if let count = activity.resultCount, count > 0, activity.status == .completed {
+        Text("· \(count) \(count == 1 ? "result" : "results")")
+          .font(.caption)
+          .foregroundStyle(theme.textMuted.opacity(0.8))
+          .lineLimit(1)
+      }
+    }
+    .padding(.vertical, 2)
   }
 }
 
@@ -2094,7 +2193,13 @@ nonisolated enum MacMessageDetailsFormatter {
     let badgeKind: CostBadgeKind
     if let cost = billing.costUSD {
       let prefix = billing.isLowerBound ? "≥" : (billing.accuracy == .calculated ? "~" : "")
-      value = prefix + formatUSD(cost) + (billing.isComplete ? "" : " (partial)")
+      let searchSuffix: String = {
+        guard !billing.isComplete, billing.accuracy == .calculated, billing.webSearchCount > 0 else {
+          return billing.isComplete ? "" : " (partial)"
+        }
+        return " + \(UsageAnalyticsFormatting.webSearchCountLabel(billing.webSearchCount))"
+      }()
+      value = prefix + formatUSD(cost) + searchSuffix
       if !billing.isComplete {
         badgeKind = .partial
         badgeTitle = isScopedProviderCost ? "BYOK Partial" : "Partial"
@@ -2134,6 +2239,9 @@ nonisolated enum MacMessageDetailsFormatter {
       }
       if missing.contains("supported billing context") {
         reasons.append("The provider used a billing mode that the saved pricing rule does not support.")
+      }
+      if missing.contains("additional provider charges"), billing.webSearchCount > 0 {
+        reasons.append("Separate provider web search fees are billed on top of the estimated token cost.")
       }
       if !reasons.isEmpty {
         footnote = reasons.joined(separator: " ") + " Saved costs are estimates and may differ from provider charges."

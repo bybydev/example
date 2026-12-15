@@ -1735,6 +1735,9 @@ struct MacChatToolsView: View {
   let draftConfiguration: Binding<MCPChatToolConfiguration?>?
   let isGenerating: Bool
   let modelSupportsTools: Bool
+  let webSearchEnabled: Binding<Bool>?
+  let webSearchSupported: Bool
+  let webSearchDescription: String?
   let manageServers: (() -> Void)?
 
   @Environment(\.dismiss) private var dismiss
@@ -1750,6 +1753,9 @@ struct MacChatToolsView: View {
     presets: [ProjectToolPreset] = [],
     isGenerating: Bool = false,
     modelSupportsTools: Bool = true,
+    webSearchEnabled: Binding<Bool>? = nil,
+    webSearchSupported: Bool = false,
+    webSearchDescription: String? = nil,
     manageServers: (() -> Void)? = nil
   ) {
     self.mcp = mcp
@@ -1759,6 +1765,9 @@ struct MacChatToolsView: View {
     _ = presets
     self.isGenerating = isGenerating
     self.modelSupportsTools = modelSupportsTools
+    self.webSearchEnabled = webSearchEnabled
+    self.webSearchSupported = webSearchSupported
+    self.webSearchDescription = webSearchDescription
     self.manageServers = manageServers
   }
 
@@ -1802,7 +1811,13 @@ struct MacChatToolsView: View {
 
   private var headerSubtitle: String {
     let toolCount = mcp.activeToolCount(for: currentConfiguration)
-    let toolSummary = "\(toolCount) active \(toolCount == 1 ? "tool" : "tools")"
+    let webSearchActive = webSearchSupported && (webSearchEnabled?.wrappedValue == true)
+    var parts: [String] = []
+    if webSearchActive {
+      parts.append("Web Search on")
+    }
+    parts.append("\(toolCount) active \(toolCount == 1 ? "tool" : "tools")")
+    let toolSummary = parts.joined(separator: " · ")
     if inheritsProjectTools, let project {
       return "\(toolSummary) · Inheriting defaults from \(project.name)"
     }
@@ -1865,6 +1880,44 @@ struct MacChatToolsView: View {
           .background(MacDesignTokens.Colors.surface)
 
           Divider()
+
+          if let webSearchEnabled {
+            VStack(alignment: .leading, spacing: 6) {
+              Text("Built-in")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(MacDesignTokens.Colors.textMuted)
+
+              HStack(alignment: .center, spacing: 10) {
+                Label("Web Search", systemImage: "globe")
+                  .font(.body.weight(.medium))
+                  .foregroundStyle(
+                    webSearchSupported
+                      ? MacDesignTokens.Colors.textPrimary
+                      : MacDesignTokens.Colors.textMuted
+                  )
+                Spacer(minLength: 8)
+                Toggle("", isOn: webSearchEnabled)
+                  .labelsHidden()
+                  .toggleStyle(.switch)
+                  .controlSize(.small)
+                  .disabled(isGenerating || !webSearchSupported)
+                  .accessibilityLabel("Web Search")
+              }
+
+              if let webSearchDescription, !webSearchDescription.isEmpty {
+                Text(webSearchDescription)
+                  .font(.caption)
+                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                  .fixedSize(horizontal: false, vertical: true)
+              }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(MacDesignTokens.Colors.surface)
+
+            Divider()
+          }
 
           MacMCPServerConfigurationList(
             mcp: mcp,

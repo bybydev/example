@@ -8,6 +8,7 @@ actor MacStreamAccumulator {
     var content = ""
     var reasoning = ""
     var usage: ProviderUsage?
+    var webSearches: [ChatWebSearchActivity] = []
   }
 
   private var snapshots: [ChatMessageID: Snapshot] = [:]
@@ -32,6 +33,21 @@ actor MacStreamAccumulator {
 
   func setUsage(_ usage: ProviderUsage?, for messageID: ChatMessageID) -> Bool {
     snapshots[messageID, default: .init()].usage = usage
+    return markPresentationNeeded(messageID)
+  }
+
+  func upsertWebSearch(_ activity: ChatWebSearchActivity, for messageID: ChatMessageID) -> Bool {
+    var snapshot = snapshots[messageID, default: .init()]
+    if let index = snapshot.webSearches.firstIndex(where: { $0.id == activity.id }) {
+      var merged = snapshot.webSearches[index]
+      if let query = activity.query, !query.isEmpty { merged.query = query }
+      merged.status = activity.status
+      if let count = activity.resultCount { merged.resultCount = count }
+      snapshot.webSearches[index] = merged
+    } else {
+      snapshot.webSearches.append(activity)
+    }
+    snapshots[messageID] = snapshot
     return markPresentationNeeded(messageID)
   }
 

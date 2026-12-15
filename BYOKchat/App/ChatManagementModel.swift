@@ -9,6 +9,7 @@ final class ChatManagementModel {
     var content = ""
     var reasoning = ""
     var usage: ProviderUsage?
+    var webSearches: [ChatWebSearchActivity] = []
   }
 
   private enum GenerationAction {
@@ -447,6 +448,9 @@ final class ChatManagementModel {
     result.content = live.content
     result.reasoning = live.reasoning
     result.usage = live.usage ?? message.usage
+    if !live.webSearches.isEmpty {
+      result.webSearches = live.webSearches
+    }
     result.status = .streaming
     return result
   }
@@ -825,6 +829,40 @@ final class ChatManagementModel {
         component: "chat_storage",
         error: error
       )
+      errorMessage = error.localizedDescription
+      return false
+    }
+  }
+
+  @discardableResult
+  func setWebSearchEnabled(_ enabled: Bool, conversationID: ConversationID) async -> Bool {
+    guard !isGenerating(conversationID) else {
+      errorMessage = "Wait for the current response to finish before changing tools."
+      return false
+    }
+    guard let conversation = conversation(conversationID)
+      ?? (try? await conversationStore.conversation(id: conversationID))
+    else { return false }
+
+    var updatedOptions = conversation.options
+    updatedOptions.webSearch = enabled ? WebSearchOptions(enabled: true) : nil
+    do {
+      try await conversationStore.updateTarget(
+        conversationID,
+        providerID: conversation.providerID,
+        accountID: conversation.accountID,
+        modelID: conversation.modelID,
+        systemPrompt: conversation.systemPrompt,
+        options: updatedOptions
+      )
+      if var hydrated = hydratedConversations[conversationID] {
+        hydrated.options = updatedOptions
+        hydrated.updatedAt = .now
+        hydratedConversations[conversationID] = hydrated
+      }
+      try await reloadSnapshot()
+      return true
+    } catch {
       errorMessage = error.localizedDescription
       return false
     }
@@ -1297,6 +1335,18 @@ final class ChatManagementModel {
     case .reasoningDelta(let messageID, let value):
       updateStreamTarget(messageID, conversationID: conversationID) { live in
         live.reasoning += value
+      }
+    case .webSearchActivity(let messageID, let activity):
+      updateStreamTarget(messageID, conversationID: conversationID) { live in
+        if let index = live.webSearches.firstIndex(where: { $0.id == activity.id }) {
+          var merged = live.webSearches[index]
+          if let query = activity.query, !query.isEmpty { merged.query = query }
+          merged.status = activity.status
+          if let count = activity.resultCount { merged.resultCount = count }
+          live.webSearches[index] = merged
+        } else {
+          live.webSearches.append(activity)
+        }
       }
     case .usage(let messageID, let value):
       updateStreamTarget(messageID, conversationID: conversationID) { live in

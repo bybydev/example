@@ -2307,6 +2307,10 @@ private struct MacProviderConsoleTab: View {
             visibleText += delta
           case .reasoningDelta(let delta):
             reasoningText += delta
+          case .webSearchActivity(let activity):
+            if activity.status == .searching {
+              consoleStatus = "Searching the web…"
+            }
           case .usage(let usage):
             consoleStatus = "\(usage.inputTokens ?? 0) input · \(usage.outputTokens ?? 0) output"
           case .completed(let response):
