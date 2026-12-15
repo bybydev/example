@@ -840,9 +840,13 @@ final class ChatManagementModel {
       errorMessage = "Wait for the current response to finish before changing tools."
       return false
     }
-    guard let conversation = conversation(conversationID)
-      ?? (try? await conversationStore.conversation(id: conversationID))
-    else { return false }
+    let loadedConversation: ChatConversation?
+    if let existing = conversation(conversationID) {
+      loadedConversation = existing
+    } else {
+      loadedConversation = try? await conversationStore.conversation(id: conversationID)
+    }
+    guard let conversation = loadedConversation else { return false }
 
     var updatedOptions = conversation.options
     updatedOptions.webSearch = enabled ? WebSearchOptions(enabled: true) : nil

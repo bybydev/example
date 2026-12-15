@@ -2604,7 +2604,7 @@ nonisolated private func macAnalyticsOverviewMetrics(
   snapshot: UsageAnalyticsSnapshot
 ) -> [MacAnalyticsMetric] {
   let aggregate = snapshot.aggregate
-  return [
+  var metrics: [MacAnalyticsMetric] = [
     .init(title: "Spend", value: macUsageAggregateCost(aggregate), symbol: "dollarsign.circle"),
     .init(title: "Active Chats", value: snapshot.activeConversationCount.formatted(), symbol: "bubble.left.and.bubble.right"),
     .init(title: "Model Requests", value: aggregate.modelRequestCount.formatted(), symbol: "arrow.up.arrow.down"),
@@ -2622,9 +2622,13 @@ nonisolated private func macAnalyticsOverviewMetrics(
     .init(title: "Cache Write", value: macUsageCompactTokens(aggregate.cacheWriteTokens), symbol: "square.and.arrow.down"),
     .init(title: "Reasoning", value: macUsageCompactTokens(aggregate.reasoningTokens), symbol: "brain"),
     .init(title: "Tool Calls", value: aggregate.toolCallCount.formatted(), symbol: "wrench.and.screwdriver"),
-  ] + (aggregate.webSearchCount > 0
-    ? [.init(title: "Web Searches", value: aggregate.webSearchCount.formatted(), symbol: "globe")]
-    : [])
+  ]
+  if aggregate.webSearchCount > 0 {
+    metrics.append(
+      .init(title: "Web Searches", value: aggregate.webSearchCount.formatted(), symbol: "globe")
+    )
+  }
+  return metrics
 }
 
 nonisolated private func macAnalyticsConversationMetrics(
@@ -2635,7 +2639,7 @@ nonisolated private func macAnalyticsConversationMetrics(
   let messagesSummary = replyCount > 0
     ? "\(messageCount.formatted()) (\(replyCount.formatted()) \(replyCount == 1 ? "reply" : "replies"))"
     : messageCount.formatted()
-  return [
+  var metrics: [MacAnalyticsMetric] = [
     .init(title: "Spend", value: macUsageAggregateCost(aggregate), symbol: "dollarsign.circle"),
     .init(title: "Messages", value: messagesSummary, symbol: "text.bubble"),
     .init(title: "Model Requests", value: aggregate.modelRequestCount.formatted(), symbol: "arrow.up.arrow.down"),
@@ -2653,9 +2657,13 @@ nonisolated private func macAnalyticsConversationMetrics(
     .init(title: "Cache Write", value: macUsageCompactTokens(aggregate.cacheWriteTokens), symbol: "square.and.arrow.down"),
     .init(title: "Reasoning", value: macUsageCompactTokens(aggregate.reasoningTokens), symbol: "brain"),
     .init(title: "Tool Calls", value: aggregate.toolCallCount.formatted(), symbol: "wrench.and.screwdriver"),
-  ] + (aggregate.webSearchCount > 0
-    ? [.init(title: "Web Searches", value: aggregate.webSearchCount.formatted(), symbol: "globe")]
-    : [])
+  ]
+  if aggregate.webSearchCount > 0 {
+    metrics.append(
+      .init(title: "Web Searches", value: aggregate.webSearchCount.formatted(), symbol: "globe")
+    )
+  }
+  return metrics
 }
 
 nonisolated func macUsageDisplayName(
