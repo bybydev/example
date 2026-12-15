@@ -3073,9 +3073,8 @@ struct MacComposerView: View {
     return mcp.activeToolCount(for: configuration)
   }
 
-  private var showsWebSearchPill: Bool {
+  private var webSearchSupported: Bool {
     guard showsToolsAndProjects, !isStarterTarget, let target else { return false }
-    guard chats.isWebSearchEnabled(for: conversationID) else { return false }
     let kind = selectedAccount?.kind ?? .openAICompatible
     let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
     return ModelCapabilityResolver.effectiveWebSearchOptions(
@@ -3085,6 +3084,42 @@ struct MacComposerView: View {
       capabilities: capabilities,
       hasActiveClientTools: enabledToolCount > 0
     ) != nil
+  }
+
+  private var isWebSearchActive: Bool {
+    webSearchSupported && chats.isWebSearchEnabled(for: conversationID)
+  }
+
+  private var webSearchMenuSubtitle: String {
+    guard !isStarterTarget, let target else {
+      return "Connect a supported provider"
+    }
+    let kind = selectedAccount?.kind ?? .openAICompatible
+    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
+    return ModelCapabilityResolver.webSearchMenuSubtitle(
+      kind: kind,
+      modelID: target.modelID,
+      capabilities: capabilities,
+      hasActiveClientTools: enabledToolCount > 0
+    )
+  }
+
+  private var webSearchHelpText: String {
+    guard !isStarterTarget, let target else {
+      return "Connect a supported provider to use native web search."
+    }
+    let kind = selectedAccount?.kind ?? .openAICompatible
+    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
+    return ModelCapabilityResolver.webSearchToggleDescription(
+      kind: kind,
+      modelID: target.modelID,
+      capabilities: capabilities,
+      hasActiveClientTools: enabledToolCount > 0
+    )
+  }
+
+  private var showsWebSearchPill: Bool {
+    isWebSearchActive
   }
 
   private var borderColor: Color {
@@ -3465,6 +3500,23 @@ struct MacComposerView: View {
 
     if showsToolsAndProjects {
       MacThemedPopoverDivider()
+
+      MacThemedPopoverActionRow(
+        title: "Web Search",
+        subtitle: webSearchMenuSubtitle,
+        systemImage: "globe",
+        iconTint: isWebSearchActive ? MacDesignTokens.Colors.accent : nil,
+        isSelected: isWebSearchActive
+      ) {
+        let nextValue = !isWebSearchActive
+        runAttachmentPopoverAction {
+          Task { @MainActor in
+            _ = await chats.setWebSearchEnabled(nextValue, for: conversationID)
+          }
+        }
+      }
+      .disabled(!webSearchSupported || isStreaming || isSending)
+      .help(webSearchHelpText)
 
       MacThemedPopoverActionRow(
         title: enabledToolCount == 0 ? "Tools" : "Tools · \(enabledToolCount)",
@@ -4911,6 +4963,7 @@ struct MacThemedPopoverDivider: View {
 
 struct MacThemedPopoverActionRow: View {
   let title: String
+  var subtitle: String? = nil
   let systemImage: String
   var isDestructive: Bool = false
   var iconTint: Color? = nil
@@ -4922,6 +4975,7 @@ struct MacThemedPopoverActionRow: View {
     Button(action: action) {
       MacThemedPopoverActionRowLabel(
         title: title,
+        subtitle: subtitle,
         systemImage: systemImage,
         isDestructive: isDestructive,
         iconTint: iconTint,
@@ -4935,6 +4989,7 @@ struct MacThemedPopoverActionRow: View {
 
 struct MacThemedPopoverActionRowLabel: View {
   let title: String
+  var subtitle: String? = nil
   let systemImage: String
   var isDestructive: Bool = false
   var iconTint: Color? = nil
@@ -4944,6 +4999,11 @@ struct MacThemedPopoverActionRowLabel: View {
   @Environment(\.isEnabled) private var isEnabled
   @State private var isHovered = false
 
+  private var hasSubtitle: Bool {
+    guard let subtitle else { return false }
+    return !subtitle.isEmpty
+  }
+
   var body: some View {
     HStack(spacing: 8) {
       Image(systemName: systemImage)
@@ -4951,11 +5011,21 @@ struct MacThemedPopoverActionRowLabel: View {
         .foregroundStyle(iconColor)
         .frame(width: 16, alignment: .center)
 
-      Text(title)
-        .font(.system(size: 12.5, weight: .medium))
-        .foregroundStyle(textColor)
-        .lineLimit(1)
-        .truncationMode(.tail)
+      VStack(alignment: .leading, spacing: 1) {
+        Text(title)
+          .font(.system(size: 12.5, weight: .medium))
+          .foregroundStyle(textColor)
+          .lineLimit(1)
+          .truncationMode(.tail)
+
+        if let subtitle, !subtitle.isEmpty {
+          Text(subtitle)
+            .font(.system(size: 10.5, weight: .regular))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .lineLimit(1)
+            .truncationMode(.tail)
+        }
+      }
 
       Spacer(minLength: 4)
 
@@ -4970,7 +5040,8 @@ struct MacThemedPopoverActionRowLabel: View {
       }
     }
     .padding(.horizontal, 8)
-    .frame(height: 28)
+    .padding(.vertical, hasSubtitle ? 5 : 0)
+    .frame(minHeight: hasSubtitle ? 36 : 28)
     .frame(maxWidth: .infinity, alignment: .leading)
     .background(backgroundColor, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
     .contentShape(Rectangle())

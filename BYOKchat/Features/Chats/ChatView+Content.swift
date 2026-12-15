@@ -192,6 +192,53 @@ extension ChatView {
     let openPromptsAction: (() -> Void)? = appModel != nil
       ? { showPromptsPicker = true }
       : nil
+    let activeAccount = providers.accounts.first { $0.id == conversation.accountID }
+    let activeCapabilities: ResolvedModelCapabilities? = {
+      guard !conversation.modelID.rawValue.isEmpty, activeAccount != nil else { return nil }
+      return providers.capabilities(accountID: conversation.accountID, modelID: conversation.modelID)
+    }()
+    let hasActiveClientTools: Bool = {
+      let config = mcp.chatConfiguration(for: conversation.id)
+      return mcp.servers.contains { server in
+        server.isEnabled
+          && config.isServerEnabled(server.id)
+          && mcp.tools(for: server.id).contains { config.policy(for: $0.exposedName) != .disabled }
+      }
+    }()
+    let webSearchSupported: Bool = {
+      guard !isStarter, let activeAccount, let activeCapabilities else { return false }
+      guard activeCapabilities[.webSearch] == .supported else { return false }
+      if hasActiveClientTools,
+        !ModelCapabilityResolver.allowsWebSearchWithFunctionTools(
+          kind: activeAccount.kind,
+          modelID: conversation.modelID
+        )
+      {
+        return false
+      }
+      return true
+    }()
+    let webSearchSubtitle: String = {
+      guard !isStarter, let activeAccount else {
+        return "Connect a supported provider"
+      }
+      return ModelCapabilityResolver.webSearchMenuSubtitle(
+        kind: activeAccount.kind,
+        modelID: conversation.modelID,
+        capabilities: activeCapabilities,
+        hasActiveClientTools: hasActiveClientTools
+      )
+    }()
+    let webSearchControl = ChatComposerWebSearchControl(
+      isEnabled: conversation.options.webSearch?.enabled == true,
+      isSupported: webSearchSupported,
+      subtitle: webSearchSubtitle,
+      toggle: { enabled in
+        Task { @MainActor in
+          _ = await chats.setWebSearchEnabled(enabled, conversationID: conversation.id)
+        }
+      }
+    )
 
     return ChatInputComposer(
       draft: $draft,
@@ -214,6 +261,7 @@ extension ChatView {
       pickFile: openFileImporter,
       pickFromLibrary: { openLibraryPicker() },
       openPrompts: openPromptsAction,
+      webSearch: webSearchControl,
       openTools: { showToolSettings = true },
       projectFiles: projectFiles,
       attachProjectFile: { file in

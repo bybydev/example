@@ -138,6 +138,31 @@ private func sampleFunctionTool() -> ChatToolDefinition {
       modelID: "llama3.3"
     ).contains("Ollama")
   )
+  #expect(
+    ModelCapabilityResolver.webSearchMenuSubtitle(
+      kind: .openai,
+      modelID: "gpt-6.3-astra"
+    ) == "Provider search fees apply"
+  )
+  #expect(
+    ModelCapabilityResolver.webSearchMenuSubtitle(
+      kind: .gemini,
+      modelID: "gemini-2.0-flash",
+      hasActiveClientTools: true
+    ) == "Unavailable with MCP tools"
+  )
+  #expect(
+    ModelCapabilityResolver.webSearchMenuSubtitle(
+      kind: .deepSeek,
+      modelID: "deepseek-flash"
+    ) == "Billed as token usage"
+  )
+  #expect(
+    ModelCapabilityResolver.webSearchMenuSubtitle(
+      kind: .ollama,
+      modelID: "llama3.3"
+    ) == "Not supported by Ollama"
+  )
 }
 
 @Test func openAIResponsesSerializesWebSearchStreamsActivityAndStripsReplay() async throws {

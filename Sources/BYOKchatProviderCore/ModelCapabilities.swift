@@ -439,6 +439,40 @@ public enum ModelCapabilityResolver {
       return "Not supported natively by this provider."
     }
   }
+
+  /// Compact subtitle displayed under the Web Search toggle inside composer `+` menus.
+  public static func webSearchMenuSubtitle(
+    kind: ProviderKind,
+    modelID: ModelID,
+    capabilities: ResolvedModelCapabilities? = nil,
+    hasActiveClientTools: Bool = false
+  ) -> String {
+    let resolved = capabilities ?? resolve(kind: kind, modelID: modelID)
+    if resolved[.webSearch] != .supported {
+      switch kind {
+      case .openai, .anthropic, .gemini, .xAI, .openRouter, .deepSeek:
+        return "Not supported by this model"
+      default:
+        let name = kind.displayName.isEmpty ? "this provider" : kind.displayName
+        return "Not supported by \(name)"
+      }
+    }
+    if hasActiveClientTools, !allowsWebSearchWithFunctionTools(kind: kind, modelID: modelID) {
+      return "Unavailable with MCP tools"
+    }
+    switch kind {
+    case .openai, .anthropic, .xAI:
+      return "Provider search fees apply"
+    case .gemini:
+      return "Search fees may apply"
+    case .openRouter:
+      return "Included in provider cost"
+    case .deepSeek:
+      return "Billed as token usage"
+    default:
+      return "Not supported by this provider"
+    }
+  }
 }
 
 extension ProviderDefinition {
