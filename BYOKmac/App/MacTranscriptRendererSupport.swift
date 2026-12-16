@@ -60,6 +60,9 @@ struct MacTranscriptFindIndex: Equatable, Sendable {
 }
 
 enum MacTranscriptFindSupport {
+  /// Searches only visible user-facing text in a single conversation's user and
+  /// assistant messages (excluding collapsed reasoning, raw Markdown syntax,
+  /// hidden URLs, display LaTeX, and Mermaid diagram source).
   static func search(query rawQuery: String, in messages: [ChatMessage]) -> MacTranscriptFindIndex {
     let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !query.isEmpty else { return .empty }
@@ -69,7 +72,7 @@ enum MacTranscriptFindSupport {
 
     for message in messages {
       var messageMatchCount = 0
-      for text in [message.content, message.reasoning] where !text.isEmpty {
+      for text in visibleTextSegments(for: message) where !text.isEmpty {
         var searchStart = text.startIndex
         while searchStart < text.endIndex,
           let found = text.range(
@@ -103,6 +106,378 @@ enum MacTranscriptFindSupport {
   static func containsMatch(in text: String, query: String) -> Bool {
     guard !query.isEmpty, !text.isEmpty else { return false }
     return text.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+  }
+
+  static func matchCount(in text: String, query: String) -> Int {
+    guard !query.isEmpty, !text.isEmpty else { return 0 }
+    var count = 0
+    var searchStart = text.startIndex
+    while searchStart < text.endIndex,
+      let found = text.range(
+        of: query,
+        options: [.caseInsensitive, .diacriticInsensitive],
+        range: searchStart..<text.endIndex
+      )
+    {
+      count += 1
+      searchStart = found.upperBound
+    }
+    return count
+  }
+
+  static func matchCount(inMarkdownSegment markdown: String, useLaTeX: Bool, query: String) -> Int {
+    guard !query.isEmpty, !markdown.isEmpty else { return 0 }
+    return visibleTextSegments(forMarkdownSegment: markdown, useLaTeX: useLaTeX).reduce(0) { partial, text in
+      partial + matchCount(in: text, query: query)
+    }
+  }
+
+  static func matchCount(in table: MacParsedMarkdownTable, query: String) -> Int {
+    guard !query.isEmpty else { return 0 }
+    var total = 0
+    for header in table.headers {
+      total += matchCount(in: visiblePlainText(fromInlineMarkdown: header), query: query)
+    }
+    for row in table.rows {
+      for cell in row {
+        total += matchCount(in: visiblePlainText(fromInlineMarkdown: cell), query: query)
+      }
+    }
+    return total
+  }
+
+  static func matchCount(in block: MacAnswerContentBlock, query: String) -> Int {
+    guard !query.isEmpty else { return 0 }
+    return visibleTextSegments(forBlock: block).reduce(0) { partial, text in
+      partial + matchCount(in: text, query: query)
+    }
+  }
+
+  static func assistantMarkdownContainsMatch(_ markdown: String, query: String) -> Bool {
+    guard !query.isEmpty, !markdown.isEmpty else { return false }
+    return visibleTextSegments(forAssistantMarkdown: markdown).contains {
+      containsMatch(in: $0, query: query)
+    }
+  }
+
+  static func visibleTextSegments(for message: ChatMessage) -> [String] {
+    guard message.role == .user || message.role == .assistant else { return [] }
+    guard !message.content.isEmpty else { return [] }
+    if message.role == .user {
+      return [message.content]
+    }
+    return visibleTextSegments(forAssistantMarkdown: message.content)
+  }
+
+  static func visibleTextSegments(forAssistantMarkdown markdown: String) -> [String] {
+    guard !markdown.isEmpty else { return [] }
+    var result: [String] = []
+    for block in MacAnswerContentParser.parse(markdown) {
+      result.append(contentsOf: visibleTextSegments(forBlock: block))
+    }
+    return result
+  }
+
+  static func visibleTextSegments(forBlock block: MacAnswerContentBlock) -> [String] {
+    switch block {
+    case .markdown(let source):
+      var segments: [String] = []
+      for mathSegment in MacAnswerContentParser.splitMarkdownForInlineMath(source) {
+        segments.append(
+          contentsOf: visibleTextSegments(
+            forMarkdownSegment: mathSegment.text,
+            useLaTeX: mathSegment.useLaTeX
+          )
+        )
+      }
+      return segments
+
+    case .code(let language, let content, _):
+      guard !MacAnswerContentParser.isMermaidLanguage(language), !content.isEmpty else {
+        return []
+      }
+      return [content]
+
+    case .table(let table):
+      var cells: [String] = []
+      for header in table.headers {
+        let plain = visiblePlainText(fromInlineMarkdown: header)
+        if !plain.isEmpty { cells.append(plain) }
+      }
+      for row in table.rows {
+        for cell in row {
+          let plain = visiblePlainText(fromInlineMarkdown: cell)
+          if !plain.isEmpty { cells.append(plain) }
+        }
+      }
+      return cells
+
+    case .callout(_, let body):
+      return visibleTextSegments(forAssistantMarkdown: body)
+
+    case .details(let summary, let body, _):
+      var result: [String] = []
+      if !summary.isEmpty {
+        result.append(summary)
+      }
+      result.append(contentsOf: visibleTextSegments(forAssistantMarkdown: body))
+      return result
+
+    case .footnotes(let footnotes):
+      return footnotes.compactMap { footnote in
+        let plain = visiblePlainText(fromInlineMarkdown: footnote.body)
+        return plain.isEmpty ? nil : plain
+      }
+
+    case .math:
+      return []
+    }
+  }
+
+  static func visibleTextSegments(forMarkdownSegment markdown: String, useLaTeX: Bool) -> [String] {
+    let source = useLaTeX ? stripInlineMath(markdown) : markdown
+    let lines = source.components(separatedBy: .newlines)
+    var segments: [String] = []
+    var index = 0
+
+    while index < lines.count {
+      let line = lines[index]
+      let trimmed = line.trimmingCharacters(in: .whitespaces)
+      if trimmed.isEmpty {
+        index += 1
+        continue
+      }
+
+      if isThematicBreak(trimmed) {
+        index += 1
+        continue
+      }
+
+      if let heading = parseHeading(trimmed) {
+        let plain = visiblePlainText(fromInlineMarkdown: heading)
+        if !plain.isEmpty { segments.append(plain) }
+        index += 1
+        continue
+      }
+
+      if trimmed.hasPrefix(">") {
+        var quoteLines: [String] = []
+        while index < lines.count {
+          var candidate = lines[index].trimmingCharacters(in: .whitespaces)
+          guard candidate.hasPrefix(">") else { break }
+          while candidate.hasPrefix(">") {
+            let dropped = candidate.dropFirst()
+            candidate = dropped.hasPrefix(" ") ? String(dropped.dropFirst()) : String(dropped)
+          }
+          quoteLines.append(candidate)
+          index += 1
+        }
+        let plain = visiblePlainText(fromInlineMarkdown: quoteLines.joined(separator: "\n"))
+        if !plain.isEmpty { segments.append(plain) }
+        continue
+      }
+
+      if parseListItem(line) != nil {
+        while index < lines.count, let body = parseListItem(lines[index]) {
+          let plain = visiblePlainText(fromInlineMarkdown: body)
+          if !plain.isEmpty { segments.append(plain) }
+          index += 1
+        }
+        continue
+      }
+
+      var paraLines: [String] = []
+      while index < lines.count {
+        let candidate = lines[index]
+        let candidateTrimmed = candidate.trimmingCharacters(in: .whitespaces)
+        if candidateTrimmed.isEmpty
+          || isThematicBreak(candidateTrimmed)
+          || parseHeading(candidateTrimmed) != nil
+          || candidateTrimmed.hasPrefix(">")
+          || parseListItem(candidate) != nil
+        {
+          break
+        }
+        paraLines.append(candidate)
+        index += 1
+      }
+      let plain = visiblePlainText(fromInlineMarkdown: paraLines.joined(separator: "\n"))
+      if !plain.isEmpty { segments.append(plain) }
+    }
+
+    return segments
+  }
+
+  static func visiblePlainText(fromInlineMarkdown raw: String) -> String {
+    guard !raw.isEmpty else { return "" }
+    var sanitized = stripMarkdownImages(raw)
+    guard !sanitized.isEmpty else { return "" }
+
+    if sanitized.contains("[^"), let regex = MacAnswerContentParser.inlineFootnoteReferenceRegex {
+      let fullRange = NSRange(sanitized.startIndex..<sanitized.endIndex, in: sanitized)
+      sanitized = regex.stringByReplacingMatches(
+        in: sanitized,
+        range: fullRange,
+        withTemplate: "\u{2009}$1"
+      )
+    }
+
+    let hasInlineSyntax = sanitized.contains("*")
+      || sanitized.contains("_")
+      || sanitized.contains("`")
+      || sanitized.contains("~")
+      || sanitized.contains("[")
+      || sanitized.contains("<")
+      || sanitized.contains("\\")
+    guard hasInlineSyntax else { return sanitized }
+
+    var options = AttributedString.MarkdownParsingOptions()
+    options.interpretedSyntax = .inlineOnlyPreservingWhitespace
+    if let attributed = try? AttributedString(markdown: sanitized, options: options) {
+      return String(attributed.characters)
+    }
+    return MacAnswerContentParser.plainTableCellText(sanitized)
+  }
+
+  static func stripMarkdownImages(_ text: String) -> String {
+    guard text.contains("![") else { return text }
+    var result = ""
+    result.reserveCapacity(text.count)
+    var index = text.startIndex
+
+    while index < text.endIndex {
+      if text[index] == "!",
+        let bracketOpen = text.index(index, offsetBy: 1, limitedBy: text.endIndex),
+        bracketOpen < text.endIndex,
+        text[bracketOpen] == "["
+      {
+        var cursor = text.index(after: bracketOpen)
+        var bracketDepth = 1
+        while cursor < text.endIndex && bracketDepth > 0 {
+          let ch = text[cursor]
+          if ch == "\\", let next = text.index(cursor, offsetBy: 1, limitedBy: text.endIndex), next < text.endIndex {
+            cursor = text.index(after: next)
+            continue
+          }
+          if ch == "[" { bracketDepth += 1 }
+          else if ch == "]" { bracketDepth -= 1 }
+          cursor = text.index(after: cursor)
+        }
+        if bracketDepth == 0, cursor < text.endIndex, text[cursor] == "(" {
+          var parenCursor = text.index(after: cursor)
+          var parenDepth = 1
+          while parenCursor < text.endIndex && parenDepth > 0 {
+            let ch = text[parenCursor]
+            if ch == "\\", let next = text.index(parenCursor, offsetBy: 1, limitedBy: text.endIndex), next < text.endIndex {
+              parenCursor = text.index(after: next)
+              continue
+            }
+            if ch == "(" { parenDepth += 1 }
+            else if ch == ")" { parenDepth -= 1 }
+            parenCursor = text.index(after: parenCursor)
+          }
+          if parenDepth == 0 {
+            index = parenCursor
+            continue
+          }
+        }
+      }
+      result.append(text[index])
+      index = text.index(after: index)
+    }
+    return result
+  }
+
+  private static func stripInlineMath(_ text: String) -> String {
+    guard text.contains("$") || text.contains("\\(") else { return text }
+    var result = text
+    let patterns = [
+      #"(?<![\\$\d])\$(?![$\s])(?:\\.|[^$\n])+(?<!\s)(?<!\\)\$(?![$\d])"#,
+      #"(?<![\\$\d])\$[ \t]+(?:(?:\\.|[^$\n])*?[\\^_={}+<>](?:\\.|[^$\n])*?)[ \t]+\$(?![$\d])"#,
+      #"\\\((?:\\(?![)])|[^\\\n])+\\\)"#,
+    ]
+    for pattern in patterns {
+      result = result.replacingOccurrences(of: pattern, with: "", options: .regularExpression)
+    }
+    return result
+  }
+
+  private static func isThematicBreak(_ trimmed: String) -> Bool {
+    guard trimmed.count >= 3 else { return false }
+    var marker: Character?
+    var count = 0
+    for ch in trimmed {
+      if ch == " " || ch == "\t" { continue }
+      if ch == "-" || ch == "*" || ch == "_" {
+        if let existing = marker, existing != ch { return false }
+        marker = ch
+        count += 1
+      } else {
+        return false
+      }
+    }
+    return count >= 3
+  }
+
+  private static func parseHeading(_ trimmed: String) -> String? {
+    var level = 0
+    var cursor = trimmed.startIndex
+    while cursor < trimmed.endIndex, trimmed[cursor] == "#", level < 6 {
+      level += 1
+      cursor = trimmed.index(after: cursor)
+    }
+    guard level > 0, cursor < trimmed.endIndex, trimmed[cursor] == " " || trimmed[cursor] == "\t" else {
+      return nil
+    }
+    var content = String(trimmed[cursor...]).trimmingCharacters(in: .whitespaces)
+    while content.hasSuffix("#") {
+      let withoutHash = content.dropLast()
+      if withoutHash.isEmpty || withoutHash.last == " " || withoutHash.last == "\t" || withoutHash.last == "#" {
+        content = String(withoutHash)
+      } else {
+        break
+      }
+    }
+    content = content.trimmingCharacters(in: .whitespaces)
+    return content.isEmpty ? nil : content
+  }
+
+  private static func parseListItem(_ line: String) -> String? {
+    var cursor = line.startIndex
+    while cursor < line.endIndex, line[cursor] == " " || line[cursor] == "\t" {
+      cursor = line.index(after: cursor)
+    }
+    guard cursor < line.endIndex else { return nil }
+    let remainder = line[cursor...]
+
+    if let first = remainder.first, first == "-" || first == "*" || first == "+" {
+      let afterMarker = remainder.index(after: remainder.startIndex)
+      if afterMarker < remainder.endIndex, remainder[afterMarker] == " " || remainder[afterMarker] == "\t" {
+        let body = String(remainder[remainder.index(after: afterMarker)...])
+        if body.hasPrefix("[ ] ") || body.hasPrefix("[x] ") || body.hasPrefix("[X] ") {
+          return String(body.dropFirst(4))
+        }
+        return body
+      }
+    }
+
+    var digitEnd = remainder.startIndex
+    var digitCount = 0
+    while digitEnd < remainder.endIndex, remainder[digitEnd].isASCII, remainder[digitEnd].isNumber, digitCount < 9 {
+      digitCount += 1
+      digitEnd = remainder.index(after: digitEnd)
+    }
+    if digitCount > 0, digitEnd < remainder.endIndex {
+      let delimiter = remainder[digitEnd]
+      if delimiter == "." || delimiter == ")" {
+        let afterDelimiter = remainder.index(after: digitEnd)
+        if afterDelimiter < remainder.endIndex, remainder[afterDelimiter] == " " || remainder[afterDelimiter] == "\t" {
+          return String(remainder[remainder.index(after: afterDelimiter)...])
+        }
+      }
+    }
+
+    return nil
   }
 
   static func applyHighlights(

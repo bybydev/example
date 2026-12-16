@@ -756,8 +756,13 @@ struct AnswerContentParserTests {
     #expect(base != differentFont)
   }
 
-  @Test("iOS in-chat find indexes snippets across content and reasoning and steps cleanly")
+  @Test("iOS in-chat find indexes only user-facing text and steps cleanly across all occurrences")
   func iosInChatFindSupport() {
+    let system = ChatMessage(
+      role: .system,
+      content: "System prompt help should never match.",
+      status: .complete
+    )
     let first = ChatMessage(
       role: .user,
       content: "Can you help me with Swift?\n\nSpecifically\t  help with actors.",
@@ -765,20 +770,50 @@ struct AnswerContentParserTests {
     )
     let second = ChatMessage(
       role: .assistant,
-      content: "Audio and UI animation help, so a text-to-speech app can demo well.",
-      reasoning: "Mention how actors help isolate state.",
+      content: """
+      ## Helpful Guide
+
+      Audio and [UI animation help](https://hidden.example.com/help-url), plus ![help-img](data:image/png;base64,aGVscA==).
+
+      ```swift
+      let note = "code help"
+      ```
+
+      ```mermaid
+      graph TD
+        A[help] --> B[done]
+      ```
+
+      $$\\frac{help}{2}$$
+
+      | Topic | Note |
+      | --- | --- |
+      | Actors | Table **help** |
+      """,
+      reasoning: "Internal reasoning help should never appear in find results.",
       status: .complete
     )
 
-    let index = ChatInChatFindSupport.search(query: "help", in: [first, second])
-    #expect(index.totalMatches == 4)
+    let index = ChatInChatFindSupport.search(query: "help", in: [system, first, second])
+    // 2 in user message + 4 in assistant visible text (heading "Helpful", link label, code block, table cell).
+    // Excludes: system message, reasoning, hidden link URL, image alt/URI, mermaid, display LaTeX.
+    #expect(index.totalMatches == 6)
     #expect(index.matches[0].messageID == first.id)
-    #expect(index.matches[0].isReasoning == false)
+    #expect(index.matches[0].occurrenceInMessage == 0)
     #expect(index.matches[1].messageID == first.id)
+    #expect(index.matches[1].occurrenceInMessage == 1)
     #expect(index.matches[2].messageID == second.id)
-    #expect(index.matches[2].isReasoning == false)
-    #expect(index.matches[3].messageID == second.id)
-    #expect(index.matches[3].isReasoning == true)
+    #expect(index.matches[2].occurrenceInMessage == 0)
+    #expect(index.matches[5].messageID == second.id)
+    #expect(index.matches[5].occurrenceInMessage == 3)
+
+    // Hidden syntax / URLs / reasoning / fence language never match.
+    #expect(ChatInChatFindSupport.search(query: "hidden.example.com", in: [second]).totalMatches == 0)
+    #expect(ChatInChatFindSupport.search(query: "aGVscA", in: [second]).totalMatches == 0)
+    #expect(ChatInChatFindSupport.search(query: "Internal reasoning", in: [second]).totalMatches == 0)
+    #expect(ChatInChatFindSupport.search(query: "swift", in: [second]).totalMatches == 0)
+    #expect(ChatInChatFindSupport.search(query: "frac", in: [second]).totalMatches == 0)
+    #expect(ChatInChatFindSupport.search(query: "graph TD", in: [second]).totalMatches == 0)
 
     // Verify exact match offset survives newline/whitespace normalization.
     let secondHit = index.matches[1]
@@ -787,15 +822,15 @@ struct AnswerContentParserTests {
     #expect(String(secondHit.snippet[start..<end]).lowercased() == "help")
     #expect(!secondHit.snippet.contains("\n"))
 
-    // Snippet-mode wrapping navigation.
-    #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: -1, count: 4) == 3)
-    #expect(ChatInChatFindSupport.nextMatchIndex(current: 3, delta: 1, count: 4) == 0)
+    // Per-block counts stay aligned with total assistant matches.
+    let prepared = PreparedMarkdownMessage(source: second.content)
+    let blockSum = prepared.blocks.reduce(0) { $0 + ChatInChatFindSupport.matchCount(in: $1, query: "help") }
+    #expect(blockSum == 4)
 
-    // Transcript-mode distinct-message navigation.
-    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 0, delta: 1, matches: index.matches) == 2)
-    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 1, delta: 1, matches: index.matches) == 2)
-    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 2, delta: -1, matches: index.matches) == 0)
-    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 0, delta: -1, matches: index.matches) == 2)
+    // Wrapping occurrence navigation across every match (including same-message matches).
+    #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: -1, count: 6) == 5)
+    #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: 1, count: 6) == 1)
+    #expect(ChatInChatFindSupport.nextMatchIndex(current: 5, delta: 1, count: 6) == 0)
 
     // Empty / whitespace-only query produces no matches.
     #expect(ChatInChatFindSupport.search(query: "   \n", in: [first, second]).totalMatches == 0)

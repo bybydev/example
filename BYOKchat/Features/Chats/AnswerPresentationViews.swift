@@ -60,6 +60,8 @@ struct HighlightedCodeBlock: View {
   let language: String?
   let content: String
   var isComplete: Bool = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
@@ -73,7 +75,13 @@ struct HighlightedCodeBlock: View {
   }
 
   var body: some View {
-    let preview = HighlightedCodeBlockSupport.preview(for: content, isExpanded: isExpanded)
+    let autoExpandedForFind = !isExpanded
+      && !findQuery.isEmpty
+      && ChatInChatFindSupport.containsMatch(in: content, query: findQuery)
+    let preview = HighlightedCodeBlockSupport.preview(
+      for: content,
+      isExpanded: isExpanded || autoExpandedForFind
+    )
 
     VStack(spacing: 0) {
       header
@@ -88,13 +96,15 @@ struct HighlightedCodeBlock: View {
           language: language,
           colorScheme: colorScheme,
           fontSize: codeFontSize,
-          isComplete: isComplete
+          isComplete: isComplete,
+          findQuery: findQuery,
+          activeFindOccurrence: activeFindOccurrence
         )
         .padding(14)
       }
       .scrollIndicators(.visible)
 
-      if preview.isLong {
+      if preview.isLong && !autoExpandedForFind {
         Rectangle()
           .fill(theme.borderColor)
           .frame(height: 0.5)
@@ -174,14 +184,41 @@ private struct HighlightedCodeText: View {
   let colorScheme: ColorScheme
   let fontSize: CGFloat
   var isComplete: Bool = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   @State private var highlighted: AttributedString?
   @State private var highlightedKey: RenderKey?
 
   var body: some View {
+    let hasFindMatches = !findQuery.isEmpty
+      && ChatInChatFindSupport.containsMatch(in: code, query: findQuery)
     Group {
       if let highlighted, highlightedKey == renderKey {
-        Text(highlighted)
+        if hasFindMatches {
+          Text(
+            ChatInChatFindSupport.applyHighlights(
+              to: highlighted,
+              query: findQuery,
+              highlightColor: ChatInChatFindSupport.matchHighlightColor(for: colorScheme),
+              activeColor: ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme),
+              activeOccurrence: activeFindOccurrence
+            )
+          )
+        } else {
+          Text(highlighted)
+        }
+      } else if hasFindMatches {
+        Text(
+          ChatInChatFindSupport.applyHighlights(
+            to: AttributedString(code),
+            query: findQuery,
+            highlightColor: ChatInChatFindSupport.matchHighlightColor(for: colorScheme),
+            activeColor: ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme),
+            activeOccurrence: activeFindOccurrence
+          )
+        )
+        .font(.system(size: fontSize, design: .monospaced))
       } else {
         Text(code)
           .font(.system(size: fontSize, design: .monospaced))

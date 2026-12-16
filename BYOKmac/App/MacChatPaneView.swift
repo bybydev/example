@@ -176,7 +176,8 @@ struct MacChatPane: View {
   private func advanceInChatFind(delta: Int, index: MacTranscriptFindIndex) {
     guard !index.matches.isEmpty else { return }
     let count = index.matches.count
-    let next = (activeFindMatchIndex + delta % count + count) % count
+    let base = min(max(activeFindMatchIndex, 0), count - 1)
+    let next = ((base + delta) % count + count) % count
     activeFindMatchIndex = next
     findScrollTarget = MacTranscriptFindScrollTarget(messageID: index.matches[next].messageID)
   }
@@ -261,7 +262,9 @@ struct MacChatPane: View {
       .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: headerConversationID)
       .zIndex(1)
 
-      let currentMessages = chats.conversation(conversationID)?.messages ?? []
+      let currentMessages = showingInChatFind
+        ? (chats.conversation(conversationID)?.messages ?? []).map { chats.displayMessage($0) }
+        : []
       let findIndex = showingInChatFind
         ? MacTranscriptFindSupport.search(query: inChatFindQuery, in: currentMessages)
         : .empty
@@ -366,10 +369,14 @@ struct MacChatPane: View {
           activeFindMatchIndex = 0
           let updated = MacTranscriptFindSupport.search(
             query: inChatFindQuery,
-            in: chats.conversation(conversationID)?.messages ?? []
+            in: (chats.conversation(conversationID)?.messages ?? []).map {
+              chats.displayMessage($0)
+            }
           )
           if let first = updated.matches.first {
             findScrollTarget = MacTranscriptFindScrollTarget(messageID: first.messageID)
+          } else {
+            findScrollTarget = nil
           }
         }
         .onChange(of: conversationID) { _, _ in
@@ -1874,6 +1881,17 @@ struct MacTranscriptView: View {
       .onChange(of: findScrollTarget) { _, target in
         guard isActive, let target else { return }
         scrollState.followsLatest = false
+        if let targetIndex = messages.firstIndex(where: { $0.id == target.messageID }) {
+          let requiredRange = MacChatMessageWindowPolicy.visibleRange(
+            totalCount: messages.count,
+            visibleCount: visibleMessageLimit,
+            targetMessageIndex: targetIndex
+          )
+          let requiredCount = messages.count - requiredRange.lowerBound
+          if requiredCount > visibleMessageLimit {
+            visibleMessageLimit = requiredCount
+          }
+        }
         pendingScrollTarget = PendingScrollTarget(messageID: target.messageID)
       }
       .task(id: pendingEarlierAnchorID) {

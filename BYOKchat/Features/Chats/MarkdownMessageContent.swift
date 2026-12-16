@@ -184,6 +184,8 @@ struct MarkdownMessageContent: View {
   /// bubbles so the capsule shrinks to its content instead of filling the row.
   var fillsWidth = true
   var isStreaming = false
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
@@ -196,10 +198,20 @@ struct MarkdownMessageContent: View {
       : MarkdownParseCache.shared.prepare(for: text)
 
     let blockCount = prepared.blocks.count
+    let blockOffsets = blockOccurrenceOffsets(for: prepared.blocks)
 
     VStack(alignment: .leading, spacing: 12) {
       ForEach(Array(prepared.blocks.enumerated()), id: \.offset) { offset, block in
-        blockView(block, isTrailingBlock: offset == blockCount - 1)
+        let localActive = localOccurrence(
+          globalActive: activeFindOccurrence,
+          startOffset: blockOffsets[offset].start,
+          count: blockOffsets[offset].count
+        )
+        blockView(
+          block,
+          isTrailingBlock: offset == blockCount - 1,
+          localActiveOccurrence: localActive
+        )
       }
     }
     .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
@@ -232,10 +244,55 @@ struct MarkdownMessageContent: View {
     return segmentIndex < segmentCount - 1
   }
 
+  private func blockOccurrenceOffsets(
+    for blocks: [PreparedMarkdownMessage.Block]
+  ) -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: blocks.count)
+    }
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(blocks.count)
+    var running = 0
+    for block in blocks {
+      let count = ChatInChatFindSupport.matchCount(in: block, query: findQuery)
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  private func segmentOccurrenceOffsets(
+    for segments: [PreparedMarkdownMessage.Segment]
+  ) -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: segments.count)
+    }
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(segments.count)
+    var running = 0
+    for segment in segments {
+      let count = ChatInChatFindSupport.matchCount(inMarkdownSegment: segment.text, query: findQuery)
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  private func localOccurrence(
+    globalActive: Int?,
+    startOffset: Int,
+    count: Int
+  ) -> Int? {
+    guard let globalActive, count > 0 else { return nil }
+    let local = globalActive - startOffset
+    return (local >= 0 && local < count) ? local : nil
+  }
+
   @ViewBuilder
   private func blockView(
     _ block: PreparedMarkdownMessage.Block,
-    isTrailingBlock: Bool
+    isTrailingBlock: Bool,
+    localActiveOccurrence: Int?
   ) -> some View {
     switch block {
     case .markdown(let segments):
@@ -248,11 +305,18 @@ struct MarkdownMessageContent: View {
             isTrailingBlock: isTrailingBlock,
             segmentIndex: 0,
             segmentCount: segmentCount
-          )
+          ),
+          localActiveOccurrence: localActiveOccurrence
         )
       } else {
+        let segmentOffsets = segmentOccurrenceOffsets(for: segments)
         VStack(alignment: .leading, spacing: 10) {
           ForEach(Array(segments.enumerated()), id: \.offset) { offset, segment in
+            let segLocalActive = localOccurrence(
+              globalActive: localActiveOccurrence,
+              startOffset: segmentOffsets[offset].start,
+              count: segmentOffsets[offset].count
+            )
             markdownSegmentView(
               segment,
               allowLaTeX: Self.allowsInlineLaTeX(
@@ -260,7 +324,8 @@ struct MarkdownMessageContent: View {
                 isTrailingBlock: isTrailingBlock,
                 segmentIndex: offset,
                 segmentCount: segmentCount
-              )
+              ),
+              localActiveOccurrence: segLocalActive
             )
           }
         }
@@ -271,7 +336,13 @@ struct MarkdownMessageContent: View {
       if AnswerContentParser.isMermaidLanguage(language) {
         MermaidAnswerView(source: content, isComplete: blockComplete)
       } else {
-        HighlightedCodeBlock(language: language, content: content, isComplete: blockComplete)
+        HighlightedCodeBlock(
+          language: language,
+          content: content,
+          isComplete: blockComplete,
+          findQuery: findQuery,
+          activeFindOccurrence: localActiveOccurrence
+        )
       }
 
     case .math(let expression, let isClosed):
@@ -282,7 +353,9 @@ struct MarkdownMessageContent: View {
       MarkdownTableView(
         table: table,
         fillsWidth: fillsWidth,
-        isComplete: blockComplete
+        isComplete: blockComplete,
+        findQuery: findQuery,
+        activeFindOccurrence: localActiveOccurrence
       )
     }
   }
@@ -290,9 +363,21 @@ struct MarkdownMessageContent: View {
   @ViewBuilder
   private func markdownSegmentView(
     _ segment: PreparedMarkdownMessage.Segment,
-    allowLaTeX: Bool
+    allowLaTeX: Bool,
+    localActiveOccurrence: Int?
   ) -> some View {
-    if segment.useLaTeX, allowLaTeX {
+    let segmentMatches = !findQuery.isEmpty
+      && ChatInChatFindSupport.matchCount(inMarkdownSegment: segment.text, query: findQuery) > 0
+
+    if segmentMatches {
+      HighlightedMarkdownSegmentView(
+        markdown: segment.text,
+        bodyFontSize: bodyFontSize,
+        fillsWidth: fillsWidth,
+        findQuery: findQuery,
+        activeFindOccurrence: localActiveOccurrence
+      )
+    } else if segment.useLaTeX, allowLaTeX {
       LaTeX(segment.text)
         .parsingMode(.onlyEquations)
         .blockMode(.blockViews)
@@ -508,6 +593,283 @@ struct MarkdownMessageContent: View {
   }
 }
 
+// MARK: - Highlighted Markdown Segment (In-Chat Find)
+
+private struct HighlightedMarkdownSegmentView: View {
+  let markdown: String
+  let bodyFontSize: CGFloat
+  let fillsWidth: Bool
+  let findQuery: String
+  let activeFindOccurrence: Int?
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+
+  private var highlightColor: Color {
+    ChatInChatFindSupport.matchHighlightColor(for: colorScheme)
+  }
+
+  private var activeColor: Color {
+    ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme)
+  }
+
+  var body: some View {
+    let blocks = ChatInChatFindSupport.parseMarkdownBlocks(markdown)
+    let offsets = blockOccurrenceOffsets(for: blocks)
+
+    VStack(alignment: .leading, spacing: 10) {
+      ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+        let localActive = localOccurrence(
+          globalActive: activeFindOccurrence,
+          startOffset: offsets[index].start,
+          count: offsets[index].count
+        )
+        renderBlock(block, localActiveOccurrence: localActive)
+      }
+    }
+    .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+  }
+
+  private func blockOccurrenceOffsets(
+    for blocks: [ChatInChatFindMarkdownBlock]
+  ) -> [(start: Int, count: Int)] {
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(blocks.count)
+    var running = 0
+    for block in blocks {
+      let count = blockMatchCount(block)
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  private func blockMatchCount(_ block: ChatInChatFindMarkdownBlock) -> Int {
+    switch block {
+    case .thematicBreak:
+      return 0
+    case .heading(_, let text), .blockquote(let text), .paragraph(let text):
+      let plain = ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: text)
+      return ChatInChatFindSupport.matchCount(in: plain, query: findQuery)
+    case .list(let items):
+      return items.reduce(0) { partial, item in
+        let plain = ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: item.body)
+        return partial + ChatInChatFindSupport.matchCount(in: plain, query: findQuery)
+      }
+    }
+  }
+
+  private func localOccurrence(
+    globalActive: Int?,
+    startOffset: Int,
+    count: Int
+  ) -> Int? {
+    guard let globalActive, count > 0 else { return nil }
+    let local = globalActive - startOffset
+    return (local >= 0 && local < count) ? local : nil
+  }
+
+  @ViewBuilder
+  private func renderBlock(
+    _ block: ChatInChatFindMarkdownBlock,
+    localActiveOccurrence: Int?
+  ) -> some View {
+    switch block {
+    case .thematicBreak:
+      Rectangle()
+        .fill(theme.borderColor.opacity(0.65))
+        .frame(height: 1)
+        .padding(.vertical, 4)
+
+    case .heading(let level, let text):
+      let fontSize = headingFontSize(for: level)
+      let weight: Font.Weight = level <= 2 ? .bold : .semibold
+      let foreground: Color = switch level {
+      case 5: theme.secondaryForegroundColor
+      case 6: theme.accentColor
+      default: theme.primaryForegroundColor
+      }
+      Text(
+        highlightedInlineAttributed(
+          text,
+          fontSize: fontSize,
+          isBold: true,
+          localActiveOccurrence: localActiveOccurrence
+        )
+      )
+      .font(.system(size: fontSize, weight: weight))
+      .foregroundStyle(foreground)
+      .lineSpacing(fontSize * 0.08)
+      .fixedSize(horizontal: false, vertical: true)
+      .textSelection(.enabled)
+      .tint(theme.accentColor)
+      .padding(.top, level <= 2 ? 4 : 2)
+
+    case .blockquote(let text):
+      HStack(spacing: 0) {
+        RoundedRectangle(cornerRadius: 4, style: .continuous)
+          .fill(theme.accentColor.opacity(0.68))
+          .frame(width: 3)
+
+        Text(
+          highlightedInlineAttributed(
+            text,
+            fontSize: bodyFontSize,
+            isBold: false,
+            localActiveOccurrence: localActiveOccurrence
+          )
+        )
+        .font(.system(size: bodyFontSize))
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .lineSpacing(bodyFontSize * 0.22)
+        .fixedSize(horizontal: false, vertical: true)
+        .textSelection(.enabled)
+        .tint(theme.accentColor)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+      }
+      .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+      .background(
+        theme.surfaceColor.opacity(0.72),
+        in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+      )
+
+    case .list(let items):
+      let itemOffsets = listItemOccurrenceOffsets(for: items)
+      VStack(alignment: .leading, spacing: 6) {
+        ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+          let itemLocalActive = localOccurrence(
+            globalActive: localActiveOccurrence,
+            startOffset: itemOffsets[index].start,
+            count: itemOffsets[index].count
+          )
+          HStack(alignment: .firstTextBaseline, spacing: 8) {
+            listMarker(for: item)
+            Text(
+              highlightedInlineAttributed(
+                item.body,
+                fontSize: bodyFontSize,
+                isBold: false,
+                localActiveOccurrence: itemLocalActive
+              )
+            )
+            .font(.system(size: bodyFontSize))
+            .foregroundStyle(theme.primaryForegroundColor)
+            .lineSpacing(bodyFontSize * 0.18)
+            .fixedSize(horizontal: false, vertical: true)
+            .textSelection(.enabled)
+            .tint(theme.accentColor)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+          }
+          .padding(.leading, CGFloat(min(item.indentLevel, 6)) * 16)
+        }
+      }
+
+    case .paragraph(let text):
+      Text(
+        highlightedInlineAttributed(
+          text,
+          fontSize: bodyFontSize,
+          isBold: false,
+          localActiveOccurrence: localActiveOccurrence
+        )
+      )
+      .font(.system(size: bodyFontSize))
+      .foregroundStyle(theme.primaryForegroundColor)
+      .lineSpacing(bodyFontSize * 0.22)
+      .fixedSize(horizontal: false, vertical: true)
+      .textSelection(.enabled)
+      .tint(theme.accentColor)
+      .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+    }
+  }
+
+  private func listItemOccurrenceOffsets(
+    for items: [ChatInChatFindMarkdownListItem]
+  ) -> [(start: Int, count: Int)] {
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(items.count)
+    var running = 0
+    for item in items {
+      let plain = ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: item.body)
+      let count = ChatInChatFindSupport.matchCount(in: plain, query: findQuery)
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  @ViewBuilder
+  private func listMarker(for item: ChatInChatFindMarkdownListItem) -> some View {
+    switch item.kind {
+    case .unordered:
+      Text(item.indentLevel == 0 ? "•" : (item.indentLevel == 1 ? "◦" : "▪"))
+        .font(.system(size: bodyFontSize, weight: .semibold))
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .frame(minWidth: 16, alignment: .trailing)
+    case .ordered(let marker):
+      Text(marker)
+        .font(.system(size: bodyFontSize, weight: .medium).monospacedDigit())
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .frame(minWidth: 20, alignment: .trailing)
+    case .task(let completed):
+      Image(systemName: completed ? "checkmark.circle.fill" : "circle")
+        .font(.system(size: 14, weight: .semibold))
+        .foregroundStyle(completed ? theme.accentColor : theme.secondaryForegroundColor)
+        .frame(minWidth: 20, alignment: .trailing)
+    }
+  }
+
+  private func headingFontSize(for level: Int) -> CGFloat {
+    switch level {
+    case 1: bodyFontSize * 1.48
+    case 2: bodyFontSize * 1.28
+    case 3: bodyFontSize * 1.12
+    case 4: bodyFontSize * 1.02
+    case 5: bodyFontSize * 0.94
+    default: bodyFontSize * 0.88
+    }
+  }
+
+  private func highlightedInlineAttributed(
+    _ raw: String,
+    fontSize: CGFloat,
+    isBold: Bool,
+    localActiveOccurrence: Int?
+  ) -> AttributedString {
+    let sanitized = ChatInChatFindSupport.stripMarkdownImages(raw)
+    var options = AttributedString.MarkdownParsingOptions()
+    options.interpretedSyntax = .inlineOnlyPreservingWhitespace
+    var attributed = (try? AttributedString(markdown: sanitized, options: options))
+      ?? AttributedString(sanitized)
+
+    let runs = Array(attributed.runs)
+    for run in runs {
+      let range = run.range
+      if let intent = run.inlinePresentationIntent, intent.contains(.code) {
+        let bold = isBold || intent.contains(.stronglyEmphasized)
+        attributed[range].swiftUI.font = .system(
+          size: max(11, fontSize * 0.87),
+          weight: bold ? .semibold : .regular,
+          design: .monospaced
+        )
+        attributed[range].swiftUI.backgroundColor = theme.elevatedSurfaceColor
+      }
+      if run.link != nil {
+        attributed[range].swiftUI.foregroundColor = theme.accentColor
+      }
+    }
+
+    return ChatInChatFindSupport.applyHighlights(
+      to: attributed,
+      query: findQuery,
+      highlightColor: highlightColor,
+      activeColor: activeColor,
+      activeOccurrence: localActiveOccurrence
+    )
+  }
+}
+
 // MARK: - Markdown Tables
 
 private struct MarkdownTablePalette {
@@ -558,6 +920,8 @@ struct MarkdownTableView: View {
   let table: ParsedMarkdownTable
   var fillsWidth = true
   var isComplete = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
@@ -613,7 +977,9 @@ struct MarkdownTableView: View {
           totalWidth: metrics.totalWidth,
           fontSize: cellFontSize,
           palette: palette,
-          allowLaTeX: isComplete
+          allowLaTeX: isComplete,
+          findQuery: findQuery,
+          activeFindOccurrence: activeFindOccurrence
         )
         .padding(.bottom, metrics.overflowsViewport ? 6 : 0)
       }
@@ -741,11 +1107,54 @@ private struct MarkdownTableGrid: View {
   let fontSize: CGFloat
   let palette: MarkdownTablePalette
   var allowLaTeX = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
+
+  private func cellOffsets() -> (headers: [(start: Int, count: Int)], rows: [[(start: Int, count: Int)]]) {
+    guard !findQuery.isEmpty else {
+      let emptyHeaders = Array(repeating: (0, 0), count: columnWidths.count)
+      let emptyRows = table.rows.map { _ in Array(repeating: (0, 0), count: columnWidths.count) }
+      return (emptyHeaders, emptyRows)
+    }
+    var running = 0
+    var headerOffsets: [(start: Int, count: Int)] = []
+    headerOffsets.reserveCapacity(columnWidths.count)
+    for colIndex in 0..<columnWidths.count {
+      let text = colIndex < table.headers.count ? table.headers[colIndex] : ""
+      let plain = ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: text)
+      let count = ChatInChatFindSupport.matchCount(in: plain, query: findQuery)
+      headerOffsets.append((running, count))
+      running += count
+    }
+    var rowOffsets: [[(start: Int, count: Int)]] = []
+    rowOffsets.reserveCapacity(table.rows.count)
+    for row in table.rows {
+      var cols: [(start: Int, count: Int)] = []
+      cols.reserveCapacity(columnWidths.count)
+      for colIndex in 0..<columnWidths.count {
+        let text = colIndex < row.count ? row[colIndex] : ""
+        let plain = ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: text)
+        let count = ChatInChatFindSupport.matchCount(in: plain, query: findQuery)
+        cols.append((running, count))
+        running += count
+      }
+      rowOffsets.append(cols)
+    }
+    return (headerOffsets, rowOffsets)
+  }
+
+  private func localOccurrence(start: Int, count: Int) -> Int? {
+    guard let activeFindOccurrence, count > 0 else { return nil }
+    let local = activeFindOccurrence - start
+    return (local >= 0 && local < count) ? local : nil
+  }
 
   var body: some View {
+    let offsets = cellOffsets()
     VStack(alignment: .leading, spacing: 0) {
       rowView(
         cells: table.headers,
+        offsets: offsets.headers,
         isHeader: true,
         background: palette.headerRowBackground
       )
@@ -758,6 +1167,7 @@ private struct MarkdownTableGrid: View {
         ForEach(Array(table.rows.enumerated()), id: \.offset) { rowIndex, row in
           rowView(
             cells: row,
+            offsets: offsets.rows[rowIndex],
             isHeader: false,
             background: rowIndex.isMultiple(of: 2)
               ? palette.evenRowBackground
@@ -791,6 +1201,7 @@ private struct MarkdownTableGrid: View {
 
   private func rowView(
     cells: [String],
+    offsets: [(start: Int, count: Int)],
     isHeader: Bool,
     background: Color
   ) -> some View {
@@ -798,6 +1209,7 @@ private struct MarkdownTableGrid: View {
       ForEach(Array(columnWidths.enumerated()), id: \.offset) { colIndex, columnWidth in
         let cellText = colIndex < cells.count ? cells[colIndex] : ""
         let alignment = colIndex < table.alignments.count ? table.alignments[colIndex] : .leading
+        let cellOffset = colIndex < offsets.count ? offsets[colIndex] : (0, 0)
 
         MarkdownTableCellView(
           text: cellText,
@@ -806,7 +1218,9 @@ private struct MarkdownTableGrid: View {
           fontSize: isHeader ? max(11.5, fontSize * 0.96) : fontSize,
           columnWidth: columnWidth,
           codeChipBackground: palette.codeChipBackground,
-          allowLaTeX: allowLaTeX
+          allowLaTeX: allowLaTeX,
+          findQuery: findQuery,
+          activeFindOccurrence: localOccurrence(start: cellOffset.start, count: cellOffset.count)
         )
       }
     }
@@ -822,8 +1236,11 @@ private struct MarkdownTableCellView: View {
   let columnWidth: CGFloat
   let codeChipBackground: Color
   var allowLaTeX = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
 
   private var textAlignment: TextAlignment {
     switch alignment {
@@ -853,10 +1270,39 @@ private struct MarkdownTableCellView: View {
 
   @ViewBuilder
   private var cellContent: some View {
+    let hasFindMatch = !findQuery.isEmpty
+      && ChatInChatFindSupport.containsMatch(
+        in: ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: text),
+        query: findQuery
+      )
+
     if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
       Text(" ")
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .accessibilityHidden(true)
+    } else if hasFindMatch {
+      let sanitized = ChatInChatFindSupport.stripMarkdownImages(text)
+      let base = MarkdownTableCellFormatter.attributedString(
+        for: sanitized,
+        fontSize: fontSize,
+        isHeader: isHeader,
+        accentColor: theme.accentColor,
+        codeChipBackground: codeChipBackground
+      ) ?? AttributedString(sanitized)
+      let highlighted = ChatInChatFindSupport.applyHighlights(
+        to: base,
+        query: findQuery,
+        highlightColor: ChatInChatFindSupport.matchHighlightColor(for: colorScheme),
+        activeColor: ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme),
+        activeOccurrence: activeFindOccurrence
+      )
+      Text(highlighted)
+        .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
+        .monospacedDigit()
+        .foregroundStyle(theme.primaryForegroundColor)
+        .lineSpacing(2)
+        .textSelection(.enabled)
+        .tint(theme.accentColor)
     } else if text.contains("![") {
       Markdown(text)
         .markdownImageProvider(MarkdownResponseImageProvider())

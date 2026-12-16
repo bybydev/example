@@ -40,22 +40,43 @@ struct MacTranscriptRendererSupportTests {
     #expect(!reloaded.canDecreaseTranscriptFontSize)
   }
 
-  @Test("In-conversation find indexes matches across message content and reasoning")
+  @Test("In-conversation find indexes only user-facing text and matches per-block counts")
   func inChatFindIndexesMatches() {
+    let system = ChatMessage(role: .system, content: "System swift instructions", status: .complete)
     let first = ChatMessage(role: .user, content: "Explain Swift concurrency", status: .complete)
     let second = ChatMessage(
       role: .assistant,
-      content: "Swift uses structured concurrency. SWIFT actors isolate state.",
-      reasoning: "Need to mention swift tasks",
+      content: """
+      [Swift](https://hidden.example.com/swift-url) uses structured concurrency.
+
+      ```swift
+      let lang = "SWIFT"
+      ```
+
+      | Language | Feature |
+      | --- | --- |
+      | Swift | Actors |
+      """,
+      reasoning: "Need to mention swift tasks in hidden reasoning",
       status: .complete
     )
 
-    let index = MacTranscriptFindSupport.search(query: "swift", in: [first, second])
+    let index = MacTranscriptFindSupport.search(query: "swift", in: [system, first, second])
+    // 1 in user message + 3 in assistant visible text (link label, code body, table cell).
+    // Excludes: system message, reasoning, hidden link URL, code fence language tag.
     #expect(index.totalMatches == 4)
+    #expect(index.countsByMessageID[system.id] == nil)
     #expect(index.countsByMessageID[first.id] == 1)
     #expect(index.countsByMessageID[second.id] == 3)
     #expect(index.matches[0] == MacTranscriptFindMatch(messageID: first.id, occurrenceInMessage: 0))
     #expect(index.matches[3] == MacTranscriptFindMatch(messageID: second.id, occurrenceInMessage: 2))
+
+    #expect(MacTranscriptFindSupport.search(query: "hidden.example.com", in: [second]).totalMatches == 0)
+    #expect(MacTranscriptFindSupport.search(query: "hidden reasoning", in: [second]).totalMatches == 0)
+
+    let blocks = MacAnswerContentParser.parse(second.content)
+    let blockSum = blocks.reduce(0) { $0 + MacTranscriptFindSupport.matchCount(in: $1, query: "swift") }
+    #expect(blockSum == index.countsByMessageID[second.id])
 
     #expect(MacTranscriptFindSupport.search(query: "   ", in: [first, second]).totalMatches == 0)
   }

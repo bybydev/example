@@ -650,6 +650,8 @@ struct ChatMessageView: View {
   var onOpenAttachment: ((ChatAttachment) -> Void)? = nil
   var hasActiveToolCalls: Bool = false
   var toolDisplayName: (String) -> String = { $0 }
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
   let edit: () -> Void
   let regenerate: () -> Void
   let copy: () -> Void
@@ -768,7 +770,11 @@ struct ChatMessageView: View {
       }
 
       if hasText {
-        UserMessageTextView(text: message.content)
+        UserMessageTextView(
+          text: message.content,
+          findQuery: findQuery,
+          activeFindOccurrence: activeFindOccurrence
+        )
           .padding(.horizontal, 15)
           .padding(.top, hasMedia ? 0 : 10)
           .padding(.bottom, 10)
@@ -1059,7 +1065,12 @@ struct ChatMessageView: View {
     }
 
     if !message.content.isEmpty {
-      MarkdownMessageContent(text: displayAssistantContent, isStreaming: isMessageStreaming)
+      MarkdownMessageContent(
+        text: displayAssistantContent,
+        isStreaming: isMessageStreaming,
+        findQuery: findQuery,
+        activeFindOccurrence: activeFindOccurrence
+      )
     } else if isActivityStreaming
       && (message.attachments?.isEmpty ?? true)
       && !summaryShowsLiveActivity
@@ -1314,25 +1325,50 @@ enum UserMessageTextSupport {
 /// and collapsing very long pasted prompts cleanly.
 private struct UserMessageTextView: View {
   let text: String
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
   @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 17
   @State private var isExpanded = false
   @State private var browserDestination: BrowserDestination?
 
   var body: some View {
-    let preview = UserMessageTextSupport.preview(for: text, isExpanded: isExpanded)
+    let autoExpandedForFind = !isExpanded
+      && !findQuery.isEmpty
+      && ChatInChatFindSupport.containsMatch(in: text, query: findQuery)
+    let preview = UserMessageTextSupport.preview(
+      for: text,
+      isExpanded: isExpanded || autoExpandedForFind
+    )
     let matches = UserMessageTextSupport.linkMatches(in: preview.displayedText)
+    let hasFindMatches = ChatInChatFindSupport.containsMatch(
+      in: preview.displayedText,
+      query: findQuery
+    )
 
     VStack(alignment: .leading, spacing: 6) {
-      if matches.isEmpty {
+      if matches.isEmpty && !hasFindMatches {
         Text(preview.displayedText)
           .font(.system(size: bodyFontSize))
           .foregroundStyle(theme.primaryForegroundColor)
           .lineSpacing(3)
           .fixedSize(horizontal: false, vertical: true)
       } else {
-        Text(attributedText(preview.displayedText, matches: matches))
+        let baseAttributed = matches.isEmpty
+          ? AttributedString(preview.displayedText)
+          : attributedText(preview.displayedText, matches: matches)
+        let highlighted = hasFindMatches
+          ? ChatInChatFindSupport.applyHighlights(
+            to: baseAttributed,
+            query: findQuery,
+            highlightColor: ChatInChatFindSupport.matchHighlightColor(for: colorScheme),
+            activeColor: ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme),
+            activeOccurrence: activeFindOccurrence
+          )
+          : baseAttributed
+        Text(highlighted)
           .font(.system(size: bodyFontSize))
           .foregroundStyle(theme.primaryForegroundColor)
           .lineSpacing(3)
@@ -1340,7 +1376,7 @@ private struct UserMessageTextView: View {
           .tint(theme.accentColor)
       }
 
-      if preview.isLong {
+      if preview.isLong && !autoExpandedForFind {
         Button {
           withAnimation(.snappy(duration: 0.2)) {
             isExpanded.toggle()
@@ -1958,7 +1994,6 @@ nonisolated struct ChatInChatFindMatch: Identifiable, Equatable, Sendable {
   let messageID: ChatMessageID
   let role: ChatMessageRole
   let occurrenceInMessage: Int
-  let isReasoning: Bool
   let snippet: String
   let matchStartOffset: Int
   let matchEndOffset: Int
@@ -1976,6 +2011,32 @@ nonisolated struct ChatInChatFindIndex: Equatable, Sendable {
 nonisolated struct ChatInChatFindScrollTarget: Equatable, Sendable {
   let id = UUID()
   let messageID: ChatMessageID
+  let needsLayoutSettle: Bool
+
+  init(messageID: ChatMessageID, needsLayoutSettle: Bool = false) {
+    self.messageID = messageID
+    self.needsLayoutSettle = needsLayoutSettle
+  }
+}
+
+nonisolated enum ChatInChatFindMarkdownListKind: Equatable, Sendable {
+  case unordered
+  case ordered(String)
+  case task(completed: Bool)
+}
+
+nonisolated struct ChatInChatFindMarkdownListItem: Equatable, Sendable {
+  let kind: ChatInChatFindMarkdownListKind
+  let indentLevel: Int
+  let body: String
+}
+
+nonisolated enum ChatInChatFindMarkdownBlock: Equatable, Sendable {
+  case thematicBreak
+  case heading(level: Int, text: String)
+  case blockquote(String)
+  case list([ChatInChatFindMarkdownListItem])
+  case paragraph(String)
 }
 
 nonisolated enum ChatInChatFindSupport {
@@ -1983,6 +2044,17 @@ nonisolated enum ChatInChatFindSupport {
   private static let trailingContextCharacters = 104
   private static let wordSnapBudget = 14
 
+  static func matchHighlightColor(for colorScheme: ColorScheme) -> Color {
+    colorScheme == .dark ? Color.yellow.opacity(0.28) : Color.yellow.opacity(0.36)
+  }
+
+  static func activeMatchHighlightColor(for colorScheme: ColorScheme) -> Color {
+    colorScheme == .dark ? Color.orange.opacity(0.58) : Color.orange.opacity(0.52)
+  }
+
+  /// Searches only visible user-facing text in a single conversation's user and
+  /// assistant messages (excluding collapsed reasoning, raw Markdown syntax,
+  /// hidden URLs, display LaTeX, and Mermaid diagram source).
   static func search(query rawQuery: String, in messages: [ChatMessage]) -> ChatInChatFindIndex {
     let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !query.isEmpty else { return .empty }
@@ -1991,13 +2063,9 @@ nonisolated enum ChatInChatFindSupport {
 
     for message in messages {
       var occurrenceInMessage = 0
-      let sources: [(text: String, isReasoning: Bool)] = [
-        (message.content, false),
-        (message.reasoning, true),
-      ]
+      let segments = visibleTextSegments(for: message)
 
-      for source in sources where !source.text.isEmpty {
-        let text = source.text
+      for text in segments where !text.isEmpty {
         var searchStart = text.startIndex
         while searchStart < text.endIndex,
           let found = text.range(
@@ -2013,7 +2081,6 @@ nonisolated enum ChatInChatFindSupport {
               messageID: message.id,
               role: message.role,
               occurrenceInMessage: occurrenceInMessage,
-              isReasoning: source.isReasoning,
               snippet: excerpt.snippet,
               matchStartOffset: excerpt.matchStartOffset,
               matchEndOffset: excerpt.matchEndOffset
@@ -2028,41 +2095,431 @@ nonisolated enum ChatInChatFindSupport {
     return ChatInChatFindIndex(query: query, matches: matches)
   }
 
+  static func containsMatch(in text: String, query: String) -> Bool {
+    guard !query.isEmpty, !text.isEmpty else { return false }
+    return text.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+  }
+
+  static func matchCount(in text: String, query: String) -> Int {
+    guard !query.isEmpty, !text.isEmpty else { return 0 }
+    var count = 0
+    var searchStart = text.startIndex
+    while searchStart < text.endIndex,
+      let found = text.range(
+        of: query,
+        options: [.caseInsensitive, .diacriticInsensitive],
+        range: searchStart..<text.endIndex
+      )
+    {
+      count += 1
+      searchStart = found.upperBound
+    }
+    return count
+  }
+
+  static func matchCount(inMarkdownSegment markdown: String, query: String) -> Int {
+    guard !query.isEmpty, !markdown.isEmpty else { return 0 }
+    return visibleTextSegments(forMarkdownSegment: markdown).reduce(0) { partial, text in
+      partial + matchCount(in: text, query: query)
+    }
+  }
+
+  static func matchCount(in table: ParsedMarkdownTable, query: String) -> Int {
+    guard !query.isEmpty else { return 0 }
+    var total = 0
+    for header in table.headers {
+      total += matchCount(in: visiblePlainText(fromInlineMarkdown: header), query: query)
+    }
+    for row in table.rows {
+      for cell in row {
+        total += matchCount(in: visiblePlainText(fromInlineMarkdown: cell), query: query)
+      }
+    }
+    return total
+  }
+
+  static func matchCount(in block: PreparedMarkdownMessage.Block, query: String) -> Int {
+    guard !query.isEmpty else { return 0 }
+    switch block {
+    case .markdown(let segments):
+      return segments.reduce(0) { partial, segment in
+        partial + matchCount(inMarkdownSegment: segment.text, query: query)
+      }
+    case .code(let language, let content, _):
+      guard !AnswerContentParser.isMermaidLanguage(language) else { return 0 }
+      return matchCount(in: content, query: query)
+    case .table(let table, _):
+      return matchCount(in: table, query: query)
+    case .math:
+      return 0
+    }
+  }
+
+  static func applyHighlights(
+    to attributed: AttributedString,
+    query: String,
+    highlightColor: Color,
+    activeColor: Color,
+    activeOccurrence: Int? = nil
+  ) -> AttributedString {
+    guard !query.isEmpty else { return attributed }
+    let plain = String(attributed.characters)
+    guard containsMatch(in: plain, query: query) else { return attributed }
+
+    var result = attributed
+    var searchStart = plain.startIndex
+    var occurrence = 0
+
+    while searchStart < plain.endIndex,
+      let found = plain.range(
+        of: query,
+        options: [.caseInsensitive, .diacriticInsensitive],
+        range: searchStart..<plain.endIndex
+      )
+    {
+      let lowerOffset = plain.distance(from: plain.startIndex, to: found.lowerBound)
+      let upperOffset = plain.distance(from: plain.startIndex, to: found.upperBound)
+      if let attrRange = characterRange(in: result, lowerOffset: lowerOffset, upperOffset: upperOffset) {
+        let isCurrent = activeOccurrence == occurrence
+        result[attrRange].swiftUI.backgroundColor = isCurrent ? activeColor : highlightColor
+      }
+      occurrence += 1
+      searchStart = found.upperBound
+    }
+
+    return result
+  }
+
+  static func visibleTextSegments(for message: ChatMessage) -> [String] {
+    guard message.role == .user || message.role == .assistant else { return [] }
+    guard !message.content.isEmpty else { return [] }
+
+    if message.role == .user {
+      return [message.content]
+    }
+
+    var segments: [String] = []
+    for block in AnswerContentParser.parse(message.content) {
+      switch block {
+      case .markdown(let markdown):
+        for mathSegment in AnswerContentParser.splitMarkdownForInlineMath(markdown) {
+          segments.append(contentsOf: visibleTextSegments(forMarkdownSegment: mathSegment.text))
+        }
+      case .code(let language, let content):
+        if !AnswerContentParser.isMermaidLanguage(language), !content.isEmpty {
+          segments.append(content)
+        }
+      case .table(let table):
+        for header in table.headers {
+          let plain = visiblePlainText(fromInlineMarkdown: header)
+          if !plain.isEmpty { segments.append(plain) }
+        }
+        for row in table.rows {
+          for cell in row {
+            let plain = visiblePlainText(fromInlineMarkdown: cell)
+            if !plain.isEmpty { segments.append(plain) }
+          }
+        }
+      case .math:
+        break
+      }
+    }
+    return segments
+  }
+
+  static func visibleTextSegments(forMarkdownSegment markdown: String) -> [String] {
+    var result: [String] = []
+    for block in parseMarkdownBlocks(markdown) {
+      switch block {
+      case .thematicBreak:
+        break
+      case .heading(_, let text):
+        let plain = visiblePlainText(fromInlineMarkdown: text)
+        if !plain.isEmpty { result.append(plain) }
+      case .blockquote(let text):
+        let plain = visiblePlainText(fromInlineMarkdown: text)
+        if !plain.isEmpty { result.append(plain) }
+      case .list(let items):
+        for item in items {
+          let plain = visiblePlainText(fromInlineMarkdown: item.body)
+          if !plain.isEmpty { result.append(plain) }
+        }
+      case .paragraph(let text):
+        let plain = visiblePlainText(fromInlineMarkdown: text)
+        if !plain.isEmpty { result.append(plain) }
+      }
+    }
+    return result
+  }
+
+  static func parseMarkdownBlocks(_ markdown: String) -> [ChatInChatFindMarkdownBlock] {
+    let lines = markdown.components(separatedBy: .newlines)
+    var blocks: [ChatInChatFindMarkdownBlock] = []
+    var index = 0
+
+    while index < lines.count {
+      let line = lines[index]
+      let trimmed = line.trimmingCharacters(in: .whitespaces)
+      if trimmed.isEmpty {
+        index += 1
+        continue
+      }
+
+      if isThematicBreak(trimmed) {
+        blocks.append(.thematicBreak)
+        index += 1
+        continue
+      }
+
+      if let heading = parseHeading(trimmed) {
+        blocks.append(.heading(level: heading.level, text: heading.text))
+        index += 1
+        continue
+      }
+
+      if trimmed.hasPrefix(">") {
+        var quoteLines: [String] = []
+        while index < lines.count {
+          var candidate = lines[index].trimmingCharacters(in: .whitespaces)
+          guard candidate.hasPrefix(">") else { break }
+          while candidate.hasPrefix(">") {
+            let dropped = candidate.dropFirst()
+            candidate = dropped.hasPrefix(" ") ? String(dropped.dropFirst()) : String(dropped)
+          }
+          quoteLines.append(candidate)
+          index += 1
+        }
+        let combined = quoteLines.joined(separator: "\n")
+        if !combined.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+          blocks.append(.blockquote(combined))
+        }
+        continue
+      }
+
+      if parseListItem(line) != nil {
+        var rawItems: [(kind: ChatInChatFindMarkdownListKind, rawIndent: Int, body: String)] = []
+        while index < lines.count, let item = parseListItem(lines[index]) {
+          rawItems.append(item)
+          index += 1
+        }
+        let levels = normalizedListIndentLevels(for: rawItems.map(\.rawIndent))
+        let items = zip(rawItems, levels).map { entry, level in
+          ChatInChatFindMarkdownListItem(kind: entry.kind, indentLevel: level, body: entry.body)
+        }
+        blocks.append(.list(items))
+        continue
+      }
+
+      var paraLines: [String] = []
+      while index < lines.count {
+        let candidate = lines[index]
+        let candidateTrimmed = candidate.trimmingCharacters(in: .whitespaces)
+        if candidateTrimmed.isEmpty
+          || isThematicBreak(candidateTrimmed)
+          || parseHeading(candidateTrimmed) != nil
+          || candidateTrimmed.hasPrefix(">")
+          || parseListItem(candidate) != nil
+        {
+          break
+        }
+        paraLines.append(candidate)
+        index += 1
+      }
+      let joined = paraLines.joined(separator: "\n")
+      if !joined.isEmpty {
+        blocks.append(.paragraph(joined))
+      }
+    }
+
+    return blocks
+  }
+
+  static func visiblePlainText(fromInlineMarkdown raw: String) -> String {
+    guard !raw.isEmpty else { return "" }
+    let sanitized = stripMarkdownImages(raw)
+    guard !sanitized.isEmpty else { return "" }
+    let hasInlineSyntax = sanitized.contains("*")
+      || sanitized.contains("_")
+      || sanitized.contains("`")
+      || sanitized.contains("~")
+      || sanitized.contains("[")
+      || sanitized.contains("<")
+      || sanitized.contains("\\")
+    guard hasInlineSyntax else { return sanitized }
+
+    var options = AttributedString.MarkdownParsingOptions()
+    options.interpretedSyntax = .inlineOnlyPreservingWhitespace
+    if let attributed = try? AttributedString(markdown: sanitized, options: options) {
+      return String(attributed.characters)
+    }
+    return AnswerContentParser.plainTableCellText(sanitized)
+  }
+
+  /// Strips Markdown image embeds (`![alt](url)`) without regex backtracking so
+  /// long base64 data URIs or hidden image URLs never match in-chat search.
+  static func stripMarkdownImages(_ text: String) -> String {
+    guard text.contains("![") else { return text }
+    var result = ""
+    result.reserveCapacity(text.count)
+    var index = text.startIndex
+
+    while index < text.endIndex {
+      if text[index] == "!",
+        let bracketOpen = text.index(index, offsetBy: 1, limitedBy: text.endIndex),
+        bracketOpen < text.endIndex,
+        text[bracketOpen] == "["
+      {
+        var cursor = text.index(after: bracketOpen)
+        var bracketDepth = 1
+        while cursor < text.endIndex && bracketDepth > 0 {
+          let ch = text[cursor]
+          if ch == "\\", let next = text.index(cursor, offsetBy: 1, limitedBy: text.endIndex), next < text.endIndex {
+            cursor = text.index(after: next)
+            continue
+          }
+          if ch == "[" { bracketDepth += 1 }
+          else if ch == "]" { bracketDepth -= 1 }
+          cursor = text.index(after: cursor)
+        }
+        if bracketDepth == 0, cursor < text.endIndex, text[cursor] == "(" {
+          var parenCursor = text.index(after: cursor)
+          var parenDepth = 1
+          while parenCursor < text.endIndex && parenDepth > 0 {
+            let ch = text[parenCursor]
+            if ch == "\\", let next = text.index(parenCursor, offsetBy: 1, limitedBy: text.endIndex), next < text.endIndex {
+              parenCursor = text.index(after: next)
+              continue
+            }
+            if ch == "(" { parenDepth += 1 }
+            else if ch == ")" { parenDepth -= 1 }
+            parenCursor = text.index(after: parenCursor)
+          }
+          if parenDepth == 0 {
+            index = parenCursor
+            continue
+          }
+        }
+      }
+      result.append(text[index])
+      index = text.index(after: index)
+    }
+    return result
+  }
+
+  private static func isThematicBreak(_ trimmed: String) -> Bool {
+    guard trimmed.count >= 3 else { return false }
+    var marker: Character?
+    var count = 0
+    for ch in trimmed {
+      if ch == " " || ch == "\t" { continue }
+      if ch == "-" || ch == "*" || ch == "_" {
+        if let existing = marker, existing != ch { return false }
+        marker = ch
+        count += 1
+      } else {
+        return false
+      }
+    }
+    return count >= 3
+  }
+
+  private static func parseHeading(_ trimmed: String) -> (level: Int, text: String)? {
+    var level = 0
+    var cursor = trimmed.startIndex
+    while cursor < trimmed.endIndex, trimmed[cursor] == "#", level < 6 {
+      level += 1
+      cursor = trimmed.index(after: cursor)
+    }
+    guard level > 0, cursor < trimmed.endIndex, trimmed[cursor] == " " || trimmed[cursor] == "\t" else {
+      return nil
+    }
+    var content = String(trimmed[cursor...]).trimmingCharacters(in: .whitespaces)
+    while content.hasSuffix("#") {
+      let withoutHash = content.dropLast()
+      if withoutHash.isEmpty || withoutHash.last == " " || withoutHash.last == "\t" || withoutHash.last == "#" {
+        content = String(withoutHash)
+      } else {
+        break
+      }
+    }
+    content = content.trimmingCharacters(in: .whitespaces)
+    guard !content.isEmpty else { return nil }
+    return (level, content)
+  }
+
+  private static func parseListItem(
+    _ line: String
+  ) -> (kind: ChatInChatFindMarkdownListKind, rawIndent: Int, body: String)? {
+    var rawIndent = 0
+    var cursor = line.startIndex
+    while cursor < line.endIndex {
+      let ch = line[cursor]
+      if ch == " " {
+        rawIndent += 1
+        cursor = line.index(after: cursor)
+      } else if ch == "\t" {
+        rawIndent += 2
+        cursor = line.index(after: cursor)
+      } else {
+        break
+      }
+    }
+    guard cursor < line.endIndex else { return nil }
+    let remainder = line[cursor...]
+
+    if let first = remainder.first, first == "-" || first == "*" || first == "+" {
+      let afterMarker = remainder.index(after: remainder.startIndex)
+      if afterMarker < remainder.endIndex, remainder[afterMarker] == " " || remainder[afterMarker] == "\t" {
+        let body = String(remainder[remainder.index(after: afterMarker)...])
+        if body.hasPrefix("[ ] ") || body.hasPrefix("[x] ") || body.hasPrefix("[X] ") {
+          let completed = body.hasPrefix("[x] ") || body.hasPrefix("[X] ")
+          return (.task(completed: completed), rawIndent, String(body.dropFirst(4)))
+        }
+        return (.unordered, rawIndent, body)
+      }
+    }
+
+    var digitEnd = remainder.startIndex
+    var digitCount = 0
+    while digitEnd < remainder.endIndex, remainder[digitEnd].isASCII, remainder[digitEnd].isNumber, digitCount < 9 {
+      digitCount += 1
+      digitEnd = remainder.index(after: digitEnd)
+    }
+    if digitCount > 0, digitEnd < remainder.endIndex {
+      let delimiter = remainder[digitEnd]
+      if delimiter == "." || delimiter == ")" {
+        let afterDelimiter = remainder.index(after: digitEnd)
+        if afterDelimiter < remainder.endIndex, remainder[afterDelimiter] == " " || remainder[afterDelimiter] == "\t" {
+          let marker = String(remainder[remainder.startIndex...digitEnd])
+          let body = String(remainder[remainder.index(after: afterDelimiter)...])
+          return (.ordered(marker), rawIndent, body)
+        }
+      }
+    }
+
+    return nil
+  }
+
+  private static func normalizedListIndentLevels(for rawIndents: [Int]) -> [Int] {
+    var stack: [Int] = []
+    var levels: [Int] = []
+    levels.reserveCapacity(rawIndents.count)
+    for raw in rawIndents {
+      while let top = stack.last, raw < top {
+        stack.removeLast()
+      }
+      if stack.isEmpty || raw > stack.last! {
+        stack.append(raw)
+      }
+      levels.append(max(0, stack.count - 1))
+    }
+    return levels
+  }
+
   static func nextMatchIndex(current: Int?, delta: Int, count: Int) -> Int? {
     guard count > 0 else { return nil }
     let base = current.map { min(max($0, 0), count - 1) } ?? (delta >= 0 ? -1 : 0)
     return ((base + delta) % count + count) % count
-  }
-
-  /// Advances to the first occurrence of the next (or previous) distinct matching message.
-  /// Falls back to `current` when all matches live inside a single message.
-  static func nextMessageMatchIndex(
-    current: Int?,
-    delta: Int,
-    matches: [ChatInChatFindMatch]
-  ) -> Int? {
-    let count = matches.count
-    guard count > 0 else { return nil }
-    guard let current, current >= 0, current < count else {
-      return delta >= 0 ? 0 : (matches.firstIndex { $0.messageID == matches[count - 1].messageID } ?? 0)
-    }
-
-    let currentMessageID = matches[current].messageID
-    let step = delta >= 0 ? 1 : -1
-    var cursor = current
-
-    for _ in 0..<count {
-      cursor = ((cursor + step) % count + count) % count
-      let targetMessageID = matches[cursor].messageID
-      if targetMessageID != currentMessageID {
-        if step < 0 {
-          return matches.firstIndex { $0.messageID == targetMessageID } ?? cursor
-        }
-        return cursor
-      }
-    }
-
-    return current
   }
 
   static func attributedSnippet(
@@ -2379,12 +2836,6 @@ struct ChatInChatFindSnippetsView: View {
                   onSelect(index)
                 } label: {
                   VStack(alignment: .leading, spacing: 4) {
-                    if match.isReasoning {
-                      Text("Reasoning")
-                        .font(.system(size: 11.5, weight: .semibold))
-                        .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
-                    }
-
                     Text(
                       ChatInChatFindSupport.attributedSnippet(
                         for: match,

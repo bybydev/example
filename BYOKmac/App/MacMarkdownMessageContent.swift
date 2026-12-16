@@ -100,11 +100,69 @@ struct MacMarkdownMessageContent: View {
     }
   }
 
+  private func blockOccurrenceOffsets(
+    for blocks: [MacAnswerContentBlock]
+  ) -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: blocks.count)
+    }
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(blocks.count)
+    var running = 0
+    for block in blocks {
+      let count = MacTranscriptFindSupport.matchCount(in: block, query: findQuery)
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  private func segmentOccurrenceOffsets(
+    for segments: [MacPreparedAnswer.MarkdownSegment]
+  ) -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: segments.count)
+    }
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(segments.count)
+    var running = 0
+    for segment in segments {
+      let count = MacTranscriptFindSupport.matchCount(
+        inMarkdownSegment: segment.text,
+        useLaTeX: segment.useLaTeX,
+        query: findQuery
+      )
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  private func localOccurrence(
+    globalActive: Int?,
+    startOffset: Int,
+    count: Int
+  ) -> Int? {
+    guard let globalActive, count > 0 else { return nil }
+    let local = globalActive - startOffset
+    return (local >= 0 && local < count) ? local : nil
+  }
+
   @ViewBuilder
   private func renderedBlocks(_ blocks: [MacAnswerContentBlock]) -> some View {
+    let offsets = blockOccurrenceOffsets(for: blocks)
     VStack(alignment: .leading, spacing: 16) {
       ForEach(Array(blocks.enumerated()), id: \.offset) { offset, block in
-        blockView(block, isTrailingBlock: offset == blocks.count - 1)
+        let localActive = localOccurrence(
+          globalActive: activeFindOccurrence,
+          startOffset: offsets[offset].start,
+          count: offsets[offset].count
+        )
+        blockView(
+          block,
+          isTrailingBlock: offset == blocks.count - 1,
+          localActiveOccurrence: localActive
+        )
       }
     }
   }
@@ -119,17 +177,27 @@ struct MacMarkdownMessageContent: View {
   }
 
   @ViewBuilder
-  private func blockView(_ block: MacAnswerContentBlock, isTrailingBlock: Bool) -> some View {
+  private func blockView(
+    _ block: MacAnswerContentBlock,
+    isTrailingBlock: Bool,
+    localActiveOccurrence: Int?
+  ) -> some View {
     switch block {
     case .markdown(let source):
       let markdown = isStreaming ? stabilizedStreamingMarkdown(source) : source
       let segments = resolvedSegments(for: markdown)
       if segments.count == 1, let only = segments.first {
-        markdownSegmentView(only)
+        markdownSegmentView(only, localActiveOccurrence: localActiveOccurrence)
       } else {
+        let segOffsets = segmentOccurrenceOffsets(for: segments)
         VStack(alignment: .leading, spacing: 12) {
-          ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
-            markdownSegmentView(segment)
+          ForEach(Array(segments.enumerated()), id: \.offset) { offset, segment in
+            let segLocalActive = localOccurrence(
+              globalActive: localActiveOccurrence,
+              startOffset: segOffsets[offset].start,
+              count: segOffsets[offset].count
+            )
+            markdownSegmentView(segment, localActiveOccurrence: segLocalActive)
           }
         }
       }
@@ -145,7 +213,7 @@ struct MacMarkdownMessageContent: View {
           isStreaming: isStreaming && !isComplete,
           textSize: textSize,
           findQuery: findQuery,
-          activeFindOccurrence: activeFindOccurrence
+          activeFindOccurrence: localActiveOccurrence
         )
       }
 
@@ -167,7 +235,9 @@ struct MacMarkdownMessageContent: View {
       MacMarkdownTableView(
         table: table,
         textSize: textSize,
-        isComplete: !(isStreaming && isTrailingBlock)
+        isComplete: !(isStreaming && isTrailingBlock),
+        findQuery: findQuery,
+        activeFindOccurrence: localActiveOccurrence
       )
 
     case .callout(let kind, let body):
@@ -177,7 +247,7 @@ struct MacMarkdownMessageContent: View {
         textSize: textSize,
         muted: muted,
         findQuery: findQuery,
-        activeFindOccurrence: activeFindOccurrence
+        activeFindOccurrence: localActiveOccurrence
       )
 
     case .details(let summary, let body, let isComplete):
@@ -188,7 +258,7 @@ struct MacMarkdownMessageContent: View {
         textSize: textSize,
         muted: muted,
         findQuery: findQuery,
-        activeFindOccurrence: activeFindOccurrence
+        activeFindOccurrence: localActiveOccurrence
       )
 
     case .footnotes(let footnotes):
@@ -197,7 +267,7 @@ struct MacMarkdownMessageContent: View {
         textSize: textSize,
         muted: muted,
         findQuery: findQuery,
-        activeFindOccurrence: activeFindOccurrence
+        activeFindOccurrence: localActiveOccurrence
       )
     }
   }
@@ -225,7 +295,10 @@ struct MacMarkdownMessageContent: View {
   }
 
   @ViewBuilder
-  private func markdownSegmentView(_ segment: MacPreparedAnswer.MarkdownSegment) -> some View {
+  private func markdownSegmentView(
+    _ segment: MacPreparedAnswer.MarkdownSegment,
+    localActiveOccurrence: Int?
+  ) -> some View {
     if segment.useLaTeX {
       let widthBucket = transcriptContentWidth > 1 ? Int((transcriptContentWidth / 8).rounded()) : 0
       let heightKey = MacTranscriptBlockHeightCache.Key.inlineMath(
@@ -265,7 +338,7 @@ struct MacMarkdownMessageContent: View {
         textSize: textSize,
         muted: muted,
         findQuery: findQuery,
-        activeFindOccurrence: activeFindOccurrence
+        activeFindOccurrence: localActiveOccurrence
       )
       .frame(maxWidth: .infinity, alignment: .leading)
     } else {
@@ -670,12 +743,16 @@ struct MacMarkdownTableView: View {
     let fontSizeTenths: Int
     let isDark: Bool
     let themeID: MacAppThemeID
+    let findQuery: String
+    let activeFindOccurrence: Int?
   }
 
   let table: MacParsedMarkdownTable
   var textSize: CGFloat = 15
   var fillsWidth = true
   var isComplete = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.macTranscriptContentWidth) private var transcriptContentWidth
@@ -720,7 +797,20 @@ struct MacMarkdownTableView: View {
     )
 
     let isLongTable = fillsWidth && table.rows.count > Self.collapseRowThreshold
-    let rowLimit: Int? = (isLongTable && !isExpanded) ? Self.collapseRowThreshold : nil
+    let autoExpandedForFind = isLongTable
+      && !isExpanded
+      && !findQuery.isEmpty
+      && table.rows.dropFirst(Self.collapseRowThreshold).contains { row in
+        row.contains { cell in
+          MacTranscriptFindSupport.containsMatch(
+            in: MacTranscriptFindSupport.visiblePlainText(fromInlineMarkdown: cell),
+            query: findQuery
+          )
+        }
+      }
+    let rowLimit: Int? = (isLongTable && !isExpanded && !autoExpandedForFind)
+      ? Self.collapseRowThreshold
+      : nil
     let fontSizeTenths = Int((cellFontSize * 10).rounded())
     let tableContentKey = TableContentKey(
       rawMarkdown: table.rawMarkdown,
@@ -729,7 +819,9 @@ struct MacMarkdownTableView: View {
       totalWidthTenths: Int((metrics.totalWidth * 10).rounded()),
       fontSizeTenths: fontSizeTenths,
       isDark: palette.isDark,
-      themeID: palette.themeID
+      themeID: palette.themeID,
+      findQuery: findQuery,
+      activeFindOccurrence: activeFindOccurrence
     )
     let gridHeightKey = MacTranscriptBlockHeightCache.Key.table(
       rawMarkdown: table.rawMarkdown,
@@ -756,7 +848,9 @@ struct MacMarkdownTableView: View {
           columnWidths: metrics.columnWidths,
           totalWidth: metrics.totalWidth,
           fontSize: cellFontSize,
-          palette: palette
+          palette: palette,
+          findQuery: findQuery,
+          activeFindOccurrence: activeFindOccurrence
         )
       }
       .onGeometryChange(for: CGFloat.self) { proxy in
@@ -789,7 +883,7 @@ struct MacMarkdownTableView: View {
         }
       }
 
-      if isLongTable {
+      if isLongTable && !autoExpandedForFind {
         Rectangle()
           .fill(palette.rowDivider)
           .frame(height: 0.5)
@@ -919,6 +1013,8 @@ private struct MacMarkdownTableGrid: View {
   let totalWidth: CGFloat
   let fontSize: CGFloat
   let palette: MacMarkdownTablePalette
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   private var displayedRows: ArraySlice<[String]> {
     if let rowLimit {
@@ -927,11 +1023,54 @@ private struct MacMarkdownTableGrid: View {
     return table.rows[...]
   }
 
+  private func cellOffsets(
+    for rows: ArraySlice<[String]>
+  ) -> (headers: [(start: Int, count: Int)], rows: [[(start: Int, count: Int)]]) {
+    guard !findQuery.isEmpty else {
+      let emptyHeaders = Array(repeating: (0, 0), count: columnWidths.count)
+      let emptyRows = rows.map { _ in Array(repeating: (0, 0), count: columnWidths.count) }
+      return (emptyHeaders, emptyRows)
+    }
+    var running = 0
+    var headerOffsets: [(start: Int, count: Int)] = []
+    headerOffsets.reserveCapacity(columnWidths.count)
+    for colIndex in 0..<columnWidths.count {
+      let text = colIndex < table.headers.count ? table.headers[colIndex] : ""
+      let plain = MacTranscriptFindSupport.visiblePlainText(fromInlineMarkdown: text)
+      let count = MacTranscriptFindSupport.matchCount(in: plain, query: findQuery)
+      headerOffsets.append((running, count))
+      running += count
+    }
+    var rowOffsets: [[(start: Int, count: Int)]] = []
+    rowOffsets.reserveCapacity(rows.count)
+    for row in rows {
+      var cols: [(start: Int, count: Int)] = []
+      cols.reserveCapacity(columnWidths.count)
+      for colIndex in 0..<columnWidths.count {
+        let text = colIndex < row.count ? row[colIndex] : ""
+        let plain = MacTranscriptFindSupport.visiblePlainText(fromInlineMarkdown: text)
+        let count = MacTranscriptFindSupport.matchCount(in: plain, query: findQuery)
+        cols.append((running, count))
+        running += count
+      }
+      rowOffsets.append(cols)
+    }
+    return (headerOffsets, rowOffsets)
+  }
+
+  private func localOccurrence(start: Int, count: Int) -> Int? {
+    guard let activeFindOccurrence, count > 0 else { return nil }
+    let local = activeFindOccurrence - start
+    return (local >= 0 && local < count) ? local : nil
+  }
+
   var body: some View {
     let rows = displayedRows
+    let offsets = cellOffsets(for: rows)
     VStack(alignment: .leading, spacing: 0) {
       rowView(
         cells: table.headers,
+        offsets: offsets.headers,
         isHeader: true,
         background: palette.headerRowBackground
       )
@@ -944,6 +1083,7 @@ private struct MacMarkdownTableGrid: View {
         ForEach(Array(rows.enumerated()), id: \.offset) { rowIndex, row in
           rowView(
             cells: row,
+            offsets: offsets.rows[rowIndex],
             isHeader: false,
             background: rowIndex.isMultiple(of: 2)
               ? palette.evenRowBackground
@@ -977,6 +1117,7 @@ private struct MacMarkdownTableGrid: View {
 
   private func rowView(
     cells: [String],
+    offsets: [(start: Int, count: Int)],
     isHeader: Bool,
     background: Color
   ) -> some View {
@@ -984,6 +1125,7 @@ private struct MacMarkdownTableGrid: View {
       ForEach(Array(columnWidths.enumerated()), id: \.offset) { colIndex, columnWidth in
         let cellText = colIndex < cells.count ? cells[colIndex] : ""
         let alignment = colIndex < table.alignments.count ? table.alignments[colIndex] : .leading
+        let cellOffset = colIndex < offsets.count ? offsets[colIndex] : (0, 0)
 
         MacMarkdownTableCellView(
           text: cellText,
@@ -991,7 +1133,9 @@ private struct MacMarkdownTableGrid: View {
           isHeader: isHeader,
           fontSize: isHeader ? max(11.5, fontSize * 0.96) : fontSize,
           columnWidth: columnWidth,
-          palette: palette
+          palette: palette,
+          findQuery: findQuery,
+          activeFindOccurrence: localOccurrence(start: cellOffset.start, count: cellOffset.count)
         )
       }
     }
@@ -1006,6 +1150,8 @@ private struct MacMarkdownTableCellView: View {
   let fontSize: CGFloat
   let columnWidth: CGFloat
   let palette: MacMarkdownTablePalette
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
 
   private var textAlignment: TextAlignment {
     switch alignment {
@@ -1035,10 +1181,41 @@ private struct MacMarkdownTableCellView: View {
 
   @ViewBuilder
   private var cellContent: some View {
+    let hasFindMatch = !findQuery.isEmpty
+      && MacTranscriptFindSupport.containsMatch(
+        in: MacTranscriptFindSupport.visiblePlainText(fromInlineMarkdown: text),
+        query: findQuery
+      )
+
     if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
       Text(" ")
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .accessibilityHidden(true)
+    } else if hasFindMatch {
+      let sanitized = MacTranscriptFindSupport.stripMarkdownImages(text)
+      let base = MacMarkdownTableCellFormatter.attributedString(
+        for: sanitized,
+        fontSize: fontSize,
+        isHeader: isHeader,
+        isDark: palette.isDark,
+        themeID: palette.themeID,
+        accentColor: palette.accentColor,
+        codeChipBackground: palette.codeChipBackground
+      ) ?? AttributedString(sanitized)
+      let highlighted = MacTranscriptFindSupport.applyHighlights(
+        to: base,
+        query: findQuery,
+        highlightColor: palette.accentColor.opacity(palette.isDark ? 0.34 : 0.24),
+        activeColor: palette.accentColor.opacity(palette.isDark ? 0.62 : 0.48),
+        activeOccurrence: activeFindOccurrence
+      )
+      Text(highlighted)
+        .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
+        .monospacedDigit()
+        .foregroundStyle(palette.primaryForeground)
+        .lineSpacing(2)
+        .textSelection(.enabled)
+        .tint(palette.accentColor)
     } else if text.contains("![") {
       Markdown(text)
         .markdownImageProvider(MacMarkdownResponseImageProvider())
@@ -2472,7 +2649,15 @@ struct MacHighlightedCodeBlock: View {
   }
 
   var body: some View {
-    let preview = Self.preview(for: content, isExpanded: isExpanded, isStreaming: isStreaming)
+    let autoExpandedForFind = !isExpanded
+      && !isStreaming
+      && !findQuery.isEmpty
+      && MacTranscriptFindSupport.containsMatch(in: content, query: findQuery)
+    let preview = Self.preview(
+      for: content,
+      isExpanded: isExpanded || autoExpandedForFind,
+      isStreaming: isStreaming
+    )
     let displayLineNumbers = showLineNumbers && preview.lineCount >= 2
     let themeID = MacThemeFoundation.store.effectiveThemeID(
       hasPro: MacPurchaseStore.manager.hasPro
@@ -2593,7 +2778,7 @@ struct MacHighlightedCodeBlock: View {
         }
       }
 
-      if !showPreview, preview.isLong && !isStreaming {
+      if !showPreview, preview.isLong && !isStreaming && !autoExpandedForFind {
         Rectangle()
           .fill(theme.separator.opacity(0.65))
           .frame(height: 0.5)
@@ -3453,6 +3638,7 @@ struct MacDetailsAnswerView: View {
   var findQuery: String = ""
   var activeFindOccurrence: Int? = nil
 
+  @Environment(\.colorScheme) private var colorScheme
   @Environment(\.macAppTheme) private var theme
   @State private var isExpanded = false
   @State private var isHeaderHovered = false
@@ -3460,11 +3646,37 @@ struct MacDetailsAnswerView: View {
   private var autoExpandedForFind: Bool {
     !isExpanded
       && !findQuery.isEmpty
-      && MacTranscriptFindSupport.containsMatch(in: bodyText, query: findQuery)
+      && MacTranscriptFindSupport.assistantMarkdownContainsMatch(bodyText, query: findQuery)
   }
 
   var body: some View {
     let expanded = isExpanded || autoExpandedForFind
+    let summaryMatches = findQuery.isEmpty
+      ? 0
+      : MacTranscriptFindSupport.matchCount(in: summary, query: findQuery)
+    let summaryActiveOccurrence: Int? = {
+      guard let activeFindOccurrence, summaryMatches > 0, activeFindOccurrence < summaryMatches else {
+        return nil
+      }
+      return activeFindOccurrence
+    }()
+    let bodyActiveOccurrence: Int? = {
+      guard let activeFindOccurrence, activeFindOccurrence >= summaryMatches else {
+        return nil
+      }
+      return activeFindOccurrence - summaryMatches
+    }()
+    let summaryDisplay: AttributedString = {
+      let base = AttributedString(summary)
+      guard summaryMatches > 0 else { return base }
+      return MacTranscriptFindSupport.applyHighlights(
+        to: base,
+        query: findQuery,
+        highlightColor: theme.accent.opacity(colorScheme == .dark ? 0.34 : 0.24),
+        activeColor: theme.accent.opacity(colorScheme == .dark ? 0.62 : 0.48),
+        activeOccurrence: summaryActiveOccurrence
+      )
+    }()
 
     VStack(alignment: .leading, spacing: 0) {
       Button {
@@ -3478,7 +3690,7 @@ struct MacDetailsAnswerView: View {
             .foregroundStyle(theme.textMuted)
             .rotationEffect(.degrees(expanded ? 90 : 0))
 
-          Text(summary)
+          Text(summaryDisplay)
             .font(.system(size: max(12.5, textSize - 1.5), weight: .semibold))
             .foregroundStyle(theme.textPrimary)
             .lineLimit(2)
@@ -3512,7 +3724,7 @@ struct MacDetailsAnswerView: View {
           textSize: textSize,
           muted: muted,
           findQuery: findQuery,
-          activeFindOccurrence: activeFindOccurrence
+          activeFindOccurrence: bodyActiveOccurrence
         )
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
@@ -3541,15 +3753,39 @@ struct MacFootnotesAnswerView: View {
     max(11.5, textSize - 2)
   }
 
+  private func footnoteOffsets() -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: footnotes.count)
+    }
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(footnotes.count)
+    var running = 0
+    for footnote in footnotes {
+      let plain = MacTranscriptFindSupport.visiblePlainText(fromInlineMarkdown: footnote.body)
+      let count = MacTranscriptFindSupport.matchCount(in: plain, query: findQuery)
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  private func localOccurrence(start: Int, count: Int) -> Int? {
+    guard let activeFindOccurrence, count > 0 else { return nil }
+    let local = activeFindOccurrence - start
+    return (local >= 0 && local < count) ? local : nil
+  }
+
   var body: some View {
     let badgeTint = muted ? theme.textMuted : theme.accent
+    let offsets = footnoteOffsets()
     VStack(alignment: .leading, spacing: 8) {
       Rectangle()
         .fill(theme.separator.opacity(0.65))
         .frame(height: 0.5)
 
       VStack(alignment: .leading, spacing: 6) {
-        ForEach(Array(footnotes.enumerated()), id: \.offset) { _, footnote in
+        ForEach(Array(footnotes.enumerated()), id: \.offset) { index, footnote in
+          let localActive = localOccurrence(start: offsets[index].start, count: offsets[index].count)
           HStack(alignment: .top, spacing: 8) {
             Text(footnote.label)
               .font(.system(size: max(9.5, bodyFontSize - 2.5), weight: .semibold, design: .rounded))
@@ -3560,7 +3796,11 @@ struct MacFootnotesAnswerView: View {
               .background(badgeTint.opacity(0.13), in: Capsule())
               .padding(.top, 1)
 
-            footnoteBodyView(footnote.body, accentColor: badgeTint)
+            footnoteBodyView(
+              footnote.body,
+              accentColor: badgeTint,
+              localActiveOccurrence: localActive
+            )
           }
         }
       }
@@ -3579,7 +3819,11 @@ struct MacFootnotesAnswerView: View {
     )
   }
 
-  private func footnoteBodyView(_ body: String, accentColor: Color) -> some View {
+  private func footnoteBodyView(
+    _ body: String,
+    accentColor: Color,
+    localActiveOccurrence: Int?
+  ) -> some View {
     let base = MacFootnoteBodyFormatter.attributedString(
       for: body,
       fontSize: bodyFontSize,
@@ -3594,7 +3838,7 @@ struct MacFootnotesAnswerView: View {
         query: findQuery,
         highlightColor: theme.accent.opacity(colorScheme == .dark ? 0.34 : 0.24),
         activeColor: theme.accent.opacity(colorScheme == .dark ? 0.62 : 0.48),
-        activeOccurrence: activeFindOccurrence
+        activeOccurrence: localActiveOccurrence
       )
 
     return Text(display)

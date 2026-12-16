@@ -86,8 +86,11 @@ extension ChatView {
   @ViewBuilder
   func chatContent(_ conversation: ChatConversation) -> some View {
     let isUntouched = conversation.messages.isEmpty && !chats.isGenerating(conversation.id)
+    let searchableMessages = isSearchingInChat
+      ? conversation.messages.map { chats.displayMessage($0) }
+      : []
     let findIndex = isSearchingInChat
-      ? ChatInChatFindSupport.search(query: inChatFindQuery, in: conversation.messages)
+      ? ChatInChatFindSupport.search(query: inChatFindQuery, in: searchableMessages)
       : .empty
     let clampedFindIndex: Int? = findIndex.matches.isEmpty
       ? nil
@@ -98,6 +101,10 @@ extension ChatView {
       && !isUntouched
       && isShowingFindSnippets
       && !findIndex.query.isEmpty
+    let activeTranscriptFindQuery =
+      (isSearchingInChat && !showSnippetsOverlay) ? findIndex.query : ""
+    let activeTranscriptFindMatch =
+      (isSearchingInChat && !showSnippetsOverlay) ? activeFindMatch : nil
 
     Group {
       if isUntouched {
@@ -107,7 +114,8 @@ extension ChatView {
       } else {
         scrollViewContent(
           conversation,
-          activeFindMessageID: (isSearchingInChat && !showSnippetsOverlay) ? activeFindMatch?.messageID : nil
+          findQuery: activeTranscriptFindQuery,
+          activeFindMatch: activeTranscriptFindMatch
         )
         .overlay(alignment: .bottom) {
           if showJumpToLatest && !isSearchingInChat {
@@ -125,7 +133,7 @@ extension ChatView {
                 selectInChatFindMatch(
                   at: index,
                   in: findIndex,
-                  messages: conversation.messages
+                  messages: searchableMessages
                 )
               },
               onDismissKeyboard: dismissKeyboard
@@ -152,17 +160,17 @@ extension ChatView {
               selectInChatFindMatch(
                 at: clampedFindIndex,
                 in: findIndex,
-                messages: conversation.messages
+                messages: searchableMessages
               )
             } else {
-              advanceInChatFind(delta: 1, in: findIndex, messages: conversation.messages)
+              advanceInChatFind(delta: 1, in: findIndex, messages: searchableMessages)
             }
           },
           onPrevious: {
-            advanceInChatFind(delta: -1, in: findIndex, messages: conversation.messages)
+            advanceInChatFind(delta: -1, in: findIndex, messages: searchableMessages)
           },
           onNext: {
-            advanceInChatFind(delta: 1, in: findIndex, messages: conversation.messages)
+            advanceInChatFind(delta: 1, in: findIndex, messages: searchableMessages)
           },
           onClose: closeInChatFind
         )
@@ -352,8 +360,10 @@ extension ChatView {
 
   private func scrollViewContent(
     _ conversation: ChatConversation,
-    activeFindMessageID: ChatMessageID?
+    findQuery: String,
+    activeFindMatch: ChatInChatFindMatch?
   ) -> some View {
+    let activeFindMessageID = activeFindMatch?.messageID
     let isGenerating = chats.isGenerating(conversationID)
     let canMutateConversation = configurationIssue(conversation) == nil && chats.canSend(conversation.id)
     let approvals = mcp.pendingApprovals(for: conversationID)
@@ -423,6 +433,8 @@ extension ChatView {
             onOpenAttachment: openAttachment,
             hasActiveToolCalls: isLatest && !activeTools.isEmpty,
             toolDisplayName: { mcp.toolDisplayName($0) },
+            findQuery: findQuery,
+            activeFindOccurrence: isActiveFindMessage ? activeFindMatch?.occurrenceInMessage : nil,
             edit: {
               editText = stored.content
               editTarget = stored
@@ -577,8 +589,10 @@ extension ChatView {
           if !showJumpToLatest { showJumpToLatest = true }
         }
         guard hasCompletedInitialScroll,
+          !isSearchingInChat,
           scrollCoordinator.followsLatest,
           !scrollCoordinator.isUserDraggingTimeline,
+          !scrollCoordinator.isProgrammaticScroll,
           !scrollCoordinator.isAnimatedProgrammaticScroll,
           newGeometry.needsBottomPin
         else { return }
@@ -612,12 +626,62 @@ extension ChatView {
         await Task.yield()
         guard !Task.isCancelled else { return }
         scrollCoordinator.followsLatest = false
+        scrollCoordinator.isUserDraggingTimeline = false
         scrollCoordinator.isProgrammaticScroll = true
         scrollCoordinator.isAnimatedProgrammaticScroll = true
-        withAnimation(.easeInOut(duration: 0.22)) {
+
+        if target.needsLayoutSettle {
           proxy.scrollTo(target.messageID, anchor: .center)
+          do {
+            try await Task.sleep(for: .milliseconds(90))
+          } catch {
+            return
+          }
+          guard !Task.isCancelled else { return }
+          if !scrollCoordinator.isUserDraggingTimeline {
+            withAnimation(.easeInOut(duration: 0.2)) {
+              proxy.scrollTo(target.messageID, anchor: .center)
+            }
+          }
+          do {
+            try await Task.sleep(for: .milliseconds(210))
+          } catch {
+            return
+          }
+          guard !Task.isCancelled else { return }
+          if !scrollCoordinator.isUserDraggingTimeline {
+            withAnimation(.easeInOut(duration: 0.16)) {
+              proxy.scrollTo(target.messageID, anchor: .center)
+            }
+          }
+          do {
+            try await Task.sleep(for: .milliseconds(180))
+          } catch {
+            return
+          }
+        } else {
+          withAnimation(.easeInOut(duration: 0.22)) {
+            proxy.scrollTo(target.messageID, anchor: .center)
+          }
+          do {
+            try await Task.sleep(for: .milliseconds(90))
+          } catch {
+            return
+          }
+          guard !Task.isCancelled else { return }
+          if !scrollCoordinator.isUserDraggingTimeline {
+            withAnimation(.easeInOut(duration: 0.16)) {
+              proxy.scrollTo(target.messageID, anchor: .center)
+            }
+          }
+          do {
+            try await Task.sleep(for: .milliseconds(180))
+          } catch {
+            return
+          }
         }
-        try? await Task.sleep(for: .milliseconds(250))
+
+        guard !Task.isCancelled else { return }
         scrollCoordinator.isProgrammaticScroll = false
         scrollCoordinator.isAnimatedProgrammaticScroll = false
       }
@@ -1112,8 +1176,11 @@ extension ChatView {
     activeFindMatchIndex = index
     isShowingFindSnippets = false
     dismissKeyboard()
-    ensureMessageVisible(match.messageID, in: messages)
-    findScrollTarget = ChatInChatFindScrollTarget(messageID: match.messageID)
+    _ = ensureMessageVisible(match.messageID, in: messages)
+    findScrollTarget = ChatInChatFindScrollTarget(
+      messageID: match.messageID,
+      needsLayoutSettle: true
+    )
   }
 
   private func advanceInChatFind(
@@ -1122,36 +1189,36 @@ extension ChatView {
     messages: [ChatMessage]
   ) {
     guard !findIndex.matches.isEmpty else { return }
-    if isShowingFindSnippets {
-      guard
-        let next = ChatInChatFindSupport.nextMatchIndex(
-          current: activeFindMatchIndex,
-          delta: delta,
-          count: findIndex.matches.count
-        )
-      else { return }
-      activeFindMatchIndex = next
-    } else {
-      guard
-        let next = ChatInChatFindSupport.nextMessageMatchIndex(
-          current: activeFindMatchIndex,
-          delta: delta,
-          matches: findIndex.matches
-        )
-      else { return }
-      let match = findIndex.matches[next]
-      activeFindMatchIndex = next
-      ensureMessageVisible(match.messageID, in: messages)
-      findScrollTarget = ChatInChatFindScrollTarget(messageID: match.messageID)
+    guard
+      let next = ChatInChatFindSupport.nextMatchIndex(
+        current: activeFindMatchIndex,
+        delta: delta,
+        count: findIndex.matches.count
+      )
+    else { return }
+    let match = findIndex.matches[next]
+    let wasShowingSnippets = isShowingFindSnippets
+    activeFindMatchIndex = next
+    if wasShowingSnippets {
+      isShowingFindSnippets = false
+      dismissKeyboard()
     }
+    let didExpandWindow = ensureMessageVisible(match.messageID, in: messages)
+    findScrollTarget = ChatInChatFindScrollTarget(
+      messageID: match.messageID,
+      needsLayoutSettle: wasShowingSnippets || didExpandWindow
+    )
   }
 
-  private func ensureMessageVisible(_ messageID: ChatMessageID, in messages: [ChatMessage]) {
-    guard let index = messages.firstIndex(where: { $0.id == messageID }) else { return }
+  @discardableResult
+  private func ensureMessageVisible(_ messageID: ChatMessageID, in messages: [ChatMessage]) -> Bool {
+    guard let index = messages.firstIndex(where: { $0.id == messageID }) else { return false }
     let needed = messages.count - max(0, index - ChatMessageWindowPolicy.searchContextAbove)
     if needed > visibleMessageLimit {
       visibleMessageLimit = needed
+      return true
     }
+    return false
   }
 
   func dismissKeyboard() {
