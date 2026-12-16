@@ -96,7 +96,9 @@ struct MacShellView: View {
         toggleQuickChat: {
           model.requestToggleQuickChat(conversationID: paneConversationID)
         },
-        manageProviders: { utilitySheets.present(.providers) },
+        manageProviders: {
+          utilitySheets.presentProviders(startWithPicker: providers.accounts.isEmpty)
+        },
         configureTools: {
           modals.presentChatTools(for: paneConversationID)
         },

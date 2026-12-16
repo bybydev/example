@@ -20,6 +20,7 @@ struct ConnectionEditorView: View {
   /// Preselected kind in create mode (e.g. deep-links from an empty chat).
   let initialKind: ProviderKind?
   let focus: FocusRequest?
+  let onCancel: (() -> Void)?
   let onFinished: (() -> Void)?
 
   @Environment(\.dismiss) private var dismiss
@@ -77,12 +78,14 @@ struct ConnectionEditorView: View {
     existing: ProviderAccount? = nil,
     initialKind: ProviderKind? = nil,
     focus: FocusRequest? = nil,
+    onCancel: (() -> Void)? = nil,
     onFinished: (() -> Void)? = nil
   ) {
     self.model = model
     self.existing = existing
     self.initialKind = initialKind
     self.focus = focus
+    self.onCancel = onCancel
     self.onFinished = onFinished
     _selectedKind = State(
       initialValue: existing?.kind ?? initialKind ?? .anthropic)
@@ -347,7 +350,11 @@ struct ConnectionEditorView: View {
     }
     .alert("Unsaved Changes", isPresented: $showDiscardChangesAlert) {
       Button("Discard Changes", role: .destructive) {
-        dismiss()
+        if let onCancel {
+          onCancel()
+        } else {
+          dismiss()
+        }
       }
       if canSave {
         Button("Save") {
@@ -1567,6 +1574,8 @@ struct ConnectionEditorView: View {
   private func requestDismiss() {
     if hasDirtyChanges {
       showDiscardChangesAlert = true
+    } else if let onCancel {
+      onCancel()
     } else {
       dismiss()
     }

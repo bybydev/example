@@ -192,11 +192,15 @@ private struct MacUtilitySheetPresenterHost: View {
             if next != .projects {
               utilitySheets.projectsInitialProjectID = nil
             }
+            if next != .providers {
+              utilitySheets.providersStartWithPicker = false
+            }
           }
         ),
         onDismiss: {
           utilitySheets.analyticsInitialConversationID = nil
           utilitySheets.projectsInitialProjectID = nil
+          utilitySheets.providersStartWithPicker = false
           model.chats?.refreshNewChatTargetAfterProviderChanges()
         }
       ) { destination in
@@ -218,7 +222,14 @@ private struct MacUtilitySheetPresenterHost: View {
     switch destination {
     case .providers:
       if let providers = model.providers {
-        MacProviderManagementView(model: providers, showsCloseButton: false)
+        MacProviderManagementView(
+          model: providers,
+          showsCloseButton: false,
+          startsWithPicker: utilitySheets.providersStartWithPicker,
+          onFirstConnectionFinished: utilitySheets.providersStartWithPicker
+            ? { utilitySheets.dismiss() }
+            : nil
+        )
       } else {
         unavailable("AI Providers", systemImage: "sparkles")
       }

@@ -7,6 +7,7 @@ final class MacUtilitySheetCoordinator {
   var destination: MacUtilitySheetDestination?
   var analyticsInitialConversationID: ConversationID?
   var projectsInitialProjectID: ProjectID?
+  var providersStartWithPicker = false
 
   func present(_ destination: MacUtilitySheetDestination) {
     if destination == .analytics {
@@ -15,8 +16,15 @@ final class MacUtilitySheetCoordinator {
     if destination == .projects {
       projectsInitialProjectID = nil
     }
+    providersStartWithPicker = false
     trackOpeningIfNeeded(destination)
     self.destination = destination
+  }
+
+  func presentProviders(startWithPicker: Bool = false) {
+    providersStartWithPicker = startWithPicker
+    trackOpeningIfNeeded(.providers)
+    destination = .providers
   }
 
   func presentAnalytics(conversationID: ConversationID? = nil) {
@@ -35,6 +43,7 @@ final class MacUtilitySheetCoordinator {
     destination = nil
     analyticsInitialConversationID = nil
     projectsInitialProjectID = nil
+    providersStartWithPicker = false
   }
 
   private func trackOpeningIfNeeded(_ destination: MacUtilitySheetDestination) {

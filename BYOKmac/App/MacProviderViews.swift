@@ -3021,9 +3021,9 @@ struct MacConnectionEditorView: View {
 
   private var headerBar: some View {
     HStack(spacing: 12) {
-      if isEmbedded {
+      if let backTitle, isEmbedded {
         Button(action: requestDismiss) {
-          Label(backTitle ?? "AI Providers", systemImage: "chevron.left")
+          Label(backTitle, systemImage: "chevron.left")
             .foregroundStyle(MacDesignTokens.Colors.accent)
         }
         .buttonStyle(MacActionButtonStyle(.subtle, size: .small))
@@ -3723,6 +3723,7 @@ struct MacConnectionEditorView: View {
       if isCreate {
         Button("Cancel") { requestDismiss() }
           .buttonStyle(MacActionButtonStyle(.secondary))
+          .keyboardShortcut(.cancelAction)
           .disabled(isSaving)
         Button(isSaving ? "Connecting…" : "Connect") { save() }
           .buttonStyle(MacActionButtonStyle(.primary))

@@ -68,10 +68,12 @@ nonisolated enum MacProviderWorkspaceRoute: Equatable, Sendable {
 struct MacProviderManagementView: View {
   @Bindable var model: MacProviderModel
   let showsCloseButton: Bool
+  let startsWithPicker: Bool
+  let onFirstConnectionFinished: (() -> Void)?
 
   @Environment(\.dismiss) private var dismiss
   @Environment(\.macToastCenter) private var toastCenter
-  @State private var route: MacProviderWorkspaceRoute = .list
+  @State private var route: MacProviderWorkspaceRoute
   @State private var searchText = ""
   @State private var deleteAccount: ProviderAccount?
   @State private var testingAccountID: ProviderAccountID?
@@ -79,9 +81,17 @@ struct MacProviderManagementView: View {
   @State private var testResultAccountID: ProviderAccountID?
   @State private var testSucceeded: Bool?
 
-  init(model: MacProviderModel, showsCloseButton: Bool = true) {
+  init(
+    model: MacProviderModel,
+    showsCloseButton: Bool = true,
+    startsWithPicker: Bool = false,
+    onFirstConnectionFinished: (() -> Void)? = nil
+  ) {
     self.model = model
     self.showsCloseButton = showsCloseButton
+    self.startsWithPicker = startsWithPicker
+    self.onFirstConnectionFinished = onFirstConnectionFinished
+    _route = State(initialValue: startsWithPicker ? .pickProvider : .list)
   }
 
   private var visibleAccounts: [ProviderAccount] {
@@ -159,7 +169,10 @@ struct MacProviderManagementView: View {
           }
         case .pickProvider:
           MacProviderKindPickerSheet(
-            presentation: .embedded(backTitle: "AI Providers", onBack: { route = .list })
+            presentation: .embedded(
+              backTitle: startsWithPicker ? nil : "AI Providers",
+              onBack: startsWithPicker ? nil : { route = .list }
+            )
           ) { kind in
             startCreateProvider(kind, returnTo: .pickProvider)
           }
@@ -175,15 +188,29 @@ struct MacProviderManagementView: View {
           MacConnectionEditorView(
             model: model,
             route: .create(kind),
-            backTitle: createBackTitle(for: returnTo),
+            backTitle: nil,
             onCancel: {
-              route = routeFor(returnTo)
+              if startsWithPicker {
+                if let onFirstConnectionFinished {
+                  onFirstConnectionFinished()
+                } else {
+                  dismiss()
+                }
+              } else {
+                route = returnTo == .supportedProviders ? .supportedProviders : .list
+              }
             },
             onFinished: { accountID in
-              if let accountID {
+              if startsWithPicker {
+                if let onFirstConnectionFinished {
+                  onFirstConnectionFinished()
+                } else {
+                  dismiss()
+                }
+              } else if let accountID {
                 route = .detail(accountID)
               } else {
-                route = routeFor(returnTo)
+                route = returnTo == .supportedProviders ? .supportedProviders : .list
               }
             }
           )
@@ -252,120 +279,18 @@ struct MacProviderManagementView: View {
     }
   }
 
-  private func routeFor(
-    _ destination: MacProviderWorkspaceRoute.CreateReturnDestination
-  ) -> MacProviderWorkspaceRoute {
-    switch destination {
-    case .list:
-      .list
-    case .pickProvider:
-      .pickProvider
-    case .supportedProviders:
-      .supportedProviders
-    }
-  }
-
-  private func createBackTitle(
-    for destination: MacProviderWorkspaceRoute.CreateReturnDestination
-  ) -> String {
-    switch destination {
-    case .list:
-      "AI Providers"
-    case .pickProvider:
-      "Providers"
-    case .supportedProviders:
-      "Supported"
-    }
-  }
-
   @ViewBuilder
   private var providersHome: some View {
     if model.accounts.isEmpty {
-      ScrollView {
-        VStack(spacing: 22) {
-          VStack(spacing: 8) {
-            Image(systemName: "key.horizontal")
-              .font(.system(size: 30, weight: .medium))
-              .foregroundStyle(MacDesignTokens.Colors.accent)
-            Text("Connect your AI")
-              .font(.title2.weight(.semibold))
-            Text(
-              "Bring your own API key from any cloud provider, or connect a local Ollama or LM Studio server running on your Mac."
-            )
-            .font(.callout)
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: 460)
-          }
-          .padding(.top, 24)
-
-          VStack(alignment: .leading, spacing: 10) {
-            Text("FREE TO START")
-              .font(.caption.weight(.semibold))
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
-
-            ForEach(StarterProviderGuide.freeToStart) { guide in
-              Button {
-                guard MacProAccess.requireProviderAccountCapacity(currentCount: model.accounts.count) else { return }
-                startCreateProvider(guide.kind, returnTo: .list)
-              } label: {
-                HStack(spacing: 12) {
-                  MacProviderMark(kind: guide.kind, size: 30, isReady: true)
-                  VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
-                      Text(guide.kind.displayName)
-                        .font(.callout.weight(.semibold))
-                        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-                      Text(guide.badge)
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(MacDesignTokens.Colors.accent)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(MacDesignTokens.Colors.accent.opacity(0.12), in: Capsule())
-                    }
-                    Text(guide.summary)
-                      .font(.caption)
-                      .foregroundStyle(MacDesignTokens.Colors.textMuted)
-                  }
-                  Spacer()
-                  Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(MacDesignTokens.Colors.textMuted)
-                }
-                .padding(12)
-                .background(
-                  MacDesignTokens.Colors.surface,
-                  in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-                )
-                .overlay(
-                  RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(MacDesignTokens.Colors.separator.opacity(0.8), lineWidth: 0.75)
-                )
-              }
-              .buttonStyle(.plain)
-            }
-          }
-          .frame(maxWidth: 500)
-
-          HStack(spacing: 10) {
-            Button("Choose From All Providers", systemImage: "plus") { beginAddProvider() }
-              .buttonStyle(MacActionButtonStyle(.primary))
-            Button("Connect Ollama", systemImage: "desktopcomputer") {
-              guard MacProAccess.requireProviderAccountCapacity(currentCount: model.accounts.count) else { return }
-              startCreateProvider(.ollama, returnTo: .list)
-            }
-            .buttonStyle(MacActionButtonStyle(.secondary))
-            Button("Connect LM Studio", systemImage: "server.rack") {
-              guard MacProAccess.requireProviderAccountCapacity(currentCount: model.accounts.count) else { return }
-              startCreateProvider(.lmStudio, returnTo: .list)
-            }
-            .buttonStyle(MacActionButtonStyle(.secondary))
-          }
-          .padding(.bottom, 24)
-        }
-        .padding(.horizontal, 24)
-        .frame(maxWidth: .infinity)
+      ContentUnavailableView {
+        Label("No AI Providers", systemImage: "key.horizontal")
+      } description: {
+        Text("Add an API key for a cloud provider or connect a local server like Ollama or LM Studio.")
+      } actions: {
+        Button("Add AI Provider", systemImage: "plus") { beginAddProvider() }
+          .buttonStyle(MacActionButtonStyle(.primary))
       }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
     } else {
       VStack(spacing: 0) {
         HStack(spacing: 10) {
@@ -875,7 +800,7 @@ struct MacProviderKindPickerSheet: View {
   enum Presentation {
     case sheet
     case popover
-    case embedded(backTitle: String, onBack: () -> Void)
+    case embedded(backTitle: String?, onBack: (() -> Void)?)
   }
 
   var currentSelection: ProviderKind? = nil
@@ -908,13 +833,15 @@ struct MacProviderKindPickerSheet: View {
       switch presentation {
       case .embedded(let backTitle, let onBack):
         HStack(spacing: 12) {
-          Button(action: onBack) {
-            Label(backTitle, systemImage: "chevron.left")
-              .foregroundStyle(MacDesignTokens.Colors.accent)
+          if let onBack {
+            Button(action: onBack) {
+              Label(backTitle ?? "AI Providers", systemImage: "chevron.left")
+                .foregroundStyle(MacDesignTokens.Colors.accent)
+            }
+            .buttonStyle(MacActionButtonStyle(.subtle, size: .small))
+            .keyboardShortcut(.cancelAction)
+            Divider().frame(height: 24)
           }
-          .buttonStyle(MacActionButtonStyle(.subtle, size: .small))
-          .keyboardShortcut(.cancelAction)
-          Divider().frame(height: 24)
           VStack(alignment: .leading, spacing: 2) {
             Text(currentSelection == nil ? "Add AI Provider" : "Choose AI Provider")
               .font(.headline)
