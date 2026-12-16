@@ -807,6 +807,7 @@ struct ChatMessageView: View {
     }
   }
 
+  @ViewBuilder
   private var assistantMessage: some View {
     let isStarterQuotaExhausted = StarterPreviewTarget.isStarterQuotaExhausted(message)
     let showRetry =
