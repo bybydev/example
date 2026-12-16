@@ -1125,7 +1125,7 @@ private struct MacMarkdownTableGrid: View {
       ForEach(Array(columnWidths.enumerated()), id: \.offset) { colIndex, columnWidth in
         let cellText = colIndex < cells.count ? cells[colIndex] : ""
         let alignment = colIndex < table.alignments.count ? table.alignments[colIndex] : .leading
-        let cellOffset = colIndex < offsets.count ? offsets[colIndex] : (0, 0)
+        let cellOffset = colIndex < offsets.count ? offsets[colIndex] : (start: 0, count: 0)
 
         MacMarkdownTableCellView(
           text: cellText,
