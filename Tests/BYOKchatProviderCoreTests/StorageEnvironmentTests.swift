@@ -63,4 +63,85 @@ struct StorageEnvironmentTests {
       )
     }
   }
+
+  @Test("Shared permanent workspace reset deletes root contents and recreates empty root")
+  func resetWorkspaceDeletePermanently() async throws {
+    let container = FileManager.default.temporaryDirectory
+      .appendingPathComponent("byok-reset-delete-\(UUID().uuidString)", isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: container) }
+
+    let root = container.appendingPathComponent("BYOKchat", isDirectory: true)
+    let telemetry = container.appendingPathComponent("Telemetry", isDirectory: true)
+    let environment = BYOKStorageEnvironment(
+      rootDirectory: root,
+      userDefaultsSuiteName: "test.reset.delete.\(UUID().uuidString)",
+      credentialService: "test.reset.delete.cred.\(UUID().uuidString)",
+      mcpCredentialService: "test.reset.delete.mcp.\(UUID().uuidString)",
+      telemetryDirectory: telemetry
+    )
+
+    let layout = environment.layout
+    try FileManager.default.createDirectory(at: layout.derivedThumbnailsDirectory, withIntermediateDirectories: true)
+    try FileManager.default.createDirectory(at: layout.searchDirectory, withIntermediateDirectories: true)
+    let marker = root.appendingPathComponent("marker.txt")
+    let thumb = layout.derivedThumbnailsDirectory.appendingPathComponent("thumb.bin")
+    let fts = layout.searchIndexDatabaseFile
+    try Data("data".utf8).write(to: marker)
+    try Data("thumb".utf8).write(to: thumb)
+    try Data("fts".utf8).write(to: fts)
+
+    let result = try await BYOKStorageBootstrap.resetWorkspace(
+      environment: environment,
+      backupPolicy: .deletePermanently
+    )
+
+    #expect(result.backupURL == nil)
+    #expect(FileManager.default.fileExists(atPath: root.path))
+    #expect(!FileManager.default.fileExists(atPath: marker.path))
+    #expect(!FileManager.default.fileExists(atPath: thumb.path))
+    #expect(!FileManager.default.fileExists(atPath: fts.path))
+    let siblingRecovery = await BYOKStorageBootstrap.latestRecoveryBackup(environment: environment)
+    #expect(siblingRecovery == nil)
+  }
+
+  @Test("Shared move-aside workspace reset preserves backup and prunes older copies")
+  func resetWorkspaceMoveAsideAndPrune() async throws {
+    let container = FileManager.default.temporaryDirectory
+      .appendingPathComponent("byok-reset-move-\(UUID().uuidString)", isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: container) }
+
+    let root = container.appendingPathComponent("BYOKchat", isDirectory: true)
+    let telemetry = container.appendingPathComponent("Telemetry", isDirectory: true)
+    let environment = BYOKStorageEnvironment(
+      rootDirectory: root,
+      userDefaultsSuiteName: "test.reset.move.\(UUID().uuidString)",
+      credentialService: "test.reset.move.cred.\(UUID().uuidString)",
+      mcpCredentialService: "test.reset.move.mcp.\(UUID().uuidString)",
+      telemetryDirectory: telemetry
+    )
+
+    var lastResult: BYOKStorageResetResult?
+    for index in 0..<4 {
+      try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+      let marker = root.appendingPathComponent("marker-\(index).txt")
+      try Data("copy-\(index)".utf8).write(to: marker)
+      lastResult = try await BYOKStorageBootstrap.resetWorkspace(
+        environment: environment,
+        backupPolicy: .moveAside(maxCopies: 2)
+      )
+    }
+
+    let backupURL = try #require(lastResult?.backupURL)
+    let recovered = try Data(contentsOf: backupURL.appendingPathComponent("marker-3.txt"))
+    #expect(recovered == Data("copy-3".utf8))
+    #expect(FileManager.default.fileExists(atPath: root.path))
+    #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("marker-3.txt").path))
+
+    let backups = try FileManager.default.contentsOfDirectory(
+      at: container,
+      includingPropertiesForKeys: [.isDirectoryKey],
+      options: [.skipsHiddenFiles]
+    ).filter { $0.lastPathComponent.hasPrefix(BYOKStorageBootstrap.defaultRecoveryPrefix) }
+    #expect(backups.count == 2)
+  }
 }

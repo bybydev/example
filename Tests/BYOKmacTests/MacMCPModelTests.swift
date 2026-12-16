@@ -716,7 +716,9 @@ struct MacMCPModelTests {
     #expect(summary.failedToolCallCount == 1)
     #expect(summary.narrationCount == 1)
     #expect(summary.hasFinalReasoning == true)
+    #expect(summary.hasFailures == true)
     #expect(summary.allToolCallsFailed == false)
+    #expect(summary.primaryIconName == "brain")
     #expect(summary.steps.count == 7)
 
     #expect(
@@ -777,6 +779,7 @@ struct MacMCPModelTests {
     )
     #expect(singleToolNoReasoning.usesSummaryWrapper == false)
     #expect(singleToolNoReasoning.steps.count == 1)
+    #expect(singleToolNoReasoning.primaryIconName == "wrench.and.screwdriver")
   }
 
   @Test func activityTimelineBlendsLiveAndCompletedWebSearches() {
@@ -804,6 +807,7 @@ struct MacMCPModelTests {
     )
     #expect(combined.usesSummaryWrapper == true)
     #expect(combined.webSearchCount == 2)
+    #expect(combined.primaryIconName == "brain")
     #expect(
       MacAssistantActivityTimeline.summaryLabel(
         for: combined,
@@ -818,6 +822,7 @@ struct MacMCPModelTests {
       webSearches: [ChatWebSearchActivity(id: "ws1", query: nil, status: .completed)]
     )
     #expect(searchOnly.usesSummaryWrapper == false)
+    #expect(searchOnly.primaryIconName == "globe")
     #expect(MacAssistantActivityTimeline.summaryLabel(for: searchOnly) == "Searched the web")
   }
 }

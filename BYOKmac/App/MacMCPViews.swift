@@ -4157,9 +4157,13 @@ struct MacToolResultCard: View {
 
   private var headerLabel: some View {
     HStack(spacing: 6) {
-      Image(systemName: failed ? "xmark" : "checkmark")
-        .font(.system(size: 10.5, weight: .semibold))
-        .foregroundStyle(failed ? Color.orange : theme.success.opacity(0.85))
+      Image(systemName: "wrench.and.screwdriver")
+        .font(.system(size: 11, weight: .semibold))
+        .foregroundStyle(
+          failed
+            ? Color.orange
+            : (isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
+        )
         .frame(width: 13, height: 13)
 
       Text(displayName)
@@ -4177,11 +4181,16 @@ struct MacToolResultCard: View {
       }
 
       if failed {
-        Text("· Failed")
-          .font(.caption.weight(.medium))
-          .foregroundStyle(Color.orange)
-          .lineLimit(1)
-          .layoutPriority(1)
+        HStack(spacing: 3) {
+          Image(systemName: "exclamationmark.triangle")
+            .font(.system(size: 10.5, weight: .semibold))
+            .accessibilityHidden(true)
+          Text("Failed")
+            .font(.caption.weight(.medium))
+            .lineLimit(1)
+        }
+        .foregroundStyle(Color.orange)
+        .layoutPriority(1)
       }
 
       Image(systemName: "chevron.right")

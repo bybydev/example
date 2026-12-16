@@ -17,6 +17,8 @@ struct SettingsView: View {
   @Environment(\.dismiss) private var dismiss
   @State private var confirmDeleteConversations = false
   @State private var confirmDeleteCredentials = false
+  @State private var confirmResetAppData = false
+  @State private var resetWarnings: [String]?
   @State private var showExportWizard = false
   @State private var showBackupImporter = false
   @State private var pendingRestore: PendingBackupRestore?
@@ -93,6 +95,40 @@ struct SettingsView: View {
       } message: {
         Text(
           "Connections and MCP servers remain configured, but every API key and MCP credential must be entered again."
+        )
+      }
+      .alert("Reset all app data?", isPresented: $confirmResetAppData) {
+        Button("Cancel", role: .cancel) {}
+        Button("Reset App Data", role: .destructive) {
+          Task {
+            guard let result = await model.dataPortability.resetAllAppData() else { return }
+            if result.cleanupWarnings.isEmpty {
+              dismiss()
+              restartApp()
+            } else {
+              resetWarnings = result.cleanupWarnings
+            }
+          }
+        }
+      } message: {
+        Text(
+          "This permanently erases all local chats, projects, Library files, connections, MCP servers, prompts, caches, telemetry, and Keychain credentials on this device, then restarts BYOKchat. Export a backup first if you want to keep your data. App Store purchases are unaffected."
+        )
+      }
+      .alert(
+        "App Data Reset with Warnings",
+        isPresented: Binding(
+          get: { resetWarnings != nil },
+          set: { if !$0 { finishResetAfterWarnings() } }
+        )
+      ) {
+        Button("Continue") {
+          finishResetAfterWarnings()
+        }
+      } message: {
+        Text(
+          "Local app data was erased, but some cleanup steps need attention:\n\n"
+            + (resetWarnings ?? []).joined(separator: "\n\n")
         )
       }
       .sheet(isPresented: $showExportWizard) {
@@ -217,6 +253,9 @@ struct SettingsView: View {
         Button("Delete All Credentials", systemImage: "key.slash", role: .destructive) {
           confirmDeleteCredentials = true
         }
+        Button("Reset All App Data", systemImage: "arrow.counterclockwise", role: .destructive) {
+          confirmResetAppData = true
+        }
 
         if model.dataPortability.isBusy {
           HStack(spacing: 10) {
@@ -311,6 +350,13 @@ struct SettingsView: View {
     default:
       return "None"
     }
+  }
+
+  private func finishResetAfterWarnings() {
+    guard resetWarnings != nil else { return }
+    resetWarnings = nil
+    dismiss()
+    restartApp()
   }
 }
 

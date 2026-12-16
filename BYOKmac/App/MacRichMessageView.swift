@@ -548,6 +548,19 @@ nonisolated enum MacAssistantActivityTimeline {
     var allToolCallsFailed: Bool {
       toolCallCount > 0 && failedToolCallCount == toolCallCount
     }
+
+    var primaryIconName: String {
+      if reasoningCount > 0 {
+        return "brain"
+      }
+      if webSearchCount > 0 {
+        return "globe"
+      }
+      if toolCallCount > 0 {
+        return "wrench.and.screwdriver"
+      }
+      return "brain"
+    }
   }
 
   static func build(
@@ -775,7 +788,7 @@ private struct MacAssistantActivityTimelineView: View {
           .padding(.vertical, 2)
           .overlay(alignment: .leading) {
             RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-              .fill(summary.allToolCallsFailed ? Color.orange.opacity(0.45) : theme.separator)
+              .fill(summary.hasFailures ? Color.orange.opacity(0.45) : theme.separator)
               .frame(width: 2)
               .padding(.vertical, 2)
               .accessibilityHidden(true)
@@ -804,22 +817,14 @@ private struct MacAssistantActivityTimelineView: View {
         if isStreaming {
           ProgressView()
             .controlSize(.mini)
-        } else if summary.allToolCallsFailed {
-          Image(systemName: "xmark")
-            .font(.system(size: 10.5, weight: .semibold))
-            .foregroundStyle(Color.orange)
-        } else if summary.toolCallCount > 0 {
-          Image(systemName: "checkmark")
-            .font(.system(size: 10.5, weight: .semibold))
-            .foregroundStyle(theme.success.opacity(0.85))
-        } else if summary.webSearchCount > 0 && summary.reasoningCount == 0 {
-          Image(systemName: "globe")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
         } else {
-          Image(systemName: "brain")
+          Image(systemName: summary.primaryIconName)
             .font(.caption.weight(.semibold))
-            .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
+            .foregroundStyle(
+              summary.hasFailures
+                ? Color.orange
+                : (isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
+            )
         }
       }
       .frame(width: 13, height: 13)
@@ -830,10 +835,15 @@ private struct MacAssistantActivityTimelineView: View {
         .lineLimit(1)
 
       if let failureNote = parts.failureNote {
-        Text(failureNote)
-          .font(.caption.weight(.medium))
-          .foregroundStyle(Color.orange)
-          .lineLimit(1)
+        HStack(spacing: 3) {
+          Image(systemName: "exclamationmark.triangle")
+            .font(.system(size: 10.5, weight: .semibold))
+            .accessibilityHidden(true)
+          Text(failureNote)
+            .font(.caption.weight(.medium))
+            .lineLimit(1)
+        }
+        .foregroundStyle(Color.orange)
       }
 
       Image(systemName: "chevron.right")
@@ -901,7 +911,7 @@ private struct MacWebSearchActivityRow: View {
     if let query = activity.query, !query.isEmpty {
       return "Searched “\(query)”"
     }
-    return activity.status == .failed ? "Web search failed" : "Searched the web"
+    return activity.status == .failed ? "Web search" : "Searched the web"
   }
 
   var body: some View {
@@ -910,14 +920,10 @@ private struct MacWebSearchActivityRow: View {
         if activity.status == .searching {
           ProgressView()
             .controlSize(.mini)
-        } else if activity.status == .failed {
-          Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 10.5, weight: .semibold))
-            .foregroundStyle(Color.orange)
         } else {
           Image(systemName: "globe")
             .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(theme.textMuted)
+            .foregroundStyle(activity.status == .failed ? Color.orange : theme.textMuted)
         }
       }
       .frame(width: 13, height: 13)
@@ -927,7 +933,18 @@ private struct MacWebSearchActivityRow: View {
         .foregroundStyle(theme.textMuted)
         .lineLimit(2)
 
-      if let count = activity.resultCount, count > 0, activity.status == .completed {
+      if activity.status == .failed {
+        HStack(spacing: 3) {
+          Image(systemName: "exclamationmark.triangle")
+            .font(.system(size: 10.5, weight: .semibold))
+            .accessibilityHidden(true)
+          Text("Failed")
+            .font(.caption.weight(.medium))
+            .lineLimit(1)
+        }
+        .foregroundStyle(Color.orange)
+        .layoutPriority(1)
+      } else if let count = activity.resultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
           .font(.caption)
           .foregroundStyle(theme.textMuted.opacity(0.8))

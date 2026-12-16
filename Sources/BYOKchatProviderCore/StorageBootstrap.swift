@@ -34,10 +34,31 @@ public enum BYOKStorageMigrationError: LocalizedError, Sendable, Equatable {
   }
 }
 
+public enum BYOKStorageResetBackupPolicy: Sendable, Equatable {
+  /// Permanently deletes the workspace directory and recreates a clean empty root.
+  case deletePermanently
+  /// Moves the workspace directory aside into a timestamped sibling recovery folder,
+  /// pruning older copies beyond `maxCopies`.
+  case moveAside(prefix: String = "BYOKchat-Recovery-", maxCopies: Int = 3)
+}
+
+public struct BYOKStorageResetResult: Sendable, Equatable {
+  public let backupURL: URL?
+  public let cleanupWarnings: [String]
+
+  public init(backupURL: URL?, cleanupWarnings: [String]) {
+    self.backupURL = backupURL
+    self.cleanupWarnings = cleanupWarnings
+  }
+}
+
 /// Shared bootstrap for versioned workspace files. Conversation shards own
 /// their own per-shard compatibility/migration path in ConversationStore, so
 /// they are intentionally not registered as a monolithic workspace here.
 public enum BYOKStorageBootstrap {
+  public static let defaultRecoveryPrefix = "BYOKchat-Recovery-"
+  public static let defaultMaxRecoveryCopies = 3
+
   private struct StoreDescriptor: Sendable {
     let kind: BYOKStorageStoreKind
     let fileURL: URL
@@ -49,6 +70,126 @@ public enum BYOKStorageBootstrap {
     try await Task.detached(priority: .userInitiated) {
       try prepareSynchronously(root: root)
     }.value
+  }
+
+  /// Moves the current local workspace to a sibling recovery folder and recreates
+  /// an empty root directory. Keychain credentials and telemetry are untouched.
+  public static func moveWorkspaceAside(
+    environment: BYOKStorageEnvironment,
+    prefix: String = defaultRecoveryPrefix,
+    maxCopies: Int = defaultMaxRecoveryCopies
+  ) async throws -> URL? {
+    let root = environment.rootDirectory
+    return try await Task.detached(priority: .userInitiated) {
+      let fileManager = FileManager.default
+      let parent = root.deletingLastPathComponent()
+      try fileManager.createDirectory(at: parent, withIntermediateDirectories: true)
+
+      guard fileManager.fileExists(atPath: root.path) else {
+        try fileManager.createDirectory(at: root, withIntermediateDirectories: true)
+        return latestRecoveryBackupSynchronously(
+          parent: parent,
+          prefix: prefix,
+          fileManager: fileManager
+        )
+      }
+
+      let formatter = ISO8601DateFormatter()
+      formatter.formatOptions = [.withInternetDateTime]
+      let timestamp = formatter.string(from: .now)
+        .replacingOccurrences(of: ":", with: "-")
+      let backup = parent.appendingPathComponent(
+        "\(prefix)\(timestamp)-\(UUID().uuidString.lowercased())",
+        isDirectory: true
+      )
+
+      try fileManager.moveItem(at: root, to: backup)
+      try fileManager.createDirectory(at: root, withIntermediateDirectories: true)
+      pruneRecoveryBackupsSynchronously(
+        parent: parent,
+        prefix: prefix,
+        keeping: max(0, maxCopies),
+        fileManager: fileManager
+      )
+      return backup
+    }.value
+  }
+
+  public static func latestRecoveryBackup(
+    environment: BYOKStorageEnvironment,
+    prefix: String = defaultRecoveryPrefix
+  ) async -> URL? {
+    let parent = environment.rootDirectory.deletingLastPathComponent()
+    return await Task.detached(priority: .utility) {
+      latestRecoveryBackupSynchronously(
+        parent: parent,
+        prefix: prefix,
+        fileManager: .default
+      )
+    }.value
+  }
+
+  /// Shared full workspace reset across iOS and macOS.
+  ///
+  /// Workspace bytes are moved aside or permanently deleted first, then an empty
+  /// workspace root is recreated. Credential and telemetry cleanup runs best-effort
+  /// so the app can always restart into the fresh workspace even if Keychain or
+  /// telemetry cleanup reports a warning.
+  public static func resetWorkspace(
+    environment: BYOKStorageEnvironment,
+    telemetryRecorder: TelemetryRecorder? = nil,
+    backupPolicy: BYOKStorageResetBackupPolicy
+  ) async throws -> BYOKStorageResetResult {
+    let backupURL: URL?
+    switch backupPolicy {
+    case .moveAside(let prefix, let maxCopies):
+      backupURL = try await moveWorkspaceAside(
+        environment: environment,
+        prefix: prefix,
+        maxCopies: maxCopies
+      )
+    case .deletePermanently:
+      let root = environment.rootDirectory
+      try await Task.detached(priority: .userInitiated) {
+        let fileManager = FileManager.default
+        if fileManager.fileExists(atPath: root.path) {
+          try fileManager.removeItem(at: root)
+        }
+        try fileManager.createDirectory(at: root, withIntermediateDirectories: true)
+      }.value
+      backupURL = nil
+    }
+
+    var warnings: [String] = []
+
+    #if canImport(Security)
+      do {
+        try await KeychainCredentialVault(service: environment.credentialService).removeAllSecrets()
+      } catch {
+        warnings.append("Provider credentials could not all be removed: \(error.localizedDescription)")
+      }
+      do {
+        try await KeychainMCPCredentialVault(service: environment.mcpCredentialService)
+          .removeAllCredentials()
+      } catch {
+        warnings.append("MCP credentials could not all be removed: \(error.localizedDescription)")
+      }
+    #endif
+
+    let recorder = telemetryRecorder ?? environment.makeTelemetryRecorder()
+    await recorder.clearAllTelemetry()
+    let telemetryHealth = await recorder.health()
+    if telemetryHealth.consecutiveFailureCount > 0 {
+      warnings.append(
+        "Telemetry could not be fully cleared: "
+          + (telemetryHealth.lastFailureDescription ?? "unknown telemetry storage error")
+      )
+    }
+
+    ModelCatalogRegistry.resetToBundled()
+    URLCache.shared.removeAllCachedResponses()
+
+    return BYOKStorageResetResult(backupURL: backupURL, cleanupWarnings: warnings)
   }
 
   /// Test hook for migration behavior without touching the filesystem.
@@ -394,6 +535,65 @@ public enum BYOKStorageBootstrap {
     }
     for url in sorted.dropFirst(count) {
       try? FileManager.default.removeItem(at: url)
+    }
+  }
+
+  private static func recoveryBackupsSynchronously(
+    parent: URL,
+    prefix: String,
+    fileManager: FileManager
+  ) -> [URL] {
+    let values = (try? fileManager.contentsOfDirectory(
+      at: parent,
+      includingPropertiesForKeys: [.contentModificationDateKey, .isDirectoryKey],
+      options: [.skipsHiddenFiles]
+    )) ?? []
+    return values.filter { url in
+      guard url.lastPathComponent.hasPrefix(prefix) else { return false }
+      return (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+    }
+  }
+
+  private static func latestRecoveryBackupSynchronously(
+    parent: URL,
+    prefix: String,
+    fileManager: FileManager
+  ) -> URL? {
+    recoveryBackupsSynchronously(parent: parent, prefix: prefix, fileManager: fileManager)
+      .sorted { lhs, rhs in
+        let lhsDate =
+          (try? lhs.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
+          ?? .distantPast
+        let rhsDate =
+          (try? rhs.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
+          ?? .distantPast
+        return lhsDate > rhsDate
+      }
+      .first
+  }
+
+  private static func pruneRecoveryBackupsSynchronously(
+    parent: URL,
+    prefix: String,
+    keeping count: Int,
+    fileManager: FileManager
+  ) {
+    let sorted = recoveryBackupsSynchronously(
+      parent: parent,
+      prefix: prefix,
+      fileManager: fileManager
+    )
+    .sorted { lhs, rhs in
+      let lhsDate =
+        (try? lhs.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
+        ?? .distantPast
+      let rhsDate =
+        (try? rhs.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
+        ?? .distantPast
+      return lhsDate > rhsDate
+    }
+    for url in sorted.dropFirst(count) {
+      try? fileManager.removeItem(at: url)
     }
   }
 }

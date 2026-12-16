@@ -167,6 +167,12 @@ struct ChatView: View {
   @State var scrollCoordinator = ChatScrollCoordinator()
   @State var showJumpToLatest = false
   @State var dismissedBottomBannerIDs: Set<String> = []
+  @State var isSearchingInChat = false
+  @State var inChatFindQuery = ""
+  @State var inChatFindFocusToken = 0
+  @State var activeFindMatchIndex = 0
+  @State var isShowingFindSnippets = true
+  @State var findScrollTarget: ChatInChatFindScrollTarget?
   @State var hasCompletedInitialScroll = false
   @State var scrollToBottomRequest = ChatScrollToBottomRequest()
   @State var visibleMessageLimit = ChatMessageWindowPolicy.initialVisibleCount
@@ -514,6 +520,11 @@ struct ChatView: View {
           .labelStyle(.iconOnly)
 
         Menu {
+          Button("Find in Chat", systemImage: "magnifyingglass") {
+            openInChatFind()
+          }
+          .disabled(isFresh || (conversation?.messages.isEmpty ?? true))
+
           if appModel != nil {
             Button("Prompts", systemImage: "text.bubble") {
               showPromptsPicker = true
@@ -1160,6 +1171,7 @@ private struct ConversationToolsView: View {
   @Bindable var projects: ProjectManagementModel
   @Bindable var mcp: MCPManagementModel
   @State private var errorPresenterID = UUID()
+  @State private var navigationPath: [MCPServerID] = []
   @State private var showAddServer = false
   @State private var showProUpsell = false
   @State private var toastCenter = BYOKToastCenter()
@@ -1207,13 +1219,19 @@ private struct ConversationToolsView: View {
     resolvedCapabilities?[.tools] == .unsupported
   }
 
-  private var hasActiveClientTools: Bool {
+  private var activeMCPToolCount: Int {
     let config = mcp.chatConfiguration(for: conversationID)
-    return mcp.servers.contains { server in
-      server.isEnabled
-        && config.isServerEnabled(server.id)
-        && mcp.tools(for: server.id).contains { config.policy(for: $0.exposedName) != .disabled }
+    return mcp.servers.reduce(0) { total, server in
+      guard server.isEnabled, config.isServerEnabled(server.id) else { return total }
+      let active = mcp.tools(for: server.id).filter {
+        config.policy(for: $0.exposedName) != .disabled
+      }.count
+      return total + active
     }
+  }
+
+  private var hasActiveClientTools: Bool {
+    activeMCPToolCount > 0
   }
 
   private var isStarterConversation: Bool {
@@ -1259,138 +1277,48 @@ private struct ConversationToolsView: View {
     )
   }
 
+  private var headerSummaryText: String {
+    var parts: [String] = []
+    if webSearchSupported && conversation?.options.webSearch?.enabled == true {
+      parts.append("Web Search on")
+    }
+    parts.append("\(activeMCPToolCount) active \(activeMCPToolCount == 1 ? "tool" : "tools")")
+    return parts.joined(separator: " · ")
+  }
+
   var body: some View {
-    NavigationStack {
-      List {
-        Section {
-          VStack(alignment: .leading, spacing: 6) {
-            Toggle(isOn: webSearchBinding) {
-              Label("Web Search", systemImage: "globe")
-                .foregroundStyle(
-                  webSearchSupported
-                    ? theme.primaryForegroundColor
-                    : theme.secondaryForegroundColor
-                )
-            }
-            .tint(theme.accentColor)
-            .disabled(isGenerating || !webSearchSupported)
+    NavigationStack(path: $navigationPath) {
+      ScrollView {
+        VStack(alignment: .leading, spacing: 0) {
+          headerStatusBlock
 
-            Text(webSearchDescription)
-              .font(.footnote)
-              .foregroundStyle(theme.secondaryForegroundColor)
-              .fixedSize(horizontal: false, vertical: true)
+          if isGenerating || modelDoesNotSupportTools {
+            ConversationToolsWarningBanner(
+              isGenerating: isGenerating,
+              modelDoesNotSupportTools: modelDoesNotSupportTools
+            )
+            .padding(.horizontal, 16)
+            .padding(.bottom, 16)
           }
-          .padding(.vertical, 2)
-        } header: {
-          Text("Built-in")
+
+          builtInSection
+
+          if let project, !project.projectToolPresets.isEmpty {
+            presetsSection(project: project)
+          }
+
+          mcpServersSection
+
+          Text("Only tools enabled here are sent to the model for this chat. New tools default to Ask.")
+            .font(.footnote)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 16)
+            .padding(.top, 16)
+            .padding(.bottom, 24)
         }
-
-        Section {
-          Label(
-            "Only tools enabled here are sent to the model for this chat. New tools default to Ask.",
-            systemImage: "hand.raised"
-          )
-          .font(.footnote)
-          .foregroundStyle(theme.secondaryForegroundColor)
-
-          if isGenerating {
-            HStack(alignment: .top, spacing: 8) {
-              Image(systemName: "hourglass")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.orange)
-                .padding(.top, 1)
-              Text("Wait for the current response to finish before changing tools.")
-                .font(.footnote)
-                .foregroundStyle(theme.primaryForegroundColor)
-            }
-          }
-
-          if modelDoesNotSupportTools {
-            HStack(alignment: .top, spacing: 8) {
-              Image(systemName: "exclamationmark.triangle.fill")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.orange)
-                .padding(.top, 1)
-              Text("The current model does not support tools. Enabled tools will not be sent until you switch models.")
-                .font(.footnote)
-                .foregroundStyle(theme.primaryForegroundColor)
-            }
-          }
-
-          if mcp.inheritsProjectTools(conversationID), let project {
-            Label("Inheriting defaults from \(project.name)", systemImage: "arrow.triangle.branch")
-              .font(.footnote)
-              .foregroundStyle(theme.secondaryForegroundColor)
-          } else if mcp.hasChatOverride(conversationID), project != nil {
-            Button("Reset to Project Defaults", systemImage: "arrow.uturn.backward") {
-              Task { @MainActor in
-                await mcp.removeChatConfiguration(conversationID)
-              }
-            }
-            .disabled(isMutationDisabled)
-          }
-        }
-        .listRowBackground(theme.surfaceColor)
-
-        if let project, !project.projectToolPresets.isEmpty {
-          let activeConfig = normalizedToolConfiguration(mcp.chatConfiguration(for: conversationID))
-          Section {
-            ForEach(project.projectToolPresets) { preset in
-              let isApplied = normalizedToolConfiguration(preset.configuration) == activeConfig
-              Button {
-                Task { @MainActor in
-                  await mcp.applyChatConfiguration(
-                    preset.configuration,
-                    conversationID: conversationID
-                  )
-                }
-              } label: {
-                HStack {
-                  Label(preset.name, systemImage: "wrench.adjustable")
-                    .foregroundStyle(theme.primaryForegroundColor)
-                  Spacer()
-                  if isApplied {
-                    Image(systemName: "checkmark")
-                      .font(.footnote.weight(.semibold))
-                      .foregroundStyle(theme.accentColor)
-                  }
-                }
-                .contentShape(Rectangle())
-              }
-              .buttonStyle(.plain)
-              .disabled(isMutationDisabled)
-            }
-          } header: {
-            Text("Project Tool Presets")
-              .foregroundStyle(theme.secondaryForegroundColor)
-          }
-          .listRowBackground(theme.surfaceColor)
-        }
-
-        if mcp.servers.isEmpty {
-          Section {
-            ContentUnavailableView {
-              Label("No MCP Servers", systemImage: "server.rack")
-            } description: {
-              Text("Add a remote MCP server to discover and enable tools for this chat.")
-            } actions: {
-              Button("Add MCP Server") {
-                requestAddServer()
-              }
-              .buttonStyle(.borderedProminent)
-              .tint(theme.accentColor)
-              .disabled(mcp.isBusy)
-            }
-          }
-          .listRowBackground(theme.surfaceColor)
-        } else {
-          ForEach(mcp.servers) { server in
-            serverSection(server)
-          }
-        }
+        .frame(maxWidth: .infinity, alignment: .topLeading)
       }
-      .listStyle(.insetGrouped)
-      .scrollContentBackground(.hidden)
       .refreshable {
         await refreshEnabledServers()
       }
@@ -1410,8 +1338,20 @@ private struct ConversationToolsView: View {
           Button("Done") { dismiss() }
         }
       }
+      .navigationDestination(for: MCPServerID.self) { serverID in
+        ConversationServerToolsView(
+          serverID: serverID,
+          conversationID: conversationID,
+          mcp: mcp,
+          isGenerating: isGenerating,
+          modelDoesNotSupportTools: modelDoesNotSupportTools
+        )
+      }
     }
     .byokToastOverlay(toastCenter)
+    .onChange(of: mcp.servers.map(\.id)) { _, ids in
+      navigationPath.removeAll { !ids.contains($0) }
+    }
     .sheet(isPresented: $showAddServer) {
       NavigationStack {
         MCPServerEditorView(model: mcp, server: nil)
@@ -1448,6 +1388,323 @@ private struct ConversationToolsView: View {
     }
   }
 
+  private var headerStatusBlock: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(headerSummaryText)
+        .font(.footnote)
+        .foregroundStyle(theme.secondaryForegroundColor)
+
+      if let project {
+        if mcp.inheritsProjectTools(conversationID) {
+          Label("Inheriting defaults from \(project.name)", systemImage: "arrow.triangle.branch")
+            .font(.caption)
+            .foregroundStyle(theme.secondaryForegroundColor)
+        } else if mcp.hasChatOverride(conversationID) {
+          HStack(spacing: 8) {
+            Text("Project: \(project.name)")
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+            Spacer(minLength: 8)
+            Button("Reset") {
+              Task { @MainActor in
+                await mcp.removeChatConfiguration(conversationID)
+              }
+            }
+            .font(.caption.weight(.medium))
+            .foregroundStyle(theme.accentColor)
+            .buttonStyle(.plain)
+            .disabled(isMutationDisabled)
+            .accessibilityLabel("Reset to Project Defaults")
+          }
+        }
+      }
+    }
+    .padding(.horizontal, 16)
+    .padding(.top, 8)
+    .padding(.bottom, 16)
+  }
+
+  private var builtInSection: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      sectionHeader("Built-in")
+
+      HStack(alignment: .top, spacing: 12) {
+        ConversationToolIconBadge(
+          symbolName: "globe",
+          tint: webSearchSupported ? theme.accentColor : theme.secondaryForegroundColor
+        )
+        .padding(.top, 1)
+
+        VStack(alignment: .leading, spacing: 3) {
+          Text("Web Search")
+            .font(.body.weight(.medium))
+            .foregroundStyle(
+              webSearchSupported
+                ? theme.primaryForegroundColor
+                : theme.secondaryForegroundColor
+            )
+          Text(webSearchDescription)
+            .font(.caption)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+
+        Spacer(minLength: 8)
+
+        Toggle("Web Search", isOn: webSearchBinding)
+          .labelsHidden()
+          .tint(theme.accentColor)
+          .disabled(isGenerating || !webSearchSupported)
+      }
+      .padding(.horizontal, 16)
+      .padding(.vertical, 10)
+
+      rowDivider(leadingInset: 16)
+    }
+  }
+
+  private func presetsSection(project: ChatProject) -> some View {
+    let activeConfig = normalizedToolConfiguration(mcp.chatConfiguration(for: conversationID))
+    return VStack(alignment: .leading, spacing: 8) {
+      sectionHeader("Project Presets")
+        .padding(.top, 18)
+
+      ScrollView(.horizontal, showsIndicators: false) {
+        HStack(spacing: 8) {
+          ForEach(project.projectToolPresets) { preset in
+            let isApplied = normalizedToolConfiguration(preset.configuration) == activeConfig
+            Button {
+              Task { @MainActor in
+                await mcp.applyChatConfiguration(
+                  preset.configuration,
+                  conversationID: conversationID
+                )
+              }
+            } label: {
+              HStack(spacing: 5) {
+                if isApplied {
+                  Image(systemName: "checkmark")
+                    .font(.caption2.weight(.semibold))
+                }
+                Text(preset.name)
+                  .font(.footnote.weight(.medium))
+                  .lineLimit(1)
+              }
+              .foregroundStyle(isApplied ? theme.accentColor : theme.primaryForegroundColor)
+              .padding(.horizontal, 12)
+              .padding(.vertical, 7)
+              .background(
+                isApplied
+                  ? theme.accentColor.opacity(0.14)
+                  : theme.secondaryForegroundColor.opacity(0.10),
+                in: Capsule()
+              )
+            }
+            .buttonStyle(.plain)
+            .disabled(isMutationDisabled)
+          }
+        }
+        .padding(.horizontal, 16)
+      }
+      .padding(.bottom, 6)
+    }
+  }
+
+  private var mcpServersSection: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(alignment: .firstTextBaseline, spacing: 8) {
+        Text("MCP Servers")
+          .font(.caption.weight(.semibold))
+          .textCase(.uppercase)
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .accessibilityAddTraits(.isHeader)
+
+        Spacer()
+
+        if !mcp.servers.isEmpty {
+          Button {
+            requestAddServer()
+          } label: {
+            Label("Add", systemImage: "plus")
+              .font(.footnote.weight(.medium))
+              .foregroundStyle(theme.accentColor)
+          }
+          .buttonStyle(.plain)
+          .disabled(mcp.isBusy)
+          .accessibilityLabel("Add MCP Server")
+        }
+      }
+      .padding(.horizontal, 16)
+      .padding(.top, 20)
+      .padding(.bottom, 6)
+
+      if mcp.servers.isEmpty {
+        ContentUnavailableView {
+          Label("No MCP Servers", systemImage: "server.rack")
+        } description: {
+          Text("Add a remote MCP server to discover and enable tools for this chat.")
+        } actions: {
+          Button("Add MCP Server") {
+            requestAddServer()
+          }
+          .buttonStyle(.borderedProminent)
+          .tint(theme.accentColor)
+          .disabled(mcp.isBusy)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 24)
+      } else {
+        ForEach(Array(mcp.servers.enumerated()), id: \.element.id) { index, server in
+          serverRow(server)
+          if index < mcp.servers.count - 1 {
+            rowDivider(leadingInset: 58)
+          } else {
+            rowDivider(leadingInset: 16)
+          }
+        }
+      }
+    }
+  }
+
+  private func serverRow(_ server: MCPRemoteServer) -> some View {
+    let enabledForChat = mcp.isServerEnabled(server.id, for: conversationID)
+    let missingCredential = server.authentication.kind != .none && !mcp.hasCredential(server.id)
+    let isAvailable = server.isEnabled && !missingCredential
+    let canOpenTools = isAvailable && enabledForChat
+    let bindings = mcp.tools(for: server.id)
+    let activeCount = bindings.filter {
+      mcp.toolPolicy($0.exposedName, for: conversationID) != .disabled
+    }.count
+    let snapshot = mcp.snapshot(for: server.id)
+
+    let iconTint: Color = {
+      if !server.isEnabled { return theme.secondaryForegroundColor }
+      if missingCredential { return .orange }
+      return enabledForChat ? theme.accentColor : theme.secondaryForegroundColor
+    }()
+
+    let rowContent = HStack(alignment: .center, spacing: 12) {
+      ConversationToolIconBadge(
+        symbolName: "puzzlepiece.extension.fill",
+        tint: iconTint
+      )
+      .opacity(server.isEnabled ? 1 : 0.6)
+
+      VStack(alignment: .leading, spacing: 2) {
+        Text(server.name)
+          .font(.body.weight(.medium))
+          .foregroundStyle(
+            server.isEnabled ? theme.primaryForegroundColor : theme.secondaryForegroundColor
+          )
+          .lineLimit(1)
+
+        serverRowSubtitle(
+          server: server,
+          missingCredential: missingCredential,
+          enabledForChat: enabledForChat,
+          bindings: bindings,
+          activeCount: activeCount,
+          snapshot: snapshot
+        )
+      }
+
+      Spacer(minLength: 8)
+    }
+    .contentShape(Rectangle())
+
+    return HStack(alignment: .center, spacing: 12) {
+      if canOpenTools {
+        Button {
+          navigationPath.append(server.id)
+        } label: {
+          rowContent
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Opens tools for \(server.name)")
+      } else {
+        rowContent
+      }
+
+      Toggle(
+        "Enable \(server.name) for this chat",
+        isOn: Binding(
+          get: { mcp.isServerEnabled(server.id, for: conversationID) },
+          set: { value in
+            Task { @MainActor in
+              await mcp.setChatServerEnabled(
+                value,
+                serverID: server.id,
+                conversationID: conversationID
+              )
+            }
+          }
+        )
+      )
+      .labelsHidden()
+      .tint(theme.accentColor)
+      .disabled(((!server.isEnabled || missingCredential) && !enabledForChat) || isMutationDisabled)
+    }
+    .padding(.horizontal, 16)
+    .padding(.vertical, 11)
+  }
+
+  @ViewBuilder
+  private func serverRowSubtitle(
+    server: MCPRemoteServer,
+    missingCredential: Bool,
+    enabledForChat: Bool,
+    bindings: [MCPToolBinding],
+    activeCount: Int,
+    snapshot: MCPServerSnapshot?
+  ) -> some View {
+    if !server.isEnabled {
+      Text("Disabled globally in MCP Servers")
+        .font(.caption)
+        .foregroundStyle(.orange)
+    } else if missingCredential {
+      Text("Missing credential")
+        .font(.caption)
+        .foregroundStyle(.orange)
+    } else if enabledForChat {
+      HStack(spacing: 4) {
+        if !bindings.isEmpty {
+          Text("\(activeCount) of \(bindings.count) active")
+        } else {
+          Text("No cached tools")
+        }
+        Image(systemName: "chevron.right")
+          .font(.system(size: 10, weight: .semibold))
+      }
+      .font(.caption)
+      .foregroundStyle(theme.accentColor)
+    } else if snapshot != nil {
+      Text(mcpToolCountLabel(bindings.count))
+        .font(.caption)
+        .foregroundStyle(theme.secondaryForegroundColor)
+    } else {
+      Text("Not discovered yet")
+        .font(.caption)
+        .foregroundStyle(theme.secondaryForegroundColor)
+    }
+  }
+
+  private func sectionHeader(_ title: String) -> some View {
+    Text(title)
+      .font(.caption.weight(.semibold))
+      .textCase(.uppercase)
+      .foregroundStyle(theme.secondaryForegroundColor)
+      .padding(.horizontal, 16)
+      .padding(.bottom, 4)
+      .accessibilityAddTraits(.isHeader)
+  }
+
+  private func rowDivider(leadingInset: CGFloat) -> some View {
+    Rectangle()
+      .fill(theme.borderColor.opacity(0.55))
+      .frame(height: 0.5)
+      .padding(.leading, leadingInset)
+  }
+
   private func requestAddServer() {
     if BYOKProAccess.canCreateMCPServer(
       currentCount: mcp.servers.count,
@@ -1469,151 +1726,6 @@ private struct ConversationToolsView: View {
     }
   }
 
-  @ViewBuilder
-  private func serverSection(_ server: MCPRemoteServer) -> some View {
-    let enabledForChat = mcp.isServerEnabled(server.id, for: conversationID)
-    let missingCredential = server.authentication.kind != .none && !mcp.hasCredential(server.id)
-    let bindings = mcp.tools(for: server.id)
-
-    Section {
-      Toggle(
-        isOn: Binding(
-          get: { mcp.isServerEnabled(server.id, for: conversationID) },
-          set: { value in
-            Task { @MainActor in
-              await mcp.setChatServerEnabled(
-                value,
-                serverID: server.id,
-                conversationID: conversationID
-              )
-            }
-          }
-        )
-      ) {
-        VStack(alignment: .leading, spacing: 3) {
-          Text("Enable for This Chat")
-          if !server.isEnabled {
-            Text("This server is disabled globally in MCP Servers.")
-              .font(.caption)
-              .foregroundStyle(.orange)
-          } else if missingCredential {
-            Text("Missing credential. Add it in MCP Servers before enabling.")
-              .font(.caption)
-              .foregroundStyle(.orange)
-          }
-        }
-      }
-      .disabled(((!server.isEnabled || missingCredential) && !enabledForChat) || isMutationDisabled)
-
-      if server.isEnabled && enabledForChat {
-        if bindings.isEmpty {
-          VStack(alignment: .leading, spacing: 8) {
-            Text("No tools are currently cached for this server.")
-              .font(.footnote)
-              .foregroundStyle(theme.secondaryForegroundColor)
-            Button("Refresh Tools", systemImage: "arrow.clockwise") {
-              Task { @MainActor in await mcp.refresh(server.id) }
-            }
-            .disabled(mcp.isBusy)
-          }
-        } else {
-          ForEach(bindings) { binding in
-            toolRow(binding)
-          }
-        }
-      }
-    } header: {
-      HStack(spacing: 8) {
-        Text(server.name)
-          .foregroundStyle(theme.secondaryForegroundColor)
-        Spacer()
-        if let snapshot = mcp.snapshot(for: server.id) {
-          Text(mcpToolCountLabel(snapshot.tools.count))
-            .foregroundStyle(theme.secondaryForegroundColor)
-        }
-        if server.isEnabled && !missingCredential {
-          Button {
-            Task { @MainActor in await mcp.refresh(server.id) }
-          } label: {
-            Image(systemName: "arrow.clockwise")
-              .font(.caption.weight(.semibold))
-              .foregroundStyle(theme.accentColor)
-          }
-          .buttonStyle(.plain)
-          .disabled(mcp.isBusy)
-          .accessibilityLabel("Refresh tools for \(server.name)")
-        }
-      }
-    } footer: {
-      if let snapshot = mcp.snapshot(for: server.id) {
-        Text("MCP \(snapshot.protocolVersion)")
-          .foregroundStyle(theme.secondaryForegroundColor)
-      }
-    }
-    .listRowBackground(theme.surfaceColor)
-  }
-
-  private func toolRow(_ binding: MCPToolBinding) -> some View {
-    let tool = binding.remoteTool
-    let description = tool.description.trimmingCharacters(in: .whitespacesAndNewlines)
-    let isReadOnly = annotationBool("readOnlyHint", tool: tool) == true
-    let isDestructive = annotationBool("destructiveHint", tool: tool) == true
-    return VStack(alignment: .leading, spacing: 7) {
-      HStack(alignment: .firstTextBaseline, spacing: 8) {
-        VStack(alignment: .leading, spacing: 3) {
-          Text(tool.title ?? tool.remoteName)
-            .font(.body.weight(.medium))
-          if !description.isEmpty {
-            Text(description)
-              .font(.caption)
-              .foregroundStyle(theme.secondaryForegroundColor)
-              .lineLimit(3)
-          }
-        }
-
-        Spacer(minLength: 8)
-
-        Picker(
-          "Permission",
-          selection: Binding(
-            get: { mcp.toolPolicy(binding.exposedName, for: conversationID) },
-            set: { policy in
-              Task { @MainActor in
-                await mcp.setChatToolPolicy(
-                  policy,
-                  exposedToolName: binding.exposedName,
-                  conversationID: conversationID
-                )
-              }
-            }
-          )
-        ) {
-          ForEach(ChatToolPermissionPolicy.allCases, id: \.self) { policy in
-            Text(policy.displayName).tag(policy)
-          }
-        }
-        .labelsHidden()
-        .pickerStyle(.menu)
-        .disabled(isMutationDisabled)
-      }
-
-      if isReadOnly || isDestructive {
-        HStack(spacing: 8) {
-          if isReadOnly {
-            Label("Read-only", systemImage: "eye")
-          }
-          if isDestructive {
-            Label("Destructive", systemImage: "exclamationmark.triangle")
-              .foregroundStyle(.orange)
-          }
-        }
-        .font(.caption2)
-        .foregroundStyle(theme.secondaryForegroundColor.opacity(0.72))
-      }
-    }
-    .padding(.vertical, 3)
-  }
-
   private func normalizedToolConfiguration(
     _ configuration: MCPChatToolConfiguration
   ) -> MCPChatToolConfiguration {
@@ -1622,12 +1734,373 @@ private struct ConversationToolsView: View {
       toolPolicies: configuration.toolPolicies.filter { $0.value != .ask }
     )
   }
+}
+
+private struct ConversationServerToolsView: View {
+  let serverID: MCPServerID
+  let conversationID: ConversationID
+  @Bindable var mcp: MCPManagementModel
+  let isGenerating: Bool
+  let modelDoesNotSupportTools: Bool
+
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var searchText = ""
+  @State private var expandedToolNames: Set<String> = []
+
+  private var server: MCPRemoteServer? {
+    mcp.servers.first(where: { $0.id == serverID })
+  }
+
+  private var snapshot: MCPServerSnapshot? {
+    mcp.snapshot(for: serverID)
+  }
+
+  private var bindings: [MCPToolBinding] {
+    mcp.tools(for: serverID)
+  }
+
+  private var isMutationDisabled: Bool {
+    mcp.isBusy || isGenerating
+  }
+
+  private var activeCount: Int {
+    bindings.filter { mcp.toolPolicy($0.exposedName, for: conversationID) != .disabled }.count
+  }
+
+  private var showsSearch: Bool {
+    bindings.count > 10
+  }
+
+  private var filteredBindings: [MCPToolBinding] {
+    let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard showsSearch, !query.isEmpty else { return bindings }
+    return bindings.filter { binding in
+      let tool = binding.remoteTool
+      if let title = tool.title, title.localizedCaseInsensitiveContains(query) {
+        return true
+      }
+      if tool.remoteName.localizedCaseInsensitiveContains(query) {
+        return true
+      }
+      return tool.description.localizedCaseInsensitiveContains(query)
+    }
+  }
+
+  private var statusSubtitle: String {
+    var parts: [String] = []
+    if !bindings.isEmpty {
+      parts.append("\(activeCount) of \(bindings.count) active")
+    } else {
+      parts.append("0 tools")
+    }
+    if let snapshot {
+      parts.append("MCP \(snapshot.protocolVersion)")
+    }
+    return parts.joined(separator: " · ")
+  }
+
+  var body: some View {
+    Group {
+      if server == nil {
+        ContentUnavailableView("Server Unavailable", systemImage: "server.rack")
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+      } else {
+        ScrollView {
+          LazyVStack(alignment: .leading, spacing: 0) {
+            Text(statusSubtitle)
+              .font(.footnote)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .padding(.horizontal, 16)
+              .padding(.top, 8)
+              .padding(.bottom, 12)
+
+            if isGenerating || modelDoesNotSupportTools {
+              ConversationToolsWarningBanner(
+                isGenerating: isGenerating,
+                modelDoesNotSupportTools: modelDoesNotSupportTools
+              )
+              .padding(.horizontal, 16)
+              .padding(.bottom, 12)
+            }
+
+            if bindings.isEmpty {
+              ContentUnavailableView {
+                Label("No Cached Tools", systemImage: "wrench.and.screwdriver")
+              } description: {
+                Text("Refresh to discover tools from this server.")
+              } actions: {
+                Button("Refresh Tools", systemImage: "arrow.clockwise") {
+                  Task { @MainActor in await mcp.refresh(serverID) }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(theme.accentColor)
+                .disabled(mcp.isBusy)
+              }
+              .padding(.horizontal, 16)
+              .padding(.vertical, 28)
+            } else if filteredBindings.isEmpty {
+              ContentUnavailableView.search(text: searchText)
+                .padding(.vertical, 28)
+            } else {
+              ForEach(Array(filteredBindings.enumerated()), id: \.element.id) { index, binding in
+                toolRow(binding)
+                if index < filteredBindings.count - 1 {
+                  Rectangle()
+                    .fill(theme.borderColor.opacity(0.55))
+                    .frame(height: 0.5)
+                    .padding(.leading, 16)
+                }
+              }
+            }
+          }
+          .padding(.bottom, 20)
+          .frame(maxWidth: .infinity, alignment: .topLeading)
+        }
+        .refreshable {
+          await mcp.refresh(serverID)
+        }
+        .conversationToolsSearchable(
+          showsSearch,
+          text: $searchText,
+          prompt: "Search \(bindings.count) tools"
+        )
+      }
+    }
+    .foregroundStyle(theme.primaryForegroundColor)
+    .background(AppThemeBackground(theme: theme))
+    .navigationTitle(server?.name ?? "Server Tools")
+    .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      if server != nil {
+        ToolbarItem(placement: .topBarTrailing) {
+          if mcp.isBusy {
+            ProgressView()
+              .controlSize(.small)
+              .accessibilityLabel("Updating MCP tools")
+          } else {
+            Menu {
+              Button("Refresh Tools", systemImage: "arrow.clockwise") {
+                Task { @MainActor in await mcp.refresh(serverID) }
+              }
+              .disabled(mcp.isBusy)
+
+              if bindings.count > 1 {
+                Section("Set All Tools") {
+                  ForEach(ChatToolPermissionPolicy.allCases, id: \.self) { policy in
+                    Button("Set All to \(policy.displayName)") {
+                      Task { @MainActor in
+                        await mcp.setAllChatToolPolicies(
+                          policy,
+                          serverID: serverID,
+                          conversationID: conversationID
+                        )
+                      }
+                    }
+                    .disabled(isMutationDisabled)
+                  }
+                }
+              }
+            } label: {
+              Image(systemName: "ellipsis")
+            }
+            .accessibilityLabel("Server tool actions")
+          }
+        }
+      }
+    }
+  }
+
+  private func toolRow(_ binding: MCPToolBinding) -> some View {
+    let tool = binding.remoteTool
+    let policy = mcp.toolPolicy(binding.exposedName, for: conversationID)
+    let description = tool.description.trimmingCharacters(in: .whitespacesAndNewlines)
+    let isReadOnly = annotationBool("readOnlyHint", tool: tool) == true
+    let isDestructive = annotationBool("destructiveHint", tool: tool) == true
+    let isExpanded = expandedToolNames.contains(binding.exposedName)
+
+    return HStack(alignment: .top, spacing: 12) {
+      VStack(alignment: .leading, spacing: 4) {
+        Text(tool.title ?? tool.remoteName)
+          .font(.body.weight(.medium))
+          .foregroundStyle(
+            policy == .disabled
+              ? theme.secondaryForegroundColor
+              : theme.primaryForegroundColor
+          )
+
+        if !description.isEmpty {
+          Text(description)
+            .font(.caption)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .lineLimit(isExpanded ? nil : 3)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+
+        if isReadOnly || isDestructive {
+          HStack(spacing: 10) {
+            if isReadOnly {
+              Text("Read-only")
+                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
+            }
+            if isDestructive {
+              Text("Destructive")
+                .foregroundStyle(Color.orange.opacity(0.9))
+            }
+          }
+          .font(.caption2.weight(.medium))
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .contentShape(Rectangle())
+      .onTapGesture {
+        guard !description.isEmpty else { return }
+        if isExpanded {
+          expandedToolNames.remove(binding.exposedName)
+        } else {
+          expandedToolNames.insert(binding.exposedName)
+        }
+      }
+
+      Menu {
+        ForEach(ChatToolPermissionPolicy.allCases, id: \.self) { option in
+          Button {
+            Task { @MainActor in
+              await mcp.setChatToolPolicy(
+                option,
+                exposedToolName: binding.exposedName,
+                conversationID: conversationID
+              )
+            }
+          } label: {
+            if option == policy {
+              Label(option.displayName, systemImage: "checkmark")
+            } else {
+              Text(option.displayName)
+            }
+          }
+        }
+      } label: {
+        HStack(spacing: 4) {
+          Text(shortPillLabel(for: policy))
+          Image(systemName: "chevron.up.chevron.down")
+            .font(.system(size: 9, weight: .semibold))
+        }
+        .font(.caption.weight(.medium))
+        .foregroundStyle(policyForeground(policy))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(policyBackground(policy), in: Capsule())
+        .fixedSize()
+      }
+      .disabled(isMutationDisabled)
+      .accessibilityLabel("\(tool.title ?? tool.remoteName) permission")
+      .accessibilityValue(policy.displayName)
+    }
+    .padding(.horizontal, 16)
+    .padding(.vertical, 12)
+  }
+
+  private func shortPillLabel(for policy: ChatToolPermissionPolicy) -> String {
+    switch policy {
+    case .ask: "Ask"
+    case .alwaysAllow: "Always"
+    case .disabled: "Off"
+    }
+  }
+
+  private func policyForeground(_ policy: ChatToolPermissionPolicy) -> Color {
+    switch policy {
+    case .ask: theme.primaryForegroundColor.opacity(0.85)
+    case .alwaysAllow: theme.accentColor
+    case .disabled: theme.secondaryForegroundColor
+    }
+  }
+
+  private func policyBackground(_ policy: ChatToolPermissionPolicy) -> Color {
+    switch policy {
+    case .ask: theme.secondaryForegroundColor.opacity(0.12)
+    case .alwaysAllow: theme.accentColor.opacity(0.14)
+    case .disabled: theme.secondaryForegroundColor.opacity(0.08)
+    }
+  }
 
   private func annotationBool(_ key: String, tool: MCPRemoteTool) -> Bool? {
     guard case .object(let annotations)? = tool.annotations,
       case .bool(let value)? = annotations[key]
     else { return nil }
     return value
+  }
+}
+
+private struct ConversationToolIconBadge: View {
+  let symbolName: String
+  let tint: Color
+
+  var body: some View {
+    Image(systemName: symbolName)
+      .font(.system(size: 14, weight: .semibold))
+      .foregroundStyle(tint)
+      .frame(width: 30, height: 30)
+      .background(
+        tint.opacity(0.13),
+        in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+      )
+      .accessibilityHidden(true)
+  }
+}
+
+private struct ConversationToolsWarningBanner: View {
+  let isGenerating: Bool
+  let modelDoesNotSupportTools: Bool
+
+  @Environment(\.appFoundationTheme) private var theme
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      if isGenerating {
+        HStack(alignment: .top, spacing: 8) {
+          Image(systemName: "hourglass")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Color.orange)
+            .padding(.top, 1)
+          Text("Wait for the current response to finish before changing tools.")
+            .font(.footnote)
+            .foregroundStyle(theme.primaryForegroundColor)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+      }
+
+      if modelDoesNotSupportTools {
+        HStack(alignment: .top, spacing: 8) {
+          Image(systemName: "exclamationmark.triangle.fill")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Color.orange)
+            .padding(.top, 1)
+          Text("The current model does not support tools. Enabled tools will not be sent until you switch models.")
+            .font(.footnote)
+            .foregroundStyle(theme.primaryForegroundColor)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(12)
+    .background(Color.orange.opacity(0.10), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+  }
+}
+
+private extension View {
+  @ViewBuilder
+  func conversationToolsSearchable(
+    _ isEnabled: Bool,
+    text: Binding<String>,
+    prompt: String
+  ) -> some View {
+    if isEnabled {
+      self.searchable(text: text, prompt: prompt)
+    } else {
+      self
+    }
   }
 }
 

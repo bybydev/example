@@ -165,7 +165,8 @@ final class AppModel {
       libraryModel: libraryModel,
       mcpModel: mcpModel,
       storageEnvironment: coreServices.environment,
-      fileBlobStore: coreServices.fileBlobStore
+      fileBlobStore: coreServices.fileBlobStore,
+      telemetryRecorder: coreServices.telemetryRecorder
     )
     dataPortability.onConversationsDeleted = { [weak self] in
       await self?.sweepOrphanFilesIfIdle()
@@ -600,6 +601,39 @@ final class MCPManagementModel {
         exposedToolName: exposedToolName,
         conversationID: conversationID,
         inheritedBase: inherited,
+        preserveEmpty: inherited != nil
+      )
+      try await reloadSnapshot()
+    }
+  }
+
+  func setAllChatToolPolicies(
+    _ policy: ChatToolPermissionPolicy,
+    serverID: MCPServerID,
+    conversationID: ConversationID
+  ) async {
+    let initialBindings = tools(for: serverID)
+    guard !initialBindings.isEmpty else { return }
+    let countLabel = "\(initialBindings.count) \(initialBindings.count == 1 ? "tool" : "tools")"
+    await perform(
+      "Updated permissions for \(countLabel)",
+      conversationID: conversationID,
+      configurationKey: "mcp.policy.all.\(serverID.rawValue)"
+    ) {
+      let bindings = tools(for: serverID)
+      guard !bindings.isEmpty else { return }
+      let inherited = await projectWorkspace.mcpConfiguration(for: conversationID)
+      var next = chatConfiguration(for: conversationID)
+      for binding in bindings {
+        if policy == .ask {
+          next.toolPolicies.removeValue(forKey: binding.exposedName)
+        } else {
+          next.toolPolicies[binding.exposedName] = policy
+        }
+      }
+      try await workspace.replaceChatConfiguration(
+        next,
+        conversationID: conversationID,
         preserveEmpty: inherited != nil
       )
       try await reloadSnapshot()

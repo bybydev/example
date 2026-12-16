@@ -623,7 +623,9 @@ struct AnswerContentParserTests {
     #expect(summary.reasoningCount == 2)
     #expect(summary.toolCallCount == 2)
     #expect(summary.failedToolCallCount == 1)
+    #expect(summary.hasFailures == true)
     #expect(summary.allToolCallsFailed == false)
+    #expect(summary.primaryIconName == "brain")
     #expect(
       summary.steps.map(\.id) == [
         "round-r1-reasoning",
@@ -652,10 +654,44 @@ struct AnswerContentParserTests {
         == "Need to exercise both tools."
     )
     #expect(round1Only.hasFinalReasoning == false)
+    #expect(round1Only.primaryIconName == "brain")
 
     let singleReasoning = ChatAssistantActivityTimeline.build(rounds: [], finalReasoning: "Only reasoning.")
     #expect(singleReasoning.usesSummaryWrapper == false)
     #expect(singleReasoning.steps.count == 1)
+    #expect(singleReasoning.primaryIconName == "brain")
+
+    let toolsOnly = ChatAssistantActivityTimeline.build(
+      rounds: [
+        ChatToolRound(
+          id: "r2",
+          calls: [call1, call2],
+          results: [
+            ChatToolResult(callID: "call_1", name: "fail", content: .string("ok"), isError: false),
+            ChatToolResult(callID: "call_2", name: "get_fixture", content: .string("ok"), isError: false),
+          ]
+        )
+      ],
+      finalReasoning: ""
+    )
+    #expect(toolsOnly.primaryIconName == "wrench.and.screwdriver")
+    #expect(toolsOnly.hasFailures == false)
+
+    let webSearchAndTools = ChatAssistantActivityTimeline.build(
+      rounds: [
+        ChatToolRound(
+          id: "r3",
+          calls: [call2],
+          results: [
+            ChatToolResult(callID: "call_2", name: "get_fixture", content: .string("ok"), isError: false)
+          ]
+        )
+      ],
+      finalReasoning: "",
+      webSearches: [ChatWebSearchActivity(id: "ws1", query: "swift", status: .failed)]
+    )
+    #expect(webSearchAndTools.primaryIconName == "globe")
+    #expect(webSearchAndTools.hasFailures == true)
   }
 
   @Test("Defers inline LaTeX only for the actively streaming trailing segment")
@@ -718,5 +754,50 @@ struct AnswerContentParserTests {
     #expect(base == same)
     #expect(base != differentText)
     #expect(base != differentFont)
+  }
+
+  @Test("iOS in-chat find indexes snippets across content and reasoning and steps cleanly")
+  func iosInChatFindSupport() {
+    let first = ChatMessage(
+      role: .user,
+      content: "Can you help me with Swift?\n\nSpecifically\t  help with actors.",
+      status: .complete
+    )
+    let second = ChatMessage(
+      role: .assistant,
+      content: "Audio and UI animation help, so a text-to-speech app can demo well.",
+      reasoning: "Mention how actors help isolate state.",
+      status: .complete
+    )
+
+    let index = ChatInChatFindSupport.search(query: "help", in: [first, second])
+    #expect(index.totalMatches == 4)
+    #expect(index.matches[0].messageID == first.id)
+    #expect(index.matches[0].isReasoning == false)
+    #expect(index.matches[1].messageID == first.id)
+    #expect(index.matches[2].messageID == second.id)
+    #expect(index.matches[2].isReasoning == false)
+    #expect(index.matches[3].messageID == second.id)
+    #expect(index.matches[3].isReasoning == true)
+
+    // Verify exact match offset survives newline/whitespace normalization.
+    let secondHit = index.matches[1]
+    let start = secondHit.snippet.index(secondHit.snippet.startIndex, offsetBy: secondHit.matchStartOffset)
+    let end = secondHit.snippet.index(secondHit.snippet.startIndex, offsetBy: secondHit.matchEndOffset)
+    #expect(String(secondHit.snippet[start..<end]).lowercased() == "help")
+    #expect(!secondHit.snippet.contains("\n"))
+
+    // Snippet-mode wrapping navigation.
+    #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: -1, count: 4) == 3)
+    #expect(ChatInChatFindSupport.nextMatchIndex(current: 3, delta: 1, count: 4) == 0)
+
+    // Transcript-mode distinct-message navigation.
+    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 0, delta: 1, matches: index.matches) == 2)
+    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 1, delta: 1, matches: index.matches) == 2)
+    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 2, delta: -1, matches: index.matches) == 0)
+    #expect(ChatInChatFindSupport.nextMessageMatchIndex(current: 0, delta: -1, matches: index.matches) == 2)
+
+    // Empty / whitespace-only query produces no matches.
+    #expect(ChatInChatFindSupport.search(query: "   \n", in: [first, second]).totalMatches == 0)
   }
 }

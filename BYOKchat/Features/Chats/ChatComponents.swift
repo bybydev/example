@@ -650,7 +650,6 @@ struct ChatMessageView: View {
   var onOpenAttachment: ((ChatAttachment) -> Void)? = nil
   var hasActiveToolCalls: Bool = false
   var toolDisplayName: (String) -> String = { $0 }
-  var connectProvider: (() -> Void)? = nil
   let edit: () -> Void
   let regenerate: () -> Void
   let copy: () -> Void
@@ -809,21 +808,18 @@ struct ChatMessageView: View {
   }
 
   private var assistantMessage: some View {
+    let isStarterQuotaExhausted = StarterPreviewTarget.isStarterQuotaExhausted(message)
+    let showRetry =
+      message.status == .failed
+      ? (canRegenerate && !isStarterQuotaExhausted)
+      : (isLatestAssistant || canRegenerate) && !isStarterQuotaExhausted
+
     VStack(alignment: .leading, spacing: 10) {
       messageBody
+      footer
 
-      if message.status == .failed {
-        failureFooter
-        assistantActions(includeRetry: false, hideEmptyContentActions: true)
-      } else {
-        footer
-
-        if !isMessageStreaming {
-          assistantActions(
-            includeRetry: isLatestAssistant || canRegenerate,
-            hideEmptyContentActions: false
-          )
-        }
+      if !isMessageStreaming {
+        assistantActions(includeRetry: showRetry)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -883,34 +879,46 @@ struct ChatMessageView: View {
   }
 
   private func assistantActions(
-    includeRetry: Bool,
-    hideEmptyContentActions: Bool
+    includeRetry: Bool
   ) -> some View {
-    let showContentActions = !hideEmptyContentActions || !message.content.isEmpty
-    return HStack(spacing: 4) {
-      if showContentActions {
-        CopyButton(text: message.content, size: .messageAction)
-      }
+    HStack(spacing: 4) {
+      CopyButton(text: message.content, size: .messageAction)
 
       if includeRetry {
-        actionButton("Retry", systemImage: "arrow.clockwise", action: regenerate)
+        if message.status == .failed {
+          Button(action: regenerate) {
+            HStack(spacing: 5) {
+              Image(systemName: "arrow.clockwise")
+                .font(.system(size: 12.5, weight: .semibold))
+              Text("Retry")
+                .font(.system(size: 13.5, weight: .semibold))
+            }
+            .foregroundStyle(theme.accentColor)
+            .padding(.horizontal, 8)
+            .frame(height: CopyButton.Size.messageAction.height)
+            .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
           .disabled(!canRegenerate)
-          .opacity(canRegenerate ? 1 : 0.35)
+          .accessibilityLabel("Retry")
+        } else {
+          actionButton("Retry", systemImage: "arrow.clockwise", action: regenerate)
+            .disabled(!canRegenerate)
+            .opacity(canRegenerate ? 1 : 0.35)
+        }
       }
 
-      if showContentActions {
-        ShareLink(item: message.content) {
-          Image(systemName: "square.and.arrow.up")
-            .frame(
-              width: CopyButton.Size.messageAction.width,
-              height: CopyButton.Size.messageAction.height
-            )
-            .contentShape(Rectangle())
-        }
-        .disabled(message.content.isEmpty)
-        .opacity(message.content.isEmpty ? 0.35 : 1)
-        .accessibilityLabel("Share")
+      ShareLink(item: message.content) {
+        Image(systemName: "square.and.arrow.up")
+          .frame(
+            width: CopyButton.Size.messageAction.width,
+            height: CopyButton.Size.messageAction.height
+          )
+          .contentShape(Rectangle())
       }
+      .disabled(message.content.isEmpty)
+      .opacity(message.content.isEmpty ? 0.35 : 1)
+      .accessibilityLabel("Share")
 
       if !effectiveSources.isEmpty {
         let count = effectiveSources.count
@@ -1131,80 +1139,34 @@ struct ChatMessageView: View {
     }
   }
 
-  @ViewBuilder
   private var failureFooter: some View {
     let description = message.errorDescription ?? "Something went wrong. Try again."
-    let isStarterFailure = StarterPreviewTarget.isStarterFailure(message)
-    let isStarterQuotaExhausted = StarterPreviewTarget.isStarterQuotaExhausted(message)
-    let showConnectProvider = isStarterFailure && connectProvider != nil
-    let showRetry = (isLatestAssistant || canRegenerate) && !isStarterQuotaExhausted
 
-    HStack(alignment: .top, spacing: 10) {
-      Image(systemName: "xmark.octagon.fill")
-        .font(.system(size: 13, weight: .semibold))
-        .foregroundStyle(Color.red)
-        .frame(width: 26, height: 26)
-        .background(Color.red.opacity(0.12), in: Circle())
-        .accessibilityHidden(true)
+    return VStack(alignment: .leading, spacing: 3) {
+      Text(description)
+        .font(.system(size: 13.5))
+        .foregroundStyle(theme.primaryForegroundColor)
+        .fixedSize(horizontal: false, vertical: true)
+        .textSelection(.enabled)
 
-      VStack(alignment: .leading, spacing: 10) {
-        if let failureContext, !failureContext.isEmpty {
-          Text(failureContext)
-            .font(.system(size: 11.5, weight: .semibold))
-            .foregroundStyle(theme.secondaryForegroundColor)
-        }
-
-        Text(description)
-          .font(.system(size: 13.5))
-          .foregroundStyle(theme.primaryForegroundColor)
-          .fixedSize(horizontal: false, vertical: true)
-          .textSelection(.enabled)
-
-        if showConnectProvider || showRetry {
-          HStack(spacing: 8) {
-            if showConnectProvider, let connectProvider {
-              Button(action: connectProvider) {
-                Text("Connect Provider")
-                  .font(.system(size: 13, weight: .semibold))
-                  .lineLimit(1)
-                  .padding(.horizontal, 4)
-                  .padding(.vertical, 2)
-              }
-              .buttonStyle(.borderedProminent)
-              .buttonBorderShape(.capsule)
-              .controlSize(.small)
-              .tint(theme.accentColor)
-              .fixedSize(horizontal: true, vertical: false)
-            }
-
-            if showRetry {
-              Button(action: regenerate) {
-                Label("Retry", systemImage: "arrow.clockwise")
-                  .font(.system(size: 13, weight: .semibold))
-                  .lineLimit(1)
-                  .foregroundStyle(canRegenerate ? theme.accentColor : theme.secondaryForegroundColor)
-                  .padding(.horizontal, 12)
-                  .padding(.vertical, 7)
-                  .background(theme.elevatedSurfaceColor, in: Capsule())
-                  .overlay(Capsule().stroke(theme.borderColor, lineWidth: 0.75))
-                  .opacity(canRegenerate ? 1 : 0.45)
-              }
-              .buttonStyle(.plain)
-              .fixedSize(horizontal: true, vertical: false)
-              .disabled(!canRegenerate)
-              .accessibilityLabel("Retry")
-            }
-          }
-        }
+      if let failureContext, !failureContext.isEmpty {
+        Text(failureContext)
+          .font(.system(size: 11.5, weight: .medium))
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .lineLimit(1)
+          .truncationMode(.tail)
       }
     }
+    .padding(.leading, 11)
+    .padding(.vertical, 1)
+    .overlay(alignment: .leading) {
+      RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+        .fill(Color.red.opacity(0.65))
+        .frame(width: 2.5)
+        .padding(.vertical, 2)
+        .accessibilityHidden(true)
+    }
     .frame(maxWidth: .infinity, alignment: .leading)
-    .padding(12)
-    .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-    .overlay(
-      RoundedRectangle(cornerRadius: 14, style: .continuous)
-        .stroke(Color.red.opacity(0.32), lineWidth: 0.75)
-    )
   }
 }
 
@@ -1481,6 +1443,19 @@ nonisolated enum ChatAssistantActivityTimeline {
     var allToolCallsFailed: Bool {
       toolCallCount > 0 && failedToolCallCount == toolCallCount
     }
+
+    var primaryIconName: String {
+      if reasoningCount > 0 {
+        return "brain"
+      }
+      if webSearchCount > 0 {
+        return "globe"
+      }
+      if toolCallCount > 0 {
+        return "wrench.and.screwdriver"
+      }
+      return "brain"
+    }
   }
 
   static func build(
@@ -1697,7 +1672,7 @@ private struct ChatAssistantActivityTimelineView: View {
           .padding(.vertical, 2)
           .overlay(alignment: .leading) {
             RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-              .fill(summary.allToolCallsFailed ? Color.orange.opacity(0.45) : theme.borderColor)
+              .fill(summary.hasFailures ? Color.orange.opacity(0.45) : theme.borderColor)
               .frame(width: 2)
               .padding(.vertical, 2)
               .accessibilityHidden(true)
@@ -1720,22 +1695,14 @@ private struct ChatAssistantActivityTimelineView: View {
         if isStreaming {
           ProgressView()
             .controlSize(.mini)
-        } else if summary.allToolCallsFailed {
-          Image(systemName: "xmark")
-            .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(Color.orange)
-        } else if summary.toolCallCount > 0 {
-          Image(systemName: "checkmark")
-            .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(Color.green.opacity(0.85))
-        } else if summary.webSearchCount > 0 && summary.reasoningCount == 0 {
-          Image(systemName: "globe")
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         } else {
-          Image(systemName: "brain")
+          Image(systemName: summary.primaryIconName)
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+            .foregroundStyle(
+              summary.hasFailures
+                ? Color.orange
+                : (isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+            )
         }
       }
       .frame(width: 14, height: 14)
@@ -1746,10 +1713,15 @@ private struct ChatAssistantActivityTimelineView: View {
         .lineLimit(1)
 
       if let failureNote = parts.failureNote {
-        Text(failureNote)
-          .font(.system(size: 12.5, weight: .medium))
-          .foregroundStyle(Color.orange)
-          .lineLimit(1)
+        HStack(spacing: 3) {
+          Image(systemName: "exclamationmark.triangle")
+            .font(.system(size: 11, weight: .semibold))
+            .accessibilityHidden(true)
+          Text(failureNote)
+            .font(.system(size: 12.5, weight: .medium))
+            .lineLimit(1)
+        }
+        .foregroundStyle(Color.orange)
       }
 
       Image(systemName: "chevron.right")
@@ -1826,7 +1798,7 @@ private struct ChatWebSearchActivityRow: View {
     if let query = activity.query, !query.isEmpty {
       return "Searched “\(query)”"
     }
-    return activity.status == .failed ? "Web search failed" : "Searched the web"
+    return activity.status == .failed ? "Web search" : "Searched the web"
   }
 
   var body: some View {
@@ -1835,14 +1807,12 @@ private struct ChatWebSearchActivityRow: View {
         if activity.status == .searching {
           ProgressView()
             .controlSize(.mini)
-        } else if activity.status == .failed {
-          Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(Color.orange)
         } else {
           Image(systemName: "globe")
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(theme.secondaryForegroundColor)
+            .foregroundStyle(
+              activity.status == .failed ? Color.orange : theme.secondaryForegroundColor
+            )
         }
       }
       .frame(width: 14, height: 14)
@@ -1852,7 +1822,18 @@ private struct ChatWebSearchActivityRow: View {
         .foregroundStyle(theme.secondaryForegroundColor)
         .lineLimit(2)
 
-      if let count = activity.resultCount, count > 0, activity.status == .completed {
+      if activity.status == .failed {
+        HStack(spacing: 3) {
+          Image(systemName: "exclamationmark.triangle")
+            .font(.system(size: 11, weight: .semibold))
+            .accessibilityHidden(true)
+          Text("Failed")
+            .font(.system(size: 12.5, weight: .medium))
+            .lineLimit(1)
+        }
+        .foregroundStyle(Color.orange)
+        .layoutPriority(1)
+      } else if let count = activity.resultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
           .font(.system(size: 12.5))
           .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
@@ -1966,5 +1947,492 @@ private struct ChatInlineReasoningDisclosure: View {
     .sheet(isPresented: $showSheet) {
       ReasoningSheet(reasoning: text)
     }
+  }
+}
+
+// MARK: - In-Chat Search
+
+nonisolated struct ChatInChatFindMatch: Identifiable, Equatable, Sendable {
+  let id: String
+  let messageID: ChatMessageID
+  let role: ChatMessageRole
+  let occurrenceInMessage: Int
+  let isReasoning: Bool
+  let snippet: String
+  let matchStartOffset: Int
+  let matchEndOffset: Int
+}
+
+nonisolated struct ChatInChatFindIndex: Equatable, Sendable {
+  let query: String
+  let matches: [ChatInChatFindMatch]
+
+  static let empty = ChatInChatFindIndex(query: "", matches: [])
+
+  var totalMatches: Int { matches.count }
+}
+
+nonisolated struct ChatInChatFindScrollTarget: Equatable, Sendable {
+  let id = UUID()
+  let messageID: ChatMessageID
+}
+
+nonisolated enum ChatInChatFindSupport {
+  private static let leadingContextCharacters = 48
+  private static let trailingContextCharacters = 104
+  private static let wordSnapBudget = 14
+
+  static func search(query rawQuery: String, in messages: [ChatMessage]) -> ChatInChatFindIndex {
+    let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !query.isEmpty else { return .empty }
+
+    var matches: [ChatInChatFindMatch] = []
+
+    for message in messages {
+      var occurrenceInMessage = 0
+      let sources: [(text: String, isReasoning: Bool)] = [
+        (message.content, false),
+        (message.reasoning, true),
+      ]
+
+      for source in sources where !source.text.isEmpty {
+        let text = source.text
+        var searchStart = text.startIndex
+        while searchStart < text.endIndex,
+          let found = text.range(
+            of: query,
+            options: [.caseInsensitive, .diacriticInsensitive],
+            range: searchStart..<text.endIndex
+          )
+        {
+          let excerpt = makeExcerpt(in: text, matchRange: found)
+          matches.append(
+            ChatInChatFindMatch(
+              id: "\(message.id.rawValue)-\(occurrenceInMessage)",
+              messageID: message.id,
+              role: message.role,
+              occurrenceInMessage: occurrenceInMessage,
+              isReasoning: source.isReasoning,
+              snippet: excerpt.snippet,
+              matchStartOffset: excerpt.matchStartOffset,
+              matchEndOffset: excerpt.matchEndOffset
+            )
+          )
+          occurrenceInMessage += 1
+          searchStart = found.upperBound
+        }
+      }
+    }
+
+    return ChatInChatFindIndex(query: query, matches: matches)
+  }
+
+  static func nextMatchIndex(current: Int?, delta: Int, count: Int) -> Int? {
+    guard count > 0 else { return nil }
+    let base = current.map { min(max($0, 0), count - 1) } ?? (delta >= 0 ? -1 : 0)
+    return ((base + delta) % count + count) % count
+  }
+
+  /// Advances to the first occurrence of the next (or previous) distinct matching message.
+  /// Falls back to `current` when all matches live inside a single message.
+  static func nextMessageMatchIndex(
+    current: Int?,
+    delta: Int,
+    matches: [ChatInChatFindMatch]
+  ) -> Int? {
+    let count = matches.count
+    guard count > 0 else { return nil }
+    guard let current, current >= 0, current < count else {
+      return delta >= 0 ? 0 : (matches.firstIndex { $0.messageID == matches[count - 1].messageID } ?? 0)
+    }
+
+    let currentMessageID = matches[current].messageID
+    let step = delta >= 0 ? 1 : -1
+    var cursor = current
+
+    for _ in 0..<count {
+      cursor = ((cursor + step) % count + count) % count
+      let targetMessageID = matches[cursor].messageID
+      if targetMessageID != currentMessageID {
+        if step < 0 {
+          return matches.firstIndex { $0.messageID == targetMessageID } ?? cursor
+        }
+        return cursor
+      }
+    }
+
+    return current
+  }
+
+  static func attributedSnippet(
+    for match: ChatInChatFindMatch,
+    query: String,
+    isActive: Bool,
+    baseColor: Color,
+    matchForeground: Color,
+    activeHighlight: Color
+  ) -> AttributedString {
+    var attributed = AttributedString(match.snippet)
+    attributed.swiftUI.foregroundColor = baseColor
+
+    let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !trimmedQuery.isEmpty {
+      let plain = match.snippet
+      var searchStart = plain.startIndex
+      while searchStart < plain.endIndex,
+        let found = plain.range(
+          of: trimmedQuery,
+          options: [.caseInsensitive, .diacriticInsensitive],
+          range: searchStart..<plain.endIndex
+        )
+      {
+        let lowerOffset = plain.distance(from: plain.startIndex, to: found.lowerBound)
+        let upperOffset = plain.distance(from: plain.startIndex, to: found.upperBound)
+        if let attrRange = characterRange(in: attributed, lowerOffset: lowerOffset, upperOffset: upperOffset) {
+          attributed[attrRange].swiftUI.foregroundColor = matchForeground
+          attributed[attrRange].swiftUI.font = .system(size: 16, weight: .semibold)
+        }
+        searchStart = found.upperBound
+      }
+    }
+
+    if isActive,
+      let activeRange = characterRange(
+        in: attributed,
+        lowerOffset: match.matchStartOffset,
+        upperOffset: match.matchEndOffset
+      )
+    {
+      attributed[activeRange].swiftUI.foregroundColor = matchForeground
+      attributed[activeRange].swiftUI.font = .system(size: 16, weight: .semibold)
+      attributed[activeRange].swiftUI.backgroundColor = activeHighlight
+    }
+
+    return attributed
+  }
+
+  private static func characterRange(
+    in attributed: AttributedString,
+    lowerOffset: Int,
+    upperOffset: Int
+  ) -> Range<AttributedString.Index>? {
+    let count = attributed.characters.count
+    let clampedLower = min(max(lowerOffset, 0), count)
+    let clampedUpper = min(max(upperOffset, 0), count)
+    guard clampedLower < clampedUpper else { return nil }
+    let start = attributed.characters.index(attributed.startIndex, offsetBy: clampedLower)
+    let end = attributed.characters.index(attributed.startIndex, offsetBy: clampedUpper)
+    return start..<end
+  }
+
+  private static func makeExcerpt(
+    in text: String,
+    matchRange: Range<String.Index>
+  ) -> (snippet: String, matchStartOffset: Int, matchEndOffset: Int) {
+    var windowStart = text.index(
+      matchRange.lowerBound,
+      offsetBy: -leadingContextCharacters,
+      limitedBy: text.startIndex
+    ) ?? text.startIndex
+
+    if windowStart > text.startIndex {
+      let snapLimit = text.index(
+        windowStart,
+        offsetBy: wordSnapBudget,
+        limitedBy: matchRange.lowerBound
+      ) ?? matchRange.lowerBound
+      if let spaceIndex = text[windowStart..<snapLimit].firstIndex(where: \.isWhitespace) {
+        let afterSpace = text.index(after: spaceIndex)
+        if afterSpace <= matchRange.lowerBound {
+          windowStart = afterSpace
+        }
+      }
+    }
+
+    var windowEnd = text.index(
+      matchRange.upperBound,
+      offsetBy: trailingContextCharacters,
+      limitedBy: text.endIndex
+    ) ?? text.endIndex
+
+    if windowEnd < text.endIndex {
+      let snapStart = text.index(
+        windowEnd,
+        offsetBy: -wordSnapBudget,
+        limitedBy: matchRange.upperBound
+      ) ?? matchRange.upperBound
+      if let spaceIndex = text[snapStart..<windowEnd].lastIndex(where: \.isWhitespace),
+        spaceIndex >= matchRange.upperBound
+      {
+        windowEnd = spaceIndex
+      }
+    }
+
+    let rawPrefix = collapseWhitespace(text[windowStart..<matchRange.lowerBound], trimLeading: true, trimTrailing: false)
+    let rawMatch = collapseWhitespace(text[matchRange], trimLeading: false, trimTrailing: false)
+    let rawSuffix = collapseWhitespace(text[matchRange.upperBound..<windowEnd], trimLeading: false, trimTrailing: true)
+
+    let leadingEllipsis = windowStart > text.startIndex ? "…" : ""
+    let trailingEllipsis = windowEnd < text.endIndex ? "…" : ""
+
+    let prefix = leadingEllipsis + rawPrefix
+    let suffix = rawSuffix + trailingEllipsis
+    let snippet = prefix + rawMatch + suffix
+    let startOffset = prefix.count
+    let endOffset = startOffset + rawMatch.count
+    return (snippet, startOffset, endOffset)
+  }
+
+  private static func collapseWhitespace(
+    _ substring: Substring,
+    trimLeading: Bool,
+    trimTrailing: Bool
+  ) -> String {
+    var result = ""
+    result.reserveCapacity(substring.count)
+    var previousWasSpace = false
+
+    for character in substring {
+      if character.isWhitespace || character.isNewline {
+        if !previousWasSpace {
+          result.append(" ")
+          previousWasSpace = true
+        }
+      } else {
+        result.append(character)
+        previousWasSpace = false
+      }
+    }
+
+    if trimLeading {
+      while result.first == " " {
+        result.removeFirst()
+      }
+    }
+    if trimTrailing {
+      while result.last == " " {
+        result.removeLast()
+      }
+    }
+    return result
+  }
+}
+
+struct ChatInChatFindBar: View {
+  @Binding var query: String
+  let focusToken: Int
+  let activeIndex: Int?
+  let totalMatches: Int
+  let onFocusSearch: () -> Void
+  let onSubmitSearch: () -> Void
+  let onPrevious: () -> Void
+  let onNext: () -> Void
+  let onClose: () -> Void
+
+  @Environment(\.appFoundationTheme) private var theme
+  @FocusState private var isFocused: Bool
+
+  private var trimmedQuery: String {
+    query.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private var counterText: String? {
+    guard !trimmedQuery.isEmpty else { return nil }
+    guard totalMatches > 0, let activeIndex else { return "0 of 0" }
+    return "\(activeIndex + 1) of \(totalMatches)"
+  }
+
+  var body: some View {
+    HStack(spacing: 8) {
+      Button(action: onClose) {
+        Image(systemName: "xmark")
+          .font(.system(size: 16, weight: .medium))
+          .foregroundStyle(theme.primaryForegroundColor)
+          .frame(width: 44, height: 44)
+          .contentShape(Circle())
+      }
+      .buttonStyle(.plain)
+      .glassEffect(.regular.interactive(), in: Circle())
+      .accessibilityLabel("Close search")
+
+      HStack(spacing: 8) {
+        Image(systemName: "magnifyingglass")
+          .font(.system(size: 16, weight: .medium))
+          .foregroundStyle(theme.primaryForegroundColor)
+          .accessibilityHidden(true)
+
+        TextField(
+          "",
+          text: $query,
+          prompt: Text("Find in chat")
+            .foregroundStyle(theme.secondaryForegroundColor)
+        )
+        .font(.system(size: 16))
+        .foregroundStyle(theme.primaryForegroundColor)
+        .tint(theme.accentColor)
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .submitLabel(.search)
+        .focused($isFocused)
+        .onSubmit(onSubmitSearch)
+        .frame(maxWidth: .infinity, alignment: .leading)
+
+        if let counterText {
+          Text(counterText)
+            .font(.system(size: 13.5, weight: .medium).monospacedDigit())
+            .foregroundStyle(totalMatches == 0 ? Color.red.opacity(0.85) : theme.secondaryForegroundColor)
+            .lineLimit(1)
+            .fixedSize()
+        }
+      }
+      .padding(.horizontal, 14)
+      .frame(height: 44)
+      .contentShape(Capsule())
+      .onTapGesture {
+        isFocused = true
+        onFocusSearch()
+      }
+      .glassEffect(.regular.interactive(), in: Capsule())
+
+      HStack(spacing: 0) {
+        Button(action: onPrevious) {
+          Image(systemName: "chevron.up")
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(theme.primaryForegroundColor)
+            .frame(width: 40, height: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(totalMatches == 0)
+        .opacity(totalMatches == 0 ? 0.35 : 1)
+        .accessibilityLabel("Previous match")
+
+        Button(action: onNext) {
+          Image(systemName: "chevron.down")
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(theme.primaryForegroundColor)
+            .frame(width: 40, height: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(totalMatches == 0)
+        .opacity(totalMatches == 0 ? 0.35 : 1)
+        .accessibilityLabel("Next match")
+      }
+      .glassEffect(.regular.interactive(), in: Capsule())
+    }
+    .padding(.horizontal, 14)
+    .padding(.top, 6)
+    .padding(.bottom, 8)
+    .onAppear {
+      isFocused = true
+    }
+    .onChange(of: focusToken) { _, _ in
+      isFocused = true
+    }
+    .onChange(of: isFocused) { _, focused in
+      if focused {
+        onFocusSearch()
+      }
+    }
+  }
+}
+
+struct ChatInChatFindSnippetsView: View {
+  let query: String
+  let matches: [ChatInChatFindMatch]
+  let activeIndex: Int?
+  let onSelect: (Int) -> Void
+  let onDismissKeyboard: () -> Void
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+
+  private var activeHighlightColor: Color {
+    colorScheme == .dark ? Color.yellow.opacity(0.32) : Color.yellow.opacity(0.42)
+  }
+
+  var body: some View {
+    Group {
+      if matches.isEmpty {
+        VStack(spacing: 10) {
+          Image(systemName: "magnifyingglass")
+            .font(.system(size: 28, weight: .medium))
+            .foregroundStyle(theme.secondaryForegroundColor.opacity(0.6))
+          Text("No matches for “\(query)”")
+            .font(.subheadline)
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 32)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .contentShape(Rectangle())
+        .onTapGesture(perform: onDismissKeyboard)
+      } else {
+        ScrollViewReader { proxy in
+          ScrollView(.vertical) {
+            LazyVStack(alignment: .leading, spacing: 0) {
+              ForEach(Array(matches.enumerated()), id: \.element.id) { index, match in
+                let isActive = index == activeIndex
+                Button {
+                  onSelect(index)
+                } label: {
+                  VStack(alignment: .leading, spacing: 4) {
+                    if match.isReasoning {
+                      Text("Reasoning")
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
+                    }
+
+                    Text(
+                      ChatInChatFindSupport.attributedSnippet(
+                        for: match,
+                        query: query,
+                        isActive: isActive,
+                        baseColor: theme.secondaryForegroundColor,
+                        matchForeground: theme.primaryForegroundColor,
+                        activeHighlight: activeHighlightColor
+                      )
+                    )
+                    .font(.system(size: 16))
+                    .lineSpacing(3)
+                    .lineLimit(3)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                  }
+                  .padding(.horizontal, 20)
+                  .padding(.vertical, 12)
+                  .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .id(match.id)
+
+                if index + 1 < matches.count {
+                  Rectangle()
+                    .fill(theme.borderColor.opacity(0.35))
+                    .frame(height: 0.5)
+                    .padding(.horizontal, 20)
+                }
+              }
+            }
+            .padding(.top, 4)
+            .padding(.bottom, 8)
+          }
+          .scrollDismissesKeyboard(.interactively)
+          .onAppear {
+            if let activeIndex, matches.indices.contains(activeIndex) {
+              proxy.scrollTo(matches[activeIndex].id, anchor: .center)
+            }
+          }
+          .onChange(of: activeIndex) { _, newIndex in
+            guard let newIndex, matches.indices.contains(newIndex) else { return }
+            withAnimation(.easeInOut(duration: 0.18)) {
+              proxy.scrollTo(matches[newIndex].id, anchor: .center)
+            }
+          }
+        }
+      }
+    }
+    .background(theme.backgroundColor)
   }
 }

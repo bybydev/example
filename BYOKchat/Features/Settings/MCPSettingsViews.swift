@@ -803,14 +803,12 @@ struct MCPServerEditorView: View {
       additionalHeadersSection
       if let server {
         discoverySection(server)
-        discoveredToolsSection(server)
       }
-      usageNoteSection
     }
     .scrollContentBackground(.hidden)
     .foregroundStyle(theme.primaryForegroundColor)
     .background(AppThemeBackground(theme: theme))
-    .navigationTitle(server == nil ? "Add MCP Server" : "MCP Server")
+    .navigationTitle(server.map { $0.name.isEmpty ? "MCP Server" : $0.name } ?? "Add MCP Server")
     .navigationBarTitleDisplayMode(.inline)
     .interactiveDismissDisabled(server == nil && (hasUnsavedChanges || model.isBusy))
     .toolbar {
@@ -845,13 +843,20 @@ struct MCPServerEditorView: View {
   }
 
   private var serverSection: some View {
-    Section("Server") {
+    Section {
       TextField("Name", text: $name)
       TextField("https://example.com/mcp", text: $endpoint)
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         .keyboardType(.URL)
       Toggle("Enabled", isOn: $isEnabled)
+        .tint(theme.accentColor)
+    } header: {
+      Text("Server")
+        .foregroundStyle(theme.secondaryForegroundColor)
+    } footer: {
+      Text("Enable this server globally here, then choose which chats can use it from Chat → Tools. Each tool can Ask, Always Allow, or stay Disabled.")
+        .foregroundStyle(theme.secondaryForegroundColor)
     }
     .listRowBackground(theme.surfaceColor)
   }
@@ -916,11 +921,19 @@ struct MCPServerEditorView: View {
   }
 
   private func discoverySection(_ server: MCPRemoteServer) -> some View {
-    Section("Discovery") {
+    Section {
       if let snapshot = model.snapshot(for: server.id) {
+        if !snapshot.tools.isEmpty {
+          NavigationLink {
+            MCPServerDiscoveredToolsView(model: model, server: server)
+          } label: {
+            LabeledContent("Discovered Tools", value: "\(snapshot.tools.count)")
+          }
+        } else {
+          LabeledContent("Discovered Tools", value: "0")
+        }
         LabeledContent("Protocol", value: snapshot.protocolVersion)
         LabeledContent("Mode", value: snapshot.era == .modern ? "Modern" : "Legacy fallback")
-        LabeledContent("Tools", value: "\(snapshot.tools.count)")
         if let info = snapshot.serverInfo {
           LabeledContent("Server", value: "\(info.name) \(info.version)")
         }
@@ -944,46 +957,14 @@ struct MCPServerEditorView: View {
         Task { await model.refresh(server.id) }
       }
       .disabled(model.isBusy || hasConnectionChanges)
-
+    } header: {
+      Text("Discovery")
+        .foregroundStyle(theme.secondaryForegroundColor)
+    } footer: {
       if hasConnectionChanges {
         Text("Save changes before refreshing tools.")
-          .font(.caption)
           .foregroundStyle(theme.secondaryForegroundColor)
       }
-    }
-    .listRowBackground(theme.surfaceColor)
-  }
-
-  @ViewBuilder
-  private func discoveredToolsSection(_ server: MCPRemoteServer) -> some View {
-    if let tools = model.snapshot(for: server.id)?.tools, !tools.isEmpty {
-      Section("Discovered Tools") {
-        ForEach(tools) { tool in
-          VStack(alignment: .leading, spacing: 3) {
-            Text(tool.title ?? tool.remoteName)
-              .font(.body.weight(.medium))
-            if tool.title != nil {
-              Text(tool.remoteName)
-                .font(.caption.monospaced())
-                .foregroundStyle(theme.secondaryForegroundColor)
-            }
-            Text(tool.description)
-              .font(.caption)
-              .foregroundStyle(theme.secondaryForegroundColor)
-              .lineLimit(3)
-          }
-          .padding(.vertical, 2)
-        }
-      }
-      .listRowBackground(theme.surfaceColor)
-    }
-  }
-
-  private var usageNoteSection: some View {
-    Section {
-      Text("Enable this server globally here, then choose which chats can use it from Chat → Tools. Each tool can Ask, Always Allow, or stay Disabled.")
-        .font(.footnote)
-        .foregroundStyle(theme.secondaryForegroundColor)
     }
     .listRowBackground(theme.surfaceColor)
   }
@@ -1027,6 +1008,200 @@ struct MCPServerEditorView: View {
           await model.discoverSavedServer(saved)
         }
       }
+    }
+  }
+}
+
+private struct MCPServerDiscoveredToolsView: View {
+  @Bindable var model: MCPManagementModel
+  let server: MCPRemoteServer
+
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var searchText = ""
+  @State private var expandedToolNames: Set<String> = []
+
+  private var snapshot: MCPServerSnapshot? {
+    model.snapshot(for: server.id)
+  }
+
+  private var tools: [MCPRemoteTool] {
+    guard let snapshot else { return [] }
+    return snapshot.tools.sorted {
+      let lhs = $0.title ?? $0.remoteName
+      let rhs = $1.title ?? $1.remoteName
+      return lhs.localizedCaseInsensitiveCompare(rhs) == .orderedAscending
+    }
+  }
+
+  private var showsSearch: Bool {
+    tools.count > 10
+  }
+
+  private var filteredTools: [MCPRemoteTool] {
+    let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard showsSearch, !query.isEmpty else { return tools }
+    return tools.filter { tool in
+      if let title = tool.title, title.localizedCaseInsensitiveContains(query) {
+        return true
+      }
+      if tool.remoteName.localizedCaseInsensitiveContains(query) {
+        return true
+      }
+      return tool.description.localizedCaseInsensitiveContains(query)
+    }
+  }
+
+  private var statusSubtitle: String {
+    var parts = [mcpToolCountLabel(tools.count)]
+    if let snapshot {
+      parts.append("MCP \(snapshot.protocolVersion)")
+    }
+    return parts.joined(separator: " · ")
+  }
+
+  var body: some View {
+    ScrollView {
+      LazyVStack(alignment: .leading, spacing: 0) {
+        Text(statusSubtitle)
+          .font(.footnote)
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .padding(.horizontal, 16)
+          .padding(.top, 8)
+          .padding(.bottom, 12)
+
+        if tools.isEmpty {
+          ContentUnavailableView {
+            Label("No Discovered Tools", systemImage: "wrench.and.screwdriver")
+          } description: {
+            Text("Refresh to discover tools from \(server.name).")
+          } actions: {
+            Button("Refresh Tools", systemImage: "arrow.clockwise") {
+              Task { await model.refresh(server.id) }
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(theme.accentColor)
+            .disabled(model.isBusy)
+          }
+          .padding(.horizontal, 16)
+          .padding(.vertical, 28)
+        } else if filteredTools.isEmpty {
+          ContentUnavailableView.search(text: searchText)
+            .padding(.vertical, 28)
+        } else {
+          ForEach(Array(filteredTools.enumerated()), id: \.element.id) { index, tool in
+            toolRow(tool)
+            if index < filteredTools.count - 1 {
+              Rectangle()
+                .fill(theme.borderColor.opacity(0.55))
+                .frame(height: 0.5)
+                .padding(.leading, 16)
+            }
+          }
+        }
+      }
+      .padding(.bottom, 20)
+      .frame(maxWidth: .infinity, alignment: .topLeading)
+    }
+    .refreshable {
+      await model.refresh(server.id)
+    }
+    .mcpCatalogSearchable(
+      showsSearch,
+      text: $searchText,
+      prompt: "Search \(tools.count) tools"
+    )
+    .foregroundStyle(theme.primaryForegroundColor)
+    .background(AppThemeBackground(theme: theme))
+    .navigationTitle("Discovered Tools")
+    .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      ToolbarItem(placement: .topBarTrailing) {
+        if model.isBusy {
+          ProgressView()
+            .controlSize(.small)
+            .accessibilityLabel("Refreshing MCP tools")
+        } else {
+          Button("Refresh Tools", systemImage: "arrow.clockwise") {
+            Task { await model.refresh(server.id) }
+          }
+          .disabled(model.isBusy)
+        }
+      }
+    }
+  }
+
+  private func toolRow(_ tool: MCPRemoteTool) -> some View {
+    let description = tool.description.trimmingCharacters(in: .whitespacesAndNewlines)
+    let isReadOnly = annotationBool("readOnlyHint", tool: tool) == true
+    let isDestructive = annotationBool("destructiveHint", tool: tool) == true
+    let isExpanded = expandedToolNames.contains(tool.remoteName)
+
+    return VStack(alignment: .leading, spacing: 4) {
+      Text(tool.title ?? tool.remoteName)
+        .font(.body.weight(.medium))
+        .foregroundStyle(theme.primaryForegroundColor)
+
+      if tool.title != nil {
+        Text(tool.remoteName)
+          .font(.caption.monospaced())
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+
+      if !description.isEmpty {
+        Text(description)
+          .font(.caption)
+          .foregroundStyle(theme.secondaryForegroundColor)
+          .lineLimit(isExpanded ? nil : 3)
+          .fixedSize(horizontal: false, vertical: true)
+      }
+
+      if isReadOnly || isDestructive {
+        HStack(spacing: 10) {
+          if isReadOnly {
+            Text("Read-only")
+              .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
+          }
+          if isDestructive {
+            Text("Destructive")
+              .foregroundStyle(Color.orange.opacity(0.9))
+          }
+        }
+        .font(.caption2.weight(.medium))
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.horizontal, 16)
+    .padding(.vertical, 12)
+    .contentShape(Rectangle())
+    .onTapGesture {
+      guard !description.isEmpty else { return }
+      if isExpanded {
+        expandedToolNames.remove(tool.remoteName)
+      } else {
+        expandedToolNames.insert(tool.remoteName)
+      }
+    }
+  }
+
+  private func annotationBool(_ key: String, tool: MCPRemoteTool) -> Bool? {
+    guard case .object(let annotations)? = tool.annotations,
+      case .bool(let value)? = annotations[key]
+    else { return nil }
+    return value
+  }
+}
+
+private extension View {
+  @ViewBuilder
+  func mcpCatalogSearchable(
+    _ isEnabled: Bool,
+    text: Binding<String>,
+    prompt: String
+  ) -> some View {
+    if isEnabled {
+      self.searchable(text: text, prompt: prompt)
+    } else {
+      self
     }
   }
 }

@@ -253,30 +253,25 @@ enum AppStorageBootstrap {
     return AppRecoveryPackageDocument(files: files)
   }
 
+  @discardableResult
   static func resetLocalData(
     environment: BYOKStorageEnvironment = AppStorageEnvironment.current,
     telemetryRecorder: TelemetryRecorder? = nil,
     createBackup: Bool = true
-  ) async throws {
-    let root = environment.rootDirectory
-    try await Task.detached(priority: .userInitiated) {
-      if createBackup {
-        try createResetBackup(root: root)
-      }
-      try removeLocalFiles(root: root)
-    }.value
-
-    #if canImport(Security)
-      try await KeychainCredentialVault(service: environment.credentialService).removeAllSecrets()
-      try await KeychainMCPCredentialVault(service: environment.mcpCredentialService).removeAllCredentials()
-    #endif
-
-    let recorder = telemetryRecorder ?? environment.makeTelemetryRecorder()
-    await recorder.clearAllTelemetry()
+  ) async throws -> BYOKStorageResetResult {
+    let result = try await BYOKStorageBootstrap.resetWorkspace(
+      environment: environment,
+      telemetryRecorder: telemetryRecorder,
+      backupPolicy: createBackup ? .moveAside() : .deletePermanently
+    )
+    AttachmentThumbnailLoader.clearMemoryCache()
     let defaults = environment.makeUserDefaults()
     defaults.set(false, forKey: "byokchat.onboarding.completed.v1")
+    defaults.removeObject(forKey: "byokchat.themeState.v1")
+    defaults.removeObject(forKey: "defaultSystemPrompt")
+    defaults.removeObject(forKey: GlobalPromptPresetPolicy.userDefaultsKey)
     SidebarPinStore.clear(in: defaults)
-    ModelCatalogRegistry.resetToBundled()
+    return result
   }
 
   static func migrateDataForTesting(
@@ -293,58 +288,6 @@ enum AppStorageBootstrap {
 
   private static func recoveryDirectory(root: URL) -> URL {
     BYOKStorageLayout(rootDirectory: root).recoveryDirectory
-  }
-
-  private static func createResetBackup(root: URL) throws {
-    let fileManager = FileManager.default
-    let existing = localDataURLs(root: root).filter { fileManager.fileExists(atPath: $0.path) }
-    let blobDirectories = blobDirectoryURLs(root: root)
-      .filter { fileManager.fileExists(atPath: $0.path) }
-      .flatMap { directory -> [URL] in
-        (try? fileManager.contentsOfDirectory(
-          at: directory,
-          includingPropertiesForKeys: [.isRegularFileKey]
-        ))?.filter { (try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true }
-          ?? []
-      }
-    guard !existing.isEmpty || !blobDirectories.isEmpty else { return }
-    let directory = try newBackupDirectory(root: root, group: "ResetBackups")
-    for url in existing {
-      try fileManager.copyItem(at: url, to: directory.appendingPathComponent(url.lastPathComponent))
-    }
-    for url in blobDirectories {
-      try fileManager.copyItem(at: url, to: directory.appendingPathComponent("blob--\(url.lastPathComponent)"))
-    }
-    try pruneBackups(root: root, directory: "ResetBackups", keeping: 3)
-  }
-
-  private static func newBackupDirectory(root: URL, group: String) throws -> URL {
-    let formatter = ISO8601DateFormatter()
-    formatter.formatOptions = [.withInternetDateTime]
-    let safeDate = formatter.string(from: .now).replacingOccurrences(of: ":", with: "-")
-    let directory = recoveryDirectory(root: root)
-      .appendingPathComponent(group, isDirectory: true)
-      .appendingPathComponent("\(safeDate)-\(UUID().uuidString.lowercased())", isDirectory: true)
-    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-    return directory
-  }
-
-  private static func pruneBackups(root: URL, directory: String, keeping count: Int) throws {
-    let root = recoveryDirectory(root: root).appendingPathComponent(directory, isDirectory: true)
-    guard FileManager.default.fileExists(atPath: root.path) else { return }
-    let urls = try FileManager.default.contentsOfDirectory(
-      at: root,
-      includingPropertiesForKeys: [.contentModificationDateKey],
-      options: [.skipsHiddenFiles]
-    )
-    let sorted = try urls.sorted {
-      let lhs = try $0.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate ?? .distantPast
-      let rhs = try $1.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate ?? .distantPast
-      return lhs > rhs
-    }
-    for url in sorted.dropFirst(count) {
-      try? FileManager.default.removeItem(at: url)
-    }
   }
 
   private static func localDataURLs(root: URL) -> [URL] {
@@ -376,21 +319,6 @@ enum AppStorageBootstrap {
       root.appendingPathComponent("library-v1", isDirectory: true),
       layout.conversationsDirectory,
     ]
-  }
-
-  private static func removeLocalFiles(root: URL) throws {
-    let fileManager = FileManager.default
-    let layout = BYOKStorageLayout(rootDirectory: root)
-    for url in localDataURLs(root: root) where fileManager.fileExists(atPath: url.path) {
-      try fileManager.removeItem(at: url)
-    }
-    for directory in blobDirectoryURLs(root: root)
-    where fileManager.fileExists(atPath: directory.path) {
-      try fileManager.removeItem(at: directory)
-    }
-    if fileManager.fileExists(atPath: layout.searchDirectory.path) {
-      try fileManager.removeItem(at: layout.searchDirectory)
-    }
   }
 
   private static func recoveryFiles(

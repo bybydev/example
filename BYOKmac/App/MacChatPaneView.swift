@@ -232,6 +232,13 @@ struct MacChatPane: View {
         isQuickChatVisible: isQuickChatVisible,
         quickChatShortcutLabel: quickChatShortcutLabel,
         toggleQuickChat: toggleQuickChat,
+        openFindInChat: {
+          Task { @MainActor in
+            await Task.yield()
+            showingInChatFind = true
+            inChatFindFocusToken &+= 1
+          }
+        },
         openPrompts: { modalState.showingPromptsPicker = true },
         openChatSettings: openChatSettings,
         openTools: configureTools,
@@ -493,6 +500,7 @@ private struct MacChatHeader: View {
   let isQuickChatVisible: Bool
   let quickChatShortcutLabel: String?
   let toggleQuickChat: () -> Void
+  let openFindInChat: () -> Void
   let openPrompts: () -> Void
   let openChatSettings: () -> Void
   let openTools: () -> Void
@@ -631,6 +639,11 @@ private struct MacChatHeader: View {
 
   @ViewBuilder
   private var mainOverflowPopoverContent: some View {
+    MacThemedPopoverActionRow(title: "Find in Chat", systemImage: "magnifyingglass") {
+      runPopoverAction(openFindInChat)
+    }
+    .disabled((messageCount ?? 0) == 0)
+
     MacThemedPopoverActionRow(title: "Prompts", systemImage: "text.bubble") {
       runPopoverAction(openPrompts)
     }
@@ -1693,13 +1706,6 @@ struct MacTranscriptView: View {
                     } else {
                       message.role == .user ? 22 : 48
                     }
-                  let connectProviderAction: (() -> Void)? =
-                    providers.accounts.isEmpty && StarterPreviewTarget.isStarterFailure(message)
-                    ? {
-                      MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
-                      manageProviders()
-                    }
-                    : nil
                   transcriptRow(bottomSpacing: rowBottomSpacing) {
                     MacTranscriptMessageRow(
                       providers: providers,
@@ -1715,8 +1721,7 @@ struct MacTranscriptView: View {
                         modalState.activeRowSheet = .previewAttachment(attachment, owner)
                       },
                       onSaveImages: { modalState.activeRowSheet = .saveImages(message, $0) },
-                      onRequestRegenerate: requestRegeneration,
-                      onConnectProvider: connectProviderAction
+                      onRequestRegenerate: requestRegeneration
                     )
                   }
                   .id(message.id.rawValue)
@@ -2015,25 +2020,43 @@ struct MacTranscriptView: View {
     }
 
     if StarterPreviewTarget.isStarterConversation(conversation),
-      providers.accounts.isEmpty,
-      chats.starterPreview?.canSend == false,
-      !(latestMessage.map { StarterPreviewTarget.isStarterQuotaExhausted($0) } ?? false)
+      providers.accounts.isEmpty
     {
-      appendIfNotDismissed(
-        id: "starter.exhausted",
-        title: "Free preview ended",
-        description: "Connect your own provider API key to continue this conversation.",
-        actions: [
-          MacConversationBanner.Action(title: "Connect provider") {
-            MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
-            manageProviders()
-          }
-        ]
-      )
+      let isStarterQuotaExhausted =
+        chats.starterPreview?.canSend == false
+        || (latestMessage.map { StarterPreviewTarget.isStarterQuotaExhausted($0) } ?? false)
+      let isStarterFailure =
+        latestMessage.map { StarterPreviewTarget.isStarterFailure($0) } ?? false
+
+      if isStarterQuotaExhausted {
+        appendIfNotDismissed(
+          id: "starter.exhausted",
+          title: "Free preview ended",
+          description: "Connect your own provider API key to continue this conversation.",
+          actions: [
+            MacConversationBanner.Action(title: "Connect provider") {
+              MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+              manageProviders()
+            }
+          ]
+        )
+      } else if isStarterFailure {
+        appendIfNotDismissed(
+          id: "starter.failed",
+          title: "Connect your own provider",
+          description: "The free preview couldn't complete this request. Connect your own provider API key to send requests directly.",
+          actions: [
+            MacConversationBanner.Action(title: "Connect provider") {
+              MacAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+              manageProviders()
+            }
+          ]
+        )
+      }
     }
 
     let omitted = conversation.lastContextOmittedMessageCount
-    if omitted > 0 {
+    if omitted > 0, latestMessage?.status != .failed {
       var actions: [MacConversationBanner.Action] = []
       if let openAnalytics {
         actions.append(
@@ -4383,7 +4406,6 @@ private struct MacTranscriptMessageRow: View {
   let onPreviewAttachment: (ChatAttachment, ChatMessage) -> Void
   let onSaveImages: ([MacResponseImageCandidate]) -> Void
   let onRequestRegenerate: () -> Void
-  var onConnectProvider: (() -> Void)? = nil
 
   @Environment(\.macTranscriptFind) private var findContext
   @Environment(\.macAppTheme) private var theme
@@ -4431,11 +4453,9 @@ private struct MacTranscriptMessageRow: View {
               message: message,
               isLatestAssistant: isLatestAssistant,
               includeRetry: true,
-              hideEmptyContentActions: message.status == .failed,
               onShowDetails: { onShowDetails(message) },
               onSaveImages: onSaveImages,
-              onRequestRegenerate: onRequestRegenerate,
-              onConnectProvider: onConnectProvider
+              onRequestRegenerate: onRequestRegenerate
             )
           }
         }
@@ -4568,6 +4588,12 @@ private struct MacUserMessageActions: View {
     message.attachments ?? []
   }
 
+  private var editHelpText: String {
+    if canEdit { return "Edit & Resend" }
+    if !hasCopyableContent { return "Attachment-only messages can't be edited" }
+    return "Wait for the current response to finish before editing"
+  }
+
   private var isVisible: Bool {
     hoverState.isHovered || showingMorePopover || copied
   }
@@ -4576,30 +4602,27 @@ private struct MacUserMessageActions: View {
     HStack(spacing: 2) {
       Spacer(minLength: 0)
 
-      if hasCopyableContent {
-        Button {
-          copyText(message.content)
-        } label: {
-          Image(systemName: copied ? "checkmark" : "doc.on.doc")
-            .font(.system(size: 12.5, weight: .medium))
-            .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
-        }
-        .buttonStyle(MacIconButtonStyle())
-        .help(copied ? "Copied" : "Copy message")
-        .accessibilityLabel(copied ? "Message copied" : "Copy message")
+      Button {
+        copyText(message.content)
+      } label: {
+        Image(systemName: copied ? "checkmark" : "doc.on.doc")
+          .font(.system(size: 12.5, weight: .medium))
+          .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
       }
+      .buttonStyle(MacIconButtonStyle())
+      .disabled(!hasCopyableContent)
+      .help(copied ? "Copied" : (hasCopyableContent ? "Copy message" : "No text to copy"))
+      .accessibilityLabel(copied ? "Message copied" : "Copy message")
 
-      if hasCopyableContent {
-        Button(action: onEditMessage) {
-          Image(systemName: "pencil")
-            .font(.system(size: 12.5, weight: .medium))
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
-        }
-        .buttonStyle(MacIconButtonStyle())
-        .disabled(!canEdit)
-        .help(canEdit ? "Edit & Resend" : "Wait for the current response to finish before editing")
-        .accessibilityLabel("Edit and resend")
+      Button(action: onEditMessage) {
+        Image(systemName: "pencil")
+          .font(.system(size: 12.5, weight: .medium))
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
       }
+      .buttonStyle(MacIconButtonStyle())
+      .disabled(!canEdit)
+      .help(editHelpText)
+      .accessibilityLabel("Edit and resend")
 
       Button {
         showingMorePopover.toggle()
@@ -4760,11 +4783,9 @@ private struct MacAssistantMessageActions: View {
   let message: ChatMessage
   let isLatestAssistant: Bool
   var includeRetry: Bool = true
-  var hideEmptyContentActions: Bool = false
   let onShowDetails: () -> Void
   let onSaveImages: ([MacResponseImageCandidate]) -> Void
   let onRequestRegenerate: () -> Void
-  var onConnectProvider: (() -> Void)? = nil
 
   @State private var copied = false
   @State private var copyResetTask: Task<Void, Never>?
@@ -4788,9 +4809,20 @@ private struct MacAssistantMessageActions: View {
       ?? MacAnswerContentParseCache.shared.cachedAnswer(forKey: key)
   }
 
+  private var hasConfigurationIssue: Bool {
+    chats.configurationIssue(for: conversationID) != nil
+  }
+
+  private var isBlockedByStarterQuota: Bool {
+    guard let conversation = chats.conversation(conversationID),
+      StarterPreviewTarget.isStarterConversation(conversation)
+    else { return false }
+    return chats.starterPreview?.canSend == false
+  }
+
   private var canRetry: Bool {
     guard isTranscriptActive, isLatestAssistant, let conversationID else { return false }
-    return !chats.isGenerating(conversationID)
+    return !chats.isGenerating(conversationID) && !hasConfigurationIssue && !isBlockedByStarterQuota
   }
 
   private var hasCopyableContent: Bool {
@@ -4812,12 +4844,7 @@ private struct MacAssistantMessageActions: View {
     message.attachments ?? []
   }
 
-  private var showContentActions: Bool {
-    !hideEmptyContentActions || hasCopyableContent
-  }
-
   private var extractedSources: [MacAnswerSource] {
-    guard showContentActions else { return [] }
     let textSources = hasCopyableContent ? (preparedAnswer?.sources ?? []) : []
     return MacCitationSupport.mergedSources(
       structuredCitations: message.citations,
@@ -4826,40 +4853,35 @@ private struct MacAssistantMessageActions: View {
   }
 
   private var hasSavableImages: Bool {
-    guard showContentActions, conversationID != nil, hasCopyableContent else { return false }
+    guard conversationID != nil, hasCopyableContent else { return false }
     return preparedAnswer?.hasSavableImages ?? false
   }
 
   var body: some View {
     let sources = extractedSources
-    let isStarterQuotaExhausted = StarterPreviewTarget.isStarterQuotaExhausted(message)
-    let showConnectProvider = StarterPreviewTarget.isStarterFailure(message) && onConnectProvider != nil
-    HStack(spacing: showConnectProvider ? 6 : 2) {
-      if showContentActions {
-        Button {
-          copyResponse()
-        } label: {
-          Image(systemName: copied ? "checkmark" : "doc.on.doc")
-            .font(.system(size: 13, weight: .medium))
-            .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
-        }
-        .buttonStyle(MacIconButtonStyle())
-        .disabled(!hasCopyableContent)
-        .help(copied ? "Copied" : "Copy response")
-        .accessibilityLabel(copied ? "Response copied" : "Copy response")
+    let isStarterQuotaExhausted =
+      StarterPreviewTarget.isStarterQuotaExhausted(message) || isBlockedByStarterQuota
+    HStack(spacing: 2) {
+      Button {
+        copyResponse()
+      } label: {
+        Image(systemName: copied ? "checkmark" : "doc.on.doc")
+          .font(.system(size: 13, weight: .medium))
+          .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
       }
-
-      if showConnectProvider, let onConnectProvider {
-        Button("Connect Provider", action: onConnectProvider)
-          .buttonStyle(MacActionButtonStyle(.primary, size: .small))
-      }
+      .buttonStyle(MacIconButtonStyle())
+      .disabled(!hasCopyableContent)
+      .help(copied ? "Copied" : (hasCopyableContent ? "Copy response" : "No text to copy"))
+      .accessibilityLabel(copied ? "Response copied" : "Copy response")
 
       if includeRetry && isLatestAssistant && !isStarterQuotaExhausted {
         if message.status == .failed {
-          MacInlineRetryActionButton(
-            isEnabled: canRetry,
-            action: onRequestRegenerate
-          )
+          if !hasConfigurationIssue {
+            MacInlineRetryActionButton(
+              isEnabled: canRetry,
+              action: onRequestRegenerate
+            )
+          }
         } else {
           Button(action: onRequestRegenerate) {
             Image(systemName: "arrow.clockwise")
@@ -4868,7 +4890,11 @@ private struct MacAssistantMessageActions: View {
           }
           .buttonStyle(MacIconButtonStyle())
           .disabled(!canRetry)
-          .help(canRetry ? "Retry response" : "Wait for generation to finish before retrying")
+          .help(
+            hasConfigurationIssue
+              ? "Resolve the chat configuration issue before retrying"
+              : (canRetry ? "Retry response" : "Wait for generation to finish before retrying")
+          )
           .accessibilityLabel("Retry response")
         }
       }
@@ -4908,13 +4934,13 @@ private struct MacAssistantMessageActions: View {
     }
     // Pulls the leading glyph back over its centered frame's inset so the
     // first icon's visual edge lines up with the message text above.
-    .padding(.leading, showConnectProvider && !showContentActions ? 0 : -6)
+    .padding(.leading, -6)
     .onDisappear {
       copyResetTask?.cancel()
       copyResetTask = nil
     }
     .task(id: PrepareRequest(cacheKey: contentCacheKey, isActive: isTranscriptActive)) {
-      guard isTranscriptActive, showContentActions, hasCopyableContent else { return }
+      guard isTranscriptActive, hasCopyableContent else { return }
       if let cached = preparedAnswer {
         resolvedAnswer = cached
         return
@@ -4932,8 +4958,8 @@ private struct MacAssistantMessageActions: View {
 
   private var morePopoverContent: some View {
     let hasSaveAttachments = conversationID != nil && !attachments.isEmpty
-    let hasSaveResponse = conversationID != nil && showContentActions && hasCopyableContent
-    let hasExportOrShare = showContentActions && hasCopyableContent
+    let hasSaveResponse = conversationID != nil && hasCopyableContent
+    let hasExportOrShare = hasCopyableContent
     let hasTopSection =
       hasReasoning || hasSavableImages
       || hasSaveResponse || hasSaveAttachments || hasExportOrShare

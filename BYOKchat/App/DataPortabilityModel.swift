@@ -104,6 +104,7 @@ final class DataPortabilityModel {
   private let mcpModel: MCPManagementModel
   private let storageEnvironment: BYOKStorageEnvironment?
   private let fileBlobStore: FileAttachmentBlobStore?
+  private let telemetryRecorder: TelemetryRecorder?
 
   var onConversationsDeleted: (@MainActor () async -> Void)?
   var isBusy = false
@@ -124,7 +125,8 @@ final class DataPortabilityModel {
     libraryModel: LibraryManagementModel,
     mcpModel: MCPManagementModel,
     storageEnvironment: BYOKStorageEnvironment? = nil,
-    fileBlobStore: FileAttachmentBlobStore? = nil
+    fileBlobStore: FileAttachmentBlobStore? = nil,
+    telemetryRecorder: TelemetryRecorder? = nil
   ) {
     self.service = service
     self.conversations = conversations
@@ -137,6 +139,7 @@ final class DataPortabilityModel {
     self.mcpModel = mcpModel
     self.storageEnvironment = storageEnvironment
     self.fileBlobStore = fileBlobStore
+    self.telemetryRecorder = telemetryRecorder
   }
 
   func refreshStorageUsage() async {
@@ -367,6 +370,22 @@ final class DataPortabilityModel {
       if !failureMessages.isEmpty {
         throw DataManagementError.combined(failureMessages.joined(separator: "\n\n"))
       }
+    }
+  }
+
+  func resetAllAppData() async -> BYOKStorageResetResult? {
+    await performResult(errorCode: "app_reset") {
+      guard let storageEnvironment else {
+        throw ProviderError.invalidRequest("Local storage is unavailable.")
+      }
+      await chatsModel.stopAllGenerations()
+      let result = try await AppStorageBootstrap.resetLocalData(
+        environment: storageEnvironment,
+        telemetryRecorder: telemetryRecorder,
+        createBackup: false
+      )
+      preferences.reset()
+      return result
     }
   }
 

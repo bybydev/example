@@ -86,23 +86,94 @@ extension ChatView {
   @ViewBuilder
   func chatContent(_ conversation: ChatConversation) -> some View {
     let isUntouched = conversation.messages.isEmpty && !chats.isGenerating(conversation.id)
+    let findIndex = isSearchingInChat
+      ? ChatInChatFindSupport.search(query: inChatFindQuery, in: conversation.messages)
+      : .empty
+    let clampedFindIndex: Int? = findIndex.matches.isEmpty
+      ? nil
+      : min(max(activeFindMatchIndex, 0), findIndex.matches.count - 1)
+    let activeFindMatch = clampedFindIndex.map { findIndex.matches[$0] }
+    let showSnippetsOverlay =
+      isSearchingInChat
+      && !isUntouched
+      && isShowingFindSnippets
+      && !findIndex.query.isEmpty
+
     Group {
       if isUntouched {
         emptyChatContainer {
           existingEmptyState(conversation)
         }
       } else {
-        scrollViewContent(conversation)
-          .overlay(alignment: .bottom) {
-            if showJumpToLatest {
-              jumpToLatestButton
-                .padding(.bottom, 6)
-            }
+        scrollViewContent(
+          conversation,
+          activeFindMessageID: (isSearchingInChat && !showSnippetsOverlay) ? activeFindMatch?.messageID : nil
+        )
+        .overlay(alignment: .bottom) {
+          if showJumpToLatest && !isSearchingInChat {
+            jumpToLatestButton
+              .padding(.bottom, 6)
           }
+        }
+        .overlay {
+          if showSnippetsOverlay {
+            ChatInChatFindSnippetsView(
+              query: findIndex.query,
+              matches: findIndex.matches,
+              activeIndex: clampedFindIndex,
+              onSelect: { index in
+                selectInChatFindMatch(
+                  at: index,
+                  in: findIndex,
+                  messages: conversation.messages
+                )
+              },
+              onDismissKeyboard: dismissKeyboard
+            )
+            .transition(.opacity)
+          }
+        }
       }
     }
     .safeAreaInset(edge: .bottom, spacing: 0) {
-      chatComposer(for: conversation, isGenerating: !isUntouched && chats.isGenerating(conversationID))
+      if isSearchingInChat && !isUntouched {
+        ChatInChatFindBar(
+          query: $inChatFindQuery,
+          focusToken: inChatFindFocusToken,
+          activeIndex: clampedFindIndex,
+          totalMatches: findIndex.totalMatches,
+          onFocusSearch: {
+            if !isShowingFindSnippets {
+              isShowingFindSnippets = true
+            }
+          },
+          onSubmitSearch: {
+            if showSnippetsOverlay, let clampedFindIndex {
+              selectInChatFindMatch(
+                at: clampedFindIndex,
+                in: findIndex,
+                messages: conversation.messages
+              )
+            } else {
+              advanceInChatFind(delta: 1, in: findIndex, messages: conversation.messages)
+            }
+          },
+          onPrevious: {
+            advanceInChatFind(delta: -1, in: findIndex, messages: conversation.messages)
+          },
+          onNext: {
+            advanceInChatFind(delta: 1, in: findIndex, messages: conversation.messages)
+          },
+          onClose: closeInChatFind
+        )
+      } else {
+        chatComposer(for: conversation, isGenerating: !isUntouched && chats.isGenerating(conversationID))
+      }
+    }
+    .onChange(of: inChatFindQuery) { _, _ in
+      activeFindMatchIndex = 0
+      isShowingFindSnippets = true
+      findScrollTarget = nil
     }
   }
 
@@ -279,7 +350,10 @@ extension ChatView {
     )
   }
 
-  private func scrollViewContent(_ conversation: ChatConversation) -> some View {
+  private func scrollViewContent(
+    _ conversation: ChatConversation,
+    activeFindMessageID: ChatMessageID?
+  ) -> some View {
     let isGenerating = chats.isGenerating(conversationID)
     let canMutateConversation = configurationIssue(conversation) == nil && chats.canSend(conversation.id)
     let approvals = mcp.pendingApprovals(for: conversationID)
@@ -288,7 +362,8 @@ extension ChatView {
     let activeTools = chats.activeToolCalls(for: conversationID)
 
     let allMessages = conversation.messages
-    let targetIndex = initialScrollMessageID.flatMap { targetID in
+    let targetMessageID = findScrollTarget?.messageID ?? activeFindMessageID ?? initialScrollMessageID
+    let targetIndex = targetMessageID.flatMap { targetID in
       allMessages.firstIndex { $0.id == targetID }
     }
     let visibleRange = ChatMessageWindowPolicy.visibleRange(
@@ -329,13 +404,7 @@ extension ChatView {
         ForEach(visibleMessages) { stored in
           let displayed = chats.displayMessage(stored)
           let isLatest = stored.id == latestAssistantMessageID
-          let connectProviderAction: (() -> Void)? =
-            providers.accounts.isEmpty && StarterPreviewTarget.isStarterFailure(displayed)
-            ? {
-              BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
-              showConnections = true
-            }
-            : nil
+          let isActiveFindMessage = activeFindMessageID == stored.id
           ChatMessageView(
             message: displayed,
             accountLabel: stored.accountID.flatMap { accountsByID[$0]?.label },
@@ -354,7 +423,6 @@ extension ChatView {
             onOpenAttachment: openAttachment,
             hasActiveToolCalls: isLatest && !activeTools.isEmpty,
             toolDisplayName: { mcp.toolDisplayName($0) },
-            connectProvider: connectProviderAction,
             edit: {
               editText = stored.content
               editTarget = stored
@@ -362,6 +430,16 @@ extension ChatView {
             regenerate: regenerate,
             copy: { UIPasteboard.general.string = displayed.content }
           )
+          .padding(.leading, isActiveFindMessage ? 10 : 0)
+          .overlay(alignment: .leading) {
+            if isActiveFindMessage {
+              RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+                .fill(theme.accentColor)
+                .frame(width: 3)
+                .padding(.vertical, 2)
+                .accessibilityHidden(true)
+            }
+          }
           .contentShape(Rectangle())
           .onTapGesture {
             dismissKeyboard()
@@ -376,6 +454,10 @@ extension ChatView {
               await mcp.resolveApproval(request.id, decision: decision)
             }
           }
+          .contentShape(Rectangle())
+          .onTapGesture {
+            dismissKeyboard()
+          }
           .chatTimelineRow()
         }
 
@@ -384,6 +466,10 @@ extension ChatView {
             Task { @MainActor in
               await mcp.resolveElicitation(request.id, decision: decision)
             }
+          }
+          .contentShape(Rectangle())
+          .onTapGesture {
+            dismissKeyboard()
           }
           .chatTimelineRow()
         }
@@ -394,11 +480,20 @@ extension ChatView {
             displayName: mcp.toolDisplayName(call.name),
             isWaitingForApproval: approvalCallIDs.contains(call.id)
           )
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .contentShape(Rectangle())
+          .onTapGesture {
+            dismissKeyboard()
+          }
           .chatTimelineRow()
         }
 
         if !bottomBanners.isEmpty {
           ChatBottomBannerView(banners: bottomBanners)
+            .contentShape(Rectangle())
+            .onTapGesture {
+              dismissKeyboard()
+            }
             .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 12, trailing: 0))
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
@@ -512,6 +607,20 @@ extension ChatView {
         guard !Task.isCancelled else { return }
         performScrollToBottom(using: proxy, animated: scrollToBottomRequest.animated)
       }
+      .task(id: findScrollTarget) {
+        guard let target = findScrollTarget else { return }
+        await Task.yield()
+        guard !Task.isCancelled else { return }
+        scrollCoordinator.followsLatest = false
+        scrollCoordinator.isProgrammaticScroll = true
+        scrollCoordinator.isAnimatedProgrammaticScroll = true
+        withAnimation(.easeInOut(duration: 0.22)) {
+          proxy.scrollTo(target.messageID, anchor: .center)
+        }
+        try? await Task.sleep(for: .milliseconds(250))
+        scrollCoordinator.isProgrammaticScroll = false
+        scrollCoordinator.isAnimatedProgrammaticScroll = false
+      }
       .onChange(of: chats.isGenerating(conversationID)) { _, generating in
         if generating {
           scrollCoordinator.followsLatest = true
@@ -524,6 +633,11 @@ extension ChatView {
         hasCompletedInitialScroll = false
         visibleMessageLimit = ChatMessageWindowPolicy.initialVisibleCount
         dismissedBottomBannerIDs = []
+        isSearchingInChat = false
+        inChatFindQuery = ""
+        activeFindMatchIndex = 0
+        isShowingFindSnippets = true
+        findScrollTarget = nil
         isLoadingEarlierMessages = false
         pendingEarlierAnchorID = nil
         scrollCoordinator.reset(followsLatest: initialScrollMessageID == nil)
@@ -793,7 +907,12 @@ extension ChatView {
           id: id,
           title: title,
           description: description,
-          actions: actions,
+          actions: actions.map { action in
+            ChatConversationBanner.Action(id: action.id, title: action.title) {
+              dismissKeyboard()
+              action.handler()
+            }
+          },
           onDismiss: {
             dismissedBottomBannerIDs.insert(id)
           }
@@ -811,25 +930,43 @@ extension ChatView {
     }
 
     if StarterPreviewTarget.isStarterConversation(conversation),
-      providers.accounts.isEmpty,
-      appModel?.starterPreview.canSend == false,
-      !(latestDisplayedMessage.map { StarterPreviewTarget.isStarterQuotaExhausted($0) } ?? false)
+      providers.accounts.isEmpty
     {
-      appendIfNotDismissed(
-        id: "starter.exhausted",
-        title: "Free preview ended",
-        description: "Connect your own provider API key to continue this conversation.",
-        actions: [
-          ChatConversationBanner.Action(title: "Connect provider") {
-            BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
-            showConnections = true
-          }
-        ]
-      )
+      let isStarterQuotaExhausted =
+        appModel?.starterPreview.canSend == false
+        || (latestDisplayedMessage.map { StarterPreviewTarget.isStarterQuotaExhausted($0) } ?? false)
+      let isStarterFailure =
+        latestDisplayedMessage.map { StarterPreviewTarget.isStarterFailure($0) } ?? false
+
+      if isStarterQuotaExhausted {
+        appendIfNotDismissed(
+          id: "starter.exhausted",
+          title: "Free preview ended",
+          description: "Connect your own provider API key to continue this conversation.",
+          actions: [
+            ChatConversationBanner.Action(title: "Connect provider") {
+              BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+              showConnections = true
+            }
+          ]
+        )
+      } else if isStarterFailure {
+        appendIfNotDismissed(
+          id: "starter.failed",
+          title: "Connect your own provider",
+          description: "The free preview couldn't complete this request. Connect your own provider API key to send requests directly.",
+          actions: [
+            ChatConversationBanner.Action(title: "Connect provider") {
+              BYOKAppAnalytics.track(.connectProviderOpened, dimension: .starterExhausted)
+              showConnections = true
+            }
+          ]
+        )
+      }
     }
 
     let omitted = conversation.lastContextOmittedMessageCount
-    if omitted > 0 {
+    if omitted > 0, latestDisplayedMessage?.status != .failed {
       appendIfNotDismissed(
         id: "context.omitted.\(omitted)",
         title: "Context trimmed",
@@ -948,6 +1085,73 @@ extension ChatView {
     }
 
     return nil
+  }
+
+  func openInChatFind() {
+    isSearchingInChat = true
+    isShowingFindSnippets = true
+    inChatFindFocusToken &+= 1
+  }
+
+  func closeInChatFind() {
+    dismissKeyboard()
+    isSearchingInChat = false
+    inChatFindQuery = ""
+    activeFindMatchIndex = 0
+    isShowingFindSnippets = true
+    findScrollTarget = nil
+  }
+
+  private func selectInChatFindMatch(
+    at index: Int,
+    in findIndex: ChatInChatFindIndex,
+    messages: [ChatMessage]
+  ) {
+    guard findIndex.matches.indices.contains(index) else { return }
+    let match = findIndex.matches[index]
+    activeFindMatchIndex = index
+    isShowingFindSnippets = false
+    dismissKeyboard()
+    ensureMessageVisible(match.messageID, in: messages)
+    findScrollTarget = ChatInChatFindScrollTarget(messageID: match.messageID)
+  }
+
+  private func advanceInChatFind(
+    delta: Int,
+    in findIndex: ChatInChatFindIndex,
+    messages: [ChatMessage]
+  ) {
+    guard !findIndex.matches.isEmpty else { return }
+    if isShowingFindSnippets {
+      guard
+        let next = ChatInChatFindSupport.nextMatchIndex(
+          current: activeFindMatchIndex,
+          delta: delta,
+          count: findIndex.matches.count
+        )
+      else { return }
+      activeFindMatchIndex = next
+    } else {
+      guard
+        let next = ChatInChatFindSupport.nextMessageMatchIndex(
+          current: activeFindMatchIndex,
+          delta: delta,
+          matches: findIndex.matches
+        )
+      else { return }
+      let match = findIndex.matches[next]
+      activeFindMatchIndex = next
+      ensureMessageVisible(match.messageID, in: messages)
+      findScrollTarget = ChatInChatFindScrollTarget(messageID: match.messageID)
+    }
+  }
+
+  private func ensureMessageVisible(_ messageID: ChatMessageID, in messages: [ChatMessage]) {
+    guard let index = messages.firstIndex(where: { $0.id == messageID }) else { return }
+    let needed = messages.count - max(0, index - ChatMessageWindowPolicy.searchContextAbove)
+    if needed > visibleMessageLimit {
+      visibleMessageLimit = needed
+    }
   }
 
   func dismissKeyboard() {
@@ -1494,9 +1698,13 @@ struct MCPToolResultRow: View {
           }
         } label: {
           HStack(spacing: 6) {
-            Image(systemName: failed ? "xmark" : "checkmark")
-              .font(.system(size: 11, weight: .semibold))
-              .foregroundStyle(failed ? Color.orange : Color.green.opacity(0.85))
+            Image(systemName: "wrench.and.screwdriver")
+              .font(.system(size: 11.5, weight: .semibold))
+              .foregroundStyle(
+                failed
+                  ? Color.orange
+                  : (expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              )
               .frame(width: 14, height: 14)
 
             Text(displayName)
@@ -1514,11 +1722,16 @@ struct MCPToolResultRow: View {
             }
 
             if failed {
-              Text("· Failed")
-                .font(.system(size: 12.5, weight: .medium))
-                .foregroundStyle(Color.orange)
-                .lineLimit(1)
-                .layoutPriority(1)
+              HStack(spacing: 3) {
+                Image(systemName: "exclamationmark.triangle")
+                  .font(.system(size: 11, weight: .semibold))
+                  .accessibilityHidden(true)
+                Text("Failed")
+                  .font(.system(size: 12.5, weight: .medium))
+                  .lineLimit(1)
+              }
+              .foregroundStyle(Color.orange)
+              .layoutPriority(1)
             }
 
             Image(systemName: "chevron.right")
