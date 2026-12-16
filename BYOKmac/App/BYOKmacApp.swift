@@ -21,7 +21,7 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
     model: MacAppModel,
     purchases: PurchaseManager,
     proGateCenter: MacProGateCenter,
-    analytics: AppAnalyticsClient,
+    analytics: AppAnalyticsClient?,
     openMainWindow: @escaping @MainActor () -> Void,
     openSettings: @escaping @MainActor () -> Void
   ) {
@@ -174,7 +174,7 @@ struct BYOKmacApp: App {
   )
 
   private let purchases = MacPurchaseStore.manager
-  private let analytics = MacAppAnalytics.client
+  private let analytics: AppAnalyticsClient? = MacAppAnalytics.activeClient
 
   var body: some Scene {
     Window("BYOK Chat", id: BYOKmacWindowID.main) {
@@ -189,7 +189,7 @@ struct BYOKmacApp: App {
         .environment(settingsRouter)
         .environment(model.preferences)
         .managesPurchases(purchases)
-        .managesAnalytics(analytics)
+        .managesMacAnalyticsIfEnabled(analytics)
         .managesMacProAccess(
           model: model,
           purchases: purchases,
@@ -237,7 +237,7 @@ struct BYOKmacApp: App {
         .macAppTheme(model.themeStore, purchaseManager: purchases)
         .syncMacApplicationAppearance(themeStore: model.themeStore, purchaseManager: purchases)
         .managesPurchases(purchases)
-        .managesAnalytics(analytics)
+        .managesMacAnalyticsIfEnabled(analytics)
         .onAppear {
           configureQuickChatCoordinator()
         }
@@ -251,7 +251,7 @@ struct BYOKmacApp: App {
         .macAppTheme(model.themeStore, purchaseManager: purchases)
         .syncMacApplicationAppearance(themeStore: model.themeStore, purchaseManager: purchases)
         .environment(purchases)
-        .managesAnalytics(analytics)
+        .managesMacAnalyticsIfEnabled(analytics)
     }
     .windowStyle(.hiddenTitleBar)
     .defaultSize(width: 860, height: 600)
@@ -276,7 +276,7 @@ struct BYOKmacApp: App {
       .macAppTheme(model.themeStore, purchaseManager: purchases)
       .environment(purchases)
       .environment(proGateCenter)
-      .managesAnalytics(analytics)
+      .managesMacAnalyticsIfEnabled(analytics)
     }
     .defaultSize(
       width: MacAppFoundationDeveloperTools.defaultWidth,
@@ -294,7 +294,7 @@ struct BYOKmacApp: App {
         .environment(settingsRouter)
         .environment(model.preferences)
         .managesPurchases(purchases)
-        .managesAnalytics(analytics)
+        .managesMacAnalyticsIfEnabled(analytics)
         .managesMacProAccess(
           model: model,
           purchases: purchases,
@@ -332,7 +332,7 @@ private final class MacQuickChatCoordinator {
   private let model: MacAppModel
   private let purchases: PurchaseManager
   private let proGateCenter: MacProGateCenter
-  private let analytics: AppAnalyticsClient
+  private let analytics: AppAnalyticsClient?
   private let quitApp: @MainActor () -> Void
 
   private var openMainWindow: @MainActor () -> Void
@@ -355,7 +355,7 @@ private final class MacQuickChatCoordinator {
     model: MacAppModel,
     purchases: PurchaseManager,
     proGateCenter: MacProGateCenter,
-    analytics: AppAnalyticsClient,
+    analytics: AppAnalyticsClient?,
     openMainWindow: @escaping @MainActor () -> Void,
     hideMainWindow: @escaping @MainActor () -> Void,
     openSettings: @escaping @MainActor () -> Void,

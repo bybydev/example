@@ -63,6 +63,12 @@ public enum StarterPreviewTarget {
 }
 
 public struct StarterPreviewConfiguration: Sendable, Equatable {
+  /// Master feature flag for built-in Starter Preview on iOS and macOS.
+  /// When `false`, `fromBundle(_:)` always returns `nil` so Starter Preview
+  /// stays disabled and hidden, and unconfigured installs land directly on
+  /// the standard Connect Provider empty state with zero proxy requests.
+  public static let isFeatureEnabled = false
+
   public static let defaultBaseURL = URL(string: "https://api.133043.xyz")!
   public static let defaultAppID = "byokchat"
   public static let defaultChatCompletionsPath = "/v1/chat/completions"
@@ -105,8 +111,10 @@ public struct StarterPreviewConfiguration: Sendable, Equatable {
 
   /// Reads Starter Preview configuration from `Info.plist` keys injected via
   /// build settings (`BYOKStarterProxyBaseURL`, `BYOKStarterAppID`,
-  /// `BYOKStarterAppKey`). Returns `nil` when no valid app key is configured.
+  /// `BYOKStarterAppKey`). Returns `nil` when `isFeatureEnabled` is `false` or
+  /// when no valid app key is configured.
   public static func fromBundle(_ bundle: Bundle = .main) -> StarterPreviewConfiguration? {
+    guard isFeatureEnabled else { return nil }
     #if DEBUG
     let debugKey = normalizedInfoString(ProcessInfo.processInfo.environment["AI_PROXY_APP_KEY_BYOKCHAT"])
     let debugURL = normalizedInfoString(ProcessInfo.processInfo.environment["BYOK_STARTER_PROXY_URL"])

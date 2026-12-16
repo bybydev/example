@@ -1,6 +1,7 @@
 import BYOKchatProviderCore
 import CoreGraphics
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import BYOKchat
@@ -831,6 +832,16 @@ struct AnswerContentParserTests {
     #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: -1, count: 6) == 5)
     #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: 1, count: 6) == 1)
     #expect(ChatInChatFindSupport.nextMatchIndex(current: 5, delta: 1, count: 6) == 0)
+
+    // Relative vertical position & coarse message anchor estimation for tall blocks.
+    let multiLine = "help line 1\nline 2\nline 3\nline 4\nline 5\nhelp line 6"
+    let firstY = ChatInChatFindSupport.relativeVerticalOffset(forOccurrence: 0, query: "help", in: multiLine)
+    let secondY = ChatInChatFindSupport.relativeVerticalOffset(forOccurrence: 1, query: "help", in: multiLine)
+    #expect(firstY < 0.25)
+    #expect(secondY > 0.75)
+    #expect(ChatInChatFindSupport.estimatedMessageAnchor(occurrenceInMessage: 0, totalInMessage: 4) == .top)
+    #expect(ChatInChatFindSupport.estimatedMessageAnchor(occurrenceInMessage: 2, totalInMessage: 4) == .center)
+    #expect(ChatInChatFindSupport.estimatedMessageAnchor(occurrenceInMessage: 3, totalInMessage: 4) == .bottom)
 
     // Empty / whitespace-only query produces no matches.
     #expect(ChatInChatFindSupport.search(query: "   \n", in: [first, second]).totalMatches == 0)

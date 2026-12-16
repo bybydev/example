@@ -174,33 +174,60 @@ struct MacDataAndSettingsTests {
     #expect(suiteDefaults.string(forKey: MacSidebarPinStore.storageKey) == nil)
   }
 
-  @Test("Anonymous usage uses in-memory configuration and persists opt-out preference")
+  @Test("Anonymous usage respects kill switch, uses in-memory configuration, and persists preference")
   func analyticsOptOutPersistenceAndConfiguration() async throws {
     let suiteName = "byokchat.mac.tests.analytics.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suiteName))
     defaults.removePersistentDomain(forName: suiteName)
     defer { defaults.removePersistentDomain(forName: suiteName) }
 
-    // Default opt-in preference when unset, while test process still suppresses production sends.
-    #expect(MacAppAnalytics.shareUsageDataPreference(in: defaults))
-    #expect(MacAppAnalytics.isCollectionAllowed(in: defaults, ignoreTestSuppression: true))
+    // Kill switch disables collection and prevents exposing an active analytics client.
+    #expect(BYOKProductAnalyticsPolicy.isDisabled)
+    #expect(!MacAppAnalytics.isFeatureEnabled)
+    #expect(MacAppAnalytics.activeClient == nil)
     #expect(MacAppAnalytics.isSuppressedForTesting)
     #expect(!MacAppAnalytics.isEnabled)
+    #expect(!MacAppAnalytics.configuration.enabled)
     #expect(MacAppAnalytics.configuration.storageMode == .inMemory)
     #expect(
       MacAppAnalytics.configuration.uploadInterval == AppAnalyticsConfiguration.defaultUploadInterval
     )
 
+    // Stored preference defaults to true, but kill switch still blocks collection.
+    #expect(MacAppAnalytics.shareUsageDataPreference(in: defaults))
+    #expect(!MacAppAnalytics.isCollectionAllowed(in: defaults, ignoreTestSuppression: true))
+    #expect(
+      MacAppAnalytics.isCollectionAllowed(
+        in: defaults,
+        ignoreTestSuppression: true,
+        ignoreKillSwitch: true
+      )
+    )
+
     await MacAppAnalytics.setEnabled(false, defaults: defaults)
     #expect(!MacAppAnalytics.shareUsageDataPreference(in: defaults))
     #expect(!MacAppAnalytics.isCollectionAllowed(in: defaults, ignoreTestSuppression: true))
+    #expect(
+      !MacAppAnalytics.isCollectionAllowed(
+        in: defaults,
+        ignoreTestSuppression: true,
+        ignoreKillSwitch: true
+      )
+    )
 
-    // Preferences model reads and persists the same key.
+    // Preferences model reads and persists the same key while kill switch continues blocking sends.
     let reloadedPrefs = MacPreferencesModel(defaults: defaults)
     #expect(!reloadedPrefs.shareUsageData)
     reloadedPrefs.shareUsageData = true
     #expect(MacAppAnalytics.shareUsageDataPreference(in: defaults))
-    #expect(MacAppAnalytics.isCollectionAllowed(in: defaults, ignoreTestSuppression: true))
+    #expect(!MacAppAnalytics.isCollectionAllowed(in: defaults, ignoreTestSuppression: true))
+    #expect(
+      MacAppAnalytics.isCollectionAllowed(
+        in: defaults,
+        ignoreTestSuppression: true,
+        ignoreKillSwitch: true
+      )
+    )
 
     #expect(
       MacAppAnalytics.providerComponent(prefix: "chat", providerKind: .anthropic)

@@ -275,18 +275,20 @@ struct SettingsView: View {
       .disabled(model.dataPortability.isBusy)
       .listRowBackground(theme.surfaceColor)
 
-      Section {
-        Toggle("Share Anonymous Usage Data", isOn: $shareUsageData)
-          .onChange(of: shareUsageData) { _, enabled in
-            Task { await BYOKAppAnalytics.setEnabled(enabled) }
-          }
-      } header: {
-        Text("Analytics")
-      } footer: {
-        Text("Sends anonymous product usage counters to help improve BYOKchat. Messages, prompts, and file names are never collected.")
-          .foregroundStyle(theme.secondaryForegroundColor)
+      if BYOKAppAnalytics.isFeatureEnabled {
+        Section {
+          Toggle("Share Anonymous Usage Data", isOn: $shareUsageData)
+            .onChange(of: shareUsageData) { _, enabled in
+              Task { await BYOKAppAnalytics.setEnabled(enabled) }
+            }
+        } header: {
+          Text("Analytics")
+        } footer: {
+          Text("Sends anonymous product usage counters to help improve BYOKchat. Messages, prompts, and file names are never collected.")
+            .foregroundStyle(theme.secondaryForegroundColor)
+        }
+        .listRowBackground(theme.surfaceColor)
       }
-      .listRowBackground(theme.surfaceColor)
 
       Section("About") {
         if let reviewURL = AppReviewPromptController.writeReviewURL {

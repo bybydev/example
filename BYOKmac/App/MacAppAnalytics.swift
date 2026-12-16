@@ -1,6 +1,7 @@
 import BYOKchatProviderCore
 import Foundation
 import MacAppFoundation
+import SwiftUI
 
 /// Bounded product counters shared by lifecycle, commerce, and macOS app actions.
 /// Mirrors iOS `BYOKAppAnalytics`: ephemeral in-memory storage, runtime opt-out,
@@ -35,6 +36,14 @@ enum MacAppAnalytics {
     return false
   }
 
+  nonisolated static var isDisabled: Bool {
+    BYOKProductAnalyticsPolicy.isDisabled
+  }
+
+  nonisolated static var isFeatureEnabled: Bool {
+    !isDisabled
+  }
+
   nonisolated static func shareUsageDataPreference(
     in defaults: UserDefaults = .standard
   ) -> Bool {
@@ -43,8 +52,12 @@ enum MacAppAnalytics {
 
   nonisolated static func isCollectionAllowed(
     in defaults: UserDefaults = .standard,
-    ignoreTestSuppression: Bool = false
+    ignoreTestSuppression: Bool = false,
+    ignoreKillSwitch: Bool = false
   ) -> Bool {
+    if !ignoreKillSwitch && isDisabled {
+      return false
+    }
     if !ignoreTestSuppression && isSuppressedForTesting {
       return false
     }
@@ -68,13 +81,17 @@ enum MacAppAnalytics {
 
   static let configuration = makeConfiguration(enabled: isEnabled)
 
+  static var activeClient: AppAnalyticsClient? {
+    isFeatureEnabled ? client : nil
+  }
+
   static let client = AppAnalyticsClient(configuration: configuration)
 
   private static var pendingTrack: Task<Void, Never>?
 
   static func setEnabled(_ enabled: Bool, defaults: UserDefaults = .standard) async {
     defaults.set(enabled, forKey: preferenceKey)
-    if defaults === UserDefaults.standard {
+    if defaults === UserDefaults.standard, isFeatureEnabled {
       await client.setEnabled(isSuppressedForTesting ? false : enabled)
     }
   }
@@ -179,6 +196,18 @@ extension BYOKProductAnalyticsDimension {
       self = .analyticsHistory
     case .chatSearch:
       self = .chatSearch
+    }
+  }
+}
+
+@MainActor
+extension View {
+  @ViewBuilder
+  func managesMacAnalyticsIfEnabled(_ client: AppAnalyticsClient?) -> some View {
+    if let client {
+      self.managesAnalytics(client)
+    } else {
+      self
     }
   }
 }

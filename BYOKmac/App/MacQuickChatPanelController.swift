@@ -32,7 +32,7 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
   private let model: MacAppModel
   private let purchases: PurchaseManager
   private let proGateCenter: MacProGateCenter
-  private let analytics: AppAnalyticsClient
+  private let analytics: AppAnalyticsClient?
   private let onOpenMainWindow: @MainActor () -> Void
   private let onOpenSettings: @MainActor () -> Void
 
@@ -46,7 +46,7 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
     model: MacAppModel,
     purchases: PurchaseManager,
     proGateCenter: MacProGateCenter,
-    analytics: AppAnalyticsClient,
+    analytics: AppAnalyticsClient?,
     onOpenMainWindow: @escaping @MainActor () -> Void,
     onOpenSettings: @escaping @MainActor () -> Void
   ) {
@@ -203,7 +203,7 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
     .environment(proGateCenter)
     .environment(model.preferences)
     .environment(MacSettingsRouter.shared)
-    .managesAnalytics(analytics)
+    .managesMacAnalyticsIfEnabled(analytics)
 
     let hostingController = NSHostingController(rootView: rootView)
     hostingController.sizingOptions = []

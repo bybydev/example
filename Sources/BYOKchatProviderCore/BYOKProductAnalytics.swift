@@ -1,3 +1,12 @@
+/// Master kill switch for remote product analytics (`analytics.133043.xyz`) across iOS and macOS.
+public enum BYOKProductAnalyticsPolicy {
+  /// When `true`, remote product analytics collection is completely disabled regardless of
+  /// stored user preferences, lifecycle hooks are not attached, and the Settings toggle is hidden.
+  public static let isDisabled = true
+
+  public static var isEnabled: Bool { !isDisabled }
+}
+
 /// Canonical product event names for iOS and macOS. Keep wire names stable.
 public enum BYOKProductAnalyticsEvent: String, CaseIterable, Sendable {
   case onboardingCompleted = "onboarding_completed"

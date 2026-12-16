@@ -193,6 +193,14 @@ private struct HighlightedCodeText: View {
   var body: some View {
     let hasFindMatches = !findQuery.isEmpty
       && ChatInChatFindSupport.containsMatch(in: code, query: findQuery)
+    let activeRelativeY: CGFloat = {
+      guard let activeFindOccurrence, hasFindMatches else { return 0.5 }
+      return ChatInChatFindSupport.relativeVerticalOffset(
+        forOccurrence: activeFindOccurrence,
+        query: findQuery,
+        in: code
+      )
+    }()
     Group {
       if let highlighted, highlightedKey == renderKey {
         if hasFindMatches {
@@ -226,6 +234,10 @@ private struct HighlightedCodeText: View {
     }
     .fixedSize(horizontal: true, vertical: true)
     .textSelection(.enabled)
+    .chatInChatFindScrollTarget(
+      isActive: activeFindOccurrence != nil && hasFindMatches,
+      relativeY: activeRelativeY
+    )
     .task(id: renderKey) {
       guard isComplete else {
         highlighted = nil

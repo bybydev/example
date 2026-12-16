@@ -398,4 +398,10 @@ struct StarterPreviewTests {
     #expect(recovered.canSend)
     #expect(quota.remaining == 8)
   }
+
+  @Test("Bundle configuration returns nil while Starter Preview feature flag is disabled")
+  func bundleConfigurationRespectsFeatureFlag() {
+    #expect(!StarterPreviewConfiguration.isFeatureEnabled)
+    #expect(StarterPreviewConfiguration.fromBundle() == nil)
+  }
 }

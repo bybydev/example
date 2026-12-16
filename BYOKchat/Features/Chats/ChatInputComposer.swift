@@ -15,13 +15,6 @@ enum ChatComposerActivity: Equatable {
   }
 }
 
-struct ChatComposerWebSearchControl {
-  let isEnabled: Bool
-  let isSupported: Bool
-  let subtitle: String?
-  let toggle: (Bool) -> Void
-}
-
 enum ChatComposerLayoutPolicy {
   static let textOnlyVisibleLineCap = 6
   static let attachmentVisibleLineCap = 3
@@ -91,8 +84,6 @@ struct ChatComposer: View {
   var pickFromLibrary: (() -> Void)?
   /// Presents the reusable prompts picker. Hidden from the menu when nil.
   var openPrompts: (() -> Void)?
-  /// Top-level Web Search toggle in the composer `+` menu. Hidden when nil.
-  var webSearch: ChatComposerWebSearchControl?
   /// Presents the chat tools sheet. Hidden from the menu when nil.
   var openTools: (() -> Void)?
   let projectFiles: [ProjectFile]
@@ -129,7 +120,6 @@ struct ChatComposer: View {
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
     openPrompts: (() -> Void)? = nil,
-    webSearch: ChatComposerWebSearchControl? = nil,
     openTools: (() -> Void)? = nil,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
@@ -151,7 +141,6 @@ struct ChatComposer: View {
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
     self.openPrompts = openPrompts
-    self.webSearch = webSearch
     self.openTools = openTools
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
@@ -176,7 +165,6 @@ struct ChatComposer: View {
     pickFile: @escaping () -> Void,
     pickFromLibrary: (() -> Void)? = nil,
     openPrompts: (() -> Void)? = nil,
-    webSearch: ChatComposerWebSearchControl? = nil,
     openTools: (() -> Void)? = nil,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
@@ -228,7 +216,6 @@ struct ChatComposer: View {
     self.pickFile = pickFile
     self.pickFromLibrary = pickFromLibrary
     self.openPrompts = openPrompts
-    self.webSearch = webSearch
     self.openTools = openTools
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
@@ -267,7 +254,7 @@ struct ChatComposer: View {
     activity != .creating
       && !isImportingAttachments
       && !voiceController.isActive
-      && (canAddMoreAttachments || openPrompts != nil || webSearch != nil || openTools != nil)
+      && (canAddMoreAttachments || openPrompts != nil || openTools != nil)
   }
 
   private var isCompact: Bool {
@@ -688,7 +675,7 @@ struct ChatComposer: View {
       Button("File", systemImage: "doc", action: pickFile)
         .disabled(!canAddMoreAttachments)
       if let pickFromLibrary {
-        Button("From Library…", systemImage: "books.vertical", action: pickFromLibrary)
+        Button("From Library", systemImage: "books.vertical", action: pickFromLibrary)
           .disabled(!canAddMoreAttachments)
       }
       if !projectFiles.isEmpty {
@@ -710,25 +697,10 @@ struct ChatComposer: View {
         }
         .disabled(!canAddMoreAttachments)
       }
-      if openPrompts != nil || webSearch != nil || openTools != nil {
+      if openPrompts != nil || openTools != nil {
         Divider()
         if let openPrompts {
           Button("Prompts", systemImage: "text.bubble", action: openPrompts)
-        }
-        if let webSearch {
-          Toggle(
-            isOn: Binding(
-              get: { webSearch.isSupported && webSearch.isEnabled },
-              set: { webSearch.toggle($0) }
-            )
-          ) {
-            Text("Web Search")
-            if let subtitle = webSearch.subtitle, !subtitle.isEmpty {
-              Text(subtitle)
-            }
-            Image(systemName: "globe")
-          }
-          .disabled(activity.isBusy || !webSearch.isSupported)
         }
         if let openTools {
           Button("Tools", systemImage: "wrench.and.screwdriver", action: openTools)

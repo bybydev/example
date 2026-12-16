@@ -704,8 +704,10 @@ private struct HighlightedMarkdownSegmentView: View {
       .textSelection(.enabled)
       .tint(theme.accentColor)
       .padding(.top, level <= 2 ? 4 : 2)
+      .chatInChatFindScrollTarget(isActive: localActiveOccurrence != nil)
 
     case .blockquote(let text):
+      let quoteRelativeY = relativeOffset(for: text, localActiveOccurrence: localActiveOccurrence)
       HStack(spacing: 0) {
         RoundedRectangle(cornerRadius: 4, style: .continuous)
           .fill(theme.accentColor.opacity(0.68))
@@ -733,6 +735,10 @@ private struct HighlightedMarkdownSegmentView: View {
         theme.surfaceColor.opacity(0.72),
         in: RoundedRectangle(cornerRadius: 12, style: .continuous)
       )
+      .chatInChatFindScrollTarget(
+        isActive: localActiveOccurrence != nil,
+        relativeY: quoteRelativeY
+      )
 
     case .list(let items):
       let itemOffsets = listItemOccurrenceOffsets(for: items)
@@ -743,6 +749,7 @@ private struct HighlightedMarkdownSegmentView: View {
             startOffset: itemOffsets[index].start,
             count: itemOffsets[index].count
           )
+          let itemRelativeY = relativeOffset(for: item.body, localActiveOccurrence: itemLocalActive)
           HStack(alignment: .firstTextBaseline, spacing: 8) {
             listMarker(for: item)
             Text(
@@ -762,10 +769,15 @@ private struct HighlightedMarkdownSegmentView: View {
             .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
           }
           .padding(.leading, CGFloat(min(item.indentLevel, 6)) * 16)
+          .chatInChatFindScrollTarget(
+            isActive: itemLocalActive != nil,
+            relativeY: itemRelativeY
+          )
         }
       }
 
     case .paragraph(let text):
+      let paraRelativeY = relativeOffset(for: text, localActiveOccurrence: localActiveOccurrence)
       Text(
         highlightedInlineAttributed(
           text,
@@ -781,7 +793,24 @@ private struct HighlightedMarkdownSegmentView: View {
       .textSelection(.enabled)
       .tint(theme.accentColor)
       .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+      .chatInChatFindScrollTarget(
+        isActive: localActiveOccurrence != nil,
+        relativeY: paraRelativeY
+      )
     }
+  }
+
+  private func relativeOffset(
+    for rawText: String,
+    localActiveOccurrence: Int?
+  ) -> CGFloat {
+    guard let localActiveOccurrence else { return 0.5 }
+    let plain = ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: rawText)
+    return ChatInChatFindSupport.relativeVerticalOffset(
+      forOccurrence: localActiveOccurrence,
+      query: findQuery,
+      in: plain
+    )
   }
 
   private func listItemOccurrenceOffsets(
@@ -1303,6 +1332,10 @@ private struct MarkdownTableCellView: View {
         .lineSpacing(2)
         .textSelection(.enabled)
         .tint(theme.accentColor)
+        .chatInChatFindScrollTarget(
+          isActive: activeFindOccurrence != nil,
+          scrollHorizontally: true
+        )
     } else if text.contains("![") {
       Markdown(text)
         .markdownImageProvider(MarkdownResponseImageProvider())

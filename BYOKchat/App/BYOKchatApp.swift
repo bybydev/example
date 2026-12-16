@@ -8,7 +8,7 @@ import SwiftUI
 struct BYOKchatApp: App {
   @State private var model: AppModel
   @State private var purchases: BYOKPurchaseStore
-  private let analytics = BYOKAppAnalytics.client
+  private let analytics: AppAnalyticsClient? = BYOKAppAnalytics.activeClient
 
   init() {
     #if DEBUG
@@ -40,7 +40,7 @@ struct BYOKchatApp: App {
       .appFoundationTheme(model.themeManager, purchaseManager: purchases.manager)
       .environment(model)
       .environment(purchases.manager)
-      .managesAnalytics(analytics)
+      .managesBYOKAnalyticsIfEnabled(analytics)
     }
   }
 }
@@ -77,12 +77,24 @@ enum BYOKAppAnalytics {
     return false
   }
 
+  static var isDisabled: Bool {
+    BYOKProductAnalyticsPolicy.isDisabled
+  }
+
+  static var isFeatureEnabled: Bool {
+    !isDisabled
+  }
+
   static var isEnabled: Bool {
     get {
-      guard !isSuppressedForTesting else { return false }
+      guard isFeatureEnabled, !isSuppressedForTesting else { return false }
       return UserDefaults.standard.object(forKey: preferenceKey) as? Bool ?? true
     }
     set { UserDefaults.standard.set(newValue, forKey: preferenceKey) }
+  }
+
+  static var activeClient: AppAnalyticsClient? {
+    isFeatureEnabled ? client : nil
   }
 
   static let client = AppAnalyticsClient(
@@ -97,6 +109,7 @@ enum BYOKAppAnalytics {
 
   static func setEnabled(_ enabled: Bool) async {
     isEnabled = enabled
+    guard isFeatureEnabled else { return }
     await client.setEnabled(isSuppressedForTesting ? false : enabled)
   }
 
@@ -193,6 +206,18 @@ extension BYOKProductAnalyticsDimension {
     case .mcpServers: self = .mcp
     case .analytics: self = .analyticsHistory
     case .chatSearch: self = .chatSearch
+    }
+  }
+}
+
+@MainActor
+private extension View {
+  @ViewBuilder
+  func managesBYOKAnalyticsIfEnabled(_ client: AppAnalyticsClient?) -> some View {
+    if let client {
+      self.managesAnalytics(client)
+    } else {
+      self
     }
   }
 }

@@ -1642,12 +1642,24 @@ private struct MacUserMessageTextView: View {
             activeOccurrence: activeFindOccurrence
           )
           : baseAttributed
+        let activeRelativeY: CGFloat = {
+          guard let activeFindOccurrence, hasFindMatches else { return 0.5 }
+          return MacTranscriptFindSupport.relativeVerticalOffset(
+            forOccurrence: activeFindOccurrence,
+            query: findQuery,
+            in: preview.displayedText
+          )
+        }()
         Text(highlighted)
           .font(.system(size: textSize))
           .lineSpacing(textSize * 0.18)
           .textSelection(.enabled)
           .fixedSize(horizontal: false, vertical: true)
           .tint(theme.accent)
+          .macTranscriptFindScrollTarget(
+            isActive: activeFindOccurrence != nil && hasFindMatches,
+            relativeY: activeRelativeY
+          )
       }
 
       if preview.isLong && !autoExpandedForFind {

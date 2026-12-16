@@ -424,26 +424,28 @@ private struct MacGeneralSettingsView: View {
         }
       }
 
-      MacSettingsCard {
-        VStack(alignment: .leading, spacing: 4) {
-          HStack {
-            Text("Share anonymous usage data")
-              .foregroundStyle(theme.textPrimary)
-            Spacer()
-            Toggle("Share anonymous usage data", isOn: $preferences.shareUsageData)
-              .labelsHidden()
-              .toggleStyle(.switch)
-              .tint(theme.accent)
-          }
+      if MacAppAnalytics.isFeatureEnabled {
+        MacSettingsCard {
+          VStack(alignment: .leading, spacing: 4) {
+            HStack {
+              Text("Share anonymous usage data")
+                .foregroundStyle(theme.textPrimary)
+              Spacer()
+              Toggle("Share anonymous usage data", isOn: $preferences.shareUsageData)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .tint(theme.accent)
+            }
 
-          Text("Sends anonymous product usage counters to help improve BYOK Chat. Messages, prompts, and file names are never collected.")
-            .font(.caption)
-            .foregroundStyle(theme.textSecondary)
-            .fixedSize(horizontal: false, vertical: true)
+            Text("Sends anonymous product usage counters to help improve BYOK Chat. Messages, prompts, and file names are never collected.")
+              .font(.caption)
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
         }
-      }
-      .onChange(of: preferences.shareUsageData) { _, enabled in
-        Task { await MacAppAnalytics.setEnabled(enabled) }
+        .onChange(of: preferences.shareUsageData) { _, enabled in
+          Task { await MacAppAnalytics.setEnabled(enabled) }
+        }
       }
     }
     .padding(.top, 8)

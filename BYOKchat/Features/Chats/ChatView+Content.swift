@@ -271,53 +271,6 @@ extension ChatView {
     let openPromptsAction: (() -> Void)? = appModel != nil
       ? { showPromptsPicker = true }
       : nil
-    let activeAccount = providers.accounts.first { $0.id == conversation.accountID }
-    let activeCapabilities: ResolvedModelCapabilities? = {
-      guard !conversation.modelID.rawValue.isEmpty, activeAccount != nil else { return nil }
-      return providers.capabilities(accountID: conversation.accountID, modelID: conversation.modelID)
-    }()
-    let hasActiveClientTools: Bool = {
-      let config = mcp.chatConfiguration(for: conversation.id)
-      return mcp.servers.contains { server in
-        server.isEnabled
-          && config.isServerEnabled(server.id)
-          && mcp.tools(for: server.id).contains { config.policy(for: $0.exposedName) != .disabled }
-      }
-    }()
-    let webSearchSupported: Bool = {
-      guard !isStarter, let activeAccount, let activeCapabilities else { return false }
-      guard activeCapabilities[.webSearch] == .supported else { return false }
-      if hasActiveClientTools,
-        !ModelCapabilityResolver.allowsWebSearchWithFunctionTools(
-          kind: activeAccount.kind,
-          modelID: conversation.modelID
-        )
-      {
-        return false
-      }
-      return true
-    }()
-    let webSearchSubtitle: String = {
-      guard !isStarter, let activeAccount else {
-        return "Connect a supported provider"
-      }
-      return ModelCapabilityResolver.webSearchMenuSubtitle(
-        kind: activeAccount.kind,
-        modelID: conversation.modelID,
-        capabilities: activeCapabilities,
-        hasActiveClientTools: hasActiveClientTools
-      )
-    }()
-    let webSearchControl = ChatComposerWebSearchControl(
-      isEnabled: conversation.options.webSearch?.enabled == true,
-      isSupported: webSearchSupported,
-      subtitle: webSearchSubtitle,
-      toggle: { enabled in
-        Task { @MainActor in
-          _ = await chats.setWebSearchEnabled(enabled, conversationID: conversation.id)
-        }
-      }
-    )
 
     return ChatInputComposer(
       draft: $draft,
@@ -340,7 +293,6 @@ extension ChatView {
       pickFile: openFileImporter,
       pickFromLibrary: { openLibraryPicker() },
       openPrompts: openPromptsAction,
-      webSearch: webSearchControl,
       openTools: { showToolSettings = true },
       projectFiles: projectFiles,
       attachProjectFile: { file in
@@ -394,6 +346,33 @@ extension ChatView {
       isGenerating: isGenerating,
       latestDisplayedMessage: visibleMessages.last.map { chats.displayMessage($0) }
     )
+
+    let activeScrollRequest: ChatInChatFindScrollRequest? = {
+      guard isSearchingInChat, !findQuery.isEmpty, let target = findScrollTarget else {
+        return nil
+      }
+      let canSkipCoarseScroll = target.isSameMessage
+        && !target.needsLayoutSettle
+        && findScrollBridge.activeAnchorView?.window != nil
+      return ChatInChatFindScrollRequest(
+        token: target.id,
+        delayMilliseconds: canSkipCoarseScroll ? 0 : (target.needsLayoutSettle ? 120 : 80),
+        needsSecondSettle: target.needsLayoutSettle
+      )
+    }()
+    findScrollBridge.isUserDragging = { [scrollCoordinator] in
+      scrollCoordinator.isUserDraggingTimeline
+    }
+    findScrollBridge.onBeforeScroll = { [scrollCoordinator] in
+      scrollCoordinator.followsLatest = false
+      scrollCoordinator.isUserDraggingTimeline = false
+      scrollCoordinator.isProgrammaticScroll = true
+      scrollCoordinator.isAnimatedProgrammaticScroll = true
+    }
+    findScrollBridge.onAfterScroll = { [scrollCoordinator] _ in
+      scrollCoordinator.isProgrammaticScroll = false
+      scrollCoordinator.isAnimatedProgrammaticScroll = false
+    }
 
     // Use a plain List (UICollectionView-backed) rather than ScrollView + LazyVStack:
     // UICollectionView recycles self-sizing variable-height Markdown cells reliably,
@@ -521,6 +500,8 @@ extension ChatView {
       .listStyle(.plain)
       .scrollContentBackground(.hidden)
       .environment(\.defaultMinListRowHeight, 1)
+      .environment(\.chatInChatFindScrollRequest, activeScrollRequest)
+      .environment(\.chatInChatFindScrollBridge, findScrollBridge)
       .contentMargins(.top, 2, for: .scrollContent)
       .contentMargins(.bottom, 6, for: .scrollContent)
       .opacity(hasCompletedInitialScroll ? 1 : 0)
@@ -627,60 +608,23 @@ extension ChatView {
         guard !Task.isCancelled else { return }
         scrollCoordinator.followsLatest = false
         scrollCoordinator.isUserDraggingTimeline = false
-        scrollCoordinator.isProgrammaticScroll = true
-        scrollCoordinator.isAnimatedProgrammaticScroll = true
 
-        if target.needsLayoutSettle {
-          proxy.scrollTo(target.messageID, anchor: .center)
-          do {
-            try await Task.sleep(for: .milliseconds(90))
-          } catch {
-            return
-          }
-          guard !Task.isCancelled else { return }
-          if !scrollCoordinator.isUserDraggingTimeline {
-            withAnimation(.easeInOut(duration: 0.2)) {
-              proxy.scrollTo(target.messageID, anchor: .center)
-            }
-          }
-          do {
-            try await Task.sleep(for: .milliseconds(210))
-          } catch {
-            return
-          }
-          guard !Task.isCancelled else { return }
-          if !scrollCoordinator.isUserDraggingTimeline {
-            withAnimation(.easeInOut(duration: 0.16)) {
-              proxy.scrollTo(target.messageID, anchor: .center)
-            }
-          }
-          do {
-            try await Task.sleep(for: .milliseconds(180))
-          } catch {
-            return
-          }
-        } else {
-          withAnimation(.easeInOut(duration: 0.22)) {
-            proxy.scrollTo(target.messageID, anchor: .center)
-          }
-          do {
-            try await Task.sleep(for: .milliseconds(90))
-          } catch {
-            return
-          }
-          guard !Task.isCancelled else { return }
-          if !scrollCoordinator.isUserDraggingTimeline {
-            withAnimation(.easeInOut(duration: 0.16)) {
-              proxy.scrollTo(target.messageID, anchor: .center)
-            }
-          }
-          do {
-            try await Task.sleep(for: .milliseconds(180))
-          } catch {
-            return
-          }
+        let skipCoarseScroll = target.isSameMessage
+          && !target.needsLayoutSettle
+          && findScrollBridge.activeAnchorView?.window != nil
+        if skipCoarseScroll {
+          return
         }
 
+        scrollCoordinator.isProgrammaticScroll = true
+        scrollCoordinator.isAnimatedProgrammaticScroll = false
+        proxy.scrollTo(target.messageID, anchor: target.messageAnchor)
+
+        do {
+          try await Task.sleep(for: .milliseconds(target.needsLayoutSettle ? 420 : 280))
+        } catch {
+          return
+        }
         guard !Task.isCancelled else { return }
         scrollCoordinator.isProgrammaticScroll = false
         scrollCoordinator.isAnimatedProgrammaticScroll = false
@@ -1173,13 +1117,22 @@ extension ChatView {
   ) {
     guard findIndex.matches.indices.contains(index) else { return }
     let match = findIndex.matches[index]
+    let totalInMessage = findIndex.matches.reduce(into: 0) { count, item in
+      if item.messageID == match.messageID { count += 1 }
+    }
+    let anchor = ChatInChatFindSupport.estimatedMessageAnchor(
+      occurrenceInMessage: match.occurrenceInMessage,
+      totalInMessage: totalInMessage
+    )
     activeFindMatchIndex = index
     isShowingFindSnippets = false
     dismissKeyboard()
     _ = ensureMessageVisible(match.messageID, in: messages)
     findScrollTarget = ChatInChatFindScrollTarget(
       messageID: match.messageID,
-      needsLayoutSettle: true
+      needsLayoutSettle: true,
+      isSameMessage: false,
+      messageAnchor: anchor
     )
   }
 
@@ -1198,6 +1151,15 @@ extension ChatView {
     else { return }
     let match = findIndex.matches[next]
     let wasShowingSnippets = isShowingFindSnippets
+    let previousMessageID = findScrollTarget?.messageID
+    let isSameMessage = !wasShowingSnippets && previousMessageID == match.messageID
+    let totalInMessage = findIndex.matches.reduce(into: 0) { count, item in
+      if item.messageID == match.messageID { count += 1 }
+    }
+    let anchor = ChatInChatFindSupport.estimatedMessageAnchor(
+      occurrenceInMessage: match.occurrenceInMessage,
+      totalInMessage: totalInMessage
+    )
     activeFindMatchIndex = next
     if wasShowingSnippets {
       isShowingFindSnippets = false
@@ -1206,7 +1168,9 @@ extension ChatView {
     let didExpandWindow = ensureMessageVisible(match.messageID, in: messages)
     findScrollTarget = ChatInChatFindScrollTarget(
       messageID: match.messageID,
-      needsLayoutSettle: wasShowingSnippets || didExpandWindow
+      needsLayoutSettle: wasShowingSnippets || didExpandWindow,
+      isSameMessage: isSameMessage,
+      messageAnchor: anchor
     )
   }
 

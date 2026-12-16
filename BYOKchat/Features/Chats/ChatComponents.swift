@@ -412,7 +412,7 @@ struct ChatAttachmentStrip: View {
       Button("Photo", systemImage: "photo", action: pickPhoto)
       Button("File", systemImage: "doc", action: pickFile)
       if let pickFromLibrary {
-        Button("From Library…", systemImage: "books.vertical", action: pickFromLibrary)
+        Button("From Library", systemImage: "books.vertical", action: pickFromLibrary)
       }
       if !projectFiles.isEmpty, let attachProjectFile {
         let attachedIDs = Set(attachments.map(\.id))
@@ -1368,12 +1368,24 @@ private struct UserMessageTextView: View {
             activeOccurrence: activeFindOccurrence
           )
           : baseAttributed
+        let activeRelativeY: CGFloat = {
+          guard let activeFindOccurrence, hasFindMatches else { return 0.5 }
+          return ChatInChatFindSupport.relativeVerticalOffset(
+            forOccurrence: activeFindOccurrence,
+            query: findQuery,
+            in: preview.displayedText
+          )
+        }()
         Text(highlighted)
           .font(.system(size: bodyFontSize))
           .foregroundStyle(theme.primaryForegroundColor)
           .lineSpacing(3)
           .fixedSize(horizontal: false, vertical: true)
           .tint(theme.accentColor)
+          .chatInChatFindScrollTarget(
+            isActive: activeFindOccurrence != nil && hasFindMatches,
+            relativeY: activeRelativeY
+          )
       }
 
       if preview.isLong && !autoExpandedForFind {
@@ -2012,10 +2024,269 @@ nonisolated struct ChatInChatFindScrollTarget: Equatable, Sendable {
   let id = UUID()
   let messageID: ChatMessageID
   let needsLayoutSettle: Bool
+  let isSameMessage: Bool
+  let messageAnchor: UnitPoint
 
-  init(messageID: ChatMessageID, needsLayoutSettle: Bool = false) {
+  init(
+    messageID: ChatMessageID,
+    needsLayoutSettle: Bool = false,
+    isSameMessage: Bool = false,
+    messageAnchor: UnitPoint = .center
+  ) {
     self.messageID = messageID
     self.needsLayoutSettle = needsLayoutSettle
+    self.isSameMessage = isSameMessage
+    self.messageAnchor = messageAnchor
+  }
+}
+
+nonisolated struct ChatInChatFindScrollRequest: Equatable, Sendable {
+  let token: UUID
+  let delayMilliseconds: Int
+  let needsSecondSettle: Bool
+}
+
+@MainActor
+final class ChatInChatFindScrollBridge {
+  weak var activeAnchorView: UIView?
+  var isUserDragging: () -> Bool = { false }
+  var onBeforeScroll: () -> Void = {}
+  var onAfterScroll: (UUID) -> Void = { _ in }
+}
+
+private struct ChatInChatFindScrollRequestKey: EnvironmentKey {
+  static let defaultValue: ChatInChatFindScrollRequest? = nil
+}
+
+private struct ChatInChatFindScrollBridgeKey: EnvironmentKey {
+  static let defaultValue: ChatInChatFindScrollBridge? = nil
+}
+
+extension EnvironmentValues {
+  var chatInChatFindScrollRequest: ChatInChatFindScrollRequest? {
+    get { self[ChatInChatFindScrollRequestKey.self] }
+    set { self[ChatInChatFindScrollRequestKey.self] = newValue }
+  }
+
+  var chatInChatFindScrollBridge: ChatInChatFindScrollBridge? {
+    get { self[ChatInChatFindScrollBridgeKey.self] }
+    set { self[ChatInChatFindScrollBridgeKey.self] = newValue }
+  }
+}
+
+extension View {
+  @ViewBuilder
+  func chatInChatFindScrollTarget(
+    isActive: Bool,
+    relativeY: CGFloat = 0.5,
+    scrollHorizontally: Bool = false
+  ) -> some View {
+    if isActive {
+      background(
+        ChatInChatFindScrollAnchor(
+          relativeY: relativeY,
+          scrollHorizontally: scrollHorizontally
+        )
+        .allowsHitTesting(false)
+      )
+    } else {
+      self
+    }
+  }
+}
+
+private struct ChatInChatFindScrollAnchor: UIViewRepresentable {
+  let relativeY: CGFloat
+  let scrollHorizontally: Bool
+
+  @Environment(\.chatInChatFindScrollRequest) private var request
+  @Environment(\.chatInChatFindScrollBridge) private var bridge
+
+  func makeUIView(context: Context) -> ChatInChatFindScrollAnchorView {
+    let view = ChatInChatFindScrollAnchorView()
+    view.backgroundColor = .clear
+    view.isUserInteractionEnabled = false
+    view.update(request: request, relativeY: relativeY, scrollHorizontally: scrollHorizontally, bridge: bridge)
+    return view
+  }
+
+  func updateUIView(_ uiView: ChatInChatFindScrollAnchorView, context: Context) {
+    uiView.update(request: request, relativeY: relativeY, scrollHorizontally: scrollHorizontally, bridge: bridge)
+  }
+
+  static func dismantleUIView(_ uiView: ChatInChatFindScrollAnchorView, coordinator: ()) {
+    uiView.cancelPendingScroll()
+  }
+}
+
+@MainActor
+private final class ChatInChatFindScrollAnchorView: UIView {
+  private var pendingRequest: ChatInChatFindScrollRequest?
+  private var lastHandledToken: UUID?
+  private var relativeY: CGFloat = 0.5
+  private var scrollHorizontally = false
+  private weak var bridge: ChatInChatFindScrollBridge?
+  private var scrollTask: Task<Void, Never>?
+
+  func cancelPendingScroll() {
+    scrollTask?.cancel()
+    scrollTask = nil
+    if bridge?.activeAnchorView === self {
+      bridge?.activeAnchorView = nil
+    }
+  }
+
+  func update(
+    request: ChatInChatFindScrollRequest?,
+    relativeY: CGFloat,
+    scrollHorizontally: Bool,
+    bridge: ChatInChatFindScrollBridge?
+  ) {
+    self.relativeY = min(max(relativeY, 0), 1)
+    self.scrollHorizontally = scrollHorizontally
+    self.bridge = bridge
+    guard let request else { return }
+    pendingRequest = request
+    scheduleScrollIfNeeded()
+  }
+
+  override func didMoveToWindow() {
+    super.didMoveToWindow()
+    if window != nil {
+      bridge?.activeAnchorView = self
+      scheduleScrollIfNeeded()
+    } else {
+      if bridge?.activeAnchorView === self {
+        bridge?.activeAnchorView = nil
+      }
+      scrollTask?.cancel()
+      scrollTask = nil
+    }
+  }
+
+  private func scheduleScrollIfNeeded() {
+    guard window != nil,
+      let request = pendingRequest,
+      lastHandledToken != request.token
+    else { return }
+
+    lastHandledToken = request.token
+    scrollTask?.cancel()
+    scrollTask = Task { @MainActor [weak self] in
+      guard let self else { return }
+      if request.delayMilliseconds > 0 {
+        do {
+          try await Task.sleep(for: .milliseconds(request.delayMilliseconds))
+        } catch {
+          return
+        }
+      } else {
+        await Task.yield()
+      }
+      guard !Task.isCancelled, self.window != nil else { return }
+      if self.bridge?.isUserDragging() == true { return }
+
+      self.performCenterScroll(token: request.token, animated: true)
+
+      if request.needsSecondSettle {
+        do {
+          try await Task.sleep(for: .milliseconds(220))
+        } catch {
+          return
+        }
+        guard !Task.isCancelled, self.window != nil else { return }
+        if self.bridge?.isUserDragging() == true { return }
+        self.performCenterScroll(token: request.token, animated: true)
+      }
+
+      do {
+        try await Task.sleep(for: .milliseconds(260))
+      } catch {
+        return
+      }
+      guard !Task.isCancelled else { return }
+      self.bridge?.onAfterScroll(request.token)
+    }
+  }
+
+  private func performCenterScroll(token: UUID, animated: Bool) {
+    guard bounds.height > 0, let scrollView = enclosingVerticalScrollView() else { return }
+
+    if scrollHorizontally, let horizontalScroll = enclosingHorizontalScrollView(below: scrollView) {
+      let rectInHorizontal = convert(bounds, to: horizontalScroll)
+      let visibleWidth = horizontalScroll.bounds.width
+        - horizontalScroll.adjustedContentInset.left
+        - horizontalScroll.adjustedContentInset.right
+      if visibleWidth > 20, horizontalScroll.contentSize.width > visibleWidth + 2 {
+        let desiredX = rectInHorizontal.midX - horizontalScroll.adjustedContentInset.left - (visibleWidth / 2)
+        let minX = -horizontalScroll.adjustedContentInset.left
+        let maxX = max(
+          minX,
+          horizontalScroll.contentSize.width - horizontalScroll.bounds.width + horizontalScroll.adjustedContentInset.right
+        )
+        let clampedX = min(max(desiredX, minX), maxX)
+        if abs(horizontalScroll.contentOffset.x - clampedX) > 4 {
+          horizontalScroll.setContentOffset(
+            CGPoint(x: clampedX, y: horizontalScroll.contentOffset.y),
+            animated: animated
+          )
+        }
+      }
+    }
+
+    let effectiveY = bounds.height <= 64 ? 0.5 : relativeY
+    let targetLocalY = bounds.height * effectiveY
+    let pointInScrollView = convert(CGPoint(x: bounds.midX, y: targetLocalY), to: scrollView)
+    let insets = scrollView.adjustedContentInset
+    let visibleHeight = scrollView.bounds.height - insets.top - insets.bottom
+    guard visibleHeight > 20 else { return }
+
+    let desiredOffsetY = pointInScrollView.y - insets.top - (visibleHeight / 2)
+    let minOffsetY = -insets.top
+    let maxOffsetY = max(
+      minOffsetY,
+      scrollView.contentSize.height - scrollView.bounds.height + insets.bottom
+    )
+    let clampedOffsetY = min(max(desiredOffsetY, minOffsetY), maxOffsetY)
+
+    if abs(scrollView.contentOffset.y - clampedOffsetY) > 3 {
+      bridge?.onBeforeScroll()
+      scrollView.setContentOffset(
+        CGPoint(x: scrollView.contentOffset.x, y: clampedOffsetY),
+        animated: animated
+      )
+    }
+  }
+
+  private func enclosingVerticalScrollView() -> UIScrollView? {
+    var cursor = superview
+    var fallback: UIScrollView?
+    while let view = cursor {
+      if let collection = view as? UICollectionView {
+        return collection
+      }
+      if let scroll = view as? UIScrollView,
+        scroll.contentSize.height > scroll.bounds.height + 1
+      {
+        fallback = scroll
+      }
+      cursor = view.superview
+    }
+    return fallback
+  }
+
+  private func enclosingHorizontalScrollView(below verticalScrollView: UIScrollView) -> UIScrollView? {
+    var cursor = superview
+    while let view = cursor, view !== verticalScrollView {
+      if let scroll = view as? UIScrollView,
+        !(scroll is UICollectionView),
+        scroll.contentSize.width > scroll.bounds.width + 1
+      {
+        return scroll
+      }
+      cursor = view.superview
+    }
+    return nil
   }
 }
 
@@ -2050,6 +2321,57 @@ nonisolated enum ChatInChatFindSupport {
 
   static func activeMatchHighlightColor(for colorScheme: ColorScheme) -> Color {
     colorScheme == .dark ? Color.orange.opacity(0.58) : Color.orange.opacity(0.52)
+  }
+
+  /// Estimates the vertical position (0...1) of a specific occurrence inside a
+  /// single text view so tall code blocks, long user messages, and multi-line
+  /// paragraphs can center the active line rather than the middle of the block.
+  static func relativeVerticalOffset(
+    forOccurrence occurrence: Int,
+    query: String,
+    in text: String
+  ) -> CGFloat {
+    guard !query.isEmpty, !text.isEmpty, occurrence >= 0 else { return 0.5 }
+    var searchStart = text.startIndex
+    var current = 0
+    while searchStart < text.endIndex,
+      let found = text.range(
+        of: query,
+        options: [.caseInsensitive, .diacriticInsensitive],
+        range: searchStart..<text.endIndex
+      )
+    {
+      if current == occurrence {
+        let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
+        if lines.count >= 3 {
+          let lineIndex = text[..<found.lowerBound].reduce(into: 0) { count, ch in
+            if ch == "\n" { count += 1 }
+          }
+          return min(max((CGFloat(lineIndex) + 0.5) / CGFloat(lines.count), 0.02), 0.98)
+        }
+        let totalChars = max(text.count, 1)
+        let lower = text.distance(from: text.startIndex, to: found.lowerBound)
+        let upper = text.distance(from: text.startIndex, to: found.upperBound)
+        let mid = CGFloat(lower + upper) / 2.0
+        return min(max(mid / CGFloat(totalChars), 0.05), 0.95)
+      }
+      current += 1
+      searchStart = found.upperBound
+    }
+    return 0.5
+  }
+
+  /// Picks a coarse `ScrollViewProxy` anchor for realizing a message row based
+  /// on where the target occurrence falls within that message.
+  static func estimatedMessageAnchor(
+    occurrenceInMessage: Int,
+    totalInMessage: Int
+  ) -> UnitPoint {
+    guard totalInMessage > 1 else { return .center }
+    let ratio = Double(occurrenceInMessage) / Double(max(totalInMessage - 1, 1))
+    if ratio <= 0.25 { return .top }
+    if ratio >= 0.75 { return .bottom }
+    return .center
   }
 
   /// Searches only visible user-facing text in a single conversation's user and

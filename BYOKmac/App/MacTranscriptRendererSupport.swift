@@ -2,6 +2,7 @@ import AppKit
 import BYOKchatProviderCore
 import Foundation
 import MacAppFoundation
+import QuartzCore
 import SwiftUI
 
 // MARK: - Transcript Environment Keys
@@ -14,6 +15,25 @@ struct MacTranscriptFindContext: Equatable, Sendable {
   let query: String
   let activeMessageID: ChatMessageID?
   let activeOccurrenceInMessage: Int?
+  let scrollToken: UUID?
+  let scrollDelayMilliseconds: Int
+  let bottomInset: CGFloat
+
+  init(
+    query: String,
+    activeMessageID: ChatMessageID?,
+    activeOccurrenceInMessage: Int?,
+    scrollToken: UUID? = nil,
+    scrollDelayMilliseconds: Int = 0,
+    bottomInset: CGFloat = 0
+  ) {
+    self.query = query
+    self.activeMessageID = activeMessageID
+    self.activeOccurrenceInMessage = activeOccurrenceInMessage
+    self.scrollToken = scrollToken
+    self.scrollDelayMilliseconds = scrollDelayMilliseconds
+    self.bottomInset = bottomInset
+  }
 
   static let empty = MacTranscriptFindContext(
     query: "",
@@ -24,6 +44,15 @@ struct MacTranscriptFindContext: Equatable, Sendable {
   var isActive: Bool {
     !query.isEmpty
   }
+}
+
+@MainActor
+final class MacTranscriptFindScrollTracker {
+  weak var activeAnchorView: NSView?
+}
+
+private struct MacTranscriptFindScrollTrackerKey: EnvironmentKey {
+  static let defaultValue: MacTranscriptFindScrollTracker? = nil
 }
 
 private struct MacTranscriptFindContextKey: EnvironmentKey {
@@ -39,6 +68,293 @@ extension EnvironmentValues {
   var macTranscriptFind: MacTranscriptFindContext {
     get { self[MacTranscriptFindContextKey.self] }
     set { self[MacTranscriptFindContextKey.self] = newValue }
+  }
+
+  var macTranscriptFindScrollTracker: MacTranscriptFindScrollTracker? {
+    get { self[MacTranscriptFindScrollTrackerKey.self] }
+    set { self[MacTranscriptFindScrollTrackerKey.self] = newValue }
+  }
+}
+
+@MainActor
+enum MacTranscriptFindScrollHelper {
+  private static let topFindBarPadding: CGFloat = 56
+
+  static func scrollToVerticalCenter(
+    rect: NSRect,
+    in sourceView: NSView,
+    bottomInset: CGFloat,
+    scrollHorizontally: Bool = false,
+    animated: Bool = true
+  ) {
+    guard sourceView.window != nil,
+      let scrollView = enclosingTranscriptScrollView(for: sourceView),
+      let documentView = scrollView.documentView
+    else { return }
+
+    if scrollHorizontally,
+      let horizontalScroll = enclosingHorizontalScrollView(for: sourceView, below: scrollView),
+      let horizontalDoc = horizontalScroll.documentView
+    {
+      let rectInHorizontal = sourceView.convert(rect, to: horizontalDoc)
+      let hClipBounds = horizontalScroll.contentView.bounds
+      if horizontalDoc.bounds.width > hClipBounds.width + 2 {
+        let desiredX = rectInHorizontal.midX - (hClipBounds.width / 2)
+        let maxX = max(0, horizontalDoc.bounds.width - hClipBounds.width)
+        let clampedX = min(max(desiredX, 0), maxX)
+        if abs(hClipBounds.origin.x - clampedX) > 4 {
+          let targetHPoint = NSPoint(x: clampedX, y: hClipBounds.origin.y)
+          if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion || !animated {
+            horizontalScroll.contentView.scroll(to: targetHPoint)
+            horizontalScroll.reflectScrolledClipView(horizontalScroll.contentView)
+          } else {
+            NSAnimationContext.runAnimationGroup { context in
+              context.duration = 0.18
+              context.timingFunction = CAMediaTimingFunction(name: .easeOut)
+              horizontalScroll.contentView.animator().setBoundsOrigin(targetHPoint)
+            } completionHandler: {
+              Task { @MainActor [weak horizontalScroll] in
+                guard let horizontalScroll else { return }
+                horizontalScroll.reflectScrolledClipView(horizontalScroll.contentView)
+              }
+            }
+          }
+        }
+      }
+    }
+
+    let rectInDocument = sourceView.convert(rect, to: documentView)
+    let clipBounds = scrollView.contentView.bounds
+    let docHeight = documentView.bounds.height
+    guard clipBounds.height > 40, docHeight > clipBounds.height + 1 else { return }
+
+    let topClearance = min(topFindBarPadding, clipBounds.height * 0.25)
+    let bottomClearance = max(0, min(bottomInset, clipBounds.height * 0.45))
+    let usableHeight = max(40, clipBounds.height - topClearance - bottomClearance)
+
+    let desiredY: CGFloat
+    if documentView.isFlipped {
+      let targetVisualCenterY = topClearance + (usableHeight / 2)
+      desiredY = rectInDocument.midY - targetVisualCenterY
+    } else {
+      let targetVisualCenterFromBottom = bottomClearance + (usableHeight / 2)
+      desiredY = rectInDocument.midY - targetVisualCenterFromBottom
+    }
+
+    let maxY = max(0, docHeight - clipBounds.height)
+    let clampedY = min(max(desiredY, 0), maxY)
+    guard abs(clipBounds.origin.y - clampedY) > 3 else { return }
+
+    let targetPoint = NSPoint(x: clipBounds.origin.x, y: clampedY)
+    if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion || !animated {
+      scrollView.contentView.scroll(to: targetPoint)
+      scrollView.reflectScrolledClipView(scrollView.contentView)
+    } else {
+      NSAnimationContext.runAnimationGroup { context in
+        context.duration = 0.2
+        context.timingFunction = CAMediaTimingFunction(name: .easeOut)
+        scrollView.contentView.animator().setBoundsOrigin(targetPoint)
+      } completionHandler: {
+        Task { @MainActor [weak scrollView] in
+          guard let scrollView else { return }
+          scrollView.reflectScrolledClipView(scrollView.contentView)
+        }
+      }
+    }
+  }
+
+  private static func enclosingTranscriptScrollView(for view: NSView) -> NSScrollView? {
+    var cursor: NSView? = view.superview
+    var fallback: NSScrollView?
+    while let current = cursor {
+      if let scroll = current as? NSScrollView {
+        if scroll.documentView is NSTableView {
+          return scroll
+        }
+        if let doc = scroll.documentView,
+          doc.bounds.height > scroll.contentView.bounds.height + 1
+        {
+          fallback = scroll
+        }
+      }
+      cursor = current.superview
+    }
+    return fallback
+  }
+
+  private static func enclosingHorizontalScrollView(
+    for view: NSView,
+    below transcriptScrollView: NSScrollView
+  ) -> NSScrollView? {
+    var cursor: NSView? = view.superview
+    while let current = cursor, current !== transcriptScrollView {
+      if let scroll = current as? NSScrollView,
+        !(scroll.documentView is NSTableView),
+        let doc = scroll.documentView,
+        doc.bounds.width > scroll.contentView.bounds.width + 1
+      {
+        return scroll
+      }
+      cursor = current.superview
+    }
+    return nil
+  }
+}
+
+extension View {
+  @ViewBuilder
+  func macTranscriptFindScrollTarget(
+    isActive: Bool,
+    relativeY: CGFloat = 0.5,
+    scrollHorizontally: Bool = false
+  ) -> some View {
+    if isActive {
+      background(
+        MacTranscriptFindScrollAnchor(
+          relativeY: relativeY,
+          scrollHorizontally: scrollHorizontally
+        )
+        .allowsHitTesting(false)
+      )
+    } else {
+      self
+    }
+  }
+}
+
+@MainActor
+private struct MacTranscriptFindScrollAnchor: NSViewRepresentable {
+  let relativeY: CGFloat
+  let scrollHorizontally: Bool
+
+  @Environment(\.macTranscriptFind) private var findContext
+  @Environment(\.macTranscriptIsActive) private var isTranscriptActive
+  @Environment(\.macTranscriptFindScrollTracker) private var tracker
+
+  func makeNSView(context: Context) -> MacTranscriptFindScrollAnchorView {
+    let view = MacTranscriptFindScrollAnchorView()
+    view.update(
+      isEnabled: isTranscriptActive,
+      context: findContext,
+      relativeY: relativeY,
+      scrollHorizontally: scrollHorizontally,
+      tracker: tracker
+    )
+    return view
+  }
+
+  func updateNSView(_ nsView: MacTranscriptFindScrollAnchorView, context: Context) {
+    nsView.update(
+      isEnabled: isTranscriptActive,
+      context: findContext,
+      relativeY: relativeY,
+      scrollHorizontally: scrollHorizontally,
+      tracker: tracker
+    )
+  }
+
+  static func dismantleNSView(_ nsView: MacTranscriptFindScrollAnchorView, coordinator: ()) {
+    nsView.cancelPendingScroll()
+  }
+}
+
+@MainActor
+private final class MacTranscriptFindScrollAnchorView: NSView {
+  private var isEnabled = false
+  private var pendingToken: UUID?
+  private var delayMilliseconds = 0
+  private var bottomInset: CGFloat = 0
+  private var relativeY: CGFloat = 0.5
+  private var scrollHorizontally = false
+  private var lastHandledToken: UUID?
+  private weak var tracker: MacTranscriptFindScrollTracker?
+  private var scrollTask: Task<Void, Never>?
+
+  func cancelPendingScroll() {
+    scrollTask?.cancel()
+    scrollTask = nil
+    if tracker?.activeAnchorView === self {
+      tracker?.activeAnchorView = nil
+    }
+  }
+
+  override var isFlipped: Bool { true }
+
+  override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+  func update(
+    isEnabled: Bool,
+    context: MacTranscriptFindContext,
+    relativeY: CGFloat,
+    scrollHorizontally: Bool,
+    tracker: MacTranscriptFindScrollTracker?
+  ) {
+    self.isEnabled = isEnabled
+    self.relativeY = min(max(relativeY, 0), 1)
+    self.scrollHorizontally = scrollHorizontally
+    self.delayMilliseconds = context.scrollDelayMilliseconds
+    self.bottomInset = context.bottomInset
+    self.tracker = tracker
+    if let token = context.scrollToken {
+      pendingToken = token
+    }
+    if window != nil && isEnabled {
+      tracker?.activeAnchorView = self
+    }
+    scheduleScrollIfNeeded()
+  }
+
+  override func viewDidMoveToWindow() {
+    super.viewDidMoveToWindow()
+    if window != nil && isEnabled {
+      tracker?.activeAnchorView = self
+      scheduleScrollIfNeeded()
+    } else {
+      if tracker?.activeAnchorView === self {
+        tracker?.activeAnchorView = nil
+      }
+      scrollTask?.cancel()
+      scrollTask = nil
+    }
+  }
+
+  private func scheduleScrollIfNeeded() {
+    guard isEnabled,
+      window != nil,
+      let token = pendingToken,
+      lastHandledToken != token
+    else { return }
+
+    lastHandledToken = token
+    let delay = delayMilliseconds
+    let inset = bottomInset
+    let horizontal = scrollHorizontally
+    scrollTask?.cancel()
+    scrollTask = Task { @MainActor [weak self] in
+      guard let self else { return }
+      if delay > 0 {
+        do {
+          try await Task.sleep(for: .milliseconds(delay))
+        } catch {
+          return
+        }
+      } else {
+        await Task.yield()
+      }
+      guard !Task.isCancelled, self.window != nil, self.isEnabled, self.bounds.height > 0 else {
+        return
+      }
+      let effectiveY = self.bounds.height <= 64 ? 0.5 : self.relativeY
+      let targetY = self.bounds.height * effectiveY
+      let targetRect = NSRect(x: self.bounds.minX, y: max(0, targetY - 10), width: self.bounds.width, height: 20)
+      MacTranscriptFindScrollHelper.scrollToVerticalCenter(
+        rect: targetRect,
+        in: self,
+        bottomInset: inset,
+        scrollHorizontally: horizontal,
+        animated: true
+      )
+    }
   }
 }
 
@@ -106,6 +422,78 @@ enum MacTranscriptFindSupport {
   static func containsMatch(in text: String, query: String) -> Bool {
     guard !query.isEmpty, !text.isEmpty else { return false }
     return text.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+  }
+
+  static func nsRangeOfOccurrence(
+    _ occurrence: Int,
+    query: String,
+    in text: String
+  ) -> NSRange? {
+    guard !query.isEmpty, !text.isEmpty, occurrence >= 0 else { return nil }
+    let nsString = text as NSString
+    var searchLocation = 0
+    var current = 0
+    while searchLocation < nsString.length {
+      let remaining = NSRange(location: searchLocation, length: nsString.length - searchLocation)
+      let found = nsString.range(
+        of: query,
+        options: [.caseInsensitive, .diacriticInsensitive],
+        range: remaining
+      )
+      guard found.location != NSNotFound, found.length > 0 else { break }
+      if current == occurrence {
+        return found
+      }
+      current += 1
+      searchLocation = found.location + found.length
+    }
+    return nil
+  }
+
+  static func relativeVerticalOffset(
+    forOccurrence occurrence: Int,
+    query: String,
+    in text: String
+  ) -> CGFloat {
+    guard !query.isEmpty, !text.isEmpty, occurrence >= 0 else { return 0.5 }
+    var searchStart = text.startIndex
+    var current = 0
+    while searchStart < text.endIndex,
+      let found = text.range(
+        of: query,
+        options: [.caseInsensitive, .diacriticInsensitive],
+        range: searchStart..<text.endIndex
+      )
+    {
+      if current == occurrence {
+        let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
+        if lines.count >= 3 {
+          let lineIndex = text[..<found.lowerBound].reduce(into: 0) { count, ch in
+            if ch == "\n" { count += 1 }
+          }
+          return min(max((CGFloat(lineIndex) + 0.5) / CGFloat(lines.count), 0.02), 0.98)
+        }
+        let totalChars = max(text.count, 1)
+        let lower = text.distance(from: text.startIndex, to: found.lowerBound)
+        let upper = text.distance(from: text.startIndex, to: found.upperBound)
+        let mid = CGFloat(lower + upper) / 2.0
+        return min(max(mid / CGFloat(totalChars), 0.05), 0.95)
+      }
+      current += 1
+      searchStart = found.upperBound
+    }
+    return 0.5
+  }
+
+  static func estimatedMessageAnchor(
+    occurrenceInMessage: Int,
+    totalInMessage: Int
+  ) -> UnitPoint {
+    guard totalInMessage > 1 else { return .center }
+    let ratio = Double(occurrenceInMessage) / Double(max(totalInMessage - 1, 1))
+    if ratio <= 0.25 { return .top }
+    if ratio >= 0.75 { return .bottom }
+    return .center
   }
 
   static func matchCount(in text: String, query: String) -> Int {
@@ -2393,6 +2781,8 @@ struct MacSelectableMarkdownTextView: NSViewRepresentable {
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.macAppTheme) private var theme
   @Environment(\.macTranscriptIsActive) private var isTranscriptActive
+  @Environment(\.macTranscriptFind) private var findContext
+  @Environment(\.macTranscriptFindScrollTracker) private var scrollTracker
 
   private var renderKey: RenderKey {
     RenderKey(
@@ -2427,6 +2817,7 @@ struct MacSelectableMarkdownTextView: NSViewRepresentable {
     container.isHidden = !isTranscriptActive
     container.textView.delegate = context.coordinator
     updateContainer(container, key: key, wrappedKey: wrappedKey, touchCacheOnHit: true)
+    scheduleFindScrollIfNeeded(container: container, coordinator: context.coordinator)
     return container
   }
 
@@ -2439,13 +2830,80 @@ struct MacSelectableMarkdownTextView: NSViewRepresentable {
     let key = renderKey
     let wrappedKey = AnyHashable(key)
     updateContainer(nsView, key: key, wrappedKey: wrappedKey, touchCacheOnHit: false)
+    scheduleFindScrollIfNeeded(container: nsView, coordinator: context.coordinator)
   }
 
   static func dismantleNSView(
     _ nsView: MacPassthroughSelectableTextContainer,
     coordinator: Coordinator
   ) {
+    coordinator.cancelFindScroll()
     MacSelectableTextContainerPool.shared.release(nsView)
+  }
+
+  private func scheduleFindScrollIfNeeded(
+    container: MacPassthroughSelectableTextContainer,
+    coordinator: Coordinator
+  ) {
+    guard isTranscriptActive,
+      let occurrence = activeFindOccurrence,
+      !findQuery.isEmpty,
+      let token = findContext.scrollToken
+    else {
+      if scrollTracker?.activeAnchorView === container {
+        scrollTracker?.activeAnchorView = nil
+      }
+      return
+    }
+
+    scrollTracker?.activeAnchorView = container
+    guard coordinator.lastScrolledFindToken != token else { return }
+    coordinator.lastScrolledFindToken = token
+    let query = findQuery
+    let delay = findContext.scrollDelayMilliseconds
+    let bottomInset = findContext.bottomInset
+    coordinator.findScrollTask?.cancel()
+    coordinator.findScrollTask = Task { @MainActor [weak container] in
+      if delay > 0 {
+        do {
+          try await Task.sleep(for: .milliseconds(delay))
+        } catch {
+          return
+        }
+      } else {
+        await Task.yield()
+      }
+      guard !Task.isCancelled, let container, container.window != nil else { return }
+      let textView = container.textView
+      guard let layoutManager = textView.layoutManager,
+        let textContainer = textView.textContainer
+      else { return }
+      layoutManager.ensureLayout(for: textContainer)
+      let targetRect: NSRect
+      if let charRange = MacTranscriptFindSupport.nsRangeOfOccurrence(
+        occurrence,
+        query: query,
+        in: textView.string
+      ) {
+        let glyphRange = layoutManager.glyphRange(
+          forCharacterRange: charRange,
+          actualCharacterRange: nil
+        )
+        var glyphRect = layoutManager.boundingRect(forGlyphRange: glyphRange, in: textContainer)
+        let origin = textView.textContainerOrigin
+        glyphRect.origin.x += origin.x
+        glyphRect.origin.y += origin.y
+        targetRect = glyphRect
+      } else {
+        targetRect = textView.bounds
+      }
+      MacTranscriptFindScrollHelper.scrollToVerticalCenter(
+        rect: targetRect,
+        in: textView,
+        bottomInset: bottomInset,
+        animated: true
+      )
+    }
   }
 
   func sizeThatFits(
@@ -2502,6 +2960,14 @@ struct MacSelectableMarkdownTextView: NSViewRepresentable {
 
   @MainActor
   final class Coordinator: NSObject, NSTextViewDelegate {
+    var lastScrolledFindToken: UUID?
+    var findScrollTask: Task<Void, Never>?
+
+    func cancelFindScroll() {
+      findScrollTask?.cancel()
+      findScrollTask = nil
+    }
+
     func textView(_ textView: NSTextView, clickedOnLink link: Any, at charIndex: Int) -> Bool {
       let url: URL?
       if let direct = link as? URL {

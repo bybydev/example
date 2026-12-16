@@ -78,6 +78,16 @@ struct MacTranscriptRendererSupportTests {
     let blockSum = blocks.reduce(0) { $0 + MacTranscriptFindSupport.matchCount(in: $1, query: "swift") }
     #expect(blockSum == index.countsByMessageID[second.id])
 
+    let multiLine = "swift line 1\nline 2\nline 3\nline 4\nline 5\nswift line 6"
+    let firstRange = MacTranscriptFindSupport.nsRangeOfOccurrence(0, query: "swift", in: multiLine)
+    let secondRange = MacTranscriptFindSupport.nsRangeOfOccurrence(1, query: "swift", in: multiLine)
+    #expect(firstRange == NSRange(location: 0, length: 5))
+    #expect(secondRange != nil && secondRange!.location > 30)
+    #expect(MacTranscriptFindSupport.relativeVerticalOffset(forOccurrence: 0, query: "swift", in: multiLine) < 0.25)
+    #expect(MacTranscriptFindSupport.relativeVerticalOffset(forOccurrence: 1, query: "swift", in: multiLine) > 0.75)
+    #expect(MacTranscriptFindSupport.estimatedMessageAnchor(occurrenceInMessage: 0, totalInMessage: 4) == .top)
+    #expect(MacTranscriptFindSupport.estimatedMessageAnchor(occurrenceInMessage: 3, totalInMessage: 4) == .bottom)
+
     #expect(MacTranscriptFindSupport.search(query: "   ", in: [first, second]).totalMatches == 0)
   }
 

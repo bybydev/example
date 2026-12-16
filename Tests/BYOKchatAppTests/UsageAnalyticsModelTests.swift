@@ -224,3 +224,11 @@ private func makeIOSAnalyticsTestContext() async throws -> IOSAnalyticsTestConte
     #expect(op.first?.isLowercase == true)
   }
 }
+
+@MainActor
+@Test func iOSAnalyticsKillSwitchDisablesCollection() {
+  #expect(BYOKProductAnalyticsPolicy.isDisabled)
+  #expect(!BYOKAppAnalytics.isFeatureEnabled)
+  #expect(!BYOKAppAnalytics.isEnabled)
+  #expect(BYOKAppAnalytics.activeClient == nil)
+}

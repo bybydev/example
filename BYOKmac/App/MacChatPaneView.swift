@@ -125,6 +125,7 @@ struct MacChatPane: View {
   @State private var activeFindMatchIndex = 0
   @State private var inChatFindFocusToken = 0
   @State private var findScrollTarget: MacTranscriptFindScrollTarget?
+  @State private var findScrollTracker = MacTranscriptFindScrollTracker()
 
   private var retainedConversationIDs: Set<ConversationID> {
     Set(retainedConversations.compactMap(\.id))
@@ -178,8 +179,19 @@ struct MacChatPane: View {
     let count = index.matches.count
     let base = min(max(activeFindMatchIndex, 0), count - 1)
     let next = ((base + delta) % count + count) % count
+    let match = index.matches[next]
+    let isSameMessage = findScrollTarget?.messageID == match.messageID
+    let totalInMessage = index.countsByMessageID[match.messageID] ?? 1
+    let anchor = MacTranscriptFindSupport.estimatedMessageAnchor(
+      occurrenceInMessage: match.occurrenceInMessage,
+      totalInMessage: totalInMessage
+    )
     activeFindMatchIndex = next
-    findScrollTarget = MacTranscriptFindScrollTarget(messageID: index.matches[next].messageID)
+    findScrollTarget = MacTranscriptFindScrollTarget(
+      messageID: match.messageID,
+      isSameMessage: isSameMessage,
+      messageAnchor: anchor
+    )
   }
 
   private func closeInChatFind() {
@@ -205,19 +217,6 @@ struct MacChatPane: View {
     chats.configurationIssue(for: conversationID)
   }
 
-  private var enabledToolCount: Int {
-    let configuration: MCPChatToolConfiguration
-    if let conversationID {
-      configuration = mcp.chatConfiguration(for: conversationID)
-    } else {
-      configuration = mcp.effectiveDraftConfiguration(
-        draft: chats.newChatMCPConfiguration,
-        projectID: chats.newChatProjectID
-      )
-    }
-    return mcp.activeToolCount(for: configuration)
-  }
-
   var body: some View {
     VStack(spacing: 0) {
       MacChatHeader(
@@ -227,7 +226,6 @@ struct MacChatPane: View {
         allProjects: workspace.projects,
         hasPersistedConversation: headerConversationID != nil,
         canExportMarkdown: canExportMarkdown,
-        enabledToolCount: enabledToolCount,
         sidebarVisible: sidebarVisible,
         toggleSidebar: toggleSidebar,
         isQuickChatVisible: isQuickChatVisible,
@@ -240,9 +238,7 @@ struct MacChatPane: View {
             inChatFindFocusToken &+= 1
           }
         },
-        openPrompts: { modalState.showingPromptsPicker = true },
         openChatSettings: openChatSettings,
-        openTools: configureTools,
         openProject: { openProjects(headerProject?.id) },
         assignProject: { projectID in
           guard let targetConversationID = headerConversationID else { return }
@@ -272,10 +268,15 @@ struct MacChatPane: View {
         ? nil
         : min(max(activeFindMatchIndex, 0), findIndex.matches.count - 1)
       let activeFindMatch = clampedFindIndex.map { findIndex.matches[$0] }
+      let canSkipCoarseScroll = (findScrollTarget?.isSameMessage == true)
+        && findScrollTracker.activeAnchorView?.window != nil
       let findContext = MacTranscriptFindContext(
         query: findIndex.query,
         activeMessageID: activeFindMatch?.messageID,
-        activeOccurrenceInMessage: activeFindMatch?.occurrenceInMessage
+        activeOccurrenceInMessage: activeFindMatch?.occurrenceInMessage,
+        scrollToken: findScrollTarget?.token,
+        scrollDelayMilliseconds: canSkipCoarseScroll ? 0 : 90,
+        bottomInset: transcriptBottomSpace
       )
 
       ZStack(alignment: .bottom) {
@@ -307,6 +308,7 @@ struct MacChatPane: View {
             .environment(\.macPreparedAnswers, retained.answers)
             .environment(\.macTranscriptIsActive, isCurrent)
             .environment(\.macTranscriptFind, isCurrent ? findContext : .empty)
+            .environment(\.macTranscriptFindScrollTracker, isCurrent ? findScrollTracker : nil)
             .opacity(isVisible ? 1 : 0)
             .allowsHitTesting(isVisible)
             .accessibilityHidden(!isVisible)
@@ -374,7 +376,16 @@ struct MacChatPane: View {
             }
           )
           if let first = updated.matches.first {
-            findScrollTarget = MacTranscriptFindScrollTarget(messageID: first.messageID)
+            let totalInMessage = updated.countsByMessageID[first.messageID] ?? 1
+            let anchor = MacTranscriptFindSupport.estimatedMessageAnchor(
+              occurrenceInMessage: first.occurrenceInMessage,
+              totalInMessage: totalInMessage
+            )
+            findScrollTarget = MacTranscriptFindScrollTarget(
+              messageID: first.messageID,
+              isSameMessage: false,
+              messageAnchor: anchor
+            )
           } else {
             findScrollTarget = nil
           }
@@ -501,16 +512,13 @@ private struct MacChatHeader: View {
   let allProjects: [ChatProject]
   let hasPersistedConversation: Bool
   let canExportMarkdown: Bool
-  let enabledToolCount: Int
   let sidebarVisible: Bool
   let toggleSidebar: () -> Void
   let isQuickChatVisible: Bool
   let quickChatShortcutLabel: String?
   let toggleQuickChat: () -> Void
   let openFindInChat: () -> Void
-  let openPrompts: () -> Void
   let openChatSettings: () -> Void
-  let openTools: () -> Void
   let openProject: () -> Void
   let assignProject: (ProjectID?) -> Void
   let openAnalytics: () -> Void
@@ -651,30 +659,18 @@ private struct MacChatHeader: View {
     }
     .disabled((messageCount ?? 0) == 0)
 
-    MacThemedPopoverActionRow(title: "Prompts", systemImage: "text.bubble") {
-      runPopoverAction(openPrompts)
-    }
     MacThemedPopoverActionRow(title: "Chat Settings", systemImage: "slider.horizontal.3") {
       runPopoverAction(openChatSettings)
-    }
-    MacThemedPopoverActionRow(
-      title: enabledToolCount == 0 ? "Tools" : "Tools (\(enabledToolCount))",
-      systemImage: "wrench.and.screwdriver"
-    ) {
-      runPopoverAction(openTools)
     }
     if activeProject != nil {
       MacThemedPopoverActionRow(title: "Project Settings", systemImage: "folder.badge.gearshape") {
         runPopoverAction(openProject)
       }
     }
-    MacThemedPopoverActionRow(title: "Chat Usage & Analytics", systemImage: "chart.bar.xaxis") {
-      runPopoverAction(openAnalytics)
-    }
+
+    MacThemedPopoverDivider()
 
     if hasPersistedConversation && (activeProject != nil || !allProjects.isEmpty) {
-      MacThemedPopoverDivider()
-
       if let activeProject {
         MacThemedPopoverActionRow(
           title: "Remove from \(activeProject.name)",
@@ -702,12 +698,14 @@ private struct MacChatHeader: View {
       }
     }
 
-    MacThemedPopoverDivider()
-
     MacThemedPopoverActionRow(title: "Rename", systemImage: "pencil") {
       runPopoverAction(renameConversation)
     }
     .disabled(!hasPersistedConversation)
+
+    MacThemedPopoverActionRow(title: "Chat Usage & Analytics", systemImage: "chart.bar.xaxis") {
+      runPopoverAction(openAnalytics)
+    }
 
     MacThemedPopoverActionRow(title: "Export as Markdown", systemImage: "square.and.arrow.up") {
       runPopoverAction(exportMarkdown)
@@ -1423,6 +1421,18 @@ private struct MacProHeaderButton: View {
 struct MacTranscriptFindScrollTarget: Equatable {
   let token = UUID()
   let messageID: ChatMessageID
+  let isSameMessage: Bool
+  let messageAnchor: UnitPoint
+
+  init(
+    messageID: ChatMessageID,
+    isSameMessage: Bool = false,
+    messageAnchor: UnitPoint = .center
+  ) {
+    self.messageID = messageID
+    self.isSameMessage = isSameMessage
+    self.messageAnchor = messageAnchor
+  }
 }
 
 private struct MacTranscriptFindBar: View {
@@ -1543,6 +1553,7 @@ struct MacTranscriptView: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(MacWorkspaceModel.self) private var workspace
   @Environment(\.macToastCenter) private var toastCenter
+  @Environment(\.macTranscriptFindScrollTracker) private var findScrollTracker
   @State private var scrollState = MacTranscriptScrollState()
   @State private var transcriptContentWidth: CGFloat = 0
   @State private var hasCompletedInitialScroll = false
@@ -1557,6 +1568,18 @@ struct MacTranscriptView: View {
   private struct PendingScrollTarget: Equatable {
     let token = UUID()
     let messageID: ChatMessageID
+    let anchor: UnitPoint
+    let animate: Bool
+
+    init(
+      messageID: ChatMessageID,
+      anchor: UnitPoint = .center,
+      animate: Bool = true
+    ) {
+      self.messageID = messageID
+      self.anchor = anchor
+      self.animate = animate
+    }
   }
 
   private struct GenerationState: Equatable {
@@ -1892,7 +1915,15 @@ struct MacTranscriptView: View {
             visibleMessageLimit = requiredCount
           }
         }
-        pendingScrollTarget = PendingScrollTarget(messageID: target.messageID)
+        let skipCoarseScroll = target.isSameMessage
+          && findScrollTracker?.activeAnchorView?.window != nil
+        if !skipCoarseScroll {
+          pendingScrollTarget = PendingScrollTarget(
+            messageID: target.messageID,
+            anchor: target.messageAnchor,
+            animate: false
+          )
+        }
       }
       .task(id: pendingEarlierAnchorID) {
         guard let anchorID = pendingEarlierAnchorID else { return }
@@ -1905,9 +1936,9 @@ struct MacTranscriptView: View {
         guard let target = pendingScrollTarget else { return }
         await Task.yield()
         guard !Task.isCancelled, isActive else { return }
-        let shouldAnimate = hasRevealedInitialLayout && !reduceMotion
+        let shouldAnimate = target.animate && hasRevealedInitialLayout && !reduceMotion
         let scroll = {
-          proxy.scrollTo(target.messageID.rawValue, anchor: .center)
+          proxy.scrollTo(target.messageID.rawValue, anchor: target.anchor)
         }
         if shouldAnimate {
           withAnimation(.easeOut(duration: 0.18), scroll)
@@ -3144,34 +3175,6 @@ struct MacComposerView: View {
     webSearchSupported && chats.isWebSearchEnabled(for: conversationID)
   }
 
-  private var webSearchMenuSubtitle: String {
-    guard !isStarterTarget, let target else {
-      return "Connect a supported provider"
-    }
-    let kind = selectedAccount?.kind ?? .openAICompatible
-    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
-    return ModelCapabilityResolver.webSearchMenuSubtitle(
-      kind: kind,
-      modelID: target.modelID,
-      capabilities: capabilities,
-      hasActiveClientTools: enabledToolCount > 0
-    )
-  }
-
-  private var webSearchHelpText: String {
-    guard !isStarterTarget, let target else {
-      return "Connect a supported provider to use native web search."
-    }
-    let kind = selectedAccount?.kind ?? .openAICompatible
-    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
-    return ModelCapabilityResolver.webSearchToggleDescription(
-      kind: kind,
-      modelID: target.modelID,
-      capabilities: capabilities,
-      hasActiveClientTools: enabledToolCount > 0
-    )
-  }
-
   private var showsWebSearchPill: Bool {
     isWebSearchActive
   }
@@ -3771,23 +3774,6 @@ struct MacComposerView: View {
 
     if showsToolsAndProjects {
       MacThemedPopoverDivider()
-
-      MacThemedPopoverActionRow(
-        title: "Web Search",
-        subtitle: webSearchMenuSubtitle,
-        systemImage: "globe",
-        iconTint: isWebSearchActive ? MacDesignTokens.Colors.accent : nil,
-        isSelected: isWebSearchActive
-      ) {
-        let nextValue = !isWebSearchActive
-        runAttachmentPopoverAction {
-          Task { @MainActor in
-            _ = await chats.setWebSearchEnabled(nextValue, for: conversationID)
-          }
-        }
-      }
-      .disabled(!webSearchSupported || isStreaming || isSending)
-      .help(webSearchHelpText)
 
       MacThemedPopoverActionRow(
         title: enabledToolCount == 0 ? "Tools" : "Tools · \(enabledToolCount)",

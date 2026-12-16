@@ -745,6 +745,7 @@ struct MacMarkdownTableView: View {
     let themeID: MacAppThemeID
     let findQuery: String
     let activeFindOccurrence: Int?
+    let activeFindScrollToken: UUID?
   }
 
   let table: MacParsedMarkdownTable
@@ -756,6 +757,7 @@ struct MacMarkdownTableView: View {
 
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.macTranscriptContentWidth) private var transcriptContentWidth
+  @Environment(\.macTranscriptFind) private var findContext
   @State private var measuredWidth: CGFloat = 0
   @State private var isExpanded = false
   @State private var showFullScreen = false
@@ -821,7 +823,8 @@ struct MacMarkdownTableView: View {
       isDark: palette.isDark,
       themeID: palette.themeID,
       findQuery: findQuery,
-      activeFindOccurrence: activeFindOccurrence
+      activeFindOccurrence: activeFindOccurrence,
+      activeFindScrollToken: activeFindOccurrence != nil ? findContext.scrollToken : nil
     )
     let gridHeightKey = MacTranscriptBlockHeightCache.Key.table(
       rawMarkdown: table.rawMarkdown,
@@ -1216,6 +1219,10 @@ private struct MacMarkdownTableCellView: View {
         .lineSpacing(2)
         .textSelection(.enabled)
         .tint(palette.accentColor)
+        .macTranscriptFindScrollTarget(
+          isActive: activeFindOccurrence != nil,
+          scrollHorizontally: true
+        )
     } else if text.contains("![") {
       Markdown(text)
         .markdownImageProvider(MacMarkdownResponseImageProvider())
@@ -2615,6 +2622,7 @@ struct MacHighlightedCodeBlock: View {
 
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.macAppTheme) private var theme
+  @Environment(\.macTranscriptFind) private var findContext
   @AppStorage("byokchat.codeBlock.wordWrap") private var wordWrap = false
   @AppStorage("byokchat.codeBlock.showLineNumbers") private var showLineNumbers = true
   @State private var isExpanded = false
@@ -2646,6 +2654,7 @@ struct MacHighlightedCodeBlock: View {
     let themeID: MacAppThemeID
     let findQuery: String
     let activeFindOccurrence: Int?
+    let activeFindScrollToken: UUID?
   }
 
   var body: some View {
@@ -2671,7 +2680,8 @@ struct MacHighlightedCodeBlock: View {
       isDark: colorScheme == .dark,
       themeID: themeID,
       findQuery: findQuery,
-      activeFindOccurrence: activeFindOccurrence
+      activeFindOccurrence: activeFindOccurrence,
+      activeFindScrollToken: activeFindOccurrence != nil ? findContext.scrollToken : nil
     )
 
     VStack(spacing: 0) {
@@ -2984,6 +2994,15 @@ private struct MacHighlightedCodeText: View {
     let gutterWidth = max(20, CGFloat(String(lines.count).count) * (fontSize * 0.65) + 6)
     let codeFont = Font.custom("Menlo-Regular", size: fontSize)
 
+    let activeRelativeY: CGFloat = {
+      guard let activeFindOccurrence, !findQuery.isEmpty else { return 0.5 }
+      return MacTranscriptFindSupport.relativeVerticalOffset(
+        forOccurrence: activeFindOccurrence,
+        query: findQuery,
+        in: code
+      )
+    }()
+
     Group {
       if showLineNumbers && wrapped {
         let attributedLines = splitAttributedLines(baseAttributed)
@@ -3033,6 +3052,10 @@ private struct MacHighlightedCodeText: View {
           .textSelection(.enabled)
       }
     }
+    .macTranscriptFindScrollTarget(
+      isActive: activeFindOccurrence != nil && !findQuery.isEmpty,
+      relativeY: activeRelativeY
+    )
     .task(id: key) {
       if let cached = MacSyntaxHighlighting.shared.cached(
         code: code,
@@ -3695,6 +3718,7 @@ struct MacDetailsAnswerView: View {
             .foregroundStyle(theme.textPrimary)
             .lineLimit(2)
             .multilineTextAlignment(.leading)
+            .macTranscriptFindScrollTarget(isActive: summaryActiveOccurrence != nil)
 
           Spacer(minLength: 8)
 
@@ -3849,6 +3873,7 @@ struct MacFootnotesAnswerView: View {
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: .infinity, alignment: .leading)
       .tint(accentColor)
+      .macTranscriptFindScrollTarget(isActive: localActiveOccurrence != nil)
   }
 }
 

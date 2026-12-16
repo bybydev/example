@@ -165,6 +165,7 @@ struct ChatView: View {
   @State var showDeleteConfirmation = false
   @State var isDeleting = false
   @State var scrollCoordinator = ChatScrollCoordinator()
+  @State var findScrollBridge = ChatInChatFindScrollBridge()
   @State var showJumpToLatest = false
   @State var dismissedBottomBannerIDs: Set<String> = []
   @State var isSearchingInChat = false
@@ -525,18 +526,8 @@ struct ChatView: View {
           }
           .disabled(isFresh || (conversation?.messages.isEmpty ?? true))
 
-          if appModel != nil {
-            Button("Prompts", systemImage: "text.bubble") {
-              showPromptsPicker = true
-            }
-            .disabled(!isFresh && conversation == nil)
-          }
           Button("Chat Settings", systemImage: "slider.horizontal.3") {
             showChatSettings = true
-          }
-          .disabled(conversation == nil)
-          Button("Tools", systemImage: "wrench.and.screwdriver") {
-            showToolSettings = true
           }
           .disabled(conversation == nil)
           if project != nil {
@@ -547,12 +538,13 @@ struct ChatView: View {
           // Use committed history state, so drafts and optimistic UI edits
           // cannot expose actions that need saved conversation content.
           if !isFresh, chats.historyConversations.contains(where: { $0.id == conversationID }) {
-            Button("Usage", systemImage: "chart.bar.xaxis") {
-              showUsage = true
-            }
+            Divider()
             Button("Rename", systemImage: "pencil") {
               renameText = conversation?.title ?? chats.summary(conversationID)?.title ?? ""
               showRename = true
+            }
+            Button("Usage", systemImage: "chart.bar.xaxis") {
+              showUsage = true
             }
             Button("Export Markdown", systemImage: "square.and.arrow.up") {
               prepareMarkdownExport()
