@@ -200,7 +200,7 @@ struct MarkdownMessageContent: View {
     let blockCount = prepared.blocks.count
     let blockOffsets = blockOccurrenceOffsets(for: prepared.blocks)
 
-    VStack(alignment: .leading, spacing: 12) {
+    VStack(alignment: .leading, spacing: 16) {
       ForEach(Array(prepared.blocks.enumerated()), id: \.offset) { offset, block in
         let localActive = localOccurrence(
           globalActive: activeFindOccurrence,
@@ -310,7 +310,7 @@ struct MarkdownMessageContent: View {
         )
       } else {
         let segmentOffsets = segmentOccurrenceOffsets(for: segments)
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 14) {
           ForEach(Array(segments.enumerated()), id: \.offset) { offset, segment in
             let segLocalActive = localOccurrence(
               globalActive: localActiveOccurrence,
@@ -437,7 +437,7 @@ struct MarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.12))
-          .markdownMargin(top: .em(1.35), bottom: .em(0.45))
+          .markdownMargin(top: .em(1.50), bottom: .em(0.53))
           .markdownTextStyle {
             FontWeight(.bold)
             FontSize(.em(1.32))
@@ -448,7 +448,7 @@ struct MarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.12))
-          .markdownMargin(top: .em(1.25), bottom: .em(0.40))
+          .markdownMargin(top: .em(1.40), bottom: .em(0.48))
           .markdownTextStyle {
             FontWeight(.bold)
             FontSize(.em(1.18))
@@ -459,7 +459,7 @@ struct MarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.12))
-          .markdownMargin(top: .em(1.10), bottom: .em(0.34))
+          .markdownMargin(top: .em(1.25), bottom: .em(0.42))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(1.08))
@@ -470,7 +470,7 @@ struct MarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.12))
-          .markdownMargin(top: .em(0.90), bottom: .em(0.28))
+          .markdownMargin(top: .em(1.05), bottom: .em(0.36))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(1.00))
@@ -481,7 +481,7 @@ struct MarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.12))
-          .markdownMargin(top: .em(0.80), bottom: .em(0.24))
+          .markdownMargin(top: .em(0.95), bottom: .em(0.32))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(0.94))
@@ -492,7 +492,7 @@ struct MarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.12))
-          .markdownMargin(top: .em(0.72), bottom: .em(0.20))
+          .markdownMargin(top: .em(0.87), bottom: .em(0.28))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(0.88))
@@ -503,7 +503,7 @@ struct MarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .zero, bottom: .em(0.78))
+          .markdownMargin(top: .zero, bottom: .em(0.95))
       }
       .blockquote { configuration in
         HStack(spacing: 0) {
@@ -525,13 +525,13 @@ struct MarkdownMessageContent: View {
           theme.surfaceColor.opacity(0.72),
           in: RoundedRectangle(cornerRadius: 12, style: .continuous)
         )
-        .markdownMargin(top: .em(0.10), bottom: .em(0.80))
+        .markdownMargin(top: .em(0.20), bottom: .em(0.95))
       }
       .listItem { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.45))
+          .markdownMargin(top: .em(0.55))
       }
       .bulletedListMarker { configuration in
         let level = max(0, configuration.listLevel - 1)
@@ -594,7 +594,7 @@ struct MarkdownMessageContent: View {
         .scrollIndicators(.automatic)
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
         .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
-        .markdownMargin(top: .em(0.16), bottom: .em(0.9))
+        .markdownMargin(top: .em(0.25), bottom: .em(1.05))
       }
       .tableCell { configuration in
         let alignment = configuration.column < columnAlignments.count
@@ -626,7 +626,7 @@ struct MarkdownMessageContent: View {
           Rectangle().fill(theme.borderColor)
         }
         .frame(height: 1)
-        .markdownMargin(top: .em(1.1), bottom: .em(1.1))
+        .markdownMargin(top: .em(1.25), bottom: .em(1.25))
       }
   }
 }
@@ -655,7 +655,7 @@ private struct HighlightedMarkdownSegmentView: View {
     let blocks = ChatInChatFindSupport.parseMarkdownBlocks(markdown)
     let offsets = blockOccurrenceOffsets(for: blocks)
 
-    VStack(alignment: .leading, spacing: 10) {
+    VStack(alignment: .leading, spacing: 14) {
       ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
         let localActive = localOccurrence(
           globalActive: activeFindOccurrence,
@@ -780,7 +780,7 @@ private struct HighlightedMarkdownSegmentView: View {
 
     case .list(let items):
       let itemOffsets = listItemOccurrenceOffsets(for: items)
-      VStack(alignment: .leading, spacing: 7) {
+      VStack(alignment: .leading, spacing: 9) {
         ForEach(Array(items.enumerated()), id: \.offset) { index, item in
           let itemLocalActive = localOccurrence(
             globalActive: localActiveOccurrence,

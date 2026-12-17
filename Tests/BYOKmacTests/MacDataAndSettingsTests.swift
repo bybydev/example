@@ -1,3 +1,4 @@
+import AppKit
 import BYOKchatProviderCore
 import Foundation
 import MacAppFoundation
@@ -245,6 +246,10 @@ struct MacDataAndSettingsTests {
   @Test("Paywall URLs and simulated product prices match iOS parity")
   func paywallURLsAndSimulatedPrices() {
     #expect(
+      MacPurchaseStore.appStoreURL.absoluteString
+        == "https://apps.apple.com/app/id6799335915"
+    )
+    #expect(
       MacPurchaseStore.writeReviewURL.absoluteString
         == "https://apps.apple.com/app/id6799335915?action=write-review"
     )
@@ -264,6 +269,15 @@ struct MacDataAndSettingsTests {
     #expect(productsByID[MacPurchaseStore.yearlyProductID]?.price == 29.99)
     #expect(productsByID[MacPurchaseStore.lifetimeProductID]?.displayPrice == "$49.99")
     #expect(productsByID[MacPurchaseStore.lifetimeProductID]?.price == 49.99)
+  }
+
+  @Test("App Store promo QR code generator renders a valid square image")
+  func appStorePromoQRCodeGeneration() throws {
+    #expect(MacQRCodeGenerator.image(for: "") == nil)
+
+    let image = try #require(MacQRCodeGenerator.appStoreQRImage)
+    #expect(image.size.width > 0)
+    #expect(image.size.width == image.size.height)
   }
 
   @Test("Default system prompt normalization trims outer whitespace while preserving internal newlines")

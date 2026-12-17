@@ -207,7 +207,7 @@ struct MacRichMessageView: View {
         || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
     let hasActiveToolCalls = !liveToolCalls.isEmpty
 
-    return VStack(alignment: .leading, spacing: 14) {
+    return VStack(alignment: .leading, spacing: 18) {
       if !activitySummary.isEmpty {
         MacAssistantActivityTimelineView(
           summary: activitySummary,

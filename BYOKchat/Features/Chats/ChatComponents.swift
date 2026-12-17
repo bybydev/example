@@ -823,7 +823,7 @@ struct ChatMessageView: View {
       ? (canRegenerate && !isStarterQuotaExhausted)
       : (isLatestAssistant || canRegenerate) && !isStarterQuotaExhausted
 
-    VStack(alignment: .leading, spacing: 10) {
+    VStack(alignment: .leading, spacing: 14) {
       messageBody
       footer
 

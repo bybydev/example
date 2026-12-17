@@ -1714,9 +1714,9 @@ enum MacSelectableMarkdownBuilder {
 
     let bodyLineSpacing = style.textSize * 0.42
     let listLineSpacing = style.textSize * 0.40
-    let paragraphGap = style.textSize * 0.80
-    let listItemGap = style.textSize * 0.50
-    let listTrailingGap = style.textSize * 0.82
+    let paragraphGap = style.textSize * 1.00
+    let listItemGap = style.textSize * 0.60
+    let listTrailingGap = style.textSize * 1.02
     let blockquoteVerticalPad = blockquoteVerticalPadding(for: style.textSize)
 
     while index < lines.count {
@@ -1732,8 +1732,8 @@ enum MacSelectableMarkdownBuilder {
       // Thematic break (drawn full-width in MacSelectableTextView.drawBackground)
       if isThematicBreak(trimmed) {
         let para = NSMutableParagraphStyle()
-        para.paragraphSpacingBefore = isFirstBlock ? 0 : style.textSize * 0.60
-        para.paragraphSpacing = style.textSize * 0.80
+        para.paragraphSpacingBefore = isFirstBlock ? 0 : style.textSize * 0.75
+        para.paragraphSpacing = style.textSize * 1.00
         let rule = NSMutableAttributedString(
           string: "\u{00A0}",
           attributes: [
@@ -1760,16 +1760,16 @@ enum MacSelectableMarkdownBuilder {
         default: style.muted ? style.mutedColor : style.textColor
         }
         let spacingBefore: CGFloat = switch heading.level {
-        case 1: style.textSize * 0.90
-        case 2: style.textSize * 0.78
-        case 3: style.textSize * 0.65
-        default: style.textSize * 0.50
+        case 1: style.textSize * 1.10
+        case 2: style.textSize * 0.95
+        case 3: style.textSize * 0.80
+        default: style.textSize * 0.62
         }
         let spacingAfter: CGFloat = switch heading.level {
-        case 1: style.textSize * 0.52
-        case 2: style.textSize * 0.48
-        case 3: style.textSize * 0.44
-        default: style.textSize * 0.36
+        case 1: style.textSize * 0.60
+        case 2: style.textSize * 0.55
+        case 3: style.textSize * 0.50
+        default: style.textSize * 0.42
         }
         let headingKern: CGFloat? = switch heading.level {
         case 1, 2: -(headingFontSize * 0.02)
@@ -1832,7 +1832,7 @@ enum MacSelectableMarkdownBuilder {
         )
         adjustParagraphSpacing(
           in: rendered,
-          firstSpacingBefore: isFirstBlock ? 0 : style.textSize * 0.25,
+          firstSpacingBefore: isFirstBlock ? 0 : style.textSize * 0.35,
           lastSpacingAfter: paragraphGap + blockquoteVerticalPad
         )
         rendered.addAttribute(

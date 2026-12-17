@@ -7,7 +7,7 @@ struct MacStreamingRenderedContentView: View {
   var muted = false
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 16) {
+    VStack(alignment: .leading, spacing: 20) {
       ForEach(snapshot.stableBlocks) { rendered in
         MacStableRenderedAnswerBlockView(rendered: rendered, textSize: textSize, muted: muted)
           .equatable()

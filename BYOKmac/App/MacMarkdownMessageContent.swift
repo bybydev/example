@@ -151,7 +151,7 @@ struct MacMarkdownMessageContent: View {
   @ViewBuilder
   private func renderedBlocks(_ blocks: [MacAnswerContentBlock]) -> some View {
     let offsets = blockOccurrenceOffsets(for: blocks)
-    VStack(alignment: .leading, spacing: 16) {
+    VStack(alignment: .leading, spacing: 20) {
       ForEach(Array(blocks.enumerated()), id: \.offset) { offset, block in
         let localActive = localOccurrence(
           globalActive: activeFindOccurrence,
@@ -190,7 +190,7 @@ struct MacMarkdownMessageContent: View {
         markdownSegmentView(only, localActiveOccurrence: localActiveOccurrence)
       } else {
         let segOffsets = segmentOccurrenceOffsets(for: segments)
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 16) {
           ForEach(Array(segments.enumerated()), id: \.offset) { offset, segment in
             let segLocalActive = localOccurrence(
               globalActive: localActiveOccurrence,
@@ -502,7 +502,7 @@ struct MacMarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.20))
-          .markdownMargin(top: .em(1.5), bottom: .em(0.55))
+          .markdownMargin(top: .em(1.70), bottom: .em(0.63))
           .markdownTextStyle {
             FontWeight(.bold)
             FontSize(.em(1.52))
@@ -513,7 +513,7 @@ struct MacMarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.20))
-          .markdownMargin(top: .em(1.35), bottom: .em(0.50))
+          .markdownMargin(top: .em(1.55), bottom: .em(0.58))
           .markdownTextStyle {
             FontWeight(.bold)
             FontSize(.em(1.32))
@@ -524,7 +524,7 @@ struct MacMarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.20))
-          .markdownMargin(top: .em(1.2), bottom: .em(0.46))
+          .markdownMargin(top: .em(1.38), bottom: .em(0.54))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(1.18))
@@ -535,7 +535,7 @@ struct MacMarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.20))
-          .markdownMargin(top: .em(1.0), bottom: .em(0.38))
+          .markdownMargin(top: .em(1.15), bottom: .em(0.46))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(1.05))
@@ -546,7 +546,7 @@ struct MacMarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.20))
-          .markdownMargin(top: .em(0.9), bottom: .em(0.32))
+          .markdownMargin(top: .em(1.05), bottom: .em(0.40))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(0.95))
@@ -557,7 +557,7 @@ struct MacMarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.20))
-          .markdownMargin(top: .em(0.85), bottom: .em(0.30))
+          .markdownMargin(top: .em(1.00), bottom: .em(0.38))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(0.88))
@@ -568,7 +568,7 @@ struct MacMarkdownMessageContent: View {
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.42))
-          .markdownMargin(top: .zero, bottom: .em(0.80))
+          .markdownMargin(top: .zero, bottom: .em(1.00))
       }
       .blockquote { configuration in
         HStack(spacing: 0) {
@@ -585,13 +585,13 @@ struct MacMarkdownMessageContent: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .markdownMargin(top: .em(0.25), bottom: .em(0.80))
+        .markdownMargin(top: .em(0.35), bottom: .em(1.00))
       }
       .listItem { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
           .relativeLineSpacing(.em(0.40))
-          .markdownMargin(top: .em(0.10), bottom: .em(0.48))
+          .markdownMargin(top: .em(0.12), bottom: .em(0.58))
       }
       .bulletedListMarker { configuration in
         let level = max(0, configuration.listLevel - 1)
@@ -628,7 +628,7 @@ struct MacMarkdownMessageContent: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .markdownMargin(top: .em(0.15), bottom: .em(0.85))
+        .markdownMargin(top: .em(0.25), bottom: .em(1.05))
       }
       .tableCell { configuration in
         let columnAlignment = configuration.column < columnAlignments.count
@@ -656,7 +656,7 @@ struct MacMarkdownMessageContent: View {
         Rectangle()
           .fill(separator.opacity(0.45))
           .frame(height: 1)
-          .markdownMargin(top: .em(0.95), bottom: .em(0.95))
+          .markdownMargin(top: .em(1.15), bottom: .em(1.15))
       }
   }
 }

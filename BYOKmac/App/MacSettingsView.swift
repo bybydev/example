@@ -1,12 +1,16 @@
 import AppKit
 import BYOKchatProviderCore
+import CoreImage
+import CoreImage.CIFilterBuiltins
 import MacAppFoundation
 import SwiftUI
 
 struct MacSettingsView: View {
   static let contentWidth: CGFloat = 560
   private static let maxTabHeight: CGFloat = 500
-  private static let minimumThemeTabHeight: CGFloat = 380
+  /// Fits 3 full rows of compact `ThemePickerView` cards (~136pt each + 12pt spacing + 4pt padding)
+  /// without clipping the 3rd row or peeking the 4th row.
+  private static let themeTabHeight: CGFloat = 440
 
   let model: MacAppModel
   let purchaseManager: PurchaseManager
@@ -78,8 +82,7 @@ struct MacSettingsView: View {
           )
           .frame(
             maxWidth: .infinity,
-            minHeight: Self.minimumThemeTabHeight,
-            maxHeight: Self.maxTabHeight,
+            height: Self.themeTabHeight,
             alignment: .top
           )
         }
@@ -339,6 +342,8 @@ private struct MacGeneralSettingsView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
+      MacIOSAppPromoCard()
+
       MacSettingsCard {
         VStack(alignment: .leading, spacing: 10) {
           VStack(alignment: .leading, spacing: 4) {
@@ -450,6 +455,84 @@ private struct MacGeneralSettingsView: View {
     }
     .padding(.top, 8)
     .padding(.bottom, 4)
+  }
+}
+
+private struct MacIOSAppPromoCard: View {
+  @Environment(\.macAppTheme) private var theme
+
+  var body: some View {
+    MacSettingsCard {
+      HStack(alignment: .center, spacing: 16) {
+        VStack(alignment: .leading, spacing: 0) {
+          Text("BYOK Chat for iPhone")
+            .font(.system(size: 14.5, weight: .semibold))
+            .foregroundStyle(theme.textPrimary)
+
+          Text("Chat with any AI provider anywhere.")
+            .font(.system(size: 12.5))
+            .foregroundStyle(theme.textSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 4)
+
+          Button("View on App Store") {
+            NSWorkspace.shared.open(MacPurchaseStore.appStoreURL)
+          }
+          .buttonStyle(MacActionButtonStyle(.primary, tint: theme.accent))
+          .padding(.top, 10)
+        }
+
+        Spacer(minLength: 8)
+
+        if let qrImage = MacQRCodeGenerator.appStoreQRImage {
+          Image(nsImage: qrImage)
+            .interpolation(.none)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 72, height: 72)
+            .padding(7)
+            .background(
+              RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.white)
+            )
+            .overlay {
+              RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(Color.black.opacity(0.08), lineWidth: 0.75)
+            }
+            .help("Scan with your iPhone to view BYOK Chat on the App Store")
+            .accessibilityLabel("QR code for BYOK Chat on the App Store")
+        }
+      }
+      .padding(2)
+    }
+  }
+}
+
+@MainActor
+enum MacQRCodeGenerator {
+  private static let context = CIContext()
+
+  static let appStoreQRImage: NSImage? = image(
+    for: MacPurchaseStore.appStoreURL.absoluteString
+  )
+
+  static func image(for content: String, correctionLevel: String = "M") -> NSImage? {
+    guard !content.isEmpty else { return nil }
+    let filter = CIFilter.qrCodeGenerator()
+    filter.message = Data(content.utf8)
+    filter.correctionLevel = correctionLevel
+
+    guard let outputImage = filter.outputImage,
+      !outputImage.extent.isEmpty,
+      let cgImage = context.createCGImage(outputImage, from: outputImage.extent)
+    else {
+      return nil
+    }
+
+    return NSImage(
+      cgImage: cgImage,
+      size: NSSize(width: cgImage.width, height: cgImage.height)
+    )
   }
 }
 
