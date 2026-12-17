@@ -317,6 +317,12 @@ nonisolated enum MacComposerModelPickerSupport: Sendable {
     }
   }
 
+  static let searchBarModelThreshold = 10
+
+  static func showsSearchBar(modelCount: Int) -> Bool {
+    modelCount > searchBarModelThreshold
+  }
+
   static func filterRows(_ rows: [RowItem], query: String) -> [RowItem] {
     let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     guard !trimmed.isEmpty else { return rows }
@@ -468,6 +474,15 @@ struct MacComposerModelPopover: View {
     searchText.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
+  private var showsSearchBar: Bool {
+    selectedAccount != nil
+      && MacComposerModelPickerSupport.showsSearchBar(modelCount: cachedRows.count)
+  }
+
+  private var effectiveQuery: String {
+    showsSearchBar ? trimmedQuery : ""
+  }
+
   private var activeCapabilities: ResolvedModelCapabilities? {
     guard let accountID, let modelID else { return nil }
     return providers.capabilities(accountID: accountID, modelID: modelID)
@@ -475,6 +490,10 @@ struct MacComposerModelPopover: View {
 
   private var activeReasoningControl: ModelReasoningControl {
     activeCapabilities?.reasoning ?? ModelReasoningControl()
+  }
+
+  private var hasReasoningChoices: Bool {
+    accountID != nil && modelID != nil && !activeReasoningControl.choices.isEmpty
   }
 
   private func anthropicOutputLimit(for options: ReasoningOptions?) -> Int? {
@@ -517,47 +536,44 @@ struct MacComposerModelPopover: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      headerBar
+      providerStrip
 
       Divider()
 
-      HStack(spacing: 0) {
-        providerSidebar
-          .frame(width: 184)
-          .background(MacDesignTokens.Colors.surface.opacity(0.42))
-
-        Divider()
-
-        VStack(spacing: 0) {
+      if selectedAccount != nil {
+        if showsSearchBar {
           searchBar
-
-          if showingManualEntry {
-            Divider()
-            manualEntryBar
-          }
-
-          if let warning = accountWarningMessage {
-            Divider()
-            warningStrip(warning)
-          }
-
-          Divider()
-
-          modelList
+        } else {
+          modelsHeaderBar
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+        if showingManualEntry {
+          Divider()
+          manualEntryBar
+        }
+
+        if let warning = accountWarningMessage {
+          Divider()
+          warningStrip(warning)
+        }
+
+        if showsSearchBar || showingManualEntry || accountWarningMessage != nil {
+          Divider()
+        }
       }
-      .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-      Divider()
+      modelList
 
-      reasoningFooter
+      if hasReasoningChoices {
+        Divider()
+        reasoningFooter
+      }
 
       Divider()
 
       bottomFooter
     }
-    .frame(width: 560, height: 472)
+    .frame(width: 356)
     .background(MacDesignTokens.Colors.canvas)
     .interactiveDismissDisabled(isSaving)
     .onAppear {
@@ -565,49 +581,38 @@ struct MacComposerModelPopover: View {
         rebuildAccountRows()
         hasLoadedRows = true
       }
-      searchFocused = true
+      if showsSearchBar {
+        searchFocused = true
+      }
     }
     .onChange(of: searchText) { _, newValue in
-      filteredRows = MacComposerModelPickerSupport.filterRows(cachedRows, query: newValue)
+      filteredRows = MacComposerModelPickerSupport.filterRows(
+        cachedRows,
+        query: showsSearchBar ? newValue : ""
+      )
     }
     .onChange(of: catalogSignature) { _, _ in
       rebuildAccountRows()
     }
   }
 
-  private var headerBar: some View {
-    HStack(alignment: .center, spacing: 8) {
-      VStack(alignment: .leading, spacing: 2) {
-        Text("Provider & Model")
-          .font(.system(size: 13.5, weight: .semibold))
-          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-        Text("Choose the target for this chat.")
-          .font(.caption)
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-      }
-      Spacer(minLength: 8)
-    }
-    .padding(.horizontal, 14)
-    .padding(.vertical, 10)
-    .background(MacDesignTokens.Colors.surface.opacity(0.6))
-  }
-
-  private var providerSidebar: some View {
-    VStack(spacing: 0) {
+  private var providerStrip: some View {
+    HStack(spacing: 6) {
       if cachedAccounts.isEmpty {
-        VStack(spacing: 6) {
+        HStack(spacing: 6) {
           Image(systemName: "sparkles")
-            .font(.system(size: 16))
+            .font(.system(size: 12))
             .foregroundStyle(MacDesignTokens.Colors.textMuted)
           Text("No Providers")
-            .font(.caption.weight(.medium))
+            .font(.system(size: 12, weight: .medium))
             .foregroundStyle(MacDesignTokens.Colors.textMuted)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.leading, 4)
+        Spacer(minLength: 8)
       } else {
         ScrollViewReader { proxy in
-          ScrollView {
-            LazyVStack(alignment: .leading, spacing: 2) {
+          ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
               ForEach(cachedAccounts) { account in
                 let isSelected = account.id == accountID
                 let ready = providers.isReady(account)
@@ -617,7 +622,7 @@ struct MacComposerModelPopover: View {
                   needsCredential: needsCredential(for: account),
                   hasAvailableModels: hasAvailableModels(for: account)
                 )
-                MacComposerProviderRow(
+                MacComposerProviderPill(
                   account: account,
                   subtitle: subtitle,
                   isSelected: isSelected,
@@ -628,24 +633,82 @@ struct MacComposerModelPopover: View {
                 .id(account.id)
               }
             }
-            .padding(6)
+            .padding(.vertical, 1)
           }
-          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .fixedSize(horizontal: false, vertical: true)
           .onAppear {
             if let accountID {
               proxy.scrollTo(accountID, anchor: .center)
             }
           }
+          .onChange(of: accountID) { _, newAccountID in
+            guard let newAccountID else { return }
+            withAnimation(.snappy(duration: 0.18)) {
+              proxy.scrollTo(newAccountID, anchor: .center)
+            }
+          }
         }
       }
 
-      Divider()
-
-      MacComposerAddProviderRow {
+      MacComposerAddProviderPill {
         manageProviders()
       }
-      .padding(6)
       .disabled(isSaving)
+    }
+    .padding(.horizontal, 10)
+    .padding(.vertical, 8)
+    .background(MacDesignTokens.Colors.surface.opacity(0.55))
+  }
+
+  private var modelsHeaderBar: some View {
+    HStack(spacing: 6) {
+      Text("Models")
+        .font(.system(size: 11, weight: .semibold))
+        .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      Spacer(minLength: 8)
+      modelActionButtons
+    }
+    .padding(.horizontal, 12)
+    .padding(.top, 8)
+    .padding(.bottom, 4)
+  }
+
+  @ViewBuilder
+  private var modelActionButtons: some View {
+    if canSortByReleaseDate {
+      MacModelSortMenu(sortOrder: $providers.modelSortOrder, style: .icon)
+    }
+
+    Button {
+      toggleManualEntry()
+    } label: {
+      Image(systemName: showingManualEntry ? "xmark" : "plus")
+        .font(.system(size: 11.5, weight: .semibold))
+        .foregroundStyle(
+          showingManualEntry ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted
+        )
+    }
+    .buttonStyle(MacIconButtonStyle())
+    .help(showingManualEntry ? "Close custom model ID" : "Enter custom model ID")
+    .accessibilityLabel(showingManualEntry ? "Close custom model ID" : "Enter custom model ID")
+
+    if supportsModelDiscovery {
+      Button {
+        Task { await refreshCurrentAccount() }
+      } label: {
+        if isRefreshing {
+          ProgressView()
+            .controlSize(.small)
+        } else {
+          Image(systemName: "arrow.clockwise")
+            .font(.system(size: 11.5, weight: .semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        }
+      }
+      .buttonStyle(MacIconButtonStyle())
+      .disabled(isRefreshing || selectedAccountNeedsCredential)
+      .help("Refresh models from provider")
+      .accessibilityLabel("Refresh models")
     }
   }
 
@@ -660,7 +723,7 @@ struct MacComposerModelPopover: View {
           .font(.system(size: 12.5))
           .focused($searchFocused)
           .onSubmit {
-            guard !trimmedQuery.isEmpty else { return }
+            guard !effectiveQuery.isEmpty else { return }
             if let firstAvailable = filteredRows.first(where: \.isAvailable) {
               selectModel(firstAvailable.id)
             }
@@ -688,46 +751,15 @@ struct MacComposerModelPopover: View {
           .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.75)
       }
 
-      if selectedAccount != nil {
-        if canSortByReleaseDate {
-          MacModelSortMenu(sortOrder: $providers.modelSortOrder, style: .icon)
-        }
-
-        Button {
-          toggleManualEntry()
-        } label: {
-          Image(systemName: showingManualEntry ? "xmark" : "plus")
-            .font(.system(size: 11.5, weight: .semibold))
-            .foregroundStyle(
-              showingManualEntry ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted
-            )
-        }
-        .buttonStyle(MacIconButtonStyle())
-        .help(showingManualEntry ? "Close custom model ID" : "Enter custom model ID")
-        .accessibilityLabel(showingManualEntry ? "Close custom model ID" : "Enter custom model ID")
-
-        if supportsModelDiscovery {
-          Button {
-            Task { await refreshCurrentAccount() }
-          } label: {
-            if isRefreshing {
-              ProgressView()
-                .controlSize(.small)
-            } else {
-              Image(systemName: "arrow.clockwise")
-                .font(.system(size: 11.5, weight: .semibold))
-                .foregroundStyle(MacDesignTokens.Colors.textMuted)
-            }
-          }
-          .buttonStyle(MacIconButtonStyle())
-          .disabled(isRefreshing || selectedAccountNeedsCredential)
-          .help("Refresh models from provider")
-          .accessibilityLabel("Refresh models")
-        }
-      }
+      modelActionButtons
     }
     .padding(.horizontal, 10)
     .padding(.vertical, 8)
+    .onAppear {
+      if !showingManualEntry {
+        searchFocused = true
+      }
+    }
   }
 
   private var manualEntryBar: some View {
@@ -792,7 +824,7 @@ struct MacComposerModelPopover: View {
   }
 
   private var pinnedStagedRow: MacComposerModelPickerSupport.RowItem? {
-    guard trimmedQuery.isEmpty,
+    guard effectiveQuery.isEmpty,
       let accountID,
       let modelID,
       !filteredRows.contains(where: { $0.id == modelID })
@@ -825,6 +857,9 @@ struct MacComposerModelPopover: View {
   @ViewBuilder
   private var modelList: some View {
     let pinnedCurrent = pinnedStagedRow
+    let displayedCount = filteredRows.count + (pinnedCurrent == nil ? 0 : 1)
+    let shouldScroll = showsSearchBar || displayedCount > 5
+
     if selectedAccount == nil {
       ContentUnavailableView {
         Label("No Enabled Providers", systemImage: "sparkles")
@@ -834,28 +869,30 @@ struct MacComposerModelPopover: View {
         Button("Add Provider…", action: manageProviders)
           .buttonStyle(MacActionButtonStyle(.primary, size: .small))
       }
-      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .frame(maxWidth: .infinity)
+      .frame(height: 156)
     } else if !hasLoadedRows {
       Color.clear
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity)
+        .frame(height: 120)
     } else if filteredRows.isEmpty && pinnedCurrent == nil {
       ContentUnavailableView {
         Label(
-          trimmedQuery.isEmpty ? "No Models" : "No Matching Models",
-          systemImage: trimmedQuery.isEmpty ? "cube" : "magnifyingglass"
+          effectiveQuery.isEmpty ? "No Models" : "No Matching Models",
+          systemImage: effectiveQuery.isEmpty ? "cube" : "magnifyingglass"
         )
       } description: {
         Text(
-          trimmedQuery.isEmpty
+          effectiveQuery.isEmpty
             ? (supportsModelDiscovery
               ? "Refresh discovery or add a custom model ID."
               : "Add a custom model ID to continue.")
-            : "No models match \"\(trimmedQuery)\"."
+            : "No models match \"\(effectiveQuery)\"."
         )
       } actions: {
-        if !trimmedQuery.isEmpty, canSelectFromCurrentAccount {
-          Button("Use \"\(trimmedQuery)\"") {
-            manualModelDraft = trimmedQuery
+        if !effectiveQuery.isEmpty, canSelectFromCurrentAccount {
+          Button("Use \"\(effectiveQuery)\"") {
+            manualModelDraft = effectiveQuery
             stageManualModel()
           }
           .buttonStyle(MacActionButtonStyle(.primary, size: .small))
@@ -866,7 +903,24 @@ struct MacComposerModelPopover: View {
           .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
         }
       }
-      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .frame(maxWidth: .infinity)
+      .frame(height: showsSearchBar ? 280 : 152)
+    } else if !shouldScroll {
+      VStack(alignment: .leading, spacing: 2) {
+        if let pinnedCurrent {
+          modelRowView(pinnedCurrent)
+            .id(pinnedCurrent.id)
+        }
+
+        ForEach(filteredRows) { row in
+          modelRowView(row)
+            .id(row.id)
+        }
+      }
+      .padding(.horizontal, 6)
+      .padding(.top, showingManualEntry || accountWarningMessage != nil ? 6 : 2)
+      .padding(.bottom, 6)
+      .frame(maxWidth: .infinity, alignment: .leading)
     } else {
       ScrollViewReader { proxy in
         ScrollView {
@@ -884,9 +938,10 @@ struct MacComposerModelPopover: View {
           .padding(.horizontal, 6)
           .padding(.vertical, 6)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity)
+        .frame(height: 280)
         .task(id: accountID) {
-          guard trimmedQuery.isEmpty,
+          guard effectiveQuery.isEmpty,
             let accountID,
             let scrollModelID = modelID ?? providers.usableModelID(for: accountID)
           else { return }
@@ -911,51 +966,20 @@ struct MacComposerModelPopover: View {
 
   private var reasoningFooter: some View {
     let control = activeReasoningControl
-    let hasReasoningChoices =
-      accountID != nil && modelID != nil && !control.choices.isEmpty
     let currentChoice = control.choice(for: reasoning)
     let showsBudget =
-      hasReasoningChoices
-      && (currentChoice == .budget
-        || (control.combinesEffortAndBudget == true && reasoning != nil && reasoning?.enabled != false))
+      currentChoice == .budget
+      || (control.combinesEffortAndBudget == true && reasoning != nil && reasoning?.enabled != false)
 
-    return VStack(alignment: .leading, spacing: 8) {
+    return VStack(alignment: .leading, spacing: 7) {
       HStack(spacing: 8) {
         Label("Reasoning", systemImage: "brain")
           .font(.system(size: 11.5, weight: .semibold))
           .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          .fixedSize()
 
-        Spacer(minLength: 8)
-
-        if showsBudget, let budget = control.budget {
-          HStack(spacing: 6) {
-            Text("Budget")
-              .font(.caption)
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
-
-            TextField("Tokens", value: Binding(
-              get: { reasoning?.maxTokens ?? budget.defaultTokens },
-              set: { value in
-                var options = reasoning ?? ReasoningOptions(enabled: true)
-                options.maxTokens = value
-                reasoning = options
-              }
-            ), format: .number)
-            .textFieldStyle(.roundedBorder)
-            .controlSize(.small)
-            .frame(width: 88)
-
-            Text("tokens")
-              .font(.caption)
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          }
-        }
-      }
-      .frame(height: 22)
-
-      if hasReasoningChoices {
         ScrollView(.horizontal, showsIndicators: false) {
-          HStack(spacing: 6) {
+          HStack(spacing: 4) {
             ForEach(control.choices, id: \.self) { choice in
               MacComposerReasoningChip(
                 title: MacComposerModelPickerSupport.reasoningChoiceTitle(choice),
@@ -967,24 +991,44 @@ struct MacComposerModelPopover: View {
             }
           }
         }
-        .frame(height: 26)
-      } else {
-        Text("Not configurable for this model")
-          .font(.caption)
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .frame(height: 26)
+        .frame(height: 24)
       }
 
-      if hasReasoningChoices, let reasoningError {
+      if showsBudget, let budget = control.budget {
+        HStack(spacing: 6) {
+          Text("Budget")
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+
+          TextField("Tokens", value: Binding(
+            get: { reasoning?.maxTokens ?? budget.defaultTokens },
+            set: { value in
+              var options = reasoning ?? ReasoningOptions(enabled: true)
+              options.maxTokens = value
+              reasoning = options
+            }
+          ), format: .number)
+          .textFieldStyle(.roundedBorder)
+          .controlSize(.small)
+          .frame(width: 88)
+
+          Text("tokens")
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+
+          Spacer(minLength: 0)
+        }
+      }
+
+      if let reasoningError {
         Text(reasoningError)
           .font(.caption2)
           .foregroundStyle(.red)
           .fixedSize(horizontal: false, vertical: true)
       }
     }
-    .padding(.horizontal, 14)
-    .padding(.vertical, 9)
+    .padding(.horizontal, 12)
+    .padding(.vertical, 8)
     .background(MacDesignTokens.Colors.surface.opacity(0.45))
   }
 
@@ -1003,7 +1047,7 @@ struct MacComposerModelPopover: View {
           .lineLimit(1)
       } else if selectedAccount != nil {
         Text(
-          trimmedQuery.isEmpty
+          effectiveQuery.isEmpty
             ? "\(cachedRows.count) \(cachedRows.count == 1 ? "model" : "models")"
             : "\(filteredRows.count) of \(cachedRows.count)"
         )
@@ -1024,17 +1068,18 @@ struct MacComposerModelPopover: View {
         commit()
       }
       .buttonStyle(MacActionButtonStyle(.primary, size: .small))
-      .keyboardShortcut((showingManualEntry || !trimmedQuery.isEmpty) ? nil : .defaultAction)
+      .keyboardShortcut((showingManualEntry || !effectiveQuery.isEmpty) ? nil : .defaultAction)
       .disabled(!canCommit)
     }
-    .padding(.horizontal, 14)
-    .frame(height: 42)
+    .padding(.horizontal, 12)
+    .frame(height: 40)
     .background(MacDesignTokens.Colors.surface.opacity(0.6))
   }
 
   private func selectAccount(_ id: ProviderAccountID) {
     guard id != accountID, !isSaving else { return }
     accountID = id
+    searchText = ""
     stagedManualModelIDs.removeAll()
     statusMessage = nil
     errorMessage = nil
@@ -1049,6 +1094,7 @@ struct MacComposerModelPopover: View {
       reasoning = nil
     }
     rebuildAccountRows()
+    searchFocused = showsSearchBar
   }
 
   private func rebuildAccountRows() {
@@ -1056,6 +1102,7 @@ struct MacComposerModelPopover: View {
     guard let accountID else {
       cachedRows = []
       filteredRows = []
+      searchText = ""
       return
     }
     let rows = MacComposerModelPickerSupport.makeRows(
@@ -1065,17 +1112,26 @@ struct MacComposerModelPopover: View {
       providers.capabilities(accountID: accountID, modelID: record.model.id)
     }
     cachedRows = rows
-    filteredRows = MacComposerModelPickerSupport.filterRows(rows, query: searchText)
+    let showSearch = MacComposerModelPickerSupport.showsSearchBar(modelCount: rows.count)
+    if !showSearch, !searchText.isEmpty {
+      searchText = ""
+    }
+    filteredRows = MacComposerModelPickerSupport.filterRows(
+      rows,
+      query: showSearch ? searchText : ""
+    )
   }
 
   private func toggleManualEntry() {
     showingManualEntry.toggle()
     if showingManualEntry {
-      manualModelDraft = filteredRows.isEmpty ? trimmedQuery : ""
+      manualModelDraft = filteredRows.isEmpty ? effectiveQuery : ""
       manualFieldFocused = true
     } else {
       manualModelDraft = ""
-      searchFocused = true
+      if showsSearchBar {
+        searchFocused = true
+      }
     }
   }
 
@@ -1099,7 +1155,9 @@ struct MacComposerModelPopover: View {
     showingManualEntry = false
     searchText = ""
     errorMessage = nil
-    searchFocused = true
+    if showsSearchBar {
+      searchFocused = true
+    }
   }
 
   private func applyReasoningChoice(_ choice: ReasoningChoice) {
@@ -1188,7 +1246,7 @@ struct MacComposerModelPopover: View {
   }
 }
 
-private struct MacComposerProviderRow: View {
+private struct MacComposerProviderPill: View {
   let account: ProviderAccount
   let subtitle: MacComposerModelPickerSupport.ProviderSubtitle?
   let isSelected: Bool
@@ -1197,86 +1255,82 @@ private struct MacComposerProviderRow: View {
 
   @State private var isHovered = false
 
+  private var tooltipText: String {
+    if let subtitle {
+      return "\(account.label) — \(subtitle.text)"
+    }
+    return account.label
+  }
+
   var body: some View {
     Button(action: action) {
-      HStack(spacing: 8) {
-        MacProviderMark(account: account, size: 22, isReady: isReady)
+      HStack(spacing: 5) {
+        MacProviderMark(account: account, size: 18, isReady: isReady)
 
-        VStack(alignment: .leading, spacing: 1.5) {
-          Text(account.label)
-            .font(.system(size: 12, weight: isSelected ? .semibold : .medium))
-            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-            .lineLimit(1)
+        Text(account.label)
+          .font(.system(size: 12, weight: isSelected ? .semibold : .medium))
+          .foregroundStyle(
+            isSelected ? MacDesignTokens.Colors.textPrimary : MacDesignTokens.Colors.textMuted
+          )
+          .lineLimit(1)
 
-          if let subtitle {
-            if subtitle.isWarning {
-              Label(subtitle.text, systemImage: "exclamationmark.triangle.fill")
-                .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(.orange)
-                .lineLimit(1)
-            } else {
-              Text(subtitle.text)
-                .font(.system(size: 10.5))
-                .foregroundStyle(MacDesignTokens.Colors.textMuted)
-                .lineLimit(1)
-            }
-          }
+        if subtitle?.isWarning == true {
+          Image(systemName: "exclamationmark.triangle.fill")
+            .font(.system(size: 9.5, weight: .semibold))
+            .foregroundStyle(.orange)
         }
-
-        Spacer(minLength: 0)
       }
       .padding(.horizontal, 8)
-      .padding(.vertical, 6)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .background(rowBackground, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-      .contentShape(Rectangle())
+      .frame(height: 28)
+      .background(pillBackground, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+      .overlay {
+        RoundedRectangle(cornerRadius: 7, style: .continuous)
+          .stroke(pillBorder, lineWidth: isSelected ? 1 : 0.75)
+      }
+      .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
     }
     .buttonStyle(.plain)
+    .help(tooltipText)
+    .accessibilityLabel(tooltipText)
+    .accessibilityAddTraits(isSelected ? .isSelected : [])
     .onHover { isHovered = $0 }
   }
 
-  private var rowBackground: Color {
+  private var pillBackground: Color {
     if isSelected { return MacDesignTokens.Colors.selection }
-    if isHovered { return Color.primary.opacity(0.05) }
-    return Color.clear
+    if isHovered { return Color.primary.opacity(0.06) }
+    return MacDesignTokens.Colors.surface
+  }
+
+  private var pillBorder: Color {
+    if isSelected { return MacDesignTokens.Colors.accent.opacity(0.75) }
+    return MacDesignTokens.Colors.separator.opacity(0.7)
   }
 }
 
-private struct MacComposerAddProviderRow: View {
+private struct MacComposerAddProviderPill: View {
   let action: () -> Void
 
   @State private var isHovered = false
 
   var body: some View {
     Button(action: action) {
-      HStack(spacing: 8) {
-        Image(systemName: "plus")
-          .font(.system(size: 11, weight: .semibold))
-          .foregroundStyle(MacDesignTokens.Colors.accent)
-          .frame(width: 22, height: 22)
-          .background(
-            MacDesignTokens.Colors.accentSoft,
-            in: RoundedRectangle(cornerRadius: 6, style: .continuous)
-          )
-
-        Text("Add Provider…")
-          .font(.system(size: 12, weight: .medium))
-          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-          .lineLimit(1)
-
-        Spacer(minLength: 0)
-      }
-      .padding(.horizontal, 8)
-      .padding(.vertical, 6)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .background(
-        isHovered ? Color.primary.opacity(0.05) : Color.clear,
-        in: RoundedRectangle(cornerRadius: 7, style: .continuous)
-      )
-      .contentShape(Rectangle())
+      Image(systemName: "plus")
+        .font(.system(size: 11.5, weight: .semibold))
+        .foregroundStyle(MacDesignTokens.Colors.accent)
+        .frame(width: 28, height: 28)
+        .background(
+          isHovered ? MacDesignTokens.Colors.accentSoft : MacDesignTokens.Colors.surface,
+          in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+        )
+        .overlay {
+          RoundedRectangle(cornerRadius: 7, style: .continuous)
+            .stroke(MacDesignTokens.Colors.separator.opacity(0.7), lineWidth: 0.75)
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
     }
     .buttonStyle(.plain)
-    .help("Open Providers to add or manage connections")
+    .help("Add or manage providers")
     .accessibilityLabel("Add Provider")
     .onHover { isHovered = $0 }
   }
@@ -1433,20 +1487,20 @@ private struct MacComposerReasoningChip: View {
   var body: some View {
     Button(action: action) {
       Text(title)
-        .font(.system(size: 11.5, weight: isSelected ? .semibold : .medium))
+        .font(.system(size: 11, weight: isSelected ? .semibold : .medium))
         .foregroundStyle(
           isSelected ? MacDesignTokens.Colors.textPrimary : MacDesignTokens.Colors.textMuted
         )
-        .padding(.horizontal, 10)
-        .frame(height: 26)
+        .padding(.horizontal, 8)
+        .frame(height: 24)
         .background(
           isSelected
             ? MacDesignTokens.Colors.accentSoft
             : Color.primary.opacity(isHovered ? 0.06 : 0.03),
-          in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+          in: RoundedRectangle(cornerRadius: 6, style: .continuous)
         )
         .overlay {
-          RoundedRectangle(cornerRadius: 7, style: .continuous)
+          RoundedRectangle(cornerRadius: 6, style: .continuous)
             .stroke(
               isSelected
                 ? MacDesignTokens.Colors.accent.opacity(0.75)
@@ -1454,7 +1508,7 @@ private struct MacComposerReasoningChip: View {
               lineWidth: isSelected ? 1 : 0.75
             )
         }
-        .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
     }
     .buttonStyle(.plain)
     .help(helpText)
