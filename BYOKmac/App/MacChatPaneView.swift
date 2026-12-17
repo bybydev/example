@@ -2386,10 +2386,10 @@ struct MacTranscriptView: View {
     switch readiness {
     case .noConnection:
       icon = "key.horizontal"
-      title = "No AI Providers"
+      title = "Welcome to BYOK Chat"
       description = activeProject.map {
         "Add an AI provider before starting a chat in \($0.name)."
-      } ?? "Add an API key for a cloud provider or connect a local server like Ollama or LM Studio."
+      } ?? "Connect a cloud API key or a local server like Ollama or LM Studio to start chatting."
       primaryLabel = "Add AI Provider"
       primaryIcon = "plus"
       primaryAction = manageProviders

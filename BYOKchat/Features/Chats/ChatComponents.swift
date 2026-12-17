@@ -2989,9 +2989,25 @@ nonisolated enum ChatInChatFindSupport {
 
       if parseListItem(line) != nil {
         var rawItems: [(kind: ChatInChatFindMarkdownListKind, rawIndent: Int, body: String)] = []
-        while index < lines.count, let item = parseListItem(lines[index]) {
-          rawItems.append(item)
-          index += 1
+        while index < lines.count {
+          if let item = parseListItem(lines[index]) {
+            rawItems.append(item)
+            index += 1
+          } else if lines[index].trimmingCharacters(in: .whitespaces).isEmpty {
+            var lookahead = index + 1
+            while lookahead < lines.count,
+              lines[lookahead].trimmingCharacters(in: .whitespaces).isEmpty
+            {
+              lookahead += 1
+            }
+            if lookahead < lines.count, parseListItem(lines[lookahead]) != nil {
+              index = lookahead
+            } else {
+              break
+            }
+          } else {
+            break
+          }
         }
         let levels = normalizedListIndentLevels(for: rawItems.map(\.rawIndent))
         let items = zip(rawItems, levels).map { entry, level in
@@ -3161,10 +3177,15 @@ nonisolated enum ChatInChatFindSupport {
     if let first = remainder.first, first == "-" || first == "*" || first == "+" {
       let afterMarker = remainder.index(after: remainder.startIndex)
       if afterMarker < remainder.endIndex, remainder[afterMarker] == " " || remainder[afterMarker] == "\t" {
-        let body = String(remainder[remainder.index(after: afterMarker)...])
+        var bodyStart = remainder.index(after: afterMarker)
+        while bodyStart < remainder.endIndex, remainder[bodyStart] == " " || remainder[bodyStart] == "\t" {
+          bodyStart = remainder.index(after: bodyStart)
+        }
+        let body = String(remainder[bodyStart...])
         if body.hasPrefix("[ ] ") || body.hasPrefix("[x] ") || body.hasPrefix("[X] ") {
           let completed = body.hasPrefix("[x] ") || body.hasPrefix("[X] ")
-          return (.task(completed: completed), rawIndent, String(body.dropFirst(4)))
+          let taskBody = body.dropFirst(4).drop(while: { $0 == " " || $0 == "\t" })
+          return (.task(completed: completed), rawIndent, String(taskBody))
         }
         return (.unordered, rawIndent, body)
       }
@@ -3182,7 +3203,11 @@ nonisolated enum ChatInChatFindSupport {
         let afterDelimiter = remainder.index(after: digitEnd)
         if afterDelimiter < remainder.endIndex, remainder[afterDelimiter] == " " || remainder[afterDelimiter] == "\t" {
           let marker = String(remainder[remainder.startIndex...digitEnd])
-          let body = String(remainder[remainder.index(after: afterDelimiter)...])
+          var bodyStart = remainder.index(after: afterDelimiter)
+          while bodyStart < remainder.endIndex, remainder[bodyStart] == " " || remainder[bodyStart] == "\t" {
+            bodyStart = remainder.index(after: bodyStart)
+          }
+          let body = String(remainder[bodyStart...])
           return (.ordered(marker), rawIndent, body)
         }
       }

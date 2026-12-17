@@ -2871,7 +2871,7 @@ extension ChatView {
       if project?.accountID != nil && defaultAccount == nil {
         return "Project connection unavailable"
       }
-      return "No AI Providers"
+      return "Welcome to BYOK Chat"
     case .missingCredential:
       return "Finish setting up \(defaultProvider?.displayName ?? defaultAccount?.label ?? "connection")"
     case .noModel:
@@ -2893,7 +2893,7 @@ extension ChatView {
         }
         return "Add an AI provider before starting a chat in \(project.name)."
       }
-      return "Add an API key for a cloud provider or connect a local server like Ollama or LM Studio."
+      return "Connect a cloud API key or a local server like Ollama or LM Studio to start chatting."
     case .missingCredential:
       return "\(defaultAccount?.label ?? "This connection") needs an API key before it can be used."
     case .noModel:

@@ -1300,17 +1300,33 @@ private struct HighlightedMarkdownSegmentView: View {
     let blocks = ChatInChatFindSupport.parseMarkdownBlocks(markdown)
     let offsets = blockOccurrenceOffsets(for: blocks)
 
-    VStack(alignment: .leading, spacing: 14) {
+    VStack(alignment: .leading, spacing: 0) {
       ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
         let localActive = localOccurrence(
           globalActive: activeFindOccurrence,
           startOffset: offsets[index].start,
           count: offsets[index].count
         )
+        let previousBlock = index > 0 ? blocks[index - 1] : nil
         renderBlock(block, localActiveOccurrence: localActive)
+          .padding(.top, blockTopPadding(for: block, after: previousBlock))
       }
     }
     .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+  }
+
+  private func blockTopPadding(
+    for block: ChatInChatFindMarkdownBlock,
+    after previous: ChatInChatFindMarkdownBlock?
+  ) -> CGFloat {
+    guard let previous else { return 0 }
+    if case .heading(let level, _) = block {
+      return level <= 2 ? round(bodyFontSize * 1.40) : round(bodyFontSize * 1.20)
+    }
+    if case .heading = previous {
+      return round(bodyFontSize * 0.55)
+    }
+    return 14
   }
 
   private func blockOccurrenceOffsets(
@@ -1390,7 +1406,6 @@ private struct HighlightedMarkdownSegmentView: View {
       .fixedSize(horizontal: false, vertical: true)
       .textSelection(.enabled)
       .tint(theme.accentColor)
-      .padding(.top, level <= 2 ? 10 : 6)
       .chatInChatFindScrollTarget(isActive: localActiveOccurrence != nil)
 
     case .blockquote(let text):
@@ -1430,7 +1445,9 @@ private struct HighlightedMarkdownSegmentView: View {
 
     case .list(let items):
       let itemOffsets = listItemOccurrenceOffsets(for: items)
-      VStack(alignment: .leading, spacing: 9) {
+      let itemSpacing = round(bodyFontSize * 0.55)
+      let markerToTextSpacing = round(bodyFontSize * 0.85)
+      VStack(alignment: .leading, spacing: itemSpacing) {
         ForEach(Array(items.enumerated()), id: \.offset) { index, item in
           let itemLocalActive = localOccurrence(
             globalActive: localActiveOccurrence,
@@ -1438,7 +1455,7 @@ private struct HighlightedMarkdownSegmentView: View {
             count: itemOffsets[index].count
           )
           let itemRelativeY = relativeOffset(for: item.body, localActiveOccurrence: itemLocalActive)
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
+          HStack(alignment: .firstTextBaseline, spacing: markerToTextSpacing) {
             listMarker(for: item)
             CitationPillRichText(
               attributed: highlightedInlineAttributed(
@@ -1587,16 +1604,23 @@ private struct HighlightedMarkdownSegmentView: View {
     let runs = Array(attributed.runs)
     for run in runs {
       let range = run.range
-      if let intent = run.inlinePresentationIntent, intent.contains(.code) {
-        let bold = isBold || intent.contains(.stronglyEmphasized)
-        attributed[range].swiftUI.font = .system(
-          size: max(11, fontSize * 0.87),
-          weight: bold ? .semibold : .regular,
-          design: .monospaced
-        )
-        attributed[range].swiftUI.backgroundColor = theme.primaryForegroundColor.opacity(
-          isDark ? 0.10 : 0.065
-        )
+      if let intent = run.inlinePresentationIntent {
+        if intent.contains(.code) {
+          let bold = isBold || intent.contains(.stronglyEmphasized)
+          attributed[range].swiftUI.font = .system(
+            size: max(11, fontSize * 0.87),
+            weight: bold ? .semibold : .regular,
+            design: .monospaced
+          )
+          attributed[range].swiftUI.backgroundColor = theme.primaryForegroundColor.opacity(
+            isDark ? 0.10 : 0.065
+          )
+        } else if !isBold, intent.contains(.stronglyEmphasized) {
+          let strongFont = Font.system(size: fontSize, weight: .semibold)
+          attributed[range].swiftUI.font = intent.contains(.emphasized)
+            ? strongFont.italic()
+            : strongFont
+        }
       }
       if run.link != nil {
         attributed[range].swiftUI.foregroundColor = theme.accentColor
