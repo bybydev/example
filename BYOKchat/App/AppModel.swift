@@ -369,6 +369,17 @@ final class MCPManagementModel {
       ?? MCPChatToolConfiguration()
   }
 
+  func activeToolCount(for conversationID: ConversationID) -> Int {
+    let config = chatConfiguration(for: conversationID)
+    return servers.reduce(0) { total, server in
+      guard server.isEnabled, config.isServerEnabled(server.id) else { return total }
+      let active = tools(for: server.id).filter {
+        config.policy(for: $0.exposedName) != .disabled
+      }.count
+      return total + active
+    }
+  }
+
   func hasChatOverride(_ conversationID: ConversationID) -> Bool {
     chatConfigurations[conversationID] != nil
   }
