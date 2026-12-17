@@ -82,7 +82,8 @@ struct MacSettingsView: View {
           )
           .frame(
             maxWidth: .infinity,
-            height: Self.themeTabHeight,
+            minHeight: Self.themeTabHeight,
+            maxHeight: Self.themeTabHeight,
             alignment: .top
           )
         }
