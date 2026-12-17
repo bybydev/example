@@ -277,8 +277,8 @@ struct BYOKmacApp: App {
       "Welcome to BYOK Chat",
       id: BYOKmacWindowID.onboarding,
       state: onboarding,
-      defaultWidth: 760,
-      defaultHeight: 468
+      defaultWidth: 800,
+      defaultHeight: 560
     ) {
       MacBYOKOnboardingView(onboarding: onboarding)
         .macAppTheme(model.themeStore, purchaseManager: purchases)
@@ -697,14 +697,23 @@ private struct MacBYOKOnboardingView: View {
 
   var body: some View {
     OnboardingView {
-      content
-        .id(onboarding.currentStep)
-        .transition(
-          reduceMotion ? .identity : .opacity.combined(with: .scale(scale: 0.985))
-        )
-        .padding(.top, 46)
-        .padding(.horizontal, 34)
-        .padding(.bottom, 68)
+      // The footer bar is stacked below this content, so the page must yield
+      // vertical space by scrolling instead of pushing the footer off-window.
+      GeometryReader { proxy in
+        ScrollView(.vertical) {
+          content
+            .padding(.top, 32)
+            .padding(.horizontal, 32)
+            .padding(.bottom, 24)
+            .frame(width: proxy.size.width)
+            .frame(minHeight: proxy.size.height)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+      }
+      .id(onboarding.currentStep)
+      .transition(
+        reduceMotion ? .identity : .opacity.combined(with: .scale(scale: 0.985))
+      )
     } leadingActions: {
       HStack(spacing: 8) {
         if onboarding.canGoBack {
@@ -741,12 +750,12 @@ private struct MacBYOKOnboardingView: View {
       .keyboardShortcut(.defaultAction)
     }
     .frame(
-      minWidth: 740,
-      idealWidth: 760,
-      maxWidth: 820,
-      minHeight: 468,
-      idealHeight: 468,
-      maxHeight: 520
+      minWidth: 640,
+      idealWidth: 800,
+      maxWidth: .infinity,
+      minHeight: 420,
+      idealHeight: 560,
+      maxHeight: .infinity
     )
     .background(MacDesignTokens.Colors.canvas, ignoresSafeAreaEdges: .all)
   }
@@ -865,6 +874,8 @@ private struct MacBYOKOnboardingView: View {
           Text(title)
             .font(.system(size: 26, weight: .bold, design: .rounded))
             .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+            .lineLimit(2)
+            .fixedSize(horizontal: false, vertical: true)
 
           Text(message)
             .font(.callout)
@@ -873,24 +884,36 @@ private struct MacBYOKOnboardingView: View {
         }
       }
 
-      Grid(alignment: .topLeading, horizontalSpacing: 18, verticalSpacing: 0) {
-        GridRow {
-          VStack(spacing: 10) {
-            ForEach(rows) { row in
-              onboardingRow(row)
-            }
-          }
-          .frame(maxWidth: .infinity, minHeight: 258, maxHeight: .infinity)
+      // Two columns when the window is wide enough; otherwise stack the demo
+      // below the feature rows. Ideal widths drive the ViewThatFits threshold.
+      ViewThatFits(in: .horizontal) {
+        HStack(alignment: .top, spacing: 18) {
+          onboardingFeatureColumn(rows)
+            .frame(minWidth: 300, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
 
           demo()
-            .frame(width: 306)
-            .frame(minHeight: 258, maxHeight: .infinity)
+            .frame(minWidth: 280, idealWidth: 306, maxWidth: 340, maxHeight: .infinity)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+
+        VStack(spacing: 14) {
+          onboardingFeatureColumn(rows)
+
+          demo()
+            .frame(maxWidth: .infinity, minHeight: 240)
         }
       }
-      .fixedSize(horizontal: false, vertical: true)
     }
-    .frame(maxWidth: 720, alignment: .leading)
+    .frame(maxWidth: 760, alignment: .leading)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+  }
+
+  private func onboardingFeatureColumn(_ rows: [OnboardingFeature]) -> some View {
+    VStack(spacing: 10) {
+      ForEach(rows) { row in
+        onboardingRow(row)
+      }
+    }
   }
 
   private func onboardingRow(_ feature: OnboardingFeature) -> some View {
