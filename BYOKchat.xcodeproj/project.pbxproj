@@ -13,6 +13,7 @@
 		0669A4FBCDF7264EB455ACF4 /* MacResponseImageScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5656A6351E0664494FE944 /* MacResponseImageScanner.swift */; };
 		06A439BE28C57D45D8563024 /* MasterReviewRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16AE6630FAD37A4DBE09E2E /* MasterReviewRegressionTests.swift */; };
 		0762E9B5D24BCC620EA7D6D1 /* OpenAICompatibleAdapterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32D95AAD029B72A851A6947F /* OpenAICompatibleAdapterTests.swift */; };
+		08729AB9F2825715694DD353 /* BYOKSeedFixturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B8816B7A454888DCB10EBA /* BYOKSeedFixturesTests.swift */; };
 		08BB4AA11AB6AEE511FCAB98 /* MCPRemoteRuntimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68505C89AFEFC9500D9D7EA4 /* MCPRemoteRuntimeTests.swift */; };
 		08F5A791EEF6F7634EE891A9 /* ProjectManagementModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF4F8BD82D6C421CD4C6A2D2 /* ProjectManagementModel.swift */; };
 		0A50084FD871EEF63058EB54 /* AttachmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1326DD8D58B2F5DF3C57E1AD /* AttachmentTests.swift */; };
@@ -537,6 +538,7 @@
 		F4BDCD9AFD3A74A4937B1CC0 /* MacAnalyticsGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAnalyticsGateView.swift; sourceTree = "<group>"; };
 		F5686F9385EF8A2A380B17ED /* BYOKScreenshotStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKScreenshotStudioView.swift; sourceTree = "<group>"; };
 		F56B08BF9EBBF2F207D901D0 /* MacProjectsWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacProjectsWorkspaceView.swift; sourceTree = "<group>"; };
+		F5B8816B7A454888DCB10EBA /* BYOKSeedFixturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKSeedFixturesTests.swift; sourceTree = "<group>"; };
 		F6D5096DC56499A3305C1745 /* UsageAnalyticsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageAnalyticsModel.swift; sourceTree = "<group>"; };
 		F7C8458452D5AD2D9F36ABFA /* MacProjectWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacProjectWorkflowTests.swift; sourceTree = "<group>"; };
 		FACF6B9B6BD68EA4F59C08DF /* MacHorizontalPassthroughScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacHorizontalPassthroughScrollView.swift; sourceTree = "<group>"; };
@@ -644,6 +646,7 @@
 				048D1A29F1A25E70CD7CDBC2 /* BYOKAnalyticsErrorClassifierTests.swift */,
 				DE2B9B627BED0BF8178900E0 /* BYOKCoreServicesTests.swift */,
 				2C727B8EE2D25572A66D8DF0 /* BYOKProPolicyTests.swift */,
+				F5B8816B7A454888DCB10EBA /* BYOKSeedFixturesTests.swift */,
 				5779F45BE5492D7D1659DE93 /* ChatContextManagementTests.swift */,
 				27A06A78A0567FD6BB9FC806 /* ChatContextOutputReserveTests.swift */,
 				E285AA83EE75D9720CCC4489 /* ChatContextToolLoopTests.swift */,
@@ -1326,6 +1329,7 @@
 				C2F791F56D65CB170F723692 /* BYOKCoreServicesTests.swift in Sources */,
 				5EFF461D520C1865F85DCF68 /* BYOKProAccessTests.swift in Sources */,
 				EC364B1032B3AC7170ACA4A0 /* BYOKProPolicyTests.swift in Sources */,
+				08729AB9F2825715694DD353 /* BYOKSeedFixturesTests.swift in Sources */,
 				BB4D898176D41F9B2E805526 /* CameraPhotoProcessorTests.swift in Sources */,
 				8E127AF940719C7522156EAA /* ChatContextManagementTests.swift in Sources */,
 				12F8FE7AEFD3390233FEF943 /* ChatContextOutputReserveTests.swift in Sources */,
@@ -1625,7 +1629,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 1.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hoangbkit.byokchat;
 				PRODUCT_NAME = BYOKchat;
 				SDKROOT = iphoneos;
@@ -1902,7 +1906,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 1.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hoangbkit.byokchat;
 				PRODUCT_NAME = BYOKchat;
 				SDKROOT = iphoneos;
