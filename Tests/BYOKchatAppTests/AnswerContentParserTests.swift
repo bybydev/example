@@ -630,17 +630,21 @@ struct AnswerContentParserTests {
     #expect(
       summary.steps.map(\.id) == [
         "round-r1-reasoning",
-        "round-r1-narration",
         "round-r1-call-call_1-0",
         "round-r1-call-call_2-1",
         "final-reasoning",
       ]
     )
+    if case .toolCall(_, _, _, let roundNote) = summary.steps[1] {
+      #expect(roundNote == "Running tools in parallel:")
+    } else {
+      Issue.record("Expected first tool call to carry round note")
+    }
     #expect(
       ChatAssistantActivityTimeline.summaryLabel(
         for: summary,
         persistedDurationSeconds: 1
-      ) == "Thought for 1s · 2 tool calls · 1 failed"
+      ) == "Thought for 1s · 2 tool calls (1 failed)"
     )
     #expect(
       ChatAssistantActivityTimeline.combinedReasoning(
@@ -737,11 +741,6 @@ struct AnswerContentParserTests {
     #expect(
       ChatAssistantActivityTimeline.summaryLabel(for: waiting, isStreaming: true)
         == "Waiting for approval · Local MCP · add"
-    )
-
-    #expect(
-      ChatAssistantActivityTimeline.reasoningPreview(for: "**Step 1:** Add numbers.")
-        == "Step 1: Add numbers."
     )
   }
 

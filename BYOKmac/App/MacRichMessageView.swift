@@ -614,7 +614,7 @@ nonisolated enum MacAssistantActivityTimeline {
       }
 
       let trimmedText = round.assistantText.trimmingCharacters(in: .whitespacesAndNewlines)
-      if !trimmedText.isEmpty {
+      if round.calls.isEmpty, !trimmedText.isEmpty {
         steps.append(
           .narration(
             id: "round-\(round.id)-narration",
@@ -634,7 +634,7 @@ nonisolated enum MacAssistantActivityTimeline {
             id: "round-\(round.id)-call-\(call.id)-\(callIndex)",
             call: call,
             result: result,
-            roundNote: round.assistantText
+            roundNote: callIndex == 0 ? trimmedText : ""
           )
         )
         toolCallCount += 1
@@ -725,37 +725,6 @@ nonisolated enum MacAssistantActivityTimeline {
     return blocks.joined(separator: "\n\n---\n\n")
   }
 
-  static func reasoningPreview(for text: String, maxLength: Int = 96) -> String? {
-    let lines = text.components(separatedBy: .newlines)
-    var cleanedParts: [String] = []
-    for rawLine in lines {
-      var line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !line.isEmpty else { continue }
-      while line.hasPrefix("#") {
-        line.removeFirst()
-      }
-      line = line.trimmingCharacters(in: .whitespaces)
-      for bullet in ["- ", "* ", "• "] where line.hasPrefix(bullet) {
-        line.removeFirst(bullet.count)
-      }
-      line = line.replacingOccurrences(of: "**", with: "")
-      line = line.replacingOccurrences(of: "__", with: "")
-      line = line.replacingOccurrences(of: "`", with: "")
-      let collapsed = line.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-      if !collapsed.isEmpty {
-        cleanedParts.append(collapsed)
-      }
-      if cleanedParts.joined(separator: " ").count >= maxLength {
-        break
-      }
-    }
-    let joined = cleanedParts.joined(separator: " ").trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !joined.isEmpty else { return nil }
-    guard joined.count > maxLength else { return joined }
-    let prefix = String(joined.prefix(maxLength - 1)).trimmingCharacters(in: .whitespacesAndNewlines)
-    return "\(prefix)…"
-  }
-
   static func summaryParts(
     for summary: Summary,
     persistedDurationSeconds: Int? = nil,
@@ -816,7 +785,7 @@ nonisolated enum MacAssistantActivityTimeline {
 
     let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
     let totalFailed = summary.failedToolCallCount + summary.failedWebSearchCount
-    let failureNote = totalFailed > 0 ? "\(totalFailed) failed" : nil
+    let failureNote = totalFailed > 0 ? "(\(totalFailed) failed)" : nil
     return (primary, failureNote)
   }
 
@@ -831,7 +800,7 @@ nonisolated enum MacAssistantActivityTimeline {
       isStreaming: isStreaming
     )
     if let failureNote = parts.failureNote {
-      return "\(parts.primary) · \(failureNote)"
+      return "\(parts.primary) \(failureNote)"
     }
     return parts.primary
   }
@@ -886,17 +855,16 @@ private struct MacAssistantActivityTimelineView: View {
             }
           }
           .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.leading, 19)
+          .padding(.leading, 12)
           .padding(.vertical, 2)
           .overlay(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 1, style: .continuous)
-              .fill(theme.separator.opacity(0.85))
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+              .fill(summary.hasFailures ? Color.orange.opacity(0.45) : theme.separator)
               .frame(width: 2)
-              .padding(.leading, 5.5)
-              .padding(.vertical, 3)
+              .padding(.vertical, 2)
               .accessibilityHidden(true)
           }
-          .padding(.top, 4)
+          .padding(.top, 6)
         }
       }
       .animation(.easeOut(duration: 0.15), value: isExpanded)
@@ -926,8 +894,12 @@ private struct MacAssistantActivityTimelineView: View {
             .controlSize(.mini)
         } else {
           Image(systemName: summary.primaryIconName)
-            .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(
+              summary.hasFailures
+                ? Color.orange
+                : (isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
+            )
         }
       }
       .frame(width: 13, height: 13)
@@ -941,16 +913,13 @@ private struct MacAssistantActivityTimelineView: View {
       if let failureNote = parts.failureNote {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 9.5, weight: .semibold))
+            .font(.system(size: 10.5, weight: .semibold))
             .accessibilityHidden(true)
           Text(failureNote)
-            .font(.system(size: 11, weight: .medium))
+            .font(.caption.weight(.medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
-        .padding(.horizontal, 6)
-        .padding(.vertical, 1.5)
-        .background(Color.orange.opacity(0.12), in: Capsule())
         .layoutPriority(1)
       }
 
@@ -980,7 +949,7 @@ private struct MacAssistantActivityTimelineView: View {
         textSize: reasoningTextSize,
         persistedDurationSeconds: (!embedded && isFinal) ? persistedDurationSeconds : nil,
         streamingSnapshot: isFinal ? streamingSnapshot : nil,
-        embeddedInTimeline: embedded,
+        showsDuration: !embedded,
         onExpandedChange: isFinal ? onFinalReasoningExpandedChange : nil
       )
 
@@ -996,16 +965,14 @@ private struct MacAssistantActivityTimelineView: View {
         call: call,
         result: result,
         displayName: displayName(call.name),
-        roundNote: roundNote,
-        embeddedInTimeline: embedded
+        roundNote: roundNote
       )
 
     case .activeToolCall(_, let call, let waitingForApproval):
       MacMCPToolRunningCard(
         call: call,
         displayName: displayName(call.name),
-        waitingForApproval: waitingForApproval,
-        embeddedInTimeline: embedded
+        waitingForApproval: waitingForApproval
       )
 
     case .webSearch(_, let activity):
@@ -1153,7 +1120,11 @@ private struct MacWebSearchActivityRow: View {
         } else {
           Image(systemName: "globe")
             .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(isHighlighted ? theme.textPrimary : theme.textMuted)
+            .foregroundStyle(
+              activity.status == .failed
+                ? Color.orange
+                : (isHighlighted ? theme.textPrimary : theme.textMuted)
+            )
         }
       }
       .frame(width: 13, height: 13)
@@ -1161,21 +1132,18 @@ private struct MacWebSearchActivityRow: View {
       Text(labelText)
         .font(.caption.weight(.medium))
         .foregroundStyle(isHighlighted ? theme.textPrimary : theme.textMuted)
-        .lineLimit(2)
+        .lineLimit(1)
 
       if activity.status == .failed {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 9.5, weight: .semibold))
+            .font(.system(size: 10.5, weight: .semibold))
             .accessibilityHidden(true)
           Text("Failed")
-            .font(.system(size: 11, weight: .medium))
+            .font(.caption.weight(.medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
-        .padding(.horizontal, 6)
-        .padding(.vertical, 1.5)
-        .background(Color.orange.opacity(0.12), in: Capsule())
         .layoutPriority(1)
       } else if let count = effectiveResultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
@@ -1479,7 +1447,7 @@ private struct MacReasoningDisclosure: View {
   var textSize: CGFloat = 13
   var persistedDurationSeconds: Int? = nil
   let streamingSnapshot: MacStreamingAnswerSnapshot?
-  var embeddedInTimeline: Bool = false
+  var showsDuration: Bool = true
   var onExpandedChange: ((Bool) -> Void)? = nil
 
   private static let longTraceCollapseThreshold = 600
@@ -1499,7 +1467,7 @@ private struct MacReasoningDisclosure: View {
     textSize: CGFloat = 13,
     persistedDurationSeconds: Int? = nil,
     streamingSnapshot: MacStreamingAnswerSnapshot? = nil,
-    embeddedInTimeline: Bool = false,
+    showsDuration: Bool = true,
     onExpandedChange: ((Bool) -> Void)? = nil
   ) {
     self.text = text
@@ -1507,7 +1475,7 @@ private struct MacReasoningDisclosure: View {
     self.textSize = textSize
     self.persistedDurationSeconds = persistedDurationSeconds
     self.streamingSnapshot = streamingSnapshot
-    self.embeddedInTimeline = embeddedInTimeline
+    self.showsDuration = showsDuration
     self.onExpandedChange = onExpandedChange
     _reasoningStartedAt = State(initialValue: isStreaming ? .now : nil)
     _reasoningFinishedAt = State(initialValue: nil)
@@ -1515,11 +1483,6 @@ private struct MacReasoningDisclosure: View {
 
   private var showsBottomCollapse: Bool {
     text.count > Self.longTraceCollapseThreshold
-  }
-
-  private var previewSnippet: String? {
-    guard embeddedInTimeline, !expanded, !isStreaming else { return nil }
-    return MacAssistantActivityTimeline.reasoningPreview(for: text)
   }
 
   var body: some View {
@@ -1642,17 +1605,14 @@ private struct MacReasoningDisclosure: View {
         .accessibilityLabel("Collapse reasoning")
       }
     }
-    .padding(.leading, 19)
+    .padding(.leading, 12)
     .padding(.vertical, 2)
     .overlay(alignment: .leading) {
-      if !embeddedInTimeline {
-        RoundedRectangle(cornerRadius: 1, style: .continuous)
-          .fill(MacDesignTokens.Colors.separator.opacity(0.85))
-          .frame(width: 2)
-          .padding(.leading, 5.5)
-          .padding(.vertical, 2)
-          .accessibilityHidden(true)
-      }
+      RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+        .fill(MacDesignTokens.Colors.separator)
+        .frame(width: 2)
+        .padding(.vertical, 2)
+        .accessibilityHidden(true)
     }
   }
 
@@ -1684,29 +1644,21 @@ private struct MacReasoningDisclosure: View {
           Text("Thinking…")
         }
       } else {
-        if let reasoningStartedAt, let reasoningFinishedAt, !embeddedInTimeline {
+        if let reasoningStartedAt, let reasoningFinishedAt, showsDuration {
           let elapsed = MacReasoningDurationFormatter.elapsedSeconds(
             from: reasoningStartedAt,
             to: reasoningFinishedAt
           )
           Text("Thought for \(MacReasoningDurationFormatter.format(seconds: elapsed))")
             .monospacedDigit()
-            .layoutPriority(1)
-        } else if let persistedDurationSeconds, persistedDurationSeconds > 0, !embeddedInTimeline {
+            .lineLimit(1)
+        } else if let persistedDurationSeconds, persistedDurationSeconds > 0, showsDuration {
           Text("Thought for \(MacReasoningDurationFormatter.format(seconds: persistedDurationSeconds))")
             .monospacedDigit()
-            .layoutPriority(1)
+            .lineLimit(1)
         } else {
           Text("Thought")
-            .layoutPriority(1)
-        }
-
-        if let previewSnippet {
-          Text(previewSnippet)
-            .font(.caption)
-            .foregroundStyle(MacDesignTokens.Colors.textMuted.opacity(0.75))
             .lineLimit(1)
-            .truncationMode(.tail)
         }
       }
 

@@ -3902,17 +3902,12 @@ struct MacMCPToolRunningCard: View {
   let call: ChatToolCall
   let displayName: String
   let waitingForApproval: Bool
-  var embeddedInTimeline: Bool = false
 
   @Environment(\.macAppTheme) private var theme
   @State private var expanded = false
   @State private var isHeaderHovered = false
   @State private var isInspectHovered = false
   @State private var showingInspector = false
-
-  private var argumentSummary: String? {
-    MacMCPToolCallPresentation.argumentSummary(for: call.arguments)
-  }
 
   private var hasArguments: Bool {
     MacMCPToolCallPresentation.hasArguments(call.arguments)
@@ -3974,19 +3969,16 @@ struct MacMCPToolRunningCard: View {
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.leading, 19)
+        .padding(.leading, 12)
         .padding(.vertical, 2)
         .overlay(alignment: .leading) {
-          if !embeddedInTimeline {
-            RoundedRectangle(cornerRadius: 1, style: .continuous)
-              .fill(theme.separator.opacity(0.85))
-              .frame(width: 2)
-              .padding(.leading, 5.5)
-              .padding(.vertical, 2)
-              .accessibilityHidden(true)
-          }
+          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+            .fill(waitingForApproval ? Color.orange.opacity(0.45) : theme.separator)
+            .frame(width: 2)
+            .padding(.vertical, 2)
+            .accessibilityHidden(true)
         }
-        .padding(.top, 5)
+        .padding(.top, 6)
       }
     }
     .animation(.easeOut(duration: 0.15), value: expanded)
@@ -4019,38 +4011,13 @@ struct MacMCPToolRunningCard: View {
         .font(.caption.weight(.semibold))
         .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
         .lineLimit(1)
+        .truncationMode(.tail)
+
+      Text(waitingForApproval ? "· Waiting for approval" : "· Running…")
+        .font(.caption.weight(.medium))
+        .foregroundStyle(waitingForApproval ? Color.orange : theme.textMuted)
+        .lineLimit(1)
         .layoutPriority(1)
-
-      if let argumentSummary {
-        Text(argumentSummary)
-          .font(.system(size: 11, design: .monospaced))
-          .foregroundStyle(theme.textMuted.opacity(0.85))
-          .lineLimit(1)
-          .truncationMode(.middle)
-          .padding(.horizontal, 5)
-          .padding(.vertical, 1)
-          .background(
-            Color.primary.opacity(0.045),
-            in: RoundedRectangle(cornerRadius: 4, style: .continuous)
-          )
-      }
-
-      if waitingForApproval {
-        Text("Waiting for approval")
-          .font(.system(size: 11, weight: .medium))
-          .foregroundStyle(Color.orange)
-          .lineLimit(1)
-          .padding(.horizontal, 6)
-          .padding(.vertical, 1.5)
-          .background(Color.orange.opacity(0.12), in: Capsule())
-          .layoutPriority(1)
-      } else {
-        Text("Running…")
-          .font(.caption.weight(.medium))
-          .foregroundStyle(theme.textMuted.opacity(0.85))
-          .lineLimit(1)
-          .layoutPriority(1)
-      }
 
       Image(systemName: "chevron.right")
         .font(.system(size: 10, weight: .semibold))
@@ -4095,7 +4062,6 @@ struct MacToolResultCard: View {
   let result: ChatToolResult?
   let displayName: String
   var roundNote: String = ""
-  var embeddedInTimeline: Bool = false
 
   @Environment(\.macAppTheme) private var theme
   @State private var expanded = false
@@ -4105,12 +4071,12 @@ struct MacToolResultCard: View {
 
   private var failed: Bool { result?.isError == true || result == nil }
 
-  private var argumentSummary: String? {
-    MacMCPToolCallPresentation.argumentSummary(for: call.arguments)
-  }
-
   private var hasArguments: Bool {
     MacMCPToolCallPresentation.hasArguments(call.arguments)
+  }
+
+  private var trimmedRoundNote: String {
+    roundNote.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
   private var argumentsText: String {
@@ -4173,42 +4139,29 @@ struct MacToolResultCard: View {
     HStack(spacing: 6) {
       Image(systemName: "wrench.and.screwdriver")
         .font(.system(size: 11, weight: .semibold))
-        .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
+        .foregroundStyle(
+          failed
+            ? Color.orange
+            : (isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
+        )
         .frame(width: 13, height: 13)
 
       Text(displayName)
         .font(.caption.weight(.semibold))
         .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
         .lineLimit(1)
-        .layoutPriority(1)
-
-      if let argumentSummary {
-        Text(argumentSummary)
-          .font(.system(size: 11, design: .monospaced))
-          .foregroundStyle(theme.textMuted.opacity(0.85))
-          .lineLimit(1)
-          .truncationMode(.middle)
-          .padding(.horizontal, 5)
-          .padding(.vertical, 1)
-          .background(
-            Color.primary.opacity(0.045),
-            in: RoundedRectangle(cornerRadius: 4, style: .continuous)
-          )
-      }
+        .truncationMode(.tail)
 
       if failed {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 9.5, weight: .semibold))
+            .font(.system(size: 10.5, weight: .semibold))
             .accessibilityHidden(true)
           Text("Failed")
-            .font(.system(size: 11, weight: .medium))
+            .font(.caption.weight(.medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
-        .padding(.horizontal, 6)
-        .padding(.vertical, 1.5)
-        .background(Color.orange.opacity(0.12), in: Capsule())
         .layoutPriority(1)
       }
 
@@ -4230,6 +4183,15 @@ struct MacToolResultCard: View {
 
   private var expandedDetails: some View {
     VStack(alignment: .leading, spacing: 8) {
+      if !trimmedRoundNote.isEmpty {
+        Text(trimmedRoundNote)
+          .font(.caption)
+          .foregroundStyle(theme.textMuted)
+          .lineSpacing(3)
+          .textSelection(.enabled)
+          .frame(maxWidth: .infinity, alignment: .leading)
+      }
+
       if hasArguments {
         MacMCPScrollableCodeBlock(
           title: "ARGUMENTS",
@@ -4257,17 +4219,14 @@ struct MacToolResultCard: View {
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
-    .padding(.leading, 19)
+    .padding(.leading, 12)
     .padding(.vertical, 2)
     .overlay(alignment: .leading) {
-      if !embeddedInTimeline {
-        RoundedRectangle(cornerRadius: 1, style: .continuous)
-          .fill(theme.separator.opacity(0.85))
-          .frame(width: 2)
-          .padding(.leading, 5.5)
-          .padding(.vertical, 2)
-          .accessibilityHidden(true)
-      }
+      RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+        .fill(failed ? Color.orange.opacity(0.45) : theme.separator)
+        .frame(width: 2)
+        .padding(.vertical, 2)
+        .accessibilityHidden(true)
     }
   }
 }

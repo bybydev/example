@@ -1563,15 +1563,10 @@ struct MCPToolRunningCard: View {
   let call: ChatToolCall
   let displayName: String
   let isWaitingForApproval: Bool
-  var embeddedInTimeline: Bool = false
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var expanded = false
   @State private var showingInspector = false
-
-  private var argumentSummary: String? {
-    MCPToolCallPresentation.argumentSummary(for: call.arguments)
-  }
 
   private var hasArguments: Bool {
     MCPToolCallPresentation.hasArguments(call.arguments)
@@ -1579,68 +1574,44 @@ struct MCPToolRunningCard: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      HStack(alignment: .top, spacing: 4) {
+      HStack(spacing: 4) {
         Button {
-          withAnimation(.snappy(duration: 0.2)) {
-            expanded.toggle()
-          }
+          expanded.toggle()
         } label: {
-          VStack(alignment: .leading, spacing: 2.5) {
-            HStack(spacing: 6) {
-              Group {
-                if isWaitingForApproval {
-                  Image(systemName: "hand.raised")
-                    .font(.system(size: 11.5, weight: .semibold))
-                    .foregroundStyle(Color.orange)
-                } else {
-                  ProgressView()
-                    .controlSize(.mini)
-                }
-              }
-              .frame(width: 14, height: 14)
-
-              Text(displayName)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-                .lineLimit(1)
-                .truncationMode(.tail)
-
+          HStack(spacing: 6) {
+            Group {
               if isWaitingForApproval {
-                Text("Waiting for approval")
-                  .font(.system(size: 11.5, weight: .medium))
+                Image(systemName: "hand.raised")
+                  .font(.system(size: 11.5, weight: .semibold))
                   .foregroundStyle(Color.orange)
-                  .lineLimit(1)
-                  .padding(.horizontal, 6.5)
-                  .padding(.vertical, 2)
-                  .background(Color.orange.opacity(0.12), in: Capsule())
-                  .layoutPriority(1)
               } else {
-                Text("Running…")
-                  .font(.system(size: 12, weight: .medium))
-                  .foregroundStyle(theme.secondaryForegroundColor.opacity(0.85))
-                  .lineLimit(1)
-                  .layoutPriority(1)
+                ProgressView()
+                  .controlSize(.mini)
               }
-
-              Spacer(minLength: 4)
-
-              Image(systemName: "chevron.right")
-                .font(.system(size: 10.5, weight: .semibold))
-                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-                .rotationEffect(.degrees(expanded ? 90 : 0))
             }
+            .frame(width: 14, height: 14)
 
-            if let argumentSummary {
-              Text(argumentSummary)
-                .font(.system(size: 11.5, design: .monospaced))
-                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .padding(.leading, 20)
-            }
+            Text(displayName)
+              .font(.system(size: 13, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .lineLimit(1)
+              .truncationMode(.tail)
+
+            Text(isWaitingForApproval ? "· Waiting for approval" : "· Running…")
+              .font(.system(size: 12.5, weight: .medium))
+              .foregroundStyle(isWaitingForApproval ? Color.orange : theme.secondaryForegroundColor)
+              .lineLimit(1)
+              .layoutPriority(1)
+
+            Image(systemName: "chevron.right")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .rotationEffect(.degrees(expanded ? 90 : 0))
+              .animation(.easeOut(duration: 0.15), value: expanded)
           }
+          .imageScale(.small)
           .padding(.vertical, 5)
-          .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+          .frame(minHeight: 32)
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1655,6 +1626,7 @@ struct MCPToolRunningCard: View {
           } label: {
             Image(systemName: "arrow.up.left.and.arrow.down.right")
               .font(.system(size: 11.5, weight: .semibold))
+              .imageScale(.small)
               .foregroundStyle(theme.secondaryForegroundColor)
               .frame(width: 32, height: 32)
               .contentShape(Rectangle())
@@ -1679,17 +1651,14 @@ struct MCPToolRunningCard: View {
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.leading, embeddedInTimeline ? 0 : 18)
+        .padding(.leading, 12)
         .padding(.vertical, 2)
         .overlay(alignment: .leading) {
-          if !embeddedInTimeline {
-            RoundedRectangle(cornerRadius: 1, style: .continuous)
-              .fill(theme.borderColor)
-              .frame(width: 2)
-              .padding(.leading, 6)
-              .padding(.vertical, 2)
-              .accessibilityHidden(true)
-          }
+          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+            .fill(isWaitingForApproval ? Color.orange.opacity(0.45) : theme.borderColor)
+            .frame(width: 2)
+            .padding(.vertical, 2)
+            .accessibilityHidden(true)
         }
         .padding(.top, 4)
       }
@@ -1711,7 +1680,6 @@ struct MCPToolResultRow: View {
   let result: ChatToolResult?
   let displayName: String
   var roundNote: String = ""
-  var embeddedInTimeline: Bool = false
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var expanded = false
@@ -1719,70 +1687,58 @@ struct MCPToolResultRow: View {
 
   private var failed: Bool { result?.isError == true || result == nil }
 
-  private var argumentSummary: String? {
-    MCPToolCallPresentation.argumentSummary(for: call.arguments)
-  }
-
   private var hasArguments: Bool {
     MCPToolCallPresentation.hasArguments(call.arguments)
   }
 
+  private var trimmedRoundNote: String {
+    roundNote.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      HStack(alignment: .top, spacing: 4) {
+      HStack(spacing: 4) {
         Button {
-          withAnimation(.snappy(duration: 0.2)) {
-            expanded.toggle()
-          }
+          expanded.toggle()
         } label: {
-          VStack(alignment: .leading, spacing: 2.5) {
-            HStack(spacing: 6) {
-              Image(systemName: "wrench.and.screwdriver")
-                .font(.system(size: 11.5, weight: .semibold))
-                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-                .frame(width: 14, height: 14)
+          HStack(spacing: 6) {
+            Image(systemName: "wrench.and.screwdriver")
+              .font(.system(size: 11.5, weight: .semibold))
+              .foregroundStyle(
+                failed
+                  ? Color.orange
+                  : (expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              )
+              .frame(width: 14, height: 14)
 
-              Text(displayName)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-                .lineLimit(1)
-                .truncationMode(.tail)
+            Text(displayName)
+              .font(.system(size: 13, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .lineLimit(1)
+              .truncationMode(.tail)
 
-              if failed {
-                HStack(spacing: 3) {
-                  Image(systemName: "exclamationmark.triangle")
-                    .font(.system(size: 10, weight: .semibold))
-                    .accessibilityHidden(true)
-                  Text("Failed")
-                    .font(.system(size: 11.5, weight: .medium))
-                    .lineLimit(1)
-                }
-                .foregroundStyle(Color.orange)
-                .padding(.horizontal, 6.5)
-                .padding(.vertical, 2)
-                .background(Color.orange.opacity(0.12), in: Capsule())
-                .layoutPriority(1)
+            if failed {
+              HStack(spacing: 3) {
+                Image(systemName: "exclamationmark.triangle")
+                  .font(.system(size: 11, weight: .semibold))
+                  .accessibilityHidden(true)
+                Text("Failed")
+                  .font(.system(size: 12.5, weight: .medium))
+                  .lineLimit(1)
               }
-
-              Spacer(minLength: 4)
-
-              Image(systemName: "chevron.right")
-                .font(.system(size: 10.5, weight: .semibold))
-                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-                .rotationEffect(.degrees(expanded ? 90 : 0))
+              .foregroundStyle(Color.orange)
+              .layoutPriority(1)
             }
 
-            if let argumentSummary {
-              Text(argumentSummary)
-                .font(.system(size: 11.5, design: .monospaced))
-                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .padding(.leading, 20)
-            }
+            Image(systemName: "chevron.right")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+              .rotationEffect(.degrees(expanded ? 90 : 0))
+              .animation(.easeOut(duration: 0.15), value: expanded)
           }
+          .imageScale(.small)
           .padding(.vertical, 5)
-          .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+          .frame(minHeight: 32)
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1795,6 +1751,7 @@ struct MCPToolResultRow: View {
           } label: {
             Image(systemName: "arrow.up.left.and.arrow.down.right")
               .font(.system(size: 11.5, weight: .semibold))
+              .imageScale(.small)
               .foregroundStyle(theme.secondaryForegroundColor)
               .frame(width: 32, height: 32)
               .contentShape(Rectangle())
@@ -1806,6 +1763,15 @@ struct MCPToolResultRow: View {
 
       if expanded {
         VStack(alignment: .leading, spacing: 8) {
+          if !trimmedRoundNote.isEmpty {
+            Text(trimmedRoundNote)
+              .font(.system(size: 13))
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .lineSpacing(3)
+              .textSelection(.enabled)
+              .frame(maxWidth: .infinity, alignment: .leading)
+          }
+
           if hasArguments {
             MCPPayloadBlock(
               title: "ARGUMENTS",
@@ -1833,17 +1799,14 @@ struct MCPToolResultRow: View {
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.leading, embeddedInTimeline ? 0 : 18)
+        .padding(.leading, 12)
         .padding(.vertical, 2)
         .overlay(alignment: .leading) {
-          if !embeddedInTimeline {
-            RoundedRectangle(cornerRadius: 1, style: .continuous)
-              .fill(theme.borderColor)
-              .frame(width: 2)
-              .padding(.leading, 6)
-              .padding(.vertical, 2)
-              .accessibilityHidden(true)
-          }
+          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+            .fill(failed ? Color.orange.opacity(0.45) : theme.borderColor)
+            .frame(width: 2)
+            .padding(.vertical, 2)
+            .accessibilityHidden(true)
         }
         .padding(.top, 4)
       }

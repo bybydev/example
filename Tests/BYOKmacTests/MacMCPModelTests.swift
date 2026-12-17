@@ -714,17 +714,16 @@ struct MacMCPModelTests {
     #expect(summary.reasoningCount == 3)
     #expect(summary.toolCallCount == 3)
     #expect(summary.failedToolCallCount == 1)
-    #expect(summary.narrationCount == 1)
+    #expect(summary.narrationCount == 0)
     #expect(summary.hasFinalReasoning == true)
     #expect(summary.hasFailures == true)
     #expect(summary.allToolCallsFailed == false)
     #expect(summary.primaryIconName == "brain")
-    #expect(summary.steps.count == 7)
+    #expect(summary.steps.count == 6)
 
     #expect(
       summary.steps.map(\.id) == [
         "round-r1-reasoning",
-        "round-r1-narration",
         "round-r1-call-call_1-0",
         "round-r1-call-call_2-1",
         "round-r2-reasoning",
@@ -732,13 +731,18 @@ struct MacMCPModelTests {
         "final-reasoning",
       ]
     )
+    if case .toolCall(_, _, _, let roundNote) = summary.steps[1] {
+      #expect(roundNote == "Checking v1 docs and 7-day metrics.")
+    } else {
+      Issue.record("Expected first tool call to carry round note")
+    }
 
     #expect(
       MacAssistantActivityTimeline.summaryLabel(
         for: summary,
         persistedDurationSeconds: 7,
         isStreaming: false
-      ) == "Thought for 7s · 3 tool calls · 1 failed"
+      ) == "Thought for 7s · 3 tool calls (1 failed)"
     )
 
     #expect(
@@ -843,7 +847,7 @@ struct MacMCPModelTests {
     #expect(items[2].domain == "example.com")
   }
 
-  @Test func activityTimelineMorphsUnifiedHeaderAcrossActiveToolsApprovalAndReasoningPreview() {
+  @Test func activityTimelineMorphsUnifiedHeaderAcrossActiveToolsAndApproval() {
     let call1 = ChatToolCall(id: "c1", name: "local_add", arguments: .object(["a": .number(1)]))
     let call2 = ChatToolCall(id: "c2", name: "local_mul", arguments: .object(["b": .number(2)]))
 
@@ -881,11 +885,6 @@ struct MacMCPModelTests {
     #expect(
       MacAssistantActivityTimeline.summaryLabel(for: runningTwo, isStreaming: true)
         == "Running 2 tools…"
-    )
-
-    #expect(
-      MacAssistantActivityTimeline.reasoningPreview(for: "## Plan\n- **Check** `a + b` first.\nNext line")
-        == "Plan Check a + b first. Next line"
     )
   }
 }

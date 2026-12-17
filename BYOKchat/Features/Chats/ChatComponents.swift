@@ -1555,7 +1555,7 @@ nonisolated enum ChatAssistantActivityTimeline {
       }
 
       let trimmedText = round.assistantText.trimmingCharacters(in: .whitespacesAndNewlines)
-      if !trimmedText.isEmpty {
+      if round.calls.isEmpty, !trimmedText.isEmpty {
         steps.append(
           .narration(
             id: "round-\(round.id)-narration",
@@ -1575,7 +1575,7 @@ nonisolated enum ChatAssistantActivityTimeline {
             id: "round-\(round.id)-call-\(call.id)-\(callIndex)",
             call: call,
             result: result,
-            roundNote: round.assistantText
+            roundNote: callIndex == 0 ? trimmedText : ""
           )
         )
         toolCallCount += 1
@@ -1666,37 +1666,6 @@ nonisolated enum ChatAssistantActivityTimeline {
     return blocks.joined(separator: "\n\n---\n\n")
   }
 
-  static func reasoningPreview(for text: String, maxLength: Int = 84) -> String? {
-    let lines = text.components(separatedBy: .newlines)
-    var cleanedParts: [String] = []
-    for rawLine in lines {
-      var line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !line.isEmpty else { continue }
-      while line.hasPrefix("#") {
-        line.removeFirst()
-      }
-      line = line.trimmingCharacters(in: .whitespaces)
-      for bullet in ["- ", "* ", "• "] where line.hasPrefix(bullet) {
-        line.removeFirst(bullet.count)
-      }
-      line = line.replacingOccurrences(of: "**", with: "")
-      line = line.replacingOccurrences(of: "__", with: "")
-      line = line.replacingOccurrences(of: "`", with: "")
-      let collapsed = line.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-      if !collapsed.isEmpty {
-        cleanedParts.append(collapsed)
-      }
-      if cleanedParts.joined(separator: " ").count >= maxLength {
-        break
-      }
-    }
-    let joined = cleanedParts.joined(separator: " ").trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !joined.isEmpty else { return nil }
-    guard joined.count > maxLength else { return joined }
-    let prefix = String(joined.prefix(maxLength - 1)).trimmingCharacters(in: .whitespacesAndNewlines)
-    return "\(prefix)…"
-  }
-
   static func summaryParts(
     for summary: Summary,
     persistedDurationSeconds: Int? = nil,
@@ -1757,7 +1726,7 @@ nonisolated enum ChatAssistantActivityTimeline {
 
     let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
     let totalFailed = summary.failedToolCallCount + summary.failedWebSearchCount
-    let failureNote = totalFailed > 0 ? "\(totalFailed) failed" : nil
+    let failureNote = totalFailed > 0 ? "(\(totalFailed) failed)" : nil
     return (primary, failureNote)
   }
 
@@ -1772,7 +1741,7 @@ nonisolated enum ChatAssistantActivityTimeline {
       isStreaming: isStreaming
     )
     if let failureNote = parts.failureNote {
-      return "\(parts.primary) · \(failureNote)"
+      return "\(parts.primary) \(failureNote)"
     }
     return parts.primary
   }
@@ -1793,9 +1762,7 @@ private struct ChatAssistantActivityTimelineView: View {
     } else {
       VStack(alignment: .leading, spacing: 0) {
         Button {
-          withAnimation(.snappy(duration: 0.2)) {
-            isExpanded.toggle()
-          }
+          isExpanded.toggle()
         } label: {
           summaryHeaderLabel
         }
@@ -1810,23 +1777,22 @@ private struct ChatAssistantActivityTimelineView: View {
         .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
         if isExpanded {
-          VStack(alignment: .leading, spacing: 3) {
+          VStack(alignment: .leading, spacing: 2) {
             ForEach(summary.steps) { step in
               stepView(step, embedded: true)
             }
           }
           .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.leading, 18)
+          .padding(.leading, 12)
           .padding(.vertical, 2)
           .overlay(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 1, style: .continuous)
-              .fill(theme.borderColor)
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+              .fill(summary.hasFailures ? Color.orange.opacity(0.45) : theme.borderColor)
               .frame(width: 2)
-              .padding(.leading, 6)
-              .padding(.vertical, 3)
+              .padding(.vertical, 2)
               .accessibilityHidden(true)
           }
-          .padding(.top, 2)
+          .padding(.top, 4)
         }
       }
     }
@@ -1851,7 +1817,11 @@ private struct ChatAssistantActivityTimelineView: View {
         } else {
           Image(systemName: summary.primaryIconName)
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+            .foregroundStyle(
+              summary.hasFailures
+                ? Color.orange
+                : (isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+            )
         }
       }
       .frame(width: 14, height: 14)
@@ -1859,34 +1829,30 @@ private struct ChatAssistantActivityTimelineView: View {
       Text(parts.primary)
         .font(.system(size: 13, weight: .semibold))
         .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-        .lineLimit(2)
-        .multilineTextAlignment(.leading)
+        .lineLimit(1)
 
       if let failureNote = parts.failureNote {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 10, weight: .semibold))
+            .font(.system(size: 11, weight: .semibold))
             .accessibilityHidden(true)
           Text(failureNote)
-            .font(.system(size: 11.5, weight: .medium))
+            .font(.system(size: 12.5, weight: .medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
-        .padding(.horizontal, 6.5)
-        .padding(.vertical, 2)
-        .background(Color.orange.opacity(0.12), in: Capsule())
         .layoutPriority(1)
       }
-
-      Spacer(minLength: 4)
 
       Image(systemName: "chevron.right")
         .font(.system(size: 10.5, weight: .semibold))
         .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         .rotationEffect(.degrees(isExpanded ? 90 : 0))
+        .animation(.easeOut(duration: 0.15), value: isExpanded)
     }
+    .imageScale(.small)
     .padding(.vertical, 6)
-    .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+    .frame(minHeight: 34)
     .contentShape(Rectangle())
   }
 
@@ -1897,8 +1863,7 @@ private struct ChatAssistantActivityTimelineView: View {
       ChatInlineReasoningDisclosure(
         text: text,
         isStreaming: isFinal && isStreaming,
-        persistedDurationSeconds: (!embedded && isFinal) ? persistedDurationSeconds : nil,
-        embeddedInTimeline: embedded
+        persistedDurationSeconds: (!embedded && isFinal) ? persistedDurationSeconds : nil
       )
 
     case .narration(_, let text):
@@ -1909,16 +1874,14 @@ private struct ChatAssistantActivityTimelineView: View {
         call: call,
         result: result,
         displayName: displayName(call.name),
-        roundNote: roundNote,
-        embeddedInTimeline: embedded
+        roundNote: roundNote
       )
 
     case .activeToolCall(_, let call, let waitingForApproval):
       MCPToolRunningCard(
         call: call,
         displayName: displayName(call.name),
-        isWaitingForApproval: waitingForApproval,
-        embeddedInTimeline: embedded
+        isWaitingForApproval: waitingForApproval
       )
 
     case .webSearch(_, let activity):
@@ -2047,13 +2010,11 @@ private struct ChatWebSearchActivityRow: View {
     if hasExpandableResults {
       VStack(alignment: .leading, spacing: 0) {
         Button {
-          withAnimation(.snappy(duration: 0.2)) {
-            isExpanded.toggle()
-          }
+          isExpanded.toggle()
         } label: {
           rowContent(interactive: true)
             .padding(.vertical, 5)
-            .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+            .frame(minHeight: 34)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -2082,7 +2043,11 @@ private struct ChatWebSearchActivityRow: View {
         } else {
           Image(systemName: "globe")
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+            .foregroundStyle(
+              activity.status == .failed
+                ? Color.orange
+                : (isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+            )
         }
       }
       .frame(width: 14, height: 14)
@@ -2090,21 +2055,18 @@ private struct ChatWebSearchActivityRow: View {
       Text(labelText)
         .font(.system(size: 13, weight: .medium))
         .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-        .lineLimit(2)
+        .lineLimit(1)
 
       if activity.status == .failed {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 10, weight: .semibold))
+            .font(.system(size: 11, weight: .semibold))
             .accessibilityHidden(true)
           Text("Failed")
-            .font(.system(size: 11.5, weight: .medium))
+            .font(.system(size: 12.5, weight: .medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
-        .padding(.horizontal, 6.5)
-        .padding(.vertical, 2)
-        .background(Color.orange.opacity(0.12), in: Capsule())
         .layoutPriority(1)
       } else if let count = effectiveResultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
@@ -2119,15 +2081,15 @@ private struct ChatWebSearchActivityRow: View {
       }
 
       if interactive {
-        Spacer(minLength: 4)
-
         Image(systemName: "chevron.right")
           .font(.system(size: 10.5, weight: .semibold))
           .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
           .rotationEffect(.degrees(isExpanded ? 90 : 0))
+          .animation(.easeOut(duration: 0.15), value: isExpanded)
           .layoutPriority(1)
       }
     }
+    .imageScale(.small)
   }
 }
 
@@ -2261,7 +2223,6 @@ private struct ChatInlineReasoningDisclosure: View {
   let text: String
   let isStreaming: Bool
   let persistedDurationSeconds: Int?
-  var embeddedInTimeline: Bool = false
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var expanded = false
@@ -2271,24 +2232,17 @@ private struct ChatInlineReasoningDisclosure: View {
     if isStreaming {
       return "Thinking…"
     }
-    if let persistedDurationSeconds, persistedDurationSeconds > 0, !embeddedInTimeline {
+    if let persistedDurationSeconds, persistedDurationSeconds > 0 {
       return "Thought for \(ChatReasoningDurationFormatter.format(seconds: persistedDurationSeconds))"
     }
     return "Thought"
-  }
-
-  private var previewSnippet: String? {
-    guard embeddedInTimeline, !expanded, !isStreaming else { return nil }
-    return ChatAssistantActivityTimeline.reasoningPreview(for: text)
   }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 4) {
         Button {
-          withAnimation(.snappy(duration: 0.2)) {
-            expanded.toggle()
-          }
+          expanded.toggle()
         } label: {
           HStack(spacing: 6) {
             Group {
@@ -2311,27 +2265,19 @@ private struct ChatInlineReasoningDisclosure: View {
                 }
             } else {
               Text(title)
-                .layoutPriority(1)
-
-              if let previewSnippet {
-                Text(previewSnippet)
-                  .font(.system(size: 12.5, weight: .regular))
-                  .foregroundStyle(theme.secondaryForegroundColor.opacity(0.75))
-                  .lineLimit(1)
-                  .truncationMode(.tail)
-              }
+                .lineLimit(1)
             }
-
-            Spacer(minLength: 4)
 
             Image(systemName: "chevron.right")
               .font(.system(size: 10.5, weight: .semibold))
               .rotationEffect(.degrees(expanded ? 90 : 0))
+              .animation(.easeOut(duration: 0.15), value: expanded)
           }
+          .imageScale(.small)
           .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
           .padding(.vertical, 5)
-          .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+          .frame(minHeight: 32)
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -2346,6 +2292,7 @@ private struct ChatInlineReasoningDisclosure: View {
           } label: {
             Image(systemName: "arrow.up.left.and.arrow.down.right")
               .font(.system(size: 11.5, weight: .semibold))
+              .imageScale(.small)
               .foregroundStyle(theme.secondaryForegroundColor)
               .frame(width: 32, height: 32)
               .contentShape(Rectangle())
@@ -2362,17 +2309,14 @@ private struct ChatInlineReasoningDisclosure: View {
           .lineSpacing(4)
           .textSelection(.enabled)
           .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.leading, embeddedInTimeline ? 20 : 18)
+          .padding(.leading, 12)
           .padding(.vertical, 4)
           .overlay(alignment: .leading) {
-            if !embeddedInTimeline {
-              RoundedRectangle(cornerRadius: 1, style: .continuous)
-                .fill(theme.borderColor)
-                .frame(width: 2)
-                .padding(.leading, 6)
-                .padding(.vertical, 2)
-                .accessibilityHidden(true)
-            }
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+              .fill(theme.borderColor)
+              .frame(width: 2)
+              .padding(.vertical, 2)
+              .accessibilityHidden(true)
           }
           .padding(.top, 2)
       }
