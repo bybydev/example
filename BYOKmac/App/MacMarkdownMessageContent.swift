@@ -3209,6 +3209,7 @@ private actor MacSyntaxHighlighting {
     let mutable = NSMutableAttributedString(attributedString: value)
     let fullRange = NSRange(location: 0, length: mutable.length)
     mutable.removeAttribute(.backgroundColor, range: fullRange)
+    mutable.removeAttribute(.paragraphStyle, range: fullRange)
     applySystemMonospacedFont(to: mutable, size: CGFloat(roundedSize))
     if normalizedLanguage == "diff" {
       applyDiffLineTinting(to: mutable, isDark: isDark)

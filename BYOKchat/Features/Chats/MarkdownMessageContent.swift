@@ -502,7 +502,7 @@ struct MarkdownMessageContent: View {
       .paragraph { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
+          .relativeLineSpacing(.em(0.25))
           .markdownMargin(top: .zero, bottom: .em(0.95))
       }
       .blockquote { configuration in
@@ -515,7 +515,7 @@ struct MarkdownMessageContent: View {
             .markdownTextStyle {
               ForegroundColor(theme.secondaryForegroundColor)
             }
-            .relativeLineSpacing(.em(0.18))
+            .relativeLineSpacing(.em(0.25))
             .relativePadding(.horizontal, length: .em(0.9))
             .relativePadding(.vertical, length: .em(0.62))
         }
@@ -530,7 +530,7 @@ struct MarkdownMessageContent: View {
       .listItem { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
+          .relativeLineSpacing(.em(0.25))
           .markdownMargin(top: .em(0.55))
       }
       .bulletedListMarker { configuration in
@@ -761,7 +761,7 @@ private struct HighlightedMarkdownSegmentView: View {
         )
         .font(.system(size: bodyFontSize))
         .foregroundStyle(theme.secondaryForegroundColor)
-        .lineSpacing(bodyFontSize * 0.18)
+        .lineSpacing(bodyFontSize * 0.25)
         .fixedSize(horizontal: false, vertical: true)
         .textSelection(.enabled)
         .tint(theme.accentColor)
@@ -800,7 +800,7 @@ private struct HighlightedMarkdownSegmentView: View {
             )
             .font(.system(size: bodyFontSize))
             .foregroundStyle(theme.primaryForegroundColor)
-            .lineSpacing(bodyFontSize * 0.18)
+            .lineSpacing(bodyFontSize * 0.25)
             .fixedSize(horizontal: false, vertical: true)
             .textSelection(.enabled)
             .tint(theme.accentColor)
@@ -826,7 +826,7 @@ private struct HighlightedMarkdownSegmentView: View {
       )
       .font(.system(size: bodyFontSize))
       .foregroundStyle(theme.primaryForegroundColor)
-      .lineSpacing(bodyFontSize * 0.18)
+      .lineSpacing(bodyFontSize * 0.25)
       .fixedSize(horizontal: false, vertical: true)
       .textSelection(.enabled)
       .tint(theme.accentColor)

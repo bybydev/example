@@ -11,6 +11,8 @@ struct MacProAccessTests {
     let configuration = MacThemeFoundation.configuration
 
     #expect(configuration.themes.count == 13)
+    #expect(configuration.themes.map(\.id) == MacThemes.all.map(\.id))
+    #expect(Set(configuration.themes.map(\.id)) == Set(MacAppThemeCatalog.allBuiltIn.map(\.id)))
     #expect(configuration.defaultThemeID == .githubLight)
     #expect(!configuration.isProTheme(.githubDarkDimmed))
     #expect(!configuration.isProTheme(.githubLight))

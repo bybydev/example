@@ -88,6 +88,7 @@ enum MacDesignTokens {
     static var textMuted: Color { palette.textMuted }
     static var accent: Color { palette.accent }
     static var accentSoft: Color { palette.accentSoft }
+    static var accentForeground: Color { palette.accentForeground }
     static var codeSurface: Color { palette.codeSurface }
   }
 }
@@ -524,7 +525,7 @@ private struct MacActionButtonStyleBody<Label: View>: View {
   private var foreground: Color {
     switch variant {
     case .primary:
-      Color.white
+      tint == nil ? MacDesignTokens.Colors.accentForeground : Color.white
     case .secondary, .subtle:
       MacDesignTokens.Colors.textPrimary
     case .destructive:

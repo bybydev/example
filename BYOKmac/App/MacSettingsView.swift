@@ -478,7 +478,7 @@ private struct MacIOSAppPromoCard: View {
           Button("View on App Store") {
             NSWorkspace.shared.open(MacPurchaseStore.appStoreURL)
           }
-          .buttonStyle(MacActionButtonStyle(.primary, tint: theme.accent))
+          .buttonStyle(MacActionButtonStyle(.primary))
           .padding(.top, 10)
         }
 

@@ -232,6 +232,7 @@ private struct HighlightedCodeText: View {
           .font(.system(size: fontSize, design: .monospaced))
       }
     }
+    .lineSpacing(round(fontSize * 0.30))
     .fixedSize(horizontal: true, vertical: true)
     .textSelection(.enabled)
     .chatInChatFindScrollTarget(
@@ -323,6 +324,7 @@ private actor SyntaxHighlighting {
     let mutable = NSMutableAttributedString(attributedString: value)
     let fullRange = NSRange(location: 0, length: mutable.length)
     mutable.removeAttribute(.backgroundColor, range: fullRange)
+    mutable.removeAttribute(.paragraphStyle, range: fullRange)
     let rendered = AttributedString(mutable)
 
     cache[key] = rendered
