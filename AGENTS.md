@@ -5,3 +5,4 @@
 - This project use xcodegen so don't edit xcodeproj directly.
 - When i say commit add all changed files.
 - Can write review, hands-off, plan, checklist into tmp folder.
+- Design decision (iOS and macOS): The centered floating scroll-to-bottom button (`↓`) placement is intentional and final — never suggest moving it, mention it in reviews, or touch it.

@@ -1287,9 +1287,10 @@ enum MacStreamingTailFormatter {
     let supSize = max(9.5, round(baseFontSize * 0.68))
     let supBaseline = round(baseFontSize * 0.34)
     let supColor = muted ? mutedColor : accentColor
-    let citationSize = max(10, round(baseFontSize * 0.70))
-    let citationBaseline = round(baseFontSize * 0.11)
-    let citationColor = muted ? mutedColor : accentColor
+    let citationSize = max(9.5, round(baseFontSize * 0.67))
+    let citationBaseline = round(baseFontSize * 0.12)
+    let citationColor = mutedColor
+    let citationBackground = foregroundColor.opacity(0.09)
     let footnoteRegex = hasFootnoteRefs ? MacAnswerContentParser.inlineFootnoteReferenceRegex : nil
     var output = AttributedString()
 
@@ -1302,10 +1303,10 @@ enum MacStreamingTailFormatter {
       {
         var pill = AttributedString("\u{00A0}\(citationLabel)\u{00A0}")
         pill.link = link
-        pill.swiftUI.font = .system(size: citationSize, weight: .semibold).monospacedDigit()
+        pill.swiftUI.font = .system(size: citationSize, weight: .medium).monospacedDigit()
         pill.swiftUI.baselineOffset = citationBaseline
         pill.swiftUI.foregroundColor = citationColor
-        pill.swiftUI.backgroundColor = citationColor.opacity(0.12)
+        pill.swiftUI.backgroundColor = citationBackground
         output.append(pill)
         continue
       }
@@ -2222,16 +2223,24 @@ enum MacSelectableMarkdownBuilder {
     let supFont = NSFont.monospacedDigitSystemFont(ofSize: supSize, weight: .semibold)
     let supBaseline = round(fontSize * 0.34)
     let supColor = style.muted ? style.mutedColor : style.accentColor
-    let citationFontSize = max(10, round(fontSize * 0.70))
-    let citationFont = NSFont.monospacedDigitSystemFont(ofSize: citationFontSize, weight: .semibold)
-    let citationBaseline = round(fontSize * 0.11)
-    let citationColor = style.muted ? style.mutedColor : style.accentColor
+    let citationFontSize = max(9.5, round(fontSize * 0.67))
+    let citationFont = NSFont.monospacedDigitSystemFont(ofSize: citationFontSize, weight: .medium)
+    let citationBaseline = round(fontSize * 0.12)
+    let citationColor = style.mutedColor
 
     for run in parsed.runs {
       let segment = String(parsed[run.range].characters)
       let isCode = run.inlinePresentationIntent?.contains(.code) == true
 
       if !isCode, let link = run.link, let citationLabel = citationBadgeLabel(for: segment) {
+        if output.length > 0,
+          (output.string as NSString).character(at: output.length - 1) == 0x20
+        {
+          output.replaceCharacters(
+            in: NSRange(location: output.length - 1, length: 1),
+            with: "\u{00A0}"
+          )
+        }
         citationPillCounter += 1
         let pillAttrs: [NSAttributedString.Key: Any] = [
           .font: citationFont,
@@ -3176,9 +3185,7 @@ final class MacPassthroughSelectableTextContainer: NSView {
     textView.hasCitationPills = entry.hasCitationPills
     textView.blockquoteAccentColor = style.mutedColor.withAlphaComponent(style.isDark ? 0.50 : 0.42)
     textView.inlineCodeBackgroundColor = style.codeBackgroundColor
-    let citationBaseColor = style.muted ? style.mutedColor : style.accentColor
-    textView.citationPillBackgroundColor = citationBaseColor.withAlphaComponent(style.isDark ? 0.18 : 0.11)
-    textView.citationPillBorderColor = citationBaseColor.withAlphaComponent(style.isDark ? 0.30 : 0.22)
+    textView.citationPillBackgroundColor = style.textColor.withAlphaComponent(style.isDark ? 0.11 : 0.075)
     textView.thematicBreakColor = style.separatorColor
     textView.linkTextAttributes = [
       .cursor: NSCursor.pointingHand,
@@ -3271,8 +3278,7 @@ final class MacSelectableTextView: NSTextView {
   var hasCitationPills = false
   var blockquoteAccentColor: NSColor = NSColor.secondaryLabelColor.withAlphaComponent(0.42)
   var inlineCodeBackgroundColor: NSColor = NSColor.quaternaryLabelColor
-  var citationPillBackgroundColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.11)
-  var citationPillBorderColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.22)
+  var citationPillBackgroundColor: NSColor = NSColor.labelColor.withAlphaComponent(0.075)
   var thematicBreakColor: NSColor = NSColor.separatorColor
 
   override var textContainerOrigin: NSPoint {
@@ -3393,10 +3399,9 @@ final class MacSelectableTextView: NSTextView {
       }
     }
 
-    // 4. Rounded inline citation pills
+    // 4. Neutral borderless circular inline citation pills
     if hasCitationPills {
       let pillFillColor = citationPillBackgroundColor
-      let pillBorderColor = citationPillBorderColor
       storage.enumerateAttribute(
         MacSelectableMarkdownBuilder.citationPillAttributeKey,
         in: visibleCharRange,
@@ -3406,8 +3411,6 @@ final class MacSelectableTextView: NSTextView {
         let glyphRange = layoutManager.glyphRange(forCharacterRange: effectiveRange, actualCharacterRange: nil)
         guard glyphRange.length > 0 else { return }
         let runFont = storage.attribute(.font, at: effectiveRange.location, effectiveRange: nil) as? NSFont
-        let baselineShift = (storage.attribute(.baselineOffset, at: effectiveRange.location, effectiveRange: nil) as? NSNumber)
-          .map { CGFloat($0.doubleValue) } ?? 0
         let lineRect = layoutManager.lineFragmentRect(forGlyphAt: glyphRange.location, effectiveRange: nil)
         let glyphLocation = layoutManager.location(forGlyphAt: glyphRange.location)
 
@@ -3421,9 +3424,10 @@ final class MacSelectableTextView: NSTextView {
           let pillY: CGFloat
           if let runFont {
             let capHeight = runFont.capHeight
-            let verticalPad = max(5.0, round(runFont.pointSize * 0.48))
+            let verticalPad = max(6.0, round(runFont.pointSize * 0.60))
             pillHeight = ceil(capHeight + verticalPad)
-            let baselineY = origin.y + lineRect.minY + glyphLocation.y - baselineShift
+            // NSLayoutManager.location(forGlyphAt:) already accounts for .baselineOffset.
+            let baselineY = origin.y + lineRect.minY + glyphLocation.y
             let digitCenterY = baselineY - capHeight / 2
             pillY = round(digitCenterY - pillHeight / 2)
           } else {
@@ -3447,14 +3451,6 @@ final class MacSelectableTextView: NSTextView {
           let path = NSBezierPath(roundedRect: pillRect, xRadius: radius, yRadius: radius)
           pillFillColor.setFill()
           path.fill()
-          let borderRect = pillRect.insetBy(dx: 0.25, dy: 0.25)
-          if borderRect.width > 0, borderRect.height > 0 {
-            let borderRadius = borderRect.height / 2
-            let borderPath = NSBezierPath(roundedRect: borderRect, xRadius: borderRadius, yRadius: borderRadius)
-            borderPath.lineWidth = 0.5
-            pillBorderColor.setStroke()
-            borderPath.stroke()
-          }
         }
       }
     }

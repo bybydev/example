@@ -810,8 +810,12 @@ struct MacTranscriptRendererSupportTests {
 
     let pill1Font = attributed.attribute(.font, at: pill1Range.location, effectiveRange: nil) as? NSFont
     #expect((pill1Font?.pointSize ?? 99) < style.textSize)
+    let pill1Color = attributed.attribute(.foregroundColor, at: pill1Range.location, effectiveRange: nil) as? NSColor
+    #expect(pill1Color == style.mutedColor)
     let pill1Link = attributed.attribute(.link, at: pill1Range.location, effectiveRange: nil) as? URL
     #expect(pill1Link?.absoluteString == "https://example.com/1")
+    // Space right before a citation pill becomes non-breaking so pills don't wrap orphaned.
+    #expect(attributed.string.contains("Claim\u{00A0}\u{00A0}1\u{00A0}"))
 
     let yearRange = nsText.range(of: "2026")
     #expect(yearRange.location != NSNotFound)
@@ -837,7 +841,7 @@ struct MacTranscriptRendererSupportTests {
       from: attributed,
       selectedRange: NSRange(location: 0, length: attributed.length)
     )
-    #expect(copied.contains("[1](https://example.com/1)"))
+    #expect(copied.contains("Claim [1](https://example.com/1)"))
   }
 
   @Test("O(1) LRU cache promotes accessed entries, tracks cost deltas, and ignores oversized items")
