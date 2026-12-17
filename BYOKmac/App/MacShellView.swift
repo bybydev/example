@@ -1766,6 +1766,8 @@ private struct MacConversationRow: View {
       .onChange(of: showingOptionsPopover) { _, isPresented in
         if !isPresented {
           showingProjectPicker = false
+          isHovered = false
+          isEllipsisHovered = false
         }
       }
       .onHover { isEllipsisHovered = $0 }
@@ -1781,6 +1783,10 @@ private struct MacConversationRow: View {
     )
     .contentShape(Rectangle())
     .onHover { isHovered = $0 }
+    .onChange(of: pinned) { _, _ in
+      isHovered = false
+      isEllipsisHovered = false
+    }
     .animation(
       .easeOut(duration: MacDesignTokens.Control.interactionDuration),
       value: showsEllipsisButton
@@ -1893,6 +1899,9 @@ private struct MacConversationRow: View {
 
   private func runPopoverAction(_ action: () -> Void) {
     showingOptionsPopover = false
+    showingProjectPicker = false
+    isHovered = false
+    isEllipsisHovered = false
     action()
   }
 

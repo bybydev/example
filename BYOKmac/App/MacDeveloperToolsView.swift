@@ -1034,6 +1034,31 @@ private struct MacSeedDataTab: View {
         target: target,
         services: services
       )
+      if let projectKey = spec.projectKey,
+        let projectSpec = BYOKSeedFixtures.projects.first(where: { $0.key == projectKey })
+      {
+        let existingProjects = await services.projectWorkspace.snapshot().projects
+        let project: ChatProject
+        if let existing = existingProjects.first(where: {
+          $0.name.lowercased() == projectSpec.name.lowercased()
+        }) {
+          project = existing
+        } else {
+          let presets = projectSpec.promptPresets.map {
+            ProjectPromptPreset(id: $0.id, name: $0.name, prompt: $0.prompt)
+          }
+          project = try await services.projectWorkspace.createProject(
+            name: projectSpec.name,
+            symbolName: projectSpec.symbolName,
+            accentID: projectSpec.accentID,
+            accountID: model.providers?.accounts.first?.id,
+            modelID: model.providers?.accounts.first?.defaultModelID,
+            instructions: projectSpec.instructions,
+            promptPresets: presets
+          )
+        }
+        try await services.projectWorkspace.assignConversation(conversationID, to: project.id)
+      }
       try await model.reloadAfterDataMutation()
       await model.chats?.reconcileSearchIndex()
       await model.chats?.loadConversation(conversationID)
