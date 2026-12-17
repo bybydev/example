@@ -3088,6 +3088,31 @@ struct MacComposerView: View {
     isWebSearchActive
   }
 
+  private var webSearchMenuSubtitle: String {
+    guard !isStarterTarget, let target else {
+      return "Connect a supported provider"
+    }
+    let kind = selectedAccount?.kind ?? .openAICompatible
+    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
+    return ModelCapabilityResolver.webSearchMenuSubtitle(
+      kind: kind,
+      modelID: target.modelID,
+      capabilities: capabilities,
+      hasActiveClientTools: enabledToolCount > 0
+    )
+  }
+
+  private var webSearchBinding: Binding<Bool> {
+    Binding(
+      get: { isWebSearchActive },
+      set: { enabled in
+        Task { @MainActor in
+          _ = await chats.setWebSearchEnabled(enabled, for: conversationID)
+        }
+      }
+    )
+  }
+
   private var borderColor: Color {
     if fileDropTargeted {
       return MacDesignTokens.Colors.accent
@@ -3683,6 +3708,15 @@ struct MacComposerView: View {
 
     if showsToolsAndProjects {
       MacThemedPopoverDivider()
+
+      MacThemedPopoverToggleRow(
+        title: "Web Search",
+        subtitle: webSearchMenuSubtitle,
+        systemImage: "globe",
+        iconTint: isWebSearchActive ? MacDesignTokens.Colors.accent : nil,
+        isOn: webSearchBinding
+      )
+      .disabled(!webSearchSupported || isStreaming || isSending)
 
       MacThemedPopoverActionRow(
         title: enabledToolCount == 0 ? "Tools" : "Tools · \(enabledToolCount)",
@@ -5187,6 +5221,86 @@ struct MacThemedPopoverActionRow: View {
       )
     }
     .buttonStyle(.plain)
+  }
+}
+
+private struct MacThemedPopoverToggleRow: View {
+  let title: String
+  var subtitle: String? = nil
+  let systemImage: String
+  var iconTint: Color? = nil
+  @Binding var isOn: Bool
+
+  @Environment(\.isEnabled) private var isEnabled
+  @State private var isHovered = false
+
+  private var hasSubtitle: Bool {
+    guard let subtitle else { return false }
+    return !subtitle.isEmpty
+  }
+
+  var body: some View {
+    HStack(spacing: 8) {
+      Button {
+        isOn.toggle()
+      } label: {
+        HStack(spacing: 8) {
+          Image(systemName: systemImage)
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(iconColor)
+            .frame(width: 16, alignment: .center)
+
+          VStack(alignment: .leading, spacing: 1) {
+            Text(title)
+              .font(.system(size: 12.5, weight: .medium))
+              .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+              .lineLimit(1)
+              .truncationMode(.tail)
+
+            if let subtitle, !subtitle.isEmpty {
+              Text(subtitle)
+                .font(.system(size: 10.5, weight: .regular))
+                .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                .lineLimit(1)
+                .truncationMode(.tail)
+            }
+          }
+
+          Spacer(minLength: 4)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityHidden(true)
+
+      Toggle(title, isOn: $isOn)
+        .labelsHidden()
+        .toggleStyle(.switch)
+        .controlSize(.mini)
+        .tint(MacDesignTokens.Colors.accent)
+        .accessibilityLabel(title)
+        .accessibilityHint(subtitle ?? "")
+    }
+    .padding(.horizontal, 8)
+    .padding(.vertical, hasSubtitle ? 5 : 0)
+    .frame(minHeight: hasSubtitle ? 36 : 28)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(backgroundColor, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+    .contentShape(Rectangle())
+    .opacity(isEnabled ? 1 : MacDesignTokens.Control.disabledOpacity)
+    .onHover { isHovered = $0 }
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
+  }
+
+  private var iconColor: Color {
+    if let iconTint { return iconTint }
+    return isHovered && isEnabled ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted
+  }
+
+  private var backgroundColor: Color {
+    guard isHovered && isEnabled else { return .clear }
+    return MacDesignTokens.Colors.selection.opacity(0.75)
   }
 }
 
