@@ -36,7 +36,7 @@ struct MacPolishTests {
     let overLimit = String(repeating: "x", count: 1_801)
     let collapsed = MacHighlightedCodeBlock.preview(for: overLimit, isExpanded: false)
     #expect(collapsed.isLong)
-    #expect(collapsed.displayedContent == String(repeating: "x", count: 1_800) + "\n…")
+    #expect(collapsed.displayedContent == String(repeating: "x", count: 1_800))
     #expect(collapsed.toggleLabel == "Show all")
 
     let expanded = MacHighlightedCodeBlock.preview(for: overLimit, isExpanded: true)
@@ -52,7 +52,7 @@ struct MacPolishTests {
     #expect(collapsed.isLong)
     #expect(collapsed.lineCount == 25)
     #expect(collapsed.toggleLabel == "Show all 25 lines")
-    let expectedPrefix = (1...18).map { "line \($0)" }.joined(separator: "\n") + "\n…"
+    let expectedPrefix = (1...18).map { "line \($0)" }.joined(separator: "\n")
     #expect(collapsed.displayedContent == expectedPrefix)
 
     let expanded = MacHighlightedCodeBlock.preview(for: lines, isExpanded: true)
@@ -68,9 +68,8 @@ struct MacPolishTests {
     let longLines = (1...20).map { _ in String(repeating: "b", count: 200) }.joined(separator: "\n")
     let collapsed = MacHighlightedCodeBlock.preview(for: longLines, isExpanded: false)
     #expect(collapsed.isLong)
-    #expect(collapsed.displayedContent.hasSuffix("\n…"))
-    let bodyWithoutEllipsis = String(collapsed.displayedContent.dropLast(2))
-    #expect(bodyWithoutEllipsis.count == 1_800)
+    #expect(!collapsed.displayedContent.hasSuffix("\n…"))
+    #expect(collapsed.displayedContent.count == 1_800)
   }
 
   // MARK: - Connection URL Validation

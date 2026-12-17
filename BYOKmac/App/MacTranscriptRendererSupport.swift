@@ -1058,13 +1058,13 @@ enum MacStreamingTailFormatter {
 
   private static func rawListLineIndent(for line: String) -> Int? {
     let trimmed = line.drop(while: { $0 == " " || $0 == "\t" })
-    guard trimmed.hasPrefix("- [x] ")
-      || trimmed.hasPrefix("- [X] ")
-      || trimmed.hasPrefix("- [ ] ")
-      || trimmed.hasPrefix("- ")
-      || trimmed.hasPrefix("* ")
-      || trimmed.hasPrefix("+ ")
-    else { return nil }
+    guard let first = trimmed.first, first == "-" || first == "*" || first == "+" else {
+      return nil
+    }
+    let afterMarker = trimmed.dropFirst()
+    guard let second = afterMarker.first, second == " " || second == "\t" else {
+      return nil
+    }
     return line.prefix(while: { $0 == " " || $0 == "\t" }).reduce(0) { total, ch in
       total + (ch == "\t" ? 4 : 1)
     }
@@ -1086,8 +1086,8 @@ enum MacStreamingTailFormatter {
     if trimmedLeading.hasPrefix("#") {
       let hashes = trimmedLeading.prefix(while: { $0 == "#" })
       let afterHashes = trimmedLeading.dropFirst(hashes.count)
-      if (1...6).contains(hashes.count), afterHashes.first == " " {
-        let headingText = String(afterHashes.dropFirst())
+      if (1...6).contains(hashes.count), let sep = afterHashes.first, sep == " " || sep == "\t" {
+        let headingText = String(afterHashes.drop(while: { $0 == " " || $0 == "\t" }))
         let scale = MacSelectableMarkdownBuilder.headingScale(for: hashes.count)
         let weight: Font.Weight = hashes.count <= 2 ? .bold : .semibold
         let headingForeground: Color = switch hashes.count {
@@ -1137,56 +1137,43 @@ enum MacStreamingTailFormatter {
     // Task list / unordered list prefix
     let indentLevel = normalizedListLevel ?? 0
     let indent = String(repeating: "  ", count: min(indentLevel, 6))
-    if trimmedLeading.hasPrefix("- [x] ") || trimmedLeading.hasPrefix("- [X] ") {
-      var prefix = AttributedString("\(indent)☑ ")
-      prefix.font = .system(size: textSize, weight: .medium)
-      prefix.foregroundColor = accentColor
-      prefix.append(
-        parseInlineMarkdown(
-          String(trimmedLeading.dropFirst(6)),
-          baseFont: .system(size: textSize),
-          baseFontSize: textSize,
-          baseWeight: .regular,
-          codeFontSize: textSize * 0.9,
-          foregroundColor: foregroundColor,
-          mutedColor: mutedColor,
-          accentColor: accentColor,
-          codeBackground: codeBackground,
-          muted: muted
-        )
-      )
-      return prefix
-    }
-    if trimmedLeading.hasPrefix("- [ ] ") {
-      var prefix = AttributedString("\(indent)☐ ")
-      prefix.font = .system(size: textSize, weight: .medium)
-      prefix.foregroundColor = mutedColor
-      prefix.append(
-        parseInlineMarkdown(
-          String(trimmedLeading.dropFirst(6)),
-          baseFont: .system(size: textSize),
-          baseFontSize: textSize,
-          baseWeight: .regular,
-          codeFontSize: textSize * 0.9,
-          foregroundColor: foregroundColor,
-          mutedColor: mutedColor,
-          accentColor: accentColor,
-          codeBackground: codeBackground,
-          muted: muted
-        )
-      )
-      return prefix
-    }
-    if trimmedLeading.hasPrefix("- ") || trimmedLeading.hasPrefix("* ") || trimmedLeading.hasPrefix("+ ") {
+    if let first = trimmedLeading.first,
+      first == "-" || first == "*" || first == "+",
+      let afterMarkerFirst = trimmedLeading.dropFirst().first,
+      afterMarkerFirst == " " || afterMarkerFirst == "\t"
+    {
+      let afterMarker = trimmedLeading.dropFirst().drop(while: { $0 == " " || $0 == "\t" })
+      if afterMarker.hasPrefix("[x]") || afterMarker.hasPrefix("[X]") || afterMarker.hasPrefix("[ ]") {
+        let afterCheckbox = afterMarker.dropFirst(3)
+        if let checkboxSep = afterCheckbox.first, checkboxSep == " " || checkboxSep == "\t" {
+          let isCompleted = afterMarker.hasPrefix("[x]") || afterMarker.hasPrefix("[X]")
+          let taskBody = String(afterCheckbox.drop(while: { $0 == " " || $0 == "\t" }))
+          var prefix = AttributedString("\(indent)\(isCompleted ? "☑" : "☐") ")
+          prefix.font = .system(size: textSize, weight: .medium)
+          prefix.foregroundColor = isCompleted ? accentColor : mutedColor
+          prefix.append(
+            parseInlineMarkdown(
+              taskBody,
+              baseFont: .system(size: textSize),
+              baseFontSize: textSize,
+              baseWeight: .regular,
+              codeFontSize: textSize * 0.9,
+              foregroundColor: foregroundColor,
+              mutedColor: mutedColor,
+              accentColor: accentColor,
+              codeBackground: codeBackground,
+              muted: muted
+            )
+          )
+          return prefix
+        }
+      }
+
       let bullet = MacSelectableMarkdownBuilder.unorderedBulletMarker(forIndentLevel: indentLevel)
       let bulletSize = MacSelectableMarkdownBuilder.bulletFontSize(for: textSize, indentLevel: indentLevel)
-      let bulletWeight: Font.Weight = switch indentLevel {
-      case 0: .bold
-      case 1: .semibold
-      default: .medium
-      }
+      let bulletWeight = MacSelectableMarkdownBuilder.bulletSwiftUIWeight(forIndentLevel: indentLevel)
       let bulletBaseColor = muted ? mutedColor : foregroundColor
-      let bulletOpacity: Double = indentLevel == 0 ? (muted ? 0.90 : 0.80) : (muted ? 0.75 : 0.68)
+      let bulletOpacity = MacSelectableMarkdownBuilder.bulletOpacity(forIndentLevel: indentLevel, muted: muted)
 
       var prefix = AttributedString(indent)
       prefix.font = .system(size: textSize, weight: .regular)
@@ -1206,7 +1193,7 @@ enum MacStreamingTailFormatter {
       prefix.append(spacePart)
       prefix.append(
         parseInlineMarkdown(
-          String(trimmedLeading.dropFirst(2)),
+          String(afterMarker),
           baseFont: .system(size: textSize),
           baseFontSize: textSize,
           baseWeight: .regular,
@@ -1258,12 +1245,19 @@ enum MacStreamingTailFormatter {
     let strongWeight: Font.Weight = baseWeight == .bold ? .bold : .semibold
     let codeWeight: Font.Weight = baseWeight == .bold ? .semibold : (baseWeight == .semibold ? .medium : .regular)
     let hasFootnoteRefs = text.contains("[^") && MacAnswerContentParser.inlineFootnoteReferenceRegex != nil
+    var hasCitationLinks = false
 
     attributed.foregroundColor = foregroundColor
     for run in attributed.runs {
       let range = run.range
+      let isCode = run.inlinePresentationIntent?.contains(.code) == true
       if run.link != nil {
         attributed[range].foregroundColor = accentColor
+        if !isCode,
+          MacSelectableMarkdownBuilder.citationBadgeLabel(for: String(attributed[range].characters)) != nil
+        {
+          hasCitationLinks = true
+        }
       }
       if let intent = run.inlinePresentationIntent {
         if intent.contains(.code) {
@@ -1286,19 +1280,37 @@ enum MacStreamingTailFormatter {
       }
     }
 
-    guard hasFootnoteRefs, let regex = MacAnswerContentParser.inlineFootnoteReferenceRegex else {
+    guard hasCitationLinks || hasFootnoteRefs else {
       return attributed
     }
 
     let supSize = max(9.5, round(baseFontSize * 0.68))
     let supBaseline = round(baseFontSize * 0.34)
     let supColor = muted ? mutedColor : accentColor
+    let citationSize = max(10, round(baseFontSize * 0.70))
+    let citationBaseline = round(baseFontSize * 0.11)
+    let citationColor = muted ? mutedColor : accentColor
+    let footnoteRegex = hasFootnoteRefs ? MacAnswerContentParser.inlineFootnoteReferenceRegex : nil
     var output = AttributedString()
 
     for run in attributed.runs {
       let isCode = run.inlinePresentationIntent?.contains(.code) == true
       let segment = String(attributed[run.range].characters)
-      guard !isCode, run.link == nil, segment.contains("[^") else {
+
+      if !isCode, let link = run.link,
+        let citationLabel = MacSelectableMarkdownBuilder.citationBadgeLabel(for: segment)
+      {
+        var pill = AttributedString("\u{00A0}\(citationLabel)\u{00A0}")
+        pill.link = link
+        pill.swiftUI.font = .system(size: citationSize, weight: .semibold).monospacedDigit()
+        pill.swiftUI.baselineOffset = citationBaseline
+        pill.swiftUI.foregroundColor = citationColor
+        pill.swiftUI.backgroundColor = citationColor.opacity(0.12)
+        output.append(pill)
+        continue
+      }
+
+      guard let regex = footnoteRegex, !isCode, run.link == nil, segment.contains("[^") else {
         output.append(AttributedString(attributed[run.range]))
         continue
       }
@@ -1493,6 +1505,7 @@ enum MacSelectableMarkdownBuilder {
   static let blockquoteAttributeKey = NSAttributedString.Key("pro.byok.mac.blockquote")
   static let thematicBreakAttributeKey = NSAttributedString.Key("pro.byok.mac.thematicBreak")
   static let inlineCodeAttributeKey = NSAttributedString.Key("pro.byok.mac.inlineCode")
+  static let citationPillAttributeKey = NSAttributedString.Key("pro.byok.mac.citationPill")
 
   struct Style: Equatable {
     let textSize: CGFloat
@@ -1510,11 +1523,11 @@ enum MacSelectableMarkdownBuilder {
 
   static func headingScale(for level: Int) -> CGFloat {
     switch level {
-    case 1: 1.5
-    case 2: 1.3
-    case 3: 1.14
-    case 4: 1.02
-    case 5: 0.94
+    case 1: 1.52
+    case 2: 1.32
+    case 3: 1.18
+    case 4: 1.05
+    case 5: 0.95
     default: 0.88
     }
   }
@@ -1529,17 +1542,59 @@ enum MacSelectableMarkdownBuilder {
 
   static func bulletFontSize(for textSize: CGFloat, indentLevel: Int) -> CGFloat {
     switch indentLevel {
-    case 0: round(textSize * 1.18)
-    case 1: round(textSize * 1.10)
-    default: round(textSize * 1.05)
+    case 0: round(textSize * 1.0)
+    case 1: round(textSize * 0.96)
+    default: round(textSize * 0.85)
     }
   }
 
   static func bulletBaselineOffset(for textSize: CGFloat, indentLevel: Int) -> CGFloat {
     switch indentLevel {
-    case 0: -round(textSize * 0.04)
-    default: 0
+    case 0, 1: 0
+    default: round(textSize * 0.04)
     }
+  }
+
+  static func bulletNSFontWeight(forIndentLevel indentLevel: Int) -> NSFont.Weight {
+    switch indentLevel {
+    case 0: .medium
+    default: .regular
+    }
+  }
+
+  static func bulletSwiftUIWeight(forIndentLevel indentLevel: Int) -> Font.Weight {
+    switch indentLevel {
+    case 0: .medium
+    default: .regular
+    }
+  }
+
+  static func bulletOpacity(forIndentLevel indentLevel: Int, muted: Bool) -> Double {
+    switch indentLevel {
+    case 0: muted ? 0.62 : 0.48
+    case 1: muted ? 0.58 : 0.46
+    default: muted ? 0.56 : 0.44
+    }
+  }
+
+  /// Extracts a compact numeric citation label (`1`..`999`) from link text such
+  /// as `[1](url)` or `[[1]](url)`, avoiding 4-digit years like `[2026](url)`.
+  static func citationBadgeLabel(for segment: String) -> String? {
+    let trimmed = segment.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return nil }
+    let unwrapped: Substring
+    if trimmed.hasPrefix("["), trimmed.hasSuffix("]"), trimmed.count >= 3 {
+      unwrapped = trimmed.dropFirst().dropLast()
+    } else {
+      unwrapped = trimmed[...]
+    }
+    guard (1...3).contains(unwrapped.count),
+      unwrapped.allSatisfy({ $0.isASCII && $0.isNumber }),
+      unwrapped.first != "0"
+    else {
+      return nil
+    }
+    return String(unwrapped)
   }
 
   /// Maps raw leading-space counts within a list group to logical nesting
@@ -1654,12 +1709,13 @@ enum MacSelectableMarkdownBuilder {
     var renderedBlocks: [NSMutableAttributedString] = []
     var index = 0
     var blockquoteCounter = 0
+    var citationPillCounter = 0
 
-    let bodyLineSpacing = style.textSize * 0.32
-    let listLineSpacing = style.textSize * 0.28
-    let paragraphGap = style.textSize * 0.70
-    let listItemGap = style.textSize * 0.30
-    let listTrailingGap = style.textSize * 0.72
+    let bodyLineSpacing = style.textSize * 0.42
+    let listLineSpacing = style.textSize * 0.40
+    let paragraphGap = style.textSize * 0.80
+    let listItemGap = style.textSize * 0.50
+    let listTrailingGap = style.textSize * 0.82
     let blockquoteVerticalPad = blockquoteVerticalPadding(for: style.textSize)
 
     while index < lines.count {
@@ -1695,6 +1751,7 @@ enum MacSelectableMarkdownBuilder {
       // ATX Heading
       if let heading = parseHeading(trimmed) {
         let scale = headingScale(for: heading.level)
+        let headingFontSize = style.textSize * scale
         let weight: NSFont.Weight = heading.level <= 2 ? .bold : .semibold
         let color: NSColor = switch heading.level {
         case 5: style.mutedColor
@@ -1702,30 +1759,37 @@ enum MacSelectableMarkdownBuilder {
         default: style.muted ? style.mutedColor : style.textColor
         }
         let spacingBefore: CGFloat = switch heading.level {
-        case 1: style.textSize * 0.85
-        case 2: style.textSize * 0.72
-        case 3: style.textSize * 0.58
-        default: style.textSize * 0.45
+        case 1: style.textSize * 0.90
+        case 2: style.textSize * 0.78
+        case 3: style.textSize * 0.65
+        default: style.textSize * 0.50
         }
         let spacingAfter: CGFloat = switch heading.level {
-        case 1: style.textSize * 0.35
-        case 2: style.textSize * 0.30
-        case 3: style.textSize * 0.26
-        default: style.textSize * 0.22
+        case 1: style.textSize * 0.52
+        case 2: style.textSize * 0.48
+        case 3: style.textSize * 0.44
+        default: style.textSize * 0.36
+        }
+        let headingKern: CGFloat? = switch heading.level {
+        case 1, 2: -(headingFontSize * 0.02)
+        case 3: -(headingFontSize * 0.015)
+        default: nil
         }
         let para = NSMutableParagraphStyle()
-        para.lineSpacing = style.textSize * 0.18
+        para.lineSpacing = style.textSize * 0.20
         para.paragraphSpacingBefore = isFirstBlock ? 0 : spacingBefore
         para.paragraphSpacing = spacingAfter
 
         let rendered = renderInlineMarkdown(
           heading.text,
-          fontSize: style.textSize * scale,
+          fontSize: headingFontSize,
           fontWeight: weight,
           foregroundColor: color,
           style: style,
           paragraphStyle: para,
-          rawSource: trimmed
+          rawSource: trimmed,
+          kern: headingKern,
+          citationPillCounter: &citationPillCounter
         )
         renderedBlocks.append(rendered)
         index += 1
@@ -1762,7 +1826,8 @@ enum MacSelectableMarkdownBuilder {
           foregroundColor: style.mutedColor,
           style: style,
           paragraphStyle: innerPara,
-          rawSource: rawSource
+          rawSource: rawSource,
+          citationPillCounter: &citationPillCounter
         )
         adjustParagraphSpacing(
           in: rendered,
@@ -1805,9 +1870,9 @@ enum MacSelectableMarkdownBuilder {
           }
         }
 
-        let indentStep = round(style.textSize * 1.2)
-        let defaultMarkerColumn = round(style.textSize * 1.35)
-        let unorderedMarkerColumn = round(style.textSize * 0.95)
+        let indentStep = round(style.textSize * 1.35)
+        let defaultMarkerColumn = round(style.textSize * 1.40)
+        let unorderedMarkerColumn = round(style.textSize * 1.05)
         let orderedTrailingGap = round(style.textSize * 0.55)
         let listGroup = NSMutableAttributedString()
         let rawGroupSource = parsedItems.map(\.rawLine).joined(separator: "\n")
@@ -1818,7 +1883,7 @@ enum MacSelectableMarkdownBuilder {
           let isLastItem = itemOffset == parsedItems.count - 1
           let clampedIndent = min(indentLevel, 6)
           let baseIndent = CGFloat(clampedIndent) * indentStep
-          let markerStart = baseIndent + round(style.textSize * 0.25)
+          let markerStart = baseIndent + round(style.textSize * 0.65)
           let markerColumn: CGFloat
           let firstLineIndent: CGFloat
           switch item.kind {
@@ -1861,15 +1926,9 @@ enum MacSelectableMarkdownBuilder {
           case .unordered:
             let marker = unorderedBulletMarker(forIndentLevel: indentLevel)
             let bulletSize = bulletFontSize(for: style.textSize, indentLevel: indentLevel)
-            let bulletWeight: NSFont.Weight = switch indentLevel {
-            case 0: .bold
-            case 1: .semibold
-            default: .medium
-            }
+            let bulletWeight = bulletNSFontWeight(forIndentLevel: indentLevel)
             let baseMarkerColor = style.muted ? style.mutedColor : style.textColor
-            let markerAlpha: CGFloat = indentLevel == 0
-              ? (style.muted ? 0.90 : 0.80)
-              : (style.muted ? 0.75 : 0.68)
+            let markerAlpha = CGFloat(bulletOpacity(forIndentLevel: indentLevel, muted: style.muted))
             var bulletAttrs: [NSAttributedString.Key: Any] = [
               .font: NSFont.systemFont(ofSize: bulletSize, weight: bulletWeight),
               .foregroundColor: baseMarkerColor.withAlphaComponent(markerAlpha),
@@ -1892,7 +1951,7 @@ enum MacSelectableMarkdownBuilder {
             prefix = mutablePrefix
           case .ordered(let marker):
             let baseMarkerColor = style.muted ? style.mutedColor : style.textColor
-            let markerAlpha: CGFloat = style.muted ? 0.90 : 0.75
+            let markerAlpha: CGFloat = style.muted ? 0.78 : 0.56
             prefix = NSAttributedString(
               string: marker + "\t",
               attributes: [
@@ -1912,7 +1971,8 @@ enum MacSelectableMarkdownBuilder {
               foregroundColor: style.muted ? style.mutedColor : style.textColor,
               style: style,
               paragraphStyle: para,
-              rawSource: entry.rawLine
+              rawSource: entry.rawLine,
+              citationPillCounter: &citationPillCounter
             )
           )
 
@@ -1966,7 +2026,8 @@ enum MacSelectableMarkdownBuilder {
         foregroundColor: style.muted ? style.mutedColor : style.textColor,
         style: style,
         paragraphStyle: para,
-        rawSource: joined
+        rawSource: joined,
+        citationPillCounter: &citationPillCounter
       )
       renderedBlocks.append(rendered)
     }
@@ -2139,7 +2200,9 @@ enum MacSelectableMarkdownBuilder {
     foregroundColor: NSColor,
     style: Style,
     paragraphStyle: NSParagraphStyle,
-    rawSource: String
+    rawSource: String,
+    kern: CGFloat? = nil,
+    citationPillCounter: inout Int
   ) -> NSMutableAttributedString {
     let baseFont = NSFont.systemFont(ofSize: fontSize, weight: fontWeight)
     let boldFont = NSFont.systemFont(ofSize: fontSize, weight: fontWeight == .bold ? .bold : .semibold)
@@ -2159,17 +2222,40 @@ enum MacSelectableMarkdownBuilder {
     let supFont = NSFont.monospacedDigitSystemFont(ofSize: supSize, weight: .semibold)
     let supBaseline = round(fontSize * 0.34)
     let supColor = style.muted ? style.mutedColor : style.accentColor
+    let citationFontSize = max(10, round(fontSize * 0.70))
+    let citationFont = NSFont.monospacedDigitSystemFont(ofSize: citationFontSize, weight: .semibold)
+    let citationBaseline = round(fontSize * 0.11)
+    let citationColor = style.muted ? style.mutedColor : style.accentColor
 
     for run in parsed.runs {
       let segment = String(parsed[run.range].characters)
+      let isCode = run.inlinePresentationIntent?.contains(.code) == true
+
+      if !isCode, let link = run.link, let citationLabel = citationBadgeLabel(for: segment) {
+        citationPillCounter += 1
+        let pillAttrs: [NSAttributedString.Key: Any] = [
+          .font: citationFont,
+          .foregroundColor: citationColor,
+          .baselineOffset: citationBaseline,
+          .link: link,
+          .paragraphStyle: paragraphStyle,
+          citationPillAttributeKey: citationPillCounter,
+          markdownSourceAttributeKey: rawSource,
+        ]
+        output.append(NSAttributedString(string: "\u{00A0}\(citationLabel)\u{00A0}", attributes: pillAttrs))
+        continue
+      }
+
       var attrs: [NSAttributedString.Key: Any] = [
         .font: baseFont,
         .foregroundColor: foregroundColor,
         .paragraphStyle: paragraphStyle,
         markdownSourceAttributeKey: rawSource,
       ]
+      if let kern, !isCode {
+        attrs[.kern] = kern
+      }
 
-      let isCode = run.inlinePresentationIntent?.contains(.code) == true
       if let intent = run.inlinePresentationIntent {
         if isCode {
           attrs[.font] = codeFont
@@ -2241,8 +2327,11 @@ enum MacSelectableMarkdownBuilder {
     let hashes = trimmed.prefix(while: { $0 == "#" })
     guard (1...6).contains(hashes.count) else { return nil }
     let rest = trimmed.dropFirst(hashes.count)
-    guard rest.first == " " else { return nil }
-    return ParsedHeading(level: hashes.count, text: String(rest.dropFirst()))
+    guard let first = rest.first, first == " " || first == "\t" else { return nil }
+    return ParsedHeading(
+      level: hashes.count,
+      text: String(rest.drop(while: { $0 == " " || $0 == "\t" }))
+    )
   }
 
   private struct ParsedListItem {
@@ -2263,25 +2352,27 @@ enum MacSelectableMarkdownBuilder {
     }
     let trimmed = line.trimmingCharacters(in: .whitespaces)
 
-    if trimmed.hasPrefix("- [x] ") || trimmed.hasPrefix("- [X] ") {
-      return ParsedListItem(
-        rawIndent: leadingSpaces,
-        kind: .task(isCompleted: true),
-        body: String(trimmed.dropFirst(6))
-      )
-    }
-    if trimmed.hasPrefix("- [ ] ") {
-      return ParsedListItem(
-        rawIndent: leadingSpaces,
-        kind: .task(isCompleted: false),
-        body: String(trimmed.dropFirst(6))
-      )
-    }
-    if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") || trimmed.hasPrefix("+ ") {
+    if let first = trimmed.first,
+      first == "-" || first == "*" || first == "+",
+      let afterMarkerFirst = trimmed.dropFirst().first,
+      afterMarkerFirst == " " || afterMarkerFirst == "\t"
+    {
+      let afterMarker = trimmed.dropFirst().drop(while: { $0 == " " || $0 == "\t" })
+      if afterMarker.hasPrefix("[x]") || afterMarker.hasPrefix("[X]") || afterMarker.hasPrefix("[ ]") {
+        let afterCheckbox = afterMarker.dropFirst(3)
+        if let checkboxSep = afterCheckbox.first, checkboxSep == " " || checkboxSep == "\t" {
+          let isCompleted = afterMarker.hasPrefix("[x]") || afterMarker.hasPrefix("[X]")
+          return ParsedListItem(
+            rawIndent: leadingSpaces,
+            kind: .task(isCompleted: isCompleted),
+            body: String(afterCheckbox.drop(while: { $0 == " " || $0 == "\t" }))
+          )
+        }
+      }
       return ParsedListItem(
         rawIndent: leadingSpaces,
         kind: .unordered,
-        body: String(trimmed.dropFirst(2))
+        body: String(afterMarker)
       )
     }
     if let matchEnd = orderedMarkerEndIndex(in: trimmed) {
@@ -2306,9 +2397,16 @@ enum MacSelectableMarkdownBuilder {
     guard digits > 0, digits <= 4, cursor < trimmed.endIndex else { return nil }
     let punct = trimmed[cursor]
     guard punct == "." || punct == ")" else { return nil }
-    let afterPunct = trimmed.index(after: cursor)
-    guard afterPunct < trimmed.endIndex, trimmed[afterPunct] == " " else { return nil }
-    return trimmed.index(after: afterPunct)
+    var afterPunct = trimmed.index(after: cursor)
+    guard afterPunct < trimmed.endIndex,
+      trimmed[afterPunct] == " " || trimmed[afterPunct] == "\t"
+    else { return nil }
+    while afterPunct < trimmed.endIndex,
+      trimmed[afterPunct] == " " || trimmed[afterPunct] == "\t"
+    {
+      afterPunct = trimmed.index(after: afterPunct)
+    }
+    return afterPunct
   }
 
   static func isThematicBreak(_ trimmed: String) -> Bool {
@@ -2461,6 +2559,7 @@ final class MacSelectableMarkdownRenderCache {
     let hasBlockquotes: Bool
     let hasThematicBreaks: Bool
     let hasInlineCode: Bool
+    let hasCitationPills: Bool
   }
 
   private struct HeightKey: Hashable {
@@ -2536,7 +2635,8 @@ final class MacSelectableMarkdownRenderCache {
         endsWithBlockquote: false,
         hasBlockquotes: false,
         hasThematicBreaks: false,
-        hasInlineCode: false
+        hasInlineCode: false,
+        hasCitationPills: false
       )
     }
     let fullRange = NSRange(location: 0, length: length)
@@ -2583,6 +2683,18 @@ final class MacSelectableMarkdownRenderCache {
       }
     }
 
+    var hasCitationPills = false
+    attributed.enumerateAttribute(
+      MacSelectableMarkdownBuilder.citationPillAttributeKey,
+      in: fullRange,
+      options: []
+    ) { value, _, stop in
+      if value != nil {
+        hasCitationPills = true
+        stop.pointee = true
+      }
+    }
+
     return RenderedEntry(
       attributed: attributed,
       characterCost: max(1, length),
@@ -2590,7 +2702,8 @@ final class MacSelectableMarkdownRenderCache {
       endsWithBlockquote: endsWithBlockquote,
       hasBlockquotes: hasBlockquotes,
       hasThematicBreaks: hasThematicBreaks,
-      hasInlineCode: hasInlineCode
+      hasInlineCode: hasInlineCode,
+      hasCitationPills: hasCitationPills
     )
   }
 }
@@ -3060,13 +3173,16 @@ final class MacPassthroughSelectableTextContainer: NSView {
     textView.hasBlockquotes = entry.hasBlockquotes
     textView.hasThematicBreaks = entry.hasThematicBreaks
     textView.hasInlineCode = entry.hasInlineCode
+    textView.hasCitationPills = entry.hasCitationPills
     textView.blockquoteBackgroundColor = style.textColor.withAlphaComponent(style.isDark ? 0.05 : 0.035)
     textView.blockquoteAccentColor = style.accentColor.withAlphaComponent(0.72)
     textView.inlineCodeBackgroundColor = style.codeBackgroundColor
     textView.inlineCodeBorderColor = style.textColor.withAlphaComponent(style.isDark ? 0.14 : 0.10)
+    let citationBaseColor = style.muted ? style.mutedColor : style.accentColor
+    textView.citationPillBackgroundColor = citationBaseColor.withAlphaComponent(style.isDark ? 0.18 : 0.11)
+    textView.citationPillBorderColor = citationBaseColor.withAlphaComponent(style.isDark ? 0.30 : 0.22)
     textView.thematicBreakColor = style.separatorColor
     textView.linkTextAttributes = [
-      .foregroundColor: style.accentColor,
       .cursor: NSCursor.pointingHand,
     ]
     textView.textStorage?.setAttributedString(entry.attributed)
@@ -3096,6 +3212,7 @@ final class MacPassthroughSelectableTextContainer: NSView {
     textView.hasBlockquotes = false
     textView.hasThematicBreaks = false
     textView.hasInlineCode = false
+    textView.hasCitationPills = false
     textView.textStorage?.setAttributedString(NSAttributedString())
     frame = .zero
     textView.frame = .zero
@@ -3153,10 +3270,13 @@ final class MacSelectableTextView: NSTextView {
   var hasBlockquotes = false
   var hasThematicBreaks = false
   var hasInlineCode = false
+  var hasCitationPills = false
   var blockquoteBackgroundColor: NSColor = NSColor.labelColor.withAlphaComponent(0.035)
   var blockquoteAccentColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.72)
   var inlineCodeBackgroundColor: NSColor = NSColor.quaternaryLabelColor
   var inlineCodeBorderColor: NSColor = NSColor.separatorColor
+  var citationPillBackgroundColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.11)
+  var citationPillBorderColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.22)
   var thematicBreakColor: NSColor = NSColor.separatorColor
 
   override var textContainerOrigin: NSPoint {
@@ -3169,7 +3289,7 @@ final class MacSelectableTextView: NSTextView {
   }
 
   private func drawCustomDecorations(in rect: NSRect) {
-    guard hasBlockquotes || hasThematicBreaks || hasInlineCode else { return }
+    guard hasBlockquotes || hasThematicBreaks || hasInlineCode || hasCitationPills else { return }
     guard let layoutManager = self.layoutManager,
       let textContainer = self.textContainer,
       let storage = self.textStorage,
@@ -3290,6 +3410,72 @@ final class MacSelectableTextView: NSTextView {
           let borderRect = pillRect.insetBy(dx: 0.25, dy: 0.25)
           if borderRect.width > 0, borderRect.height > 0 {
             let borderPath = NSBezierPath(roundedRect: borderRect, xRadius: 4.25, yRadius: 4.25)
+            borderPath.lineWidth = 0.5
+            pillBorderColor.setStroke()
+            borderPath.stroke()
+          }
+        }
+      }
+    }
+
+    // 4. Rounded inline citation pills
+    if hasCitationPills {
+      let pillFillColor = citationPillBackgroundColor
+      let pillBorderColor = citationPillBorderColor
+      storage.enumerateAttribute(
+        MacSelectableMarkdownBuilder.citationPillAttributeKey,
+        in: visibleCharRange,
+        options: []
+      ) { value, effectiveRange, _ in
+        guard value != nil else { return }
+        let glyphRange = layoutManager.glyphRange(forCharacterRange: effectiveRange, actualCharacterRange: nil)
+        guard glyphRange.length > 0 else { return }
+        let runFont = storage.attribute(.font, at: effectiveRange.location, effectiveRange: nil) as? NSFont
+        let baselineShift = (storage.attribute(.baselineOffset, at: effectiveRange.location, effectiveRange: nil) as? NSNumber)
+          .map { CGFloat($0.doubleValue) } ?? 0
+        let lineRect = layoutManager.lineFragmentRect(forGlyphAt: glyphRange.location, effectiveRange: nil)
+        let glyphLocation = layoutManager.location(forGlyphAt: glyphRange.location)
+
+        layoutManager.enumerateEnclosingRects(
+          forGlyphRange: glyphRange,
+          withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0),
+          in: textContainer
+        ) { enclosingRect, _ in
+          let shiftedRect = enclosingRect.offsetBy(dx: origin.x, dy: origin.y)
+          let pillHeight: CGFloat
+          let pillY: CGFloat
+          if let runFont {
+            let capHeight = runFont.capHeight
+            let verticalPad = max(5.0, round(runFont.pointSize * 0.48))
+            pillHeight = ceil(capHeight + verticalPad)
+            let baselineY = origin.y + lineRect.minY + glyphLocation.y - baselineShift
+            let digitCenterY = baselineY - capHeight / 2
+            pillY = round(digitCenterY - pillHeight / 2)
+          } else {
+            pillHeight = min(shiftedRect.height, 14)
+            pillY = shiftedRect.midY - pillHeight / 2
+          }
+
+          let desiredWidth = max(shiftedRect.width + 1.0, pillHeight)
+          let rawMinX = shiftedRect.midX - desiredWidth / 2
+          let minX = max(0, rawMinX)
+          let maxX = min(viewWidth, rawMinX + desiredWidth)
+          let pillRect = NSRect(
+            x: minX,
+            y: pillY,
+            width: max(0, maxX - minX),
+            height: pillHeight
+          )
+          guard pillRect.width > 0, pillRect.height > 0 else { return }
+
+          let radius = pillRect.height / 2
+          let path = NSBezierPath(roundedRect: pillRect, xRadius: radius, yRadius: radius)
+          pillFillColor.setFill()
+          path.fill()
+          let borderRect = pillRect.insetBy(dx: 0.25, dy: 0.25)
+          if borderRect.width > 0, borderRect.height > 0 {
+            let borderRadius = borderRect.height / 2
+            let borderPath = NSBezierPath(roundedRect: borderRect, xRadius: borderRadius, yRadius: borderRadius)
             borderPath.lineWidth = 0.5
             pillBorderColor.setStroke()
             borderPath.stroke()

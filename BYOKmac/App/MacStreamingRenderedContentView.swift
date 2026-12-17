@@ -183,7 +183,7 @@ private struct MacStreamingTailBlockView: View {
       muted: muted
     )
     return Text(formatted)
-      .lineSpacing(textSize * 0.32)
+      .lineSpacing(textSize * 0.42)
       .textSelection(.enabled)
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: .infinity, alignment: .leading)

@@ -637,7 +637,7 @@ struct MacTranscriptRendererSupportTests {
     #expect(copied.contains("`[^2]`"))
   }
 
-  @Test("List bullets normalize 4-space nesting cleanly and render bolder/larger at primary-tinted contrast")
+  @Test("List bullets normalize 4-space nesting cleanly and render muted body-scale markers with inset alignment")
   @MainActor
   func listBulletHierarchyAndVisualWeight() {
     #expect(MacSelectableMarkdownBuilder.normalizedListIndentLevels(for: [0, 4, 4, 8, 0]) == [0, 1, 1, 2, 0])
@@ -663,7 +663,7 @@ struct MacTranscriptRendererSupportTests {
     #expect(tailPlain.contains("◦ Four-space child"))
     #expect(tailPlain.contains("▪ Eight-space leaf"))
 
-    // Selectable Markdown renders level-0 bullet larger than body text and normalizes 4-space nesting.
+    // Selectable Markdown renders level-0 bullet at body scale with inset alignment and normalizes 4-space nesting.
     let style = MacSelectableMarkdownBuilder.Style(
       textSize: 15,
       muted: false,
@@ -689,11 +689,12 @@ struct MacTranscriptRendererSupportTests {
     let bulletRange = (text as NSString).range(of: "•")
     #expect(bulletRange.location != NSNotFound)
     let bulletFont = attributed.attribute(.font, at: bulletRange.location, effectiveRange: nil) as? NSFont
-    #expect((bulletFont?.pointSize ?? 0) > style.textSize)
+    #expect(bulletFont?.pointSize == round(style.textSize * 1.0))
 
     let bulletPara = attributed.attribute(.paragraphStyle, at: bulletRange.location, effectiveRange: nil) as? NSParagraphStyle
+    #expect(bulletPara?.firstLineHeadIndent == round(style.textSize * 0.65))
     let bulletColumn = (bulletPara?.headIndent ?? 0) - (bulletPara?.firstLineHeadIndent ?? 0)
-    #expect(bulletColumn == round(style.textSize * 0.95))
+    #expect(bulletColumn == round(style.textSize * 1.05))
 
     // Multi-digit ordered lists right-align single-digit numbers to share the same text column.
     let orderedMarkdown = (1...10).map { "\($0). Step \($0)" }.joined(separator: "\n")
@@ -708,6 +709,135 @@ struct MacTranscriptRendererSupportTests {
     let tenthPara = orderedAttr.attribute(.paragraphStyle, at: tenthRange.location, effectiveRange: nil) as? NSParagraphStyle
     #expect((firstPara?.headIndent ?? 0) == (tenthPara?.headIndent ?? -1))
     #expect((firstPara?.firstLineHeadIndent ?? 0) > (tenthPara?.firstLineHeadIndent ?? 999))
+  }
+
+  @Test("Multi-space CommonMark list items strip extra whitespace after markers in both renderers")
+  @MainActor
+  func multiSpaceListItemsStripLeadingWhitespace() {
+    let markdown = """
+    *   **Microsoft Service Outage**: Details here.
+    -   [x]   Completed task
+    1.   First ordered item
+    """
+
+    let tailFormatted = MacStreamingTailFormatter.formattedAttributedString(
+      markdown,
+      textSize: 15,
+      foregroundColor: .primary,
+      mutedColor: .secondary,
+      accentColor: .accentColor,
+      codeBackground: .gray.opacity(0.1)
+    )
+    let tailPlain = String(tailFormatted.characters)
+    #expect(tailPlain.contains("• Microsoft Service Outage: Details here."))
+    #expect(!tailPlain.contains("•  Microsoft"))
+    #expect(tailPlain.contains("☑ Completed task"))
+    #expect(!tailPlain.contains("☑  Completed"))
+
+    let style = MacSelectableMarkdownBuilder.Style(
+      textSize: 15,
+      muted: false,
+      isDark: false,
+      themeID: .githubLight,
+      textColor: .labelColor,
+      mutedColor: .secondaryLabelColor,
+      accentColor: .controlAccentColor,
+      codeBackgroundColor: .quaternaryLabelColor,
+      separatorColor: .separatorColor,
+      findQuery: "",
+      activeFindOccurrence: nil
+    )
+    let attributed = MacSelectableMarkdownBuilder.attributedString(for: markdown, style: style)
+    let text = attributed.string
+    #expect(text.contains("•\tMicrosoft Service Outage: Details here."))
+    #expect(!text.contains("•\t "))
+    #expect(text.contains("\tCompleted task"))
+    #expect(!text.contains("\t Completed"))
+    #expect(text.contains("1.\tFirst ordered item"))
+    #expect(!text.contains("1.\t "))
+  }
+
+  @Test("Numeric citation links render as distinct compact pills while regular links and years stay standard")
+  @MainActor
+  func inlineCitationPillRenderingAndCopyAsMarkdown() {
+    #expect(MacSelectableMarkdownBuilder.citationBadgeLabel(for: "1") == "1")
+    #expect(MacSelectableMarkdownBuilder.citationBadgeLabel(for: "[12]") == "12")
+    #expect(MacSelectableMarkdownBuilder.citationBadgeLabel(for: "2026") == nil)
+    #expect(MacSelectableMarkdownBuilder.citationBadgeLabel(for: "0") == nil)
+    #expect(MacSelectableMarkdownBuilder.citationBadgeLabel(for: "Docs") == nil)
+
+    let markdown =
+      "Claim [1](https://example.com/1) and adjacent [2](https://example.com/2)[3](https://example.com/3), plus [2026](https://example.com/year) and [Docs](https://example.com/docs)."
+
+    let style = MacSelectableMarkdownBuilder.Style(
+      textSize: 15,
+      muted: false,
+      isDark: false,
+      themeID: .githubLight,
+      textColor: .labelColor,
+      mutedColor: .secondaryLabelColor,
+      accentColor: .controlAccentColor,
+      codeBackgroundColor: .quaternaryLabelColor,
+      separatorColor: .separatorColor,
+      findQuery: "",
+      activeFindOccurrence: nil
+    )
+    let attributed = MacSelectableMarkdownBuilder.attributedString(for: markdown, style: style)
+    let entry = MacSelectableMarkdownRenderCache.makeEntry(from: attributed)
+    #expect(entry.hasCitationPills)
+
+    let nsText = attributed.string as NSString
+    let pill1Range = nsText.range(of: "\u{00A0}1\u{00A0}")
+    let pill2Range = nsText.range(of: "\u{00A0}2\u{00A0}")
+    let pill3Range = nsText.range(of: "\u{00A0}3\u{00A0}")
+    #expect(pill1Range.location != NSNotFound)
+    #expect(pill2Range.location != NSNotFound)
+    #expect(pill3Range.location != NSNotFound)
+
+    let pill2ID = attributed.attribute(
+      MacSelectableMarkdownBuilder.citationPillAttributeKey,
+      at: pill2Range.location,
+      effectiveRange: nil
+    ) as? Int
+    let pill3ID = attributed.attribute(
+      MacSelectableMarkdownBuilder.citationPillAttributeKey,
+      at: pill3Range.location,
+      effectiveRange: nil
+    ) as? Int
+    #expect(pill2ID != nil)
+    #expect(pill3ID != nil)
+    #expect(pill2ID != pill3ID)
+
+    let pill1Font = attributed.attribute(.font, at: pill1Range.location, effectiveRange: nil) as? NSFont
+    #expect((pill1Font?.pointSize ?? 99) < style.textSize)
+    let pill1Link = attributed.attribute(.link, at: pill1Range.location, effectiveRange: nil) as? URL
+    #expect(pill1Link?.absoluteString == "https://example.com/1")
+
+    let yearRange = nsText.range(of: "2026")
+    #expect(yearRange.location != NSNotFound)
+    #expect(
+      attributed.attribute(
+        MacSelectableMarkdownBuilder.citationPillAttributeKey,
+        at: yearRange.location,
+        effectiveRange: nil
+      ) == nil
+    )
+
+    let docsRange = nsText.range(of: "Docs")
+    #expect(docsRange.location != NSNotFound)
+    #expect(
+      attributed.attribute(
+        MacSelectableMarkdownBuilder.citationPillAttributeKey,
+        at: docsRange.location,
+        effectiveRange: nil
+      ) == nil
+    )
+
+    let copied = MacSelectableMarkdownBuilder.markdownSnippet(
+      from: attributed,
+      selectedRange: NSRange(location: 0, length: attributed.length)
+    )
+    #expect(copied.contains("[1](https://example.com/1)"))
   }
 
   @Test("O(1) LRU cache promotes accessed entries, tracks cost deltas, and ignores oversized items")

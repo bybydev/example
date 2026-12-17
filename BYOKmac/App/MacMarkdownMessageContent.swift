@@ -66,7 +66,7 @@ struct MacMarkdownMessageContent: View {
         Text(text)
           .font(.system(size: textSize))
           .foregroundStyle(muted ? appTheme.textMuted : appTheme.textPrimary)
-          .lineSpacing(textSize * 0.32)
+          .lineSpacing(textSize * 0.42)
           .textSelection(.enabled)
           .fixedSize(horizontal: false, vertical: true)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -319,7 +319,7 @@ struct MacMarkdownMessageContent: View {
         .renderingStyle(.redactedOriginal)
         .errorMode(.original)
         .imageRenderingMode(.template)
-        .lineSpacing(textSize * 0.32)
+        .lineSpacing(textSize * 0.42)
         .foregroundStyle(muted ? appTheme.textMuted : appTheme.textPrimary)
         .tint(appTheme.accent)
         .textSelection(.enabled)
@@ -501,63 +501,63 @@ struct MacMarkdownMessageContent: View {
       .heading1 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.95), bottom: .em(0.4))
+          .relativeLineSpacing(.em(0.20))
+          .markdownMargin(top: .em(1.5), bottom: .em(0.55))
           .markdownTextStyle {
             FontWeight(.bold)
-            FontSize(.em(1.5))
+            FontSize(.em(1.52))
             ForegroundColor(foreground)
           }
       }
       .heading2 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.85), bottom: .em(0.35))
+          .relativeLineSpacing(.em(0.20))
+          .markdownMargin(top: .em(1.35), bottom: .em(0.50))
           .markdownTextStyle {
             FontWeight(.bold)
-            FontSize(.em(1.3))
+            FontSize(.em(1.32))
             ForegroundColor(foreground)
           }
       }
       .heading3 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.7), bottom: .em(0.3))
+          .relativeLineSpacing(.em(0.20))
+          .markdownMargin(top: .em(1.2), bottom: .em(0.46))
           .markdownTextStyle {
             FontWeight(.semibold)
-            FontSize(.em(1.14))
+            FontSize(.em(1.18))
             ForegroundColor(foreground)
           }
       }
       .heading4 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.6), bottom: .em(0.25))
+          .relativeLineSpacing(.em(0.20))
+          .markdownMargin(top: .em(1.0), bottom: .em(0.38))
           .markdownTextStyle {
             FontWeight(.semibold)
-            FontSize(.em(1.02))
+            FontSize(.em(1.05))
             ForegroundColor(foreground)
           }
       }
       .heading5 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.55), bottom: .em(0.22))
+          .relativeLineSpacing(.em(0.20))
+          .markdownMargin(top: .em(0.9), bottom: .em(0.32))
           .markdownTextStyle {
             FontWeight(.semibold)
-            FontSize(.em(0.94))
+            FontSize(.em(0.95))
             ForegroundColor(textMuted)
           }
       }
       .heading6 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.5), bottom: .em(0.2))
+          .relativeLineSpacing(.em(0.20))
+          .markdownMargin(top: .em(0.85), bottom: .em(0.30))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(0.88))
@@ -567,8 +567,8 @@ struct MacMarkdownMessageContent: View {
       .paragraph { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.32))
-          .markdownMargin(top: .zero, bottom: .em(0.72))
+          .relativeLineSpacing(.em(0.42))
+          .markdownMargin(top: .zero, bottom: .em(0.80))
       }
       .blockquote { configuration in
         HStack(spacing: 0) {
@@ -577,7 +577,7 @@ struct MacMarkdownMessageContent: View {
             .frame(width: 3)
           configuration.label
             .markdownTextStyle { ForegroundColor(textMuted) }
-            .relativeLineSpacing(.em(0.32))
+            .relativeLineSpacing(.em(0.42))
             .relativePadding(.horizontal, length: .em(0.85))
             .relativePadding(.vertical, length: .em(0.48))
         }
@@ -585,37 +585,33 @@ struct MacMarkdownMessageContent: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(textPrimary.opacity(isDark ? 0.05 : 0.035))
         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-        .markdownMargin(top: .em(0.1), bottom: .em(0.72))
+        .markdownMargin(top: .em(0.15), bottom: .em(0.80))
       }
       .listItem { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.28))
-          .markdownMargin(top: .em(0.16), bottom: .em(0.16))
+          .relativeLineSpacing(.em(0.40))
+          .markdownMargin(top: .em(0.10), bottom: .em(0.48))
       }
       .bulletedListMarker { configuration in
         let level = max(0, configuration.listLevel - 1)
         let bullet = MacSelectableMarkdownBuilder.unorderedBulletMarker(forIndentLevel: level)
         let bulletSize = MacSelectableMarkdownBuilder.bulletFontSize(for: textSize, indentLevel: level)
-        let bulletWeight: Font.Weight = switch level {
-        case 0: .bold
-        case 1: .semibold
-        default: .medium
-        }
+        let bulletWeight = MacSelectableMarkdownBuilder.bulletSwiftUIWeight(forIndentLevel: level)
         let baseColor = muted ? textMuted : textPrimary
-        let opacity: Double = level == 0 ? (muted ? 0.90 : 0.80) : (muted ? 0.75 : 0.68)
+        let opacity = MacSelectableMarkdownBuilder.bulletOpacity(forIndentLevel: level, muted: muted)
         let baseline = MacSelectableMarkdownBuilder.bulletBaselineOffset(for: textSize, indentLevel: level)
         Text(bullet)
           .font(.system(size: bulletSize, weight: bulletWeight))
           .baselineOffset(baseline)
           .foregroundStyle(baseColor.opacity(opacity))
-          .relativeFrame(minWidth: .em(1.4), alignment: .trailing)
+          .relativeFrame(minWidth: .em(1.5), alignment: .trailing)
       }
       .numberedListMarker { configuration in
         Text("\(configuration.itemNumber).")
           .font(.system(size: textSize, weight: .medium).monospacedDigit())
-          .foregroundStyle((muted ? textMuted : textPrimary).opacity(muted ? 0.90 : 0.75))
-          .relativeFrame(minWidth: .em(1.5), alignment: .trailing)
+          .foregroundStyle((muted ? textMuted : textPrimary).opacity(muted ? 0.78 : 0.56))
+          .relativeFrame(minWidth: .em(1.6), alignment: .trailing)
       }
       .taskListMarker { configuration in
         Image(systemName: configuration.isCompleted ? "checkmark.circle.fill" : "circle")
@@ -2588,10 +2584,9 @@ struct MacHighlightedCodeBlock: View {
       let lineCapped = exceedsLines
         ? lines.prefix(collapseLineThreshold).joined(separator: "\n")
         : content
-      let charCapped = lineCapped.count > collapseCharacterThreshold
+      displayedContent = lineCapped.count > collapseCharacterThreshold
         ? String(lineCapped.prefix(collapseCharacterThreshold))
         : lineCapped
-      displayedContent = charCapped + "\n…"
     } else {
       displayedContent = content
     }
@@ -2629,6 +2624,7 @@ struct MacHighlightedCodeBlock: View {
   @State private var showPreview = false
   @State private var showFullScreen = false
   @State private var copied = false
+  @State private var isCardHovered = false
 
   private var artifactKind: MacArtifactPreviewSupport.Kind? {
     guard !isStreaming else { return nil }
@@ -2641,7 +2637,7 @@ struct MacHighlightedCodeBlock: View {
 
   private var languageLabel: String {
     let value = language?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-    return value.isEmpty ? "CODE" : value.uppercased()
+    return value.isEmpty ? "code" : value.lowercased()
   }
 
   private struct CodeContentKey: Hashable {
@@ -2684,21 +2680,21 @@ struct MacHighlightedCodeBlock: View {
       activeFindScrollToken: activeFindOccurrence != nil ? findContext.scrollToken : nil
     )
 
+    let isCollapsedLong = !showPreview && preview.isLong && !isExpanded && !isStreaming && !autoExpandedForFind
+    let showSecondaryControls = isCardHovered
+
     VStack(spacing: 0) {
-      HStack(spacing: 6) {
-        Circle()
-          .fill(theme.accent)
-          .frame(width: 6, height: 6)
+      HStack(spacing: 4) {
         Text(languageLabel)
-          .font(.system(size: 11, weight: .semibold, design: .monospaced))
+          .font(.system(size: 11.5, weight: .medium, design: .monospaced))
           .foregroundStyle(theme.textMuted)
         if isStreaming {
-          Text("STREAMING")
-            .font(.system(size: 9, weight: .semibold, design: .monospaced))
-            .foregroundStyle(theme.textMuted.opacity(0.75))
+          Text("· streaming")
+            .font(.system(size: 10.5, weight: .medium))
+            .foregroundStyle(theme.textMuted.opacity(0.70))
         } else if showPreview, artifactKind != nil {
-          Text("SANDBOXED PREVIEW")
-            .font(.system(size: 9, weight: .semibold, design: .monospaced))
+          Text("· preview")
+            .font(.system(size: 10.5, weight: .medium))
             .foregroundStyle(theme.accent)
         }
         Spacer(minLength: 8)
@@ -2725,6 +2721,8 @@ struct MacHighlightedCodeBlock: View {
               .foregroundStyle(showLineNumbers ? theme.accent : theme.textMuted)
           }
           .buttonStyle(MacIconButtonStyle())
+          .opacity(showSecondaryControls ? 1 : 0)
+          .allowsHitTesting(showSecondaryControls)
           .help(showLineNumbers ? "Hide line numbers" : "Show line numbers")
           .accessibilityLabel(showLineNumbers ? "Hide line numbers" : "Show line numbers")
         }
@@ -2737,6 +2735,8 @@ struct MacHighlightedCodeBlock: View {
               .foregroundStyle(wordWrap ? theme.accent : theme.textMuted)
           }
           .buttonStyle(MacIconButtonStyle())
+          .opacity(showSecondaryControls ? 1 : 0)
+          .allowsHitTesting(showSecondaryControls)
           .help(wordWrap ? "Disable word wrap" : "Wrap long lines")
           .accessibilityLabel(wordWrap ? "Disable word wrap" : "Wrap long lines")
         }
@@ -2748,6 +2748,8 @@ struct MacHighlightedCodeBlock: View {
           .font(.system(size: 11.5, weight: .semibold))
           .foregroundStyle(theme.textMuted)
           .buttonStyle(MacIconButtonStyle())
+          .opacity(showSecondaryControls ? 1 : 0)
+          .allowsHitTesting(showSecondaryControls)
           .help("Open code")
         }
         Button(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") {
@@ -2757,14 +2759,16 @@ struct MacHighlightedCodeBlock: View {
         .font(.system(size: 11.5, weight: .semibold))
         .foregroundStyle(copied ? theme.accent : theme.textMuted)
         .buttonStyle(MacIconButtonStyle())
+        .opacity(isCardHovered || copied ? 1 : 0.78)
         .help(copied ? "Copied" : "Copy code")
       }
-      .padding(.horizontal, 11)
-      .frame(minHeight: 36)
-      .background(theme.surface.opacity(0.72))
+      .padding(.horizontal, 12)
+      .frame(minHeight: 34)
+      .background(theme.surface.opacity(colorScheme == .dark ? 0.55 : 0.65))
+      .animation(.easeOut(duration: 0.14), value: isCardHovered)
 
       Rectangle()
-        .fill(theme.separator.opacity(0.65))
+        .fill(theme.separator.opacity(0.45))
         .frame(height: 0.5)
 
       if showPreview, let artifactKind {
@@ -2775,22 +2779,37 @@ struct MacHighlightedCodeBlock: View {
         )
         .frame(maxWidth: .infinity)
         .frame(height: artifactKind == .svg ? 240 : 320)
-      } else if wordWrap {
-        codeBody(preview: preview, displayLineNumbers: displayLineNumbers, wrapped: true)
-          .frame(maxWidth: .infinity, alignment: .leading)
       } else {
-        MacHorizontalPassthroughScrollView(
-          showsHorizontalIndicator: true,
-          contentKey: codeContentKey
-        ) {
-          codeBody(preview: preview, displayLineNumbers: displayLineNumbers, wrapped: false)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        Group {
+          if wordWrap {
+            codeBody(preview: preview, displayLineNumbers: displayLineNumbers, wrapped: true)
+              .frame(maxWidth: .infinity, alignment: .leading)
+          } else {
+            MacHorizontalPassthroughScrollView(
+              showsHorizontalIndicator: true,
+              contentKey: codeContentKey
+            ) {
+              codeBody(preview: preview, displayLineNumbers: displayLineNumbers, wrapped: false)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+          }
+        }
+        .overlay(alignment: .bottom) {
+          if isCollapsedLong {
+            LinearGradient(
+              colors: [theme.codeSurface.opacity(0), theme.codeSurface],
+              startPoint: .top,
+              endPoint: .bottom
+            )
+            .frame(height: 40)
+            .allowsHitTesting(false)
+          }
         }
       }
 
       if !showPreview, preview.isLong && !isStreaming && !autoExpandedForFind {
         Rectangle()
-          .fill(theme.separator.opacity(0.65))
+          .fill(theme.separator.opacity(0.45))
           .frame(height: 0.5)
         Button {
           isExpanded.toggle()
@@ -2814,6 +2833,7 @@ struct MacHighlightedCodeBlock: View {
       RoundedRectangle(cornerRadius: 10, style: .continuous)
         .stroke(theme.separator, lineWidth: 0.85)
     }
+    .onHover { isCardHovered = $0 }
     .sheet(isPresented: $showFullScreen) {
       MacFullScreenCodeView(
         language: language,
@@ -2836,10 +2856,10 @@ struct MacHighlightedCodeBlock: View {
         showLineNumbers: displayLineNumbers,
         wrapped: wrapped,
         textColor: theme.textPrimary,
-        gutterColor: theme.textMuted.opacity(0.65),
-        dividerColor: theme.separator.opacity(0.55)
+        gutterColor: theme.textMuted.opacity(0.38)
       )
-      .padding(13)
+      .padding(.horizontal, 14)
+      .padding(.vertical, 13)
     } else {
       MacHighlightedCodeText(
         code: preview.displayedContent,
@@ -2852,10 +2872,10 @@ struct MacHighlightedCodeBlock: View {
         activeFindOccurrence: activeFindOccurrence,
         accentColor: theme.accent,
         textColor: theme.textPrimary,
-        gutterColor: theme.textMuted.opacity(0.65),
-        dividerColor: theme.separator.opacity(0.55)
+        gutterColor: theme.textMuted.opacity(0.38)
       )
-      .padding(13)
+      .padding(.horizontal, 14)
+      .padding(.vertical, 13)
     }
   }
 
@@ -2877,15 +2897,16 @@ private struct MacPlainCodeLinesView: View {
   let wrapped: Bool
   let textColor: Color
   let gutterColor: Color
-  let dividerColor: Color
 
   var body: some View {
     let lines = code.split(separator: "\n", omittingEmptySubsequences: false)
-    let gutterWidth = max(20, CGFloat(String(lines.count).count) * (fontSize * 0.65) + 6)
-    let codeFont = Font.custom("Menlo-Regular", size: fontSize)
+    let resolvedSize = CGFloat(Int(fontSize.rounded()))
+    let codeLineSpacing = round(resolvedSize * 0.30)
+    let gutterWidth = max(20, CGFloat(String(lines.count).count) * (resolvedSize * 0.65) + 4)
+    let codeFont = Font.system(size: resolvedSize, design: .monospaced)
 
     if showLineNumbers && wrapped {
-      VStack(alignment: .leading, spacing: 0) {
+      VStack(alignment: .leading, spacing: codeLineSpacing) {
         ForEach(Array(lines.enumerated()), id: \.offset) { idx, line in
           HStack(alignment: .top, spacing: 0) {
             Text("\(idx + 1)")
@@ -2893,10 +2914,11 @@ private struct MacPlainCodeLinesView: View {
               .monospacedDigit()
               .foregroundStyle(gutterColor)
               .frame(width: gutterWidth, alignment: .trailing)
-              .padding(.trailing, 10)
+              .padding(.trailing, 14)
               .textSelection(.disabled)
             Text(line.isEmpty ? " " : String(line))
               .font(codeFont)
+              .lineSpacing(codeLineSpacing)
               .foregroundStyle(textColor)
               .fixedSize(horizontal: false, vertical: true)
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -2910,20 +2932,17 @@ private struct MacPlainCodeLinesView: View {
         Text(gutter)
           .font(codeFont)
           .monospacedDigit()
+          .lineSpacing(codeLineSpacing)
           .multilineTextAlignment(.trailing)
           .foregroundStyle(gutterColor)
           .fixedSize(horizontal: true, vertical: true)
           .frame(minWidth: gutterWidth, alignment: .trailing)
-          .padding(.trailing, 10)
+          .padding(.trailing, 14)
           .textSelection(.disabled)
-
-        Rectangle()
-          .fill(dividerColor)
-          .frame(width: 0.5)
-          .padding(.trailing, 10)
 
         Text(code)
           .font(codeFont)
+          .lineSpacing(codeLineSpacing)
           .foregroundStyle(textColor)
           .fixedSize(horizontal: true, vertical: true)
           .textSelection(.enabled)
@@ -2931,6 +2950,7 @@ private struct MacPlainCodeLinesView: View {
     } else {
       Text(code)
         .font(codeFont)
+        .lineSpacing(codeLineSpacing)
         .foregroundStyle(textColor)
         .fixedSize(horizontal: !wrapped, vertical: true)
         .textSelection(.enabled)
@@ -2957,24 +2977,25 @@ private struct MacHighlightedCodeText: View {
   var accentColor: Color = .accentColor
   var textColor: Color = .primary
   var gutterColor: Color = .secondary
-  var dividerColor: Color = Color.primary.opacity(0.14)
 
   @State private var highlighted: AttributedString?
   @State private var highlightedKey: RenderKey?
 
   var body: some View {
     let key = renderKey
+    let resolvedSize = CGFloat(Int(fontSize.rounded()))
+    let codeLineSpacing = round(resolvedSize * 0.30)
     let rawResolved = (highlightedKey == key ? highlighted : nil)
       ?? MacSyntaxHighlighting.shared.cached(
         code: code,
         language: language,
         isDark: colorScheme == .dark,
-        fontSize: fontSize
+        fontSize: resolvedSize
       )
     let baseAttributed: AttributedString = {
       var attr = rawResolved ?? {
         var plain = AttributedString(code)
-        plain.font = .custom("Menlo-Regular", size: fontSize)
+        plain.font = .system(size: resolvedSize, design: .monospaced)
         plain.foregroundColor = textColor
         return plain
       }()
@@ -2991,8 +3012,8 @@ private struct MacHighlightedCodeText: View {
     }()
 
     let lines = code.split(separator: "\n", omittingEmptySubsequences: false)
-    let gutterWidth = max(20, CGFloat(String(lines.count).count) * (fontSize * 0.65) + 6)
-    let codeFont = Font.custom("Menlo-Regular", size: fontSize)
+    let gutterWidth = max(20, CGFloat(String(lines.count).count) * (resolvedSize * 0.65) + 4)
+    let codeFont = Font.system(size: resolvedSize, design: .monospaced)
 
     let activeRelativeY: CGFloat = {
       guard let activeFindOccurrence, !findQuery.isEmpty else { return 0.5 }
@@ -3006,7 +3027,7 @@ private struct MacHighlightedCodeText: View {
     Group {
       if showLineNumbers && wrapped {
         let attributedLines = splitAttributedLines(baseAttributed)
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: codeLineSpacing) {
           ForEach(Array(attributedLines.enumerated()), id: \.offset) { idx, lineAttr in
             HStack(alignment: .top, spacing: 0) {
               Text("\(idx + 1)")
@@ -3014,10 +3035,11 @@ private struct MacHighlightedCodeText: View {
                 .monospacedDigit()
                 .foregroundStyle(gutterColor)
                 .frame(width: gutterWidth, alignment: .trailing)
-                .padding(.trailing, 10)
+                .padding(.trailing, 14)
                 .textSelection(.disabled)
               Text(lineAttr.characters.isEmpty ? AttributedString(" ") : lineAttr)
                 .font(codeFont)
+                .lineSpacing(codeLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .textSelection(.enabled)
@@ -3030,24 +3052,22 @@ private struct MacHighlightedCodeText: View {
           Text(gutter)
             .font(codeFont)
             .monospacedDigit()
+            .lineSpacing(codeLineSpacing)
             .multilineTextAlignment(.trailing)
             .foregroundStyle(gutterColor)
             .fixedSize(horizontal: true, vertical: true)
             .frame(minWidth: gutterWidth, alignment: .trailing)
-            .padding(.trailing, 10)
+            .padding(.trailing, 14)
             .textSelection(.disabled)
 
-          Rectangle()
-            .fill(dividerColor)
-            .frame(width: 0.5)
-            .padding(.trailing, 10)
-
           Text(baseAttributed)
+            .lineSpacing(codeLineSpacing)
             .fixedSize(horizontal: true, vertical: true)
             .textSelection(.enabled)
         }
       } else {
         Text(baseAttributed)
+          .lineSpacing(codeLineSpacing)
           .fixedSize(horizontal: !wrapped, vertical: true)
           .textSelection(.enabled)
       }
@@ -3199,13 +3219,38 @@ private actor MacSyntaxHighlighting {
     guard let value = highlighter.highlight(code, as: normalizedLanguage) else { return nil }
 
     let mutable = NSMutableAttributedString(attributedString: value)
-    mutable.removeAttribute(.backgroundColor, range: NSRange(location: 0, length: mutable.length))
+    let fullRange = NSRange(location: 0, length: mutable.length)
+    mutable.removeAttribute(.backgroundColor, range: fullRange)
+    applySystemMonospacedFont(to: mutable, size: CGFloat(roundedSize))
     if normalizedLanguage == "diff" {
       applyDiffLineTinting(to: mutable, isDark: isDark)
     }
     let rendered = AttributedString(mutable)
     storage.insert(rendered, for: key)
     return rendered
+  }
+
+  private func applySystemMonospacedFont(to attributed: NSMutableAttributedString, size: CGFloat) {
+    let baseFont = NSFont.monospacedSystemFont(ofSize: size, weight: .regular)
+    let boldFont = NSFont.monospacedSystemFont(ofSize: size, weight: .semibold)
+    let italicDescriptor = baseFont.fontDescriptor.withSymbolicTraits(.italic)
+    let italicFont = NSFont(descriptor: italicDescriptor, size: size) ?? baseFont
+    let boldItalicDescriptor = boldFont.fontDescriptor.withSymbolicTraits(.italic)
+    let boldItalicFont = NSFont(descriptor: boldItalicDescriptor, size: size) ?? boldFont
+
+    let fullRange = NSRange(location: 0, length: attributed.length)
+    attributed.enumerateAttribute(.font, in: fullRange, options: []) { value, range, _ in
+      let traits = (value as? NSFont)?.fontDescriptor.symbolicTraits ?? []
+      let isBold = traits.contains(.bold)
+      let isItalic = traits.contains(.italic)
+      let replacement: NSFont = switch (isBold, isItalic) {
+      case (true, true): boldItalicFont
+      case (true, false): boldFont
+      case (false, true): italicFont
+      case (false, false): baseFont
+      }
+      attributed.addAttribute(.font, value: replacement, range: range)
+    }
   }
 
   private func applyDiffLineTinting(to attributed: NSMutableAttributedString, isDark: Bool) {
@@ -3356,8 +3401,7 @@ private struct MacFullScreenCodeView: View {
             wrapped: wordWrap,
             accentColor: theme.accent,
             textColor: theme.textPrimary,
-            gutterColor: theme.textMuted.opacity(0.65),
-            dividerColor: theme.separator.opacity(0.55)
+            gutterColor: theme.textMuted.opacity(0.38)
           )
           .frame(maxWidth: .infinity, alignment: .leading)
           .padding(18)

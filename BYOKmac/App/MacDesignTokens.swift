@@ -25,7 +25,7 @@ enum MacDesignTokens {
     static let sidebarMinimum: CGFloat = 220
     static let sidebarIdeal: CGFloat = 248
     static let sidebarMaximum: CGFloat = 300
-    static let transcriptMaximumWidth: CGFloat = 820
+    static let transcriptMaximumWidth: CGFloat = 740
     /// Same column as the transcript so the composer's edges align with the
     /// message text above it.
     static let composerMaximumWidth: CGFloat = transcriptMaximumWidth
