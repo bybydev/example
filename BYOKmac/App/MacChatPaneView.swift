@@ -566,20 +566,11 @@ private struct MacChatHeader: View {
       .accessibilityLabel(sidebarVisible ? "Hide sidebar" : "Show sidebar")
 
       MacCappedWidthLayout(maxWidth: 260) {
-        VStack(alignment: .leading, spacing: 1) {
-          Text(title)
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-            .lineLimit(1)
-            .truncationMode(.tail)
-
-          if let messageCount, messageCount > 0 {
-            Text("\(messageCount) \(messageCount == 1 ? "message" : "messages")")
-              .font(.system(size: 10.5, weight: .regular))
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
-              .lineLimit(1)
-          }
-        }
+        Text(title)
+          .font(.system(size: 13, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+          .lineLimit(1)
+          .truncationMode(.tail)
       }
       .help(title)
 
