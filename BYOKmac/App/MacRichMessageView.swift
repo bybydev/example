@@ -309,11 +309,11 @@ struct MacRichMessageView: View {
   @ViewBuilder
   private var contextActions: some View {
     if !message.content.isEmpty {
-      Button(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") {
+      Button(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "square.on.square") {
         copyToPasteboard(message.content)
         copied = true
         Task { @MainActor in
-          try? await Task.sleep(for: .seconds(1.2))
+          try? await Task.sleep(for: .seconds(1.5))
           copied = false
         }
       }

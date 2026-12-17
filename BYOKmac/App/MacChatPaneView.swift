@@ -4552,7 +4552,8 @@ private struct MacUserMessageActions: View {
       Button {
         copyText(message.content)
       } label: {
-        Image(systemName: copied ? "checkmark" : "doc.on.doc")
+        Image(systemName: copied ? "checkmark" : "square.on.square")
+          .contentTransition(.symbolEffect(.replace))
           .font(.system(size: 12.5, weight: .medium))
           .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
       }
@@ -4592,6 +4593,11 @@ private struct MacUserMessageActions: View {
     .opacity(isVisible ? 1 : 0)
     .allowsHitTesting(isVisible)
     .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isVisible)
+    .onChange(of: message.content) { _, _ in
+      copyResetTask?.cancel()
+      copyResetTask = nil
+      copied = false
+    }
     .onDisappear {
       copyResetTask?.cancel()
       copyResetTask = nil
@@ -4648,12 +4654,16 @@ private struct MacUserMessageActions: View {
   private func copyText(_ value: String) {
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(value, forType: .string)
-    copied = true
+    withAnimation(.snappy(duration: 0.2)) {
+      copied = true
+    }
     copyResetTask?.cancel()
     copyResetTask = Task { @MainActor in
-      try? await Task.sleep(for: .seconds(1.2))
+      try? await Task.sleep(for: .seconds(1.5))
       guard !Task.isCancelled else { return }
-      copied = false
+      withAnimation(.snappy(duration: 0.2)) {
+        copied = false
+      }
     }
   }
 
@@ -4812,7 +4822,8 @@ private struct MacAssistantMessageActions: View {
       Button {
         copyResponse()
       } label: {
-        Image(systemName: copied ? "checkmark" : "doc.on.doc")
+        Image(systemName: copied ? "checkmark" : "square.on.square")
+          .contentTransition(.symbolEffect(.replace))
           .font(.system(size: 13, weight: .medium))
           .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
       }
@@ -4882,6 +4893,11 @@ private struct MacAssistantMessageActions: View {
     // Pulls the leading glyph back over its centered frame's inset so the
     // first icon's visual edge lines up with the message text above.
     .padding(.leading, -6)
+    .onChange(of: message.content) { _, _ in
+      copyResetTask?.cancel()
+      copyResetTask = nil
+      copied = false
+    }
     .onDisappear {
       copyResetTask?.cancel()
       copyResetTask = nil
@@ -4992,12 +5008,16 @@ private struct MacAssistantMessageActions: View {
 
   private func copyResponse() {
     copyToPasteboard(message.content)
-    copied = true
+    withAnimation(.snappy(duration: 0.2)) {
+      copied = true
+    }
     copyResetTask?.cancel()
     copyResetTask = Task { @MainActor in
-      try? await Task.sleep(for: .seconds(1.2))
+      try? await Task.sleep(for: .seconds(1.5))
       guard !Task.isCancelled else { return }
-      copied = false
+      withAnimation(.snappy(duration: 0.2)) {
+        copied = false
+      }
     }
   }
 
