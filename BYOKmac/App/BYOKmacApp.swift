@@ -277,8 +277,8 @@ struct BYOKmacApp: App {
       "Welcome to BYOK Chat",
       id: BYOKmacWindowID.onboarding,
       state: onboarding,
-      defaultWidth: 720,
-      defaultHeight: 590
+      defaultWidth: 760,
+      defaultHeight: 468
     ) {
       MacBYOKOnboardingView(onboarding: onboarding)
         .macAppTheme(model.themeStore, purchaseManager: purchases)
@@ -702,9 +702,9 @@ private struct MacBYOKOnboardingView: View {
         .transition(
           reduceMotion ? .identity : .opacity.combined(with: .scale(scale: 0.985))
         )
-        .padding(.top, 50)
+        .padding(.top, 46)
         .padding(.horizontal, 34)
-        .padding(.bottom, 70)
+        .padding(.bottom, 68)
     } leadingActions: {
       HStack(spacing: 8) {
         if onboarding.canGoBack {
@@ -741,12 +741,12 @@ private struct MacBYOKOnboardingView: View {
       .keyboardShortcut(.defaultAction)
     }
     .frame(
-      minWidth: 720,
-      idealWidth: 720,
-      maxWidth: .infinity,
-      minHeight: 590,
-      idealHeight: 590,
-      maxHeight: .infinity
+      minWidth: 740,
+      idealWidth: 760,
+      maxWidth: 820,
+      minHeight: 468,
+      idealHeight: 468,
+      maxHeight: 520
     )
     .background(MacDesignTokens.Colors.canvas, ignoresSafeAreaEdges: .all)
   }
@@ -762,7 +762,7 @@ private struct MacBYOKOnboardingView: View {
         message: "Streaming answers, reasoning, files, and tools in one native workspace.",
         rows: [
           OnboardingFeature(
-            symbol: "bolt.horizontal.fill",
+            symbol: "bolt.fill",
             title: "Fast native chat",
             detail: "Stream responses directly from the provider you choose."
           ),
@@ -846,7 +846,7 @@ private struct MacBYOKOnboardingView: View {
     @ViewBuilder demo: () -> Demo
   ) -> some View {
     VStack(alignment: .leading, spacing: 20) {
-      HStack(alignment: .top, spacing: 16) {
+      HStack(alignment: .center, spacing: 16) {
         Image(systemName: symbol)
           .font(.system(size: 26, weight: .semibold))
           .foregroundStyle(MacDesignTokens.Colors.accent)
@@ -856,7 +856,7 @@ private struct MacBYOKOnboardingView: View {
             in: RoundedRectangle(cornerRadius: 14, style: .continuous)
           )
 
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 4) {
           Text(eyebrow)
             .font(.caption.weight(.bold))
             .tracking(1.2)
@@ -873,21 +873,24 @@ private struct MacBYOKOnboardingView: View {
         }
       }
 
-      HStack(alignment: .top, spacing: 16) {
-        VStack(spacing: 10) {
-          ForEach(rows) { row in
-            onboardingRow(row)
+      Grid(alignment: .topLeading, horizontalSpacing: 18, verticalSpacing: 0) {
+        GridRow {
+          VStack(spacing: 10) {
+            ForEach(rows) { row in
+              onboardingRow(row)
+            }
           }
+          .frame(maxWidth: .infinity, minHeight: 258, maxHeight: .infinity)
+
+          demo()
+            .frame(width: 306)
+            .frame(minHeight: 258, maxHeight: .infinity)
         }
-        .frame(maxWidth: .infinity)
-
-        demo()
-          .frame(width: 286)
       }
-
-      Spacer(minLength: 0)
+      .fixedSize(horizontal: false, vertical: true)
     }
-    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .frame(maxWidth: 720, alignment: .leading)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
   }
 
   private func onboardingRow(_ feature: OnboardingFeature) -> some View {
@@ -913,8 +916,9 @@ private struct MacBYOKOnboardingView: View {
 
       Spacer(minLength: 0)
     }
-    .padding(12)
-    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.horizontal, 13)
+    .padding(.vertical, 12)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     .background(
       MacDesignTokens.Colors.surface,
       in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large, style: .continuous)
@@ -1047,26 +1051,47 @@ private struct MacOnboardingStreamingDemoCard: View {
 
         formattedPreview(previewText)
           .font(.caption)
+          .fixedSize(horizontal: false, vertical: true)
           .opacity(0)
           .frame(maxWidth: .infinity, alignment: .topLeading)
           .overlay(alignment: .topLeading) {
             formattedPreview(streamedText)
               .font(.caption)
               .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+              .fixedSize(horizontal: false, vertical: true)
               .frame(maxWidth: .infinity, alignment: .topLeading)
           }
 
-        if mode == .markdown {
-          Text("let stream = runtime.stream(request)")
-            .font(.caption2.monospaced())
-            .foregroundStyle(MacDesignTokens.Colors.accent)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 5)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(MacDesignTokens.Colors.codeSurface, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+        Spacer(minLength: 4)
+
+        Group {
+          if mode == .markdown {
+            Text("let stream = runtime.stream(request)")
+              .font(.caption2.monospaced())
+              .foregroundStyle(MacDesignTokens.Colors.accent)
+              .lineLimit(1)
+          } else {
+            HStack(spacing: 6) {
+              Image(systemName: "bolt.fill")
+                .font(.system(size: 9.5, weight: .semibold))
+                .foregroundStyle(MacDesignTokens.Colors.accent)
+              Text("2 steps · Cache hit 2.1× · 184 tok/s")
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                .lineLimit(1)
+            }
+          }
         }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+          MacDesignTokens.Colors.codeSurface,
+          in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+        )
       }
       .padding(11)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       .background(MacDesignTokens.Colors.canvas, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
       .overlay {
         RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -1087,6 +1112,7 @@ private struct MacOnboardingStreamingDemoCard: View {
       }
     }
     .padding(14)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .background(
       MacDesignTokens.Colors.surface,
       in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large, style: .continuous)
@@ -1224,17 +1250,30 @@ private struct MacOnboardingProviderPillDemoCard: View {
             .foregroundStyle(MacDesignTokens.Colors.accent)
         }
 
-        LabeledContent("Endpoint") {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+          Text("Endpoint")
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          Spacer(minLength: 4)
           Text(selectedProvider.endpoint)
             .font(.caption2.monospaced())
-            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
             .lineLimit(1)
             .truncationMode(.middle)
         }
-        .font(.caption)
 
-        LabeledContent("Models", value: selectedProvider.models)
-          .font(.caption)
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+          Text("Models")
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          Spacer(minLength: 4)
+          Text(selectedProvider.models)
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+            .lineLimit(1)
+        }
+
+        Spacer(minLength: 4)
 
         HStack(spacing: 6) {
           Image(systemName: "lock.shield.fill")
@@ -1250,6 +1289,7 @@ private struct MacOnboardingProviderPillDemoCard: View {
         .padding(.top, 2)
       }
       .padding(11)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       .background(MacDesignTokens.Colors.canvas, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
       .overlay {
         RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -1257,6 +1297,7 @@ private struct MacOnboardingProviderPillDemoCard: View {
       }
     }
     .padding(14)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .background(
       MacDesignTokens.Colors.surface,
       in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large, style: .continuous)
@@ -1271,42 +1312,52 @@ private struct MacOnboardingProviderPillDemoCard: View {
 @MainActor
 private struct MacOnboardingWorkspaceDemoCard: View {
   @State private var requireToolApproval = true
-  @State private var keepKeysLocal = true
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 11) {
+    VStack(alignment: .leading, spacing: 10) {
       Text("PRIVACY & TOOLS PREVIEW")
         .font(.caption2.weight(.bold))
         .tracking(0.8)
         .foregroundStyle(MacDesignTokens.Colors.textMuted)
 
       VStack(alignment: .leading, spacing: 8) {
-        Toggle(isOn: $requireToolApproval) {
+        HStack(spacing: 8) {
           VStack(alignment: .leading, spacing: 1) {
             Text("Ask before MCP tools")
               .font(.caption.weight(.semibold))
-            Text(requireToolApproval ? "Prompt before each remote tool call" : "Auto-allow trusted server tools")
+              .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+            Text(requireToolApproval ? "Prompt before remote tool calls" : "Auto-allow trusted server tools")
               .font(.caption2)
               .foregroundStyle(MacDesignTokens.Colors.textMuted)
+              .lineLimit(1)
           }
+          Spacer(minLength: 6)
+          Toggle("Ask before MCP tools", isOn: $requireToolApproval)
+            .labelsHidden()
+            .toggleStyle(.switch)
+            .controlSize(.small)
         }
-        .toggleStyle(.switch)
-        .controlSize(.small)
 
         Divider()
 
-        Toggle(isOn: $keepKeysLocal) {
+        HStack(spacing: 8) {
           VStack(alignment: .leading, spacing: 1) {
             Text("Local-only Keychain")
               .font(.caption.weight(.semibold))
-            Text("Secrets never leave macOS Keychain")
+              .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+            Text("Secrets never leave this Mac")
               .font(.caption2)
               .foregroundStyle(MacDesignTokens.Colors.textMuted)
+              .lineLimit(1)
           }
+          Spacer(minLength: 6)
+          Label("On", systemImage: "lock.fill")
+            .font(.caption2.weight(.semibold))
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(MacDesignTokens.Colors.accentSoft, in: Capsule())
+            .foregroundStyle(MacDesignTokens.Colors.accent)
         }
-        .toggleStyle(.switch)
-        .controlSize(.small)
-        .disabled(true)
       }
       .padding(10)
       .background(MacDesignTokens.Colors.canvas, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -1321,6 +1372,7 @@ private struct MacOnboardingWorkspaceDemoCard: View {
         VStack(alignment: .leading, spacing: 1) {
           Text("search_docs · MCP")
             .font(.caption.weight(.semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
           Text(requireToolApproval ? "Waiting for your approval" : "Approved automatically")
             .font(.caption2)
             .foregroundStyle(MacDesignTokens.Colors.textMuted)
@@ -1336,6 +1388,8 @@ private struct MacOnboardingWorkspaceDemoCard: View {
       .padding(10)
       .background(MacDesignTokens.Colors.canvas, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
 
+      Spacer(minLength: 0)
+
       HStack(spacing: 0) {
         metricCell(value: "$12.48", label: "Local Spend")
         Divider().frame(height: 24)
@@ -1347,6 +1401,7 @@ private struct MacOnboardingWorkspaceDemoCard: View {
       .background(MacDesignTokens.Colors.canvas, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
     }
     .padding(14)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .background(
       MacDesignTokens.Colors.surface,
       in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.large, style: .continuous)
