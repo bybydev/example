@@ -479,6 +479,13 @@ struct MacAnswerContentParserTests {
     )
     #expect(hugeScale < 1.3)
     #expect(hugeScale >= 1.0)
+
+    let transform = MacMermaidDiagramSupport.flippedBitmapTransform(
+      pixelHeight: 400,
+      scale: 2.0
+    )
+    #expect(CGPoint(x: 15, y: 0).applying(transform) == CGPoint(x: 30, y: 400))
+    #expect(CGPoint(x: 15, y: 200).applying(transform) == CGPoint(x: 30, y: 0))
   }
 
   @Test("Validates and decodes response image URLs and data URIs")

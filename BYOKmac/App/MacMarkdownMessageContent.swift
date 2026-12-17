@@ -1,5 +1,6 @@
 import AppKit
 import BeautifulMermaid
+import CoreGraphics
 import CryptoKit
 import Foundation
 import Highlighter
@@ -4133,6 +4134,10 @@ enum MacMermaidDiagramSupport {
     )
   }
 
+  static func flippedBitmapTransform(pixelHeight: CGFloat, scale: CGFloat) -> CGAffineTransform {
+    CGAffineTransform(translationX: 0, y: pixelHeight).scaledBy(x: scale, y: -scale)
+  }
+
   @MainActor
   static func renderImage(
     source: String,
@@ -4141,25 +4146,52 @@ enum MacMermaidDiagramSupport {
   ) async throws -> NSImage? {
     let bitmap: RenderedDiagramBitmap? = try await Task.detached(priority: .userInitiated) {
       let positioned = try MermaidRenderer.layout(source)
-      let scale = renderScale(
-        for: CGSize(width: positioned.width, height: positioned.height),
-        desiredScale: desiredScale
-      )
-      let renderer = MermaidImageRenderer(theme: theme)
-      guard let image = renderer.renderImage(from: positioned, scale: scale) else {
+      guard positioned.width.isFinite, positioned.height.isFinite else {
         return nil
       }
-      var proposedRect = CGRect(origin: .zero, size: image.size)
-      if let cgImage = image.cgImage(forProposedRect: &proposedRect, context: nil, hints: nil) {
-        return RenderedDiagramBitmap(cgImage: cgImage, pointSize: image.size)
+      let pointSize = CGSize(
+        width: max(1, CGFloat(positioned.width)),
+        height: max(1, CGFloat(positioned.height))
+      )
+      let scale = renderScale(for: pointSize, desiredScale: desiredScale)
+      let pixelWidth = max(1, Int((pointSize.width * scale).rounded(.up)))
+      let pixelHeight = max(1, Int((pointSize.height * scale).rounded(.up)))
+      let bitmapInfo =
+        CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue
+      guard let context = CGContext(
+        data: nil,
+        width: pixelWidth,
+        height: pixelHeight,
+        bitsPerComponent: 8,
+        bytesPerRow: 0,
+        space: CGColorSpaceCreateDeviceRGB(),
+        bitmapInfo: bitmapInfo
+      ) else {
+        return nil
       }
-      if let tiff = image.tiffRepresentation,
-        let rep = NSBitmapImageRep(data: tiff),
-        let cgImage = rep.cgImage
-      {
-        return RenderedDiagramBitmap(cgImage: cgImage, pointSize: image.size)
+
+      if !theme.transparent {
+        context.setFillColor(theme.background.cgColor)
+        context.fill(
+          CGRect(x: 0, y: 0, width: CGFloat(pixelWidth), height: CGFloat(pixelHeight))
+        )
       }
-      return nil
+
+      // DiagramRenderer assumes a top-left coordinate system (y=0 at top,
+      // matching UIKit and BeautifulMermaid's macOS MermaidView).
+      // BeautifulMermaid 1.0.4's macOS MermaidImageRenderer renders into an
+      // unflipped CGBitmapContext, mirroring diagrams vertically.
+      context.concatenate(
+        flippedBitmapTransform(pixelHeight: CGFloat(pixelHeight), scale: scale)
+      )
+
+      let renderer = DiagramRenderer(theme: theme)
+      renderer.render(positioned, in: context, bounds: CGRect(origin: .zero, size: pointSize))
+
+      guard let cgImage = context.makeImage() else {
+        return nil
+      }
+      return RenderedDiagramBitmap(cgImage: cgImage, pointSize: pointSize)
     }.value
 
     guard let bitmap else { return nil }
