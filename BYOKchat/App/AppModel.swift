@@ -26,6 +26,9 @@ final class AppModel {
   private let coreServices: BYOKCoreServices
   var conversationStore: ConversationStore { coreServices.conversationStore }
   var providerWorkspace: ProviderWorkspaceStore { coreServices.providerWorkspace }
+  #if DEBUG
+  var debugCoreServices: BYOKCoreServices { coreServices }
+  #endif
   @ObservationIgnored private var orphanSweepTask: Task<Void, Never>?
   @ObservationIgnored private var isSweepingOrphans = false
 

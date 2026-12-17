@@ -6,6 +6,7 @@ import UIKit
 
 enum BYOKSeedPreset: String, CaseIterable, Identifiable, Sendable {
   case showcase
+  case rendererTest
   case uiTest
 
   var id: String { rawValue }
@@ -13,6 +14,7 @@ enum BYOKSeedPreset: String, CaseIterable, Identifiable, Sendable {
   var title: String {
     switch self {
     case .showcase: "Showcase (App Store & Video)"
+    case .rendererTest: "Renderer All-in-One (Long Test)"
     case .uiTest: "UI Test (Minimal)"
     }
   }
@@ -21,6 +23,8 @@ enum BYOKSeedPreset: String, CaseIterable, Identifiable, Sendable {
     switch self {
     case .showcase:
       "5 providers, 4 projects, 3 MCP servers, 6 rich chats, Library images/PDFs, and 21 days of analytics."
+    case .rendererTest:
+      "Shared 10-turn all-features renderer chat + 4 realistic companion chats, 4 projects, 3 MCP servers, Library files, and 14 days of analytics."
     case .uiTest:
       "Minimal deterministic set with 2 providers, 1 project, 1 MCP server, and 2 chats."
     }
@@ -29,17 +33,32 @@ enum BYOKSeedPreset: String, CaseIterable, Identifiable, Sendable {
 
 struct BYOKSeedConfiguration: Sendable, Equatable {
   var preset: BYOKSeedPreset
+  var mode: BYOKSeedFixtures.SeedMode
+  var selection: BYOKSeedFixtures.SeedSelection
+  var preserveProvidersOnReset: Bool
   var themeID: String
   var proEnabled: Bool
   var openPaywallOnLaunch: Bool
 
   init(
     preset: BYOKSeedPreset = .showcase,
+    mode: BYOKSeedFixtures.SeedMode = .resetAndSeed,
+    selection: BYOKSeedFixtures.SeedSelection = .init(
+      includeConversations: true,
+      includeProjects: true,
+      includeLibrary: true,
+      includeTelemetry: true,
+      includeMCPServers: true
+    ),
+    preserveProvidersOnReset: Bool = false,
     themeID: String = "aubergine",
     proEnabled: Bool = true,
     openPaywallOnLaunch: Bool = false
   ) {
     self.preset = preset
+    self.mode = mode
+    self.selection = selection
+    self.preserveProvidersOnReset = preserveProvidersOnReset
     self.themeID = themeID
     self.proEnabled = proEnabled
     self.openPaywallOnLaunch = openPaywallOnLaunch
@@ -183,6 +202,169 @@ enum BYOKSeedDataService {
     applyDefaults(configuration, defaults: environment.makeUserDefaults())
   }
 
+  /// Applies a seed configuration supporting both non-destructive Append / Merge
+  /// and Reset & Seed (with optional preservation of configured provider accounts & keys).
+  @MainActor
+  static func applySeed(
+    _ configuration: BYOKSeedConfiguration,
+    services: BYOKCoreServices,
+    activeTarget: (providerID: ProviderID, accountID: ProviderAccountID, modelID: ModelID),
+    environment: BYOKStorageEnvironment = AppStorageEnvironment.current,
+    telemetryRecorder: TelemetryRecorder? = nil
+  ) async throws {
+    if configuration.mode == .resetAndSeed, !configuration.preserveProvidersOnReset {
+      try await seedAll(
+        configuration,
+        environment: environment,
+        telemetryRecorder: telemetryRecorder
+      )
+      return
+    }
+
+    let now = Date()
+    let recorder = telemetryRecorder ?? services.telemetryRecorder
+    let selection = configuration.selection
+
+    if configuration.mode == .resetAndSeed {
+      try await services.conversationStore.deleteAllConversations()
+      let existingProjects = await services.projectWorkspace.snapshot().projects
+      for project in existingProjects {
+        try await services.projectWorkspace.deleteProject(project.id)
+      }
+      let existingLibraryIDs = Set(await services.libraryStore.entries().map(\.id))
+      if !existingLibraryIDs.isEmpty {
+        try await services.libraryStore.deleteEntries(existingLibraryIDs)
+      }
+      if selection.includeMCPServers {
+        let existingServers = await services.mcpWorkspace.allServers()
+        for server in existingServers {
+          try await services.mcpWorkspace.deleteServer(server.id)
+        }
+      }
+      await recorder.clearAllTelemetry()
+    }
+
+    let conversationSpecs: [BYOKSeedFixtures.SeedConversationSpec] = switch configuration.preset {
+    case .rendererTest:
+      [BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now)]
+    case .showcase:
+      BYOKSeedFixtures.allConversations(referenceDate: now)
+    case .uiTest:
+      BYOKSeedFixtures.minimalConversations(referenceDate: now)
+    }
+
+    var createdConversationsByProject: [String: [ConversationID]] = [:]
+    var createdConversationIDs: [ConversationID] = []
+
+    if selection.includeConversations {
+      for (index, spec) in conversationSpecs.enumerated() {
+        let existingSummaries = await services.conversationStore.conversationSummaries()
+        for summary in existingSummaries where summary.title == spec.title {
+          try await services.conversationStore.deleteConversation(summary.id)
+        }
+        let convID = ConversationID(rawValue: UUID().uuidString.lowercased())
+        let built = BYOKSeedFixtures.makeChatConversation(
+          from: spec,
+          id: convID,
+          providerID: activeTarget.providerID,
+          accountID: activeTarget.accountID,
+          modelID: activeTarget.modelID,
+          baseDate: now.addingTimeInterval(Double(-3_600 * (index + 1)))
+        )
+        _ = try await services.conversationStore.saveConversation(built)
+        createdConversationIDs.append(convID)
+        if let projectKey = spec.projectKey {
+          createdConversationsByProject[projectKey, default: []].append(convID)
+        }
+      }
+    }
+
+    if selection.includeProjects {
+      let existingProjects = await services.projectWorkspace.snapshot().projects
+      var projectsByName = Dictionary(
+        existingProjects.map { ($0.name.lowercased(), $0) },
+        uniquingKeysWith: { first, _ in first }
+      )
+      for spec in BYOKSeedFixtures.projects {
+        let project: ChatProject
+        if let existing = projectsByName[spec.name.lowercased()] {
+          project = existing
+        } else {
+          let presets = spec.promptPresets.map {
+            ProjectPromptPreset(id: $0.id, name: $0.name, prompt: $0.prompt)
+          }
+          let created = try await services.projectWorkspace.createProject(
+            name: spec.name,
+            symbolName: spec.symbolName,
+            accentID: spec.accentID,
+            accountID: activeTarget.accountID,
+            modelID: activeTarget.modelID,
+            instructions: spec.instructions,
+            promptPresets: presets
+          )
+          projectsByName[spec.name.lowercased()] = created
+          project = created
+        }
+        for conversationID in createdConversationsByProject[spec.key] ?? [] {
+          try await services.projectWorkspace.assignConversation(conversationID, to: project.id)
+        }
+      }
+    }
+
+    if selection.includeLibrary {
+      let assets = SeedAssetGenerator.generate(isShowcase: true)
+      for file in BYOKSeedFixtures.libraryFiles {
+        if let data = file.content.data(using: .utf8) {
+          _ = try await services.libraryStore.add(
+            filename: file.filename,
+            mimeType: file.mimeType,
+            data: data
+          )
+        }
+      }
+      _ = try await services.libraryStore.add(
+        filename: "latency-p95-benchmark.png",
+        mimeType: "image/png",
+        data: assets.latencyChartPNG
+      )
+      _ = try await services.libraryStore.add(
+        filename: "sync-pipeline-diagram.png",
+        mimeType: "image/png",
+        data: assets.architectureDiagramPNG
+      )
+    }
+
+    if selection.includeMCPServers {
+      for spec in BYOKSeedFixtures.mcpServers {
+        guard let endpoint = URL(string: spec.endpointURLString) else { continue }
+        let server = MCPRemoteServer(
+          id: spec.id,
+          name: spec.name,
+          endpoint: endpoint,
+          authentication: MCPAuthentication(kind: spec.authKind, headerName: spec.headerName),
+          isEnabled: false,
+          createdAt: now,
+          updatedAt: now
+        )
+        try await services.mcpWorkspace.upsertServer(server)
+      }
+    }
+
+    if selection.includeTelemetry {
+      let events = BYOKSeedFixtures.telemetryEvents(
+        referenceDate: now,
+        conversationIDs: createdConversationIDs,
+        primaryProviderID: activeTarget.providerID,
+        primaryAccountID: activeTarget.accountID,
+        primaryModelID: activeTarget.modelID
+      )
+      for event in events {
+        await recorder.record(event)
+      }
+      await recorder.performMaintenance(referenceDate: now)
+    }
+  }
+
   @MainActor
   static func applyDefaults(
     _ configuration: BYOKSeedConfiguration,
@@ -211,9 +393,14 @@ enum BYOKSeedDataService {
       )
     )
 
-    let pinnedIDs: Set<String> = configuration.preset == .showcase
-      ? [heroConversationID.rawValue, richRenderConversationID.rawValue]
-      : [heroConversationID.rawValue]
+    let pinnedIDs: Set<String> = switch configuration.preset {
+    case .showcase:
+      [heroConversationID.rawValue, richRenderConversationID.rawValue]
+    case .rendererTest:
+      [BYOKSeedFixtures.rendererAllInOneConversationID.rawValue]
+    case .uiTest:
+      [heroConversationID.rawValue]
+    }
     defaults.set(SidebarPinStore.serialize(pinnedIDs), forKey: SidebarPinStore.storageKey)
   }
 
@@ -242,17 +429,20 @@ enum BYOKSeedDataService {
     )
 
     let isShowcase = configuration.preset == .showcase
-    let assets = SeedAssetGenerator.generate(isShowcase: isShowcase)
+    let isRendererTest = configuration.preset == .rendererTest
+    let isRichWorkspace = isShowcase || isRendererTest
+    let selection = configuration.selection
+    let assets = SeedAssetGenerator.generate(isShowcase: isRichWorkspace)
 
     // 1. Providers + Keychain credentials via real store & vault.
     let providerWorkspace = ProviderWorkspaceStore(
       persistence: JSONFileProviderWorkspacePersistence(fileURL: layout.providersFile)
     )
-    let providerData = try encodeStandard(providerState(now: now, isShowcase: isShowcase))
+    let providerData = try encodeStandard(providerState(now: now, isShowcase: isRichWorkspace))
     try await providerWorkspace.importConfiguration(providerData, strategy: .replaceExisting)
 
     let credentialVault = KeychainCredentialVault(service: environment.credentialService)
-    let accountsNeedingKeys: [ProviderAccountID] = isShowcase
+    let accountsNeedingKeys: [ProviderAccountID] = isRichWorkspace
       ? [anthropicAccountID, openAIAccountID, geminiAccountID, openRouterAccountID]
       : [anthropicAccountID, openAIAccountID]
     for accountID in accountsNeedingKeys {
@@ -264,51 +454,81 @@ enum BYOKSeedDataService {
     }
 
     // 2. MCP servers, discovery snapshots, and chat tool configurations via real store & vault.
-    let mcpWorkspace = MCPWorkspaceStore(
-      persistence: JSONFileMCPWorkspacePersistence(fileURL: layout.mcpServersFile)
-    )
-    let mcpData = try encodeStandard(mcpState(now: now, isShowcase: isShowcase))
-    try await mcpWorkspace.importConfiguration(mcpData, strategy: .replaceExisting)
+    if selection.includeMCPServers {
+      let mcpWorkspace = MCPWorkspaceStore(
+        persistence: JSONFileMCPWorkspacePersistence(fileURL: layout.mcpServersFile)
+      )
+      let mcpData = try encodeStandard(mcpState(now: now, isShowcase: isRichWorkspace))
+      try await mcpWorkspace.importConfiguration(mcpData, strategy: .replaceExisting)
 
-    let mcpVault = KeychainMCPCredentialVault(service: environment.mcpCredentialService)
-    try await mcpVault.setCredential("byok-mcp-github-token", serverID: githubServerID)
-    if isShowcase {
-      try await mcpVault.setCredential("byok-mcp-linear-token", serverID: linearServerID)
+      let mcpVault = KeychainMCPCredentialVault(service: environment.mcpCredentialService)
+      try await mcpVault.setCredential("byok-mcp-github-token", serverID: githubServerID)
+      if isRichWorkspace {
+        try await mcpVault.setCredential("byok-mcp-linear-token", serverID: linearServerID)
+      }
     }
 
     // 3. Shared blob store for chat attachments, project files, and Library items.
     let fileBlobStore = FileAttachmentBlobStore(directory: layout.filesDirectory)
 
     // 4. Conversations written as versioned ConversationShardRecord v1 shards (with blobs offloaded).
-    try await writeConversationShards(
-      conversations(now: now, isShowcase: isShowcase, assets: assets),
-      directory: layout.conversationsDirectory,
-      blobs: fileBlobStore
-    )
+    let seededConversations: [ChatConversation] = selection.includeConversations
+      ? (isRendererTest
+        ? rendererTestConversations(now: now)
+        : conversations(now: now, isShowcase: isShowcase, assets: assets))
+      : []
+    if !seededConversations.isEmpty {
+      try await writeConversationShards(
+        seededConversations,
+        directory: layout.conversationsDirectory,
+        blobs: fileBlobStore
+      )
+    }
 
     // 5. Projects + project reference files (with blobs offloaded and ISO-8601 dates).
-    try await writeProjects(
-      projectState(now: now, isShowcase: isShowcase, assets: assets),
-      fileURL: layout.projectsFile,
-      blobs: fileBlobStore
-    )
+    if selection.includeProjects {
+      let seededProjects: ProjectWorkspaceState = isRendererTest
+        ? rendererTestProjectState(now: now, assets: assets)
+        : projectState(now: now, isShowcase: isShowcase, assets: assets)
+      try await writeProjects(
+        seededProjects,
+        fileURL: layout.projectsFile,
+        blobs: fileBlobStore
+      )
+    }
 
     // 6. Library entries via real LibraryStore.
-    let libraryStore = LibraryStore(
-      persistence: JSONFileLibraryWorkspacePersistence(fileURL: layout.libraryFile),
-      blobs: fileBlobStore
-    )
-    try await libraryStore.load()
-    try await libraryStore.restorePortableEntries(
-      libraryEntries(now: now, isShowcase: isShowcase, assets: assets),
-      strategy: .replaceExisting
-    )
+    if selection.includeLibrary {
+      let libraryStore = LibraryStore(
+        persistence: JSONFileLibraryWorkspacePersistence(fileURL: layout.libraryFile),
+        blobs: fileBlobStore
+      )
+      try await libraryStore.load()
+      let seededLibraryEntries: [PortableLibraryEntry] = isRendererTest
+        ? rendererTestLibraryEntries(now: now, assets: assets)
+        : libraryEntries(now: now, isShowcase: isShowcase, assets: assets)
+      try await libraryStore.restorePortableEntries(
+        seededLibraryEntries,
+        strategy: .replaceExisting
+      )
+    }
 
     // 7. Telemetry SQLite events for Analytics & Message Info.
-    for event in telemetryEvents(now: now, isShowcase: isShowcase) {
-      await recorder.record(event)
+    if selection.includeTelemetry {
+      let seededTelemetry: [TelemetryEvent] = isRendererTest
+        ? BYOKSeedFixtures.telemetryEvents(
+          referenceDate: now,
+          conversationIDs: seededConversations.map(\.id),
+          primaryProviderID: BuiltInProviders.anthropicID,
+          primaryAccountID: anthropicAccountID,
+          primaryModelID: "claude-sonnet-4-5"
+        )
+        : telemetryEvents(now: now, isShowcase: isShowcase)
+      for event in seededTelemetry {
+        await recorder.record(event)
+      }
+      await recorder.performMaintenance(referenceDate: now)
     }
-    await recorder.performMaintenance(referenceDate: now)
   }
 
   // MARK: - Persistence Helpers
@@ -681,6 +901,156 @@ enum BYOKSeedDataService {
       ])
     }
     return list
+  }
+
+  private static func rendererTestConversations(now: Date) -> [ChatConversation] {
+    let specs = BYOKSeedFixtures.allConversations(referenceDate: now)
+    let targets: [(ProviderID, ProviderAccountID, ModelID)] = [
+      (BuiltInProviders.anthropicID, anthropicAccountID, "claude-sonnet-4-5"),
+      (BuiltInProviders.openAIID, openAIAccountID, "gpt-5.2"),
+      (BuiltInProviders.geminiID, geminiAccountID, "gemini-2.5-pro"),
+      (BuiltInProviders.openRouterID, openRouterAccountID, "anthropic/claude-sonnet-4.5"),
+      (BuiltInProviders.geminiID, geminiAccountID, "gemini-2.5-flash"),
+    ]
+    return specs.enumerated().map { index, spec in
+      let convID: ConversationID = index == 0
+        ? BYOKSeedFixtures.rendererAllInOneConversationID
+        : ConversationID(rawValue: "seed-chat-\(spec.key)")
+      let target = targets[index % targets.count]
+      let baseDate = now.addingTimeInterval(Double(-3_600 * (index + 1)))
+      return BYOKSeedFixtures.makeChatConversation(
+        from: spec,
+        id: convID,
+        providerID: target.0,
+        accountID: target.1,
+        modelID: target.2,
+        baseDate: baseDate
+      )
+    }
+  }
+
+  private static func rendererTestProjectState(
+    now: Date,
+    assets: SeedAssets
+  ) -> ProjectWorkspaceState {
+    let accountMapping: [String: (ProviderAccountID, ModelID)] = [
+      "architecture": (anthropicAccountID, "claude-sonnet-4-5"),
+      "research": (openRouterAccountID, "anthropic/claude-sonnet-4.5"),
+      "launch": (openAIAccountID, "gpt-5.2"),
+      "travel": (geminiAccountID, "gemini-2.5-flash"),
+    ]
+    var projectIDByKey: [String: ProjectID] = [:]
+    let projects: [ChatProject] = BYOKSeedFixtures.projects.enumerated().map { index, spec in
+      let projectID = ProjectID(rawValue: "seed-project-\(spec.key)")
+      projectIDByKey[spec.key] = projectID
+      let accountTarget = accountMapping[spec.key] ?? (anthropicAccountID, "claude-sonnet-4-5")
+      let files: [ProjectFile]? = spec.key == "architecture"
+        ? [
+          ProjectFile(
+            id: projectBriefAttachmentID,
+            filename: "q4-release-brief.pdf",
+            mimeType: "application/pdf",
+            data: assets.releaseBriefPDF,
+            createdAt: now.addingTimeInterval(-86_400 * 3)
+          )
+        ]
+        : nil
+      let presets = spec.promptPresets.map {
+        ProjectPromptPreset(id: $0.id, name: $0.name, prompt: $0.prompt)
+      }
+      return ChatProject(
+        id: projectID,
+        name: spec.name,
+        symbolName: spec.symbolName,
+        accentID: spec.accentID,
+        accountID: accountTarget.0,
+        modelID: accountTarget.1,
+        instructions: spec.instructions,
+        createdAt: now.addingTimeInterval(Double(-86_400 * (12 - index * 2))),
+        updatedAt: now.addingTimeInterval(Double(-3_600 * (index + 1))),
+        files: files,
+        promptPresets: presets.isEmpty ? nil : presets
+      )
+    }
+
+    var memberships: [String: String] = [:]
+    for (index, spec) in BYOKSeedFixtures.allConversations(referenceDate: now).enumerated() {
+      guard let projectKey = spec.projectKey, let projectID = projectIDByKey[projectKey] else { continue }
+      let convID = index == 0
+        ? BYOKSeedFixtures.rendererAllInOneConversationID.rawValue
+        : "seed-chat-\(spec.key)"
+      memberships[convID] = projectID.rawValue
+    }
+
+    return ProjectWorkspaceState(
+      projects: projects,
+      conversationProjectIDs: memberships
+    )
+  }
+
+  private static func rendererTestLibraryEntries(
+    now: Date,
+    assets: SeedAssets
+  ) -> [PortableLibraryEntry] {
+    var items: [PortableLibraryEntry] = BYOKSeedFixtures.libraryFiles.enumerated().compactMap { index, file in
+      guard let data = file.content.data(using: .utf8) else { return nil }
+      let timestamp = now.addingTimeInterval(Double(-1_800 * (index + 1)))
+      return PortableLibraryEntry(
+        entry: LibraryEntry(
+          id: LibraryEntryID(rawValue: "seed-lib-shared-\(index + 1)"),
+          filename: file.filename,
+          kind: .file,
+          mimeType: file.mimeType,
+          byteCount: data.count,
+          createdAt: timestamp,
+          updatedAt: timestamp,
+          source: .manual
+        ),
+        data: data
+      )
+    }
+    items.append(contentsOf: [
+      PortableLibraryEntry(
+        entry: LibraryEntry(
+          id: "seed-lib-latency-chart",
+          filename: "latency-p95-benchmark.png",
+          kind: .image,
+          mimeType: "image/png",
+          byteCount: assets.latencyChartPNG.count,
+          createdAt: now.addingTimeInterval(-3_200),
+          updatedAt: now.addingTimeInterval(-3_200),
+          source: .manual
+        ),
+        data: assets.latencyChartPNG
+      ),
+      PortableLibraryEntry(
+        entry: LibraryEntry(
+          id: "seed-lib-sync-diagram",
+          filename: "sync-pipeline-diagram.png",
+          kind: .image,
+          mimeType: "image/png",
+          byteCount: assets.architectureDiagramPNG.count,
+          createdAt: now.addingTimeInterval(-86_400),
+          updatedAt: now.addingTimeInterval(-86_400),
+          source: .manual
+        ),
+        data: assets.architectureDiagramPNG
+      ),
+      PortableLibraryEntry(
+        entry: LibraryEntry(
+          id: LibraryEntryID(rawValue: projectBriefAttachmentID),
+          filename: "q4-release-brief.pdf",
+          kind: .file,
+          mimeType: "application/pdf",
+          byteCount: assets.releaseBriefPDF.count,
+          createdAt: now.addingTimeInterval(-86_400 * 3),
+          updatedAt: now.addingTimeInterval(-86_400 * 3),
+          source: .project(ProjectID(rawValue: "seed-project-architecture"))
+        ),
+        data: assets.releaseBriefPDF
+      ),
+    ])
+    return items
   }
 
   private static func heroConversation(now: Date, assets: SeedAssets) -> ChatConversation {

@@ -1,4 +1,5 @@
 #if DEBUG
+import AppKit
 import BYOKchatProviderCore
 import Foundation
 import MacAppFoundation
@@ -804,12 +805,46 @@ private struct MacFTS5InspectorTab: View {
 
 @MainActor
 private struct MacSeedDataTab: View {
+  private enum DatasetPreset: String, CaseIterable, Identifiable {
+    case fullWorkspace
+    case rendererOnly
+    case minimal
+
+    var id: String { rawValue }
+
+    var title: String {
+      switch self {
+      case .fullWorkspace: "Full Realistic Workspace (5 chats)"
+      case .rendererOnly: "Renderer All-in-One Only (10-turn chat)"
+      case .minimal: "Minimal Smoke Set (2 chats)"
+      }
+    }
+
+    var description: String {
+      switch self {
+      case .fullWorkspace:
+        "10-turn all-features renderer chat + 4 realistic companion chats, 4 projects, 5 library files + 2 PNG charts, and 14-day telemetry."
+      case .rendererOnly:
+        "Focuses on \"\(BYOKSeedFixtures.rendererAllInOneTitle)\" covering every Markdown, code, table, math, callout, Mermaid, image, MCP, and error state."
+      case .minimal:
+        "2 concise realistic chats for quick sidebar, FTS5 search, and workspace checks."
+      }
+    }
+  }
+
   let model: MacAppModel
 
-  @State private var includeConversations = true
-  @State private var includeProjects = true
-  @State private var includeLibraryItems = true
-  @State private var includeTelemetry = true
+  @State private var mode: BYOKSeedFixtures.SeedMode = .append
+  @State private var datasetPreset: DatasetPreset = .fullWorkspace
+  @State private var selection = BYOKSeedFixtures.SeedSelection(
+    includeConversations: true,
+    includeProjects: true,
+    includeLibrary: true,
+    includeTelemetry: true,
+    includeMCPServers: false
+  )
+  @State private var preserveProvidersOnReset = true
+  @State private var confirmResetAndSeed = false
   @State private var isWorking = false
   @State private var statusMessage: String?
   @State private var errorMessage: String?
@@ -817,15 +852,79 @@ private struct MacSeedDataTab: View {
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
-        GroupBox("Sample Data to Seed") {
+        GroupBox("Quick Renderer Stress Test") {
+          VStack(alignment: .leading, spacing: 10) {
+            Text("One-click non-destructive seed (replaces prior copy by title) for \"\(BYOKSeedFixtures.rendererAllInOneTitle)\" — 10 realistic turns testing every chat renderer subsystem.")
+              .font(.caption)
+              .foregroundStyle(MacDesignTokens.Colors.textMuted)
+
+            Button("Seed Renderer All-in-One Chat", systemImage: "sparkles.rectangle.stack.fill") {
+              Task { await seedRendererAllInOneChat() }
+            }
+            .buttonStyle(MacActionButtonStyle(.primary))
+            .disabled(isWorking || model.coreServices == nil)
+          }
+          .padding(8)
+          .frame(maxWidth: .infinity, alignment: .leading)
+        }
+
+        GroupBox("Mode & Dataset") {
+          VStack(alignment: .leading, spacing: 12) {
+            Picker("Seed Mode", selection: $mode) {
+              ForEach(BYOKSeedFixtures.SeedMode.allCases) { option in
+                Text(option.title).tag(option)
+              }
+            }
+            .pickerStyle(.segmented)
+
+            Text(mode.summary)
+              .font(.caption)
+              .foregroundStyle(MacDesignTokens.Colors.textMuted)
+
+            Picker("Dataset", selection: $datasetPreset) {
+              ForEach(DatasetPreset.allCases) { option in
+                Text(option.title).tag(option)
+              }
+            }
+
+            Text(datasetPreset.description)
+              .font(.caption)
+              .foregroundStyle(MacDesignTokens.Colors.textMuted)
+
+            if mode == .resetAndSeed {
+              Toggle(
+                "Keep Configured Provider Accounts & Keychain API Keys",
+                isOn: $preserveProvidersOnReset
+              )
+              .font(.callout)
+            }
+          }
+          .padding(8)
+          .frame(maxWidth: .infinity, alignment: .leading)
+        }
+
+        GroupBox("What to Seed") {
           VStack(alignment: .leading, spacing: 10) {
             Toggle(
-              "Sample Conversations (4 rich multi-turn chats testing all renderer components)",
-              isOn: $includeConversations
+              conversationsToggleLabel,
+              isOn: $selection.includeConversations
             )
-            Toggle("Sample Projects (with instructions and assigned chats)", isOn: $includeProjects)
-            Toggle("Sample Library Items (Markdown notes & JSON config)", isOn: $includeLibraryItems)
-            Toggle("Sample Telemetry Events (Chat, Provider, Tool, MCP with request/tool counts)", isOn: $includeTelemetry)
+            Toggle(
+              "Projects (4 realistic projects with instructions, presets & assigned chats)",
+              isOn: $selection.includeProjects
+            )
+            Toggle(
+              "Library Items (5 Markdown/JSON/Swift/CSV files + 2 rendered PNG charts)",
+              isOn: $selection.includeLibrary
+            )
+            Toggle(
+              "Telemetry Events (14 days of multi-model analytics, MCP & diagnostic events)",
+              isOn: $selection.includeTelemetry
+            )
+            Toggle(
+              "MCP Servers (3 disabled mock configs: GitHub Workspace, Web Research, Linear Tracker)",
+              isOn: $selection.includeMCPServers
+            )
           }
           .padding(8)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -834,15 +933,19 @@ private struct MacSeedDataTab: View {
         GroupBox("Actions") {
           VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-              Button("Seed Sample Data", systemImage: "tray.and.arrow.down.fill") {
-                Task { await seedSampleData() }
+              if mode == .resetAndSeed {
+                Button("Reset & Seed Workspace…", systemImage: "arrow.counterclockwise.circle.fill") {
+                  confirmResetAndSeed = true
+                }
+                .buttonStyle(MacActionButtonStyle(.secondary))
+                .disabled(isWorking || model.coreServices == nil || selection.isEmpty)
+              } else {
+                Button("Append / Merge Selected Data", systemImage: "tray.and.arrow.down.fill") {
+                  Task { await runSeed(resetFirst: false) }
+                }
+                .buttonStyle(MacActionButtonStyle(.secondary))
+                .disabled(isWorking || model.coreServices == nil || selection.isEmpty)
               }
-              .buttonStyle(MacActionButtonStyle(.primary))
-              .disabled(
-                isWorking
-                  || model.coreServices == nil
-                  || (!includeConversations && !includeProjects && !includeLibraryItems && !includeTelemetry)
-              )
 
               Button("Reload Workspace", systemImage: "arrow.clockwise") {
                 Task { await reloadWorkspace() }
@@ -856,10 +959,6 @@ private struct MacSeedDataTab: View {
               }
               Spacer()
             }
-
-            Text("Appends realistic sample records into the active local workspace and calls reloadAfterDataMutation() without deleting your existing credentials or chats.")
-              .font(.caption)
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
 
             if let statusMessage {
               Text(statusMessage)
@@ -877,9 +976,74 @@ private struct MacSeedDataTab: View {
       }
       .padding(4)
     }
+    .confirmationDialog(
+      "Reset local workspace and seed selected data?",
+      isPresented: $confirmResetAndSeed,
+      titleVisibility: .visible
+    ) {
+      Button("Reset & Seed", role: .destructive) {
+        Task { await runSeed(resetFirst: true) }
+      }
+      Button("Cancel", role: .cancel) {}
+    } message: {
+      Text(
+        preserveProvidersOnReset
+          ? "Deletes existing chats, projects, Library files, and telemetry on this Mac before seeding. Your configured provider accounts and Keychain API keys will be kept."
+          : "Deletes existing chats, projects, Library files, MCP servers, and telemetry on this Mac before seeding."
+      )
+    }
   }
 
-  private func seedSampleData() async {
+  private var conversationsToggleLabel: String {
+    switch datasetPreset {
+    case .fullWorkspace:
+      "Conversations (1 all-in-one 10-turn chat + 4 realistic companion chats)"
+    case .rendererOnly:
+      "Conversations (1 all-in-one 10-turn renderer showcase chat)"
+    case .minimal:
+      "Conversations (2 concise realistic chats)"
+    }
+  }
+
+  private func conversationsForCurrentPreset(referenceDate now: Date) -> [BYOKSeedFixtures.SeedConversationSpec] {
+    switch datasetPreset {
+    case .fullWorkspace:
+      BYOKSeedFixtures.allConversations(referenceDate: now)
+    case .rendererOnly:
+      [BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now)]
+    case .minimal:
+      BYOKSeedFixtures.minimalConversations(referenceDate: now)
+    }
+  }
+
+  private func seedRendererAllInOneChat() async {
+    guard let services = model.coreServices else { return }
+    isWorking = true
+    statusMessage = nil
+    errorMessage = nil
+    defer { isWorking = false }
+
+    do {
+      let now = Date()
+      let target = resolvedSeedTarget()
+      let spec = BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now)
+      let conversationID = try await upsertSeedConversation(
+        spec,
+        offsetIndex: 0,
+        referenceDate: now,
+        target: target,
+        services: services
+      )
+      try await model.reloadAfterDataMutation()
+      await model.chats?.reconcileSearchIndex()
+      await model.chats?.loadConversation(conversationID)
+      statusMessage = "Seeded \"\(spec.title)\" (\(spec.turns.count) turns) at the top of Recent."
+    } catch {
+      errorMessage = error.localizedDescription
+    }
+  }
+
+  private func runSeed(resetFirst: Bool) async {
     guard let services = model.coreServices else { return }
     isWorking = true
     statusMessage = nil
@@ -890,228 +1054,255 @@ private struct MacSeedDataTab: View {
       let now = Date()
       let target = resolvedSeedTarget()
       var seededSummary: [String] = []
+
+      if resetFirst {
+        try await services.conversationStore.deleteAllConversations()
+        let existingProjects = await services.projectWorkspace.snapshot().projects
+        for project in existingProjects {
+          try await services.projectWorkspace.deleteProject(project.id)
+        }
+        let existingLibraryIDs = Set(await services.libraryStore.entries().map(\.id))
+        if !existingLibraryIDs.isEmpty {
+          try await services.libraryStore.deleteEntries(existingLibraryIDs)
+        }
+        if !preserveProvidersOnReset || selection.includeMCPServers {
+          let existingServers = await services.mcpWorkspace.allServers()
+          for server in existingServers {
+            try await services.mcpWorkspace.deleteServer(server.id)
+          }
+        }
+        await services.telemetryRecorder.clearAllTelemetry()
+        seededSummary.append(preserveProvidersOnReset ? "reset workspace (kept providers)" : "reset workspace")
+      }
+
+      var createdConversationsByProject: [String: [ConversationID]] = [:]
       var createdConversationIDs: [ConversationID] = []
 
-      if includeConversations {
-        let fixtures = MacDeveloperSeedFixtures.conversations(referenceDate: now)
+      if selection.includeConversations {
+        let fixtures = conversationsForCurrentPreset(referenceDate: now)
         var totalTurns = 0
 
         for (conversationOffset, spec) in fixtures.enumerated() {
-          let conversation = try await services.conversationStore.createConversation(
-            providerID: target.providerID,
-            accountID: target.accountID,
-            modelID: target.modelID,
-            systemPrompt: spec.systemPrompt
+          let conversationID = try await upsertSeedConversation(
+            spec,
+            offsetIndex: conversationOffset,
+            referenceDate: now,
+            target: target,
+            services: services
           )
-
-          let baseDate = now.addingTimeInterval(Double(-3_600 * (conversationOffset + 1)))
-          for (turnOffset, turnSpec) in spec.turns.enumerated() {
-            let turnDate = baseDate.addingTimeInterval(Double(turnOffset * 180))
-            let turn = try await services.conversationStore.beginTurn(
-              conversationID: conversation.id,
-              userText: turnSpec.prompt,
-              at: turnDate
-            )
-
-            for (roundOffset, round) in turnSpec.toolRounds.enumerated() {
-              _ = try await services.conversationStore.appendToolRound(
-                conversationID: conversation.id,
-                messageID: turn.assistantMessage.id,
-                round: round,
-                at: turnDate.addingTimeInterval(Double(roundOffset + 1) * 1.5)
-              )
-            }
-
-            let completionDate = turnDate.addingTimeInterval(
-              Double(max(3, turnSpec.reasoningDurationSeconds ?? 4))
-            )
-            switch turnSpec.outcome {
-            case .complete:
-              var metadata: [String: String] = [
-                ChatBilling.costKey: turnSpec.cost,
-                ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
-                ChatBilling.modelRequestCountKey: String(max(1, turnSpec.toolRounds.count + 1)),
-              ]
-              if let duration = turnSpec.reasoningDurationSeconds {
-                metadata["reasoningDurationSeconds"] = String(duration)
-              }
-              let response = ProviderResponse(
-                text: turnSpec.answer,
-                reasoning: turnSpec.reasoning,
-                providerID: target.providerID,
-                accountID: target.accountID,
-                modelID: target.modelID,
-                finishReason: "stop",
-                usage: ProviderUsage(
-                  inputTokens: turnSpec.inTokens,
-                  outputTokens: turnSpec.outTokens,
-                  cachedInputTokens: turnSpec.inTokens / 3,
-                  reasoningTokens: turnSpec.reasoning.isEmpty ? 0 : turnSpec.reasoningTokens
-                ),
-                metadata: metadata,
-                citations: turnSpec.citations
-              )
-              _ = try await services.conversationStore.completeMessage(
-                conversationID: conversation.id,
-                messageID: turn.assistantMessage.id,
-                response: response,
-                at: completionDate
-              )
-
-            case .cancelled:
-              _ = try await services.conversationStore.cancelMessage(
-                conversationID: conversation.id,
-                messageID: turn.assistantMessage.id,
-                content: turnSpec.answer,
-                reasoning: turnSpec.reasoning,
-                at: completionDate
-              )
-
-            case .failed(let error):
-              _ = try await services.conversationStore.failMessage(
-                conversationID: conversation.id,
-                messageID: turn.assistantMessage.id,
-                content: turnSpec.answer,
-                reasoning: turnSpec.reasoning,
-                error: error,
-                at: completionDate
-              )
-            }
-            totalTurns += 1
+          createdConversationIDs.append(conversationID)
+          if let projectKey = spec.projectKey {
+            createdConversationsByProject[projectKey, default: []].append(conversationID)
           }
-
-          try await services.conversationStore.renameConversation(conversation.id, title: spec.title)
-          createdConversationIDs.append(conversation.id)
+          totalTurns += spec.turns.count
         }
         seededSummary.append("\(createdConversationIDs.count) conversations (\(totalTurns) turns)")
       }
 
-      if includeProjects {
-        let existingNames = Set(await services.projectWorkspace.snapshot().projects.map(\.name))
-        let baseName = "BYOK macOS Debug Project"
-        var candidateName = baseName
-        var suffix = 2
-        while existingNames.contains(candidateName) {
-          candidateName = "\(baseName) \(suffix)"
-          suffix += 1
-        }
-        let project = try await services.projectWorkspace.createProject(
-          name: candidateName,
-          symbolName: "hammer.fill",
-          accentID: "blue",
-          accountID: model.providers?.accounts.first?.id,
-          modelID: model.providers?.accounts.first?.defaultModelID,
-          instructions: "Focus on macOS 15 SwiftUI architecture, strict concurrency, and local-first privacy."
+      if selection.includeProjects {
+        let existingProjects = await services.projectWorkspace.snapshot().projects
+        var projectsByName = Dictionary(
+          existingProjects.map { ($0.name.lowercased(), $0) },
+          uniquingKeysWith: { first, _ in first }
         )
-        if let firstConversation = createdConversationIDs.first {
-          try await services.projectWorkspace.assignConversation(firstConversation, to: project.id)
+        var createdCount = 0
+        var reusedCount = 0
+
+        for spec in BYOKSeedFixtures.projects {
+          let project: ChatProject
+          if let existing = projectsByName[spec.name.lowercased()] {
+            project = existing
+            reusedCount += 1
+          } else {
+            let presets = spec.promptPresets.map {
+              ProjectPromptPreset(id: $0.id, name: $0.name, prompt: $0.prompt)
+            }
+            let created = try await services.projectWorkspace.createProject(
+              name: spec.name,
+              symbolName: spec.symbolName,
+              accentID: spec.accentID,
+              accountID: model.providers?.accounts.first?.id,
+              modelID: model.providers?.accounts.first?.defaultModelID,
+              instructions: spec.instructions,
+              promptPresets: presets
+            )
+            projectsByName[spec.name.lowercased()] = created
+            project = created
+            createdCount += 1
+          }
+
+          for conversationID in createdConversationsByProject[spec.key] ?? [] {
+            try await services.projectWorkspace.assignConversation(conversationID, to: project.id)
+          }
         }
-        seededSummary.append("1 project (\(candidateName))")
+        if reusedCount > 0 {
+          seededSummary.append("\(createdCount) new / \(reusedCount) existing projects")
+        } else {
+          seededSummary.append("\(createdCount) projects")
+        }
       }
 
-      if includeLibraryItems {
-        let noteMarkdown = """
-        # BYOKchat macOS Debug Notes
-
-        - Local Keychain storage for provider API keys
-        - SQLite FTS5 full-text conversation search
-        - Privacy-sanitized local telemetry and rollups
-        """
-        if let noteData = noteMarkdown.data(using: .utf8) {
+      if selection.includeLibrary {
+        var addedFiles = 0
+        for file in BYOKSeedFixtures.libraryFiles {
+          if let data = file.content.data(using: .utf8) {
+            _ = try await services.libraryStore.add(
+              filename: file.filename,
+              mimeType: file.mimeType,
+              data: data
+            )
+            addedFiles += 1
+          }
+        }
+        for samplePNG in MacSeedPNGGenerator.sampleImages() {
           _ = try await services.libraryStore.add(
-            filename: "debug-architecture-notes.md",
-            mimeType: "text/markdown",
-            data: noteData
+            filename: samplePNG.filename,
+            mimeType: "image/png",
+            data: samplePNG.data
           )
+          addedFiles += 1
         }
-        let configJSON = """
-        {
-          "workspace": "BYOKmac",
-          "deploymentTarget": "macOS 15.0",
-          "fts5": true
-        }
-        """
-        if let jsonData = configJSON.data(using: .utf8) {
-          _ = try await services.libraryStore.add(
-            filename: "debug-workspace-config.json",
-            mimeType: "application/json",
-            data: jsonData
-          )
-        }
-        seededSummary.append("2 library items")
+        seededSummary.append("\(addedFiles) library items")
       }
 
-      if includeTelemetry {
-        let sampleConversationID = createdConversationIDs.first ?? ConversationID(rawValue: "seed-debug-chat")
-        let events: [TelemetryEvent] = [
-          TelemetryEvent(
-            timestamp: now.addingTimeInterval(-300),
-            dataClass: .analytics,
-            category: .chat,
-            name: .chatTurnCompleted,
-            severity: .info,
-            outcome: .success,
-            conversationID: sampleConversationID,
-            providerID: target.providerID,
-            accountID: target.accountID,
-            modelID: target.modelID,
-            durationMilliseconds: 2_450,
-            timeToFirstTokenMilliseconds: 340,
-            inputTokens: 1_840,
-            outputTokens: 412,
-            cachedInputTokens: 610,
-            reasoningTokens: 140,
-            modelRequestCount: 2,
-            toolCallCount: 1,
-            metadata: ["seed": "developer_tools"]
-          ),
-          TelemetryEvent(
-            timestamp: now.addingTimeInterval(-240),
-            dataClass: .diagnostic,
-            category: .mcp,
-            name: .mcpRequestCompleted,
-            severity: .info,
-            outcome: .success,
-            conversationID: sampleConversationID,
-            providerID: target.providerID,
-            accountID: target.accountID,
-            modelID: target.modelID,
-            durationMilliseconds: 185,
-            modelRequestCount: 1,
-            toolCallCount: 2,
-            httpStatus: 200,
-            metadata: ["transport": "streamable_http", "seed": "developer_tools"]
-          ),
-          TelemetryEvent(
-            timestamp: now.addingTimeInterval(-180),
-            dataClass: .diagnostic,
-            category: .provider,
-            name: .providerRequestFailed,
-            severity: .warning,
-            outcome: .failure,
-            conversationID: sampleConversationID,
-            providerID: target.providerID,
-            accountID: target.accountID,
-            modelID: target.modelID,
-            durationMilliseconds: 610,
-            httpStatus: 429,
-            errorCode: "rate_limit_exceeded",
-            metadata: ["classification": "rate_limit", "seed": "developer_tools"]
-          ),
-        ]
+      if selection.includeMCPServers {
+        var addedServers = 0
+        for spec in BYOKSeedFixtures.mcpServers {
+          guard let endpoint = URL(string: spec.endpointURLString) else { continue }
+          let server = MCPRemoteServer(
+            id: spec.id,
+            name: spec.name,
+            endpoint: endpoint,
+            authentication: MCPAuthentication(kind: spec.authKind, headerName: spec.headerName),
+            isEnabled: false,
+            createdAt: now,
+            updatedAt: now
+          )
+          try await services.mcpWorkspace.upsertServer(server)
+          addedServers += 1
+        }
+        seededSummary.append("\(addedServers) disabled MCP servers")
+      }
+
+      if selection.includeTelemetry {
+        let events = BYOKSeedFixtures.telemetryEvents(
+          referenceDate: now,
+          conversationIDs: createdConversationIDs,
+          primaryProviderID: target.providerID,
+          primaryAccountID: target.accountID,
+          primaryModelID: target.modelID
+        )
         for event in events {
           await services.telemetryRecorder.record(event)
         }
         await services.telemetryRecorder.performMaintenance(referenceDate: now)
-        seededSummary.append("\(events.count) telemetry events")
+        seededSummary.append("\(events.count) telemetry events (14 days)")
       }
 
       try await model.reloadAfterDataMutation()
       await model.chats?.reconcileSearchIndex()
-      statusMessage = "Seeded \(seededSummary.joined(separator: ", ")) and reloaded workspace."
+      statusMessage = "Completed: \(seededSummary.joined(separator: ", "))."
     } catch {
       errorMessage = error.localizedDescription
     }
+  }
+
+  private func upsertSeedConversation(
+    _ spec: BYOKSeedFixtures.SeedConversationSpec,
+    offsetIndex: Int,
+    referenceDate now: Date,
+    target: (providerID: ProviderID, accountID: ProviderAccountID, modelID: ModelID),
+    services: BYOKCoreServices
+  ) async throws -> ConversationID {
+    let existing = await services.conversationStore.conversationSummaries()
+    for summary in existing where summary.title == spec.title {
+      try await services.conversationStore.deleteConversation(summary.id)
+    }
+
+    let conversation = try await services.conversationStore.createConversation(
+      providerID: target.providerID,
+      accountID: target.accountID,
+      modelID: target.modelID,
+      systemPrompt: spec.systemPrompt
+    )
+
+    let baseDate = now.addingTimeInterval(Double(-3_600 * (offsetIndex + 1)))
+    for (turnOffset, turnSpec) in spec.turns.enumerated() {
+      let turnDate = baseDate.addingTimeInterval(Double(turnOffset * 180))
+      let turn = try await services.conversationStore.beginTurn(
+        conversationID: conversation.id,
+        userText: turnSpec.prompt,
+        at: turnDate
+      )
+
+      for (roundOffset, round) in turnSpec.toolRounds.enumerated() {
+        _ = try await services.conversationStore.appendToolRound(
+          conversationID: conversation.id,
+          messageID: turn.assistantMessage.id,
+          round: round,
+          at: turnDate.addingTimeInterval(Double(roundOffset + 1) * 1.5)
+        )
+      }
+
+      let completionDate = turnDate.addingTimeInterval(
+        Double(max(3, turnSpec.reasoningDurationSeconds ?? 4))
+      )
+      switch turnSpec.outcome {
+      case .complete:
+        var metadata: [String: String] = [
+          ChatBilling.costKey: turnSpec.cost,
+          ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
+          ChatBilling.modelRequestCountKey: String(max(1, turnSpec.toolRounds.count + 1)),
+        ]
+        if let duration = turnSpec.reasoningDurationSeconds {
+          metadata["reasoningDurationSeconds"] = String(duration)
+        }
+        let response = ProviderResponse(
+          text: turnSpec.answer,
+          reasoning: turnSpec.reasoning,
+          providerID: target.providerID,
+          accountID: target.accountID,
+          modelID: target.modelID,
+          finishReason: "stop",
+          usage: ProviderUsage(
+            inputTokens: turnSpec.inTokens,
+            outputTokens: turnSpec.outTokens,
+            cachedInputTokens: turnSpec.inTokens / 3,
+            reasoningTokens: turnSpec.reasoning.isEmpty ? 0 : turnSpec.reasoningTokens
+          ),
+          metadata: metadata,
+          citations: turnSpec.citations
+        )
+        _ = try await services.conversationStore.completeMessage(
+          conversationID: conversation.id,
+          messageID: turn.assistantMessage.id,
+          response: response,
+          at: completionDate
+        )
+
+      case .cancelled:
+        _ = try await services.conversationStore.cancelMessage(
+          conversationID: conversation.id,
+          messageID: turn.assistantMessage.id,
+          content: turnSpec.answer,
+          reasoning: turnSpec.reasoning,
+          at: completionDate
+        )
+
+      case .failed(let error):
+        _ = try await services.conversationStore.failMessage(
+          conversationID: conversation.id,
+          messageID: turn.assistantMessage.id,
+          content: turnSpec.answer,
+          reasoning: turnSpec.reasoning,
+          error: error,
+          at: completionDate
+        )
+      }
+    }
+
+    try await services.conversationStore.renameConversation(conversation.id, title: spec.title)
+    return conversation.id
   }
 
   private func reloadWorkspace() async {
@@ -1147,858 +1338,105 @@ private struct MacSeedDataTab: View {
   }
 }
 
-private enum MacDeveloperSeedFixtures {
-  enum TurnOutcome: Sendable {
-    case complete
-    case cancelled
-    case failed(ProviderError)
+/// Programmatic AppKit PNG generator for macOS Library seed images (zero Release overhead).
+@MainActor
+private enum MacSeedPNGGenerator {
+  static func sampleImages() -> [(filename: String, data: Data)] {
+    var images: [(String, Data)] = []
+    if let chart = renderLatencyChartPNG() {
+      images.append(("latency-p95-benchmark.png", chart))
+    }
+    if let diagram = renderSyncDiagramPNG() {
+      images.append(("sync-pipeline-diagram.png", diagram))
+    }
+    return images
   }
 
-  struct SeedTurn: Sendable {
-    let prompt: String
-    let answer: String
-    let reasoning: String
-    let reasoningDurationSeconds: Int?
-    let inTokens: Int
-    let outTokens: Int
-    let reasoningTokens: Int
-    let cost: String
-    let citations: [ChatCitation]
-    let toolRounds: [ChatToolRound]
-    let outcome: TurnOutcome
+  private static func renderPNG(width: Int, height: Int, draw: (CGSize) -> Void) -> Data? {
+    guard let rep = NSBitmapImageRep(
+      bitmapDataPlanes: nil,
+      pixelsWide: width,
+      pixelsHigh: height,
+      bitsPerSample: 8,
+      samplesPerPixel: 4,
+      hasAlpha: true,
+      isPlanar: false,
+      colorSpaceName: .deviceRGB,
+      bytesPerRow: 0,
+      bitsPerPixel: 0
+    ) else { return nil }
+    rep.size = NSSize(width: width, height: height)
+    guard let context = NSGraphicsContext(bitmapImageRep: rep) else { return nil }
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = context
+    draw(CGSize(width: width, height: height))
+    NSGraphicsContext.restoreGraphicsState()
+    return rep.representation(using: .png, properties: [:])
+  }
 
-    init(
-      prompt: String,
-      answer: String,
-      reasoning: String = "",
-      reasoningDurationSeconds: Int? = nil,
-      inTokens: Int = 1_400,
-      outTokens: Int = 520,
-      reasoningTokens: Int = 180,
-      cost: String = "0.0094",
-      citations: [ChatCitation] = [],
-      toolRounds: [ChatToolRound] = [],
-      outcome: TurnOutcome = .complete
-    ) {
-      self.prompt = prompt
-      self.answer = answer
-      self.reasoning = reasoning
-      self.reasoningDurationSeconds = reasoningDurationSeconds
-      self.inTokens = inTokens
-      self.outTokens = outTokens
-      self.reasoningTokens = reasoningTokens
-      self.cost = cost
-      self.citations = citations
-      self.toolRounds = toolRounds
-      self.outcome = outcome
+  private static func renderLatencyChartPNG() -> Data? {
+    renderPNG(width: 720, height: 420) { size in
+      NSColor(calibratedRed: 0.08, green: 0.10, blue: 0.14, alpha: 1).setFill()
+      NSBezierPath(rect: NSRect(origin: .zero, size: size)).fill()
+
+      let titleAttrs: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: 22, weight: .semibold),
+        .foregroundColor: NSColor.white,
+      ]
+      ("Median Time to First Token (ms)" as NSString).draw(at: NSPoint(x: 36, y: 364), withAttributes: titleAttrs)
+
+      let bars: [(String, CGFloat, NSColor)] = [
+        ("Ollama Qwen3", 0.29, NSColor(calibratedRed: 0.24, green: 0.78, blue: 0.62, alpha: 1)),
+        ("Gemini Flash", 0.34, NSColor(calibratedRed: 0.25, green: 0.62, blue: 0.98, alpha: 1)),
+        ("Claude Sonnet", 0.74, NSColor(calibratedRed: 0.56, green: 0.45, blue: 0.96, alpha: 1)),
+        ("GPT-5.2", 0.88, NSColor(calibratedRed: 0.95, green: 0.58, blue: 0.26, alpha: 1)),
+      ]
+      let labelAttrs: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: 15, weight: .medium),
+        .foregroundColor: NSColor(white: 0.84, alpha: 1),
+      ]
+      for (index, item) in bars.enumerated() {
+        let y = CGFloat(280 - index * 68)
+        (item.0 as NSString).draw(at: NSPoint(x: 36, y: y + 10), withAttributes: labelAttrs)
+        let barWidth = max(48, item.1 * 420)
+        let barRect = NSRect(x: 200, y: y + 6, width: barWidth, height: 28)
+        item.2.setFill()
+        NSBezierPath(roundedRect: barRect, xRadius: 8, yRadius: 8).fill()
+      }
     }
   }
 
-  struct SeedConversationSpec: Sendable {
-    let title: String
-    let systemPrompt: String
-    let turns: [SeedTurn]
-  }
+  private static func renderSyncDiagramPNG() -> Data? {
+    renderPNG(width: 720, height: 360) { size in
+      NSColor(calibratedRed: 0.09, green: 0.11, blue: 0.15, alpha: 1).setFill()
+      NSBezierPath(rect: NSRect(origin: .zero, size: size)).fill()
 
-  /// Self-contained 128×64 geometric PNG data URI so inline image rendering and
-  /// the Save Images toolbar action can be tested completely offline.
-  private static let samplePNGDataURI =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAYAAADS1n9/AAAA4ElEQVR42u3SMRGAMBBE0UiIgvQ4YAY5mcEHsigQlY4ORFx394oV8GdfG9vxRbY/b2jzXKH1+wqten8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgJQAH1u4HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgJwAH1u4HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgJwAH1u4HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZf8POf58Zky55iMAAAAASUVORK5CYII="
-
-  static func conversations(referenceDate now: Date) -> [SeedConversationSpec] {
-    [
-      rendererKitchenSinkConversation(),
-      mathAndTablesConversation(),
-      diagramsArtifactsAndImagesConversation(),
-      toolsReasoningAndLongSessionConversation(referenceDate: now),
-    ]
-  }
-
-  // MARK: - 1. Typography, Callouts, Disclosures, Footnotes, Code & States
-
-  private static func rendererKitchenSinkConversation() -> SeedConversationSpec {
-    SeedConversationSpec(
-      title: "Renderer Kitchen Sink — Typography, Callouts & Footnotes",
-      systemPrompt: "Provide thorough, well-structured Markdown responses covering every formatting element.",
-      turns: [
-        SeedTurn(
-          prompt: "Show a full Markdown typography stress test: H1–H6 headings, inline styles, 3-level nested bullets, a 12-item ordered list, task checkboxes, blockquotes, and thematic breaks.",
-          answer: #"""
-          # H1 · Typography & Hierarchy with `inlineCode`
-
-          ## H2 · Body Copy, **Bold**, *Italic* & Links
-
-          Paragraphs should flow cleanly with unified leading across selectable text, streaming tail, and `MarkdownUI`. This line mixes **bold emphasis**, *italic phrasing*, ***bold italic***, ~~deprecated APIs~~, inline `NSLayoutManager` pills, and a named link to [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/).
-
-          ### H3 · Nested Unordered Lists (`•` → `◦` → `▪`)
-
-          - **Level 1 · Transcript Layout**
-            - **Level 2 · Hanging Indents**
-              - **Level 3 · Deep Leaf**: Wrapped lines stay aligned under the first character of the item text rather than falling back under the bullet glyph.
-              - **Level 3 · Inline Code**: Keep `NSTextTab` stops synced with `headIndent`.
-            - **Level 2 · Block Spacing**: Trailing list items get extra breathing room before the next paragraph.
-          - **Level 1 · Selection & Copy**
-            - Supports cross-block selection and **Copy as Markdown** fidelity.
-
-          #### H4 · Multi-Digit Ordered List Alignment
-
-          1. Normalize incoming Markdown chunks and strip stray carriage returns.
-          2. Split top-level fences, display math, GFM tables, callouts, `<details>`, and footnotes.
-          3. Pre-warm `MacAnswerContentParseCache` off the main thread.
-          4. Measure the widest ordinal prefix so single- and double-digit numbers align cleanly.
-          5. Apply stepped bullet glyphs (`•`, `◦`, `▪`) per indentation level.
-          6. Render GFM task checkboxes using crisp SF Symbol attachments.
-          7. Draw rounded inline code pills and left-accent blockquote cards in `drawBackground(in:)`.
-          8. Draw full-width `1pt` thematic break hairlines instead of Unicode dash runs.
-          9. Highlight in-conversation Find (`⌘F`) matches with distinct active-match tinting.
-          10. Verify tab-stop alignment at item ten so `10.` never collides with body copy.
-          11. Preserve original raw Markdown in `markdownSourceAttributeKey` for Copy as Markdown.
-          12. Confirm trailing paragraph spacing clears to `0pt` on the final line of a block.
-
-          ##### H5 · GFM Task Checklist
-
-          - [x] Unified body leading (`0.32em`) and list leading (`0.28em`)
-          - [x] Tab-stopped hanging indents for nested lists and multi-digit ordinals
-          - [x] Custom rounded inline-code pills and blockquote cards
-          - [ ] Verify light and dark themes across all 10+ palette presets
-
-          ###### H6 · Blockquotes & Thematic Breaks
-
-          > Good typography is invisible until it breaks.
-          >
-          > Multi-paragraph blockquotes should retain a continuous subtle card surface and a crisp `3pt` left accent bar without injecting copyable literal bar glyphs.
-
-          ---
-
-          That concludes the typography baseline below a full-width horizontal rule.
-          """#,
-          reasoning: """
-          Organize the typography audit so every heading level (H1–H6), inline decoration, list depth, checkbox state, blockquote card, and thematic break can be visually inspected in a single turn.
-
-          Include at least 12 ordered list items so the single-to-double digit transition (`9.` → `10.`) exercises measured tab stops.
-          """,
-          reasoningDurationSeconds: 6,
-          inTokens: 1_920,
-          outTokens: 690,
-          reasoningTokens: 210,
-          cost: "0.0154"
-        ),
-        SeedTurn(
-          prompt: "Now render all five GitHub-style callout alerts plus collapsible HTML details disclosures.",
-          answer: #"""
-          Here are all five supported GFM callout alert variants followed by collapsible `<details>` disclosures:
-
-          > [!NOTE]
-          > Useful context that users should notice even when skimming a long technical explanation. Links like [Swift.org](https://swift.org) remain clickable inside callouts.
-
-          > [!TIP]
-          > Press `⌘+`, `⌘-`, or `⌘0` to scale transcript typography smoothly across paragraphs, code blocks, tables, footnotes, and LaTeX equations.
-
-          > [!IMPORTANT]
-          > Key architectural requirement: always keep SQLite persistence and background parsing off `@MainActor` to guarantee 60fps scrolling.
-
-          > [!WARNING]
-          > Modifying `*.xcodeproj` directly will be overwritten the next time `xcodegen generate` runs. Edit `project.yml` instead.
-
-          > [!CAUTION]
-          > Destructive operations such as wiping local credentials or resetting the workspace database cannot be undone without a backup.
-
-          <details>
-          <summary>Collapsible Disclosure · Build & Cache Pipeline Notes</summary>
-
-          Disclosures stay collapsed by default to keep long responses compact, and can contain rich Markdown inside:
-
-          - Pre-parsed `MacPreparedAnswer` blocks cached by content hash
-          - Deduplicated source extraction across paragraphs, tables, callouts, `<details>`, and footnotes
-          - In-chat Find (`⌘F`) highlighting inside expanded bodies
-
-          See https://developer.apple.com/documentation/swiftui for reference.
-          </details>
-
-          <details>
-          <summary>Collapsible Disclosure · Sample Configuration Snippet</summary>
-
-          Set `transcriptFontSize` between `12pt` and `24pt` in Preferences, or right-click any prose selection to **Copy as Markdown**.
-          </details>
-          """#,
-          reasoning: "Include every MacCalloutKind case (.note, .tip, .important, .warning, .caution) and two <details> blocks with inline formatting and links.",
-          reasoningDurationSeconds: 4,
-          inTokens: 2_310,
-          outTokens: 480,
-          reasoningTokens: 120,
-          cost: "0.0128"
-        ),
-        SeedTurn(
-          prompt: "Test GFM footnotes with inline superscripts, multi-line continuations, bare URLs, and structured provider citations.",
-          answer: #"""
-          Modern macOS AI workspaces combine native AppKit text selection[^1] with structured streaming snapshots[^2] so completed paragraphs never re-layout while tokens arrive[^perf]. Keep literal markers like `[^3]` inside inline code untouched so technical docs about Markdown syntax stay accurate.
-
-          Structured provider citations also merge cleanly into the **Sources** toolbar popover alongside footnote links.
-
-          **Footnotes / Sources:**
-          [^1]: Apple Developer Documentation - *NSTextView & TextKit 2*: https://developer.apple.com/documentation/appkit/nstextview
-          [^2]: Swift Evolution - *Structured Concurrency & Actors*: https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/
-
-          [^perf]: Performance notes from internal profiling:
-            Keep streaming tail formatting lightweight via `MacStreamingTailFormatter`, and promote blocks to `MacStableRenderedAnswerBlockView` once structurally closed.
-            Reference: [WWDC Performance Sessions](https://developer.apple.com/videos/performance/)
-          """#,
-          reasoning: "Combine inline [^1]/[^2]/[^perf] markers, literal `[^3]` inside backticks, multi-line indented footnote continuation, and structured ChatCitation metadata.",
-          reasoningDurationSeconds: 5,
-          inTokens: 2_640,
-          outTokens: 390,
-          reasoningTokens: 145,
-          cost: "0.0119",
-          citations: [
-            ChatCitation(
-              url: "https://developer.apple.com/documentation/appkit/nstextview",
-              title: "NSTextView — AppKit Documentation",
-              snippet: "A view that draws text and handles user interactions with that text.",
-              startIndex: nil,
-              endIndex: nil
-            ),
-            ChatCitation(
-              url: "https://github.github.com/gfm/",
-              title: "GitHub Flavored Markdown Spec",
-              snippet: "Formal specification for tables, task lists, autolinks, and GFM extensions.",
-              startIndex: nil,
-              endIndex: nil
-            ),
-          ]
-        ),
-        SeedTurn(
-          prompt: """
-          Can you show multi-language syntax-highlighted code blocks (Swift, TypeScript, Python, SQL, Bash, JSON) with at least one wide line to test horizontal code scrolling?
-          Reference links to test user bubble link detection:
-          - https://docs.swift.org/swift-book/
-          - Check (www.apple.com/macos)!
-          """,
-          answer: #"""
-          Here is a multi-language syntax highlighting suite covering copy buttons, language badges, and horizontal overflow:
-
-          ```swift
-          import Foundation
-
-          actor SnapshotPipeline<Element: Sendable> {
-            private var cache: [String: Element] = [:]
-
-            func cachedValue(for key: String, build: @Sendable () async throws -> Element) async rethrows -> Element {
-              if let existing = cache[key] { return existing }
-              let computed = try await build()
-              cache[key] = computed
-              return computed
-            }
-          }
-          ```
-
-          ```typescript
-          export interface StreamChunk {
-            readonly id: string;
-            readonly delta: string;
-            readonly usage?: { inputTokens: number; outputTokens: number; cachedInputTokens?: number };
-          }
-
-          export async function* decodeSSE(stream: ReadableStream<Uint8Array>): AsyncGenerator<StreamChunk> {
-            const decoder = new TextDecoder();
-            for await (const raw of stream) {
-              for (const line of decoder.decode(raw, { stream: true }).split("\n")) {
-                if (line.startsWith("data: ") && line !== "data: [DONE]") yield JSON.parse(line.slice(6));
-              }
-            }
-          }
-          ```
-
-          ```python
-          from dataclasses import dataclass
-          from typing import Iterable
-
-          @dataclass(frozen=True)
-          class LatencySummary:
-              p50_ms: float
-              p95_ms: float
-              sample_count: int
-
-          def summarize_latencies(samples: Iterable[float]) -> LatencySummary:
-              ordered = sorted(samples)
-              n = len(ordered)
-              return LatencySummary(ordered[n // 2], ordered[int(n * 0.95)], n)
-          ```
-
-          ```sql
-          SELECT
-            c.id AS conversation_id,
-            c.title,
-            COUNT(m.id) AS message_count,
-            ROUND(SUM(COALESCE(m.cost_usd, 0)), 4) AS total_cost_usd
-          FROM conversations c
-          LEFT JOIN messages m ON m.conversation_id = c.id
-          WHERE c.archived_at IS NULL
-          GROUP BY c.id
-          ORDER BY c.updated_at DESC
-          LIMIT 25;
-          ```
-
-          ```bash
-          # Long horizontal command line to verify code block horizontal scroll without wrapping distortion
-          xcodebuild -project BYOKchat.xcodeproj -scheme BYOKmac -configuration Debug -destination "platform=macOS,arch=arm64" CODE_SIGNING_ALLOWED=NO test-without-building
-          ```
-
-          ```json
-          {
-            "renderer": "BYOKmac",
-            "unifiedSelection": true,
-            "features": ["markdown", "latex", "mermaid", "tables", "callouts", "details", "footnotes", "artifacts"]
-          }
-          ```
-          """#,
-          reasoning: "Cover 6 common languages with realistic idioms plus one intentionally long line in bash to test horizontal scrolling.",
-          reasoningDurationSeconds: 5,
-          inTokens: 3_120,
-          outTokens: 780,
-          reasoningTokens: 160,
-          cost: "0.0198"
-        ),
-        SeedTurn(
-          prompt: "Simulate a cancelled generation so we can verify partial output styling.",
-          answer: """
-          Starting a deep dive into SQLite WAL checkpoint tuning for macOS desktop apps:
-
-          1. **WAL Mode**: Enables concurrent readers while a single writer appends frames to `-wal`.
-          2. **Checkpoint Thresholds**: By default SQLite runs a passive checkpoint every 1,000 pages…
-          """,
-          reasoning: "Outline WAL mode, checkpoint cadence, and pragma settings before cancellation.",
-          outcome: .cancelled
-        ),
-        SeedTurn(
-          prompt: "Simulate a rate-limited provider error turn to verify error presentation in the transcript.",
-          answer: "Partial draft before the upstream gateway returned HTTP 429.",
-          reasoning: "Attempting completion against upstream provider.",
-          outcome: .failed(.rateLimited(retryAfter: "30"))
-        ),
+      let titleAttrs: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: 22, weight: .semibold),
+        .foregroundColor: NSColor.white,
       ]
-    )
-  }
+      ("Local-First Storage & Sync Topology" as NSString).draw(at: NSPoint(x: 36, y: 304), withAttributes: titleAttrs)
 
-  // MARK: - 2. Inline Math, Display Math & Rich GFM Tables
-
-  private static func mathAndTablesConversation() -> SeedConversationSpec {
-    SeedConversationSpec(
-      title: "Math Equations & Rich GFM Tables Showcase",
-      systemPrompt: "Use clear LaTeX math notation and well-formatted GFM tables.",
-      turns: [
-        SeedTurn(
-          prompt: "Show inline math across plain text, bold-labeled lines, \\(...\\) syntax, mixed bold/links, and currency non-math edge cases.",
-          answer: #"""
-          Here are several inline math cases paired with real-world Markdown formatting:
-
-          **Inline math:**
-          The famous mass-energy equivalence is $E = mc^2$, and the Pythagorean theorem states that $a^2 + b^2 = c^2$.
-          Another inline example: the sum of the first $n$ integers is $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$.
-
-          The **derivative definition** using `\( ... \)` delimiters is \(f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\), while *Euler's identity* links five fundamental constants in $e^{i\pi} + 1 = 0$ (see [Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_identity)).
-
-          ### Non-Math Edge Cases
-          Tickets cost $10-$20 each, discounted from \$25.00 to \$15.50, and shell environment variables like `$PATH` or `$HOME` stay literal text without triggering LaTeX rendering.
-          """#,
-          reasoning: "Exercise bold-labeled inline math without a blank line, both $...$ and \\(...\\) delimiters, inline bold/italic/links alongside math, and currency/backtick false-positive guards.",
-          reasoningDurationSeconds: 5,
-          inTokens: 1_450,
-          outTokens: 340,
-          reasoningTokens: 130,
-          cost: "0.0096"
-        ),
-        SeedTurn(
-          prompt: "Now show standalone display math blocks including integrals, matrices, limits, vector calculus, and multi-line aligned derivations.",
-          answer: #"""
-          **Standalone / Display math (`$$...$$` and `\[...\]`):**
-
-          $$
-          \int_a^b f(x)\,dx = F(b) - F(a)
-          $$
-
-          $$
-          \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}
-          $$
-
-          $$
-          \lim_{x \to \infty} \frac{1}{x} = 0
-          $$
-
-          \[
-          \nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}, \qquad \nabla \times \mathbf{B} = \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}
-          \]
-
-          $$
-          \begin{aligned}
-          \text{Attention}(Q, K, V) &= \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V \\
-          \mathcal{L}_{\text{CE}} &= -\frac{1}{N} \sum_{i=1}^{N} \log p_\theta(y_i \mid x_i)
-          \end{aligned}
-          $$
-          """#,
-          reasoning: "Verify Retina scaling, display-math boost, horizontal overflow handling on wide equations, and both $$ and \\[...\\] block delimiters.",
-          reasoningDurationSeconds: 4,
-          inTokens: 1_890,
-          outTokens: 310,
-          reasoningTokens: 110,
-          cost: "0.0099"
-        ),
-        SeedTurn(
-          prompt: "Render both a compact aligned table with inline math, escaped pipes, and `<br>` cells, and a wide 7-column scrollable comparison table.",
-          answer: #"""
-          ### Compact Aligned Table (Math, Escaped Pipes, `<br>` & Links)
-
-          | # | Algorithm | Time Complexity | Notes |
-          | ---: | :--- | :---: | :--- |
-          | 1 | Binary Search | $O(\log n)$ | Requires sorted input<br>Zero extra allocations |
-          | 2 | Merge Sort | $O(n \log n)$ | Stable divide-and-conquer<br>Uses `a \| b` bitmask flags in variant |
-          | 3 | Gauss Sum | $\frac{n(n+1)}{2}$ | Closed-form arithmetic series ([Proof](https://en.wikipedia.org/wiki/Triangular_number)) |
-          | 4 | Matrix Multiply | $O(n^3)$ | Naive triple loop<br>SIMD / Accelerate lowers constants |
-
-          ### Wide 7-Column Horizontally Scrollable Table
-
-          | Model Family | Context Window | Streaming | Reasoning Traces | Tool Calling | Vision Input | Pricing Notes |
-          | :--- | ---: | :---: | :---: | :---: | :---: | :--- |
-          | Claude Sonnet 4.5 | 200,000 | Yes | Extended Thinking | Native + MCP | Images + PDF | Prompt caching reduces repeated system cost by up to 90% |
-          | GPT-5 | 400,000 | Yes | Summary + Effort | Parallel Functions | High-res Vision | Automatic prefix cache discounts on long multi-turn histories |
-          | Gemini 2.5 Pro | 1,000,000 | Yes | Thinking Budget | Grounding + Tools | Multimodal | Supports Google Search grounding with structured citations |
-          | DeepSeek R1 | 128,000 | Yes | Full CoT | JSON + Tools | Text-focused | Competitive per-token pricing for math & code analysis |
-          | Local Ollama (Qwen 3) | 32,768 | Yes | Optional `<think>` | Local MCP | Model-dependent | $0.00 local inference on Apple Silicon Unified Memory |
-          """#,
-          reasoning: "Build two tables: one compact with alignments, LaTeX cells, escaped pipes, and <br> line breaks; one wide 7-column matrix to exercise horizontal scrolling and TSV export.",
-          reasoningDurationSeconds: 5,
-          inTokens: 2_420,
-          outTokens: 640,
-          reasoningTokens: 155,
-          cost: "0.0156"
-        ),
+      let boxes: [(String, CGFloat, NSColor)] = [
+        ("Keychain", 40, NSColor(calibratedRed: 0.22, green: 0.52, blue: 0.95, alpha: 0.26)),
+        ("Shards + FTS5", 260, NSColor(calibratedRed: 0.52, green: 0.38, blue: 0.92, alpha: 0.26)),
+        ("Provider API", 480, NSColor(calibratedRed: 0.20, green: 0.72, blue: 0.56, alpha: 0.26)),
       ]
-    )
-  }
-
-  // MARK: - 3. Mermaid Diagrams, Sandboxed HTML/SVG Artifacts & Inline Image
-
-  private static func diagramsArtifactsAndImagesConversation() -> SeedConversationSpec {
-    SeedConversationSpec(
-      title: "Diagrams, HTML/SVG Artifacts & Embedded Images",
-      systemPrompt: "Demonstrate Mermaid diagrams, sandboxed HTML/SVG artifacts, and embedded data-URI images.",
-      turns: [
-        SeedTurn(
-          prompt: "Render Mermaid flowchart, sequence, state, ER diagrams, plus an unsupported pie chart to verify fallback handling.",
-          answer: #"""
-          ### Streaming & Render Pipeline (`flowchart`)
-
-          ```mermaid
-          flowchart LR
-            A[SSE Token Delta] --> B[splitStreamingSource]
-            B --> C[Stable Blocks Cache]
-            B --> D[Streaming Tail Formatter]
-            C --> E[AppKit Selectable / LaTeX / Mermaid]
-            D --> F[Progressive Inline SwiftUI Text]
-          ```
-
-          ### Tool-Augmented Turn (`sequenceDiagram`)
-
-          ```mermaid
-          sequenceDiagram
-            participant U as User
-            participant App as BYOKmac
-            participant LLM as Provider API
-            participant MCP as MCP Server
-            U->>App: Send prompt
-            App->>LLM: Stream request + tool schemas
-            LLM-->>App: tool_call(search_docs)
-            App->>MCP: Invoke tool
-            MCP-->>App: JSON result
-            App->>LLM: Replay tool result
-            LLM-->>App: Final streamed answer
-          ```
-
-          ### Message Lifecycle (`stateDiagram-v2`)
-
-          ```mermaid
-          stateDiagram-v2
-            [*] --> Streaming
-            Streaming --> ToolCall : tool_use
-            ToolCall --> Streaming : tool_result
-            Streaming --> Complete : stop
-            Streaming --> Cancelled : user_stop
-            Streaming --> Failed : transport_error
-            Complete --> [*]
-          ```
-
-          ### Workspace Schema (`erDiagram`)
-
-          ```mermaid
-          erDiagram
-            PROJECT ||--o{ CONVERSATION : organizes
-            CONVERSATION ||--|{ MESSAGE : contains
-            MESSAGE ||--o{ TOOL_ROUND : invokes
-            MESSAGE ||--o{ CITATION : references
-          ```
-
-          ### Graceful Unsupported Mermaid Fallback (`pie`)
-
-          ```mermaid
-          pie title Token Breakdown
-            "Input" : 62
-            "Cached Input" : 24
-            "Output" : 14
-          ```
-          """#,
-          reasoning: "Cover the supported BeautifulMermaid diagram types (flowchart, sequenceDiagram, stateDiagram-v2, erDiagram) plus one unsupported type (pie) to verify the fallback notice and source view.",
-          reasoningDurationSeconds: 6,
-          inTokens: 1_780,
-          outTokens: 540,
-          reasoningTokens: 165,
-          cost: "0.0132"
-        ),
-        SeedTurn(
-          prompt: "Generate both a sandboxed HTML interactive card and a crisp SVG vector graphic to test live artifact preview.",
-          answer: #"""
-          ### Sandboxed HTML Artifact (`html` — click **Preview** on the code block)
-
-          ```html
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <style>
-              :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-              body { margin: 0; padding: 20px; background: #0f172a; color: #e2e8f0; }
-              .card { max-width: 520px; border-radius: 14px; padding: 18px 20px; background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid rgba(148, 163, 184, 0.25); }
-              .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-              .stat { padding: 10px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.18); }
-              .label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
-              .value { font-size: 20px; font-weight: 700; margin-top: 4px; color: #38bdf8; }
-              .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #34d399; }
-            </style>
-          </head>
-          <body>
-            <div class="card">
-              <span class="badge">CSP SANDBOXED PREVIEW</span>
-              <h2 style="margin: 10px 0 4px; font-size: 18px;">BYOKmac Renderer Telemetry</h2>
-              <p style="margin: 0; font-size: 13px; color: #94a3b8;">Offline static HTML artifact with strict Content-Security-Policy.</p>
-              <div class="row">
-                <div class="stat"><div class="label">Frame Time</div><div class="value">4.2ms</div></div>
-                <div class="stat"><div class="label">Cache Hit</div><div class="value">98.4%</div></div>
-                <div class="stat"><div class="label">FTS5 Index</div><div class="value">12ms</div></div>
-              </div>
-            </div>
-          </body>
-          </html>
-          ```
-
-          ### Sandboxed SVG Artifact (`svg` — click **Preview** on the code block)
-
-          ```svg
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" width="420" height="140">
-            <rect width="420" height="140" rx="14" fill="#111827" />
-            <text x="20" y="30" fill="#e5e7eb" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Render Latency by Block Type (ms)</text>
-            <g font-family="-apple-system, sans-serif" font-size="11" fill="#9ca3af">
-              <text x="20" y="58">Markdown</text>
-              <rect x="96" y="47" width="84" height="14" rx="4" fill="#38bdf8" />
-              <text x="188" y="58" fill="#e5e7eb">1.4 ms</text>
-              <text x="20" y="84">LaTeX</text>
-              <rect x="96" y="73" width="168" height="14" rx="4" fill="#818cf8" />
-              <text x="272" y="84" fill="#e5e7eb">3.1 ms</text>
-              <text x="20" y="110">Mermaid</text>
-              <rect x="96" y="99" width="236" height="14" rx="4" fill="#34d399" />
-              <text x="340" y="110" fill="#e5e7eb">4.6 ms</text>
-            </g>
-          </svg>
-          ```
-          """#,
-          reasoning: "Provide self-contained HTML and SVG blocks with zero external resources so strict CSP preview works cleanly offline.",
-          reasoningDurationSeconds: 4,
-          inTokens: 2_190,
-          outTokens: 610,
-          reasoningTokens: 125,
-          cost: "0.0147"
-        ),
-        SeedTurn(
-          prompt: "Embed an offline inline data-URI image so we can verify Markdown image rendering and the Save Images toolbar button.",
-          answer: """
-          Below is an embedded `data:image/png;base64,...` geometric swatch rendered directly inside the Markdown stream without any network request:
-
-          ![BYOKmac Offline Renderer Test Swatch](\(samplePNGDataURI))
-
-          Hovering the message action bar should also display the **Save Images** control because `MacResponseImageScanner` detects valid embedded PNG payloads.
-          """,
-          reasoning: "Use a compact inline base64 PNG data URI so image loading and image export work reliably without network access.",
-          reasoningDurationSeconds: 2,
-          inTokens: 1_240,
-          outTokens: 185,
-          reasoningTokens: 65,
-          cost: "0.0064"
-        ),
+      let boxLabelAttrs: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: 16, weight: .semibold),
+        .foregroundColor: NSColor.white,
       ]
-    )
-  }
-
-  // MARK: - 4. MCP Tool Rounds, Error Recovery & Long Multi-Turn Scroll Session
-
-  private static func toolsReasoningAndLongSessionConversation(referenceDate now: Date) -> SeedConversationSpec {
-    let round1 = ChatToolRound(
-      id: "seed-round-1",
-      calls: [
-        ChatToolCall(
-          id: "call_search_1",
-          name: "workspace.search_files",
-          arguments: .object([
-            "query": .string("MacAnswerContentParser"),
-            "includeTests": .bool(true),
-            "limit": .number(10),
-          ])
-        ),
-        ChatToolCall(
-          id: "call_metrics_2",
-          name: "sqlite.query_metrics",
-          arguments: .object([
-            "windowDays": .number(7),
-            "groupBy": .string("provider"),
-          ])
-        ),
-      ],
-      results: [
-        ChatToolResult(
-          callID: "call_search_1",
-          name: "workspace.search_files",
-          content: .object([
-            "matches": .array([
-              .string("BYOKmac/App/MacAnswerContentParser.swift"),
-              .string("BYOKmac/App/MacAnswerContentParseCache.swift"),
-              .string("Tests/BYOKmacTests/MacAnswerContentParserTests.swift"),
-            ]),
-            "durationMs": .number(18),
-          ]),
-          isError: false
-        ),
-        ChatToolResult(
-          callID: "call_metrics_2",
-          name: "sqlite.query_metrics",
-          content: .object([
-            "totalRequests": .number(142),
-            "avgTTFTMs": .number(312),
-            "cacheHitRatio": .number(0.68),
-            "errorRate": .number(0.014),
-          ]),
-          isError: false
-        ),
-      ],
-      assistantText: "Inspecting workspace parser files and recent 7-day SQLite latency metrics.",
-      assistantReasoning: "Query file locations and telemetry aggregates before summarizing bottlenecks.",
-      usage: ProviderUsage(inputTokens: 1_620, outputTokens: 190, cachedInputTokens: 540, reasoningTokens: 85),
-      createdAt: now.addingTimeInterval(-14_350)
-    )
-
-    let errorRound = ChatToolRound(
-      id: "seed-round-error-1",
-      calls: [
-        ChatToolCall(
-          id: "call_fetch_err",
-          name: "mcp.docs.fetch_section",
-          arguments: .object([
-            "path": .string("/api/v1/deprecated-endpoint"),
-            "timeoutSeconds": .number(5),
-          ])
-        )
-      ],
-      results: [
-        ChatToolResult(
-          callID: "call_fetch_err",
-          name: "mcp.docs.fetch_section",
-          content: .object([
-            "error": .string("NOT_FOUND"),
-            "status": .number(404),
-            "hint": .string("Use /api/v2/streaming-guide instead"),
-          ]),
-          isError: true
-        )
-      ],
-      assistantText: "Checking the legacy documentation route first.",
-      assistantReasoning: "Attempt v1 docs route and fall back to v2 if 404 is returned.",
-      usage: ProviderUsage(inputTokens: 1_980, outputTokens: 95, cachedInputTokens: 900, reasoningTokens: 45),
-      createdAt: now.addingTimeInterval(-14_150)
-    )
-
-    let recoveryRound = ChatToolRound(
-      id: "seed-round-recovery-2",
-      calls: [
-        ChatToolCall(
-          id: "call_fetch_ok",
-          name: "mcp.docs.fetch_section",
-          arguments: .object([
-            "path": .string("/api/v2/streaming-guide"),
-            "timeoutSeconds": .number(5),
-          ])
-        )
-      ],
-      results: [
-        ChatToolResult(
-          callID: "call_fetch_ok",
-          name: "mcp.docs.fetch_section",
-          content: .object([
-            "status": .number(200),
-            "title": .string("Streaming & Tool Continuation Guide v2"),
-            "sections": .array([
-              .string("Chunk Stabilization"),
-              .string("Tool Replay Safety"),
-              .string("Cancellation Semantics"),
-            ]),
-          ]),
-          isError: false
-        )
-      ],
-      assistantText: "Recovered via the v2 documentation endpoint.",
-      assistantReasoning: "Synthesize the recovered guide into an actionable rollout checklist.",
-      usage: ProviderUsage(inputTokens: 2_140, outputTokens: 140, cachedInputTokens: 1_120, reasoningTokens: 60),
-      createdAt: now.addingTimeInterval(-14_145)
-    )
-
-    return SeedConversationSpec(
-      title: "MCP Tool Rounds, Reasoning & Long Session Scroll Test",
-      systemPrompt: "Use MCP tools when helpful, explain reasoning clearly, and keep engineering guidance concrete.",
-      turns: [
-        SeedTurn(
-          prompt: "Audit our parser files and 7-day telemetry metrics using the workspace and SQLite tools.",
-          answer: #"""
-          ## Audit Summary
-
-          Both tool calls completed cleanly:
-
-          - **Parser Surface**: Found 3 primary files (`MacAnswerContentParser.swift`, `MacAnswerContentParseCache.swift`, and unit tests)[^1].
-          - **7-Day Telemetry**: `142` requests with **312 ms** average TTFT, **68%** prompt-cache hit ratio, and a **1.4%** error rate.
-
-          > [!TIP]
-          > Expand the **2 tool calls** disclosure above to inspect the syntax-highlighted JSON arguments and responses.
-
-          [^1]: Local workspace search matched `BYOKmac/App/MacAnswerContentParser.swift` in 18 ms.
-          """#,
-          reasoning: """
-          1. Locate all parser files so we know the exact caching boundary.
-          2. Pull 7-day SQLite latency aggregates to confirm TTFT and cache efficiency.
-          3. Highlight the key metrics concisely without repeating raw JSON verbatim.
-          """,
-          reasoningDurationSeconds: 9,
-          inTokens: 2_380,
-          outTokens: 320,
-          reasoningTokens: 240,
-          cost: "0.0138",
-          citations: [
-            ChatCitation(
-              url: "https://www.sqlite.org/fts5.html",
-              title: "SQLite FTS5 Extension",
-              snippet: "FTS5 is an SQLite virtual table module that provides full-text search functionality.",
-              startIndex: nil,
-              endIndex: nil
-            )
-          ],
-          toolRounds: [round1]
-        ),
-        SeedTurn(
-          prompt: "Fetch the streaming guide via MCP and recover gracefully if the old route returns 404.",
-          answer: #"""
-          The legacy `/api/v1/deprecated-endpoint` returned `404 NOT_FOUND` (shown as an error badge in Round 1), so I automatically followed the server hint to `/api/v2/streaming-guide`.
-
-          | Section | Key Takeaway |
-          | :--- | :--- |
-          | Chunk Stabilization | Buffer incomplete `$...`, `[link](url`, and fenced blocks in the mutable tail |
-          | Tool Replay Safety | Persist each `ChatToolRound` before starting the next provider round |
-          | Cancellation Semantics | Retain partial streamed output and mark status `.cancelled` |
-          """#,
-          reasoning: "First tool round failed with 404; retried against /api/v2/streaming-guide and summarized all three sections.",
-          reasoningDurationSeconds: 7,
-          inTokens: 2_940,
-          outTokens: 280,
-          reasoningTokens: 175,
-          cost: "0.0162",
-          toolRounds: [errorRound, recoveryRound]
-        ),
-        SeedTurn(
-          prompt: "How should we structure incremental FTS5 indexing so search stays instant even with 500+ long conversations?",
-          answer: #"""
-          ### Incremental FTS5 Strategy
-
-          Keep an external-content FTS5 virtual table keyed by `message_id` and update only mutated rows inside the same write transaction as `ConversationStore.persist`:
-
-          1. **Write-time delta sync**: Upsert the single changed message row on `.complete`, `.cancelled`, or rename rather than rebuilding the index.
-          2. **Prefix queries (`prefix='2 3'`)**: Makes live search-as-you-type feel instantaneous on short queries like `swi` or `merm`.
-          3. **BM25 column weights**: Weight conversation `title` (`4.0`) above message `content` (`1.0`) and `reasoning` (`0.4`).
-
-          ```sql
-          CREATE VIRTUAL TABLE IF NOT EXISTS message_fts USING fts5(
-            conversation_id UNINDEXED,
-            message_id UNINDEXED,
-            title,
-            content,
-            reasoning,
-            tokenize = 'unicode61 remove_diacritics 2',
-            prefix = '2 3'
-          );
-          ```
-          """#,
-          reasoning: "Focus on write-time incremental updates, prefix tokenizers, and weighted BM25 ranking.",
-          reasoningDurationSeconds: 5,
-          inTokens: 3_320,
-          outTokens: 360,
-          reasoningTokens: 130,
-          cost: "0.0149"
-        ),
-        SeedTurn(
-          prompt: "Give me a quick Swift 6 checklist for keeping AppKit NSTextView bridges warning-free under strict concurrency.",
-          answer: #"""
-          ### Swift 6 + AppKit Bridge Checklist
-
-          - **Isolate `NSViewRepresentable` helpers on `@MainActor`**: Avoid crossing isolation domains inside `updateNSView` or `drawBackground(in:)`.
-          - **Capture value geometry before Objective-C block APIs**: Older AppKit methods like `enumerateEnclosingRects` lack `NS_NOESCAPE`, so capture `let viewWidth = bounds.width` outside the closure to avoid implicit `self` capture errors.
-          - **Pass immutable `Sendable` style structs**: Compare `Style: Equatable` before mutating `NSTextStorage` so SwiftUI re-renders don't reset active text selection.
-          - **Cache heavy parses off-main**: Keep `MacAnswerContentParser.parse` and `MarkdownContent` construction in `MacAnswerContentParseCache`.
-          """#,
-          reasoning: "Call out the exact Swift 6 strict concurrency pitfalls we hit with NSLayoutManager closures and NSTextView updates.",
-          reasoningDurationSeconds: 4,
-          inTokens: 3_680,
-          outTokens: 295,
-          reasoningTokens: 110,
-          cost: "0.0141"
-        ),
-        SeedTurn(
-          prompt: "Let's also check in-chat Find (⌘F) and Unified Selection Mode across long transcripts—what should we verify?",
-          answer: #"""
-          ### Verification Matrix for Long Transcripts
-
-          > [!NOTE]
-          > Try pressing `⌘F` and searching for **`Swift`**, **`FTS5`**, or **`LaTeX`** in this conversation to exercise multi-message match navigation and active highlight colors.
-
-          - [x] `⌘F` highlights matches across user messages, assistant prose, callouts, `<details>`, footnotes, and code blocks
-          - [x] Next/Previous match (`↩` / `⇧↩`) scrolls the active occurrence smoothly into view
-          - [x] **Copy as Markdown** restores headings, lists, blockquotes, rules, and `[^id]` footnotes cleanly
-          - [x] `⌘+` / `⌘-` / `⌘0` rescales body text, tables, footnotes, and MathJax SVGs together
-          """#,
-          reasoning: "Give concrete manual QA prompts so the developer can test ⌘F, Copy as Markdown, and zoom directly inside this seeded thread.",
-          reasoningDurationSeconds: 3,
-          inTokens: 4_010,
-          outTokens: 265,
-          reasoningTokens: 90,
-          cost: "0.0139"
-        ),
-        SeedTurn(
-          prompt: "Wrap up with a concise release sign-off summary and footnote references.",
-          answer: #"""
-          ### macOS Chat Renderer Sign-Off
-
-          All core renderer subsystems—selectable AppKit Markdown, progressive streaming tail, `LaTeXSwiftUI` Retina math, `BeautifulMermaid` diagrams, sandboxed HTML/SVG previews, GFM callouts, `<details>` disclosures, footnotes, tables, embedded images, reasoning traces, and MCP tool rounds—are now represented across the seeded developer conversations[^signoff].
-
-          [^signoff]: Seeded via **Developer Tools → Seed Data** (`MacDeveloperSeedFixtures`). Safe to re-run at any time; existing credentials and chats are preserved.
-          """#,
-          reasoning: "Provide a crisp final turn so the bottom of the 6-turn scroll view ends cleanly with a footnote.",
-          reasoningDurationSeconds: 2,
-          inTokens: 4_290,
-          outTokens: 175,
-          reasoningTokens: 70,
-          cost: "0.0124"
-        ),
-      ]
-    )
+      for box in boxes {
+        let rect = NSRect(x: box.1, y: 130, width: 196, height: 92)
+        box.2.setFill()
+        let path = NSBezierPath(roundedRect: rect, xRadius: 14, yRadius: 14)
+        path.fill()
+        NSColor(white: 1, alpha: 0.22).setStroke()
+        path.lineWidth = 1.5
+        path.stroke()
+        (box.0 as NSString).draw(at: NSPoint(x: box.1 + 24, y: 166), withAttributes: boxLabelAttrs)
+      }
+    }
   }
 }
 

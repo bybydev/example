@@ -969,44 +969,102 @@ private struct SeedDataDeveloperView: View {
   @Environment(AppModel.self) private var model
   @Environment(\.appFoundationTheme) private var theme
 
-  @State private var preset: BYOKSeedPreset = .showcase
+  @State private var mode: BYOKSeedFixtures.SeedMode = .append
+  @State private var preset: BYOKSeedPreset = .rendererTest
+  @State private var selection = BYOKSeedFixtures.SeedSelection(
+    includeConversations: true,
+    includeProjects: true,
+    includeLibrary: true,
+    includeTelemetry: true,
+    includeMCPServers: false
+  )
+  @State private var preserveProvidersOnReset = true
   @State private var themeID = BYOKchatThemes.aubergine.id
   @State private var proEnabled = true
   @State private var isWorking = false
   @State private var errorMessage: String?
-  @State private var confirmSeed = false
+  @State private var confirmResetAndSeed = false
   @State private var confirmReset = false
 
   var body: some View {
     Form {
       Section {
+        Button("Seed Renderer All-in-One Chat (Append)", systemImage: "sparkles.rectangle.stack.fill") {
+          Task { @MainActor in
+            await runQuickRendererSeed()
+          }
+        }
+        .disabled(isWorking)
+      } header: {
+        Text("Quick Stress Test")
+      } footer: {
+        Text("Non-destructively seeds (or replaces by title) \"\(BYOKSeedFixtures.rendererAllInOneTitle)\" — 10 realistic turns testing every chat renderer feature — while keeping your API keys and chats.")
+          .foregroundStyle(theme.secondaryForegroundColor)
+      }
+      .listRowBackground(theme.surfaceColor)
+
+      Section {
+        Picker("Mode", selection: $mode) {
+          ForEach(BYOKSeedFixtures.SeedMode.allCases) { option in
+            Text(option.title).tag(option)
+          }
+        }
+        .pickerStyle(.segmented)
+
         Picker("Preset", selection: $preset) {
           ForEach(BYOKSeedPreset.allCases) { option in
             Text(option.title).tag(option)
           }
         }
 
-        Picker("Theme", selection: $themeID) {
-          ForEach(BYOKchatThemes.catalog.themes) { option in
-            Label(option.title, systemImage: option.symbolName).tag(option.id)
+        if mode == .resetAndSeed {
+          Toggle("Keep Provider Accounts & Keys", isOn: $preserveProvidersOnReset)
+
+          if !preserveProvidersOnReset {
+            Picker("Theme", selection: $themeID) {
+              ForEach(BYOKchatThemes.catalog.themes) { option in
+                Label(option.title, systemImage: option.symbolName).tag(option.id)
+              }
+            }
+
+            Toggle("Simulated Pro Access", isOn: $proEnabled)
           }
         }
-
-        Toggle("Simulated Pro Access", isOn: $proEnabled)
       } header: {
-        Text("Configuration")
+        Text("Mode & Preset")
       } footer: {
-        Text(preset.subtitle)
+        Text("\(mode.summary) \(preset.subtitle)")
           .foregroundStyle(theme.secondaryForegroundColor)
       }
       .disabled(isWorking)
       .listRowBackground(theme.surfaceColor)
 
       Section {
-        Button("Seed & Restart App", systemImage: "tray.and.arrow.down.fill") {
-          confirmSeed = true
+        Toggle("Conversations", isOn: $selection.includeConversations)
+        Toggle("Projects (4 realistic projects)", isOn: $selection.includeProjects)
+        Toggle("Library Files & PNG Charts", isOn: $selection.includeLibrary)
+        Toggle("Telemetry Events (14 days)", isOn: $selection.includeTelemetry)
+        Toggle("MCP Servers (GitHub, Web, Linear)", isOn: $selection.includeMCPServers)
+      } header: {
+        Text("What to Seed")
+      }
+      .disabled(isWorking)
+      .listRowBackground(theme.surfaceColor)
+
+      Section {
+        if mode == .append {
+          Button("Append / Merge & Restart App", systemImage: "tray.and.arrow.down.fill") {
+            Task { @MainActor in
+              await runSeed()
+            }
+          }
+          .disabled(isWorking || selection.isEmpty)
+        } else {
+          Button("Reset & Seed App", systemImage: "arrow.counterclockwise.circle.fill", role: .destructive) {
+            confirmResetAndSeed = true
+          }
+          .disabled(isWorking || selection.isEmpty)
         }
-        .disabled(isWorking)
 
         Button("Reset All Local Data", systemImage: "trash", role: .destructive) {
           confirmReset = true
@@ -1030,7 +1088,7 @@ private struct SeedDataDeveloperView: View {
       } header: {
         Text("Actions")
       } footer: {
-        Text("Seeding replaces all local providers, projects, MCP servers, chats, Library files, credentials, and analytics telemetry, then restarts BYOKchat with the selected theme.")
+        Text(actionFooterText)
           .foregroundStyle(theme.secondaryForegroundColor)
       }
       .listRowBackground(theme.surfaceColor)
@@ -1044,18 +1102,22 @@ private struct SeedDataDeveloperView: View {
       themeID = model.themeManager.effectiveTheme.id
     }
     .confirmationDialog(
-      "Replace local data with seeded data?",
-      isPresented: $confirmSeed,
+      "Reset local data and seed selected items?",
+      isPresented: $confirmResetAndSeed,
       titleVisibility: .visible
     ) {
-      Button("Seed & Restart App", role: .destructive) {
+      Button("Reset & Seed & Restart App", role: .destructive) {
         Task { @MainActor in
           await runSeed()
         }
       }
       Button("Cancel", role: .cancel) {}
     } message: {
-      Text("All current local chats, connections, projects, MCP servers, Library files, and analytics on this device will be wiped and replaced.")
+      Text(
+        preserveProvidersOnReset
+          ? "Deletes existing chats, projects, Library files, and telemetry on this device before seeding. Your configured provider accounts and Keychain API keys will be kept."
+          : "All current local chats, connections, projects, MCP servers, Library files, Keychain credentials, and analytics on this device will be wiped and replaced."
+      )
     }
     .confirmationDialog(
       "Reset all local data?",
@@ -1073,6 +1135,68 @@ private struct SeedDataDeveloperView: View {
     }
   }
 
+  private var actionFooterText: String {
+    if mode == .append {
+      return "Appends or merges only the checked categories into your current workspace without deleting your API keys or personal chats, then restarts BYOKchat to refresh stores."
+    }
+    if preserveProvidersOnReset {
+      return "Clears existing chats, projects, Library files, and telemetry while preserving your provider accounts and Keychain API keys, seeds the checked items, and restarts BYOKchat."
+    }
+    return "Replaces all local providers, projects, MCP servers, chats, Library files, credentials, and analytics telemetry, then restarts BYOKchat with the selected theme."
+  }
+
+  private func activeSeedTarget() -> (providerID: ProviderID, accountID: ProviderAccountID, modelID: ModelID) {
+    if let first = model.providers.accounts.first {
+      return (
+        first.providerID,
+        first.id,
+        first.defaultModelID ?? ModelID(rawValue: "claude-sonnet-4-5")
+      )
+    }
+    return (
+      BuiltInProviders.anthropicID,
+      BYOKSeedDataService.anthropicAccountID,
+      ModelID(rawValue: "claude-sonnet-4-5")
+    )
+  }
+
+  @MainActor
+  private func runQuickRendererSeed() async {
+    guard !isWorking else { return }
+    isWorking = true
+    errorMessage = nil
+
+    do {
+      await model.chats.stopAllGenerations()
+      let configuration = BYOKSeedConfiguration(
+        preset: .rendererTest,
+        mode: .append,
+        selection: BYOKSeedFixtures.SeedSelection(
+          includeConversations: true,
+          includeProjects: false,
+          includeLibrary: false,
+          includeTelemetry: false,
+          includeMCPServers: false
+        ),
+        preserveProvidersOnReset: true,
+        themeID: themeID,
+        proEnabled: proEnabled
+      )
+      try await BYOKSeedDataService.applySeed(
+        configuration,
+        services: model.debugCoreServices,
+        activeTarget: activeSeedTarget(),
+        environment: model.storageEnvironment,
+        telemetryRecorder: model.telemetryRecorder
+      )
+      isWorking = false
+      restartApp()
+    } catch {
+      isWorking = false
+      errorMessage = error.localizedDescription
+    }
+  }
+
   @MainActor
   private func runSeed() async {
     guard !isWorking else { return }
@@ -1083,11 +1207,16 @@ private struct SeedDataDeveloperView: View {
       await model.chats.stopAllGenerations()
       let configuration = BYOKSeedConfiguration(
         preset: preset,
+        mode: mode,
+        selection: selection,
+        preserveProvidersOnReset: preserveProvidersOnReset,
         themeID: themeID,
         proEnabled: proEnabled
       )
-      try await BYOKSeedDataService.seedAll(
+      try await BYOKSeedDataService.applySeed(
         configuration,
+        services: model.debugCoreServices,
+        activeTarget: activeSeedTarget(),
         environment: model.storageEnvironment,
         telemetryRecorder: model.telemetryRecorder
       )

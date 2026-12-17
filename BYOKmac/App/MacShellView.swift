@@ -1317,6 +1317,7 @@ private struct MacSidebarView: View {
       .padding(.bottom, MacDesignTokens.Spacing.compact)
 
       Divider()
+        .opacity(0)
 
       Group {
         if isSearching {
