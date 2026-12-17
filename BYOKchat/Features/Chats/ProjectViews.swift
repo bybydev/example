@@ -1344,12 +1344,10 @@ struct ProjectDetailView: View {
   private var detailContent: some View {
     if let project {
       VStack(spacing: 0) {
-        Picker("Section", selection: $segment) {
-          ForEach(Segment.allCases) { value in
-            Text(value.title).tag(value)
-          }
-        }
-        .pickerStyle(.segmented)
+        ThemedSegmentedControl(
+          options: Segment.allCases,
+          selection: $segment
+        ) { $0.title }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
 

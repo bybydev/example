@@ -55,70 +55,49 @@ struct UsageAnalyticsRangeBar: View {
   @Environment(\.appFoundationTheme) private var theme
 
   var body: some View {
-    HStack(spacing: 4) {
-      ForEach(UsageRange.allCases) { value in
-        let locked = value.requiresPro && !hasPro
-        let selected = selectedRange == value
-
-        Button {
-          if locked {
-            onLockedSelect(value)
-          } else {
-            onSelect(value)
-          }
-        } label: {
-          HStack(spacing: 3) {
-            Text(value.label)
-              .lineLimit(1)
-              .minimumScaleFactor(0.85)
-            if locked {
-              Image(systemName: "lock.fill")
-                .font(.system(size: 9, weight: .semibold))
-            }
-          }
-          .font(.caption.weight(selected ? .semibold : .medium))
-          .foregroundStyle(
-            selected
-              ? theme.primaryForegroundColor
-              : (locked
-                ? theme.secondaryForegroundColor.opacity(0.68)
-                : theme.secondaryForegroundColor)
-          )
-          .frame(maxWidth: .infinity)
-          .frame(height: 32)
-          .background(
-            selected ? theme.elevatedSurfaceColor : Color.clear,
-            in: RoundedRectangle(cornerRadius: 9, style: .continuous)
-          )
-          .overlay {
-            if selected {
-              RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .strokeBorder(theme.borderColor, lineWidth: 0.75)
-            }
-          }
+    ThemedSegmentedControl(
+      options: UsageRange.allCases,
+      selection: selectedRange,
+      segmentHeight: 32,
+      onSelect: { value in
+        if value.requiresPro && !hasPro {
+          onLockedSelect(value)
+        } else {
+          onSelect(value)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(
-          selected
-            ? "Analytics date range, \(value.label)"
-            : (locked ? "\(value.label), locked, requires BYOK Pro" : value.label)
-        )
-        .accessibilityHint(
-          locked
-            ? "Open BYOK Pro to unlock historical analytics."
-            : "Show analytics for \(value.label)."
-        )
-        .accessibilityAddTraits(selected ? .isSelected : [])
+      },
+      accessibilityLabel: { value, selected in
+        let locked = value.requiresPro && !hasPro
+        if selected {
+          return "Analytics date range, \(value.label)"
+        }
+        return locked ? "\(value.label), locked, requires BYOK Pro" : value.label
+      },
+      accessibilityHint: { value, _ in
+        let locked = value.requiresPro && !hasPro
+        return locked
+          ? "Open BYOK Pro to unlock historical analytics."
+          : "Show analytics for \(value.label)."
       }
-    }
-    .padding(4)
-    .background(
-      theme.surfaceColor,
-      in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-    )
-    .overlay {
-      RoundedRectangle(cornerRadius: 12, style: .continuous)
-        .strokeBorder(theme.borderColor, lineWidth: 0.75)
+    ) { value, selected in
+      let locked = value.requiresPro && !hasPro
+      HStack(spacing: 3) {
+        Text(value.label)
+          .lineLimit(1)
+          .minimumScaleFactor(0.85)
+        if locked {
+          Image(systemName: "lock.fill")
+            .font(.system(size: 9, weight: .semibold))
+        }
+      }
+      .font(.caption.weight(selected ? .semibold : .medium))
+      .foregroundStyle(
+        selected
+          ? theme.primaryForegroundColor
+          : (locked
+            ? theme.secondaryForegroundColor.opacity(0.68)
+            : theme.secondaryForegroundColor)
+      )
     }
   }
 }
