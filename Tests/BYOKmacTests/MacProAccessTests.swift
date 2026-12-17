@@ -9,16 +9,23 @@ struct MacProAccessTests {
   @Test("Only the two GitHub themes are Free")
   func themeAccessConfiguration() {
     let configuration = MacThemeFoundation.configuration
+    let configuredIDs = Set(configuration.themes.map(\.id))
 
-    #expect(configuration.themes.count == 13)
+    #expect(configuration.themes.count == 15)
     #expect(configuration.themes.map(\.id) == MacThemes.all.map(\.id))
-    #expect(Set(configuration.themes.map(\.id)) == Set(MacAppThemeCatalog.allBuiltIn.map(\.id)))
+    #expect(Set(MacAppThemeCatalog.allBuiltIn.map(\.id)).isSubset(of: configuredIDs))
+    #expect(configuredIDs.contains(.espresso))
+    #expect(configuredIDs.contains(.stone))
+    #expect(MacThemes.theme(for: .espresso)?.preferredColorScheme == .dark)
+    #expect(MacThemes.theme(for: .stone)?.preferredColorScheme == .light)
     #expect(configuration.defaultThemeID == .githubLight)
     #expect(!configuration.isProTheme(.githubDarkDimmed))
     #expect(!configuration.isProTheme(.githubLight))
     #expect(configuration.isProTheme(.system))
     #expect(configuration.isProTheme(.midnight))
-    #expect(configuration.proThemeIDs.count == 11)
+    #expect(configuration.isProTheme(.espresso))
+    #expect(configuration.isProTheme(.stone))
+    #expect(configuration.proThemeIDs.count == 13)
   }
 
   @Test("Free provider accounts stop at one")
@@ -169,12 +176,18 @@ struct MacProAccessTests {
     #expect(MacThemeFoundation.isFreeTheme(.githubLight))
     #expect(MacThemeFoundation.isFreeTheme(.githubDarkDimmed))
     #expect(MacThemeFoundation.isProTheme(.midnight))
+    #expect(MacThemeFoundation.isProTheme(.espresso))
+    #expect(MacThemeFoundation.isProTheme(.stone))
     #expect(MacThemeFoundation.isProTheme(.system))
 
     #expect(MacProAccess.canUseTheme(.githubLight, hasPro: false))
     #expect(MacProAccess.canUseTheme(.githubDarkDimmed, hasPro: false))
     #expect(!MacProAccess.canUseTheme(.midnight, hasPro: false))
     #expect(MacProAccess.canUseTheme(.midnight, hasPro: true))
+    #expect(!MacProAccess.canUseTheme(.espresso, hasPro: false))
+    #expect(MacProAccess.canUseTheme(.espresso, hasPro: true))
+    #expect(!MacProAccess.canUseTheme(.stone, hasPro: false))
+    #expect(MacProAccess.canUseTheme(.stone, hasPro: true))
 
     #expect(MacProAccess.themeDecision(.githubLight, entitlement: .free) == .allowed)
     #expect(MacProAccess.themeDecision(.githubDarkDimmed, entitlement: .free) == .allowed)

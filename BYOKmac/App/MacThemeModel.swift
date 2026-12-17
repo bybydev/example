@@ -3,9 +3,15 @@ import Foundation
 import MacAppFoundation
 import SwiftUI
 
+extension MacAppThemeID {
+  static let espresso: Self = "espresso"
+  static let stone: Self = "stone"
+}
+
 @MainActor
 enum MacThemes {
-  /// App-owned macOS theme catalog cloned from `MacAppFoundation`'s theme family.
+  /// App-owned macOS theme catalog starting from `MacAppFoundation`'s theme family
+  /// and extended with BYOK Chat Pro presets (`espresso`, `stone`).
   ///
   /// Keeps every `MacAppThemeID` stable so persisted selections, Pro gating,
   /// and `ThemePickerView` continue to work seamlessly, while giving BYOK Chat
@@ -18,12 +24,14 @@ enum MacThemes {
     ocean,
     aurora,
     ember,
+    espresso,
     graphite,
     porcelain,
     blossom,
     morningMist,
     softSage,
     sunrise,
+    stone,
     githubLight,
   ]
 
@@ -185,6 +193,31 @@ enum MacThemes {
     shadow: Color.black.opacity(0.28)
   )
 
+  static let espresso = preset(
+    id: .espresso,
+    name: "Espresso",
+    caption: "Roast & amber",
+    colorScheme: .dark,
+    canvas: Color(red: 0.082, green: 0.067, blue: 0.055),
+    canvasTop: Color(red: 0.122, green: 0.094, blue: 0.071),
+    surface: Color(red: 0.129, green: 0.106, blue: 0.082),
+    surfaceRaised: Color(red: 0.180, green: 0.145, blue: 0.114),
+    border: Color(red: 0.940, green: 0.750, blue: 0.480).opacity(0.16),
+    separator: Color(red: 0.940, green: 0.750, blue: 0.480).opacity(0.10),
+    selection: Color(red: 0.910, green: 0.639, blue: 0.239).opacity(0.18),
+    codeSurface: Color(red: 0.102, green: 0.082, blue: 0.063),
+    textPrimary: Color(red: 0.969, green: 0.945, blue: 0.910),
+    textSecondary: Color(red: 0.761, green: 0.690, blue: 0.612),
+    textMuted: Color(red: 0.569, green: 0.494, blue: 0.420),
+    accent: Color(red: 0.910, green: 0.639, blue: 0.239),
+    accentSoft: Color(red: 0.910, green: 0.639, blue: 0.239).opacity(0.16),
+    accentForeground: Color(red: 0.082, green: 0.067, blue: 0.055),
+    success: Color(red: 0.310, green: 0.820, blue: 0.545),
+    warning: Color(red: 0.961, green: 0.718, blue: 0.259),
+    destructive: Color(red: 0.949, green: 0.388, blue: 0.388),
+    shadow: Color.black.opacity(0.28)
+  )
+
   static let graphite = preset(
     id: .graphite,
     name: "Graphite",
@@ -335,6 +368,31 @@ enum MacThemes {
     warning: Color(red: 0.885, green: 0.510, blue: 0.055),
     destructive: Color(red: 0.850, green: 0.175, blue: 0.225),
     shadow: Color(red: 0.350, green: 0.175, blue: 0.050).opacity(0.10)
+  )
+
+  static let stone = preset(
+    id: .stone,
+    name: "Stone",
+    caption: "Quiet monochrome",
+    colorScheme: .light,
+    canvas: Color(red: 0.945, green: 0.949, blue: 0.957),
+    canvasTop: Color(red: 0.973, green: 0.976, blue: 0.980),
+    surface: .white,
+    surfaceRaised: Color(red: 0.906, green: 0.914, blue: 0.933),
+    border: Color(red: 0.140, green: 0.160, blue: 0.200).opacity(0.13),
+    separator: Color(red: 0.140, green: 0.160, blue: 0.200).opacity(0.09),
+    selection: Color(red: 0.176, green: 0.208, blue: 0.259).opacity(0.11),
+    codeSurface: Color(red: 0.925, green: 0.933, blue: 0.949),
+    textPrimary: Color(red: 0.086, green: 0.094, blue: 0.114),
+    textSecondary: Color(red: 0.322, green: 0.345, blue: 0.400),
+    textMuted: Color(red: 0.435, green: 0.463, blue: 0.522),
+    accent: Color(red: 0.176, green: 0.208, blue: 0.259),
+    accentSoft: Color(red: 0.176, green: 0.208, blue: 0.259).opacity(0.10),
+    accentForeground: .white,
+    success: Color(red: 0.071, green: 0.541, blue: 0.329),
+    warning: Color(red: 0.788, green: 0.471, blue: 0.031),
+    destructive: Color(red: 0.820, green: 0.173, blue: 0.231),
+    shadow: Color.black.opacity(0.08)
   )
 
   static let githubLight = preset(
