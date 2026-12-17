@@ -30,8 +30,8 @@ struct MacParsedMarkdownTable: Equatable, Sendable {
 }
 
 enum MacMarkdownTableLayout {
-  static let cellHorizontalPadding: CGFloat = 12
-  static let cellVerticalPadding: CGFloat = 9
+  static let cellHorizontalPadding: CGFloat = 14
+  static let cellVerticalPadding: CGFloat = 10
 
   struct Metrics: Equatable, Sendable {
     let columnWidths: [CGFloat]

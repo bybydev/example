@@ -232,7 +232,7 @@ struct MacRichMessageView: View {
             Text(message.content)
               .font(.system(size: transcriptFontSize))
               .foregroundStyle(theme.textPrimary)
-              .lineSpacing(transcriptFontSize * 0.32)
+              .lineSpacing(transcriptFontSize * 0.42)
               .textSelection(.enabled)
               .fixedSize(horizontal: false, vertical: true)
           }

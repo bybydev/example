@@ -100,9 +100,9 @@ private struct MacStreamingTailBlockView: View {
               streamingMarkdownTextView(text)
             case .thematicBreak:
               Rectangle()
-                .fill(theme.separator.opacity(0.70))
+                .fill(theme.separator.opacity(0.45))
                 .frame(height: 1)
-                .padding(.vertical, textSize * 0.45)
+                .padding(.vertical, textSize * 0.55)
             }
           }
         }
@@ -179,7 +179,7 @@ private struct MacStreamingTailBlockView: View {
       foregroundColor: muted ? theme.textMuted : theme.textPrimary,
       mutedColor: theme.textMuted,
       accentColor: theme.accent,
-      codeBackground: theme.textPrimary.opacity(colorScheme == .dark ? 0.095 : 0.065),
+      codeBackground: theme.textPrimary.opacity(colorScheme == .dark ? 0.09 : 0.055),
       muted: muted
     )
     return Text(formatted)
@@ -236,10 +236,10 @@ private struct MacStreamingTableSourceView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(12)
-    .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .stroke(Color.primary.opacity(0.12), lineWidth: 1)
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(Color.primary.opacity(0.10), lineWidth: 0.75)
     }
   }
 }
@@ -259,10 +259,10 @@ private struct MacStreamingMathSourceView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(12)
-    .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 10))
+    .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     .overlay {
-      RoundedRectangle(cornerRadius: 10)
-        .stroke(Color.primary.opacity(0.12), lineWidth: 1)
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(Color.primary.opacity(0.10), lineWidth: 0.75)
     }
   }
 }

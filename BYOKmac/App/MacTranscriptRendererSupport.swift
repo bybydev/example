@@ -1100,7 +1100,7 @@ enum MacStreamingTailFormatter {
           baseFont: .system(size: textSize * scale, weight: weight),
           baseFontSize: textSize * scale,
           baseWeight: weight,
-          codeFontSize: textSize * scale * 0.9,
+          codeFontSize: textSize * scale * 0.86,
           foregroundColor: headingForeground,
           mutedColor: mutedColor,
           accentColor: accentColor,
@@ -1117,13 +1117,13 @@ enum MacStreamingTailFormatter {
         : ""
       var prefix = AttributedString("▎ ")
       prefix.font = .system(size: textSize, weight: .semibold)
-      prefix.foregroundColor = accentColor.opacity(0.72)
+      prefix.foregroundColor = mutedColor.opacity(0.55)
       let content = parseInlineMarkdown(
         body,
         baseFont: .system(size: textSize),
         baseFontSize: textSize,
         baseWeight: .regular,
-        codeFontSize: textSize * 0.9,
+        codeFontSize: textSize * 0.86,
         foregroundColor: mutedColor,
         mutedColor: mutedColor,
         accentColor: accentColor,
@@ -1197,7 +1197,7 @@ enum MacStreamingTailFormatter {
           baseFont: .system(size: textSize),
           baseFontSize: textSize,
           baseWeight: .regular,
-          codeFontSize: textSize * 0.9,
+          codeFontSize: textSize * 0.86,
           foregroundColor: foregroundColor,
           mutedColor: mutedColor,
           accentColor: accentColor,
@@ -1618,7 +1618,7 @@ enum MacSelectableMarkdownBuilder {
   }
 
   static func blockquoteVerticalPadding(for textSize: CGFloat) -> CGFloat {
-    ceil(textSize * 0.48)
+    ceil(textSize * 0.14)
   }
 
   /// Returns true when a Markdown segment can be rendered natively inside
@@ -1731,8 +1731,8 @@ enum MacSelectableMarkdownBuilder {
       // Thematic break (drawn full-width in MacSelectableTextView.drawBackground)
       if isThematicBreak(trimmed) {
         let para = NSMutableParagraphStyle()
-        para.paragraphSpacingBefore = isFirstBlock ? 0 : style.textSize * 0.25
-        para.paragraphSpacing = style.textSize * 0.72
+        para.paragraphSpacingBefore = isFirstBlock ? 0 : style.textSize * 0.60
+        para.paragraphSpacing = style.textSize * 0.80
         let rule = NSMutableAttributedString(
           string: "\u{00A0}",
           attributes: [
@@ -1811,9 +1811,9 @@ enum MacSelectableMarkdownBuilder {
         blockquoteCounter += 1
         let quoteID = blockquoteCounter
         let innerPara = NSMutableParagraphStyle()
-        innerPara.firstLineHeadIndent = 16
-        innerPara.headIndent = 16
-        innerPara.tailIndent = -12
+        innerPara.firstLineHeadIndent = 14
+        innerPara.headIndent = 14
+        innerPara.tailIndent = -4
         innerPara.lineSpacing = bodyLineSpacing
         innerPara.paragraphSpacing = style.textSize * 0.25
 
@@ -1831,7 +1831,7 @@ enum MacSelectableMarkdownBuilder {
         )
         adjustParagraphSpacing(
           in: rendered,
-          firstSpacingBefore: isFirstBlock ? 0 : style.textSize * 0.45,
+          firstSpacingBefore: isFirstBlock ? 0 : style.textSize * 0.25,
           lastSpacingAfter: paragraphGap + blockquoteVerticalPad
         )
         rendered.addAttribute(
@@ -2209,7 +2209,7 @@ enum MacSelectableMarkdownBuilder {
     let italicFont = italicVariant(of: baseFont)
     let boldItalicFont = italicVariant(of: boldFont)
     let codeWeight: NSFont.Weight = fontWeight == .bold ? .semibold : (fontWeight == .semibold ? .medium : .regular)
-    let codeFont = NSFont.monospacedSystemFont(ofSize: fontSize * 0.9, weight: codeWeight)
+    let codeFont = NSFont.monospacedSystemFont(ofSize: fontSize * 0.86, weight: codeWeight)
 
     let options = AttributedString.MarkdownParsingOptions(
       interpretedSyntax: .inlineOnlyPreservingWhitespace
@@ -3051,8 +3051,8 @@ struct MacSelectableMarkdownTextView: NSViewRepresentable {
       textColor: NSColor(theme.textPrimary),
       mutedColor: NSColor(theme.textMuted),
       accentColor: NSColor(theme.accent),
-      codeBackgroundColor: NSColor(theme.textPrimary.opacity(colorScheme == .dark ? 0.095 : 0.065)),
-      separatorColor: NSColor(theme.separator.opacity(0.70)),
+      codeBackgroundColor: NSColor(theme.textPrimary.opacity(colorScheme == .dark ? 0.09 : 0.055)),
+      separatorColor: NSColor(theme.separator.opacity(0.45)),
       findQuery: findQuery,
       activeFindOccurrence: activeFindOccurrence
     )
@@ -3174,10 +3174,8 @@ final class MacPassthroughSelectableTextContainer: NSView {
     textView.hasThematicBreaks = entry.hasThematicBreaks
     textView.hasInlineCode = entry.hasInlineCode
     textView.hasCitationPills = entry.hasCitationPills
-    textView.blockquoteBackgroundColor = style.textColor.withAlphaComponent(style.isDark ? 0.05 : 0.035)
-    textView.blockquoteAccentColor = style.accentColor.withAlphaComponent(0.72)
+    textView.blockquoteAccentColor = style.mutedColor.withAlphaComponent(style.isDark ? 0.50 : 0.42)
     textView.inlineCodeBackgroundColor = style.codeBackgroundColor
-    textView.inlineCodeBorderColor = style.textColor.withAlphaComponent(style.isDark ? 0.14 : 0.10)
     let citationBaseColor = style.muted ? style.mutedColor : style.accentColor
     textView.citationPillBackgroundColor = citationBaseColor.withAlphaComponent(style.isDark ? 0.18 : 0.11)
     textView.citationPillBorderColor = citationBaseColor.withAlphaComponent(style.isDark ? 0.30 : 0.22)
@@ -3271,10 +3269,8 @@ final class MacSelectableTextView: NSTextView {
   var hasThematicBreaks = false
   var hasInlineCode = false
   var hasCitationPills = false
-  var blockquoteBackgroundColor: NSColor = NSColor.labelColor.withAlphaComponent(0.035)
-  var blockquoteAccentColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.72)
+  var blockquoteAccentColor: NSColor = NSColor.secondaryLabelColor.withAlphaComponent(0.42)
   var inlineCodeBackgroundColor: NSColor = NSColor.quaternaryLabelColor
-  var inlineCodeBorderColor: NSColor = NSColor.separatorColor
   var citationPillBackgroundColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.11)
   var citationPillBorderColor: NSColor = NSColor.controlAccentColor.withAlphaComponent(0.22)
   var thematicBreakColor: NSColor = NSColor.separatorColor
@@ -3306,7 +3302,7 @@ final class MacSelectableTextView: NSTextView {
     let visibleCharRange = layoutManager.characterRange(forGlyphRange: visibleGlyphRange, actualGlyphRange: nil)
     let fullDocRange = NSRange(location: 0, length: storage.length)
 
-    // 1. Blockquote rounded cards + full-height accent bar
+    // 1. Editorial blockquote rounded vertical bar
     if hasBlockquotes {
       var drawnBlockquoteIDs = Set<Int>()
       storage.enumerateAttribute(
@@ -3331,28 +3327,15 @@ final class MacSelectableTextView: NSTextView {
         }
         guard !unionRect.isNull else { return }
 
-        let cardRect = NSRect(
+        let barRect = NSRect(
           x: origin.x,
-          y: unionRect.minY + origin.y - blockquoteVerticalPadding,
-          width: max(viewWidth, 1),
-          height: unionRect.height + blockquoteVerticalPadding * 2
+          y: unionRect.minY + origin.y + 1,
+          width: 2.5,
+          height: max(2, unionRect.height - 2)
         )
-
-        NSGraphicsContext.saveGraphicsState()
-        let cardPath = NSBezierPath(roundedRect: cardRect, xRadius: 9, yRadius: 9)
-        cardPath.addClip()
-        blockquoteBackgroundColor.setFill()
-        cardPath.fill()
-
-        let accentBarRect = NSRect(
-          x: cardRect.minX,
-          y: cardRect.minY,
-          width: 3,
-          height: cardRect.height
-        )
+        let barPath = NSBezierPath(roundedRect: barRect, xRadius: 1.25, yRadius: 1.25)
         blockquoteAccentColor.setFill()
-        accentBarRect.fill()
-        NSGraphicsContext.restoreGraphicsState()
+        barPath.fill()
       }
     }
 
@@ -3374,10 +3357,9 @@ final class MacSelectableTextView: NSTextView {
       }
     }
 
-    // 3. Rounded inline code pills
+    // 3. Soft rounded inline code pills
     if hasInlineCode {
       let pillFillColor = inlineCodeBackgroundColor
-      let pillBorderColor = inlineCodeBorderColor
       storage.enumerateAttribute(
         MacSelectableMarkdownBuilder.inlineCodeAttributeKey,
         in: visibleCharRange,
@@ -3393,7 +3375,7 @@ final class MacSelectableTextView: NSTextView {
           withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0),
           in: textContainer
         ) { enclosingRect, _ in
-          var pillRect = enclosingRect.offsetBy(dx: origin.x, dy: origin.y).insetBy(dx: -3.0, dy: -0.5)
+          var pillRect = enclosingRect.offsetBy(dx: origin.x, dy: origin.y).insetBy(dx: -2.5, dy: -0.5)
           if let targetPillHeight, pillRect.height > targetPillHeight + 1.5 {
             let excess = pillRect.height - targetPillHeight
             pillRect.origin.y += floor(excess / 2)
@@ -3404,16 +3386,9 @@ final class MacSelectableTextView: NSTextView {
           pillRect.origin.x = minX
           pillRect.size.width = max(0, maxX - minX)
           guard pillRect.width > 0, pillRect.height > 0 else { return }
-          let path = NSBezierPath(roundedRect: pillRect, xRadius: 4.5, yRadius: 4.5)
+          let path = NSBezierPath(roundedRect: pillRect, xRadius: 5, yRadius: 5)
           pillFillColor.setFill()
           path.fill()
-          let borderRect = pillRect.insetBy(dx: 0.25, dy: 0.25)
-          if borderRect.width > 0, borderRect.height > 0 {
-            let borderPath = NSBezierPath(roundedRect: borderRect, xRadius: 4.25, yRadius: 4.25)
-            borderPath.lineWidth = 0.5
-            pillBorderColor.setStroke()
-            borderPath.stroke()
-          }
         }
       }
     }

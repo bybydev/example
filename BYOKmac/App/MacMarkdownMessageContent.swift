@@ -488,9 +488,9 @@ struct MacMarkdownMessageContent: View {
       }
       .code {
         FontFamilyVariant(.monospaced)
-        FontSize(.em(0.9))
+        FontSize(.em(0.86))
         ForegroundColor(foreground)
-        BackgroundColor(textPrimary.opacity(isDark ? 0.095 : 0.065))
+        BackgroundColor(textPrimary.opacity(isDark ? 0.09 : 0.055))
       }
       .strong {
         FontWeight(.semibold)
@@ -572,20 +572,20 @@ struct MacMarkdownMessageContent: View {
       }
       .blockquote { configuration in
         HStack(spacing: 0) {
-          Rectangle()
-            .fill(accent.opacity(0.72))
-            .frame(width: 3)
+          RoundedRectangle(cornerRadius: 1.25, style: .continuous)
+            .fill(textMuted.opacity(isDark ? 0.50 : 0.42))
+            .frame(width: 2.5)
+            .padding(.vertical, 2)
           configuration.label
             .markdownTextStyle { ForegroundColor(textMuted) }
             .relativeLineSpacing(.em(0.42))
-            .relativePadding(.horizontal, length: .em(0.85))
-            .relativePadding(.vertical, length: .em(0.48))
+            .padding(.leading, 12)
+            .padding(.trailing, 4)
+            .padding(.vertical, 2)
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(textPrimary.opacity(isDark ? 0.05 : 0.035))
-        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-        .markdownMargin(top: .em(0.15), bottom: .em(0.80))
+        .markdownMargin(top: .em(0.25), bottom: .em(0.80))
       }
       .listItem { configuration in
         configuration.label
@@ -623,10 +623,8 @@ struct MacMarkdownMessageContent: View {
         MacHorizontalPassthroughScrollView {
           configuration.label
             .fixedSize(horizontal: false, vertical: true)
-            .markdownTableBorderStyle(.init(color: separator))
-            .markdownTableBackgroundStyle(
-              .alternatingRows(textPrimary.opacity(0.025), textPrimary.opacity(0.05))
-            )
+            .markdownTableBorderStyle(.init(.horizontalBorders, color: separator.opacity(0.55)))
+            .markdownTableBackgroundStyle(.alternatingRows(Color.clear, Color.clear))
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -650,13 +648,13 @@ struct MacMarkdownMessageContent: View {
               vertical: .top
             )
           )
-          .padding(.horizontal, 10)
-          .padding(.vertical, 7)
-          .relativeLineSpacing(.em(0.18))
+          .padding(.horizontal, 12)
+          .padding(.vertical, 8)
+          .relativeLineSpacing(.em(0.24))
       }
       .thematicBreak {
         Rectangle()
-          .fill(separator.opacity(0.70))
+          .fill(separator.opacity(0.45))
           .frame(height: 1)
           .markdownMargin(top: .em(0.95), bottom: .em(0.95))
       }
@@ -676,7 +674,6 @@ private struct MacMarkdownTablePalette: Sendable {
   let codeChipBackground: Color
   let headerDivider: Color
   let rowDivider: Color
-  let columnDivider: Color
   let edgeFadeColor: Color
   let borderColor: Color
   let primaryForeground: Color
@@ -704,25 +701,23 @@ private struct MacMarkdownTablePalette: Sendable {
 
     if colorScheme == .dark {
       cardBackground = surface
-      utilityBarBackground = codeSurface.opacity(0.76)
-      headerRowBackground = codeSurface
+      utilityBarBackground = codeSurface.opacity(0.48)
+      headerRowBackground = codeSurface.opacity(0.76)
       evenRowBackground = surface
-      oddRowBackground = canvas.opacity(0.45)
-      codeChipBackground = canvas.opacity(0.78)
-      headerDivider = separator
-      rowDivider = separator.opacity(0.62)
-      columnDivider = separator.opacity(0.38)
+      oddRowBackground = surface
+      codeChipBackground = canvas.opacity(0.72)
+      headerDivider = separator.opacity(0.85)
+      rowDivider = separator.opacity(0.48)
       edgeFadeColor = surface
     } else {
       cardBackground = surface
-      utilityBarBackground = canvas.opacity(0.62)
-      headerRowBackground = codeSurface.opacity(0.9)
+      utilityBarBackground = canvas.opacity(0.45)
+      headerRowBackground = codeSurface.opacity(0.65)
       evenRowBackground = surface
-      oddRowBackground = canvas.opacity(0.4)
+      oddRowBackground = surface
       codeChipBackground = codeSurface
-      headerDivider = separator
-      rowDivider = separator.opacity(0.65)
-      columnDivider = separator.opacity(0.42)
+      headerDivider = separator.opacity(0.85)
+      rowDivider = separator.opacity(0.50)
       edgeFadeColor = surface
     }
   }
@@ -760,6 +755,7 @@ struct MacMarkdownTableView: View {
   @State private var showCopyPopover = false
   @State private var isCopied = false
   @State private var copyFeedbackRevision = 0
+  @State private var isCardHovered = false
 
   private var cellFontSize: CGFloat {
     max(12, textSize * 0.9)
@@ -907,11 +903,12 @@ struct MacMarkdownTableView: View {
     }
     .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
     .background(palette.cardBackground)
-    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .stroke(palette.borderColor, lineWidth: 0.85)
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(palette.borderColor.opacity(0.85), lineWidth: 0.75)
     }
+    .onHover { isCardHovered = $0 }
     .onGeometryChange(for: CGFloat.self) { proxy in
       proxy.size.width
     } action: { newWidth in
@@ -936,16 +933,17 @@ struct MacMarkdownTableView: View {
     palette: MacMarkdownTablePalette,
     overflowsViewport: Bool
   ) -> some View {
-    HStack(spacing: 8) {
+    let showSecondaryControls = isCardHovered || showCopyPopover
+    return HStack(spacing: 8) {
       Label(dimensionsLabel, systemImage: "tablecells")
-        .font(.system(size: 11, weight: .semibold, design: .monospaced))
+        .font(.system(size: 11, weight: .medium, design: .monospaced))
         .foregroundStyle(palette.secondaryForeground)
         .lineLimit(1)
 
       if overflowsViewport {
-        Text("Shift + Scroll")
+        Text("· Shift + Scroll")
           .font(.system(size: 10, weight: .medium))
-          .foregroundStyle(palette.secondaryForeground.opacity(0.75))
+          .foregroundStyle(palette.secondaryForeground.opacity(0.70))
           .lineLimit(1)
       }
 
@@ -956,6 +954,8 @@ struct MacMarkdownTableView: View {
       }
       .labelStyle(.iconOnly)
       .buttonStyle(MacIconButtonStyle())
+      .opacity(showSecondaryControls ? 1 : 0)
+      .allowsHitTesting(showSecondaryControls)
       .help("Open full screen")
       .disabled(!isComplete)
 
@@ -963,10 +963,11 @@ struct MacMarkdownTableView: View {
         showCopyPopover.toggle()
       } label: {
         Image(systemName: isCopied ? "checkmark" : "doc.on.doc")
-          .font(.system(size: 12, weight: .semibold))
+          .font(.system(size: 11.5, weight: .semibold))
           .foregroundStyle(isCopied ? palette.accentColor : palette.secondaryForeground)
       }
       .buttonStyle(MacIconButtonStyle())
+      .opacity(showSecondaryControls || isCopied ? 1 : 0.78)
       .popover(isPresented: $showCopyPopover, arrowEdge: .bottom) {
         MacThemedActionPopoverContainer(minWidth: 196) {
           MacThemedPopoverActionRow(
@@ -990,9 +991,10 @@ struct MacMarkdownTableView: View {
       .accessibilityLabel("Copy Table")
     }
     .foregroundStyle(palette.secondaryForeground)
-    .padding(.horizontal, 11)
-    .frame(minHeight: 36)
+    .padding(.horizontal, 12)
+    .frame(minHeight: 32)
     .background(palette.utilityBarBackground)
+    .animation(.easeOut(duration: 0.14), value: showSecondaryControls)
   }
 
   private func copyTable(_ payload: String) {
@@ -1077,7 +1079,7 @@ private struct MacMarkdownTableGrid: View {
       if !rows.isEmpty {
         Rectangle()
           .fill(palette.headerDivider)
-          .frame(height: 1)
+          .frame(height: 0.75)
 
         ForEach(Array(rows.enumerated()), id: \.offset) { rowIndex, row in
           rowView(
@@ -1098,20 +1100,6 @@ private struct MacMarkdownTableGrid: View {
       }
     }
     .frame(width: totalWidth, alignment: .leading)
-    .overlay {
-      if columnWidths.count > 1 {
-        HStack(spacing: 0) {
-          ForEach(Array(columnWidths.dropLast().enumerated()), id: \.offset) { _, width in
-            Color.clear.frame(width: max(0, width - 0.5))
-            Rectangle()
-              .fill(palette.columnDivider)
-              .frame(width: 0.5)
-          }
-          Spacer(minLength: 0)
-        }
-        .allowsHitTesting(false)
-      }
-    }
   }
 
   private func rowView(
@@ -1212,7 +1200,7 @@ private struct MacMarkdownTableCellView: View {
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .monospacedDigit()
         .foregroundStyle(palette.primaryForeground)
-        .lineSpacing(2)
+        .lineSpacing(max(3, round(fontSize * 0.28)))
         .textSelection(.enabled)
         .tint(palette.accentColor)
         .macTranscriptFindScrollTarget(
@@ -1261,7 +1249,7 @@ private struct MacMarkdownTableCellView: View {
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .monospacedDigit()
         .foregroundStyle(palette.primaryForeground)
-        .lineSpacing(2)
+        .lineSpacing(max(3, round(fontSize * 0.28)))
         .textSelection(.enabled)
         .tint(palette.accentColor)
     } else {
@@ -1269,7 +1257,7 @@ private struct MacMarkdownTableCellView: View {
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .monospacedDigit()
         .foregroundStyle(palette.primaryForeground)
-        .lineSpacing(2)
+        .lineSpacing(max(3, round(fontSize * 0.28)))
         .textSelection(.enabled)
     }
   }
@@ -1345,7 +1333,7 @@ private enum MacMarkdownTableCellFormatter {
       if let intent = run.inlinePresentationIntent, intent.contains(.code) {
         let isBold = isHeader || intent.contains(.stronglyEmphasized)
         attributed[range].swiftUI.font = .system(
-          size: max(11, fontSize * 0.88),
+          size: max(11, fontSize * 0.86),
           weight: isBold ? .semibold : .regular,
           design: .monospaced
         )
@@ -1482,10 +1470,10 @@ struct MacFullScreenTableView: View {
           palette: palette
         )
         .background(palette.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
-          RoundedRectangle(cornerRadius: 10, style: .continuous)
-            .stroke(palette.borderColor, lineWidth: 0.85)
+          RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .stroke(palette.borderColor.opacity(0.85), lineWidth: 0.75)
         }
         .padding(18)
       }
@@ -2828,10 +2816,10 @@ struct MacHighlightedCodeBlock: View {
       }
     }
     .background(theme.codeSurface)
-    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .stroke(theme.separator, lineWidth: 0.85)
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(theme.separator.opacity(0.85), lineWidth: 0.75)
     }
     .onHover { isCardHovered = $0 }
     .sheet(isPresented: $showFullScreen) {
@@ -3561,7 +3549,7 @@ struct MacMathAnswerView: View {
         .imageRenderingMode(.template)
         .foregroundStyle(theme.textPrimary)
         .padding(.horizontal, 16)
-        .padding(.vertical, 16)
+        .padding(.vertical, 18)
         .frame(maxWidth: .infinity, alignment: .center)
     }
     .onGeometryChange(for: CGFloat.self) { proxy in
@@ -3574,11 +3562,10 @@ struct MacMathAnswerView: View {
     .overlay(alignment: .topTrailing) {
       MacMathCopyOverlayButton(expression: expression, hoverState: hoverState)
     }
-    .background(theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-    .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .stroke(theme.separator, lineWidth: 0.85)
-    }
+    .background(
+      theme.textPrimary.opacity(colorScheme == .dark ? 0.03 : 0.022),
+      in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+    )
     .onHover { hoverState.isHovered = $0 }
   }
 }
@@ -3675,23 +3662,19 @@ struct MacCalloutAnswerView: View {
       )
     }
     .frame(maxWidth: .infinity, alignment: .leading)
-    .padding(.leading, 14)
-    .padding(.trailing, 12)
-    .padding(.vertical, 10)
+    .padding(.leading, 16)
+    .padding(.trailing, 14)
+    .padding(.vertical, 12)
     .background(
-      tintColor.opacity(colorScheme == .dark ? 0.11 : 0.065),
-      in: RoundedRectangle(cornerRadius: 9, style: .continuous)
+      tintColor.opacity(colorScheme == .dark ? 0.11 : 0.06),
+      in: RoundedRectangle(cornerRadius: 12, style: .continuous)
     )
     .overlay(alignment: .leading) {
       RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-        .fill(tintColor.opacity(0.82))
+        .fill(tintColor.opacity(0.80))
         .frame(width: 3)
-        .padding(.vertical, 6)
-        .padding(.leading, 3)
-    }
-    .overlay {
-      RoundedRectangle(cornerRadius: 9, style: .continuous)
-        .stroke(tintColor.opacity(0.22), lineWidth: 0.75)
+        .padding(.vertical, 8)
+        .padding(.leading, 4)
     }
   }
 }
@@ -3798,11 +3781,11 @@ struct MacDetailsAnswerView: View {
         .padding(.vertical, 10)
       }
     }
-    .background(theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .background(theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .stroke(theme.separator, lineWidth: 0.85)
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(theme.separator.opacity(0.85), lineWidth: 0.75)
     }
   }
 }
@@ -3848,7 +3831,7 @@ struct MacFootnotesAnswerView: View {
     let offsets = footnoteOffsets()
     VStack(alignment: .leading, spacing: 8) {
       Rectangle()
-        .fill(theme.separator.opacity(0.65))
+        .fill(theme.separator.opacity(0.45))
         .frame(height: 0.5)
 
       VStack(alignment: .leading, spacing: 6) {
@@ -3873,7 +3856,7 @@ struct MacFootnotesAnswerView: View {
         }
       }
     }
-    .padding(.top, 2)
+    .padding(.top, 6)
     .frame(maxWidth: .infinity, alignment: .leading)
     .environment(
       \.openURL,
@@ -3897,7 +3880,7 @@ struct MacFootnotesAnswerView: View {
       fontSize: bodyFontSize,
       foregroundColor: theme.textMuted,
       accentColor: accentColor,
-      codeBackground: theme.textPrimary.opacity(colorScheme == .dark ? 0.095 : 0.065)
+      codeBackground: theme.textPrimary.opacity(colorScheme == .dark ? 0.09 : 0.055)
     )
     let display = findQuery.isEmpty
       ? base
@@ -3912,7 +3895,7 @@ struct MacFootnotesAnswerView: View {
     return Text(display)
       .font(.system(size: bodyFontSize))
       .foregroundStyle(theme.textMuted)
-      .lineSpacing(bodyFontSize * 0.28)
+      .lineSpacing(bodyFontSize * 0.36)
       .textSelection(.enabled)
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -3940,7 +3923,7 @@ private enum MacFootnoteBodyFormatter {
       if let intent = run.inlinePresentationIntent, intent.contains(.code) {
         let isBold = intent.contains(.stronglyEmphasized)
         attributed[range].swiftUI.font = .system(
-          size: max(10.5, fontSize * 0.9),
+          size: max(10.5, fontSize * 0.86),
           weight: isBold ? .semibold : .regular,
           design: .monospaced
         )
@@ -4560,12 +4543,12 @@ struct MacMermaidAnswerView: View {
       }
     }
     .background(MacDesignTokens.Colors.surface)
-    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     .overlay {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
         .stroke(
-          parseError != nil ? Color.red.opacity(0.45) : MacDesignTokens.Colors.separator,
-          lineWidth: 0.85
+          parseError != nil ? Color.red.opacity(0.45) : MacDesignTokens.Colors.separator.opacity(0.85),
+          lineWidth: 0.75
         )
     }
     .onGeometryChange(for: CGFloat.self) { proxy in
