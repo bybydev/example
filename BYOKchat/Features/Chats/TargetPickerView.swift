@@ -260,6 +260,7 @@ struct TargetPickerView: View {
           records: providers.models(for: accountID),
           selectedModelID: $modelID,
           removedManualModelIDs: $removedManualModelIDs,
+          sortOrder: $providers.modelSortOrder,
           onRemoveManual: stageManualRemoval,
           onStageManualModel: stageManualModelID(_:)
         )
@@ -969,6 +970,7 @@ private struct TargetModelChoiceList: View {
   let records: [AccountModelRecord]
   @Binding var selectedModelID: ModelID?
   @Binding var removedManualModelIDs: Set<ModelID>
+  @Binding var sortOrder: ProviderModelSortOrder
   let onRemoveManual: (ModelID) -> Void
   let onStageManualModel: (ModelID) -> Void
 
@@ -982,14 +984,23 @@ private struct TargetModelChoiceList: View {
     searchText.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
+  private var visibleRecords: [AccountModelRecord] {
+    records.filter { !removedManualModelIDs.contains($0.model.id) }
+  }
+
+  private var canSortByReleaseDate: Bool {
+    ProviderModelSortOrder.canSortByReleaseDate(visibleRecords)
+  }
+
   private var filtered: [AccountModelRecord] {
     let query = trimmedSearch
-    let visible = records.filter { !removedManualModelIDs.contains($0.model.id) }
-    guard !query.isEmpty else { return visible }
-    return visible.filter {
-      $0.model.displayName.localizedCaseInsensitiveContains(query)
-        || $0.model.id.rawValue.localizedCaseInsensitiveContains(query)
-    }
+    let base = query.isEmpty
+      ? visibleRecords
+      : visibleRecords.filter {
+        $0.model.displayName.localizedCaseInsensitiveContains(query)
+          || $0.model.id.rawValue.localizedCaseInsensitiveContains(query)
+      }
+    return base.sorted { sortOrder.areInIncreasingOrder($0, $1) }
   }
 
   var body: some View {
@@ -1049,7 +1060,18 @@ private struct TargetModelChoiceList: View {
     .navigationBarTitleDisplayMode(.inline)
     .searchable(text: $searchText, prompt: "Search models")
     .toolbar {
-      ToolbarItem(placement: .topBarTrailing) {
+      ToolbarItemGroup(placement: .topBarTrailing) {
+        if canSortByReleaseDate {
+          Menu {
+            Picker("Sort Models", selection: $sortOrder) {
+              ForEach(ProviderModelSortOrder.allCases, id: \.self) { order in
+                Text(order.title).tag(order)
+              }
+            }
+          } label: {
+            Label("Sort Models", systemImage: "arrow.up.arrow.down")
+          }
+        }
         Button("Enter Model ID", systemImage: "plus") {
           openManualPrompt(prefillSearchIfEmpty: filtered.isEmpty)
         }

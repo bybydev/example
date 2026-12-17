@@ -135,7 +135,8 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         supportedParameters: parameters,
         inputModalities: modalities,
         outputModalities: ["text"],
-        capabilityEvidence: evidence
+        capabilityEvidence: evidence,
+        releasedAt: wire.createdAt.flatMap(ProviderModelReleaseDateParser.parseISO8601)
       )
     }
     return mergeModels(seed: definition.seedModels, discovered: discovered)
@@ -956,7 +957,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       }
     }
     return values.values.sorted {
-      $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending
+      ProviderModelSortOrder.defaultOrder.areInIncreasingOrder($0, $1)
     }
   }
 
@@ -1124,6 +1125,7 @@ private struct AnthropicModelsResponse: Decodable {
 private struct AnthropicModelWire: Decodable {
   var id: String
   var displayName: String?
+  var createdAt: String?
   var maxInputTokens: Int?
   var maxTokens: Int?
   var capabilities: AnthropicModelCapabilities?
@@ -1131,6 +1133,7 @@ private struct AnthropicModelWire: Decodable {
   enum CodingKeys: String, CodingKey {
     case id, capabilities
     case displayName = "display_name"
+    case createdAt = "created_at"
     case maxInputTokens = "max_input_tokens"
     case maxTokens = "max_tokens"
   }

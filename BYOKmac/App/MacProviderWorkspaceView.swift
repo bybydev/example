@@ -587,13 +587,20 @@ private struct MacProviderModelsWorkspaceView: View {
     state == .ready || state == .modelRequired
   }
 
+  private var visibleScopeRecords: [AccountModelRecord] {
+    model.models(for: account.id, includeHidden: true).filter { showHidden || !$0.isHidden }
+  }
+
+  private var canSortByReleaseDate: Bool {
+    ProviderModelSortOrder.canSortByReleaseDate(visibleScopeRecords)
+  }
+
   private var records: [AccountModelRecord] {
     let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-    return model.models(for: account.id, includeHidden: true).filter { record in
-      (showHidden || !record.isHidden)
-        && (query.isEmpty
-          || record.model.displayName.localizedCaseInsensitiveContains(query)
-          || record.model.id.rawValue.localizedCaseInsensitiveContains(query))
+    guard !query.isEmpty else { return visibleScopeRecords }
+    return visibleScopeRecords.filter { record in
+      record.model.displayName.localizedCaseInsensitiveContains(query)
+        || record.model.id.rawValue.localizedCaseInsensitiveContains(query)
     }
   }
 
@@ -665,6 +672,9 @@ private struct MacProviderModelsWorkspaceView: View {
           .frame(maxWidth: 360)
         Toggle("Show Hidden", isOn: $showHidden).toggleStyle(.checkbox)
         Spacer()
+        if canSortByReleaseDate {
+          MacModelSortMenu(sortOrder: $model.modelSortOrder, style: .labeled)
+        }
       }
       .padding(.horizontal, 16)
       .frame(height: 48)

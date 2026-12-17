@@ -65,6 +65,9 @@ public struct ModelCatalog: Codable, Sendable, Equatable {
     public var inputModalities: [String]
     public var outputModalities: [String]
     public var supportedParameters: [String]
+    /// Optional curated release date (`YYYY-MM-DD`, UTC). Optional so schema v1
+    /// catalogs remain backward-compatible with older builds.
+    public var releasedAt: String?
 
     public init(
       id: String,
@@ -74,7 +77,8 @@ public struct ModelCatalog: Codable, Sendable, Equatable {
       maxOutputTokens: Int? = nil,
       inputModalities: [String] = ["text"],
       outputModalities: [String] = ["text"],
-      supportedParameters: [String] = []
+      supportedParameters: [String] = [],
+      releasedAt: String? = nil
     ) {
       self.id = id
       self.displayName = displayName
@@ -84,6 +88,7 @@ public struct ModelCatalog: Codable, Sendable, Equatable {
       self.inputModalities = inputModalities
       self.outputModalities = outputModalities
       self.supportedParameters = supportedParameters
+      self.releasedAt = releasedAt
     }
   }
 
@@ -223,7 +228,8 @@ public struct ModelCatalog: Codable, Sendable, Equatable {
           !model.displayName.isEmpty,
           seenModelIDs.insert(model.id).inserted,
           model.contextWindow.map({ $0 > 0 }) ?? true,
-          model.maxOutputTokens.map({ $0 > 0 }) ?? true
+          model.maxOutputTokens.map({ $0 > 0 }) ?? true,
+          model.releasedAt.map({ ProviderModelReleaseDateParser.parseCatalogDay($0) != nil }) ?? true
         else { return nil }
       }
       for rule in section.reasoningRules {
@@ -264,7 +270,8 @@ public struct ModelCatalog: Codable, Sendable, Equatable {
         maxOutputTokens: entry.maxOutputTokens,
         supportedParameters: Set(entry.supportedParameters),
         inputModalities: Set(entry.inputModalities),
-        outputModalities: Set(entry.outputModalities)
+        outputModalities: Set(entry.outputModalities),
+        releasedAt: entry.releasedAt.flatMap(ProviderModelReleaseDateParser.parseCatalogDay)
       )
       .withCatalogEvidence()
     }
@@ -290,6 +297,7 @@ public struct ModelCatalogSnapshot: Sendable, Equatable {
 
   private let seedModelsByKind: [ProviderKind: [ProviderModel]]
   private let reasoningRulesByKind: [ProviderKind: [ModelCatalog.ReasoningRule]]
+  private let releasedAtByKey: [String: Date]
   let pricingCatalog: ModelPricingCatalog
   private let pricingEntryByKey: [String: ModelPricingCatalog.Entry]
 
@@ -298,15 +306,22 @@ public struct ModelCatalogSnapshot: Sendable, Equatable {
     self.catalog = catalog
     var models: [ProviderKind: [ProviderModel]] = [:]
     var rules: [ProviderKind: [ModelCatalog.ReasoningRule]] = [:]
+    var releaseLookup: [String: Date] = [:]
     for kind in ProviderKind.allCases {
       guard let providerID = kind.defaultProviderID,
         let section = catalog.providers[providerID.rawValue]
       else { continue }
       models[kind] = catalog.seedModels(for: kind)
       rules[kind] = section.reasoningRules
+      for entry in section.models {
+        if let releasedAt = entry.releasedAt.flatMap(ProviderModelReleaseDateParser.parseCatalogDay) {
+          releaseLookup[providerID.rawValue + ":" + entry.id] = releasedAt
+        }
+      }
     }
     self.seedModelsByKind = models
     self.reasoningRulesByKind = rules
+    self.releasedAtByKey = releaseLookup
     self.pricingCatalog = catalog.pricingCatalog
     var pricingLookup: [String: ModelPricingCatalog.Entry] = [:]
     for entry in catalog.pricing.entries {
@@ -319,6 +334,10 @@ public struct ModelCatalogSnapshot: Sendable, Equatable {
 
   public func seedModels(for kind: ProviderKind) -> [ProviderModel] {
     seedModelsByKind[kind] ?? []
+  }
+
+  public func releasedAt(providerID: ProviderID, modelID: ModelID) -> Date? {
+    releasedAtByKey[providerID.rawValue + ":" + modelID.rawValue]
   }
 
   public func reasoningControl(kind: ProviderKind, modelID: ModelID) -> ModelReasoningControl? {

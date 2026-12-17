@@ -294,7 +294,8 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
       capabilityEvidence: evidence,
       cachedInputPricePerToken: cachedInputPricePerToken,
       cacheWritePricePerToken: wire.pricing?.cacheWrite,
-      hasAdditionalPricingDimensions: wire.pricing?.hasAdditionalPricingDimensions
+      hasAdditionalPricingDimensions: wire.pricing?.hasAdditionalPricingDimensions,
+      releasedAt: wire.created?.date ?? wire.createdAt?.date
     )
   }
 

@@ -507,7 +507,12 @@ struct MacComposerModelPopover: View {
     let count = accountID.map { providers.models(for: $0).count } ?? 0
     let defaultID = accountID.flatMap { providers.account($0)?.defaultModelID?.rawValue } ?? ""
     let refreshStamp = accountID.flatMap { providers.lastModelRefreshAt(for: $0)?.timeIntervalSince1970 } ?? 0
-    return "\(accountID?.rawValue ?? ""):\(count):\(defaultID):\(providers.modelCatalogRevision):\(refreshStamp)"
+    return "\(accountID?.rawValue ?? ""):\(count):\(defaultID):\(providers.modelCatalogRevision):\(refreshStamp):\(providers.modelSortOrder.rawValue)"
+  }
+
+  private var canSortByReleaseDate: Bool {
+    guard let accountID else { return false }
+    return ProviderModelSortOrder.canSortByReleaseDate(providers.models(for: accountID))
   }
 
   var body: some View {
@@ -684,6 +689,10 @@ struct MacComposerModelPopover: View {
       }
 
       if selectedAccount != nil {
+        if canSortByReleaseDate {
+          MacModelSortMenu(sortOrder: $providers.modelSortOrder, style: .icon)
+        }
+
         Button {
           toggleManualEntry()
         } label: {
@@ -1551,6 +1560,10 @@ struct MacTargetPickerView: View {
     return providers.models(for: accountID).filter { !removedManualModelIDs.contains($0.model.id) }
   }
 
+  private var canSortByReleaseDate: Bool {
+    ProviderModelSortOrder.canSortByReleaseDate(allAccountRecords)
+  }
+
   private var filteredRecords: [AccountModelRecord] {
     let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !query.isEmpty else { return allAccountRecords }
@@ -1782,6 +1795,10 @@ struct MacTargetPickerView: View {
       }
 
       if selectedAccount != nil {
+        if canSortByReleaseDate {
+          MacModelSortMenu(sortOrder: $providers.modelSortOrder, style: .icon)
+        }
+
         Button {
           openManualModelPrompt()
         } label: {
@@ -2725,11 +2742,7 @@ struct MacConnectionEditorView: View {
     }
     return records.values
       .filter { $0.isAvailable && !$0.isHidden && !removedManualModelIDs.contains($0.model.id) }
-      .sorted { lhs, rhs in
-        if lhs.isFavorite != rhs.isFavorite { return lhs.isFavorite }
-        return lhs.model.displayName.localizedCaseInsensitiveCompare(rhs.model.displayName)
-          == .orderedAscending
-      }
+      .sorted { model.modelSortOrder.areInIncreasingOrder($0, $1) }
   }
 
   private var selectedModelTitle: String {
@@ -3262,6 +3275,7 @@ struct MacConnectionEditorView: View {
                   }
                 ),
                 removedManualModelIDs: $removedManualModelIDs,
+                sortOrder: $model.modelSortOrder,
                 onRemoveManual: stageManualRemoval
               )
             }
@@ -4364,6 +4378,57 @@ struct MacConnectionEditorView: View {
   }
 }
 
+struct MacModelSortMenu: View {
+  enum Style {
+    case icon
+    case labeled
+  }
+
+  @Binding var sortOrder: ProviderModelSortOrder
+  var style: Style = .icon
+
+  var body: some View {
+    Menu {
+      Picker("Sort Models", selection: $sortOrder) {
+        ForEach(ProviderModelSortOrder.allCases, id: \.self) { order in
+          Text(order.title).tag(order)
+        }
+      }
+    } label: {
+      switch style {
+      case .icon:
+        MacIconMenuLabel(systemImage: "arrow.up.arrow.down")
+      case .labeled:
+        HStack(spacing: 5) {
+          Image(systemName: "arrow.up.arrow.down")
+            .font(.system(size: 11, weight: .semibold))
+          Text("Sort: \(sortOrder.title)")
+            .font(.system(size: 12, weight: .medium))
+          Image(systemName: "chevron.up.chevron.down")
+            .font(.system(size: 9, weight: .semibold))
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+        }
+        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        .padding(.horizontal, 9)
+        .frame(height: 26)
+        .background(
+          MacDesignTokens.Colors.surface,
+          in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+        )
+        .overlay {
+          RoundedRectangle(cornerRadius: 7, style: .continuous)
+            .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.75)
+        }
+      }
+    }
+    .menuStyle(.borderlessButton)
+    .menuIndicator(.hidden)
+    .fixedSize()
+    .help("Sort models (\(sortOrder.title))")
+    .accessibilityLabel("Sort models")
+  }
+}
+
 // MARK: - Searchable Default Model Picker Sheet
 
 private struct MacConnectionModelPickerSheet: View {
@@ -4371,25 +4436,29 @@ private struct MacConnectionModelPickerSheet: View {
   let records: [AccountModelRecord]
   @Binding var selection: ModelID?
   @Binding var removedManualModelIDs: Set<ModelID>
+  @Binding var sortOrder: ProviderModelSortOrder
   let onRemoveManual: (ModelID) -> Void
 
   @Environment(\.dismiss) private var dismiss
   @State private var searchText = ""
 
+  private var visibleRecords: [AccountModelRecord] {
+    records.filter { !removedManualModelIDs.contains($0.model.id) }
+  }
+
+  private var canSortByReleaseDate: Bool {
+    ProviderModelSortOrder.canSortByReleaseDate(visibleRecords)
+  }
+
   private var filtered: [AccountModelRecord] {
     let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-    let visible = records.filter { !removedManualModelIDs.contains($0.model.id) }
     let base = query.isEmpty
-      ? visible
-      : visible.filter {
+      ? visibleRecords
+      : visibleRecords.filter {
         $0.model.displayName.localizedCaseInsensitiveContains(query)
           || $0.model.id.rawValue.localizedCaseInsensitiveContains(query)
       }
-    return base.sorted { lhs, rhs in
-      if lhs.isFavorite != rhs.isFavorite { return lhs.isFavorite }
-      return lhs.model.displayName.localizedCaseInsensitiveCompare(rhs.model.displayName)
-        == .orderedAscending
-    }
+    return base.sorted { sortOrder.areInIncreasingOrder($0, $1) }
   }
 
   var body: some View {
@@ -4409,25 +4478,31 @@ private struct MacConnectionModelPickerSheet: View {
       }
       .padding(16)
 
-      HStack(spacing: 7) {
-        Image(systemName: "magnifyingglass")
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-        TextField("Search models", text: $searchText)
-          .textFieldStyle(.plain)
-        if !searchText.isEmpty {
-          Button { searchText = "" } label: {
-            Image(systemName: "xmark.circle.fill")
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      HStack(spacing: 8) {
+        HStack(spacing: 7) {
+          Image(systemName: "magnifyingglass")
+            .foregroundStyle(MacDesignTokens.Colors.textMuted)
+          TextField("Search models", text: $searchText)
+            .textFieldStyle(.plain)
+          if !searchText.isEmpty {
+            Button { searchText = "" } label: {
+              Image(systemName: "xmark.circle.fill")
+                .foregroundStyle(MacDesignTokens.Colors.textMuted)
+            }
+            .buttonStyle(.plain)
           }
-          .buttonStyle(.plain)
         }
-      }
-      .padding(.horizontal, 10)
-      .frame(height: 32)
-      .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 8))
-      .overlay {
-        RoundedRectangle(cornerRadius: 8)
-          .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.5)
+        .padding(.horizontal, 10)
+        .frame(height: 32)
+        .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 8))
+        .overlay {
+          RoundedRectangle(cornerRadius: 8)
+            .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.5)
+        }
+
+        if canSortByReleaseDate {
+          MacModelSortMenu(sortOrder: $sortOrder, style: .icon)
+        }
       }
       .padding(.horizontal, 16)
       .padding(.bottom, 12)

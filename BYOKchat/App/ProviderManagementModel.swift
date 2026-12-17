@@ -26,6 +26,13 @@ final class ProviderManagementModel {
   static let catalogRetryInterval: TimeInterval = 15 * 60
   private(set) var credentialAccountIDs: Set<ProviderAccountID> = []
   private(set) var defaultAccountID: ProviderAccountID?
+  var modelSortOrder: ProviderModelSortOrder {
+    didSet {
+      guard oldValue != modelSortOrder else { return }
+      defaults.set(modelSortOrder.rawValue, forKey: ProviderModelSortOrder.storageKey)
+      resortModelsInMemory()
+    }
+  }
   var isBusy = false
   var errorMessage: String?
   var onAccountCreated: ((ProviderKind) -> Void)?
@@ -35,19 +42,26 @@ final class ProviderManagementModel {
   private let accountManager: ProviderAccountManager
   private let runtime: ProviderRuntime
   private let modelCatalog: ModelCatalogStore?
+  private let defaults: UserDefaults
 
   init(
     registry: ProviderRegistry,
     workspace: ProviderWorkspaceStore,
     accountManager: ProviderAccountManager,
     runtime: ProviderRuntime,
-    modelCatalog: ModelCatalogStore? = nil
+    modelCatalog: ModelCatalogStore? = nil,
+    defaults: UserDefaults = .standard
   ) {
     self.registry = registry
     self.workspace = workspace
     self.accountManager = accountManager
     self.runtime = runtime
     self.modelCatalog = modelCatalog
+    self.defaults = defaults
+    self.modelSortOrder =
+      defaults.string(forKey: ProviderModelSortOrder.storageKey)
+      .flatMap(ProviderModelSortOrder.init(rawValue:))
+      ?? .defaultOrder
   }
 
   func capabilities(accountID: ProviderAccountID, modelID: ModelID) -> ResolvedModelCapabilities {
@@ -717,6 +731,16 @@ final class ProviderManagementModel {
   }
 
   /// Builds one coherent snapshot. This read never writes: the persisted
+  private func resortModelsInMemory() {
+    let order = modelSortOrder
+    var resorted: [ProviderAccountID: [AccountModelRecord]] = [:]
+    resorted.reserveCapacity(modelsByAccount.count)
+    for (accountID, records) in modelsByAccount {
+      resorted[accountID] = records.sorted { order.areInIncreasingOrder($0, $1) }
+    }
+    modelsByAccount = resorted
+  }
+
   /// default is not rewritten here and stale defaults are not repaired.
   /// Resolution falls back in memory via `workspace.resolvedDefaultAccountID`.
   private func reloadSnapshot() async throws {
@@ -737,7 +761,11 @@ final class ProviderManagementModel {
     var refreshDates: [ProviderAccountID: Date] = [:]
     var credentialValues: Set<ProviderAccountID> = []
     for account in loadedAccounts {
-      modelValues[account.id] = await workspace.modelRecords(for: account.id, includeHidden: true)
+      modelValues[account.id] = await workspace.modelRecords(
+        for: account.id,
+        includeHidden: true,
+        sortOrder: modelSortOrder
+      )
       if let date = await workspace.lastModelRefreshAt(for: account.id) {
         refreshDates[account.id] = date
       }

@@ -259,7 +259,8 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
         promptPricePerToken: tokenPricePerToken(model["prompt_text_token_price"]),
         completionPricePerToken: tokenPricePerToken(model["completion_text_token_price"]),
         capabilityEvidence: evidence,
-        cachedInputPricePerToken: tokenPricePerToken(model["cached_prompt_text_token_price"])
+        cachedInputPricePerToken: tokenPricePerToken(model["cached_prompt_text_token_price"]),
+        releasedAt: releaseDateValue(model["created"]) ?? releaseDateValue(model["created_at"])
       )
       // xAI Files attachments are an adapter route layered on language
       // models rather than a modality reported by `/language-models`.
@@ -311,7 +312,7 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       }
     }
     return values.values.sorted {
-      $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending
+      ProviderModelSortOrder.defaultOrder.areInIncreasingOrder($0, $1)
     }
   }
 
@@ -1072,6 +1073,20 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
     return NSDecimalNumber(value: raw)
       .dividing(by: NSDecimalNumber(value: 10_000_000_000))
       .stringValue
+  }
+
+  private func releaseDateValue(_ value: JSONValue?) -> Date? {
+    if let number = numberValue(value) {
+      return ProviderModelReleaseDateParser.parseUnixTimestamp(number)
+    }
+    if let text = stringValue(value) {
+      let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+      if let number = Double(trimmed) {
+        return ProviderModelReleaseDateParser.parseUnixTimestamp(number)
+      }
+      return ProviderModelReleaseDateParser.parseISO8601(trimmed)
+    }
+    return nil
   }
 }
 

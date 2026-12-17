@@ -667,9 +667,12 @@ struct ModelWire: Decodable {
   var supportsTools: Bool?
   var archived: Bool?
   var endpoints: [String]?
+  var created: ModelTimestampWire?
+  var createdAt: ModelTimestampWire?
   enum CodingKeys: String, CodingKey {
-    case id, name, type, active, architecture, pricing, capabilities, archived, effort, reasoning, endpoints
+    case id, name, type, active, architecture, pricing, capabilities, archived, effort, reasoning, endpoints, created
     case displayName = "display_name"
+    case createdAt = "created_at"
     case contextLength = "context_length"
     case maxContextLength = "max_context_length"
     case contextWindow = "context_window"
@@ -761,6 +764,28 @@ struct PricingWire: Decodable {
     case internalReasoning = "internal_reasoning"
     case cachedInput = "input_cache_read"
     case cacheWrite = "input_cache_write"
+  }
+}
+
+/// Invalid or unknown timestamp shapes must not invalidate model discovery.
+struct ModelTimestampWire: Decodable {
+  var date: Date?
+  init(from decoder: Decoder) throws {
+    let container = try decoder.singleValueContainer()
+    if container.decodeNil() {
+      date = nil
+    } else if let seconds = try? container.decode(Double.self) {
+      date = ProviderModelReleaseDateParser.parseUnixTimestamp(seconds)
+    } else if let text = try? container.decode(String.self) {
+      let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+      if let numeric = Double(trimmed) {
+        date = ProviderModelReleaseDateParser.parseUnixTimestamp(numeric)
+      } else {
+        date = ProviderModelReleaseDateParser.parseISO8601(trimmed)
+      }
+    } else {
+      date = nil
+    }
   }
 }
 

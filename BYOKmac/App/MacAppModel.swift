@@ -335,7 +335,10 @@ final class MacAppModel {
       environment: storageEnvironment,
       blobs: services.fileBlobStore
     )
-    let providerModel = MacProviderModel(services: services)
+    let providerModel = MacProviderModel(
+      services: services,
+      defaults: storageEnvironment.makeUserDefaults()
+    )
     let projectWorkspace = services.projectWorkspace
     let mcpRuntime = services.mcpRuntime
     let conversationStore = services.conversationStore
@@ -582,7 +585,10 @@ final class MacAppModel {
         environment: storageEnvironment,
         blobs: services.fileBlobStore
       )
-      let providerModel = MacProviderModel(services: services)
+      let providerModel = MacProviderModel(
+        services: services,
+        defaults: storageEnvironment.makeUserDefaults()
+      )
       let projectWorkspace = services.projectWorkspace
       let mcpRuntime = services.mcpRuntime
       let conversationStore = services.conversationStore

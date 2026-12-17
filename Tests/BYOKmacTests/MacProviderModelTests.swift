@@ -1089,6 +1089,58 @@ struct MacProviderModelTests {
     #expect(model.errorMessage == nil)
     #expect(await transport.requestCount == 2)
   }
+
+  @Test("Model sort order defaults to newest, re-sorts immediately, and persists")
+  func modelSortOrderDefaultsAndPersists() async throws {
+    let context = try await makeMacProviderTestContext()
+    defer { context.cleanup() }
+    let defaults = try #require(UserDefaults(suiteName: context.suiteName))
+
+    let account = try await context.services.accountManager.createAccount(
+      kind: .openAICompatible,
+      label: "Custom",
+      credential: nil,
+      authChoice: .none,
+      baseURLOverride: URL(string: "https://example.com/v1")!
+    )
+    try await context.services.providerWorkspace.mergeModels(
+      [
+        ProviderModel(
+          providerID: account.providerID,
+          id: "alpha-old",
+          displayName: "Alpha Old",
+          releasedAt: Date(timeIntervalSince1970: 1_735_689_600)
+        ),
+        ProviderModel(
+          providerID: account.providerID,
+          id: "zeta-new",
+          displayName: "Zeta New",
+          releasedAt: Date(timeIntervalSince1970: 1_751_328_000)
+        ),
+        ProviderModel(
+          providerID: account.providerID,
+          id: "beta-undated",
+          displayName: "Beta Undated"
+        ),
+      ],
+      for: account.id
+    )
+
+    let model = MacProviderModel(services: context.services, defaults: defaults)
+    try await model.load()
+
+    #expect(model.modelSortOrder == .newest)
+    #expect(model.models(for: account.id).map(\.model.id) == ["zeta-new", "alpha-old", "beta-undated"])
+
+    model.modelSortOrder = .name
+    #expect(model.models(for: account.id).map(\.model.id) == ["alpha-old", "beta-undated", "zeta-new"])
+    #expect(defaults.string(forKey: ProviderModelSortOrder.storageKey) == ProviderModelSortOrder.name.rawValue)
+
+    let reloaded = MacProviderModel(services: context.services, defaults: defaults)
+    try await reloaded.load()
+    #expect(reloaded.modelSortOrder == .name)
+    #expect(reloaded.models(for: account.id).map(\.model.id) == ["alpha-old", "beta-undated", "zeta-new"])
+  }
 }
 
 @MainActor

@@ -287,6 +287,10 @@ public struct ProviderModel: Codable, Sendable, Hashable, Identifiable {
   public var cachedInputPricePerToken: String?
   public var cacheWritePricePerToken: String?
   public var hasAdditionalPricingDimensions: Bool?
+  /// Optional release or listing timestamp from the curated model catalog or
+  /// live provider discovery (`created` / `created_at`). Absent on legacy
+  /// workspaces and providers that do not expose release dates.
+  public var releasedAt: Date?
   /// Legacy field: no longer written, decoded-and-dropped so old persisted
   /// workspaces and exports still decode.
   private var isSeed: Bool?
@@ -306,7 +310,8 @@ public struct ProviderModel: Codable, Sendable, Hashable, Identifiable {
     capabilityEvidence: ModelCapabilityEvidence? = nil,
     cachedInputPricePerToken: String? = nil,
     cacheWritePricePerToken: String? = nil,
-    hasAdditionalPricingDimensions: Bool? = nil
+    hasAdditionalPricingDimensions: Bool? = nil,
+    releasedAt: Date? = nil
   ) {
     self.providerID = providerID
     self.id = id
@@ -323,7 +328,15 @@ public struct ProviderModel: Codable, Sendable, Hashable, Identifiable {
     self.cacheWritePricePerToken = cacheWritePricePerToken
     self.hasAdditionalPricingDimensions = hasAdditionalPricingDimensions
     self.capabilityEvidence = capabilityEvidence
+    self.releasedAt = releasedAt
     self.isSeed = nil
+  }
+
+  /// Resolves the best available release date for sorting: curated catalog
+  /// `releasedAt` takes precedence over live discovery timestamps so hosts that
+  /// report listing time or omit dates stay cleanly ordered.
+  public var effectiveReleasedAt: Date? {
+    ModelCatalogRegistry.current?.releasedAt(providerID: providerID, modelID: id) ?? releasedAt
   }
 
   public var effectiveContextWindowKind: ProviderContextWindowKind {
@@ -336,6 +349,139 @@ public struct ProviderModel: Codable, Sendable, Hashable, Identifiable {
     case "anthropic", "gemini": return .inputOnly
     default: return .combined
     }
+  }
+}
+
+public enum ProviderModelReleaseDateParser {
+  /// Minimum plausible epoch timestamp (2000-01-01T00:00:00Z). Filters out
+  /// placeholder values like `0`, `1`, or `1000` returned by some hosts.
+  private static let minimumPlausibleEpochSeconds: Double = 946_684_800
+  /// Threshold above which an integer/float epoch is interpreted as milliseconds.
+  private static let millisecondThreshold: Double = 1_000_000_000_000
+
+  public static func parseCatalogDay(_ text: String) -> Date? {
+    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard trimmed.count == 10 else { return nil }
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.timeZone = TimeZone(secondsFromGMT: 0)
+    formatter.dateFormat = "yyyy-MM-dd"
+    formatter.isLenient = false
+    guard let date = formatter.date(from: trimmed), formatter.string(from: date) == trimmed else {
+      return nil
+    }
+    return date
+  }
+
+  public static func parseISO8601(_ text: String) -> Date? {
+    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return nil }
+
+    let withFractional = ISO8601DateFormatter()
+    withFractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    if let date = withFractional.date(from: trimmed) {
+      return date
+    }
+
+    let standard = ISO8601DateFormatter()
+    standard.formatOptions = [.withInternetDateTime]
+    if let date = standard.date(from: trimmed) {
+      return date
+    }
+
+    return parseCatalogDay(trimmed)
+  }
+
+  public static func parseUnixTimestamp(_ raw: Double) -> Date? {
+    guard raw.isFinite, raw > 0 else { return nil }
+    let seconds = raw >= millisecondThreshold ? (raw / 1_000) : raw
+    guard seconds >= minimumPlausibleEpochSeconds else { return nil }
+    return Date(timeIntervalSince1970: seconds)
+  }
+
+  public static func parseUnixTimestamp(_ raw: Int) -> Date? {
+    parseUnixTimestamp(Double(raw))
+  }
+}
+
+public enum ProviderModelSortOrder: String, Codable, Sendable, Hashable, CaseIterable {
+  case newest
+  case name
+
+  public static let storageKey = "byokchat.providers.modelSortOrder"
+  public static let defaultOrder: Self = .newest
+
+  public var title: String {
+    switch self {
+    case .newest: "Newest"
+    case .name: "Name"
+    }
+  }
+
+  /// Returns `true` only when the list contains multiple models and release
+  /// dates actually vary across them, so undated or single-model lists omit
+  /// a no-op sort toggle.
+  public static func canSortByReleaseDate(_ models: [ProviderModel]) -> Bool {
+    guard models.count > 1 else { return false }
+    var hasDatedModel = false
+    var firstDate: Date?
+    var hasFirst = false
+    for model in models {
+      let date = model.effectiveReleasedAt
+      if date != nil { hasDatedModel = true }
+      if !hasFirst {
+        firstDate = date
+        hasFirst = true
+      } else if date != firstDate, hasDatedModel {
+        return true
+      }
+    }
+    return false
+  }
+
+  public static func canSortByReleaseDate(_ records: [AccountModelRecord]) -> Bool {
+    canSortByReleaseDate(records.map(\.model))
+  }
+
+  public func areInIncreasingOrder(_ lhs: ProviderModel, _ rhs: ProviderModel) -> Bool {
+    switch self {
+    case .newest:
+      let lhsDate = lhs.effectiveReleasedAt
+      let rhsDate = rhs.effectiveReleasedAt
+      if lhsDate != rhsDate {
+        switch (lhsDate, rhsDate) {
+        case (let l?, let r?):
+          return l > r
+        case (_?, nil):
+          return true
+        case (nil, _?):
+          return false
+        case (nil, nil):
+          break
+        }
+      }
+      return compareByName(lhs, rhs)
+    case .name:
+      return compareByName(lhs, rhs)
+    }
+  }
+
+  public func areInIncreasingOrder(
+    _ lhs: AccountModelRecord,
+    _ rhs: AccountModelRecord,
+    prioritizeAvailability: Bool = false
+  ) -> Bool {
+    if lhs.isFavorite != rhs.isFavorite { return lhs.isFavorite }
+    if prioritizeAvailability, lhs.isAvailable != rhs.isAvailable { return lhs.isAvailable }
+    return areInIncreasingOrder(lhs.model, rhs.model)
+  }
+
+  private func compareByName(_ lhs: ProviderModel, _ rhs: ProviderModel) -> Bool {
+    let nameOrder = lhs.displayName.localizedCaseInsensitiveCompare(rhs.displayName)
+    if nameOrder != .orderedSame {
+      return nameOrder == .orderedAscending
+    }
+    return lhs.id.rawValue.localizedCaseInsensitiveCompare(rhs.id.rawValue) == .orderedAscending
   }
 }
 

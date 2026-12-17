@@ -277,16 +277,14 @@ public actor ProviderWorkspaceStore {
     try await persist()
   }
 
-  public func modelRecords(for accountID: ProviderAccountID, includeHidden: Bool = false)
-    -> [AccountModelRecord]
-  {
+  public func modelRecords(
+    for accountID: ProviderAccountID,
+    includeHidden: Bool = false,
+    sortOrder: ProviderModelSortOrder = .defaultOrder
+  ) -> [AccountModelRecord] {
     state.modelRecords
       .filter { $0.accountID == accountID && (includeHidden || !$0.isHidden) }
-      .sorted {
-        if $0.isFavorite != $1.isFavorite { return $0.isFavorite && !$1.isFavorite }
-        return $0.model.displayName.localizedCaseInsensitiveCompare($1.model.displayName)
-          == .orderedAscending
-      }
+      .sorted { sortOrder.areInIncreasingOrder($0, $1) }
   }
 
   /// Merges a catalog without removing older models: provider list endpoints may be partial.
@@ -368,10 +366,7 @@ public actor ProviderWorkspaceStore {
       // Removing the connection's default selects a remaining model, if any.
       candidate.accounts[accountIndex].defaultModelID = candidate.modelRecords
         .filter { $0.accountID == accountID && $0.isAvailable && !$0.isHidden }
-        .sorted {
-          $0.model.displayName.localizedCaseInsensitiveCompare($1.model.displayName)
-            == .orderedAscending
-        }
+        .sorted { ProviderModelSortOrder.defaultOrder.areInIncreasingOrder($0, $1) }
         .first?.model.id
       candidate.accounts[accountIndex].updatedAt = .now
     }

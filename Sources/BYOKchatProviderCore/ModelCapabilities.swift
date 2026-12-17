@@ -546,6 +546,9 @@ extension ProviderModel {
     if result.hasAdditionalPricingDimensions == nil {
       result.hasAdditionalPricingDimensions = fallback.hasAdditionalPricingDimensions
     }
+    if result.releasedAt == nil {
+      result.releasedAt = fallback.releasedAt
+    }
     var incomingEvidence = capabilityEvidence ?? .init()
     var fallbackEvidence = fallback.capabilityEvidence ?? .init()
     if contextWindow == nil { incomingEvidence.contextWindowSource = nil }

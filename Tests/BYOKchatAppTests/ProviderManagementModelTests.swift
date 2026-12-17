@@ -641,8 +641,65 @@ struct ProviderManagementModelTests {
     #expect(!record.isManual)
   }
 
+  @Test("Model sort order defaults to newest, switches cleanly, and persists")
+  func modelSortOrderDefaultsAndPersists() async throws {
+    let suiteName = "byok-ios-sort-order-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+
+    let environment = try await makeEnvironment(defaults: defaults)
+    #expect(environment.model.modelSortOrder == .newest)
+
+    let id = try #require(
+      await environment.model.createConnection(
+        kind: .openAICompatible,
+        label: "Custom",
+        credential: "",
+        baseURL: "https://example.com/v1",
+        defaultModel: "",
+        headers: [:],
+        metadata: [:],
+        authChoice: .none,
+        discoveredModels: [
+          ProviderModel(
+            providerID: "custom",
+            id: "alpha-old",
+            displayName: "Alpha Old",
+            releasedAt: Date(timeIntervalSince1970: 1_735_689_600)
+          ),
+          ProviderModel(
+            providerID: "custom",
+            id: "zeta-new",
+            displayName: "Zeta New",
+            releasedAt: Date(timeIntervalSince1970: 1_751_328_000)
+          ),
+        ]
+      )
+    )
+
+    #expect(environment.model.models(for: id).map(\.model.id) == ["zeta-new", "alpha-old"])
+
+    environment.model.modelSortOrder = .name
+    #expect(environment.model.models(for: id).map(\.model.id) == ["alpha-old", "zeta-new"])
+    #expect(defaults.string(forKey: ProviderModelSortOrder.storageKey) == ProviderModelSortOrder.name.rawValue)
+
+    let reloaded = ProviderManagementModel(
+      registry: try ProviderRegistry.builtIn(),
+      workspace: environment.workspace,
+      accountManager: environment.manager,
+      runtime: ProviderRuntime(
+        registry: try ProviderRegistry.builtIn(),
+        workspace: environment.workspace,
+        accounts: environment.manager
+      ),
+      defaults: defaults
+    )
+    #expect(reloaded.modelSortOrder == .name)
+  }
+
   private func makeEnvironment(
-    transport: any ProviderHTTPTransport = URLSessionProviderHTTPTransport()
+    transport: any ProviderHTTPTransport = URLSessionProviderHTTPTransport(),
+    defaults: UserDefaults = .standard
   ) async throws -> (
     model: ProviderManagementModel,
     workspace: ProviderWorkspaceStore,
@@ -669,7 +726,8 @@ struct ProviderManagementModelTests {
       registry: registry,
       workspace: workspace,
       accountManager: manager,
-      runtime: runtime
+      runtime: runtime,
+      defaults: defaults
     )
     return (model, workspace, manager, persistence)
   }

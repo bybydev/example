@@ -242,4 +242,217 @@ struct ModelCatalogTests {
     ModelCatalogRegistry.resetToBundled()
     #expect(ModelPriceResolver.resolve(account: openAI, modelID: "gpt-6.9-test", model: nil) == nil)
   }
+
+  @Test("ModelCatalog decodes optional releasedAt, rejects invalid dates, and overrides discovery timestamps")
+  func catalogReleaseDateValidationAndPrecedence() throws {
+    defer { ModelCatalogRegistry.resetToBundled() }
+    let bundled = try #require(ModelCatalog.bundled)
+
+    // Invalid calendar date must fail catalog validation.
+    var invalid = bundled
+    invalid.revision = bundled.revision + 1
+    invalid.providers["gemini"]?.models.insert(
+      ModelCatalog.ModelEntry(
+        id: "gemini-invalid-date",
+        displayName: "Gemini Invalid",
+        releasedAt: "2026-02-30"
+      ),
+      at: 0
+    )
+    let invalidData = try JSONEncoder().encode(invalid)
+    #expect(ModelCatalog.decode(invalidData) == nil)
+
+    // Valid YYYY-MM-DD populates seedModels and overrides live discovery timestamp.
+    var valid = bundled
+    valid.revision = bundled.revision + 2
+    valid.providers["gemini"]?.models.insert(
+      ModelCatalog.ModelEntry(
+        id: "gemini-dated-alpha",
+        displayName: "Gemini Dated Alpha",
+        releasedAt: "2026-11-01"
+      ),
+      at: 0
+    )
+    let validData = try JSONEncoder().encode(valid)
+    let decoded = try #require(ModelCatalog.decode(validData))
+    let snapshot = ModelCatalogSnapshot(source: .remote, catalog: decoded)
+    #expect(ModelCatalogRegistry.activate(snapshot))
+
+    let expectedDate = try #require(ProviderModelReleaseDateParser.parseCatalogDay("2026-11-01"))
+    let seeded = try #require(snapshot.seedModels(for: .gemini).first { $0.id == "gemini-dated-alpha" })
+    #expect(seeded.releasedAt == expectedDate)
+
+    let discoveredWithNoisyDate = ProviderModel(
+      providerID: BuiltInProviders.geminiID,
+      id: "gemini-dated-alpha",
+      displayName: "Gemini Dated Alpha",
+      releasedAt: Date(timeIntervalSince1970: 1_700_000_000)
+    )
+    #expect(discoveredWithNoisyDate.effectiveReleasedAt == expectedDate)
+  }
+
+  @Test("Release date parser and sort order handle newest-first, favorites, and undated fallback")
+  func releaseDateParserAndSortOrder() throws {
+    let jan = try #require(ProviderModelReleaseDateParser.parseISO8601("2025-01-15T00:00:00Z"))
+    let jun = try #require(ProviderModelReleaseDateParser.parseISO8601("2025-06-20T12:30:00.500Z"))
+    #expect(ProviderModelReleaseDateParser.parseUnixTimestamp(0) == nil)
+    #expect(ProviderModelReleaseDateParser.parseUnixTimestamp(-5) == nil)
+    #expect(ProviderModelReleaseDateParser.parseUnixTimestamp(1_000) == nil)
+    #expect(ProviderModelReleaseDateParser.parseUnixTimestamp(1_736_899_200) == jan)
+    #expect(ProviderModelReleaseDateParser.parseUnixTimestamp(1_736_899_200_000) == jan)
+
+    let older = AccountModelRecord(
+      accountID: "a",
+      model: ProviderModel(providerID: "custom", id: "alpha", displayName: "Alpha", releasedAt: jan)
+    )
+    let newer = AccountModelRecord(
+      accountID: "a",
+      model: ProviderModel(providerID: "custom", id: "zeta", displayName: "Zeta", releasedAt: jun)
+    )
+    let undated = AccountModelRecord(
+      accountID: "a",
+      model: ProviderModel(providerID: "custom", id: "beta", displayName: "Beta")
+    )
+    let favorite = AccountModelRecord(
+      accountID: "a",
+      model: ProviderModel(providerID: "custom", id: "fav", displayName: "Omega"),
+      isFavorite: true
+    )
+
+    let newestSorted = [older, undated, newer, favorite].sorted {
+      ProviderModelSortOrder.newest.areInIncreasingOrder($0, $1)
+    }
+    #expect(newestSorted.map(\.model.id) == ["fav", "zeta", "alpha", "beta"])
+
+    let nameSorted = [older, undated, newer, favorite].sorted {
+      ProviderModelSortOrder.name.areInIncreasingOrder($0, $1)
+    }
+    #expect(nameSorted.map(\.model.id) == ["fav", "alpha", "beta", "zeta"])
+
+    #expect(ProviderModelSortOrder.canSortByReleaseDate([older, newer]))
+    #expect(ProviderModelSortOrder.canSortByReleaseDate([older, undated]))
+    #expect(!ProviderModelSortOrder.canSortByReleaseDate([undated]))
+    #expect(!ProviderModelSortOrder.canSortByReleaseDate([undated, favorite]))
+    let sameDate = AccountModelRecord(
+      accountID: "a",
+      model: ProviderModel(providerID: "custom", id: "gamma", displayName: "Gamma", releasedAt: jan)
+    )
+    #expect(!ProviderModelSortOrder.canSortByReleaseDate([older, sameDate]))
+  }
+
+  @Test("Adapters parse release timestamps from OpenAI-compatible, Anthropic, and xAI discovery")
+  func adaptersParseDiscoveryReleaseDates() async throws {
+    // OpenAI-compatible (`created` Unix seconds)
+    let compatPayload = Data(
+      """
+      {"data":[
+        {"id":"alpha-old","created":1735689600},
+        {"id":"zeta-new","created":1751328000},
+        {"id":"zero-ts","created":0}
+      ]}
+      """.utf8
+    )
+    let compatAdapter = OpenAICompatibleAdapter(
+      definition: ProviderDefinition(
+        id: "custom-compat",
+        displayName: "Custom",
+        behavior: .genericOpenAICompatible,
+        defaultBaseURL: URL(string: "https://example.com/v1")!,
+        modelsPath: "/models",
+        seedModels: []
+      ),
+      transport: StubCatalogTransport(responses: [
+        .success(ProviderHTTPResponse(statusCode: 200, headers: [:], data: compatPayload))
+      ])
+    )
+    let compatModels = try await compatAdapter.listModels(
+      account: ResolvedProviderAccount(
+        kind: .openAICompatible,
+        id: "acc-compat",
+        providerID: "custom-compat",
+        label: "Custom",
+        apiKey: "key"
+      )
+    )
+    #expect(compatModels.map(\.id) == ["zeta-new", "alpha-old", "zero-ts"])
+    #expect(compatModels[0].releasedAt == Date(timeIntervalSince1970: 1_751_328_000))
+    #expect(compatModels[2].releasedAt == nil)
+
+    // Anthropic (`created_at` RFC 3339)
+    let anthropicPayload = Data(
+      """
+      {"data":[
+        {"id":"claude-old","display_name":"Claude Old","created_at":"2024-10-22T00:00:00Z"},
+        {"id":"claude-new","display_name":"Claude New","created_at":"2025-05-14T10:00:00Z"}
+      ],"has_more":false}
+      """.utf8
+    )
+    let anthropicDef = ProviderDefinition(
+      id: BuiltInProviders.anthropicID,
+      displayName: "Anthropic",
+      apiFamily: .anthropicMessages,
+      behavior: .anthropic,
+      defaultBaseURL: URL(string: "https://api.anthropic.com")!,
+      chatCompletionsPath: "/v1/messages",
+      modelsPath: "/v1/models",
+      authentication: .header(name: "x-api-key"),
+      seedModels: []
+    )
+    let anthropicAdapter = AnthropicMessagesAdapter(
+      definition: anthropicDef,
+      transport: StubCatalogTransport(responses: [
+        .success(ProviderHTTPResponse(statusCode: 200, headers: [:], data: anthropicPayload))
+      ])
+    )
+    let anthropicModels = try await anthropicAdapter.listModels(
+      account: ResolvedProviderAccount(
+        kind: .anthropic,
+        id: "acc-anth",
+        providerID: BuiltInProviders.anthropicID,
+        label: "Anthropic",
+        apiKey: "key"
+      )
+    )
+    #expect(anthropicModels.map(\.id) == ["claude-new", "claude-old"])
+    #expect(anthropicModels[0].releasedAt != nil)
+
+    // xAI (`/language-models` `created` Unix seconds)
+    let xAIPayload = Data(
+      """
+      {"models":[
+        {"id":"grok-alpha-old","created":1730000000,"input_modalities":["text"],"output_modalities":["text"]},
+        {"id":"grok-zeta-new","created":1760000000,"input_modalities":["text"],"output_modalities":["text"]}
+      ]}
+      """.utf8
+    )
+    let xAIDef = ProviderDefinition(
+      id: BuiltInProviders.xAIID,
+      displayName: "xAI",
+      apiFamily: .openAIResponses,
+      behavior: .genericOpenAICompatible,
+      defaultBaseURL: URL(string: "https://api.x.ai/v1")!,
+      chatCompletionsPath: "/responses",
+      modelsPath: "/models",
+      authentication: .bearer,
+      seedModels: [],
+      kind: .xAI
+    )
+    let xAIAdapter = XAIResponsesAdapter(
+      definition: xAIDef,
+      transport: StubCatalogTransport(responses: [
+        .success(ProviderHTTPResponse(statusCode: 200, headers: [:], data: xAIPayload))
+      ])
+    )
+    let xAIModels = try await xAIAdapter.listModels(
+      account: ResolvedProviderAccount(
+        kind: .xAI,
+        id: "acc-xai",
+        providerID: BuiltInProviders.xAIID,
+        label: "xAI",
+        apiKey: "key"
+      )
+    )
+    #expect(xAIModels.map(\.id) == ["grok-zeta-new", "grok-alpha-old"])
+    #expect(xAIModels[0].releasedAt == Date(timeIntervalSince1970: 1_760_000_000))
+  }
 }

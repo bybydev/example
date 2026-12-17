@@ -591,7 +591,7 @@ extension OpenAICompatibleAdapter {
       }
     }
     return values.values.sorted {
-      $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending
+      ProviderModelSortOrder.defaultOrder.areInIncreasingOrder($0, $1)
     }
   }
 }

@@ -86,7 +86,8 @@ final class AppModel {
       workspace: coreServices.providerWorkspace,
       accountManager: coreServices.accountManager,
       runtime: coreServices.providerRuntime,
-      modelCatalog: coreServices.modelCatalog
+      modelCatalog: coreServices.modelCatalog,
+      defaults: defaults
     )
     let projectModel = ProjectManagementModel(workspace: coreServices.projectWorkspace)
     let chatModel = ChatManagementModel(

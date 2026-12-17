@@ -214,6 +214,11 @@ def validate_catalog(
                     isinstance(item, str) and item for item in val
                 ):
                     errors.append(f"{ctx}.{list_field} must be a list of non-empty strings.")
+            if "releasedAt" in model and model["releasedAt"] is not None:
+                if parse_strict_day(model["releasedAt"]) is None:
+                    errors.append(
+                        f"{ctx}.releasedAt must be a valid YYYY-MM-DD date, got {model['releasedAt']!r}."
+                    )
             stats["models"] += 1
 
         rules = section.get("reasoningRules")

@@ -1061,6 +1061,7 @@ struct ConnectionEditorView: View {
       records: modelRecords,
       selection: modelSelection,
       removedManualModelIDs: $removedManualModelIDs,
+      sortOrder: $model.modelSortOrder,
       autoFocusManualInput: autoFocusManualInput || modelRecords.isEmpty,
       onAddManual: addManualModel,
       onRemoveManual: stageManualRemoval
@@ -1131,9 +1132,7 @@ struct ConnectionEditorView: View {
     return records.values.filter {
       $0.isAvailable && !$0.isHidden && !removedManualModelIDs.contains($0.model.id)
     }.sorted {
-      if $0.isFavorite != $1.isFavorite { return $0.isFavorite }
-      return $0.model.displayName.localizedCaseInsensitiveCompare($1.model.displayName)
-        == .orderedAscending
+      model.modelSortOrder.areInIncreasingOrder($0, $1)
     }
   }
 
@@ -1904,6 +1903,7 @@ struct ConnectionModelPickerView: View {
   let records: [AccountModelRecord]
   @Binding var selection: ModelID?
   @Binding var removedManualModelIDs: Set<ModelID>
+  @Binding var sortOrder: ProviderModelSortOrder
   var autoFocusManualInput = false
   let onAddManual: (String) -> Void
   let onRemoveManual: (ModelID) -> Void
@@ -1922,20 +1922,23 @@ struct ConnectionModelPickerView: View {
     manualModelID.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
+  private var visibleRecords: [AccountModelRecord] {
+    records.filter { !removedManualModelIDs.contains($0.model.id) }
+  }
+
+  private var canSortByReleaseDate: Bool {
+    ProviderModelSortOrder.canSortByReleaseDate(visibleRecords)
+  }
+
   private var filtered: [AccountModelRecord] {
     let query = trimmedQuery
-    let visibleRecords = records.filter { !removedManualModelIDs.contains($0.model.id) }
     let base = query.isEmpty
       ? visibleRecords
       : visibleRecords.filter {
         $0.model.displayName.localizedCaseInsensitiveContains(query)
           || $0.model.id.rawValue.localizedCaseInsensitiveContains(query)
       }
-    return base.sorted { lhs, rhs in
-      if lhs.isFavorite != rhs.isFavorite { return lhs.isFavorite }
-      return lhs.model.displayName.localizedCaseInsensitiveCompare(rhs.model.displayName)
-        == .orderedAscending
-    }
+    return base.sorted { sortOrder.areInIncreasingOrder($0, $1) }
   }
 
   private func modelDetails(_ record: AccountModelRecord) -> String {
@@ -2083,6 +2086,21 @@ struct ConnectionModelPickerView: View {
     .navigationTitle("Choose Model")
     .navigationBarTitleDisplayMode(.inline)
     .searchable(text: $searchText, prompt: "Search models")
+    .toolbar {
+      if canSortByReleaseDate {
+        ToolbarItem(placement: .topBarTrailing) {
+          Menu {
+            Picker("Sort Models", selection: $sortOrder) {
+              ForEach(ProviderModelSortOrder.allCases, id: \.self) { order in
+                Text(order.title).tag(order)
+              }
+            }
+          } label: {
+            Label("Sort Models", systemImage: "arrow.up.arrow.down")
+          }
+        }
+      }
+    }
     .onAppear {
       if autoFocusManualInput {
         isManualFocused = true

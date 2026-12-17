@@ -32,6 +32,13 @@ final class MacProviderModel {
   private(set) var isRefreshingModelCatalog = false
   private(set) var credentialAccountIDs: Set<ProviderAccountID> = []
   private(set) var defaultAccountID: ProviderAccountID?
+  var modelSortOrder: ProviderModelSortOrder {
+    didSet {
+      guard oldValue != modelSortOrder else { return }
+      defaults.set(modelSortOrder.rawValue, forKey: ProviderModelSortOrder.storageKey)
+      resortModelsInMemory()
+    }
+  }
   var isBusy = false
   var errorMessage: String?
   var onAccountCreated: ((ProviderKind) -> Void)?
@@ -45,16 +52,23 @@ final class MacProviderModel {
   private let accountManager: ProviderAccountManager
   private let runtime: ProviderRuntime
   private let modelCatalog: ModelCatalogStore
+  private let defaults: UserDefaults
 
   init(
     services: BYOKCoreServices,
-    runtime: ProviderRuntime? = nil
+    runtime: ProviderRuntime? = nil,
+    defaults: UserDefaults = .standard
   ) {
     registry = services.providerRegistry
     workspace = services.providerWorkspace
     accountManager = services.accountManager
     self.runtime = runtime ?? services.providerRuntime
     modelCatalog = services.modelCatalog
+    self.defaults = defaults
+    self.modelSortOrder =
+      defaults.string(forKey: ProviderModelSortOrder.storageKey)
+      .flatMap(ProviderModelSortOrder.init(rawValue:))
+      ?? .defaultOrder
   }
 
   func load() async throws {
@@ -938,6 +952,23 @@ final class MacProviderModel {
     return resolved
   }
 
+  private func resortModelsInMemory() {
+    let sortOrder = modelSortOrder
+    var resorted: [ProviderAccountID: [AccountModelRecord]] = [:]
+    var resortedVisible: [ProviderAccountID: [AccountModelRecord]] = [:]
+    resorted.reserveCapacity(modelsByAccount.count)
+    resortedVisible.reserveCapacity(modelsByAccount.count)
+    for (accountID, records) in modelsByAccount {
+      let sortedAll = records.sorted {
+        sortOrder.areInIncreasingOrder($0, $1, prioritizeAvailability: true)
+      }
+      resorted[accountID] = sortedAll
+      resortedVisible[accountID] = sortedAll.filter { !$0.isHidden }
+    }
+    modelsByAccount = resorted
+    visibleModelsByAccount = resortedVisible
+  }
+
   private func reloadSnapshot() async throws {
     let registry = self.registry
     let workspace = self.workspace
@@ -977,10 +1008,9 @@ final class MacProviderModel {
     visibleRecords.reserveCapacity(loadedAccounts.count)
     recordsByID.reserveCapacity(loadedAccounts.count)
 
+    let sortOrder = modelSortOrder
     let modelSort: (AccountModelRecord, AccountModelRecord) -> Bool = { lhs, rhs in
-      if lhs.isFavorite != rhs.isFavorite { return lhs.isFavorite }
-      if lhs.isAvailable != rhs.isAvailable { return lhs.isAvailable }
-      return lhs.model.displayName.localizedCaseInsensitiveCompare(rhs.model.displayName) == .orderedAscending
+      sortOrder.areInIncreasingOrder(lhs, rhs, prioritizeAvailability: true)
     }
 
     var authAccountIDs: [ProviderAccountID] = []
