@@ -42,7 +42,7 @@ struct ChatConversationBanner: Identifiable {
 /// Supports multiple prioritized notices in a single slot via a compact `1 / N` switcher.
 struct ChatBottomBannerView: View {
   let banners: [ChatConversationBanner]
-  var horizontalInset: CGFloat = 20
+  var horizontalInset: CGFloat = 16
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var selectedID: String?
@@ -1330,7 +1330,7 @@ private struct UserMessageTextView: View {
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
-  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 17
+  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 16
   @State private var isExpanded = false
   @State private var browserDestination: BrowserDestination?
 

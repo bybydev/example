@@ -66,7 +66,7 @@ nonisolated struct ChatTimelineGeometry: Equatable, Sendable {
 
 private extension View {
   func chatTimelineRow() -> some View {
-    listRowInsets(EdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20))
+    listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
       .listRowSeparator(.hidden)
       .listRowBackground(Color.clear)
   }
@@ -421,16 +421,6 @@ extension ChatView {
             regenerate: regenerate,
             copy: { UIPasteboard.general.string = displayed.content }
           )
-          .padding(.leading, isActiveFindMessage ? 10 : 0)
-          .overlay(alignment: .leading) {
-            if isActiveFindMessage {
-              RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-                .fill(theme.accentColor)
-                .frame(width: 3)
-                .padding(.vertical, 2)
-                .accessibilityHidden(true)
-            }
-          }
           .contentShape(Rectangle())
           .onTapGesture {
             dismissKeyboard()

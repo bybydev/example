@@ -189,7 +189,7 @@ struct MarkdownMessageContent: View {
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
-  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 17
+  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 16
   @State private var browserDestination: BrowserDestination?
 
   var body: some View {
@@ -414,7 +414,9 @@ struct MarkdownMessageContent: View {
   }
 
   private func chatTheme(columnAlignments: [TextAlignment]) -> MarkdownUI.Theme {
-    MarkdownUI.Theme.basic
+    let isDark = colorScheme == .dark
+    let markerColor = theme.primaryForegroundColor
+    return MarkdownUI.Theme.basic
       .text {
         ForegroundColor(theme.primaryForegroundColor)
         FontSize(bodyFontSize)
@@ -423,7 +425,7 @@ struct MarkdownMessageContent: View {
         FontFamilyVariant(.monospaced)
         FontSize(.em(0.87))
         ForegroundColor(theme.primaryForegroundColor)
-        BackgroundColor(theme.elevatedSurfaceColor)
+        BackgroundColor(theme.primaryForegroundColor.opacity(isDark ? 0.10 : 0.065))
       }
       .strong {
         FontWeight(.semibold)
@@ -434,8 +436,8 @@ struct MarkdownMessageContent: View {
       .heading1 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.08))
-          .markdownMargin(top: .em(0.8), bottom: .em(0.42))
+          .relativeLineSpacing(.em(0.14))
+          .markdownMargin(top: .em(1.15), bottom: .em(0.45))
           .markdownTextStyle {
             FontWeight(.bold)
             FontSize(.em(1.48))
@@ -445,8 +447,8 @@ struct MarkdownMessageContent: View {
       .heading2 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.08))
-          .markdownMargin(top: .em(0.72), bottom: .em(0.38))
+          .relativeLineSpacing(.em(0.14))
+          .markdownMargin(top: .em(1.0), bottom: .em(0.40))
           .markdownTextStyle {
             FontWeight(.bold)
             FontSize(.em(1.28))
@@ -456,7 +458,8 @@ struct MarkdownMessageContent: View {
       .heading3 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .markdownMargin(top: .em(0.62), bottom: .em(0.3))
+          .relativeLineSpacing(.em(0.14))
+          .markdownMargin(top: .em(0.85), bottom: .em(0.32))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(1.12))
@@ -466,7 +469,8 @@ struct MarkdownMessageContent: View {
       .heading4 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .markdownMargin(top: .em(0.52), bottom: .em(0.24))
+          .relativeLineSpacing(.em(0.14))
+          .markdownMargin(top: .em(0.72), bottom: .em(0.26))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(1.02))
@@ -476,7 +480,8 @@ struct MarkdownMessageContent: View {
       .heading5 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .markdownMargin(top: .em(0.48), bottom: .em(0.2))
+          .relativeLineSpacing(.em(0.14))
+          .markdownMargin(top: .em(0.62), bottom: .em(0.22))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(0.94))
@@ -486,7 +491,8 @@ struct MarkdownMessageContent: View {
       .heading6 { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .markdownMargin(top: .em(0.44), bottom: .em(0.18))
+          .relativeLineSpacing(.em(0.14))
+          .markdownMargin(top: .em(0.56), bottom: .em(0.20))
           .markdownTextStyle {
             FontWeight(.semibold)
             FontSize(.em(0.88))
@@ -496,8 +502,8 @@ struct MarkdownMessageContent: View {
       .paragraph { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.22))
-          .markdownMargin(top: .zero, bottom: .em(0.78))
+          .relativeLineSpacing(.em(0.26))
+          .markdownMargin(top: .zero, bottom: .em(0.80))
       }
       .blockquote { configuration in
         HStack(spacing: 0) {
@@ -509,21 +515,49 @@ struct MarkdownMessageContent: View {
             .markdownTextStyle {
               ForegroundColor(theme.secondaryForegroundColor)
             }
+            .relativeLineSpacing(.em(0.26))
             .relativePadding(.horizontal, length: .em(0.9))
             .relativePadding(.vertical, length: .em(0.62))
         }
         .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
         .background(
           theme.surfaceColor.opacity(0.72),
           in: RoundedRectangle(cornerRadius: 12, style: .continuous)
         )
-        .markdownMargin(top: .em(0.08), bottom: .em(0.82))
+        .markdownMargin(top: .em(0.10), bottom: .em(0.82))
       }
       .listItem { configuration in
         configuration.label
           .fixedSize(horizontal: false, vertical: true)
-          .relativeLineSpacing(.em(0.18))
-          .markdownMargin(top: .em(0.16), bottom: .em(0.16))
+          .relativeLineSpacing(.em(0.24))
+          .markdownMargin(top: .em(0.10), bottom: .em(0.40))
+      }
+      .bulletedListMarker { configuration in
+        let level = max(0, configuration.listLevel - 1)
+        let bullet: String = switch level {
+        case 0: "•"
+        case 1: "◦"
+        default: "▪"
+        }
+        let bulletSize: CGFloat = switch level {
+        case 0: round(bodyFontSize * 0.95)
+        case 1: round(bodyFontSize * 0.92)
+        default: round(bodyFontSize * 0.80)
+        }
+        let bulletWeight: Font.Weight = level == 0 ? .medium : .regular
+        let baseline: CGFloat = level >= 2 ? round(bodyFontSize * 0.04) : 0
+        Text(bullet)
+          .font(.system(size: bulletSize, weight: bulletWeight))
+          .baselineOffset(baseline)
+          .foregroundStyle(markerColor.opacity(0.50))
+          .relativeFrame(minWidth: .em(0.95), alignment: .center)
+      }
+      .numberedListMarker { configuration in
+        Text("\(configuration.itemNumber).")
+          .font(.system(size: bodyFontSize, weight: .medium).monospacedDigit())
+          .foregroundStyle(markerColor.opacity(0.56))
+          .relativeFrame(minWidth: .em(1.25), alignment: .trailing)
       }
       .taskListMarker { configuration in
         Image(systemName: configuration.isCompleted ? "checkmark.circle.fill" : "circle")
@@ -531,10 +565,9 @@ struct MarkdownMessageContent: View {
           .foregroundStyle(
             configuration.isCompleted ? theme.accentColor : theme.secondaryForegroundColor
           )
-          .relativeFrame(minWidth: .em(1.45), alignment: .trailing)
+          .relativeFrame(minWidth: .em(1.25), alignment: .trailing)
       }
       .table { configuration in
-        let isDark = colorScheme == .dark
         let fallbackCellWidth = max(120, ceil(bodyFontSize * 8.2))
         ScrollView(.horizontal) {
           configuration.label
@@ -699,11 +732,11 @@ private struct HighlightedMarkdownSegmentView: View {
       )
       .font(.system(size: fontSize, weight: weight))
       .foregroundStyle(foreground)
-      .lineSpacing(fontSize * 0.08)
+      .lineSpacing(fontSize * 0.14)
       .fixedSize(horizontal: false, vertical: true)
       .textSelection(.enabled)
       .tint(theme.accentColor)
-      .padding(.top, level <= 2 ? 4 : 2)
+      .padding(.top, level <= 2 ? 6 : 3)
       .chatInChatFindScrollTarget(isActive: localActiveOccurrence != nil)
 
     case .blockquote(let text):
@@ -723,7 +756,7 @@ private struct HighlightedMarkdownSegmentView: View {
         )
         .font(.system(size: bodyFontSize))
         .foregroundStyle(theme.secondaryForegroundColor)
-        .lineSpacing(bodyFontSize * 0.22)
+        .lineSpacing(bodyFontSize * 0.26)
         .fixedSize(horizontal: false, vertical: true)
         .textSelection(.enabled)
         .tint(theme.accentColor)
@@ -742,7 +775,7 @@ private struct HighlightedMarkdownSegmentView: View {
 
     case .list(let items):
       let itemOffsets = listItemOccurrenceOffsets(for: items)
-      VStack(alignment: .leading, spacing: 6) {
+      VStack(alignment: .leading, spacing: 8) {
         ForEach(Array(items.enumerated()), id: \.offset) { index, item in
           let itemLocalActive = localOccurrence(
             globalActive: localActiveOccurrence,
@@ -750,7 +783,7 @@ private struct HighlightedMarkdownSegmentView: View {
             count: itemOffsets[index].count
           )
           let itemRelativeY = relativeOffset(for: item.body, localActiveOccurrence: itemLocalActive)
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
+          HStack(alignment: .firstTextBaseline, spacing: 6) {
             listMarker(for: item)
             Text(
               highlightedInlineAttributed(
@@ -762,13 +795,13 @@ private struct HighlightedMarkdownSegmentView: View {
             )
             .font(.system(size: bodyFontSize))
             .foregroundStyle(theme.primaryForegroundColor)
-            .lineSpacing(bodyFontSize * 0.18)
+            .lineSpacing(bodyFontSize * 0.24)
             .fixedSize(horizontal: false, vertical: true)
             .textSelection(.enabled)
             .tint(theme.accentColor)
             .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
           }
-          .padding(.leading, CGFloat(min(item.indentLevel, 6)) * 16)
+          .padding(.leading, CGFloat(min(item.indentLevel, 6)) * 14)
           .chatInChatFindScrollTarget(
             isActive: itemLocalActive != nil,
             relativeY: itemRelativeY
@@ -788,7 +821,7 @@ private struct HighlightedMarkdownSegmentView: View {
       )
       .font(.system(size: bodyFontSize))
       .foregroundStyle(theme.primaryForegroundColor)
-      .lineSpacing(bodyFontSize * 0.22)
+      .lineSpacing(bodyFontSize * 0.26)
       .fixedSize(horizontal: false, vertical: true)
       .textSelection(.enabled)
       .tint(theme.accentColor)
@@ -832,14 +865,27 @@ private struct HighlightedMarkdownSegmentView: View {
   private func listMarker(for item: ChatInChatFindMarkdownListItem) -> some View {
     switch item.kind {
     case .unordered:
-      Text(item.indentLevel == 0 ? "•" : (item.indentLevel == 1 ? "◦" : "▪"))
-        .font(.system(size: bodyFontSize, weight: .semibold))
-        .foregroundStyle(theme.secondaryForegroundColor)
-        .frame(minWidth: 16, alignment: .trailing)
+      let bullet: String = switch item.indentLevel {
+      case 0: "•"
+      case 1: "◦"
+      default: "▪"
+      }
+      let bulletSize: CGFloat = switch item.indentLevel {
+      case 0: round(bodyFontSize * 0.95)
+      case 1: round(bodyFontSize * 0.92)
+      default: round(bodyFontSize * 0.80)
+      }
+      let bulletWeight: Font.Weight = item.indentLevel == 0 ? .medium : .regular
+      let baseline: CGFloat = item.indentLevel >= 2 ? round(bodyFontSize * 0.04) : 0
+      Text(bullet)
+        .font(.system(size: bulletSize, weight: bulletWeight))
+        .baselineOffset(baseline)
+        .foregroundStyle(theme.primaryForegroundColor.opacity(0.50))
+        .frame(minWidth: 15, alignment: .center)
     case .ordered(let marker):
       Text(marker)
         .font(.system(size: bodyFontSize, weight: .medium).monospacedDigit())
-        .foregroundStyle(theme.secondaryForegroundColor)
+        .foregroundStyle(theme.primaryForegroundColor.opacity(0.56))
         .frame(minWidth: 20, alignment: .trailing)
     case .task(let completed):
       Image(systemName: completed ? "checkmark.circle.fill" : "circle")
@@ -872,6 +918,7 @@ private struct HighlightedMarkdownSegmentView: View {
     var attributed = (try? AttributedString(markdown: sanitized, options: options))
       ?? AttributedString(sanitized)
 
+    let isDark = colorScheme == .dark
     let runs = Array(attributed.runs)
     for run in runs {
       let range = run.range
@@ -882,7 +929,9 @@ private struct HighlightedMarkdownSegmentView: View {
           weight: bold ? .semibold : .regular,
           design: .monospaced
         )
-        attributed[range].swiftUI.backgroundColor = theme.elevatedSurfaceColor
+        attributed[range].swiftUI.backgroundColor = theme.primaryForegroundColor.opacity(
+          isDark ? 0.10 : 0.065
+        )
       }
       if run.link != nil {
         attributed[range].swiftUI.foregroundColor = theme.accentColor
@@ -954,7 +1003,7 @@ struct MarkdownTableView: View {
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
-  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 17
+  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 16
   @State private var measuredWidth: CGFloat = 0
   @State private var scrollEdges = HorizontalScrollEdges()
   @State private var showFullScreen = false
@@ -1474,7 +1523,7 @@ private struct FullScreenTableView: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.colorScheme) private var colorScheme
-  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 17
+  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 16
   @State private var sheetWidth: CGFloat = 390
   @State private var isCopied = false
   @State private var copyFeedbackRevision = 0

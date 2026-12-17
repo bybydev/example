@@ -394,7 +394,7 @@ struct MathAnswerView: View {
   var isComplete = true
 
   @Environment(\.appFoundationTheme) private var theme
-  @ScaledMetric(relativeTo: .body) private var mathFontSize: CGFloat = 17
+  @ScaledMetric(relativeTo: .body) private var mathFontSize: CGFloat = 16
 
   private nonisolated static let topLevelDisplayEnvironments: Set<String> = [
     "equation", "equation*",
