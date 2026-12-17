@@ -65,8 +65,8 @@
    - Keep the understated style: orange icon, plain inline orange text (`(N failed)`, `⚠ Failed`, `· Waiting for approval`), and orange-tinted vertical guide bar.
 5. **iOS icon scaling inside `List`.**
    - SwiftUI `List` on iOS forces `imageScale` to `.large`, which blows up SF Symbols and causes them to overflow their `14×14` slot. Keep `.imageScale(.small)` on iOS timeline and disclosure rows so icons match the `13pt` label size and align cleanly with message text.
-6. **No jumpy expand/collapse on iOS `List` rows.**
-   - Do not wrap `isExpanded.toggle()` / `expanded.toggle()` in `withAnimation(.snappy(...))` inside the `List`-backed iOS chat timeline (it fights `UICollectionView` self-sizing cell layout and makes the top-level `brain` icon jump). Animate only the chevron rotation locally (`.animation(.easeOut(duration: 0.15), value: ...)`).
+6. **Synchronized expand/collapse on iOS `List` rows.**
+   - Wrap `isExpanded.toggle()` / `expanded.toggle()` in `withAnimation(.snappy(duration: 0.2))` inside the `List`-backed iOS chat timeline (and do not add a separate `.animation(...)` on the chevron). Without `withAnimation`, SwiftUI snaps the expanded height immediately while `UICollectionView` animates the cell frame resize, making the entire header line jump upward and drop down by `ΔH / 2`.
 
 ---
 

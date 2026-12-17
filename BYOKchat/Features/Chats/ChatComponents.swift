@@ -1762,7 +1762,9 @@ private struct ChatAssistantActivityTimelineView: View {
     } else {
       VStack(alignment: .leading, spacing: 0) {
         Button {
-          isExpanded.toggle()
+          withAnimation(.snappy(duration: 0.2)) {
+            isExpanded.toggle()
+          }
         } label: {
           summaryHeaderLabel
         }
@@ -1848,7 +1850,6 @@ private struct ChatAssistantActivityTimelineView: View {
         .font(.system(size: 10.5, weight: .semibold))
         .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         .rotationEffect(.degrees(isExpanded ? 90 : 0))
-        .animation(.easeOut(duration: 0.15), value: isExpanded)
     }
     .imageScale(.small)
     .padding(.vertical, 6)
@@ -2010,7 +2011,9 @@ private struct ChatWebSearchActivityRow: View {
     if hasExpandableResults {
       VStack(alignment: .leading, spacing: 0) {
         Button {
-          isExpanded.toggle()
+          withAnimation(.snappy(duration: 0.2)) {
+            isExpanded.toggle()
+          }
         } label: {
           rowContent(interactive: true)
             .padding(.vertical, 5)
@@ -2085,7 +2088,6 @@ private struct ChatWebSearchActivityRow: View {
           .font(.system(size: 10.5, weight: .semibold))
           .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
           .rotationEffect(.degrees(isExpanded ? 90 : 0))
-          .animation(.easeOut(duration: 0.15), value: isExpanded)
           .layoutPriority(1)
       }
     }
@@ -2242,7 +2244,9 @@ private struct ChatInlineReasoningDisclosure: View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 4) {
         Button {
-          expanded.toggle()
+          withAnimation(.snappy(duration: 0.2)) {
+            expanded.toggle()
+          }
         } label: {
           HStack(spacing: 6) {
             Group {
@@ -2271,7 +2275,6 @@ private struct ChatInlineReasoningDisclosure: View {
             Image(systemName: "chevron.right")
               .font(.system(size: 10.5, weight: .semibold))
               .rotationEffect(.degrees(expanded ? 90 : 0))
-              .animation(.easeOut(duration: 0.15), value: expanded)
           }
           .imageScale(.small)
           .font(.system(size: 13, weight: .semibold))

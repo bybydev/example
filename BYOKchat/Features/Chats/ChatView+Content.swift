@@ -1576,7 +1576,9 @@ struct MCPToolRunningCard: View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 4) {
         Button {
-          expanded.toggle()
+          withAnimation(.snappy(duration: 0.2)) {
+            expanded.toggle()
+          }
         } label: {
           HStack(spacing: 6) {
             Group {
@@ -1607,7 +1609,6 @@ struct MCPToolRunningCard: View {
               .font(.system(size: 10.5, weight: .semibold))
               .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
               .rotationEffect(.degrees(expanded ? 90 : 0))
-              .animation(.easeOut(duration: 0.15), value: expanded)
           }
           .imageScale(.small)
           .padding(.vertical, 5)
@@ -1699,7 +1700,9 @@ struct MCPToolResultRow: View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 4) {
         Button {
-          expanded.toggle()
+          withAnimation(.snappy(duration: 0.2)) {
+            expanded.toggle()
+          }
         } label: {
           HStack(spacing: 6) {
             Image(systemName: "wrench.and.screwdriver")
@@ -1734,7 +1737,6 @@ struct MCPToolResultRow: View {
               .font(.system(size: 10.5, weight: .semibold))
               .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
               .rotationEffect(.degrees(expanded ? 90 : 0))
-              .animation(.easeOut(duration: 0.15), value: expanded)
           }
           .imageScale(.small)
           .padding(.vertical, 5)
