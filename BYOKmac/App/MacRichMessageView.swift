@@ -183,18 +183,29 @@ struct MacRichMessageView: View {
 
   private var assistantMessage: some View {
     let renderedMarkdown = displayAssistantContent
+    let isActivityStreaming = isStreaming && message.content.isEmpty
+    let liveToolCalls = (isLatestAssistant && isStreaming)
+      ? chats.activeToolCalls(for: conversationID)
+      : []
+    let waitingApprovalIDs: Set<String> = {
+      guard !liveToolCalls.isEmpty, let conversationID else { return [] }
+      return Set(mcp.pendingApprovals(for: conversationID).map(\.callID))
+    }()
     let activitySummary = MacAssistantActivityTimeline.build(
       rounds: toolRounds,
       finalReasoning: message.reasoning,
-      webSearches: message.webSearches ?? []
+      webSearches: message.webSearches ?? [],
+      activeToolCalls: liveToolCalls,
+      waitingApprovalCallIDs: waitingApprovalIDs,
+      toolDisplayName: mcp.toolDisplayName
     )
-    let isActivityStreaming = isStreaming && message.content.isEmpty
     let summaryShowsLiveActivity =
       isActivityStreaming
       && (activitySummary.usesSummaryWrapper
         || activitySummary.activeWebSearchCount > 0
+        || activitySummary.activeToolCallCount > 0
         || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
-    let hasActiveToolCalls = !chats.activeToolCalls(for: conversationID).isEmpty
+    let hasActiveToolCalls = !liveToolCalls.isEmpty
 
     return VStack(alignment: .leading, spacing: 14) {
       if !activitySummary.isEmpty {
@@ -511,6 +522,7 @@ nonisolated enum MacAssistantActivityTimeline {
     case reasoning(id: String, text: String, isFinal: Bool)
     case narration(id: String, text: String)
     case toolCall(id: String, call: ChatToolCall, result: ChatToolResult?, roundNote: String)
+    case activeToolCall(id: String, call: ChatToolCall, waitingForApproval: Bool)
     case webSearch(id: String, activity: ChatWebSearchActivity)
 
     var id: String {
@@ -518,6 +530,7 @@ nonisolated enum MacAssistantActivityTimeline {
       case .reasoning(let id, _, _),
         .narration(let id, _),
         .toolCall(let id, _, _, _),
+        .activeToolCall(let id, _, _),
         .webSearch(let id, _):
         return id
       }
@@ -532,7 +545,11 @@ nonisolated enum MacAssistantActivityTimeline {
     let narrationCount: Int
     let webSearchCount: Int
     let activeWebSearchCount: Int
+    let activeWebSearchQuery: String?
     let failedWebSearchCount: Int
+    let activeToolCallCount: Int
+    let waitingApprovalCount: Int
+    let activeToolNames: [String]
     let hasFinalReasoning: Bool
 
     var isEmpty: Bool { steps.isEmpty }
@@ -556,7 +573,7 @@ nonisolated enum MacAssistantActivityTimeline {
       if webSearchCount > 0 {
         return "globe"
       }
-      if toolCallCount > 0 {
+      if toolCallCount > 0 || activeToolCallCount > 0 {
         return "wrench.and.screwdriver"
       }
       return "brain"
@@ -566,7 +583,10 @@ nonisolated enum MacAssistantActivityTimeline {
   static func build(
     rounds: [ChatToolRound],
     finalReasoning: String,
-    webSearches: [ChatWebSearchActivity] = []
+    webSearches: [ChatWebSearchActivity] = [],
+    activeToolCalls: [ChatToolCall] = [],
+    waitingApprovalCallIDs: Set<String> = [],
+    toolDisplayName: (String) -> String = { $0 }
   ) -> Summary {
     var steps: [Step] = []
     var reasoningCount = 0
@@ -575,7 +595,11 @@ nonisolated enum MacAssistantActivityTimeline {
     var narrationCount = 0
     var webSearchCount = 0
     var activeWebSearchCount = 0
+    var activeWebSearchQuery: String?
     var failedWebSearchCount = 0
+    var activeToolCallCount = 0
+    var waitingApprovalCount = 0
+    var activeToolNames: [String] = []
 
     for round in rounds {
       if !round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -627,6 +651,12 @@ nonisolated enum MacAssistantActivityTimeline {
       webSearchCount += 1
       if search.status == .searching {
         activeWebSearchCount += 1
+        if activeWebSearchQuery == nil,
+          let query = search.query?.trimmingCharacters(in: .whitespacesAndNewlines),
+          !query.isEmpty
+        {
+          activeWebSearchQuery = query
+        }
       } else if search.status == .failed {
         failedWebSearchCount += 1
       }
@@ -638,10 +668,26 @@ nonisolated enum MacAssistantActivityTimeline {
         .reasoning(
           id: "final-reasoning",
           text: finalReasoning,
-          isFinal: true
+          isFinal: activeToolCalls.isEmpty
         )
       )
       reasoningCount += 1
+    }
+
+    for (activeIndex, call) in activeToolCalls.enumerated() {
+      let waiting = waitingApprovalCallIDs.contains(call.id)
+      steps.append(
+        .activeToolCall(
+          id: "active-call-\(call.id)-\(activeIndex)",
+          call: call,
+          waitingForApproval: waiting
+        )
+      )
+      activeToolCallCount += 1
+      if waiting {
+        waitingApprovalCount += 1
+      }
+      activeToolNames.append(toolDisplayName(call.name))
     }
 
     return Summary(
@@ -652,7 +698,11 @@ nonisolated enum MacAssistantActivityTimeline {
       narrationCount: narrationCount,
       webSearchCount: webSearchCount,
       activeWebSearchCount: activeWebSearchCount,
+      activeWebSearchQuery: activeWebSearchQuery,
       failedWebSearchCount: failedWebSearchCount,
+      activeToolCallCount: activeToolCallCount,
+      waitingApprovalCount: waitingApprovalCount,
+      activeToolNames: activeToolNames,
       hasFinalReasoning: hasFinalReasoning
     )
   }
@@ -675,11 +725,66 @@ nonisolated enum MacAssistantActivityTimeline {
     return blocks.joined(separator: "\n\n---\n\n")
   }
 
+  static func reasoningPreview(for text: String, maxLength: Int = 96) -> String? {
+    let lines = text.components(separatedBy: .newlines)
+    var cleanedParts: [String] = []
+    for rawLine in lines {
+      var line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard !line.isEmpty else { continue }
+      while line.hasPrefix("#") {
+        line.removeFirst()
+      }
+      line = line.trimmingCharacters(in: .whitespaces)
+      for bullet in ["- ", "* ", "• "] where line.hasPrefix(bullet) {
+        line.removeFirst(bullet.count)
+      }
+      line = line.replacingOccurrences(of: "**", with: "")
+      line = line.replacingOccurrences(of: "__", with: "")
+      line = line.replacingOccurrences(of: "`", with: "")
+      let collapsed = line.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+      if !collapsed.isEmpty {
+        cleanedParts.append(collapsed)
+      }
+      if cleanedParts.joined(separator: " ").count >= maxLength {
+        break
+      }
+    }
+    let joined = cleanedParts.joined(separator: " ").trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !joined.isEmpty else { return nil }
+    guard joined.count > maxLength else { return joined }
+    let prefix = String(joined.prefix(maxLength - 1)).trimmingCharacters(in: .whitespacesAndNewlines)
+    return "\(prefix)…"
+  }
+
   static func summaryParts(
     for summary: Summary,
     persistedDurationSeconds: Int? = nil,
     isStreaming: Bool = false
   ) -> (primary: String, failureNote: String?) {
+    if isStreaming {
+      if summary.waitingApprovalCount > 0 {
+        if summary.activeToolCallCount == 1, let name = summary.activeToolNames.first {
+          return ("Waiting for approval · \(name)", nil)
+        }
+        let noun = summary.waitingApprovalCount == 1 ? "tool" : "tools"
+        return ("Waiting for approval · \(summary.waitingApprovalCount) \(noun)", nil)
+      }
+
+      if summary.activeToolCallCount > 0 {
+        if summary.activeToolCallCount == 1, let name = summary.activeToolNames.first {
+          return ("Running \(name)…", nil)
+        }
+        return ("Running \(summary.activeToolCallCount) tools…", nil)
+      }
+
+      if summary.activeWebSearchCount > 0 {
+        if let query = summary.activeWebSearchQuery, !query.isEmpty {
+          return ("Searching “\(query)”…", nil)
+        }
+        return ("Searching the web…", nil)
+      }
+    }
+
     var parts: [String] = []
 
     if summary.reasoningCount > 0 {
@@ -692,13 +797,11 @@ nonisolated enum MacAssistantActivityTimeline {
       } else {
         parts.append("Thought")
       }
-    } else if isStreaming, summary.activeWebSearchCount == 0 {
+    } else if isStreaming {
       parts.append("Working…")
     }
 
-    if summary.activeWebSearchCount > 0 {
-      parts.append("Searching the web…")
-    } else if summary.webSearchCount > 0 {
+    if summary.webSearchCount > 0 {
       if summary.reasoningCount == 0 && summary.toolCallCount == 0 && summary.webSearchCount == 1 {
         parts.append("Searched the web")
       } else {
@@ -713,8 +816,7 @@ nonisolated enum MacAssistantActivityTimeline {
 
     let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
     let totalFailed = summary.failedToolCallCount + summary.failedWebSearchCount
-    let failureNote =
-      totalFailed > 0 ? "(\(totalFailed) failed)" : nil
+    let failureNote = totalFailed > 0 ? "\(totalFailed) failed" : nil
     return (primary, failureNote)
   }
 
@@ -729,7 +831,7 @@ nonisolated enum MacAssistantActivityTimeline {
       isStreaming: isStreaming
     )
     if let failureNote = parts.failureNote {
-      return "\(parts.primary) \(failureNote)"
+      return "\(parts.primary) · \(failureNote)"
     }
     return parts.primary
   }
@@ -758,7 +860,7 @@ private struct MacAssistantActivityTimelineView: View {
 
   var body: some View {
     if !summary.usesSummaryWrapper, let singleStep = summary.steps.first {
-      stepView(singleStep)
+      stepView(singleStep, embedded: false)
     } else {
       VStack(alignment: .leading, spacing: 0) {
         Button {
@@ -778,22 +880,23 @@ private struct MacAssistantActivityTimelineView: View {
         .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
         if isExpanded {
-          VStack(alignment: .leading, spacing: 6) {
+          VStack(alignment: .leading, spacing: 2) {
             ForEach(summary.steps) { step in
-              stepView(step)
+              stepView(step, embedded: true)
             }
           }
           .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.leading, 12)
+          .padding(.leading, 19)
           .padding(.vertical, 2)
           .overlay(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-              .fill(summary.hasFailures ? Color.orange.opacity(0.45) : theme.separator)
+            RoundedRectangle(cornerRadius: 1, style: .continuous)
+              .fill(theme.separator.opacity(0.85))
               .frame(width: 2)
-              .padding(.vertical, 2)
+              .padding(.leading, 5.5)
+              .padding(.vertical, 3)
               .accessibilityHidden(true)
           }
-          .padding(.top, 6)
+          .padding(.top, 4)
         }
       }
       .animation(.easeOut(duration: 0.15), value: isExpanded)
@@ -814,17 +917,17 @@ private struct MacAssistantActivityTimelineView: View {
 
     return HStack(spacing: 6) {
       Group {
-        if isStreaming {
+        if isStreaming, summary.waitingApprovalCount > 0 {
+          Image(systemName: "hand.raised")
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Color.orange)
+        } else if isStreaming {
           ProgressView()
             .controlSize(.mini)
         } else {
           Image(systemName: summary.primaryIconName)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(
-              summary.hasFailures
-                ? Color.orange
-                : (isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
-            )
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
         }
       }
       .frame(width: 13, height: 13)
@@ -833,17 +936,22 @@ private struct MacAssistantActivityTimelineView: View {
         .font(.caption.weight(.semibold))
         .foregroundStyle(isHeaderHovered || isExpanded ? theme.textPrimary : theme.textMuted)
         .lineLimit(1)
+        .truncationMode(.tail)
 
       if let failureNote = parts.failureNote {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 10.5, weight: .semibold))
+            .font(.system(size: 9.5, weight: .semibold))
             .accessibilityHidden(true)
           Text(failureNote)
-            .font(.caption.weight(.medium))
+            .font(.system(size: 11, weight: .medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 1.5)
+        .background(Color.orange.opacity(0.12), in: Capsule())
+        .layoutPriority(1)
       }
 
       Image(systemName: "chevron.right")
@@ -863,15 +971,16 @@ private struct MacAssistantActivityTimelineView: View {
   }
 
   @ViewBuilder
-  private func stepView(_ step: MacAssistantActivityTimeline.Step) -> some View {
+  private func stepView(_ step: MacAssistantActivityTimeline.Step, embedded: Bool) -> some View {
     switch step {
     case .reasoning(_, let text, let isFinal):
       MacReasoningDisclosure(
         text: text,
         isStreaming: isFinal && isStreaming,
         textSize: reasoningTextSize,
-        persistedDurationSeconds: isFinal ? persistedDurationSeconds : nil,
+        persistedDurationSeconds: (!embedded && isFinal) ? persistedDurationSeconds : nil,
         streamingSnapshot: isFinal ? streamingSnapshot : nil,
+        embeddedInTimeline: embedded,
         onExpandedChange: isFinal ? onFinalReasoningExpandedChange : nil
       )
 
@@ -887,7 +996,16 @@ private struct MacAssistantActivityTimelineView: View {
         call: call,
         result: result,
         displayName: displayName(call.name),
-        roundNote: roundNote
+        roundNote: roundNote,
+        embeddedInTimeline: embedded
+      )
+
+    case .activeToolCall(_, let call, let waitingForApproval):
+      MacMCPToolRunningCard(
+        call: call,
+        displayName: displayName(call.name),
+        waitingForApproval: waitingForApproval,
+        embeddedInTimeline: embedded
       )
 
     case .webSearch(_, let activity):
@@ -1035,11 +1153,7 @@ private struct MacWebSearchActivityRow: View {
         } else {
           Image(systemName: "globe")
             .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(
-              activity.status == .failed
-                ? Color.orange
-                : (isHighlighted ? theme.textPrimary : theme.textMuted)
-            )
+            .foregroundStyle(isHighlighted ? theme.textPrimary : theme.textMuted)
         }
       }
       .frame(width: 13, height: 13)
@@ -1052,13 +1166,16 @@ private struct MacWebSearchActivityRow: View {
       if activity.status == .failed {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 10.5, weight: .semibold))
+            .font(.system(size: 9.5, weight: .semibold))
             .accessibilityHidden(true)
           Text("Failed")
-            .font(.caption.weight(.medium))
+            .font(.system(size: 11, weight: .medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 1.5)
+        .background(Color.orange.opacity(0.12), in: Capsule())
         .layoutPriority(1)
       } else if let count = effectiveResultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
@@ -1362,6 +1479,7 @@ private struct MacReasoningDisclosure: View {
   var textSize: CGFloat = 13
   var persistedDurationSeconds: Int? = nil
   let streamingSnapshot: MacStreamingAnswerSnapshot?
+  var embeddedInTimeline: Bool = false
   var onExpandedChange: ((Bool) -> Void)? = nil
 
   private static let longTraceCollapseThreshold = 600
@@ -1381,6 +1499,7 @@ private struct MacReasoningDisclosure: View {
     textSize: CGFloat = 13,
     persistedDurationSeconds: Int? = nil,
     streamingSnapshot: MacStreamingAnswerSnapshot? = nil,
+    embeddedInTimeline: Bool = false,
     onExpandedChange: ((Bool) -> Void)? = nil
   ) {
     self.text = text
@@ -1388,6 +1507,7 @@ private struct MacReasoningDisclosure: View {
     self.textSize = textSize
     self.persistedDurationSeconds = persistedDurationSeconds
     self.streamingSnapshot = streamingSnapshot
+    self.embeddedInTimeline = embeddedInTimeline
     self.onExpandedChange = onExpandedChange
     _reasoningStartedAt = State(initialValue: isStreaming ? .now : nil)
     _reasoningFinishedAt = State(initialValue: nil)
@@ -1395,6 +1515,11 @@ private struct MacReasoningDisclosure: View {
 
   private var showsBottomCollapse: Bool {
     text.count > Self.longTraceCollapseThreshold
+  }
+
+  private var previewSnippet: String? {
+    guard embeddedInTimeline, !expanded, !isStreaming else { return nil }
+    return MacAssistantActivityTimeline.reasoningPreview(for: text)
   }
 
   var body: some View {
@@ -1517,24 +1642,35 @@ private struct MacReasoningDisclosure: View {
         .accessibilityLabel("Collapse reasoning")
       }
     }
-    .padding(.leading, 12)
+    .padding(.leading, 19)
     .padding(.vertical, 2)
     .overlay(alignment: .leading) {
-      RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-        .fill(MacDesignTokens.Colors.separator)
-        .frame(width: 2)
-        .padding(.vertical, 2)
-        .accessibilityHidden(true)
+      if !embeddedInTimeline {
+        RoundedRectangle(cornerRadius: 1, style: .continuous)
+          .fill(MacDesignTokens.Colors.separator.opacity(0.85))
+          .frame(width: 2)
+          .padding(.leading, 5.5)
+          .padding(.vertical, 2)
+          .accessibilityHidden(true)
+      }
     }
   }
 
   @ViewBuilder
   private var reasoningLabel: some View {
     HStack(spacing: 6) {
-      if isStreaming {
-        ProgressView()
-          .controlSize(.mini)
+      Group {
+        if isStreaming {
+          ProgressView()
+            .controlSize(.mini)
+        } else {
+          Image(systemName: "brain")
+            .font(.system(size: 11, weight: .semibold))
+        }
+      }
+      .frame(width: 13, height: 13)
 
+      if isStreaming {
         if let reasoningStartedAt {
           TimelineView(.periodic(from: .now, by: 1)) { context in
             let elapsed = MacReasoningDurationFormatter.elapsedSeconds(
@@ -1548,20 +1684,29 @@ private struct MacReasoningDisclosure: View {
           Text("Thinking…")
         }
       } else {
-        Image(systemName: "brain")
-
-        if let reasoningStartedAt, let reasoningFinishedAt {
+        if let reasoningStartedAt, let reasoningFinishedAt, !embeddedInTimeline {
           let elapsed = MacReasoningDurationFormatter.elapsedSeconds(
             from: reasoningStartedAt,
             to: reasoningFinishedAt
           )
           Text("Thought for \(MacReasoningDurationFormatter.format(seconds: elapsed))")
             .monospacedDigit()
-        } else if let persistedDurationSeconds, persistedDurationSeconds > 0 {
+            .layoutPriority(1)
+        } else if let persistedDurationSeconds, persistedDurationSeconds > 0, !embeddedInTimeline {
           Text("Thought for \(MacReasoningDurationFormatter.format(seconds: persistedDurationSeconds))")
             .monospacedDigit()
+            .layoutPriority(1)
         } else {
           Text("Thought")
+            .layoutPriority(1)
+        }
+
+        if let previewSnippet {
+          Text(previewSnippet)
+            .font(.caption)
+            .foregroundStyle(MacDesignTokens.Colors.textMuted.opacity(0.75))
+            .lineLimit(1)
+            .truncationMode(.tail)
         }
       }
 

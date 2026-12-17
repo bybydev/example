@@ -1639,7 +1639,6 @@ struct MacTranscriptView: View {
   private func hasActiveMCPInteractions(for conversationID: ConversationID) -> Bool {
     !mcp.pendingApprovals(for: conversationID).isEmpty
       || !mcp.pendingElicitations(for: conversationID).isEmpty
-      || !chats.activeToolCalls(for: conversationID).isEmpty
   }
 
   private var activeTargetMessageID: ChatMessageID? {

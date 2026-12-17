@@ -649,6 +649,8 @@ struct ChatMessageView: View {
   var loadThumbnail: ((String, CGFloat) async -> Data?)? = nil
   var onOpenAttachment: ((ChatAttachment) -> Void)? = nil
   var hasActiveToolCalls: Bool = false
+  var activeToolCalls: [ChatToolCall] = []
+  var waitingApprovalCallIDs: Set<String> = []
   var toolDisplayName: (String) -> String = { $0 }
   var findQuery: String = ""
   var activeFindOccurrence: Int? = nil
@@ -1033,16 +1035,22 @@ struct ChatMessageView: View {
 
   @ViewBuilder
   private var messageBody: some View {
+    let isActivityStreaming = isMessageStreaming && message.content.isEmpty
+    let liveToolCalls = (isLatestAssistant && isMessageStreaming) ? activeToolCalls : []
+    let liveWaitingApprovalIDs: Set<String> = liveToolCalls.isEmpty ? [] : waitingApprovalCallIDs
     let activitySummary = ChatAssistantActivityTimeline.build(
       rounds: message.toolRounds ?? [],
       finalReasoning: message.reasoning,
-      webSearches: message.webSearches ?? []
+      webSearches: message.webSearches ?? [],
+      activeToolCalls: liveToolCalls,
+      waitingApprovalCallIDs: liveWaitingApprovalIDs,
+      toolDisplayName: toolDisplayName
     )
-    let isActivityStreaming = isMessageStreaming && message.content.isEmpty
     let summaryShowsLiveActivity =
       isActivityStreaming
       && (activitySummary.usesSummaryWrapper
         || activitySummary.activeWebSearchCount > 0
+        || activitySummary.activeToolCallCount > 0
         || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
 
     if !activitySummary.isEmpty {
@@ -1455,6 +1463,7 @@ nonisolated enum ChatAssistantActivityTimeline {
     case reasoning(id: String, text: String, isFinal: Bool)
     case narration(id: String, text: String)
     case toolCall(id: String, call: ChatToolCall, result: ChatToolResult?, roundNote: String)
+    case activeToolCall(id: String, call: ChatToolCall, waitingForApproval: Bool)
     case webSearch(id: String, activity: ChatWebSearchActivity)
 
     var id: String {
@@ -1462,6 +1471,7 @@ nonisolated enum ChatAssistantActivityTimeline {
       case .reasoning(let id, _, _),
         .narration(let id, _),
         .toolCall(let id, _, _, _),
+        .activeToolCall(let id, _, _),
         .webSearch(let id, _):
         return id
       }
@@ -1476,7 +1486,11 @@ nonisolated enum ChatAssistantActivityTimeline {
     let narrationCount: Int
     let webSearchCount: Int
     let activeWebSearchCount: Int
+    let activeWebSearchQuery: String?
     let failedWebSearchCount: Int
+    let activeToolCallCount: Int
+    let waitingApprovalCount: Int
+    let activeToolNames: [String]
     let hasFinalReasoning: Bool
 
     var isEmpty: Bool { steps.isEmpty }
@@ -1500,7 +1514,7 @@ nonisolated enum ChatAssistantActivityTimeline {
       if webSearchCount > 0 {
         return "globe"
       }
-      if toolCallCount > 0 {
+      if toolCallCount > 0 || activeToolCallCount > 0 {
         return "wrench.and.screwdriver"
       }
       return "brain"
@@ -1510,7 +1524,10 @@ nonisolated enum ChatAssistantActivityTimeline {
   static func build(
     rounds: [ChatToolRound],
     finalReasoning: String,
-    webSearches: [ChatWebSearchActivity] = []
+    webSearches: [ChatWebSearchActivity] = [],
+    activeToolCalls: [ChatToolCall] = [],
+    waitingApprovalCallIDs: Set<String> = [],
+    toolDisplayName: (String) -> String = { $0 }
   ) -> Summary {
     var steps: [Step] = []
     var reasoningCount = 0
@@ -1519,7 +1536,11 @@ nonisolated enum ChatAssistantActivityTimeline {
     var narrationCount = 0
     var webSearchCount = 0
     var activeWebSearchCount = 0
+    var activeWebSearchQuery: String?
     var failedWebSearchCount = 0
+    var activeToolCallCount = 0
+    var waitingApprovalCount = 0
+    var activeToolNames: [String] = []
 
     for round in rounds {
       if !round.assistantReasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -1571,6 +1592,12 @@ nonisolated enum ChatAssistantActivityTimeline {
       webSearchCount += 1
       if search.status == .searching {
         activeWebSearchCount += 1
+        if activeWebSearchQuery == nil,
+          let query = search.query?.trimmingCharacters(in: .whitespacesAndNewlines),
+          !query.isEmpty
+        {
+          activeWebSearchQuery = query
+        }
       } else if search.status == .failed {
         failedWebSearchCount += 1
       }
@@ -1582,10 +1609,26 @@ nonisolated enum ChatAssistantActivityTimeline {
         .reasoning(
           id: "final-reasoning",
           text: finalReasoning,
-          isFinal: true
+          isFinal: activeToolCalls.isEmpty
         )
       )
       reasoningCount += 1
+    }
+
+    for (activeIndex, call) in activeToolCalls.enumerated() {
+      let waiting = waitingApprovalCallIDs.contains(call.id)
+      steps.append(
+        .activeToolCall(
+          id: "active-call-\(call.id)-\(activeIndex)",
+          call: call,
+          waitingForApproval: waiting
+        )
+      )
+      activeToolCallCount += 1
+      if waiting {
+        waitingApprovalCount += 1
+      }
+      activeToolNames.append(toolDisplayName(call.name))
     }
 
     return Summary(
@@ -1596,7 +1639,11 @@ nonisolated enum ChatAssistantActivityTimeline {
       narrationCount: narrationCount,
       webSearchCount: webSearchCount,
       activeWebSearchCount: activeWebSearchCount,
+      activeWebSearchQuery: activeWebSearchQuery,
       failedWebSearchCount: failedWebSearchCount,
+      activeToolCallCount: activeToolCallCount,
+      waitingApprovalCount: waitingApprovalCount,
+      activeToolNames: activeToolNames,
       hasFinalReasoning: hasFinalReasoning
     )
   }
@@ -1619,11 +1666,66 @@ nonisolated enum ChatAssistantActivityTimeline {
     return blocks.joined(separator: "\n\n---\n\n")
   }
 
+  static func reasoningPreview(for text: String, maxLength: Int = 84) -> String? {
+    let lines = text.components(separatedBy: .newlines)
+    var cleanedParts: [String] = []
+    for rawLine in lines {
+      var line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard !line.isEmpty else { continue }
+      while line.hasPrefix("#") {
+        line.removeFirst()
+      }
+      line = line.trimmingCharacters(in: .whitespaces)
+      for bullet in ["- ", "* ", "• "] where line.hasPrefix(bullet) {
+        line.removeFirst(bullet.count)
+      }
+      line = line.replacingOccurrences(of: "**", with: "")
+      line = line.replacingOccurrences(of: "__", with: "")
+      line = line.replacingOccurrences(of: "`", with: "")
+      let collapsed = line.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+      if !collapsed.isEmpty {
+        cleanedParts.append(collapsed)
+      }
+      if cleanedParts.joined(separator: " ").count >= maxLength {
+        break
+      }
+    }
+    let joined = cleanedParts.joined(separator: " ").trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !joined.isEmpty else { return nil }
+    guard joined.count > maxLength else { return joined }
+    let prefix = String(joined.prefix(maxLength - 1)).trimmingCharacters(in: .whitespacesAndNewlines)
+    return "\(prefix)…"
+  }
+
   static func summaryParts(
     for summary: Summary,
     persistedDurationSeconds: Int? = nil,
     isStreaming: Bool = false
   ) -> (primary: String, failureNote: String?) {
+    if isStreaming {
+      if summary.waitingApprovalCount > 0 {
+        if summary.activeToolCallCount == 1, let name = summary.activeToolNames.first {
+          return ("Waiting for approval · \(name)", nil)
+        }
+        let noun = summary.waitingApprovalCount == 1 ? "tool" : "tools"
+        return ("Waiting for approval · \(summary.waitingApprovalCount) \(noun)", nil)
+      }
+
+      if summary.activeToolCallCount > 0 {
+        if summary.activeToolCallCount == 1, let name = summary.activeToolNames.first {
+          return ("Running \(name)…", nil)
+        }
+        return ("Running \(summary.activeToolCallCount) tools…", nil)
+      }
+
+      if summary.activeWebSearchCount > 0 {
+        if let query = summary.activeWebSearchQuery, !query.isEmpty {
+          return ("Searching “\(query)”…", nil)
+        }
+        return ("Searching the web…", nil)
+      }
+    }
+
     var parts: [String] = []
 
     if summary.reasoningCount > 0 {
@@ -1636,13 +1738,11 @@ nonisolated enum ChatAssistantActivityTimeline {
       } else {
         parts.append("Thought")
       }
-    } else if isStreaming, summary.activeWebSearchCount == 0 {
+    } else if isStreaming {
       parts.append("Working…")
     }
 
-    if summary.activeWebSearchCount > 0 {
-      parts.append("Searching the web…")
-    } else if summary.webSearchCount > 0 {
+    if summary.webSearchCount > 0 {
       if summary.reasoningCount == 0 && summary.toolCallCount == 0 && summary.webSearchCount == 1 {
         parts.append("Searched the web")
       } else {
@@ -1657,8 +1757,7 @@ nonisolated enum ChatAssistantActivityTimeline {
 
     let primary = parts.isEmpty ? (isStreaming ? "Working…" : "Activity") : parts.joined(separator: " · ")
     let totalFailed = summary.failedToolCallCount + summary.failedWebSearchCount
-    let failureNote =
-      totalFailed > 0 ? "(\(totalFailed) failed)" : nil
+    let failureNote = totalFailed > 0 ? "\(totalFailed) failed" : nil
     return (primary, failureNote)
   }
 
@@ -1673,7 +1772,7 @@ nonisolated enum ChatAssistantActivityTimeline {
       isStreaming: isStreaming
     )
     if let failureNote = parts.failureNote {
-      return "\(parts.primary) \(failureNote)"
+      return "\(parts.primary) · \(failureNote)"
     }
     return parts.primary
   }
@@ -1690,7 +1789,7 @@ private struct ChatAssistantActivityTimelineView: View {
 
   var body: some View {
     if !summary.usesSummaryWrapper, let singleStep = summary.steps.first {
-      stepView(singleStep)
+      stepView(singleStep, embedded: false)
     } else {
       VStack(alignment: .leading, spacing: 0) {
         Button {
@@ -1711,22 +1810,23 @@ private struct ChatAssistantActivityTimelineView: View {
         .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
         if isExpanded {
-          VStack(alignment: .leading, spacing: 6) {
+          VStack(alignment: .leading, spacing: 3) {
             ForEach(summary.steps) { step in
-              stepView(step)
+              stepView(step, embedded: true)
             }
           }
           .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.leading, 12)
+          .padding(.leading, 18)
           .padding(.vertical, 2)
           .overlay(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-              .fill(summary.hasFailures ? Color.orange.opacity(0.45) : theme.borderColor)
+            RoundedRectangle(cornerRadius: 1, style: .continuous)
+              .fill(theme.borderColor)
               .frame(width: 2)
-              .padding(.vertical, 2)
+              .padding(.leading, 6)
+              .padding(.vertical, 3)
               .accessibilityHidden(true)
           }
-          .padding(.top, 4)
+          .padding(.top, 2)
         }
       }
     }
@@ -1741,17 +1841,17 @@ private struct ChatAssistantActivityTimelineView: View {
 
     return HStack(spacing: 6) {
       Group {
-        if isStreaming {
+        if isStreaming, summary.waitingApprovalCount > 0 {
+          Image(systemName: "hand.raised")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(Color.orange)
+        } else if isStreaming {
           ProgressView()
             .controlSize(.mini)
         } else {
           Image(systemName: summary.primaryIconName)
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(
-              summary.hasFailures
-                ? Color.orange
-                : (isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-            )
+            .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         }
       }
       .frame(width: 14, height: 14)
@@ -1759,19 +1859,26 @@ private struct ChatAssistantActivityTimelineView: View {
       Text(parts.primary)
         .font(.system(size: 13, weight: .semibold))
         .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-        .lineLimit(1)
+        .lineLimit(2)
+        .multilineTextAlignment(.leading)
 
       if let failureNote = parts.failureNote {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(size: 10, weight: .semibold))
             .accessibilityHidden(true)
           Text(failureNote)
-            .font(.system(size: 12.5, weight: .medium))
+            .font(.system(size: 11.5, weight: .medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
+        .padding(.horizontal, 6.5)
+        .padding(.vertical, 2)
+        .background(Color.orange.opacity(0.12), in: Capsule())
+        .layoutPriority(1)
       }
+
+      Spacer(minLength: 4)
 
       Image(systemName: "chevron.right")
         .font(.system(size: 10.5, weight: .semibold))
@@ -1779,18 +1886,19 @@ private struct ChatAssistantActivityTimelineView: View {
         .rotationEffect(.degrees(isExpanded ? 90 : 0))
     }
     .padding(.vertical, 6)
-    .frame(minHeight: 34)
+    .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
     .contentShape(Rectangle())
   }
 
   @ViewBuilder
-  private func stepView(_ step: ChatAssistantActivityTimeline.Step) -> some View {
+  private func stepView(_ step: ChatAssistantActivityTimeline.Step, embedded: Bool) -> some View {
     switch step {
     case .reasoning(_, let text, let isFinal):
       ChatInlineReasoningDisclosure(
         text: text,
         isStreaming: isFinal && isStreaming,
-        persistedDurationSeconds: isFinal ? persistedDurationSeconds : nil
+        persistedDurationSeconds: (!embedded && isFinal) ? persistedDurationSeconds : nil,
+        embeddedInTimeline: embedded
       )
 
     case .narration(_, let text):
@@ -1801,7 +1909,16 @@ private struct ChatAssistantActivityTimelineView: View {
         call: call,
         result: result,
         displayName: displayName(call.name),
-        roundNote: roundNote
+        roundNote: roundNote,
+        embeddedInTimeline: embedded
+      )
+
+    case .activeToolCall(_, let call, let waitingForApproval):
+      MCPToolRunningCard(
+        call: call,
+        displayName: displayName(call.name),
+        isWaitingForApproval: waitingForApproval,
+        embeddedInTimeline: embedded
       )
 
     case .webSearch(_, let activity):
@@ -1936,7 +2053,7 @@ private struct ChatWebSearchActivityRow: View {
         } label: {
           rowContent(interactive: true)
             .padding(.vertical, 5)
-            .frame(minHeight: 34)
+            .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1965,11 +2082,7 @@ private struct ChatWebSearchActivityRow: View {
         } else {
           Image(systemName: "globe")
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(
-              activity.status == .failed
-                ? Color.orange
-                : (isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-            )
+            .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         }
       }
       .frame(width: 14, height: 14)
@@ -1982,13 +2095,16 @@ private struct ChatWebSearchActivityRow: View {
       if activity.status == .failed {
         HStack(spacing: 3) {
           Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(size: 10, weight: .semibold))
             .accessibilityHidden(true)
           Text("Failed")
-            .font(.system(size: 12.5, weight: .medium))
+            .font(.system(size: 11.5, weight: .medium))
             .lineLimit(1)
         }
         .foregroundStyle(Color.orange)
+        .padding(.horizontal, 6.5)
+        .padding(.vertical, 2)
+        .background(Color.orange.opacity(0.12), in: Capsule())
         .layoutPriority(1)
       } else if let count = effectiveResultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
@@ -2003,6 +2119,8 @@ private struct ChatWebSearchActivityRow: View {
       }
 
       if interactive {
+        Spacer(minLength: 4)
+
         Image(systemName: "chevron.right")
           .font(.system(size: 10.5, weight: .semibold))
           .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
@@ -2143,6 +2261,7 @@ private struct ChatInlineReasoningDisclosure: View {
   let text: String
   let isStreaming: Bool
   let persistedDurationSeconds: Int?
+  var embeddedInTimeline: Bool = false
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var expanded = false
@@ -2152,10 +2271,15 @@ private struct ChatInlineReasoningDisclosure: View {
     if isStreaming {
       return "Thinking…"
     }
-    if let persistedDurationSeconds, persistedDurationSeconds > 0 {
+    if let persistedDurationSeconds, persistedDurationSeconds > 0, !embeddedInTimeline {
       return "Thought for \(ChatReasoningDurationFormatter.format(seconds: persistedDurationSeconds))"
     }
     return "Thought"
+  }
+
+  private var previewSnippet: String? {
+    guard embeddedInTimeline, !expanded, !isStreaming else { return nil }
+    return ChatAssistantActivityTimeline.reasoningPreview(for: text)
   }
 
   var body: some View {
@@ -2187,7 +2311,18 @@ private struct ChatInlineReasoningDisclosure: View {
                 }
             } else {
               Text(title)
+                .layoutPriority(1)
+
+              if let previewSnippet {
+                Text(previewSnippet)
+                  .font(.system(size: 12.5, weight: .regular))
+                  .foregroundStyle(theme.secondaryForegroundColor.opacity(0.75))
+                  .lineLimit(1)
+                  .truncationMode(.tail)
+              }
             }
+
+            Spacer(minLength: 4)
 
             Image(systemName: "chevron.right")
               .font(.system(size: 10.5, weight: .semibold))
@@ -2196,7 +2331,7 @@ private struct ChatInlineReasoningDisclosure: View {
           .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
           .padding(.vertical, 5)
-          .frame(minHeight: 32)
+          .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -2227,14 +2362,17 @@ private struct ChatInlineReasoningDisclosure: View {
           .lineSpacing(4)
           .textSelection(.enabled)
           .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.leading, 12)
+          .padding(.leading, embeddedInTimeline ? 20 : 18)
           .padding(.vertical, 4)
           .overlay(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-              .fill(theme.borderColor)
-              .frame(width: 2)
-              .padding(.vertical, 2)
-              .accessibilityHidden(true)
+            if !embeddedInTimeline {
+              RoundedRectangle(cornerRadius: 1, style: .continuous)
+                .fill(theme.borderColor)
+                .frame(width: 2)
+                .padding(.leading, 6)
+                .padding(.vertical, 2)
+                .accessibilityHidden(true)
+            }
           }
           .padding(.top, 2)
       }

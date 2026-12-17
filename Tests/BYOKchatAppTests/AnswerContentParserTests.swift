@@ -640,7 +640,7 @@ struct AnswerContentParserTests {
       ChatAssistantActivityTimeline.summaryLabel(
         for: summary,
         persistedDurationSeconds: 1
-      ) == "Thought for 1s · 2 tool calls (1 failed)"
+      ) == "Thought for 1s · 2 tool calls · 1 failed"
     )
     #expect(
       ChatAssistantActivityTimeline.combinedReasoning(
@@ -709,6 +709,40 @@ struct AnswerContentParserTests {
     #expect(items[0].answerSource.displayTitle == "Best Terminal for Mac")
     #expect(items[1].title == "docs.warp.dev/features/tabs")
     #expect(items[1].domain == "docs.warp.dev")
+  }
+
+  @Test("Unifies live tool calls into a single morphing activity header on iOS")
+  func unifiedLiveActivityTimelineForIOS() {
+    let call = ChatToolCall(id: "c1", name: "mcp_add", arguments: .object(["a": .number(42)]))
+    let running = ChatAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "**Step 1:** Add numbers.",
+      activeToolCalls: [call],
+      toolDisplayName: { _ in "Local MCP · add" }
+    )
+    #expect(running.usesSummaryWrapper == true)
+    #expect(running.activeToolCallCount == 1)
+    #expect(
+      ChatAssistantActivityTimeline.summaryLabel(for: running, isStreaming: true)
+        == "Running Local MCP · add…"
+    )
+
+    let waiting = ChatAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "Need approval.",
+      activeToolCalls: [call],
+      waitingApprovalCallIDs: ["c1"],
+      toolDisplayName: { _ in "Local MCP · add" }
+    )
+    #expect(
+      ChatAssistantActivityTimeline.summaryLabel(for: waiting, isStreaming: true)
+        == "Waiting for approval · Local MCP · add"
+    )
+
+    #expect(
+      ChatAssistantActivityTimeline.reasoningPreview(for: "**Step 1:** Add numbers.")
+        == "Step 1: Add numbers."
+    )
   }
 
   @Test("Defers inline LaTeX only for the actively streaming trailing segment")

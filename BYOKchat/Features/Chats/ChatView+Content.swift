@@ -411,6 +411,8 @@ extension ChatView {
             loadThumbnail: chats.attachmentThumbnail,
             onOpenAttachment: openAttachment,
             hasActiveToolCalls: isLatest && !activeTools.isEmpty,
+            activeToolCalls: isLatest ? activeTools : [],
+            waitingApprovalCallIDs: isLatest ? approvalCallIDs : [],
             toolDisplayName: { mcp.toolDisplayName($0) },
             findQuery: findQuery,
             activeFindOccurrence: isActiveFindMessage ? activeFindMatch?.occurrenceInMessage : nil,
@@ -448,20 +450,6 @@ extension ChatView {
               await mcp.resolveElicitation(request.id, decision: decision)
             }
           }
-          .contentShape(Rectangle())
-          .onTapGesture {
-            dismissKeyboard()
-          }
-          .chatTimelineRow()
-        }
-
-        ForEach(activeTools) { call in
-          MCPToolRunningCard(
-            call: call,
-            displayName: mcp.toolDisplayName(call.name),
-            isWaitingForApproval: approvalCallIDs.contains(call.id)
-          )
-          .frame(maxWidth: .infinity, alignment: .leading)
           .contentShape(Rectangle())
           .onTapGesture {
             dismissKeyboard()
@@ -1571,10 +1559,11 @@ nonisolated enum MCPToolCallPresentation {
   }
 }
 
-private struct MCPToolRunningCard: View {
+struct MCPToolRunningCard: View {
   let call: ChatToolCall
   let displayName: String
   let isWaitingForApproval: Bool
+  var embeddedInTimeline: Bool = false
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var expanded = false
@@ -1590,44 +1579,68 @@ private struct MCPToolRunningCard: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      HStack(spacing: 4) {
+      HStack(alignment: .top, spacing: 4) {
         Button {
           withAnimation(.snappy(duration: 0.2)) {
             expanded.toggle()
           }
         } label: {
-          HStack(spacing: 6) {
-            ProgressView()
-              .controlSize(.mini)
+          VStack(alignment: .leading, spacing: 2.5) {
+            HStack(spacing: 6) {
+              Group {
+                if isWaitingForApproval {
+                  Image(systemName: "hand.raised")
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(Color.orange)
+                } else {
+                  ProgressView()
+                    .controlSize(.mini)
+                }
+              }
               .frame(width: 14, height: 14)
 
-            Text(displayName)
-              .font(.system(size: 13, weight: .semibold))
-              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-              .lineLimit(1)
-              .layoutPriority(1)
+              Text(displayName)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+                .lineLimit(1)
+                .truncationMode(.tail)
+
+              if isWaitingForApproval {
+                Text("Waiting for approval")
+                  .font(.system(size: 11.5, weight: .medium))
+                  .foregroundStyle(Color.orange)
+                  .lineLimit(1)
+                  .padding(.horizontal, 6.5)
+                  .padding(.vertical, 2)
+                  .background(Color.orange.opacity(0.12), in: Capsule())
+                  .layoutPriority(1)
+              } else {
+                Text("Running…")
+                  .font(.system(size: 12, weight: .medium))
+                  .foregroundStyle(theme.secondaryForegroundColor.opacity(0.85))
+                  .lineLimit(1)
+                  .layoutPriority(1)
+              }
+
+              Spacer(minLength: 4)
+
+              Image(systemName: "chevron.right")
+                .font(.system(size: 10.5, weight: .semibold))
+                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+                .rotationEffect(.degrees(expanded ? 90 : 0))
+            }
 
             if let argumentSummary {
               Text(argumentSummary)
-                .font(.system(size: 12.5))
-                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.85))
+                .font(.system(size: 11.5, design: .monospaced))
+                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
                 .lineLimit(1)
                 .truncationMode(.middle)
+                .padding(.leading, 20)
             }
-
-            Text(isWaitingForApproval ? "· Waiting for approval" : "· Running…")
-              .font(.system(size: 12.5, weight: .medium))
-              .foregroundStyle(isWaitingForApproval ? Color.orange : theme.secondaryForegroundColor)
-              .lineLimit(1)
-              .layoutPriority(1)
-
-            Image(systemName: "chevron.right")
-              .font(.system(size: 10.5, weight: .semibold))
-              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-              .rotationEffect(.degrees(expanded ? 90 : 0))
           }
-          .padding(.vertical, 6)
-          .frame(minHeight: 34)
+          .padding(.vertical, 5)
+          .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1666,14 +1679,17 @@ private struct MCPToolRunningCard: View {
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.leading, 12)
+        .padding(.leading, embeddedInTimeline ? 0 : 18)
         .padding(.vertical, 2)
         .overlay(alignment: .leading) {
-          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-            .fill(isWaitingForApproval ? Color.orange.opacity(0.45) : theme.borderColor)
-            .frame(width: 2)
-            .padding(.vertical, 2)
-            .accessibilityHidden(true)
+          if !embeddedInTimeline {
+            RoundedRectangle(cornerRadius: 1, style: .continuous)
+              .fill(theme.borderColor)
+              .frame(width: 2)
+              .padding(.leading, 6)
+              .padding(.vertical, 2)
+              .accessibilityHidden(true)
+          }
         }
         .padding(.top, 4)
       }
@@ -1695,6 +1711,7 @@ struct MCPToolResultRow: View {
   let result: ChatToolResult?
   let displayName: String
   var roundNote: String = ""
+  var embeddedInTimeline: Bool = false
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var expanded = false
@@ -1712,56 +1729,60 @@ struct MCPToolResultRow: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      HStack(spacing: 4) {
+      HStack(alignment: .top, spacing: 4) {
         Button {
           withAnimation(.snappy(duration: 0.2)) {
             expanded.toggle()
           }
         } label: {
-          HStack(spacing: 6) {
-            Image(systemName: "wrench.and.screwdriver")
-              .font(.system(size: 11.5, weight: .semibold))
-              .foregroundStyle(
-                failed
-                  ? Color.orange
-                  : (expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-              )
-              .frame(width: 14, height: 14)
+          VStack(alignment: .leading, spacing: 2.5) {
+            HStack(spacing: 6) {
+              Image(systemName: "wrench.and.screwdriver")
+                .font(.system(size: 11.5, weight: .semibold))
+                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+                .frame(width: 14, height: 14)
 
-            Text(displayName)
-              .font(.system(size: 13, weight: .semibold))
-              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-              .lineLimit(1)
-              .layoutPriority(1)
+              Text(displayName)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+                .lineLimit(1)
+                .truncationMode(.tail)
+
+              if failed {
+                HStack(spacing: 3) {
+                  Image(systemName: "exclamationmark.triangle")
+                    .font(.system(size: 10, weight: .semibold))
+                    .accessibilityHidden(true)
+                  Text("Failed")
+                    .font(.system(size: 11.5, weight: .medium))
+                    .lineLimit(1)
+                }
+                .foregroundStyle(Color.orange)
+                .padding(.horizontal, 6.5)
+                .padding(.vertical, 2)
+                .background(Color.orange.opacity(0.12), in: Capsule())
+                .layoutPriority(1)
+              }
+
+              Spacer(minLength: 4)
+
+              Image(systemName: "chevron.right")
+                .font(.system(size: 10.5, weight: .semibold))
+                .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+                .rotationEffect(.degrees(expanded ? 90 : 0))
+            }
 
             if let argumentSummary {
               Text(argumentSummary)
-                .font(.system(size: 12.5))
-                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.85))
+                .font(.system(size: 11.5, design: .monospaced))
+                .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
                 .lineLimit(1)
                 .truncationMode(.middle)
+                .padding(.leading, 20)
             }
-
-            if failed {
-              HStack(spacing: 3) {
-                Image(systemName: "exclamationmark.triangle")
-                  .font(.system(size: 11, weight: .semibold))
-                  .accessibilityHidden(true)
-                Text("Failed")
-                  .font(.system(size: 12.5, weight: .medium))
-                  .lineLimit(1)
-              }
-              .foregroundStyle(Color.orange)
-              .layoutPriority(1)
-            }
-
-            Image(systemName: "chevron.right")
-              .font(.system(size: 10.5, weight: .semibold))
-              .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
-              .rotationEffect(.degrees(expanded ? 90 : 0))
           }
           .padding(.vertical, 5)
-          .frame(minHeight: 32)
+          .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1812,14 +1833,17 @@ struct MCPToolResultRow: View {
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.leading, 12)
+        .padding(.leading, embeddedInTimeline ? 0 : 18)
         .padding(.vertical, 2)
         .overlay(alignment: .leading) {
-          RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-            .fill(failed ? Color.orange.opacity(0.45) : theme.borderColor)
-            .frame(width: 2)
-            .padding(.vertical, 2)
-            .accessibilityHidden(true)
+          if !embeddedInTimeline {
+            RoundedRectangle(cornerRadius: 1, style: .continuous)
+              .fill(theme.borderColor)
+              .frame(width: 2)
+              .padding(.leading, 6)
+              .padding(.vertical, 2)
+              .accessibilityHidden(true)
+          }
         }
         .padding(.top, 4)
       }

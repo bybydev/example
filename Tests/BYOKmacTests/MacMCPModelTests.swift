@@ -738,7 +738,7 @@ struct MacMCPModelTests {
         for: summary,
         persistedDurationSeconds: 7,
         isStreaming: false
-      ) == "Thought for 7s · 3 tool calls (1 failed)"
+      ) == "Thought for 7s · 3 tool calls · 1 failed"
     )
 
     #expect(
@@ -793,7 +793,7 @@ struct MacMCPModelTests {
     #expect(liveSummary.activeWebSearchCount == 1)
     #expect(
       MacAssistantActivityTimeline.summaryLabel(for: liveSummary, isStreaming: true)
-        == "Thinking… · Searching the web…"
+        == "Searching “swift 6.2”…"
     )
 
     let completedSearches = [
@@ -841,6 +841,52 @@ struct MacMCPModelTests {
     #expect(items[1].domain == "github.com")
     #expect(items[2].title == "example.com")
     #expect(items[2].domain == "example.com")
+  }
+
+  @Test func activityTimelineMorphsUnifiedHeaderAcrossActiveToolsApprovalAndReasoningPreview() {
+    let call1 = ChatToolCall(id: "c1", name: "local_add", arguments: .object(["a": .number(1)]))
+    let call2 = ChatToolCall(id: "c2", name: "local_mul", arguments: .object(["b": .number(2)]))
+
+    let runningOne = MacAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "## Plan\n- First call `local_add` to compute sum.",
+      activeToolCalls: [call1],
+      toolDisplayName: { $0 == "local_add" ? "Local MCP · add" : $0 }
+    )
+    #expect(runningOne.usesSummaryWrapper == true)
+    #expect(runningOne.activeToolCallCount == 1)
+    #expect(
+      MacAssistantActivityTimeline.summaryLabel(for: runningOne, isStreaming: true)
+        == "Running Local MCP · add…"
+    )
+
+    let waitingApproval = MacAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "Checking permission.",
+      activeToolCalls: [call1],
+      waitingApprovalCallIDs: ["c1"],
+      toolDisplayName: { _ in "Local MCP · add" }
+    )
+    #expect(waitingApproval.waitingApprovalCount == 1)
+    #expect(
+      MacAssistantActivityTimeline.summaryLabel(for: waitingApproval, isStreaming: true)
+        == "Waiting for approval · Local MCP · add"
+    )
+
+    let runningTwo = MacAssistantActivityTimeline.build(
+      rounds: [],
+      finalReasoning: "Calling two tools.",
+      activeToolCalls: [call1, call2]
+    )
+    #expect(
+      MacAssistantActivityTimeline.summaryLabel(for: runningTwo, isStreaming: true)
+        == "Running 2 tools…"
+    )
+
+    #expect(
+      MacAssistantActivityTimeline.reasoningPreview(for: "## Plan\n- **Check** `a + b` first.\nNext line")
+        == "Plan Check a + b first. Next line"
+    )
   }
 }
 
