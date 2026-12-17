@@ -16,6 +16,8 @@ nonisolated final class PreparedMarkdownMessage: @unchecked Sendable {
   struct Segment: @unchecked Sendable {
     let text: String
     let useLaTeX: Bool
+    let hasCitationLinks: Bool
+    let hasFootnoteReferences: Bool
     let markdownContent: MarkdownContent?
     let columnAlignments: [TextAlignment]
   }
@@ -25,6 +27,9 @@ nonisolated final class PreparedMarkdownMessage: @unchecked Sendable {
     case code(language: String?, content: String, isClosed: Bool)
     case math(String, isClosed: Bool)
     case table(ParsedMarkdownTable, isClosed: Bool)
+    case callout(kind: AnswerCalloutKind, body: String)
+    case details(summary: String, body: String, isClosed: Bool)
+    case footnotes([ParsedFootnote])
   }
 
   let source: String
@@ -41,6 +46,8 @@ nonisolated final class PreparedMarkdownMessage: @unchecked Sendable {
             return Segment(
               text: segment.text,
               useLaTeX: true,
+              hasCitationLinks: false,
+              hasFootnoteReferences: false,
               markdownContent: nil,
               columnAlignments: []
             )
@@ -48,6 +55,8 @@ nonisolated final class PreparedMarkdownMessage: @unchecked Sendable {
           return Segment(
             text: segment.text,
             useLaTeX: false,
+            hasCitationLinks: AnswerCitationSupport.containsInlineCitationLink(in: segment.text),
+            hasFootnoteReferences: AnswerContentParser.containsInlineFootnoteReference(in: segment.text),
             markdownContent: MarkdownContent(segment.text),
             columnAlignments: Self.tableColumnAlignments(in: segment.text) ?? []
           )
@@ -59,6 +68,12 @@ nonisolated final class PreparedMarkdownMessage: @unchecked Sendable {
         return .math(expression, isClosed: parsed.isClosed)
       case .table(let table):
         return .table(table, isClosed: parsed.isClosed)
+      case .callout(let kind, let body):
+        return .callout(kind: kind, body: body)
+      case .details(let summary, let body):
+        return .details(summary: summary, body: body, isClosed: parsed.isClosed)
+      case .footnotes(let footnotes):
+        return .footnotes(footnotes)
       }
     }
   }
@@ -357,6 +372,34 @@ struct MarkdownMessageContent: View {
         findQuery: findQuery,
         activeFindOccurrence: localActiveOccurrence
       )
+
+    case .callout(let kind, let body):
+      CalloutAnswerView(
+        kind: kind,
+        bodyText: body,
+        fillsWidth: fillsWidth,
+        isStreaming: isStreaming && isTrailingBlock,
+        findQuery: findQuery,
+        activeFindOccurrence: localActiveOccurrence
+      )
+
+    case .details(let summary, let body, let isClosed):
+      DetailsAnswerView(
+        summary: summary,
+        bodyText: body,
+        isComplete: isClosed || !isStreaming,
+        fillsWidth: fillsWidth,
+        findQuery: findQuery,
+        activeFindOccurrence: localActiveOccurrence
+      )
+
+    case .footnotes(let footnotes):
+      FootnotesAnswerView(
+        footnotes: footnotes,
+        fillsWidth: fillsWidth,
+        findQuery: findQuery,
+        activeFindOccurrence: localActiveOccurrence
+      )
     }
   }
 
@@ -368,14 +411,18 @@ struct MarkdownMessageContent: View {
   ) -> some View {
     let segmentMatches = !findQuery.isEmpty
       && ChatInChatFindSupport.matchCount(inMarkdownSegment: segment.text, query: findQuery) > 0
+    let usesRichInlineRenderer = (segment.hasCitationLinks || segment.hasFootnoteReferences)
+      && !segment.useLaTeX
+      && !segment.text.contains("![")
+      && segment.columnAlignments.isEmpty
 
-    if segmentMatches {
+    if segmentMatches || usesRichInlineRenderer {
       HighlightedMarkdownSegmentView(
         markdown: segment.text,
         bodyFontSize: bodyFontSize,
         fillsWidth: fillsWidth,
-        findQuery: findQuery,
-        activeFindOccurrence: localActiveOccurrence
+        findQuery: segmentMatches ? findQuery : "",
+        activeFindOccurrence: segmentMatches ? localActiveOccurrence : nil
       )
     } else if segment.useLaTeX, allowLaTeX {
       LaTeX(segment.text)
@@ -631,7 +678,605 @@ struct MarkdownMessageContent: View {
   }
 }
 
-// MARK: - Highlighted Markdown Segment (In-Chat Find)
+// MARK: - Inline Citation Pills
+
+private nonisolated struct CitationPillTextAttribute: TextAttribute, Hashable, Sendable {
+  let id: Int
+}
+
+private nonisolated struct CitationPillTextRenderer: TextRenderer {
+  let fillColor: Color
+  let capHeight: CGFloat
+  let pillHeight: CGFloat
+
+  var displayPadding: EdgeInsets {
+    EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
+  }
+
+  func draw(layout: Text.Layout, in ctx: inout GraphicsContext) {
+    for line in layout {
+      for run in line {
+        if run[CitationPillTextAttribute.self] != nil {
+          let rect = run.typographicBounds.rect
+          let baselineY = rect.maxY - run.typographicBounds.descent
+          let digitCenterY = baselineY - capHeight / 2
+          let pillY = round(digitCenterY - pillHeight / 2)
+          let desiredWidth = max(rect.width + 1.0, pillHeight)
+          let pillRect = CGRect(
+            x: rect.midX - desiredWidth / 2,
+            y: pillY,
+            width: desiredWidth,
+            height: pillHeight
+          )
+          let path = Path(
+            roundedRect: pillRect,
+            cornerRadius: pillRect.height / 2,
+            style: .continuous
+          )
+          ctx.fill(path, with: .color(fillColor))
+        }
+        ctx.draw(run)
+      }
+    }
+  }
+}
+
+/// Renders an inline `AttributedString`, upgrading numeric citation links
+/// (`[1](url)`, `[[1]](url)`) into compact circular/capsule pills and inline
+/// footnote references (`[^1]`) into raised superscript badges matching macOS.
+private struct CitationPillRichText: View {
+  let attributed: AttributedString
+  let fontSize: CGFloat
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+
+  private var pillFillColor: Color {
+    theme.primaryForegroundColor.opacity(colorScheme == .dark ? 0.11 : 0.075)
+  }
+
+  private var citationFontSize: CGFloat {
+    max(9.5, round(fontSize * 0.67))
+  }
+
+  private var citationBaseline: CGFloat {
+    round(fontSize * 0.12)
+  }
+
+  private var footnoteFontSize: CGFloat {
+    max(9.5, round(fontSize * 0.68))
+  }
+
+  private var footnoteBaseline: CGFloat {
+    round(fontSize * 0.34)
+  }
+
+  private var hasCitationPills: Bool {
+    attributed.runs.contains { run in
+      let isCode = run.inlinePresentationIntent?.contains(.code) == true
+      guard !isCode, run.link != nil else { return false }
+      let segment = String(attributed[run.range].characters)
+      return AnswerCitationSupport.citationBadgeLabel(for: segment) != nil
+    }
+  }
+
+  private var hasFootnoteRefs: Bool {
+    attributed.runs.contains { run in
+      let isCode = run.inlinePresentationIntent?.contains(.code) == true
+      guard !isCode, run.link == nil else { return false }
+      let segment = String(attributed[run.range].characters)
+      return AnswerContentParser.containsInlineFootnoteReference(in: segment)
+    }
+  }
+
+  var body: some View {
+    if hasCitationPills {
+      let citationColor = theme.secondaryForegroundColor
+      let capHeight = UIFont.monospacedDigitSystemFont(
+        ofSize: citationFontSize,
+        weight: .medium
+      ).capHeight
+      let verticalPad = max(6.0, round(citationFontSize * 0.60))
+      let pillHeight = ceil(capHeight + verticalPad)
+
+      builtText(citationColor: citationColor, footnoteColor: theme.accentColor)
+        .textRenderer(
+          CitationPillTextRenderer(
+            fillColor: pillFillColor,
+            capHeight: capHeight,
+            pillHeight: pillHeight
+          )
+        )
+    } else if hasFootnoteRefs {
+      Text(expandedFootnotesOnly(footnoteColor: theme.accentColor))
+    } else {
+      Text(attributed)
+    }
+  }
+
+  private func expandedFootnotesOnly(footnoteColor: Color) -> AttributedString {
+    var output = AttributedString()
+    for run in attributed.runs {
+      let isCode = run.inlinePresentationIntent?.contains(.code) == true
+      appendExpandingFootnotes(
+        attributed[run.range],
+        isCode: isCode,
+        hasLink: run.link != nil,
+        into: &output,
+        supColor: footnoteColor
+      )
+    }
+    return output
+  }
+
+  private func builtText(citationColor: Color, footnoteColor: Color) -> Text {
+    var chunks: [Text] = []
+    var pendingNormal = AttributedString()
+    var pillCounter = 0
+
+    func flushNormal() {
+      guard !pendingNormal.characters.isEmpty else { return }
+      chunks.append(Text(pendingNormal))
+      pendingNormal = AttributedString()
+    }
+
+    for run in attributed.runs {
+      let isCode = run.inlinePresentationIntent?.contains(.code) == true
+      let segment = String(attributed[run.range].characters)
+
+      if !isCode,
+        let link = run.link,
+        let citationLabel = AnswerCitationSupport.citationBadgeLabel(for: segment)
+      {
+        if let lastIndex = pendingNormal.characters.indices.last,
+          pendingNormal.characters[lastIndex] == " "
+        {
+          pendingNormal.characters.replaceSubrange(
+            lastIndex..<pendingNormal.characters.endIndex,
+            with: "\u{00A0}"
+          )
+        }
+        flushNormal()
+
+        pillCounter += 1
+        var pill = AttributedString("\u{00A0}\(citationLabel)\u{00A0}")
+        pill.link = link
+        pill.swiftUI.font = .system(size: citationFontSize, weight: .medium).monospacedDigit()
+        pill.swiftUI.baselineOffset = citationBaseline
+        pill.swiftUI.foregroundColor = citationColor
+        if let highlightBackground = attributed[run.range].swiftUI.backgroundColor {
+          pill.swiftUI.backgroundColor = highlightBackground
+        }
+        chunks.append(
+          Text(pill)
+            .foregroundStyle(citationColor)
+            .customAttribute(CitationPillTextAttribute(id: pillCounter))
+        )
+        continue
+      }
+
+      appendExpandingFootnotes(
+        attributed[run.range],
+        isCode: isCode,
+        hasLink: run.link != nil,
+        into: &pendingNormal,
+        supColor: footnoteColor
+      )
+    }
+
+    flushNormal()
+
+    guard var combined = chunks.first else {
+      return Text(verbatim: "")
+    }
+    for chunk in chunks.dropFirst() {
+      combined = Text("\(combined)\(chunk)")
+    }
+    return combined
+  }
+
+  private func appendExpandingFootnotes(
+    _ runSlice: AttributedSubstring,
+    isCode: Bool,
+    hasLink: Bool,
+    into target: inout AttributedString,
+    supColor: Color
+  ) {
+    let segment = String(runSlice.characters)
+    guard !isCode,
+      !hasLink,
+      segment.contains("[^"),
+      let regex = AnswerContentParser.inlineFootnoteReferenceRegex
+    else {
+      target.append(AttributedString(runSlice))
+      return
+    }
+
+    let fullRange = NSRange(segment.startIndex..<segment.endIndex, in: segment)
+    let matches = regex.matches(in: segment, range: fullRange)
+    guard !matches.isEmpty else {
+      target.append(AttributedString(runSlice))
+      return
+    }
+
+    let segmentCount = segment.count
+    var cursorOffset = 0
+    for match in matches {
+      guard match.numberOfRanges >= 2,
+        let matchRange = Range(match.range, in: segment),
+        let labelRange = Range(match.range(at: 1), in: segment)
+      else { continue }
+
+      let matchStartOffset = segment.distance(from: segment.startIndex, to: matchRange.lowerBound)
+      let matchEndOffset = segment.distance(from: segment.startIndex, to: matchRange.upperBound)
+      guard matchStartOffset >= cursorOffset,
+        matchEndOffset > matchStartOffset,
+        matchEndOffset <= segmentCount
+      else { continue }
+
+      if matchStartOffset > cursorOffset {
+        let lower = runSlice.characters.index(runSlice.startIndex, offsetBy: cursorOffset)
+        let upper = runSlice.characters.index(runSlice.startIndex, offsetBy: matchStartOffset)
+        target.append(AttributedString(runSlice[lower..<upper]))
+      }
+
+      let label = String(segment[labelRange])
+      var badge = AttributedString("\u{2009}\(label)")
+      badge.swiftUI.font = .system(size: footnoteFontSize, weight: .semibold).monospacedDigit()
+      badge.swiftUI.baselineOffset = footnoteBaseline
+      badge.swiftUI.foregroundColor = supColor
+      let matchLower = runSlice.characters.index(runSlice.startIndex, offsetBy: matchStartOffset)
+      let matchUpper = runSlice.characters.index(runSlice.startIndex, offsetBy: matchEndOffset)
+      if let highlightBackground = runSlice[matchLower..<matchUpper].swiftUI.backgroundColor {
+        badge.swiftUI.backgroundColor = highlightBackground
+      }
+      target.append(badge)
+      cursorOffset = matchEndOffset
+    }
+
+    if cursorOffset < segmentCount {
+      let lower = runSlice.characters.index(runSlice.startIndex, offsetBy: cursorOffset)
+      target.append(AttributedString(runSlice[lower..<runSlice.endIndex]))
+    }
+  }
+}
+
+// MARK: - GFM Callouts, HTML Details & Footnotes
+
+private struct CalloutAnswerView: View {
+  let kind: AnswerCalloutKind
+  let bodyText: String
+  var fillsWidth = true
+  var isStreaming = false
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 16
+
+  private var tintColor: Color {
+    switch kind {
+    case .note: theme.accentColor
+    case .tip: Color.green
+    case .important: Color.purple
+    case .warning: Color.orange
+    case .caution: Color.red
+    }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 6) {
+        Image(systemName: kind.systemImage)
+          .font(.system(size: 13, weight: .semibold))
+          .foregroundStyle(tintColor)
+        Text(kind.title)
+          .font(.system(size: max(13, bodyFontSize - 2), weight: .semibold))
+          .foregroundStyle(tintColor)
+      }
+
+      MarkdownMessageContent(
+        text: bodyText,
+        fillsWidth: fillsWidth,
+        isStreaming: isStreaming,
+        findQuery: findQuery,
+        activeFindOccurrence: activeFindOccurrence
+      )
+    }
+    .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+    .padding(.leading, 16)
+    .padding(.trailing, 14)
+    .padding(.vertical, 12)
+    .background(
+      tintColor.opacity(colorScheme == .dark ? 0.11 : 0.06),
+      in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+    )
+    .overlay(alignment: .leading) {
+      RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+        .fill(tintColor.opacity(0.80))
+        .frame(width: 3)
+        .padding(.vertical, 8)
+        .padding(.leading, 4)
+    }
+  }
+}
+
+private struct DetailsAnswerView: View {
+  let summary: String
+  let bodyText: String
+  var isComplete = true
+  var fillsWidth = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 16
+  @State private var isExpanded = false
+
+  private var autoExpandedForFind: Bool {
+    !isExpanded
+      && !findQuery.isEmpty
+      && ChatInChatFindSupport.assistantMarkdownContainsMatch(bodyText, query: findQuery)
+  }
+
+  var body: some View {
+    let expanded = isExpanded || autoExpandedForFind
+    let summaryMatches = findQuery.isEmpty
+      ? 0
+      : ChatInChatFindSupport.matchCount(in: summary, query: findQuery)
+    let summaryActiveOccurrence: Int? = {
+      guard let activeFindOccurrence, summaryMatches > 0, activeFindOccurrence < summaryMatches else {
+        return nil
+      }
+      return activeFindOccurrence
+    }()
+    let bodyActiveOccurrence: Int? = {
+      guard let activeFindOccurrence, activeFindOccurrence >= summaryMatches else {
+        return nil
+      }
+      return activeFindOccurrence - summaryMatches
+    }()
+    let summaryDisplay: AttributedString = {
+      let base = AttributedString(summary)
+      guard summaryMatches > 0 else { return base }
+      return ChatInChatFindSupport.applyHighlights(
+        to: base,
+        query: findQuery,
+        highlightColor: ChatInChatFindSupport.matchHighlightColor(for: colorScheme),
+        activeColor: ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme),
+        activeOccurrence: summaryActiveOccurrence
+      )
+    }()
+
+    VStack(alignment: .leading, spacing: 0) {
+      Button {
+        withAnimation(.snappy(duration: 0.2)) {
+          isExpanded.toggle()
+        }
+      } label: {
+        HStack(spacing: 8) {
+          Image(systemName: "chevron.right")
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .rotationEffect(.degrees(expanded ? 90 : 0))
+
+          Text(summaryDisplay)
+            .font(.system(size: max(13.5, bodyFontSize - 1.5), weight: .semibold))
+            .foregroundStyle(theme.primaryForegroundColor)
+            .lineLimit(2)
+            .multilineTextAlignment(.leading)
+            .chatInChatFindScrollTarget(isActive: summaryActiveOccurrence != nil)
+
+          Spacer(minLength: 8)
+
+          if !isComplete {
+            Text("STREAMING")
+              .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
+              .foregroundStyle(theme.secondaryForegroundColor.opacity(0.75))
+          }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+
+      if expanded, !bodyText.isEmpty {
+        Rectangle()
+          .fill(theme.borderColor.opacity(0.65))
+          .frame(height: 0.5)
+
+        MarkdownMessageContent(
+          text: bodyText,
+          fillsWidth: fillsWidth,
+          isStreaming: !isComplete,
+          findQuery: findQuery,
+          activeFindOccurrence: bodyActiveOccurrence
+        )
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+      }
+    }
+    .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+    .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    .overlay {
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(theme.borderColor.opacity(0.85), lineWidth: 0.75)
+    }
+  }
+}
+
+private struct FootnotesAnswerView: View {
+  let footnotes: [ParsedFootnote]
+  var fillsWidth = true
+  var findQuery: String = ""
+  var activeFindOccurrence: Int? = nil
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+  @ScaledMetric(relativeTo: .body) private var bodyFontSize: CGFloat = 16
+
+  private var footnoteFontSize: CGFloat {
+    max(12, bodyFontSize - 2)
+  }
+
+  private func footnoteOffsets() -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: footnotes.count)
+    }
+    var result: [(start: Int, count: Int)] = []
+    result.reserveCapacity(footnotes.count)
+    var running = 0
+    for footnote in footnotes {
+      let plain = ChatInChatFindSupport.visiblePlainText(fromInlineMarkdown: footnote.body)
+      let count = ChatInChatFindSupport.matchCount(in: plain, query: findQuery)
+      result.append((running, count))
+      running += count
+    }
+    return result
+  }
+
+  private func localOccurrence(start: Int, count: Int) -> Int? {
+    guard let activeFindOccurrence, count > 0 else { return nil }
+    let local = activeFindOccurrence - start
+    return (local >= 0 && local < count) ? local : nil
+  }
+
+  var body: some View {
+    let badgeTint = theme.accentColor
+    let offsets = footnoteOffsets()
+    VStack(alignment: .leading, spacing: 8) {
+      Rectangle()
+        .fill(theme.borderColor.opacity(0.55))
+        .frame(height: 0.5)
+
+      VStack(alignment: .leading, spacing: 6) {
+        ForEach(Array(footnotes.enumerated()), id: \.offset) { index, footnote in
+          let localActive = localOccurrence(start: offsets[index].start, count: offsets[index].count)
+          HStack(alignment: .top, spacing: 8) {
+            Text(footnote.label)
+              .font(.system(size: max(10, footnoteFontSize - 2.5), weight: .semibold, design: .rounded))
+              .monospacedDigit()
+              .foregroundStyle(badgeTint)
+              .padding(.horizontal, footnote.label.count > 2 ? 6 : 0)
+              .frame(minWidth: 18, minHeight: 18)
+              .background(badgeTint.opacity(0.13), in: Capsule())
+              .padding(.top, 2)
+
+            footnoteBodyView(
+              footnote.body,
+              accentColor: badgeTint,
+              localActiveOccurrence: localActive
+            )
+          }
+        }
+      }
+    }
+    .padding(.top, 6)
+    .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
+  }
+
+  private func footnoteBodyView(
+    _ body: String,
+    accentColor: Color,
+    localActiveOccurrence: Int?
+  ) -> some View {
+    let base = FootnoteBodyFormatter.attributedString(
+      for: body,
+      fontSize: footnoteFontSize,
+      foregroundColor: theme.secondaryForegroundColor,
+      accentColor: accentColor,
+      codeBackground: theme.primaryForegroundColor.opacity(colorScheme == .dark ? 0.10 : 0.065)
+    )
+    let display = findQuery.isEmpty
+      ? base
+      : ChatInChatFindSupport.applyHighlights(
+        to: base,
+        query: findQuery,
+        highlightColor: ChatInChatFindSupport.matchHighlightColor(for: colorScheme),
+        activeColor: ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme),
+        activeOccurrence: localActiveOccurrence
+      )
+
+    return CitationPillRichText(attributed: display, fontSize: footnoteFontSize)
+      .font(.system(size: footnoteFontSize))
+      .foregroundStyle(theme.secondaryForegroundColor)
+      .lineSpacing(footnoteFontSize * 0.30)
+      .textSelection(.enabled)
+      .fixedSize(horizontal: false, vertical: true)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .tint(accentColor)
+      .chatInChatFindScrollTarget(isActive: localActiveOccurrence != nil)
+  }
+}
+
+private enum FootnoteBodyFormatter {
+  static func attributedString(
+    for text: String,
+    fontSize: CGFloat,
+    foregroundColor: Color,
+    accentColor: Color,
+    codeBackground: Color
+  ) -> AttributedString {
+    var options = AttributedString.MarkdownParsingOptions()
+    options.interpretedSyntax = .inlineOnlyPreservingWhitespace
+    var attributed = (try? AttributedString(markdown: text, options: options))
+      ?? AttributedString(text)
+
+    attributed.swiftUI.foregroundColor = foregroundColor
+    for run in attributed.runs {
+      let range = run.range
+      if let intent = run.inlinePresentationIntent, intent.contains(.code) {
+        let isBold = intent.contains(.stronglyEmphasized)
+        attributed[range].swiftUI.font = .system(
+          size: max(10.5, fontSize * 0.86),
+          weight: isBold ? .semibold : .regular,
+          design: .monospaced
+        )
+        attributed[range].swiftUI.backgroundColor = codeBackground
+      }
+      if run.link != nil {
+        attributed[range].swiftUI.foregroundColor = accentColor
+      }
+    }
+
+    let loweredText = text.lowercased()
+    if loweredText.contains("http://") || loweredText.contains("https://"),
+      let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+    {
+      let plain = String(attributed.characters)
+      let fullRange = NSRange(plain.startIndex..<plain.endIndex, in: plain)
+      for match in detector.matches(in: plain, range: fullRange) {
+        guard let url = match.url,
+          AnswerContentParser.isValidBrowsableURL(url),
+          let stringRange = Range(match.range, in: plain)
+        else { continue }
+
+        let startOffset = plain.distance(from: plain.startIndex, to: stringRange.lowerBound)
+        let endOffset = plain.distance(from: plain.startIndex, to: stringRange.upperBound)
+        guard endOffset > startOffset else { continue }
+
+        let lower = attributed.characters.index(attributed.startIndex, offsetBy: startOffset)
+        let upper = attributed.characters.index(attributed.startIndex, offsetBy: endOffset)
+        let targetRange = lower..<upper
+        let hasLinkOrCode = attributed[targetRange].runs.contains { run in
+          run.link != nil || (run.inlinePresentationIntent?.contains(.code) ?? false)
+        }
+        guard !hasLinkOrCode else { continue }
+        attributed[targetRange].link = url
+        attributed[targetRange].swiftUI.foregroundColor = accentColor
+      }
+    }
+
+    return attributed
+  }
+}
+
+// MARK: - Rich / Highlighted Markdown Segment (Citation Pills & In-Chat Find)
 
 private struct HighlightedMarkdownSegmentView: View {
   let markdown: String
@@ -671,6 +1316,9 @@ private struct HighlightedMarkdownSegmentView: View {
   private func blockOccurrenceOffsets(
     for blocks: [ChatInChatFindMarkdownBlock]
   ) -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: blocks.count)
+    }
     var result: [(start: Int, count: Int)] = []
     result.reserveCapacity(blocks.count)
     var running = 0
@@ -727,13 +1375,14 @@ private struct HighlightedMarkdownSegmentView: View {
       case 6: theme.accentColor
       default: theme.primaryForegroundColor
       }
-      Text(
-        highlightedInlineAttributed(
+      CitationPillRichText(
+        attributed: highlightedInlineAttributed(
           text,
           fontSize: fontSize,
           isBold: true,
           localActiveOccurrence: localActiveOccurrence
-        )
+        ),
+        fontSize: fontSize
       )
       .font(.system(size: fontSize, weight: weight))
       .foregroundStyle(foreground)
@@ -751,13 +1400,14 @@ private struct HighlightedMarkdownSegmentView: View {
           .fill(theme.accentColor.opacity(0.68))
           .frame(width: 3)
 
-        Text(
-          highlightedInlineAttributed(
+        CitationPillRichText(
+          attributed: highlightedInlineAttributed(
             text,
             fontSize: bodyFontSize,
             isBold: false,
             localActiveOccurrence: localActiveOccurrence
-          )
+          ),
+          fontSize: bodyFontSize
         )
         .font(.system(size: bodyFontSize))
         .foregroundStyle(theme.secondaryForegroundColor)
@@ -790,13 +1440,14 @@ private struct HighlightedMarkdownSegmentView: View {
           let itemRelativeY = relativeOffset(for: item.body, localActiveOccurrence: itemLocalActive)
           HStack(alignment: .firstTextBaseline, spacing: 8) {
             listMarker(for: item)
-            Text(
-              highlightedInlineAttributed(
+            CitationPillRichText(
+              attributed: highlightedInlineAttributed(
                 item.body,
                 fontSize: bodyFontSize,
                 isBold: false,
                 localActiveOccurrence: itemLocalActive
-              )
+              ),
+              fontSize: bodyFontSize
             )
             .font(.system(size: bodyFontSize))
             .foregroundStyle(theme.primaryForegroundColor)
@@ -816,13 +1467,14 @@ private struct HighlightedMarkdownSegmentView: View {
 
     case .paragraph(let text):
       let paraRelativeY = relativeOffset(for: text, localActiveOccurrence: localActiveOccurrence)
-      Text(
-        highlightedInlineAttributed(
+      CitationPillRichText(
+        attributed: highlightedInlineAttributed(
           text,
           fontSize: bodyFontSize,
           isBold: false,
           localActiveOccurrence: localActiveOccurrence
-        )
+        ),
+        fontSize: bodyFontSize
       )
       .font(.system(size: bodyFontSize))
       .foregroundStyle(theme.primaryForegroundColor)
@@ -854,6 +1506,9 @@ private struct HighlightedMarkdownSegmentView: View {
   private func listItemOccurrenceOffsets(
     for items: [ChatInChatFindMarkdownListItem]
   ) -> [(start: Int, count: Int)] {
+    guard !findQuery.isEmpty else {
+      return Array(repeating: (0, 0), count: items.count)
+    }
     var result: [(start: Int, count: Int)] = []
     result.reserveCapacity(items.count)
     var running = 0
@@ -946,6 +1601,10 @@ private struct HighlightedMarkdownSegmentView: View {
       if run.link != nil {
         attributed[range].swiftUI.foregroundColor = theme.accentColor
       }
+    }
+
+    guard !findQuery.isEmpty else {
+      return attributed
     }
 
     return ChatInChatFindSupport.applyHighlights(
@@ -1384,7 +2043,7 @@ private struct MarkdownTableCellView: View {
         activeColor: ChatInChatFindSupport.activeMatchHighlightColor(for: colorScheme),
         activeOccurrence: activeFindOccurrence
       )
-      Text(highlighted)
+      CitationPillRichText(attributed: highlighted, fontSize: fontSize)
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .monospacedDigit()
         .foregroundStyle(theme.primaryForegroundColor)
@@ -1434,7 +2093,7 @@ private struct MarkdownTableCellView: View {
       accentColor: theme.accentColor,
       codeChipBackground: codeChipBackground
     ) {
-      Text(attributed)
+      CitationPillRichText(attributed: attributed, fontSize: fontSize)
         .font(.system(size: fontSize, weight: isHeader ? .semibold : .regular))
         .monospacedDigit()
         .foregroundStyle(theme.primaryForegroundColor)

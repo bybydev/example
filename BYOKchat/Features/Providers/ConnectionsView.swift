@@ -700,26 +700,10 @@ struct ConnectProviderPickerView: View {
     searchText.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
-  private var freeGuideKinds: Set<ProviderKind> {
-    Set(StarterProviderGuide.freeToStart.map(\.kind))
-  }
-
-  private var filteredFreeGuides: [StarterProviderGuide] {
-    let query = trimmedQuery
-    guard !query.isEmpty else { return StarterProviderGuide.freeToStart }
-    return StarterProviderGuide.freeToStart.filter {
-      $0.kind.matchesProviderSearch(query)
-        || $0.badge.localizedCaseInsensitiveContains(query)
-        || $0.summary.localizedCaseInsensitiveContains(query)
-    }
-  }
-
   private var filteredCloud: [ProviderKind] {
     let query = trimmedQuery
-    let base = query.isEmpty
-      ? ProviderKind.cloudCatalog.filter { !freeGuideKinds.contains($0) }
-      : ProviderKind.cloudCatalog.filter { !freeGuideKinds.contains($0) && $0.matchesProviderSearch(query) }
-    return base
+    guard !query.isEmpty else { return ProviderKind.cloudCatalog }
+    return ProviderKind.cloudCatalog.filter { $0.matchesProviderSearch(query) }
   }
 
   private var filteredLocalAndCustom: [ProviderKind] {
@@ -730,21 +714,10 @@ struct ConnectProviderPickerView: View {
 
   var body: some View {
     List {
-      if filteredFreeGuides.isEmpty && filteredCloud.isEmpty && filteredLocalAndCustom.isEmpty {
+      if filteredCloud.isEmpty && filteredLocalAndCustom.isEmpty {
         ContentUnavailableView.search(text: searchText)
           .listRowBackground(Color.clear)
       } else {
-        if !filteredFreeGuides.isEmpty {
-          Section {
-            ForEach(filteredFreeGuides) { guide in
-              freeGuideRow(guide)
-            }
-          } header: {
-            Text("Free to Start")
-              .foregroundStyle(theme.secondaryForegroundColor)
-          }
-        }
-
         if !filteredCloud.isEmpty {
           Section {
             ForEach(filteredCloud, id: \.self) { candidate in
@@ -803,45 +776,6 @@ struct ConnectProviderPickerView: View {
       )
       .navigationBarBackButtonHidden(true)
     }
-  }
-
-  private func freeGuideRow(_ guide: StarterProviderGuide) -> some View {
-    Button {
-      BYOKAppAnalytics.track(.providerSetupStarted, dimension: .init(providerKind: guide.kind))
-      selectedKind = guide.kind
-    } label: {
-      HStack(spacing: 12) {
-        ConnectionProviderMark(kind: guide.kind, size: 32)
-        VStack(alignment: .leading, spacing: 2) {
-          HStack(spacing: 6) {
-            Text(guide.kind.pickerTitle)
-              .font(.body.weight(.medium))
-              .foregroundStyle(theme.primaryForegroundColor)
-              .lineLimit(1)
-            Text(guide.badge)
-              .font(.caption2.weight(.semibold))
-              .foregroundStyle(theme.accentColor)
-              .padding(.horizontal, 6)
-              .padding(.vertical, 2)
-              .background(theme.accentColor.opacity(0.12), in: Capsule())
-              .fixedSize()
-          }
-          Text(guide.summary)
-            .font(.caption)
-            .foregroundStyle(theme.secondaryForegroundColor)
-            .lineLimit(2)
-        }
-        Spacer(minLength: 8)
-        Image(systemName: "chevron.right")
-          .font(.caption.weight(.semibold))
-          .foregroundStyle(theme.secondaryForegroundColor.opacity(0.65))
-      }
-      .padding(.vertical, 2)
-      .contentShape(Rectangle())
-    }
-    .buttonStyle(.plain)
-    .listRowBackground(theme.surfaceColor)
-    .listRowSeparatorTint(theme.borderColor)
   }
 
   private func providerRow(_ candidate: ProviderKind) -> some View {

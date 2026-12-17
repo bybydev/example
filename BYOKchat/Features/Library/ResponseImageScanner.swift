@@ -31,6 +31,12 @@ enum ResponseImageScanner {
         markdown = text
       case .table(let table):
         markdown = table.rawMarkdown
+      case .callout(_, let body):
+        markdown = body
+      case .details(_, let body):
+        markdown = body
+      case .footnotes(let footnotes):
+        markdown = footnotes.map(\.body).joined(separator: "\n")
       case .code, .math:
         continue
       }
@@ -70,6 +76,12 @@ enum ResponseImageScanner {
         markdown = text
       case .table(let table):
         markdown = table.rawMarkdown
+      case .callout(_, let body):
+        markdown = body
+      case .details(_, let body):
+        markdown = body
+      case .footnotes(let footnotes):
+        markdown = footnotes.map(\.body).joined(separator: "\n")
       case .code, .math:
         continue
       }

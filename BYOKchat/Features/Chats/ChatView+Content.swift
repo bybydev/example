@@ -192,7 +192,6 @@ extension ChatView {
       ScrollView(.vertical) {
         VStack(spacing: 0) {
           content()
-            .padding(.horizontal, 24)
             .padding(.vertical, 16)
         }
         .frame(maxWidth: .infinity, minHeight: geometry.size.height, alignment: .center)
@@ -2758,6 +2757,7 @@ extension ChatView {
       }
     }
     .frame(maxWidth: .infinity)
+    .padding(.horizontal, 24)
   }
 
   /// Configuration-problem variant of the hero for existing conversations —
@@ -2789,41 +2789,20 @@ extension ChatView {
       .tint(theme.accentColor)
     }
     .frame(maxWidth: .infinity)
+    .padding(.horizontal, 24)
   }
 
   private var setupContent: some View {
-    VStack(spacing: 16) {
-      Image(systemName: setupIcon)
-        .font(.system(size: 32, weight: .medium))
-        .foregroundStyle(theme.accentColor)
-        .accessibilityHidden(true)
-      Text(setupTitle)
-        .font(.system(size: 28, weight: .semibold))
-        .multilineTextAlignment(.center)
+    ContentUnavailableView {
+      Label(setupTitle, systemImage: setupIcon)
+    } description: {
       Text(setupDescription)
-        .font(.system(size: 15))
-        .multilineTextAlignment(.center)
-        .foregroundStyle(theme.secondaryForegroundColor)
-        .frame(maxWidth: 440)
-
-      Button { primarySetupAction() } label: {
-        Label(primarySetupTitle, systemImage: primarySetupIcon)
-          .font(.system(size: 16, weight: .semibold))
-          .frame(maxWidth: 320)
-          .padding(.vertical, 12)
+    } actions: {
+      Button(primarySetupTitle) {
+        primarySetupAction()
       }
       .buttonStyle(.borderedProminent)
       .tint(theme.accentColor)
-
-      Text(
-        needsProjectDefaultRepair
-          ? "Edit this project's defaults to pick another provider account or model, or switch back to App Default."
-          : "Connections keep your provider, API key, and default model together in one place."
-      )
-        .font(.caption)
-        .multilineTextAlignment(.center)
-        .foregroundStyle(theme.secondaryForegroundColor.opacity(0.72))
-        .frame(maxWidth: 420)
     }
     .frame(maxWidth: .infinity)
   }
@@ -2838,7 +2817,7 @@ extension ChatView {
       return "folder.badge.questionmark"
     }
     switch readiness {
-    case .noConnection: return "link"
+    case .noConnection: return "key.horizontal"
     case .missingCredential: return "key.slash"
     case .noModel: return "rectangle.stack.badge.plus"
     case .ready: return "bubble.left.and.bubble.right"
@@ -2851,7 +2830,7 @@ extension ChatView {
       if project?.accountID != nil && defaultAccount == nil {
         return "Project connection unavailable"
       }
-      return project == nil ? "Connect your AI" : "Set up a connection"
+      return "No AI Providers"
     case .missingCredential:
       return "Finish setting up \(defaultProvider?.displayName ?? defaultAccount?.label ?? "connection")"
     case .noModel:
@@ -2871,9 +2850,9 @@ extension ChatView {
         if project.accountID != nil && defaultAccount == nil {
           return "The provider account selected for \(project.name) is unavailable or disabled. Choose another account in project defaults."
         }
-        return "Add a connection before starting a chat in \(project.name)."
+        return "Add an AI provider before starting a chat in \(project.name)."
       }
-      return "Connect an AI provider with your own API key to start chatting."
+      return "Add an API key for a cloud provider or connect a local server like Ollama or LM Studio."
     case .missingCredential:
       return "\(defaultAccount?.label ?? "This connection") needs an API key before it can be used."
     case .noModel:
@@ -2891,21 +2870,9 @@ extension ChatView {
       return "Edit Project Defaults"
     }
     switch readiness {
-    case .noConnection: return "Set Up Connection"
+    case .noConnection: return "Add AI Provider"
     case .missingCredential, .noModel: return "Open Connections"
     case .ready: return "Start Chatting"
-    }
-  }
-
-  private var primarySetupIcon: String {
-    if needsProjectDefaultRepair {
-      return "folder.badge.gearshape"
-    }
-    switch readiness {
-    case .noConnection: return "plus.circle.fill"
-    case .missingCredential: return "key.fill"
-    case .noModel: return "rectangle.stack.fill"
-    case .ready: return "arrow.up.circle.fill"
     }
   }
 

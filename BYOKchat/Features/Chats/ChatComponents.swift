@@ -2791,6 +2791,17 @@ nonisolated enum ChatInChatFindSupport {
     return total
   }
 
+  static func matchCount(inAssistantMarkdown markdown: String, query: String) -> Int {
+    guard !query.isEmpty, !markdown.isEmpty else { return 0 }
+    return visibleTextSegments(forAssistantMarkdown: markdown).reduce(0) { partial, text in
+      partial + matchCount(in: text, query: query)
+    }
+  }
+
+  static func assistantMarkdownContainsMatch(_ markdown: String, query: String) -> Bool {
+    matchCount(inAssistantMarkdown: markdown, query: query) > 0
+  }
+
   static func matchCount(in block: PreparedMarkdownMessage.Block, query: String) -> Int {
     guard !query.isEmpty else { return 0 }
     switch block {
@@ -2803,6 +2814,16 @@ nonisolated enum ChatInChatFindSupport {
       return matchCount(in: content, query: query)
     case .table(let table, _):
       return matchCount(in: table, query: query)
+    case .callout(_, let body):
+      return matchCount(inAssistantMarkdown: body, query: query)
+    case .details(let summary, let body, _):
+      return matchCount(in: summary, query: query)
+        + matchCount(inAssistantMarkdown: body, query: query)
+    case .footnotes(let footnotes):
+      return footnotes.reduce(0) { partial, footnote in
+        let plain = visiblePlainText(fromInlineMarkdown: footnote.body)
+        return partial + matchCount(in: plain, query: query)
+      }
     case .math:
       return 0
     }
@@ -2851,11 +2872,16 @@ nonisolated enum ChatInChatFindSupport {
       return [message.content]
     }
 
+    return visibleTextSegments(forAssistantMarkdown: message.content)
+  }
+
+  static func visibleTextSegments(forAssistantMarkdown markdown: String) -> [String] {
+    guard !markdown.isEmpty else { return [] }
     var segments: [String] = []
-    for block in AnswerContentParser.parse(message.content) {
+    for block in AnswerContentParser.parse(markdown) {
       switch block {
-      case .markdown(let markdown):
-        for mathSegment in AnswerContentParser.splitMarkdownForInlineMath(markdown) {
+      case .markdown(let text):
+        for mathSegment in AnswerContentParser.splitMarkdownForInlineMath(text) {
           segments.append(contentsOf: visibleTextSegments(forMarkdownSegment: mathSegment.text))
         }
       case .code(let language, let content):
@@ -2872,6 +2898,18 @@ nonisolated enum ChatInChatFindSupport {
             let plain = visiblePlainText(fromInlineMarkdown: cell)
             if !plain.isEmpty { segments.append(plain) }
           }
+        }
+      case .callout(_, let body):
+        segments.append(contentsOf: visibleTextSegments(forAssistantMarkdown: body))
+      case .details(let summary, let body):
+        if !summary.isEmpty {
+          segments.append(summary)
+        }
+        segments.append(contentsOf: visibleTextSegments(forAssistantMarkdown: body))
+      case .footnotes(let footnotes):
+        for footnote in footnotes {
+          let plain = visiblePlainText(fromInlineMarkdown: footnote.body)
+          if !plain.isEmpty { segments.append(plain) }
         }
       case .math:
         break

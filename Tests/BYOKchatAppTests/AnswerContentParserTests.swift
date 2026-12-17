@@ -895,4 +895,146 @@ struct AnswerContentParserTests {
     // Empty / whitespace-only query produces no matches.
     #expect(ChatInChatFindSupport.search(query: "   \n", in: [first, second]).totalMatches == 0)
   }
+
+  @Test("Detects numeric citation badges and strips bare numbers from source titles")
+  func detectsCitationBadgesAndCleansSourceTitles() {
+    #expect(AnswerCitationSupport.citationBadgeLabel(for: "1") == "1")
+    #expect(AnswerCitationSupport.citationBadgeLabel(for: "[12]") == "12")
+    #expect(AnswerCitationSupport.citationBadgeLabel(for: " 999 ") == "999")
+    #expect(AnswerCitationSupport.citationBadgeLabel(for: "2026") == nil)
+    #expect(AnswerCitationSupport.citationBadgeLabel(for: "0") == nil)
+    #expect(AnswerCitationSupport.citationBadgeLabel(for: "Docs") == nil)
+
+    #expect(AnswerCitationSupport.containsInlineCitationLink(in: "Swift 6 [1](https://swift.org)"))
+    #expect(AnswerCitationSupport.containsInlineCitationLink(in: "Note [[2]](https://example.com/a_(b))"))
+    #expect(!AnswerCitationSupport.containsInlineCitationLink(in: "Year [2026](https://example.com)"))
+    #expect(!AnswerCitationSupport.containsInlineCitationLink(in: "See [Swift](https://swift.org)"))
+    #expect(!AnswerCitationSupport.containsInlineCitationLink(in: "![1](https://example.com/img.png)"))
+
+    let prepared = PreparedMarkdownMessage(source: "Answer text [1](https://swift.org).")
+    if case .markdown(let segments) = prepared.blocks.first {
+      #expect(segments.first?.hasCitationLinks == true)
+    } else {
+      Issue.record("Expected markdown block")
+    }
+
+    let sources = AnswerContentParser.sources(
+      in: AnswerContentParser.parse("Result [1](https://swift.org/docs) and [Guide](https://example.com).")
+    )
+    #expect(sources.count == 2)
+    #expect(sources[0].title == nil)
+    #expect(sources[0].displayTitle == "swift.org")
+    #expect(sources[1].title == "Guide")
+  }
+
+  @Test("Parses GitHub callouts, HTML details, and footnotes with sources and find support")
+  func parsesCalloutsDetailsAndFootnotes() {
+    let markdown = """
+    Intro claim[^1] and second note[^alpha].
+
+    > [!WARNING]
+    > Check the [migration guide](https://swift.org/migration) before upgrading.
+
+    <details>
+    <summary>Advanced setup</summary>
+    Run `swift package resolve` and see https://example.com/setup.
+    </details>
+
+    <details>
+    <summary>Streaming section</summary>
+    Partial body
+
+    [^1]: First footnote referencing https://example.com/one.
+      Continued on the next line.
+
+    [^alpha]: Second **formatted** note.
+    """
+
+    let detailed = AnswerContentParser.parseDetailed(markdown)
+    #expect(detailed.count == 4)
+
+    // 0: Intro markdown with inline footnote refs
+    #expect(detailed[0].block == .markdown("Intro claim[^1] and second note[^alpha]."))
+    #expect(AnswerContentParser.containsInlineFootnoteReference(in: "Intro claim[^1]"))
+    #expect(!AnswerContentParser.containsInlineFootnoteReference(in: "[^1]: Definition only"))
+
+    // 1: Warning callout
+    #expect(
+      detailed[1].block
+        == .callout(
+          kind: .warning,
+          body: "Check the [migration guide](https://swift.org/migration) before upgrading."
+        )
+    )
+
+    // 2: Closed details
+    #expect(
+      detailed[2].block
+        == .details(
+          summary: "Advanced setup",
+          body: "Run `swift package resolve` and see https://example.com/setup."
+        )
+    )
+    #expect(detailed[2].isClosed)
+
+    // 3: Unclosed details absorbs remaining lines when streaming
+    guard case .details(let openSummary, let openBody) = detailed[3].block else {
+      Issue.record("Expected unclosed details block")
+      return
+    }
+    #expect(openSummary == "Streaming section")
+    #expect(!detailed[3].isClosed)
+    #expect(openBody.contains("Partial body"))
+
+    // Separate closed document with footnotes
+    let withFootnotes = """
+    Body text[^1] and [^note].
+
+    > [!TIP]
+    > Helpful tip with ![Diagram](https://example.com/diagram.png).
+
+    <details><summary>Quick note</summary>Hidden answer for find.</details>
+
+    [^1]: First footnote https://example.com/ref.
+      Indented continuation.
+
+    [^note]: Second footnote with find match.
+    """
+
+    let blocks = AnswerContentParser.parse(withFootnotes)
+    #expect(blocks.count == 4)
+    #expect(blocks[1] == .callout(kind: .tip, body: "Helpful tip with ![Diagram](https://example.com/diagram.png)."))
+    #expect(blocks[2] == .details(summary: "Quick note", body: "Hidden answer for find."))
+    guard case .footnotes(let footnotes) = blocks[3] else {
+      Issue.record("Expected footnotes block")
+      return
+    }
+    #expect(footnotes.count == 2)
+    #expect(footnotes[0].label == "1")
+    #expect(footnotes[0].body == "First footnote https://example.com/ref.\nIndented continuation.")
+    #expect(footnotes[1].label == "note")
+
+    // Sources extracted from callout and footnotes
+    let sources = AnswerContentParser.sources(in: blocks)
+    #expect(sources.contains { $0.url.absoluteString == "https://example.com/ref" })
+
+    // ResponseImageScanner sees images inside callouts
+    #expect(ResponseImageScanner.hasImageCandidates(in: withFootnotes))
+
+    // PreparedMarkdownMessage flags inline footnote references and maps new blocks
+    let prepared = PreparedMarkdownMessage(source: withFootnotes)
+    if case .markdown(let segments) = prepared.blocks.first {
+      #expect(segments.first?.hasFootnoteReferences == true)
+    } else {
+      Issue.record("Expected markdown block")
+    }
+
+    // In-chat find covers details summary/body, callouts, and footnotes
+    let message = ChatMessage(role: .assistant, content: withFootnotes, status: .complete)
+    let findIndex = ChatInChatFindSupport.search(query: "find", in: [message])
+    #expect(findIndex.totalMatches == 2)
+    let blockSum = prepared.blocks.reduce(0) { $0 + ChatInChatFindSupport.matchCount(in: $1, query: "find") }
+    #expect(blockSum == 2)
+    #expect(ChatInChatFindSupport.assistantMarkdownContainsMatch("Hidden answer for find.", query: "find"))
+  }
 }

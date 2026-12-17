@@ -124,6 +124,43 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
     }
   }
 
+  #if DEBUG
+  func resetMainWindowToDefaultSize() {
+    guard let mainWindow = NSApp.windows.first(where: { window in
+      !(window is NSPanel)
+        && window.canBecomeMain
+        && window.toolbar?.identifier == MacMainWindowConfigurationView.toolbarIdentifier
+    }) else {
+      return
+    }
+
+    if mainWindow.isMiniaturized {
+      mainWindow.deminiaturize(nil)
+    }
+    mainWindow.makeKeyAndOrderFront(nil)
+
+    guard !mainWindow.styleMask.contains(.fullScreen) else { return }
+
+    let targetSize = mainWindow.frameRect(
+      forContentRect: CGRect(origin: .zero, size: BYOKmacApp.defaultMainWindowSize)
+    ).size
+    let currentFrame = mainWindow.frame
+    var origin = CGPoint(
+      x: currentFrame.midX - targetSize.width / 2,
+      y: currentFrame.midY - targetSize.height / 2
+    )
+
+    if let visibleFrame = mainWindow.screen?.visibleFrame ?? NSScreen.main?.visibleFrame {
+      let maxX = max(visibleFrame.minX, visibleFrame.maxX - targetSize.width)
+      let maxY = max(visibleFrame.minY, visibleFrame.maxY - targetSize.height)
+      origin.x = min(max(origin.x, visibleFrame.minX), maxX)
+      origin.y = min(max(origin.y, visibleFrame.minY), maxY)
+    }
+
+    mainWindow.setFrame(CGRect(origin: origin, size: targetSize), display: true, animate: true)
+  }
+  #endif
+
   func applicationDidResignActive(_ notification: Notification) {
     Task { @MainActor [weak self] in
       await self?.model?.flushPendingState()
@@ -162,6 +199,8 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
 @main
 @MainActor
 struct BYOKmacApp: App {
+  static let defaultMainWindowSize = CGSize(width: 1_080, height: 720)
+
   @NSApplicationDelegateAdaptor(BYOKmacAppDelegate.self) private var appDelegate
   @Environment(\.openWindow) private var openWindow
   @Environment(\.openSettings) private var openSettings
@@ -203,7 +242,10 @@ struct BYOKmacApp: App {
         }
     }
     .windowStyle(.hiddenTitleBar)
-    .defaultSize(width: 1_180, height: 760)
+    .defaultSize(
+      width: Self.defaultMainWindowSize.width,
+      height: Self.defaultMainWindowSize.height
+    )
     .windowResizability(.contentMinSize)
     .defaultLaunchBehavior(onboarding.mainWindowLaunchBehavior)
     .commands {
@@ -217,6 +259,11 @@ struct BYOKmacApp: App {
         .keyboardShortcut("d", modifiers: [.command, .option])
 
         Divider()
+
+        Button("Reset Window to Default Size") {
+          appDelegate.resetMainWindowToDefaultSize()
+        }
+        .keyboardShortcut("0", modifiers: [.command, .option])
 
         Button("Replay Onboarding") {
           onboarding.restart()

@@ -232,11 +232,48 @@ enum MarkdownTableLayout {
   }
 }
 
+enum AnswerCalloutKind: String, Equatable, Hashable, Sendable {
+  case note
+  case tip
+  case important
+  case warning
+  case caution
+
+  var title: String {
+    switch self {
+    case .note: "Note"
+    case .tip: "Tip"
+    case .important: "Important"
+    case .warning: "Warning"
+    case .caution: "Caution"
+    }
+  }
+
+  var systemImage: String {
+    switch self {
+    case .note: "info.circle.fill"
+    case .tip: "lightbulb.fill"
+    case .important: "exclamationmark.bubble.fill"
+    case .warning: "exclamationmark.triangle.fill"
+    case .caution: "flame.fill"
+    }
+  }
+}
+
+struct ParsedFootnote: Equatable, Hashable, Sendable {
+  let label: String
+  let body: String
+  let rawMarkdown: String
+}
+
 enum AnswerContentBlock: Equatable, Sendable {
   case markdown(String)
   case code(language: String?, content: String)
   case math(String)
   case table(ParsedMarkdownTable)
+  case callout(kind: AnswerCalloutKind, body: String)
+  case details(summary: String, body: String)
+  case footnotes([ParsedFootnote])
 }
 
 struct ParsedAnswerBlock: Equatable, Sendable {
@@ -266,6 +303,9 @@ struct AnswerSource: Identifiable, Hashable, Sendable {
 }
 
 enum AnswerContentParser {
+  static let inlineFootnoteReferenceRegex = try? NSRegularExpression(
+    pattern: #"\[\^([A-Za-z0-9_.\-]{1,48})\](?!:)"#
+  )
   private static let inlineMathRegex = try? NSRegularExpression(
     pattern: #"(?<![\\$\d])\$(?![$\s])(?:\\.|[^$\n])+(?<!\s)(?<!\\)\$(?![$\d])|(?<![\\$\d])\$[ \t]+(?:(?:\\.|[^$\n])*?[\\^_={}+<>](?:\\.|[^$\n])*?)[ \t]+\$(?![$\d])|\\\((?:\\(?![)])|[^\\\n])+\\\)"#
   )
@@ -360,6 +400,42 @@ enum AnswerContentParser {
         continue
       }
 
+      if let parsedCallout = parseCallout(in: lines, startingAt: index) {
+        flushMarkdown()
+        blocks.append(
+          ParsedAnswerBlock(
+            block: .callout(kind: parsedCallout.kind, body: parsedCallout.body),
+            isClosed: true
+          )
+        )
+        index = parsedCallout.nextIndex
+        continue
+      }
+
+      if let parsedDetails = parseDetails(in: lines, startingAt: index) {
+        flushMarkdown()
+        blocks.append(
+          ParsedAnswerBlock(
+            block: .details(summary: parsedDetails.summary, body: parsedDetails.body),
+            isClosed: parsedDetails.isComplete
+          )
+        )
+        index = parsedDetails.nextIndex
+        continue
+      }
+
+      if let parsedFootnotes = parseFootnotes(in: lines, startingAt: index) {
+        flushMarkdown()
+        blocks.append(
+          ParsedAnswerBlock(
+            block: .footnotes(parsedFootnotes.footnotes),
+            isClosed: true
+          )
+        )
+        index = parsedFootnotes.nextIndex
+        continue
+      }
+
       markdownLines.append(line)
       index += 1
     }
@@ -379,6 +455,12 @@ enum AnswerContentParser {
         markdown = text
       case .table(let table):
         markdown = table.rawMarkdown
+      case .callout(_, let body):
+        markdown = body
+      case .details(_, let body):
+        markdown = body
+      case .footnotes(let footnotes):
+        markdown = footnotes.map(\.body).joined(separator: "\n")
       case .code, .math:
         continue
       }
@@ -1384,7 +1466,12 @@ enum AnswerContentParser {
           let urlRange = Range(match.range(at: 2), in: markdown),
           let url = sanitizedURL(String(markdown[urlRange]))
         else { continue }
-        sources.append(AnswerSource(url: url, title: String(markdown[titleRange])))
+        sources.append(
+          AnswerSource(
+            url: url,
+            title: cleanedSourceTitle(String(markdown[titleRange]))
+          )
+        )
       }
     }
 
@@ -1402,6 +1489,27 @@ enum AnswerContentParser {
       sources.append(AnswerSource(url: url, title: nil))
     }
     return sources
+  }
+
+  private static func cleanedSourceTitle(_ raw: String) -> String? {
+    let plain = plainTableCellText(raw)
+      .split(whereSeparator: \.isWhitespace)
+      .joined(separator: " ")
+      .trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !plain.isEmpty else { return nil }
+
+    // Numeric web-search citation markers like "[1]" or "1" are redundant
+    // beside the row index badge; let them fall back to the source host.
+    let strippedCitation = plain.trimmingCharacters(in: CharacterSet(charactersIn: "[]()^.,"))
+    if !strippedCitation.isEmpty,
+      strippedCitation.count <= 3,
+      strippedCitation.allSatisfy(\.isASCII),
+      strippedCitation.allSatisfy(\.isNumber)
+    {
+      return nil
+    }
+
+    return plain
   }
 
   private struct FenceOpening {
@@ -1465,6 +1573,229 @@ enum AnswerContentParser {
     return (components?.url ?? url).absoluteString.lowercased()
   }
 
+  static func containsInlineFootnoteReference(in markdown: String) -> Bool {
+    guard markdown.contains("[^"), let regex = inlineFootnoteReferenceRegex else { return false }
+    let range = NSRange(markdown.startIndex..<markdown.endIndex, in: markdown)
+    return regex.firstMatch(in: markdown, range: range) != nil
+  }
+
+  private struct ParsedFootnotesSlice {
+    let footnotes: [ParsedFootnote]
+    let nextIndex: Int
+  }
+
+  private static func parseFootnoteHeader(line: String) -> (label: String, firstLineBody: String)? {
+    guard !hasIndentedCodePrefix(line) else { return nil }
+    let trimmed = line.trimmingCharacters(in: .whitespaces)
+    guard trimmed.hasPrefix("[^") else { return nil }
+    let afterOpen = trimmed.dropFirst(2)
+    guard let closeRange = afterOpen.range(of: "]:") else { return nil }
+    let label = String(afterOpen[..<closeRange.lowerBound])
+    guard !label.isEmpty, label.count <= 48,
+      label.unicodeScalars.allSatisfy({ scalar in
+        CharacterSet.alphanumerics.contains(scalar)
+          || scalar == "_"
+          || scalar == "-"
+          || scalar == "."
+      })
+    else { return nil }
+
+    let afterColon = afterOpen[closeRange.upperBound...]
+    guard afterColon.isEmpty || afterColon.first == " " || afterColon.first == "\t" else {
+      return nil
+    }
+    return (label: label, firstLineBody: String(afterColon).trimmingCharacters(in: .whitespaces))
+  }
+
+  private static func stripFootnoteContinuationIndent(_ line: String) -> String? {
+    if line.hasPrefix("\t") {
+      return String(line.dropFirst())
+    }
+    let leadingSpaces = line.prefix { $0 == " " }.count
+    guard leadingSpaces >= 2 else { return nil }
+    return String(line.dropFirst(min(leadingSpaces, 4)))
+  }
+
+  private static func parseFootnotes(in lines: [String], startingAt startIndex: Int) -> ParsedFootnotesSlice? {
+    guard parseFootnoteHeader(line: lines[startIndex]) != nil else { return nil }
+
+    var footnotes: [ParsedFootnote] = []
+    var cursor = startIndex
+
+    while cursor < lines.count, let header = parseFootnoteHeader(line: lines[cursor]) {
+      let itemStart = cursor
+      var rawLines: [String] = [lines[cursor]]
+      var bodyLines: [String] = []
+      if !header.firstLineBody.isEmpty {
+        bodyLines.append(header.firstLineBody)
+      }
+      cursor += 1
+
+      while cursor < lines.count {
+        let candidate = lines[cursor]
+        if let continuation = stripFootnoteContinuationIndent(candidate) {
+          rawLines.append(candidate)
+          bodyLines.append(continuation)
+          cursor += 1
+          continue
+        }
+        if candidate.trimmingCharacters(in: .whitespaces).isEmpty {
+          var nextNonBlank = cursor + 1
+          while nextNonBlank < lines.count,
+            lines[nextNonBlank].trimmingCharacters(in: .whitespaces).isEmpty
+          {
+            nextNonBlank += 1
+          }
+          if nextNonBlank < lines.count,
+            stripFootnoteContinuationIndent(lines[nextNonBlank]) != nil
+          {
+            rawLines.append(candidate)
+            bodyLines.append("")
+            cursor += 1
+            continue
+          }
+        }
+        break
+      }
+
+      let body = trimBlankLines(bodyLines.joined(separator: "\n"))
+      guard !body.isEmpty else {
+        if footnotes.isEmpty {
+          return nil
+        }
+        cursor = itemStart
+        break
+      }
+
+      footnotes.append(
+        ParsedFootnote(
+          label: header.label,
+          body: body,
+          rawMarkdown: rawLines.joined(separator: "\n")
+        )
+      )
+
+      var lookahead = cursor
+      while lookahead < lines.count,
+        lines[lookahead].trimmingCharacters(in: .whitespaces).isEmpty
+      {
+        lookahead += 1
+      }
+      if lookahead < lines.count, parseFootnoteHeader(line: lines[lookahead]) != nil {
+        cursor = lookahead
+        continue
+      }
+      break
+    }
+
+    guard !footnotes.isEmpty else { return nil }
+    return ParsedFootnotesSlice(footnotes: footnotes, nextIndex: cursor)
+  }
+
+  private struct ParsedCalloutSlice {
+    let kind: AnswerCalloutKind
+    let body: String
+    let nextIndex: Int
+  }
+
+  private struct ParsedDetailsSlice {
+    let summary: String
+    let body: String
+    let isComplete: Bool
+    let nextIndex: Int
+  }
+
+  private static func calloutKind(from trimmedLine: String) -> AnswerCalloutKind? {
+    guard trimmedLine.hasPrefix(">") else { return nil }
+    let afterArrow = trimmedLine.dropFirst().trimmingCharacters(in: .whitespaces)
+    guard afterArrow.hasPrefix("[!"), afterArrow.hasSuffix("]") else { return nil }
+    let token = afterArrow.dropFirst(2).dropLast().lowercased()
+    return AnswerCalloutKind(rawValue: token)
+  }
+
+  private static func parseCallout(in lines: [String], startingAt startIndex: Int) -> ParsedCalloutSlice? {
+    let firstTrimmed = lines[startIndex].trimmingCharacters(in: .whitespaces)
+    guard let kind = calloutKind(from: firstTrimmed) else { return nil }
+
+    var bodyLines: [String] = []
+    var cursor = startIndex + 1
+    while cursor < lines.count {
+      let candidate = lines[cursor].trimmingCharacters(in: .whitespaces)
+      guard candidate.hasPrefix(">") else { break }
+      let stripped = candidate.dropFirst()
+      bodyLines.append(stripped.hasPrefix(" ") ? String(stripped.dropFirst()) : String(stripped))
+      cursor += 1
+    }
+
+    let body = trimBlankLines(bodyLines.joined(separator: "\n"))
+    guard !body.isEmpty else { return nil }
+    return ParsedCalloutSlice(kind: kind, body: body, nextIndex: cursor)
+  }
+
+  private static func isDetailsOpening(_ trimmedLine: String) -> Bool {
+    let lowered = trimmedLine.lowercased()
+    guard lowered.hasPrefix("<details") else { return false }
+    let afterTag = lowered.dropFirst("<details".count)
+    return afterTag.first == ">" || afterTag.first?.isWhitespace == true
+  }
+
+  private static func isDetailsClosing(_ trimmedLine: String) -> Bool {
+    trimmedLine.lowercased().contains("</details>")
+  }
+
+  private static func parseDetails(in lines: [String], startingAt startIndex: Int) -> ParsedDetailsSlice? {
+    let firstTrimmed = lines[startIndex].trimmingCharacters(in: .whitespaces)
+    guard isDetailsOpening(firstTrimmed) else { return nil }
+
+    var collected: [String] = []
+    var cursor = startIndex
+    var isComplete = false
+
+    while cursor < lines.count {
+      let line = lines[cursor]
+      collected.append(line)
+      if isDetailsClosing(line.trimmingCharacters(in: .whitespaces)) {
+        isComplete = true
+        cursor += 1
+        break
+      }
+      cursor += 1
+    }
+
+    var raw = collected.joined(separator: "\n")
+    if let openEnd = raw.range(of: ">") {
+      raw = String(raw[openEnd.upperBound...])
+    }
+    if let closeRange = raw.range(of: "</details>", options: [.caseInsensitive, .backwards]) {
+      raw = String(raw[..<closeRange.lowerBound])
+    }
+
+    var summary = "Details"
+    if let summaryStart = raw.range(of: "<summary", options: .caseInsensitive),
+      let summaryOpenEnd = raw.range(of: ">", range: summaryStart.upperBound..<raw.endIndex),
+      let summaryClose = raw.range(
+        of: "</summary>",
+        options: .caseInsensitive,
+        range: summaryOpenEnd.upperBound..<raw.endIndex
+      )
+    {
+      let extracted = plainTableCellText(String(raw[summaryOpenEnd.upperBound..<summaryClose.lowerBound]))
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+      if !extracted.isEmpty {
+        summary = extracted
+      }
+      raw.removeSubrange(summaryStart.lowerBound..<summaryClose.upperBound)
+    }
+
+    let body = trimBlankLines(raw)
+    return ParsedDetailsSlice(
+      summary: summary,
+      body: body,
+      isComplete: isComplete,
+      nextIndex: cursor
+    )
+  }
+
   private static func trimBlankLines(_ value: String) -> String {
     var lines = value.components(separatedBy: .newlines)
     while lines.first?.trimmingCharacters(in: .whitespaces).isEmpty == true {
@@ -1482,6 +1813,38 @@ enum AnswerContentParser {
 }
 
 enum AnswerCitationSupport {
+  private static let inlineCitationLinkRegex = try? NSRegularExpression(
+    pattern: #"(?<!!)\[\s*\[?[1-9]\d{0,2}\]?\s*\]\((?:https?://(?:[^\s()]+|\([^\s()]*\))+)\)"#
+  )
+
+  /// Extracts a compact numeric citation label (`1`..`999`) from link text such
+  /// as `[1](url)` or `[[1]](url)`, avoiding 4-digit years like `[2026](url)`.
+  static func citationBadgeLabel(for segment: String) -> String? {
+    let trimmed = segment.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return nil }
+    let unwrapped: Substring
+    if trimmed.hasPrefix("["), trimmed.hasSuffix("]"), trimmed.count >= 3 {
+      unwrapped = trimmed.dropFirst().dropLast()
+    } else {
+      unwrapped = trimmed[...]
+    }
+    guard (1...3).contains(unwrapped.count),
+      unwrapped.allSatisfy({ $0.isASCII && $0.isNumber }),
+      unwrapped.first != "0"
+    else {
+      return nil
+    }
+    return String(unwrapped)
+  }
+
+  /// Fast check for whether a Markdown segment contains at least one inline
+  /// numeric citation link (`[1](url)` or `[[1]](url)`).
+  static func containsInlineCitationLink(in markdown: String) -> Bool {
+    guard markdown.contains("]("), let regex = inlineCitationLinkRegex else { return false }
+    let range = NSRange(markdown.startIndex..<markdown.endIndex, in: markdown)
+    return regex.firstMatch(in: markdown, range: range) != nil
+  }
+
   static func mergedSources(
     structuredCitations: [ChatCitation]?,
     extractedSources: [AnswerSource],

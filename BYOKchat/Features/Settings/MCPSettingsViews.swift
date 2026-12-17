@@ -134,7 +134,9 @@ struct MCPServerListView: View {
       .presentationDragIndicator(.visible)
     }
     .navigationDestination(isPresented: $showSuggestedServers) {
-      SuggestedMCPServersCatalogView(model: model)
+      SuggestedMCPServersCatalogView(model: model) {
+        showSuggestedServers = false
+      }
     }
     .alert(
       "MCP Error",
@@ -429,6 +431,7 @@ private struct MCPServerIconView: View {
 
 private struct SuggestedMCPServersCatalogView: View {
   @Bindable var model: MCPManagementModel
+  let onServerAdded: () -> Void
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var searchText = ""
@@ -452,7 +455,8 @@ private struct SuggestedMCPServersCatalogView: View {
                 SuggestedMCPServerDetailView(
                   model: model,
                   entry: entry,
-                  category: section.category
+                  category: section.category,
+                  onServerAdded: onServerAdded
                 )
               } label: {
                 suggestedServerRow(entry: entry, category: section.category)
@@ -529,6 +533,7 @@ private struct SuggestedMCPServerDetailView: View {
   @Bindable var model: MCPManagementModel
   let entry: MCPServerCatalog.Entry
   let category: MCPServerCatalog.Category?
+  let onServerAdded: () -> Void
 
   @Environment(PurchaseManager.self) private var purchaseManager
   @Environment(\.appFoundationTheme) private var theme
@@ -680,7 +685,18 @@ private struct SuggestedMCPServerDetailView: View {
     .navigationBarTitleDisplayMode(.inline)
     .sheet(isPresented: $showAddPrefilled) {
       NavigationStack {
-        MCPServerEditorView(model: model, server: nil, prefill: entry)
+        MCPServerEditorView(
+          model: model,
+          server: nil,
+          prefill: entry,
+          onSaved: {
+            showAddPrefilled = false
+            Task { @MainActor in
+              await Task.yield()
+              onServerAdded()
+            }
+          }
+        )
       }
       .presentationDragIndicator(.visible)
     }
@@ -724,14 +740,17 @@ struct MCPServerEditorView: View {
   private let initialAdditionalHeaders: [String: String]
   private let setupNote: String?
   private let documentationURL: URL?
+  private let onSaved: (() -> Void)?
 
   init(
     model: MCPManagementModel,
     server: MCPRemoteServer?,
-    prefill: MCPServerCatalog.Entry? = nil
+    prefill: MCPServerCatalog.Entry? = nil,
+    onSaved: (() -> Void)? = nil
   ) {
     self.model = model
     self.server = server
+    self.onSaved = onSaved
     let savedHeaders = server?.additionalHeaders ?? prefill?.additionalHeaders ?? [:]
     let startName = server?.name ?? prefill?.name ?? ""
     let startEndpoint = server?.endpoint.absoluteString ?? prefill?.endpoint.absoluteString ?? "https://"
@@ -818,7 +837,7 @@ struct MCPServerEditorView: View {
         }
       }
       ToolbarItem(placement: .confirmationAction) {
-        Button("Save") { save() }
+        Button(server == nil ? "Add" : "Save") { save() }
           .disabled(model.isBusy || hasInvalidAdditionalHeaders)
       }
     }
@@ -1003,7 +1022,11 @@ struct MCPServerEditorView: View {
         isEnabled: isEnabled
       )
       if let saved {
-        dismiss()
+        if let onSaved {
+          onSaved()
+        } else {
+          dismiss()
+        }
         if shouldDiscover {
           await model.discoverSavedServer(saved)
         }

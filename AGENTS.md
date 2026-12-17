@@ -7,3 +7,4 @@
 - Can write review, hands-off, plan, checklist into tmp folder.
 - Design decision (iOS and macOS): The centered floating scroll-to-bottom button (`↓`) placement is intentional and final — never suggest moving it, mention it in reviews, or touch it.
 - Design decision (iOS and macOS): The reasoning & tool-call timeline design is locked in `docs/reasoning-timeline-design.md` — when touching this feature, never break or alter it; if you think a change is needed, raise your concern and ask the user for permission first.
+- Design decision (iOS): Always keep the chat composer and top-right toolbar visible in `ChatView` even when there is no provider — this is intentional and final; never suggest hiding or removing them, bring it up again, or touch them.

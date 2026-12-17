@@ -156,12 +156,8 @@ struct MacMCPServerManagementView: View {
           prefill: entry,
           backTitle: entry.name,
           back: { route = .suggestedServerDetail(entry) },
-          onCreated: { createdID in
-            if let createdID {
-              route = .server(createdID)
-            } else {
-              route = .suggestedServerDetail(entry)
-            }
+          onCreated: { _ in
+            route = .list
           },
           openTools: nil,
           requestDelete: nil

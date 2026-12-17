@@ -2385,13 +2385,13 @@ struct MacTranscriptView: View {
 
     switch readiness {
     case .noConnection:
-      icon = "link"
-      title = activeProject == nil ? "Connect your AI" : "Set up a connection"
+      icon = "key.horizontal"
+      title = "No AI Providers"
       description = activeProject.map {
-        "Add a provider connection before starting a chat in \($0.name)."
-      } ?? "Connect a cloud AI provider with your own API key, or point to a local server like Ollama or LM Studio."
-      primaryLabel = "Add Provider Connection"
-      primaryIcon = "plus.circle.fill"
+        "Add an AI provider before starting a chat in \($0.name)."
+      } ?? "Add an API key for a cloud provider or connect a local server like Ollama or LM Studio."
+      primaryLabel = "Add AI Provider"
+      primaryIcon = "plus"
       primaryAction = manageProviders
 
     case .missingCredential(let accountLabel):
@@ -2435,96 +2435,15 @@ struct MacTranscriptView: View {
       primaryAction = manageProviders
     }
 
-    return VStack(spacing: 18) {
-      Image(systemName: icon)
-        .font(.system(size: 28, weight: .medium))
-        .foregroundStyle(MacDesignTokens.Colors.accent)
-        .frame(width: 56, height: 56)
-        .background(
-          MacDesignTokens.Colors.accentSoft,
-          in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-        )
-        .accessibilityHidden(true)
-
-      VStack(spacing: 6) {
-        Text(title)
-          .font(.title2.weight(.semibold))
-          .multilineTextAlignment(.center)
-          .accessibilityAddTraits(.isHeader)
-
-        Text(description)
-          .font(.callout)
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          .multilineTextAlignment(.center)
-          .frame(maxWidth: 480)
-      }
-
-      Button(action: primaryAction) {
-        Label(primaryLabel, systemImage: primaryIcon)
-          .padding(.horizontal, 6)
-      }
-      .buttonStyle(MacActionButtonStyle(.primary))
-
-      HStack(alignment: .top, spacing: 12) {
-        setupInfoCard(
-          icon: "cloud",
-          title: "Cloud Providers",
-          detail: "OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, and more with Keychain-secured keys.",
-          actionTitle: "Open Providers",
-          action: manageProviders
-        )
-        setupInfoCard(
-          icon: "desktopcomputer",
-          title: "Local Servers",
-          detail: "Run models locally with Ollama or LM Studio on your Mac or LAN — no API key required.",
-          actionTitle: "Connect Local Server",
-          action: manageProviders
-        )
-      }
-      .frame(maxWidth: 580)
+    return ContentUnavailableView {
+      Label(title, systemImage: icon)
+    } description: {
+      Text(description)
+    } actions: {
+      Button(primaryLabel, systemImage: primaryIcon, action: primaryAction)
+        .buttonStyle(MacActionButtonStyle(.primary))
     }
     .frame(maxWidth: .infinity)
-  }
-
-  private func setupInfoCard(
-    icon: String,
-    title: String,
-    detail: String,
-    actionTitle: String,
-    action: @escaping () -> Void
-  ) -> some View {
-    Button(action: action) {
-      VStack(alignment: .leading, spacing: 8) {
-        HStack(spacing: 7) {
-          Image(systemName: icon)
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(MacDesignTokens.Colors.accent)
-          Text(title)
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-        }
-
-        Text(detail)
-          .font(.caption)
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          .multilineTextAlignment(.leading)
-          .fixedSize(horizontal: false, vertical: true)
-
-        Spacer(minLength: 0)
-
-        Text(actionTitle)
-          .font(.caption.weight(.semibold))
-          .foregroundStyle(MacDesignTokens.Colors.accent)
-      }
-      .padding(14)
-      .frame(maxWidth: .infinity, minHeight: 112, alignment: .topLeading)
-      .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-      .overlay {
-        RoundedRectangle(cornerRadius: 12, style: .continuous)
-          .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.7)
-      }
-    }
-    .buttonStyle(.plain)
   }
 
   private func loadEarlierMessagesButton(
