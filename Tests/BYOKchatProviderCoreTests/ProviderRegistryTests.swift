@@ -67,7 +67,7 @@ import Testing
   #expect(ProviderKind.meta.supportsDiscovery)
   #expect(
     meta.seedModels.map(\.id)
-      == ["muse-wonder-1.0", "muse-spark-1.3", "muse-spark-1.3-contributor", "muse-ember-1.1"]
+      == ["muse-wonder-1.0", "muse-spark-1.3", "muse-ember-1.1"]
   )
   let museWonder = try #require(meta.seedModels.first { $0.id == "muse-wonder-1.0" })
   #expect(museWonder.contextWindow == 1_048_576)
@@ -161,7 +161,7 @@ import Testing
   #expect(minimax.modelsPath == "/models")
   #expect(minimax.chatCompletionsPath == "/chat/completions")
   #expect(minimax.kind == .minimax)
-  #expect(minimax.seedModels.map(\.id) == ["MiniMax-M4", "MiniMax-M3.1-Flash", "MiniMax-M3"])
+  #expect(minimax.seedModels.map(\.id) == ["MiniMax-M4", "MiniMax-M4-Highspeed", "MiniMax-M3.1-Flash", "MiniMax-M3"])
   let m4 = try #require(minimax.seedModels.first)
   #expect(m4.id == "MiniMax-M4")
   #expect(m4.contextWindow == 1_000_000)
@@ -218,7 +218,7 @@ import Testing
   #expect(mistral.kind == .mistral)
   #expect(
     mistral.seedModels.map(\.id)
-      == ["mistral-large-4-0", "mistral-small-2603", "devstral-2512", "codestral-2508"]
+      == ["mistral-large-4-0", "mistral-small-2603", "codestral-2508"]
   )
   let large4 = try #require(mistral.seedModels.first)
   #expect(large4.id == "mistral-large-4-0")
@@ -240,7 +240,7 @@ import Testing
   #expect(groq.kind == .groq)
   #expect(
     groq.seedModels.map(\.id)
-      == ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b", "llama-3.1-8b-instant"]
+      == ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
   )
   let gptOSS120B = try #require(groq.seedModels.first)
   #expect(gptOSS120B.id == "openai/gpt-oss-120b")
@@ -303,6 +303,7 @@ import Testing
         "accounts/fireworks/models/deepseek-v4p1-flash",
         "accounts/fireworks/models/kimi-k3p1-pro",
         "accounts/fireworks/models/glm-5p3-flash",
+        "accounts/fireworks/models/minimax-m4",
         "accounts/fireworks/models/qwen4-max",
         "accounts/fireworks/models/qwen3p8-max",
         "accounts/fireworks/models/gpt-oss-120b",
@@ -394,13 +395,14 @@ import Testing
   )
 
   let gemini = try #require(definitions.first { $0.id == "gemini" })
+  #expect(gemini.seedModels.first?.id == "gemini-4-hydrogen")
   let flash = try #require(gemini.seedModels.first { $0.id == "gemini-3.8-flash" })
   #expect(flash.contextWindow == 1_048_576)
   #expect(flash.maxOutputTokens == 65_536)
   #expect(flash.supportedParameters.contains("temperature") == false)
   #expect(
-    Set(gemini.seedModels.map(\.id))
-      == ["gemini-3.8-flash", "gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen"]
+    gemini.seedModels.map(\.id)
+      == ["gemini-4-hydrogen", "gemini-4-carbon", "gemini-4-neon", "gemini-3.8-flash"]
   )
 }
 

@@ -465,6 +465,15 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(qwen4Max.rates.output == "4.5")
   #expect(qwen4Max.rates.cachedInput == "0.075")
 
+  let minimaxM4 = try #require(
+    ModelPriceResolver.resolve(
+      account: fireworks, modelID: "accounts/fireworks/models/minimax-m4", model: nil
+    )
+  )
+  #expect(minimaxM4.rates.input == "0.8")
+  #expect(minimaxM4.rates.output == "3.1")
+  #expect(minimaxM4.rates.cachedInput == "0.05")
+
   let gptOSS = try #require(
     ModelPriceResolver.resolve(
       account: fireworks, modelID: "accounts/fireworks/models/gpt-oss-120b", model: nil
@@ -624,6 +633,12 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(m4.rates.input == "0.8")
   #expect(m4.rates.output == "3.1")
   #expect(m4.rates.cachedInput == "0.05")
+
+  let m4Highspeed = try #require(ModelPriceResolver.resolve(account: account, modelID: "MiniMax-M4-Highspeed", model: nil))
+  #expect(m4Highspeed.source == "bundledCatalog")
+  #expect(m4Highspeed.rates.input == "1.6")
+  #expect(m4Highspeed.rates.output == "6.2")
+  #expect(m4Highspeed.rates.cachedInput == "0.1")
 
   let flash = try #require(ModelPriceResolver.resolve(account: account, modelID: "MiniMax-M3.1-Flash", model: nil))
   #expect(flash.source == "bundledCatalog")

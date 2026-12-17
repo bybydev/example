@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 2026121302,
-  "version": "2026-12-13",
-  "generatedAt": "2026-12-13T00:00:00Z",
+  "revision": 2026121701,
+  "version": "2026-12-17",
+  "generatedAt": "2026-12-17T00:00:00Z",
   "providers": {
     "openai": {
       "models": [
@@ -14,7 +14,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-12-11"
         },
         {
           "id": "gpt-6.2-astra",
@@ -24,7 +25,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-11-17"
         },
         {
           "id": "gpt-6.2-sol",
@@ -34,7 +36,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-11-17"
         },
         {
           "id": "gpt-6.1-terra",
@@ -44,7 +47,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-10-26"
         },
         {
           "id": "gpt-6-luna",
@@ -54,7 +58,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-09-22"
         },
         {
           "id": "gpt-6.1-sol",
@@ -64,7 +69,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-09-29"
         },
         {
           "id": "gpt-6-astra",
@@ -74,7 +80,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-09-04"
         },
         {
           "id": "gpt-5.6-sol",
@@ -84,7 +91,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-07-09"
         }
       ],
       "reasoningRules": [
@@ -276,7 +284,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-09-21"
         },
         {
           "id": "grok-4.6",
@@ -285,7 +294,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-08-12"
         },
         {
           "id": "grok-4.3",
@@ -294,7 +304,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-04-30"
         },
         {
           "id": "grok-4.20-0309-reasoning",
@@ -303,7 +314,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-03-09"
         },
         {
           "id": "grok-4.20-non-reasoning",
@@ -312,7 +324,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_output_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_output_tokens", "tools"],
+          "releasedAt": "2026-03-09"
         },
         {
           "id": "grok-4.20-multi-agent",
@@ -321,7 +334,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"]
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-03-09"
         }
       ],
       "reasoningRules": [
@@ -427,7 +441,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-12"
         },
         {
           "id": "muse-spark-1.3",
@@ -437,17 +452,8 @@
           "maxOutputTokens": 131072,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
-        },
-        {
-          "id": "muse-spark-1.3-contributor",
-          "displayName": "Muse Spark 1.3 (Contributor)",
-          "contextWindow": 1048576,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 131072,
-          "inputModalities": ["text", "image", "file"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-09-02"
         },
         {
           "id": "muse-ember-1.1",
@@ -457,7 +463,8 @@
           "maxOutputTokens": 524288,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-08"
         }
       ],
       "reasoningRules": [
@@ -507,7 +514,8 @@
           "maxOutputTokens": 384000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-14"
         },
         {
           "id": "deepseek-v4-pro",
@@ -517,7 +525,8 @@
           "maxOutputTokens": 384000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-13"
         }
       ],
       "reasoningRules": [
@@ -557,7 +566,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-11-23"
         },
         {
           "id": "glm-5.3",
@@ -567,7 +577,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-18"
         },
         {
           "id": "glm-5.3-flash",
@@ -577,7 +588,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-26"
         },
         {
           "id": "glm-5.3-flashx",
@@ -587,7 +599,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-09-18"
         },
         {
           "id": "glm-5.2",
@@ -597,7 +610,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-06-16"
         },
         {
           "id": "glm-5.1",
@@ -607,7 +621,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"],
+          "releasedAt": "2026-04-07"
         },
         {
           "id": "glm-5v-turbo",
@@ -617,7 +632,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"],
+          "releasedAt": "2026-04-01"
         },
         {
           "id": "glm-5-turbo",
@@ -627,7 +643,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"],
+          "releasedAt": "2026-03-15"
         },
         {
           "id": "glm-5",
@@ -637,7 +654,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"],
+          "releasedAt": "2026-02-11"
         },
         {
           "id": "glm-4.7",
@@ -647,7 +665,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"],
+          "releasedAt": "2025-12-22"
         },
         {
           "id": "glm-4.7-flash",
@@ -657,7 +676,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"],
+          "releasedAt": "2026-01-19"
         }
       ],
       "reasoningRules": [
@@ -705,7 +725,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-23"
         },
         {
           "id": "kimi-k3.1-pro-highspeed",
@@ -714,7 +735,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-23"
         },
         {
           "id": "kimi-k3",
@@ -723,7 +745,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-07-16"
         }
       ],
       "reasoningRules": [
@@ -771,7 +794,19 @@
           "maxOutputTokens": 524288,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-03"
+        },
+        {
+          "id": "MiniMax-M4-Highspeed",
+          "displayName": "MiniMax M4 Highspeed",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 262144,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-03"
         },
         {
           "id": "MiniMax-M3.1-Flash",
@@ -781,7 +816,8 @@
           "maxOutputTokens": 512000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-19"
         },
         {
           "id": "MiniMax-M3",
@@ -791,7 +827,8 @@
           "maxOutputTokens": 512000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "tools"],
+          "releasedAt": "2026-06-01"
         }
       ],
       "reasoningRules": [
@@ -838,7 +875,8 @@
           "maxOutputTokens": 393216,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-11-16"
         },
         {
           "id": "qwen4-35b-a3b",
@@ -848,7 +886,8 @@
           "maxOutputTokens": 256000,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-03"
         },
         {
           "id": "qwen3.8-max",
@@ -858,7 +897,8 @@
           "maxOutputTokens": 131072,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-03"
         },
         {
           "id": "qwen3.8-flash",
@@ -868,7 +908,8 @@
           "maxOutputTokens": 131072,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-26"
         },
         {
           "id": "qwen3.7-plus",
@@ -878,7 +919,8 @@
           "maxOutputTokens": 131072,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-06-02"
         }
       ],
       "reasoningRules": [
@@ -945,7 +987,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-06"
         },
         {
           "id": "mistral-small-2603",
@@ -954,16 +997,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
-        },
-        {
-          "id": "devstral-2512",
-          "displayName": "Devstral 2",
-          "contextWindow": 262144,
-          "contextWindowKind": "combined",
-          "inputModalities": ["text"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-03-16"
         },
         {
           "id": "codestral-2508",
@@ -972,7 +1007,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2025-07-30"
         }
       ],
       "reasoningRules": [
@@ -1019,7 +1055,8 @@
           "maxOutputTokens": 65536,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2025-08-05"
         },
         {
           "id": "openai/gpt-oss-20b",
@@ -1029,7 +1066,8 @@
           "maxOutputTokens": 65536,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2025-08-05"
         },
         {
           "id": "qwen/qwen3.8-27b",
@@ -1039,17 +1077,8 @@
           "maxOutputTokens": 16384,
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"]
-        },
-        {
-          "id": "llama-3.1-8b-instant",
-          "displayName": "Llama 3.1 8B Instant",
-          "contextWindow": 131072,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 131072,
-          "inputModalities": ["text"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-14"
         }
       ],
       "reasoningRules": [
@@ -1105,7 +1134,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-12-14"
         },
         {
           "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -1114,7 +1144,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-08-13"
         },
         {
           "id": "moonshotai/Kimi-K3.1-Pro",
@@ -1123,7 +1154,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-23"
         },
         {
           "id": "zai-org/GLM-5.3-Flash",
@@ -1132,7 +1164,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-26"
         },
         {
           "id": "Qwen/Qwen4-Max",
@@ -1141,7 +1174,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-11-16"
         },
         {
           "id": "openai/gpt-oss-120b",
@@ -1150,7 +1184,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2025-08-05"
         }
       ],
       "reasoningRules": [
@@ -1215,7 +1250,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-14"
         },
         {
           "id": "accounts/fireworks/models/kimi-k3p1-pro",
@@ -1224,7 +1260,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-23"
         },
         {
           "id": "accounts/fireworks/models/glm-5p3-flash",
@@ -1233,7 +1270,18 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-26"
+        },
+        {
+          "id": "accounts/fireworks/models/minimax-m4",
+          "displayName": "MiniMax M4",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-03"
         },
         {
           "id": "accounts/fireworks/models/qwen4-max",
@@ -1242,7 +1290,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-11-16"
         },
         {
           "id": "accounts/fireworks/models/qwen3p8-max",
@@ -1251,7 +1300,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-03"
         },
         {
           "id": "accounts/fireworks/models/gpt-oss-120b",
@@ -1261,7 +1311,8 @@
           "maxOutputTokens": 32768,
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2025-08-05"
         }
       ],
       "reasoningRules": [
@@ -1362,7 +1413,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-12-14"
         },
         {
           "id": "deepseek-ai/deepseek-v4-pro",
@@ -1371,7 +1423,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-08-13"
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -1380,7 +1433,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-06-04"
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -1389,7 +1443,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-10-15"
         },
         {
           "id": "qwen/qwen3.5-122b-a10b",
@@ -1398,7 +1453,8 @@
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"]
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-02-24"
         }
       ],
       "reasoningRules": []
@@ -1413,7 +1469,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"]
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-09-28"
         },
         {
           "id": "claude-opus-5-5",
@@ -1423,7 +1480,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"]
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-09-22"
         },
         {
           "id": "claude-fable-5-1",
@@ -1433,7 +1491,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"]
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-09-01"
         },
         {
           "id": "claude-mythos-5-1",
@@ -1443,7 +1502,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"]
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-09-01"
         },
         {
           "id": "claude-haiku-5-5",
@@ -1453,7 +1513,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"]
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-10-07"
         },
         {
           "id": "claude-fable-5-2",
@@ -1463,7 +1524,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"]
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-11-09"
         },
         {
           "id": "claude-mythos-5-2",
@@ -1473,7 +1535,8 @@
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"]
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-11-09"
         }
       ],
       "reasoningRules": [
@@ -1607,14 +1670,15 @@
     "gemini": {
       "models": [
         {
-          "id": "gemini-3.8-flash",
-          "displayName": "Gemini 3.8 Flash",
+          "id": "gemini-4-hydrogen",
+          "displayName": "Gemini 4 Hydrogen",
           "contextWindow": 1048576,
           "contextWindowKind": "inputOnly",
           "maxOutputTokens": 65536,
           "inputModalities": ["text", "image", "audio", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"]
+          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"],
+          "releasedAt": "2026-11-12"
         },
         {
           "id": "gemini-4-carbon",
@@ -1624,7 +1688,8 @@
           "maxOutputTokens": 65536,
           "inputModalities": ["text", "image", "audio", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"]
+          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"],
+          "releasedAt": "2026-11-10"
         },
         {
           "id": "gemini-4-neon",
@@ -1634,17 +1699,19 @@
           "maxOutputTokens": 65536,
           "inputModalities": ["text", "image", "audio", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"]
+          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"],
+          "releasedAt": "2026-11-18"
         },
         {
-          "id": "gemini-4-hydrogen",
-          "displayName": "Gemini 4 Hydrogen",
+          "id": "gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
           "contextWindow": 1048576,
           "contextWindowKind": "inputOnly",
           "maxOutputTokens": 65536,
           "inputModalities": ["text", "image", "audio", "file"],
           "outputModalities": ["text"],
-          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"]
+          "supportedParameters": ["maxOutputTokens", "thinkingConfig", "tools"],
+          "releasedAt": "2026-09-02"
         }
       ],
       "reasoningRules": [
@@ -2432,6 +2499,19 @@
       {
         "provider": "minimax",
         "modelIDs": [
+          "MiniMax-M4-Highspeed"
+        ],
+        "sourceURL": "https://platform.minimax.io/docs/guides/pricing-paygo",
+        "verifiedAt": "2026-12-17",
+        "rates": {
+          "input": "1.6",
+          "output": "6.2",
+          "cachedInput": "0.1"
+        }
+      },
+      {
+        "provider": "minimax",
+        "modelIDs": [
           "MiniMax-M3.1-Flash"
         ],
         "sourceURL": "https://platform.minimax.io/docs/guides/pricing-paygo",
@@ -2796,6 +2876,19 @@
           "input": "0.15",
           "output": "0.5",
           "cachedInput": "0.03"
+        }
+      },
+      {
+        "provider": "fireworks",
+        "modelIDs": [
+          "accounts/fireworks/models/minimax-m4"
+        ],
+        "sourceURL": "https://fireworks.ai/pricing",
+        "verifiedAt": "2026-12-17",
+        "rates": {
+          "input": "0.8",
+          "output": "3.1",
+          "cachedInput": "0.05"
         }
       },
       {
