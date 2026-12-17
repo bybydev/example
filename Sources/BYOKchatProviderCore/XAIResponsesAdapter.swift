@@ -853,7 +853,26 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
     case "in_progress", "searching": .searching
     default: .completed
     }
-    return ChatWebSearchActivity(id: id, query: query, status: status)
+    let rawSources: [JSONValue] = {
+      if case .array(let arr)? = action?["sources"] { return arr }
+      if case .array(let arr)? = object["sources"] { return arr }
+      return []
+    }()
+    let parsedResults = rawSources.compactMap { item -> ChatWebSearchResult? in
+      guard let dict = item.objectValue,
+        let url = stringValue(dict["url"])?.trimmingCharacters(in: .whitespacesAndNewlines),
+        !url.isEmpty
+      else { return nil }
+      return ChatWebSearchResult(url: url, title: stringValue(dict["title"]))
+    }
+    let results = ChatWebSearchActivity.deduplicatedResults(parsedResults)
+    return ChatWebSearchActivity(
+      id: id,
+      query: query,
+      status: status,
+      resultCount: results.isEmpty ? nil : results.count,
+      results: results.isEmpty ? nil : results
+    )
   }
 
   private static func replayableOutputItems(_ items: [JSONValue]) -> [JSONValue] {

@@ -781,11 +781,7 @@ public actor ChatRuntime {
     into searches: inout [ChatWebSearchActivity]
   ) {
     if let index = searches.firstIndex(where: { $0.id == activity.id }) {
-      var merged = searches[index]
-      if let query = activity.query, !query.isEmpty { merged.query = query }
-      merged.status = activity.status
-      if let count = activity.resultCount { merged.resultCount = count }
-      searches[index] = merged
+      searches[index] = searches[index].merging(activity)
     } else {
       searches.append(activity)
     }

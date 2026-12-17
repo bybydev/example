@@ -395,13 +395,14 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         } else if block.type == "web_search_tool_result" {
           let searchID = block.toolUseID ?? webSearches.last(where: { $0.status == .searching })?.id
             ?? "anthropic-web-search-\(index)"
-          let (status, resultCount) = Self.webSearchResultOutcome(from: block.content)
+          let (status, resultCount, results) = Self.webSearchResultOutcome(from: block.content)
           let existingQuery = webSearches.first(where: { $0.id == searchID })?.query
           let activity = ChatWebSearchActivity(
             id: searchID,
             query: existingQuery,
             status: status,
-            resultCount: resultCount
+            resultCount: resultCount,
+            results: results.isEmpty ? nil : results
           )
           Self.upsertWebSearch(activity, into: &webSearches)
           continuation.yield(.webSearchActivity(activity))
@@ -494,7 +495,8 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
           id: searchAcc.id,
           query: searchAcc.query ?? existing?.query,
           status: existing?.status ?? .searching,
-          resultCount: existing?.resultCount
+          resultCount: existing?.resultCount,
+          results: existing?.results
         )
         Self.upsertWebSearch(activity, into: &webSearches)
         continuation.yield(.webSearchActivity(activity))
@@ -990,14 +992,15 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         )
       } else if block.type == "web_search_tool_result" {
         let id = block.toolUseID ?? searches.last?.id ?? "anthropic-web-search-\(index)"
-        let (status, resultCount) = Self.webSearchResultOutcome(from: block.content)
+        let (status, resultCount, results) = Self.webSearchResultOutcome(from: block.content)
         let existingQuery = searches.first(where: { $0.id == id })?.query
         Self.upsertWebSearch(
           ChatWebSearchActivity(
             id: id,
             query: existingQuery,
             status: status,
-            resultCount: resultCount
+            resultCount: resultCount,
+            results: results.isEmpty ? nil : results
           ),
           into: &searches
         )
@@ -1011,11 +1014,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     into searches: inout [ChatWebSearchActivity]
   ) {
     if let index = searches.firstIndex(where: { $0.id == activity.id }) {
-      var merged = searches[index]
-      if let query = activity.query, !query.isEmpty { merged.query = query }
-      merged.status = activity.status
-      if let count = activity.resultCount { merged.resultCount = count }
-      searches[index] = merged
+      searches[index] = searches[index].merging(activity)
     } else {
       searches.append(activity)
     }
@@ -1037,24 +1036,39 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
 
   private static func webSearchResultOutcome(
     from content: JSONValue?
-  ) -> (ChatWebSearchStatus, Int?) {
+  ) -> (ChatWebSearchStatus, Int?, [ChatWebSearchResult]) {
     switch content {
     case .object(let dict)?:
       if case .string(let type)? = dict["type"], type.contains("error") {
-        return (.failed, nil)
+        return (.failed, nil, [])
       }
-      return (.completed, nil)
+      return (.completed, nil, [])
     case .array(let items)?:
-      let count = items.reduce(into: 0) { total, item in
-        if case .object(let dict) = item,
-          case .string("web_search_result")? = dict["type"]
-        {
-          total += 1
+      var parsed: [ChatWebSearchResult] = []
+      var typedCount = 0
+      for item in items {
+        guard case .object(let dict) = item else { continue }
+        let isWebSearchResult: Bool
+        if case .string("web_search_result")? = dict["type"] {
+          typedCount += 1
+          isWebSearchResult = true
+        } else {
+          isWebSearchResult = dict["type"] == nil
         }
+        guard isWebSearchResult, case .string(let rawURL)? = dict["url"] else { continue }
+        let title: String? = {
+          if case .string(let value)? = dict["title"] { return value }
+          return nil
+        }()
+        parsed.append(ChatWebSearchResult(url: rawURL, title: title))
       }
-      return (.completed, count > 0 ? count : items.count)
+      let deduplicated = ChatWebSearchActivity.deduplicatedResults(parsed)
+      if !deduplicated.isEmpty {
+        return (.completed, deduplicated.count, deduplicated)
+      }
+      return (.completed, typedCount > 0 ? typedCount : items.count, [])
     default:
-      return (.completed, nil)
+      return (.completed, nil, [])
     }
   }
 

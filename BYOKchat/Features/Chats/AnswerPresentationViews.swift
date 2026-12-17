@@ -1389,6 +1389,7 @@ private struct FullScreenMermaidView: View {
 
 struct AnswerSourcesSheet: View {
   let sources: [AnswerSource]
+  var title: String = "Sources"
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.dismiss) private var dismiss
@@ -1443,7 +1444,7 @@ struct AnswerSourcesSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
       }
       .background(theme.backgroundColor.ignoresSafeArea())
-      .navigationTitle("Sources")
+      .navigationTitle(title)
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {

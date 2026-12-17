@@ -175,13 +175,13 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     data: {"type":"response.web_search_call.searching","item_id":"ws_1"}
 
     event: response.output_item.done
-    data: {"type":"response.output_item.done","item":{"id":"ws_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"swift 6.2 release"}}}
+    data: {"type":"response.output_item.done","item":{"id":"ws_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"swift 6.2 release","sources":[{"type":"url","url":"https://swift.org/blog/swift-6.2/"},{"type":"url","url":"https://swift.org/blog/swift-6.2/#section"}]}}}
 
     event: response.output_text.delta
     data: {"type":"response.output_text.delta","delta":"Swift 6.2 is out."}
 
     event: response.completed
-    data: {"type":"response.completed","response":{"id":"resp_ws","model":"gpt-6.3-astra","status":"completed","output":[{"id":"ws_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"swift 6.2 release"}},{"id":"msg_1","type":"message","role":"assistant","content":[{"type":"output_text","text":"Swift 6.2 is out.","annotations":[{"type":"url_citation","url":"https://swift.org","title":"Swift.org","start_index":0,"end_index":9}]}]}],"usage":{"input_tokens":100,"output_tokens":20}}}
+    data: {"type":"response.completed","response":{"id":"resp_ws","model":"gpt-6.3-astra","status":"completed","output":[{"id":"ws_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"swift 6.2 release","sources":[{"type":"url","url":"https://swift.org/blog/swift-6.2/"},{"type":"url","url":"https://github.com/swiftlang/swift"}]}},{"id":"msg_1","type":"message","role":"assistant","content":[{"type":"output_text","text":"Swift 6.2 is out.","annotations":[{"type":"url_citation","url":"https://swift.org","title":"Swift.org","start_index":0,"end_index":9}]}]}],"usage":{"input_tokens":100,"output_tokens":20}}}
 
     """.utf8
   )
@@ -217,13 +217,25 @@ private func sampleFunctionTool() -> ChatToolDefinition {
   let tools = try #require(body["tools"]?.arrayValue)
   #expect(tools.count == 2)
   #expect(tools.contains(.object(["type": .string("web_search")])))
+  let include = try #require(body["include"]?.arrayValue)
+  #expect(include.contains(.string("web_search_call.action.sources")))
 
   #expect(activities.contains(where: { $0.id == "ws_1" && $0.status == .searching }))
-  #expect(activities.contains(where: { $0.id == "ws_1" && $0.query == "swift 6.2 release" && $0.status == .completed }))
+  #expect(activities.contains(where: {
+    $0.id == "ws_1"
+      && $0.query == "swift 6.2 release"
+      && $0.status == .completed
+      && $0.results?.map(\.url) == ["https://swift.org/blog/swift-6.2/"]
+  }))
 
   let response = try #require(completed)
   #expect(response.webSearches.count == 1)
   #expect(response.webSearches.first?.query == "swift 6.2 release")
+  #expect(response.webSearches.first?.resultCount == 2)
+  #expect(
+    response.webSearches.first?.results?.map(\.url)
+      == ["https://swift.org/blog/swift-6.2/", "https://github.com/swiftlang/swift"]
+  )
   #expect(response.usage?.webSearchCount == 1)
   #expect(response.usage?.hasUnpricedCharges == true)
   #expect(response.citations.count == 1)
@@ -252,7 +264,7 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     data: {"type":"content_block_stop","index":0}
 
     event: content_block_start
-    data: {"type":"content_block_start","index":1,"content_block":{"type":"web_search_tool_result","tool_use_id":"srv_1","content":[{"type":"web_search_result","url":"https://anthropic.com","title":"Anthropic"}]}}
+    data: {"type":"content_block_start","index":1,"content_block":{"type":"web_search_tool_result","tool_use_id":"srv_1","content":[{"type":"web_search_result","url":"https://anthropic.com","title":"Anthropic"},{"type":"web_search_result","url":"https://anthropic.com/","title":"Anthropic"}]}}
 
     event: content_block_stop
     data: {"type":"content_block_stop","index":1}
@@ -320,6 +332,10 @@ private func sampleFunctionTool() -> ChatToolDefinition {
   #expect(response.webSearches.count == 1)
   #expect(response.webSearches.first?.query == "claude news")
   #expect(response.webSearches.first?.resultCount == 1)
+  #expect(
+    response.webSearches.first?.results
+      == [ChatWebSearchResult(url: "https://anthropic.com", title: "Anthropic")]
+  )
   #expect(response.usage?.webSearchCount == 1)
   #expect(response.usage?.hasUnpricedCharges == true)
   #expect(activities.contains(where: { $0.id == "srv_1" && $0.status == .searching }))
@@ -354,6 +370,7 @@ private func sampleFunctionTool() -> ChatToolDefinition {
   #expect(tools.contains(.object(["google_search": .object([:])])))
   #expect(result.webSearches.count == 2)
   #expect(result.webSearches.map(\.query) == ["swift concurrency", "xcode 26"])
+  #expect(result.webSearches.allSatisfy { $0.results == nil })
   #expect(result.usage?.webSearchCount == 2)
   #expect(result.usage?.hasUnpricedCharges == true)
 
@@ -633,6 +650,40 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     account: webSearchAccount(kind: .gemini, providerID: BuiltInProviders.geminiID)
   )
   #expect(geminiResponse.citations.first?.endIndex == expectedUTF16End)
+  #expect(
+    geminiResponse.webSearches.first?.results
+      == [ChatWebSearchResult(url: "https://www.theinformation.com", title: "The Information")]
+  )
+}
+
+@Test func webSearchActivityDecodesLegacyPayloadsAndMergesDeduplicatedResults() throws {
+  let legacyJSON = Data(#"{"id":"ws_legacy","query":"swift","status":"completed","resultCount":3}"#.utf8)
+  let decoded = try JSONDecoder.provider.decode(ChatWebSearchActivity.self, from: legacyJSON)
+  #expect(decoded.id == "ws_legacy")
+  #expect(decoded.resultCount == 3)
+  #expect(decoded.results == nil)
+
+  let initial = ChatWebSearchActivity(id: "ws_1", query: "terminal tabs", status: .searching)
+  let update = ChatWebSearchActivity(
+    id: "ws_1",
+    query: nil,
+    status: .completed,
+    results: [
+      ChatWebSearchResult(url: "https://itldc.com/post", title: nil),
+      ChatWebSearchResult(url: "https://itldc.com/post#top", title: "Best Mac Terminal Apps"),
+      ChatWebSearchResult(url: "https://docs.warp.dev/tabs", title: "Vertical Tabs"),
+    ]
+  )
+  let merged = initial.merging(update)
+  #expect(merged.query == "terminal tabs")
+  #expect(merged.status == .completed)
+  #expect(merged.resultCount == 2)
+  #expect(
+    merged.results == [
+      ChatWebSearchResult(url: "https://itldc.com/post", title: "Best Mac Terminal Apps"),
+      ChatWebSearchResult(url: "https://docs.warp.dev/tabs", title: "Vertical Tabs"),
+    ]
+  )
 }
 
 private extension JSONValue {

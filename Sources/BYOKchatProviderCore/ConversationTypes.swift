@@ -306,22 +306,90 @@ public enum ChatWebSearchStatus: String, Codable, Sendable, Equatable, Hashable 
   case failed
 }
 
+public struct ChatWebSearchResult: Codable, Sendable, Equatable, Hashable, Identifiable {
+  public var url: String
+  public var title: String?
+
+  public var id: String { url }
+
+  public init(url: String, title: String? = nil) {
+    self.url = url
+    self.title = title
+  }
+}
+
 public struct ChatWebSearchActivity: Codable, Sendable, Equatable, Hashable, Identifiable {
   public var id: String
   public var query: String?
   public var status: ChatWebSearchStatus
   public var resultCount: Int?
+  public var results: [ChatWebSearchResult]?
 
   public init(
     id: String = UUID().uuidString.lowercased(),
     query: String? = nil,
     status: ChatWebSearchStatus = .searching,
-    resultCount: Int? = nil
+    resultCount: Int? = nil,
+    results: [ChatWebSearchResult]? = nil
   ) {
     self.id = id
     self.query = query
     self.status = status
     self.resultCount = resultCount
+    self.results = results
+  }
+
+  /// Deduplicates search results by normalized URL while preserving order
+  /// and filling in a missing title if a later duplicate provides one.
+  public static func deduplicatedResults(_ results: [ChatWebSearchResult]) -> [ChatWebSearchResult] {
+    var output: [ChatWebSearchResult] = []
+    var indexByKey: [String: Int] = [:]
+    for raw in results {
+      let trimmedURL = raw.url.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard !trimmedURL.isEmpty else { continue }
+      let trimmedTitle = raw.title?.trimmingCharacters(in: .whitespacesAndNewlines)
+      let normalizedTitle = trimmedTitle?.isEmpty == false ? trimmedTitle : nil
+      let key = normalizedDeduplicationKey(for: trimmedURL)
+      if let existingIndex = indexByKey[key] {
+        if output[existingIndex].title == nil, let normalizedTitle {
+          output[existingIndex].title = normalizedTitle
+        }
+      } else {
+        indexByKey[key] = output.count
+        output.append(ChatWebSearchResult(url: trimmedURL, title: normalizedTitle))
+      }
+    }
+    return output
+  }
+
+  /// Merges a newer update for the same search activity ID into an existing entry.
+  public func merging(_ newer: ChatWebSearchActivity) -> ChatWebSearchActivity {
+    var merged = self
+    if let query = newer.query, !query.isEmpty { merged.query = query }
+    merged.status = newer.status
+    if let incomingResults = newer.results, !incomingResults.isEmpty {
+      let combined = Self.deduplicatedResults((merged.results ?? []) + incomingResults)
+      merged.results = combined.isEmpty ? nil : combined
+      if let combinedCount = merged.results?.count {
+        merged.resultCount = combinedCount
+      }
+    } else if let count = newer.resultCount {
+      merged.resultCount = count
+    }
+    return merged
+  }
+
+  private static func normalizedDeduplicationKey(for rawURL: String) -> String {
+    guard var components = URLComponents(string: rawURL) else {
+      return rawURL.lowercased()
+    }
+    components.scheme = components.scheme?.lowercased()
+    components.host = components.host?.lowercased()
+    components.fragment = nil
+    if components.path == "/" {
+      components.path = ""
+    }
+    return components.string ?? rawURL.lowercased()
   }
 }
 

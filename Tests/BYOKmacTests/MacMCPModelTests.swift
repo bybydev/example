@@ -825,6 +825,23 @@ struct MacMCPModelTests {
     #expect(searchOnly.primaryIconName == "globe")
     #expect(MacAssistantActivityTimeline.summaryLabel(for: searchOnly) == "Searched the web")
   }
+
+  @Test func webSearchPresentationFiltersInvalidURLsStripsWWWAndFallsBackTitle() {
+    let items = MacWebSearchPresentation.items(from: [
+      ChatWebSearchResult(url: "https://www.docs.warp.dev/tabs", title: "Vertical Tabs"),
+      ChatWebSearchResult(url: "https://www.docs.warp.dev/tabs#section", title: "Duplicate"),
+      ChatWebSearchResult(url: "https://github.com/swiftlang/swift", title: nil),
+      ChatWebSearchResult(url: "https://www.example.com/", title: "   "),
+      ChatWebSearchResult(url: "javascript:alert(1)", title: "Unsafe"),
+    ])
+    #expect(items.count == 3)
+    #expect(items[0].title == "Vertical Tabs")
+    #expect(items[0].domain == "docs.warp.dev")
+    #expect(items[1].title == "github.com/swiftlang/swift")
+    #expect(items[1].domain == "github.com")
+    #expect(items[2].title == "example.com")
+    #expect(items[2].domain == "example.com")
+  }
 }
 
 @MainActor

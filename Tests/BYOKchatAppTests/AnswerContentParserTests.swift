@@ -695,6 +695,22 @@ struct AnswerContentParserTests {
     #expect(webSearchAndTools.hasFailures == true)
   }
 
+  @Test("Normalizes web search results for tight-width iOS presentation")
+  func webSearchPresentationNormalizesResults() {
+    let items = ChatWebSearchPresentation.items(from: [
+      ChatWebSearchResult(url: "https://www.dev.to/post", title: "Best Terminal for Mac"),
+      ChatWebSearchResult(url: "https://www.dev.to/post#comments", title: "Duplicate"),
+      ChatWebSearchResult(url: "https://docs.warp.dev/features/tabs", title: nil),
+      ChatWebSearchResult(url: "file:///etc/passwd", title: "Local"),
+    ])
+    #expect(items.count == 2)
+    #expect(items[0].title == "Best Terminal for Mac")
+    #expect(items[0].domain == "dev.to")
+    #expect(items[0].answerSource.displayTitle == "Best Terminal for Mac")
+    #expect(items[1].title == "docs.warp.dev/features/tabs")
+    #expect(items[1].domain == "docs.warp.dev")
+  }
+
   @Test("Defers inline LaTeX only for the actively streaming trailing segment")
   func streamingInlineLaTeXGating() {
     // Completed messages always allow inline LaTeX on every segment.

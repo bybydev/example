@@ -1832,10 +1832,76 @@ private struct ChatAssistantActivityTimelineView: View {
   }
 }
 
+nonisolated struct ChatWebSearchResultItem: Identifiable, Equatable, Hashable, Sendable {
+  let url: URL
+  let title: String
+  let domain: String
+
+  var id: String { url.absoluteString }
+
+  var answerSource: AnswerSource {
+    AnswerSource(url: url, title: title)
+  }
+}
+
+nonisolated enum ChatWebSearchPresentation {
+  static func items(from results: [ChatWebSearchResult]?) -> [ChatWebSearchResultItem] {
+    guard let results, !results.isEmpty else { return [] }
+    let deduplicated = ChatWebSearchActivity.deduplicatedResults(results)
+    var items: [ChatWebSearchResultItem] = []
+    items.reserveCapacity(deduplicated.count)
+    for result in deduplicated {
+      guard let url = URL(string: result.url), AnswerContentParser.isValidBrowsableURL(url) else {
+        continue
+      }
+      let rawHost = url.host(percentEncoded: false) ?? url.host ?? url.absoluteString
+      let domain = rawHost.lowercased().hasPrefix("www.") ? String(rawHost.dropFirst(4)) : rawHost
+      let trimmedTitle = result.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+      let title: String
+      if !trimmedTitle.isEmpty {
+        title = trimmedTitle
+      } else if let path = displayPath(for: url) {
+        title = "\(domain)\(path)"
+      } else {
+        title = domain
+      }
+      items.append(ChatWebSearchResultItem(url: url, title: title, domain: domain))
+    }
+    return items
+  }
+
+  private static func displayPath(for url: URL) -> String? {
+    guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+      return nil
+    }
+    let rawPath = components.path
+    let hasMeaningfulPath = !rawPath.isEmpty && rawPath != "/"
+    let query = components.query.flatMap { $0.isEmpty ? nil : "?\($0)" } ?? ""
+    guard hasMeaningfulPath || !query.isEmpty else { return nil }
+    return (hasMeaningfulPath ? rawPath : "") + query
+  }
+}
+
 private struct ChatWebSearchActivityRow: View {
   let activity: ChatWebSearchActivity
 
   @Environment(\.appFoundationTheme) private var theme
+  @State private var isExpanded = false
+
+  private var resultItems: [ChatWebSearchResultItem] {
+    ChatWebSearchPresentation.items(from: activity.results)
+  }
+
+  private var hasExpandableResults: Bool {
+    !resultItems.isEmpty
+  }
+
+  private var effectiveResultCount: Int? {
+    if !resultItems.isEmpty {
+      return resultItems.count
+    }
+    return activity.resultCount
+  }
 
   private var labelText: String {
     if activity.status == .searching {
@@ -1850,8 +1916,48 @@ private struct ChatWebSearchActivityRow: View {
     return activity.status == .failed ? "Web search" : "Searched the web"
   }
 
+  private var accessibilitySummary: String {
+    if let count = effectiveResultCount, count > 0, activity.status == .completed {
+      return "\(labelText), \(count) \(count == 1 ? "result" : "results")"
+    }
+    if activity.status == .failed {
+      return "\(labelText), Failed"
+    }
+    return labelText
+  }
+
   var body: some View {
-    HStack(spacing: 6) {
+    if hasExpandableResults {
+      VStack(alignment: .leading, spacing: 0) {
+        Button {
+          withAnimation(.snappy(duration: 0.2)) {
+            isExpanded.toggle()
+          }
+        } label: {
+          rowContent(interactive: true)
+            .padding(.vertical, 5)
+            .frame(minHeight: 34)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accessibilitySummary)
+        .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+
+        if isExpanded {
+          ChatWebSearchResultsCard(items: resultItems)
+            .padding(.top, 4)
+        }
+      }
+    } else {
+      rowContent(interactive: false)
+        .padding(.vertical, 3)
+    }
+  }
+
+  private func rowContent(interactive: Bool) -> some View {
+    let isHighlighted = interactive && isExpanded
+
+    return HStack(spacing: 6) {
       Group {
         if activity.status == .searching {
           ProgressView()
@@ -1860,7 +1966,9 @@ private struct ChatWebSearchActivityRow: View {
           Image(systemName: "globe")
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(
-              activity.status == .failed ? Color.orange : theme.secondaryForegroundColor
+              activity.status == .failed
+                ? Color.orange
+                : (isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
             )
         }
       }
@@ -1868,7 +1976,7 @@ private struct ChatWebSearchActivityRow: View {
 
       Text(labelText)
         .font(.system(size: 13, weight: .medium))
-        .foregroundStyle(theme.secondaryForegroundColor)
+        .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         .lineLimit(2)
 
       if activity.status == .failed {
@@ -1882,14 +1990,152 @@ private struct ChatWebSearchActivityRow: View {
         }
         .foregroundStyle(Color.orange)
         .layoutPriority(1)
-      } else if let count = activity.resultCount, count > 0, activity.status == .completed {
+      } else if let count = effectiveResultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
           .font(.system(size: 12.5))
-          .foregroundStyle(theme.secondaryForegroundColor.opacity(0.8))
+          .foregroundStyle(
+            isHighlighted
+              ? theme.primaryForegroundColor.opacity(0.8)
+              : theme.secondaryForegroundColor.opacity(0.8)
+          )
           .lineLimit(1)
+          .layoutPriority(1)
+      }
+
+      if interactive {
+        Image(systemName: "chevron.right")
+          .font(.system(size: 10.5, weight: .semibold))
+          .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
+          .rotationEffect(.degrees(isExpanded ? 90 : 0))
+          .layoutPriority(1)
       }
     }
-    .padding(.vertical, 3)
+  }
+}
+
+private struct ChatWebSearchResultsCard: View {
+  let items: [ChatWebSearchResultItem]
+
+  @Environment(\.appFoundationTheme) private var theme
+  @State private var browserDestination: BrowserDestination?
+  @State private var showingAllSheet = false
+
+  private static let maxInlineCount = 5
+
+  private var visibleItems: [ChatWebSearchResultItem] {
+    Array(items.prefix(Self.maxInlineCount))
+  }
+
+  private var hasOverflow: Bool {
+    items.count > Self.maxInlineCount
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      ForEach(Array(visibleItems.enumerated()), id: \.element.id) { index, item in
+        if index > 0 {
+          Rectangle()
+            .fill(theme.borderColor.opacity(0.6))
+            .frame(height: 0.6)
+            .padding(.leading, 41)
+        }
+
+        Button {
+          guard AnswerContentParser.isValidBrowsableURL(item.url) else { return }
+          browserDestination = BrowserDestination(url: item.url)
+        } label: {
+          HStack(spacing: 10) {
+            Image(systemName: "globe")
+              .font(.system(size: 11, weight: .medium))
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .frame(width: 22, height: 22)
+              .background(
+                theme.borderColor.opacity(0.32),
+                in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+              )
+              .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+              Text(item.title)
+                .font(.system(size: 13.5, weight: .medium))
+                .foregroundStyle(theme.primaryForegroundColor)
+                .lineLimit(1)
+                .truncationMode(.tail)
+
+              Text(item.domain)
+                .font(.system(size: 12))
+                .foregroundStyle(theme.secondaryForegroundColor)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            }
+
+            Spacer(minLength: 8)
+
+            Image(systemName: "arrow.up.right")
+              .font(.system(size: 11, weight: .semibold))
+              .foregroundStyle(theme.secondaryForegroundColor.opacity(0.75))
+              .accessibilityHidden(true)
+          }
+          .padding(.horizontal, 11)
+          .padding(.vertical, 8)
+          .frame(minHeight: 46)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+          Button("Open Link", systemImage: "arrow.up.right") {
+            guard AnswerContentParser.isValidBrowsableURL(item.url) else { return }
+            browserDestination = BrowserDestination(url: item.url)
+          }
+          Button("Copy URL", systemImage: "doc.on.doc") {
+            UIPasteboard.general.string = item.url.absoluteString
+          }
+        }
+      }
+
+      if hasOverflow {
+        Rectangle()
+          .fill(theme.borderColor.opacity(0.6))
+          .frame(height: 0.6)
+
+        Button {
+          showingAllSheet = true
+        } label: {
+          HStack(spacing: 5) {
+            Text("View all \(items.count) results")
+              .font(.system(size: 13, weight: .semibold))
+              .foregroundStyle(theme.accentColor)
+            Spacer(minLength: 6)
+            Image(systemName: "chevron.right")
+              .font(.system(size: 10.5, weight: .semibold))
+              .foregroundStyle(theme.accentColor.opacity(0.85))
+          }
+          .padding(.horizontal, 11)
+          .frame(minHeight: 40)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(
+      theme.surfaceColor,
+      in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+    )
+    .overlay {
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .stroke(theme.borderColor, lineWidth: 0.6)
+    }
+    .sheet(item: $browserDestination) { destination in
+      InAppBrowserView(url: destination.url)
+        .ignoresSafeArea()
+    }
+    .sheet(isPresented: $showingAllSheet) {
+      AnswerSourcesSheet(
+        sources: items.map(\.answerSource),
+        title: "Search Results"
+      )
+    }
   }
 }
 

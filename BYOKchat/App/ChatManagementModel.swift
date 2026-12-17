@@ -1343,11 +1343,7 @@ final class ChatManagementModel {
     case .webSearchActivity(let messageID, let activity):
       updateStreamTarget(messageID, conversationID: conversationID) { live in
         if let index = live.webSearches.firstIndex(where: { $0.id == activity.id }) {
-          var merged = live.webSearches[index]
-          if let query = activity.query, !query.isEmpty { merged.query = query }
-          merged.status = activity.status
-          if let count = activity.resultCount { merged.resultCount = count }
-          live.webSearches[index] = merged
+          live.webSearches[index] = live.webSearches[index].merging(activity)
         } else {
           live.webSearches.append(activity)
         }

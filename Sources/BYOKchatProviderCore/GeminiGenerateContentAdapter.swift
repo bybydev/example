@@ -418,7 +418,13 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
         citations.append(citation)
       }
       for search in extractWebSearches(from: grounding) {
-        if !webSearches.contains(where: { $0.id == search.id }) {
+        if let index = webSearches.firstIndex(where: { $0.id == search.id }) {
+          let merged = webSearches[index].merging(search)
+          if merged != webSearches[index] {
+            webSearches[index] = merged
+            continuation.yield(.webSearchActivity(merged))
+          }
+        } else {
           webSearches.append(search)
           continuation.yield(.webSearchActivity(search))
         }
@@ -797,34 +803,62 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
   }
 
   private func extractWebSearches(from metadata: GeminiGroundingMetadata) -> [ChatWebSearchActivity] {
-    var searches: [ChatWebSearchActivity] = []
+    let chunkResults = ChatWebSearchActivity.deduplicatedResults(
+      (metadata.groundingChunks ?? []).compactMap { chunk -> ChatWebSearchResult? in
+        guard let web = chunk.web,
+          let uri = web.uri?.trimmingCharacters(in: .whitespacesAndNewlines),
+          !uri.isEmpty
+        else { return nil }
+        return ChatWebSearchResult(url: uri, title: web.title)
+      }
+    )
+
+    var queries: [String] = []
+    var seenIDs: Set<String> = []
     for rawQuery in metadata.webSearchQueries ?? [] {
       let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
       guard !query.isEmpty else { continue }
       let id = "gemini-search-\(query.lowercased())"
-      if !searches.contains(where: { $0.id == id }) {
-        searches.append(
-          ChatWebSearchActivity(id: id, query: query, status: .completed)
+      if seenIDs.insert(id).inserted {
+        queries.append(query)
+      }
+    }
+
+    if queries.count == 1, let onlyQuery = queries.first {
+      return [
+        ChatWebSearchActivity(
+          id: "gemini-search-\(onlyQuery.lowercased())",
+          query: onlyQuery,
+          status: .completed,
+          resultCount: chunkResults.isEmpty ? nil : chunkResults.count,
+          results: chunkResults.isEmpty ? nil : chunkResults
+        )
+      ]
+    }
+
+    if !queries.isEmpty {
+      return queries.map { query in
+        ChatWebSearchActivity(
+          id: "gemini-search-\(query.lowercased())",
+          query: query,
+          status: .completed
         )
       }
     }
-    if searches.isEmpty {
-      let webChunkCount = (metadata.groundingChunks ?? []).filter {
-        let uri = $0.web?.uri?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return !uri.isEmpty
-      }.count
-      if webChunkCount > 0 {
-        searches.append(
-          ChatWebSearchActivity(
-            id: "gemini-search-grounded",
-            query: nil,
-            status: .completed,
-            resultCount: webChunkCount
-          )
+
+    if !chunkResults.isEmpty {
+      return [
+        ChatWebSearchActivity(
+          id: "gemini-search-grounded",
+          query: nil,
+          status: .completed,
+          resultCount: chunkResults.count,
+          results: chunkResults
         )
-      }
+      ]
     }
-    return searches
+
+    return []
   }
 
   private func extractCitations(

@@ -896,10 +896,73 @@ private struct MacAssistantActivityTimelineView: View {
   }
 }
 
+nonisolated struct MacWebSearchResultItem: Identifiable, Equatable, Hashable, Sendable {
+  let url: URL
+  let title: String
+  let domain: String
+
+  var id: String { url.absoluteString }
+}
+
+nonisolated enum MacWebSearchPresentation {
+  static func items(from results: [ChatWebSearchResult]?) -> [MacWebSearchResultItem] {
+    guard let results, !results.isEmpty else { return [] }
+    let deduplicated = ChatWebSearchActivity.deduplicatedResults(results)
+    var items: [MacWebSearchResultItem] = []
+    items.reserveCapacity(deduplicated.count)
+    for result in deduplicated {
+      guard let url = URL(string: result.url), MacAnswerContentParser.isValidBrowsableURL(url) else {
+        continue
+      }
+      let rawHost = url.host(percentEncoded: false) ?? url.host ?? url.absoluteString
+      let domain = rawHost.lowercased().hasPrefix("www.") ? String(rawHost.dropFirst(4)) : rawHost
+      let trimmedTitle = result.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+      let title: String
+      if !trimmedTitle.isEmpty {
+        title = trimmedTitle
+      } else if let path = displayPath(for: url) {
+        title = "\(domain)\(path)"
+      } else {
+        title = domain
+      }
+      items.append(MacWebSearchResultItem(url: url, title: title, domain: domain))
+    }
+    return items
+  }
+
+  private static func displayPath(for url: URL) -> String? {
+    guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+      return nil
+    }
+    let rawPath = components.path
+    let hasMeaningfulPath = !rawPath.isEmpty && rawPath != "/"
+    let query = components.query.flatMap { $0.isEmpty ? nil : "?\($0)" } ?? ""
+    guard hasMeaningfulPath || !query.isEmpty else { return nil }
+    return (hasMeaningfulPath ? rawPath : "") + query
+  }
+}
+
 private struct MacWebSearchActivityRow: View {
   let activity: ChatWebSearchActivity
 
   @Environment(\.macAppTheme) private var theme
+  @State private var isExpanded = false
+  @State private var isHeaderHovered = false
+
+  private var resultItems: [MacWebSearchResultItem] {
+    MacWebSearchPresentation.items(from: activity.results)
+  }
+
+  private var hasExpandableResults: Bool {
+    !resultItems.isEmpty
+  }
+
+  private var effectiveResultCount: Int? {
+    if !resultItems.isEmpty {
+      return resultItems.count
+    }
+    return activity.resultCount
+  }
 
   private var labelText: String {
     if activity.status == .searching {
@@ -914,8 +977,57 @@ private struct MacWebSearchActivityRow: View {
     return activity.status == .failed ? "Web search" : "Searched the web"
   }
 
+  private var accessibilitySummary: String {
+    if let count = effectiveResultCount, count > 0, activity.status == .completed {
+      return "\(labelText), \(count) \(count == 1 ? "result" : "results")"
+    }
+    if activity.status == .failed {
+      return "\(labelText), Failed"
+    }
+    return labelText
+  }
+
   var body: some View {
-    HStack(spacing: 6) {
+    if hasExpandableResults {
+      VStack(alignment: .leading, spacing: 0) {
+        Button {
+          isExpanded.toggle()
+        } label: {
+          rowContent(interactive: true)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 4)
+            .background(
+              Color.primary.opacity(isHeaderHovered ? MacDesignTokens.Control.hoverOpacity : 0),
+              in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+            )
+            .contentShape(Rectangle())
+            .padding(.leading, -6)
+            .animation(
+              .easeOut(duration: MacDesignTokens.Control.interactionDuration),
+              value: isHeaderHovered
+            )
+        }
+        .buttonStyle(.plain)
+        .onHover { isHeaderHovered = $0 }
+        .accessibilityLabel(accessibilitySummary)
+        .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+
+        if isExpanded {
+          MacWebSearchResultsCard(items: resultItems)
+            .padding(.top, 5)
+        }
+      }
+      .animation(.easeOut(duration: 0.15), value: isExpanded)
+    } else {
+      rowContent(interactive: false)
+        .padding(.vertical, 2)
+    }
+  }
+
+  private func rowContent(interactive: Bool) -> some View {
+    let isHighlighted = interactive && (isHeaderHovered || isExpanded)
+
+    return HStack(spacing: 6) {
       Group {
         if activity.status == .searching {
           ProgressView()
@@ -923,14 +1035,18 @@ private struct MacWebSearchActivityRow: View {
         } else {
           Image(systemName: "globe")
             .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(activity.status == .failed ? Color.orange : theme.textMuted)
+            .foregroundStyle(
+              activity.status == .failed
+                ? Color.orange
+                : (isHighlighted ? theme.textPrimary : theme.textMuted)
+            )
         }
       }
       .frame(width: 13, height: 13)
 
       Text(labelText)
         .font(.caption.weight(.medium))
-        .foregroundStyle(theme.textMuted)
+        .foregroundStyle(isHighlighted ? theme.textPrimary : theme.textMuted)
         .lineLimit(2)
 
       if activity.status == .failed {
@@ -944,14 +1060,283 @@ private struct MacWebSearchActivityRow: View {
         }
         .foregroundStyle(Color.orange)
         .layoutPriority(1)
-      } else if let count = activity.resultCount, count > 0, activity.status == .completed {
+      } else if let count = effectiveResultCount, count > 0, activity.status == .completed {
         Text("· \(count) \(count == 1 ? "result" : "results")")
           .font(.caption)
-          .foregroundStyle(theme.textMuted.opacity(0.8))
+          .foregroundStyle(isHighlighted ? theme.textPrimary.opacity(0.8) : theme.textMuted.opacity(0.8))
           .lineLimit(1)
+          .layoutPriority(1)
+      }
+
+      if interactive {
+        Image(systemName: "chevron.right")
+          .font(.system(size: 9.5, weight: .semibold))
+          .foregroundStyle(isHighlighted ? theme.textPrimary : theme.textMuted)
+          .rotationEffect(.degrees(isExpanded ? 90 : 0))
+          .layoutPriority(1)
       }
     }
-    .padding(.vertical, 2)
+  }
+}
+
+private struct MacWebSearchResultsCard: View {
+  let items: [MacWebSearchResultItem]
+
+  @Environment(\.macAppTheme) private var theme
+  @State private var copiedItemID: String?
+  @State private var copiedAll = false
+  @State private var copyFeedbackRevision = 0
+  @State private var isCompactWidth = false
+
+  private static let scrollThreshold = 7
+  private static let maxListHeight: CGFloat = 248
+  private static let compactWidthThreshold: CGFloat = 360
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      headerBar
+
+      Rectangle()
+        .fill(theme.separator.opacity(0.6))
+        .frame(height: 1)
+
+      if items.count > Self.scrollThreshold {
+        ScrollView {
+          resultRows
+        }
+        .frame(maxHeight: Self.maxListHeight)
+      } else {
+        resultRows
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(
+      theme.surface,
+      in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.medium, style: .continuous)
+    )
+    .overlay {
+      RoundedRectangle(cornerRadius: MacDesignTokens.Radius.medium, style: .continuous)
+        .stroke(theme.separator.opacity(0.75), lineWidth: 0.75)
+    }
+    .onGeometryChange(for: Bool.self) { proxy in
+      proxy.size.width > 0 && proxy.size.width < Self.compactWidthThreshold
+    } action: { compact in
+      isCompactWidth = compact
+    }
+    .task(id: copyFeedbackRevision) {
+      guard copyFeedbackRevision > 0 else { return }
+      try? await Task.sleep(for: .seconds(1.4))
+      guard !Task.isCancelled else { return }
+      withAnimation(.easeOut(duration: 0.16)) {
+        copiedItemID = nil
+        copiedAll = false
+      }
+    }
+  }
+
+  private var headerBar: some View {
+    HStack(spacing: 6) {
+      Text("Results")
+        .font(.system(size: 11, weight: .semibold))
+        .foregroundStyle(theme.textMuted)
+
+      Text("·")
+        .font(.system(size: 11, weight: .medium))
+        .foregroundStyle(theme.textMuted.opacity(0.55))
+
+      Text("\(items.count)")
+        .font(.system(size: 11, weight: .medium))
+        .monospacedDigit()
+        .foregroundStyle(theme.textMuted.opacity(0.85))
+
+      Spacer(minLength: 8)
+
+      MacWebSearchCopyAllButton(isCopied: copiedAll) {
+        copyAllLinks()
+      }
+    }
+    .padding(.horizontal, 10)
+    .padding(.vertical, 6)
+  }
+
+  private var resultRows: some View {
+    VStack(alignment: .leading, spacing: 1) {
+      ForEach(items) { item in
+        MacWebSearchResultRow(
+          item: item,
+          isCompactWidth: isCompactWidth,
+          isCopied: copiedItemID == item.id,
+          open: { openItem(item) },
+          copy: { copyItem(item) }
+        )
+      }
+    }
+    .padding(5)
+  }
+
+  private func openItem(_ item: MacWebSearchResultItem) {
+    guard MacAnswerContentParser.isValidBrowsableURL(item.url) else { return }
+    NSWorkspace.shared.open(item.url)
+  }
+
+  private func copyItem(_ item: MacWebSearchResultItem) {
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(item.url.absoluteString, forType: .string)
+    withAnimation(.easeOut(duration: 0.16)) {
+      copiedAll = false
+      copiedItemID = item.id
+    }
+    copyFeedbackRevision += 1
+  }
+
+  private func copyAllLinks() {
+    let payload = items.map(\.url.absoluteString).joined(separator: "\n")
+    guard !payload.isEmpty else { return }
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(payload, forType: .string)
+    withAnimation(.easeOut(duration: 0.16)) {
+      copiedItemID = nil
+      copiedAll = true
+    }
+    copyFeedbackRevision += 1
+  }
+}
+
+private struct MacWebSearchCopyAllButton: View {
+  let isCopied: Bool
+  let action: () -> Void
+
+  @Environment(\.macAppTheme) private var theme
+  @State private var isHovered = false
+
+  var body: some View {
+    Button(action: action) {
+      HStack(spacing: 4) {
+        Image(systemName: isCopied ? "checkmark" : "doc.on.doc")
+          .font(.system(size: 10, weight: .semibold))
+        Text(isCopied ? "Copied" : "Copy All")
+          .font(.system(size: 10.5, weight: .medium))
+      }
+      .foregroundStyle(isCopied ? theme.accent : (isHovered ? theme.textPrimary : theme.textMuted))
+      .padding(.horizontal, 6)
+      .padding(.vertical, 2.5)
+      .background(
+        isHovered ? theme.selection.opacity(0.6) : Color.clear,
+        in: RoundedRectangle(cornerRadius: 5, style: .continuous)
+      )
+      .contentShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+    }
+    .buttonStyle(.plain)
+    .onHover { isHovered = $0 }
+    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
+    .help("Copy all result URLs")
+  }
+}
+
+private struct MacWebSearchResultRow: View {
+  let item: MacWebSearchResultItem
+  let isCompactWidth: Bool
+  let isCopied: Bool
+  let open: () -> Void
+  let copy: () -> Void
+
+  @Environment(\.macAppTheme) private var theme
+  @State private var isHovered = false
+
+  var body: some View {
+    HStack(spacing: 8) {
+      Button(action: open) {
+        HStack(spacing: 8) {
+          Image(systemName: "globe")
+            .font(.system(size: 10, weight: .medium))
+            .foregroundStyle(isHovered ? theme.textPrimary : theme.textMuted)
+            .frame(width: 18, height: 18)
+            .background(
+              Color.primary.opacity(isHovered ? 0.08 : 0.05),
+              in: RoundedRectangle(cornerRadius: 4.5, style: .continuous)
+            )
+            .accessibilityHidden(true)
+
+          if isCompactWidth {
+            VStack(alignment: .leading, spacing: 1.5) {
+              Text(item.title)
+                .font(.system(size: 12.5, weight: .medium))
+                .foregroundStyle(theme.textPrimary)
+                .lineLimit(1)
+                .truncationMode(.tail)
+
+              Text(item.domain)
+                .font(.system(size: 11))
+                .foregroundStyle(theme.textMuted)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            }
+
+            Spacer(minLength: 4)
+          } else {
+            Text(item.title)
+              .font(.system(size: 12.5, weight: .medium))
+              .foregroundStyle(theme.textPrimary)
+              .lineLimit(1)
+              .truncationMode(.tail)
+
+            Spacer(minLength: 14)
+
+            Text(item.domain)
+              .font(.system(size: 11.5))
+              .foregroundStyle(isHovered ? theme.textPrimary.opacity(0.75) : theme.textMuted)
+              .lineLimit(1)
+              .truncationMode(.middle)
+              .layoutPriority(1)
+              .frame(maxWidth: 180, alignment: .trailing)
+          }
+        }
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .help("\(item.title) (\(item.url.absoluteString))")
+
+      if isHovered || isCopied {
+        Button(isCopied ? "Copied" : "Copy URL", systemImage: isCopied ? "checkmark" : "doc.on.doc") {
+          copy()
+        }
+        .labelStyle(.iconOnly)
+        .font(.system(size: 10.5, weight: .medium))
+        .foregroundStyle(isCopied ? theme.accent : theme.textMuted)
+        .frame(width: 22, height: 22)
+        .contentShape(Rectangle())
+        .buttonStyle(.plain)
+        .help(isCopied ? "Copied URL" : "Copy URL")
+      } else {
+        Image(systemName: "arrow.up.right")
+          .font(.system(size: 9.5, weight: .semibold))
+          .foregroundStyle(theme.textMuted.opacity(0.45))
+          .frame(width: 22, height: 22)
+          .accessibilityHidden(true)
+      }
+    }
+    .padding(.horizontal, 7)
+    .padding(.vertical, isCompactWidth ? 5.5 : 4.5)
+    .background(
+      isHovered ? theme.selection.opacity(0.55) : Color.clear,
+      in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.small, style: .continuous)
+    )
+    .contentShape(
+      RoundedRectangle(cornerRadius: MacDesignTokens.Radius.small, style: .continuous)
+    )
+    .onHover { isHovered = $0 }
+    .animation(
+      .easeOut(duration: MacDesignTokens.Control.interactionDuration),
+      value: isHovered
+    )
+    .contextMenu {
+      Button("Open in Browser", systemImage: "arrow.up.right") {
+        open()
+      }
+      Button("Copy URL", systemImage: "doc.on.doc") {
+        copy()
+      }
+    }
   }
 }
 

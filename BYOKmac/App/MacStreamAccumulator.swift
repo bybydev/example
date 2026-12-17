@@ -39,11 +39,7 @@ actor MacStreamAccumulator {
   func upsertWebSearch(_ activity: ChatWebSearchActivity, for messageID: ChatMessageID) -> Bool {
     var snapshot = snapshots[messageID, default: .init()]
     if let index = snapshot.webSearches.firstIndex(where: { $0.id == activity.id }) {
-      var merged = snapshot.webSearches[index]
-      if let query = activity.query, !query.isEmpty { merged.query = query }
-      merged.status = activity.status
-      if let count = activity.resultCount { merged.resultCount = count }
-      snapshot.webSearches[index] = merged
+      snapshot.webSearches[index] = snapshot.webSearches[index].merging(activity)
     } else {
       snapshot.webSearches.append(activity)
     }

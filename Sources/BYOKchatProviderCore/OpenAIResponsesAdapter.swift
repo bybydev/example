@@ -321,9 +321,10 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
       "store": .bool(false),
       "stream": .bool(streaming),
     ]
+    var includeItems: [JSONValue] = []
     if isFirstPartyOpenAI && modelSupportsReasoning(request.model.rawValue) {
       // Required to replay reasoning items when BYOKchat manages history locally.
-      body["include"] = .array([.string("reasoning.encrypted_content")])
+      includeItems.append(.string("reasoning.encrypted_content"))
     }
 
     var tools = request.tools.map(toolValue)
@@ -337,6 +338,10 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
       ) != nil
     {
       tools.append(.object(["type": .string("web_search")]))
+      includeItems.append(.string("web_search_call.action.sources"))
+    }
+    if !includeItems.isEmpty {
+      body["include"] = .array(includeItems)
     }
     if !tools.isEmpty {
       body["tools"] = .array(tools)
@@ -723,7 +728,22 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     case "in_progress", "searching": .searching
     default: .completed
     }
-    return ChatWebSearchActivity(id: id, query: query, status: status)
+    let rawSources = action?["sources"]?.arrayValue ?? object["sources"]?.arrayValue ?? []
+    let parsedResults = rawSources.compactMap { item -> ChatWebSearchResult? in
+      guard let dict = item.objectValue,
+        let url = dict["url"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines),
+        !url.isEmpty
+      else { return nil }
+      return ChatWebSearchResult(url: url, title: dict["title"]?.stringValue)
+    }
+    let results = ChatWebSearchActivity.deduplicatedResults(parsedResults)
+    return ChatWebSearchActivity(
+      id: id,
+      query: query,
+      status: status,
+      resultCount: results.isEmpty ? nil : results.count,
+      results: results.isEmpty ? nil : results
+    )
   }
 
   private static func replayableOutputItems(_ items: [JSONValue]) -> [JSONValue] {
