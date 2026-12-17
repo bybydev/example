@@ -359,6 +359,10 @@ struct MacProjectsWorkspaceView: View {
 
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
+            if showsFreeLimitBanner {
+              freeLimitBanner
+            }
+
             if visibleProjects.isEmpty {
               ContentUnavailableView.search(text: trimmedSearchQuery)
                 .frame(maxWidth: .infinity)
@@ -413,6 +417,43 @@ struct MacProjectsWorkspaceView: View {
     .padding(.horizontal, 16)
     .frame(height: 54)
     .background(MacDesignTokens.Colors.surface.opacity(0.45))
+  }
+
+  private var showsFreeLimitBanner: Bool {
+    MacProAccess.projectCapacityDecision(currentCount: workspace.projects.count) == .requiresPro
+  }
+
+  private var freeLimitBanner: some View {
+    HStack(alignment: .center, spacing: 14) {
+      Image(systemName: "crown.fill")
+        .font(.system(size: 16, weight: .semibold))
+        .foregroundStyle(MacDesignTokens.Colors.accent)
+        .frame(width: 32, height: 32)
+        .background(MacDesignTokens.Colors.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+        .accessibilityHidden(true)
+
+      VStack(alignment: .leading, spacing: 3) {
+        Text("Free includes 1 project")
+          .font(.system(size: 13.5, weight: .semibold))
+          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
+        Text("Upgrade to BYOK Pro to organize chats, sources, prompts, models, and tools across unlimited projects.")
+          .font(.caption)
+          .foregroundStyle(MacDesignTokens.Colors.textMuted)
+      }
+
+      Spacer(minLength: 12)
+
+      Button("Upgrade") {
+        MacProAccess.requestUpgrade(.projects)
+      }
+      .buttonStyle(MacActionButtonStyle(.primary, size: .small))
+    }
+    .padding(13)
+    .background(MacDesignTokens.Colors.surface, in: RoundedRectangle(cornerRadius: 10))
+    .overlay {
+      RoundedRectangle(cornerRadius: 10)
+        .stroke(MacDesignTokens.Colors.separator.opacity(0.75), lineWidth: 0.5)
+    }
   }
 
   private func beginNewProject() {

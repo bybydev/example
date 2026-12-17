@@ -15,8 +15,10 @@ struct SidebarProjectsView: View {
 
   @Environment(\.appFoundationTheme) private var theme
   @Environment(PurchaseManager.self) private var purchaseManager
+  @Environment(AppModel.self) private var appModel: AppModel?
   @State private var showNewProjectEditor = false
   @State private var showProUpsell = false
+  @State private var showPaywall = false
   @State private var pendingDelete: ChatProject?
 
   var body: some View {
@@ -32,6 +34,10 @@ struct SidebarProjectsView: View {
         }
       } else {
         List {
+          if showsFreeLimitSection {
+            freeLimitSection
+          }
+
           Section {
             ForEach(projects.projects) { project in
               NavigationLink(value: AppRoute.project(project.id)) {
@@ -105,6 +111,15 @@ struct SidebarProjectsView: View {
     .sheet(isPresented: $showProUpsell) {
       BYOKProUpsellFlow(feature: .projects)
     }
+    .sheet(isPresented: $showPaywall) {
+      ProPaywallView(
+        purchases: purchaseManager,
+        configuration: BYOKPurchaseStore.paywallConfiguration,
+        initialSelectedProductID: BYOKPurchaseStore.yearlyProductID
+      )
+      .environment(purchaseManager)
+      .presentationDragIndicator(.visible)
+    }
     .confirmationDialog(
       deleteConfirmationTitle,
       isPresented: Binding(
@@ -125,6 +140,37 @@ struct SidebarProjectsView: View {
       Text("Chats in this project will be kept and moved back to standalone chats.")
     }
     .projectErrorPresenter(projects)
+  }
+
+  private var showsFreeLimitSection: Bool {
+    !BYOKProAccess.canCreateProject(
+      currentCount: projects.projects.count,
+      hasPro: purchaseManager.hasPro
+    )
+  }
+
+  private var freeLimitSection: some View {
+    Section {
+      VStack(alignment: .leading, spacing: 12) {
+        Text(
+          "Free includes 1 project. Upgrade to BYOK Pro to organize chats, files, prompts, models, and tools across unlimited projects."
+        )
+        .font(.subheadline)
+        .foregroundStyle(theme.secondaryForegroundColor)
+        .fixedSize(horizontal: false, vertical: true)
+
+        Button("Upgrade") {
+          appModel?.reviewPrompt.recordPaywallShown()
+          BYOKAppAnalytics.track(.upgradeRequested, dimension: .init(feature: .projects))
+          showPaywall = true
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(theme.accentColor)
+        .controlSize(.small)
+      }
+      .padding(.vertical, 4)
+    }
+    .listRowBackground(theme.surfaceColor)
   }
 
   private var deleteConfirmationTitle: String {
