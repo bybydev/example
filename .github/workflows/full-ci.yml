@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   full-ci:
-    name: Full unit test validation
+    name: Full unit tests & Release build
     runs-on: macos-26
     timeout-minutes: 45
 
@@ -46,29 +46,54 @@ jobs:
             url."https://x-access-token:${PRIVATE_REPO_TOKEN}@github.com/".insteadOf \
             "https://github.com/"
       - name: Show toolchain
+        shell: bash
         run: |
+          set -euo pipefail
           sw_vers
           uname -m
           xcodebuild -version
           swift --version
 
       - name: Validate model catalog
-        run: python3 scripts/validate_model_catalog.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_model_catalog.py
+
+      - name: Cache SwiftPM build artifacts
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Run package tests
-        run: swift test
+        shell: bash
+        run: |
+          set -euo pipefail
+          swift test
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - name: Ensure XcodeGen is installed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          fi
+          xcodegen --version
 
       - name: Generate Xcode project
-        run: xcodegen generate
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodegen generate
 
       - name: Cache Swift package sources
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/BYOKchat-SourcePackages
-          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Package.swift') }}
+          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Package.swift', 'Package.resolved') }}
           restore-keys: |
             byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-
 
@@ -77,34 +102,63 @@ jobs:
         id: simulator
         shell: bash
         run: |
+          set -euo pipefail
           SDK_VERSION="$(xcrun --sdk iphonesimulator --show-sdk-version)"
-          RUNTIME_ID="$(
-            xcrun simctl list runtimes -j | python3 -c 'import json, sys; sdk = sys.argv[1]; data = json.load(sys.stdin); print(next((runtime["identifier"] for runtime in data.get("runtimes", []) if runtime.get("isAvailable", True) and runtime.get("version") == sdk), ""))' "$SDK_VERSION"
-          )"
-          if [[ -z "$RUNTIME_ID" ]]; then
-            echo "error: no available simulator runtime matches iOS SDK $SDK_VERSION" >&2
-            xcrun simctl list runtimes
-            exit 1
-          fi
+          RUNTIMES_JSON="$(xcrun simctl list runtimes -j)"
+          DEVICES_JSON="$(xcrun simctl list devices available -j)"
+          SELECTED="$(
+            RUNTIMES_JSON="$RUNTIMES_JSON" DEVICES_JSON="$DEVICES_JSON" python3 - "$SDK_VERSION" <<'PY'
+          import json, os, sys
 
-          SIMULATOR_UDID="$(
-            xcrun simctl list devices available -j | python3 -c 'import json, sys; runtime = sys.argv[1]; data = json.load(sys.stdin); print(next((device["udid"] for device in data.get("devices", {}).get(runtime, []) if device.get("isAvailable") and device.get("name", "").startswith("iPhone")), ""))' "$RUNTIME_ID"
+          sdk = sys.argv[1]
+          sdk_major = sdk.split(".")[0]
+
+          def ver_tuple(v):
+            return tuple(int(p) for p in v.split(".") if p.isdigit())
+
+          runtimes = json.loads(os.environ["RUNTIMES_JSON"]).get("runtimes", [])
+          devices_by_runtime = json.loads(os.environ["DEVICES_JSON"]).get("devices", {})
+
+          ios_runtimes = [
+            r for r in runtimes
+            if r.get("isAvailable", True)
+            and (r.get("platform") == "iOS" or "iOS" in r.get("identifier", ""))
+          ]
+
+          def rank(r):
+            version = r.get("version", "")
+            tier = 2 if version == sdk else (1 if version.split(".")[0] == sdk_major else 0)
+            return (tier, ver_tuple(version))
+
+          for runtime in sorted(ios_runtimes, key=rank, reverse=True):
+            rid = runtime["identifier"]
+            iphones = [
+              d for d in devices_by_runtime.get(rid, [])
+              if d.get("isAvailable") and d.get("name", "").startswith("iPhone")
+            ]
+            if iphones:
+              print(f"{rid}|{runtime.get('version', '')}|{iphones[0]['udid']}|{iphones[0]['name']}")
+              sys.exit(0)
+          PY
           )"
-          if [[ -z "$SIMULATOR_UDID" ]]; then
-            echo "error: no available iPhone simulator found for $RUNTIME_ID" >&2
+          if [[ -z "$SELECTED" ]]; then
+            echo "error: no available iPhone simulator found for iOS SDK $SDK_VERSION" >&2
+            xcrun simctl list runtimes
             xcrun simctl list devices available
             exit 1
           fi
 
+          IFS='|' read -r RUNTIME_ID RUNTIME_VERSION SIMULATOR_UDID SIMULATOR_NAME <<< "$SELECTED"
           echo "sdk_version=$SDK_VERSION" >> "$GITHUB_OUTPUT"
           echo "runtime_id=$RUNTIME_ID" >> "$GITHUB_OUTPUT"
           echo "udid=$SIMULATOR_UDID" >> "$GITHUB_OUTPUT"
-          echo "Using iOS SDK $SDK_VERSION with simulator $SIMULATOR_UDID"
+          echo "Using iOS SDK $SDK_VERSION with $SIMULATOR_NAME (runtime $RUNTIME_VERSION, $SIMULATOR_UDID)"
 
       - name: Run iOS unit tests
         if: inputs.platform == 'iOS' || inputs.platform == 'Both'
         shell: bash
         run: |
+          set -euo pipefail
           SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
           xcodebuild test \
             -project BYOKchat.xcodeproj \
@@ -113,6 +167,24 @@ jobs:
             -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
             -derivedDataPath "$RUNNER_TEMP/BYOKchat-full-iOS" \
             -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
+            -only-testing:BYOKchatTests \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Verify iOS Release build
+        if: inputs.platform == 'iOS' || inputs.platform == 'Both'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
+          xcodebuild build \
+            -project BYOKchat.xcodeproj \
+            -scheme BYOKchat \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath "$RUNNER_TEMP/BYOKchat-full-iOS-release" \
+            -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
@@ -120,6 +192,7 @@ jobs:
         if: inputs.platform == 'macOS' || inputs.platform == 'Both'
         shell: bash
         run: |
+          set -euo pipefail
           SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
           xcodebuild test \
             -project BYOKchat.xcodeproj \
@@ -128,9 +201,28 @@ jobs:
             -destination "platform=macOS,arch=arm64" \
             -derivedDataPath "$RUNNER_TEMP/BYOKchat-full-macOS" \
             -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
+            -only-testing:BYOKmacTests \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
-      # BYOKchatScreenshots is intentionally excluded here. It is a screenshot
-      # capture suite rather than core correctness coverage and costs extra
-      # simulator time. Run it explicitly when refreshing App Store screenshots.
+      - name: Verify macOS Release build
+        if: inputs.platform == 'macOS' || inputs.platform == 'Both'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
+          xcodebuild build \
+            -project BYOKchat.xcodeproj \
+            -scheme BYOKmac \
+            -configuration Release \
+            -sdk macosx \
+            -destination "platform=macOS,arch=arm64" \
+            -derivedDataPath "$RUNNER_TEMP/BYOKchat-full-macOS-release" \
+            -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      # BYOKchatUITests / BYOKchatScreenshots is intentionally excluded here via
+      # -only-testing:BYOKchatTests. It is a screenshot capture suite rather than
+      # core correctness coverage and costs extra simulator time. Run screenshots.yml
+      # explicitly when refreshing App Store screenshots.
