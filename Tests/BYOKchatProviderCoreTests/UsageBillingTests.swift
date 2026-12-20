@@ -538,6 +538,16 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
   #expect(hydrogen.rates.input == "1.5")
   #expect(hydrogen.rates.output == "7.5")
   #expect(hydrogen.rates.cachedInput == "0.075")
+
+  let helium = try #require(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-helium", model: nil, at: active))
+  #expect(helium.rates.input == "1.5")
+  #expect(helium.rates.output == "7.5")
+  #expect(helium.rates.cachedInput == "0.075")
+
+  let flashLite35 = try #require(ModelPriceResolver.resolve(account: gemini, modelID: "gemini-3.5-flash-lite", model: nil, at: active))
+  #expect(flashLite35.rates.input == "0.3")
+  #expect(flashLite35.rates.output == "2.5")
+  #expect(flashLite35.rates.cachedInput == "0.03")
 }
 
 @Test func anthropicCurrentCatalogPricingResolvesIncludingHaikuLongContextTier() throws {

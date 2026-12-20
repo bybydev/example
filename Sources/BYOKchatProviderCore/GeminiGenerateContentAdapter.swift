@@ -130,11 +130,15 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
         parameters.formUnion(["temperature", "topP"])
       }
       if wire.thinking == true { parameters.insert("thinkingConfig") }
+      let lowerID = id.lowercased()
+      let discoveredWindowKind: ProviderContextWindowKind? =
+        (lowerID.hasPrefix("gemini-4") || lowerID.hasPrefix("gemini-helium")) ? .combined : nil
       return ProviderModel(
         providerID: definition.id,
         id: ModelID(rawValue: id),
         displayName: wire.displayName ?? id,
         contextWindow: wire.inputTokenLimit.flatMap { $0 > 0 ? $0 : nil },
+        contextWindowKind: discoveredWindowKind,
         maxOutputTokens: wire.outputTokenLimit.flatMap { $0 > 0 ? $0 : nil },
         supportedParameters: parameters,
         inputModalities: ["text", "image", "file"],
@@ -1014,6 +1018,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       "native-audio",
       "-live",
       "transcribe",
+      "decision",
       "robotics",
       "computer-use",
       "deep-research",
@@ -1025,6 +1030,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
   private func supportsSamplingParameters(_ modelID: String) -> Bool {
     let id = modelID.lowercased()
     return !id.hasPrefix("gemini-4")
+      && !id.hasPrefix("gemini-helium")
       && !id.hasPrefix("gemini-3.8")
       && !id.hasPrefix("gemini-3.7")
       && !id.hasPrefix("gemini-3.6")
@@ -1033,7 +1039,7 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
 
   private func requiresThoughtSignature(_ modelID: String) -> Bool {
     let id = modelID.lowercased()
-    return id.hasPrefix("gemini-3") || id.hasPrefix("gemini-4")
+    return id.hasPrefix("gemini-3") || id.hasPrefix("gemini-4") || id.hasPrefix("gemini-helium")
   }
 }
 

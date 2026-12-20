@@ -1113,8 +1113,10 @@ private actor QueuedMockTransport: ProviderHTTPTransport {
   let payload = Data(
     """
     {"models":[
+      {"name":"models/gemini-helium","displayName":"Gemini Helium","supportedGenerationMethods":["generateContent"],"thinking":true},
       {"name":"models/gemini-4-carbon","displayName":"Gemini 4 Carbon","supportedGenerationMethods":["generateContent"],"thinking":true},
       {"name":"models/gemini-2.5-flash","displayName":"Gemini 2.5 Flash","supportedGenerationMethods":["generateContent"],"thinking":true},
+      {"name":"models/gemini-decision-2","displayName":"Gemini Decision 2","supportedGenerationMethods":["generateContent"]},
       {"name":"models/gemini-2.5-flash-preview-tts","displayName":"Gemini 2.5 Flash TTS","supportedGenerationMethods":["generateContent"]},
       {"name":"models/gemini-2.5-flash-image","displayName":"Gemini 2.5 Flash Image","supportedGenerationMethods":["generateContent"]},
       {"name":"models/nano-banana-pro-preview","displayName":"Nano Banana Pro","supportedGenerationMethods":["generateContent"]},
@@ -1134,8 +1136,13 @@ private actor QueuedMockTransport: ProviderHTTPTransport {
   let models = try await adapter.listModels(account: nativeAccount("gemini"))
   let ids = Set(models.map(\.id))
 
+  #expect(ids.contains("gemini-helium"))
+  let helium = try #require(models.first { $0.id == "gemini-helium" })
+  #expect(helium.contextWindowKind == .combined)
+  #expect(!helium.supportedParameters.contains("temperature"))
   #expect(ids.contains("gemini-4-carbon"))
   #expect(ids.contains("gemini-2.5-flash"))
+  #expect(!ids.contains("gemini-decision-2"))
   #expect(!ids.contains("gemini-2.5-flash-preview-tts"))
   #expect(!ids.contains("gemini-2.5-flash-image"))
   #expect(!ids.contains("nano-banana-pro-preview"))

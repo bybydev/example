@@ -94,6 +94,17 @@ struct ModelCapabilityPolicyTests {
     #expect(gemini4Argon.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
     #expect(gemini4Argon.label(for: nil) == "Default (Medium)")
 
+    let geminiHelium = ModelCapabilityResolver.reasoningControl(kind: .gemini, modelID: "gemini-helium")
+    #expect(
+      geminiHelium.choices
+        == [.providerDefault, .effort(.minimal), .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh)]
+    )
+    #expect(geminiHelium.label(for: nil) == "Default (High)")
+    #expect(geminiHelium.normalize(.init(enabled: false)) == nil)
+    #expect(geminiHelium.normalize(.init(enabled: true, effort: .minimal))?.effort == .minimal)
+    #expect(geminiHelium.normalize(.init(enabled: true, effort: .xhigh))?.effort == .xhigh)
+    #expect(ModelCapabilityResolver.resolve(kind: .gemini, modelID: "gemini-helium").contextWindowKind == .combined)
+
     let gemini4Hydrogen = ModelCapabilityResolver.reasoningControl(kind: .gemini, modelID: "gemini-4-hydrogen")
     #expect(
       gemini4Hydrogen.choices

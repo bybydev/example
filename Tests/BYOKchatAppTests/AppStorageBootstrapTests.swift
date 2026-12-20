@@ -1428,6 +1428,12 @@ struct DataManagementModelTests {
       reasoning: nil,
       reasoningControl: .init()
     ))
+    #expect(!ChatSettingsSupport.supportsSamplingControls(
+      kind: .gemini,
+      modelID: "gemini-helium",
+      reasoning: nil,
+      reasoningControl: .init()
+    ))
 
     // MiniMax temperature range clamps to 0.01...1.0; others allow 0.0...2.0.
     #expect(ChatSettingsSupport.clampedTemperature(0.0, for: .minimax) == 0.01)

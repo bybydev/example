@@ -2130,6 +2130,7 @@ nonisolated enum ChatSettingsSupport {
     case .gemini:
       let id = (modelID?.rawValue ?? "").lowercased()
       return !id.hasPrefix("gemini-4")
+        && !id.hasPrefix("gemini-helium")
         && !id.hasPrefix("gemini-3.8")
         && !id.hasPrefix("gemini-3.7")
         && !id.hasPrefix("gemini-3.6")

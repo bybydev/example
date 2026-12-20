@@ -426,14 +426,23 @@ import Testing
   )
 
   let gemini = try #require(definitions.first { $0.id == "gemini" })
-  #expect(gemini.seedModels.first?.id == "gemini-4-hydrogen")
+  #expect(gemini.seedModels.first?.id == "gemini-helium")
+  let helium = try #require(gemini.seedModels.first { $0.id == "gemini-helium" })
+  #expect(helium.contextWindow == 1_048_576)
+  #expect(helium.contextWindowKind == .combined)
+  #expect(helium.maxOutputTokens == 65_536)
+  #expect(helium.supportedParameters.contains("temperature") == false)
   let flash = try #require(gemini.seedModels.first { $0.id == "gemini-3.8-flash" })
   #expect(flash.contextWindow == 1_048_576)
+  #expect(flash.contextWindowKind == .inputOnly)
   #expect(flash.maxOutputTokens == 65_536)
   #expect(flash.supportedParameters.contains("temperature") == false)
   #expect(
     gemini.seedModels.map(\.id)
-      == ["gemini-4-hydrogen", "gemini-4-carbon", "gemini-4-neon", "gemini-3.8-flash"]
+      == [
+        "gemini-helium", "gemini-4-hydrogen", "gemini-4-carbon", "gemini-4-neon",
+        "gemini-3.8-flash",
+      ]
   )
 }
 

@@ -300,7 +300,7 @@ public enum ModelCapabilityResolver {
     return .init(
       facts: facts, reasoning: reasoning,
       contextWindow: model?.contextWindow ?? seed?.contextWindow,
-      contextWindowKind: model?.contextWindowKind ?? kind.contextWindowKind,
+      contextWindowKind: model?.contextWindowKind ?? seed?.contextWindowKind ?? kind.contextWindowKind,
       maxOutputTokens: model?.maxOutputTokens ?? seed?.maxOutputTokens,
       contextWindowSource: model?.capabilityEvidence?.contextWindowSource ?? (model?.contextWindow != nil ? .inference : seed?.contextWindow != nil ? .catalog : .unknown),
       maxOutputTokensSource: model?.capabilityEvidence?.maxOutputTokensSource ?? (model?.maxOutputTokens != nil ? .inference : seed?.maxOutputTokens != nil ? .catalog : .unknown)
@@ -347,7 +347,7 @@ public enum ModelCapabilityResolver {
     case .gemini:
       let excluded = [
         "imagen", "veo", "embedding", "aqa", "gemma", "learnlm", "tts", "image-generation",
-        "gemini-1.",
+        "decision", "gemini-1.",
       ]
       if excluded.contains(where: { raw.contains($0) }) { return .unsupported }
       return raw.contains("gemini") ? .supported : .unsupported

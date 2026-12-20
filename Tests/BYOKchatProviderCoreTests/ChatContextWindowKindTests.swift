@@ -118,7 +118,14 @@ import Testing
 
   #expect(model.effectiveContextWindowKind == .combined)
   #expect(BuiltInProviders.anthropic.seedModels.allSatisfy { $0.effectiveContextWindowKind == .inputOnly })
-  #expect(BuiltInProviders.gemini.seedModels.allSatisfy { $0.effectiveContextWindowKind == .inputOnly })
+  #expect(
+    BuiltInProviders.gemini.seedModels.allSatisfy { model in
+      let id = model.id.rawValue
+      let expected: ProviderContextWindowKind =
+        (id.hasPrefix("gemini-4") || id.hasPrefix("gemini-helium")) ? .combined : .inputOnly
+      return model.effectiveContextWindowKind == expected
+    }
+  )
   #expect(BuiltInProviders.deepSeek.seedModels.allSatisfy { $0.effectiveContextWindowKind == .combined })
 }
 

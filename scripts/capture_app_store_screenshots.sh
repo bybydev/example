@@ -245,6 +245,9 @@ xcrun simctl status_bar "${SIMULATOR_UDID}" override \
 
 # 3. Run UI screenshot tests without rebuilding, retrying once on transient
 # simulator first-launch hiccups.
+TEST_RUNNER_SCREENSHOT_THEME="${THEME}" \
+TEST_RUNNER_SCREENSHOT_ORIENTATION="${ORIENTATION}" \
+TEST_RUNNER_SCREENSHOT_PRESET="${PRESET}" \
 xcodebuild \
   -project BYOKchat.xcodeproj \
   -scheme BYOKchatScreenshots \
@@ -258,9 +261,6 @@ xcodebuild \
   -retry-tests-on-failure \
   -test-iterations 2 \
   -only-testing:BYOKchatUITests/BYOKchatScreenshotTests \
-  "TEST_RUNNER_SCREENSHOT_THEME=${THEME}" \
-  "TEST_RUNNER_SCREENSHOT_ORIENTATION=${ORIENTATION}" \
-  "TEST_RUNNER_SCREENSHOT_PRESET=${PRESET}" \
   test-without-building
 
 xcrun xcresulttool export attachments \

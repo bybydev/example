@@ -644,7 +644,7 @@ struct MacChatSessionModelTests {
       displayName: "GPT-4.1 Mini"
     )
     let account = try await context.services.accountManager.createAccount(
-      kind: .openAI,
+      kind: .openai,
       label: "OpenAI",
       credential: "test-key",
       defaultModelID: firstModel.id
