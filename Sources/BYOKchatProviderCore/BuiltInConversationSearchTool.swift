@@ -164,7 +164,7 @@ public struct BuiltInConversationSearchTool: Sendable {
     guard !trimmedID.isEmpty else {
       return errorResult(call, "Parameter 'conversation_id' cannot be empty.")
     }
-    let targetID = ConversationID(trimmedID)
+    let targetID = ConversationID(rawValue: trimmedID)
     guard targetID != currentConversationID else {
       return errorResult(
         call,
@@ -175,7 +175,7 @@ public struct BuiltInConversationSearchTool: Sendable {
     let targetMessageID: ChatMessageID? = {
       if case .string(let rawMessageID)? = args["message_id"] {
         let trimmed = rawMessageID.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : ChatMessageID(trimmed)
+        return trimmed.isEmpty ? nil : ChatMessageID(rawValue: trimmed)
       }
       return nil
     }()
