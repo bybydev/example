@@ -372,8 +372,8 @@ public struct BuiltInRunJSTool: Sendable {
   ) {
     self.timeoutSeconds = max(0.1, timeoutSeconds)
     self.maxLoopIterations = max(1_000, maxLoopIterations)
-    self.maxOutputChars = max(256, maxOutputChars)
-    self.maxLogChars = max(256, maxLogChars)
+    self.maxOutputChars = max(64, maxOutputChars)
+    self.maxLogChars = max(64, maxLogChars)
   }
 
   public func execute(_ call: ChatToolCall) async -> ChatToolResult {
@@ -466,13 +466,13 @@ public struct BuiltInRunJSTool: Sendable {
       }
 
       let prelude = """
-        const __byokLogs = [];
-        let __byokLogChars = 0;
-        let __byokLogsTruncated = false;
-        const __byokMaxLogChars = \(maxLogChars);
-        let __byokSteps = 0;
-        const __byokDeadline = Date.now() + \(timeoutMs);
-        const __byokGuard = () => {
+        var __byokLogs = [];
+        var __byokLogChars = 0;
+        var __byokLogsTruncated = false;
+        var __byokMaxLogChars = \(maxLogChars);
+        var __byokSteps = 0;
+        var __byokDeadline = Date.now() + \(timeoutMs);
+        var __byokGuard = () => {
           if (++__byokSteps > \(maxLoopIterations)) {
             throw new Error("Execution exceeded maximum loop iterations.");
           }
@@ -481,7 +481,7 @@ public struct BuiltInRunJSTool: Sendable {
           }
           return true;
         };
-        const __byokFormat = (value) => {
+        var __byokFormat = (value) => {
           if (typeof value === "string") return value;
           if (typeof value === "undefined") return "undefined";
           if (typeof value === "bigint") return value.toString() + "n";
@@ -505,7 +505,7 @@ public struct BuiltInRunJSTool: Sendable {
             return String(value);
           }
         };
-        const __byokLog = (...args) => {
+        var __byokLog = (...args) => {
           const line = args.map(__byokFormat).join(" ");
           if (__byokLogChars >= __byokMaxLogChars) {
             __byokLogsTruncated = true;
@@ -521,7 +521,7 @@ public struct BuiltInRunJSTool: Sendable {
             __byokLogChars += line.length;
           }
         };
-        const console = Object.freeze({
+        var console = Object.freeze({
           log: __byokLog,
           info: __byokLog,
           warn: __byokLog,
@@ -553,6 +553,7 @@ public struct BuiltInRunJSTool: Sendable {
       let formattedResult: String? = {
         guard let resultValue, !resultValue.isUndefined else { return nil }
         guard let formatter = context.objectForKeyedSubscript("__byokFormat"),
+          !formatter.isUndefined,
           let formatted = formatter.call(withArguments: [resultValue])?.toString()
         else {
           return resultValue.toString()
@@ -564,10 +565,12 @@ public struct BuiltInRunJSTool: Sendable {
         return formatted
       }()
 
+      let logsValue = context.objectForKeyedSubscript("__byokLogs")
       let logs: [String] =
-        (context.objectForKeyedSubscript("__byokLogs")?.toArray() as? [String]) ?? []
+        (logsValue?.isUndefined == false ? logsValue?.toArray() as? [String] : nil) ?? []
+      let logsTruncatedValue = context.objectForKeyedSubscript("__byokLogsTruncated")
       let logsTruncated =
-        context.objectForKeyedSubscript("__byokLogsTruncated")?.toBool() ?? false
+        logsTruncatedValue?.isUndefined == false ? (logsTruncatedValue?.toBool() ?? false) : false
 
       return .success(
         result: formattedResult,

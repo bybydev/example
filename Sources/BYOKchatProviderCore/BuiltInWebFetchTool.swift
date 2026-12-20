@@ -143,7 +143,7 @@ public enum WebFetchURLValidator {
 
   private static func looksLikeNonStandardIPv4(_ host: String) -> Bool {
     let segments = host.split(separator: ".", omittingEmptySubsequences: false)
-    guard segments.count >= 2 && segments.count <= 4 else { return false }
+    guard segments.count >= 1 && segments.count <= 4 else { return false }
     return segments.allSatisfy { segment in
       guard !segment.isEmpty else { return false }
       if segment.hasPrefix("0x") {
