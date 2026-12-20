@@ -192,11 +192,12 @@ final class MacChatSessionModel {
       blobs: temporaryBlobs,
       searchIndex: nil
     )
+    let temporaryBuiltInTools = BuiltInToolRuntime(conversations: temporaryStore)
     let temporaryRuntime = ChatRuntime(
       providerRuntime: services.streamingRuntime,
       providerWorkspace: services.providerWorkspace,
       conversations: temporaryStore,
-      toolRuntime: nil,
+      toolRuntime: temporaryBuiltInTools,
       telemetryRecorder: nil
     )
     return MacChatSessionModel(
@@ -319,6 +320,54 @@ final class MacChatSessionModel {
     guard var conversation = hydratedConversations[conversationID] else { return false }
     var updatedOptions = conversation.options
     updatedOptions.webSearch = nextValue
+
+    do {
+      try await store.updateTarget(
+        conversationID,
+        providerID: conversation.providerID,
+        accountID: conversation.accountID,
+        modelID: conversation.modelID,
+        systemPrompt: conversation.systemPrompt,
+        options: updatedOptions
+      )
+      conversation.options = updatedOptions
+      conversation.updatedAt = .now
+      hydratedConversations[conversationID] = conversation
+      try await reloadSummaries()
+      return true
+    } catch {
+      errorMessage = error.localizedDescription
+      return false
+    }
+  }
+
+  func isBuiltInToolEnabled(
+    _ toolID: BuiltInToolID,
+    for conversationID: ConversationID?
+  ) -> Bool {
+    effectiveOptions(for: conversationID).isBuiltInToolEnabled(toolID)
+  }
+
+  @discardableResult
+  func setBuiltInToolEnabled(
+    _ toolID: BuiltInToolID,
+    enabled: Bool,
+    for conversationID: ConversationID?
+  ) async -> Bool {
+    guard let conversationID else {
+      newChatOptions.setBuiltInTool(toolID, enabled: enabled)
+      return true
+    }
+
+    if generationTasks[conversationID] != nil {
+      errorMessage = "Wait for the current response to finish before changing tools."
+      return false
+    }
+
+    await loadConversation(conversationID)
+    guard var conversation = hydratedConversations[conversationID] else { return false }
+    var updatedOptions = conversation.options
+    updatedOptions.setBuiltInTool(toolID, enabled: enabled)
 
     do {
       try await store.updateTarget(
@@ -904,6 +953,7 @@ final class MacChatSessionModel {
       }
       updatedOptions.reasoning = currentTarget?.reasoning
       updatedOptions.webSearch = newChatOptions.webSearch
+      updatedOptions.builtInTools = newChatOptions.builtInTools
       newChatSystemPromptOverride = normalizedPrompt
       newChatOptions = updatedOptions
       return true
@@ -920,6 +970,7 @@ final class MacChatSessionModel {
     do {
       var updatedOptions = options
       updatedOptions.webSearch = conversation.options.webSearch
+      updatedOptions.builtInTools = conversation.options.builtInTools
       if providers.account(conversation.accountID)?.kind != .openRouter {
         updatedOptions.openRouterRouting = nil
       }

@@ -134,13 +134,17 @@ public struct ProviderRequestOptions: Codable, Sendable, Equatable {
   public var reasoning: ReasoningOptions?
   public var openRouterRouting: OpenRouterRoutingOptions?
   public var webSearch: WebSearchOptions?
+  /// Optional per-conversation overrides keyed by `BuiltInToolID.rawValue`.
+  /// Omitted keys inherit `BuiltInToolDescriptor.defaultEnabled`.
+  public var builtInTools: [String: Bool]?
   public init(
     temperature: Double? = nil,
     topP: Double? = nil,
     maxOutputTokens: Int? = nil,
     reasoning: ReasoningOptions? = nil,
     openRouterRouting: OpenRouterRoutingOptions? = nil,
-    webSearch: WebSearchOptions? = nil
+    webSearch: WebSearchOptions? = nil,
+    builtInTools: [String: Bool]? = nil
   ) {
     self.temperature = temperature
     self.topP = topP
@@ -148,6 +152,25 @@ public struct ProviderRequestOptions: Codable, Sendable, Equatable {
     self.reasoning = reasoning
     self.openRouterRouting = openRouterRouting
     self.webSearch = webSearch
+    self.builtInTools = builtInTools
+  }
+
+  public func isBuiltInToolEnabled(_ id: BuiltInToolID) -> Bool {
+    builtInTools?[id.rawValue] ?? BuiltInToolDescriptor.descriptor(for: id).defaultEnabled
+  }
+
+  public mutating func setBuiltInTool(_ id: BuiltInToolID, enabled: Bool) {
+    let defaultValue = BuiltInToolDescriptor.descriptor(for: id).defaultEnabled
+    if enabled == defaultValue {
+      builtInTools?.removeValue(forKey: id.rawValue)
+      if builtInTools?.isEmpty == true {
+        builtInTools = nil
+      }
+    } else {
+      var updated = builtInTools ?? [:]
+      updated[id.rawValue] = enabled
+      builtInTools = updated
+    }
   }
 }
 

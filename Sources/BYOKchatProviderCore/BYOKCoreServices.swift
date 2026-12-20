@@ -32,6 +32,7 @@ public struct BYOKCoreServices {
   public let elicitationCenter: MCPElicitationCenter
 
   public let toolRuntime: ToolRuntime
+  public let builtInToolRuntime: BuiltInToolRuntime
   public let conversationToolRuntime: MCPConversationToolRuntime
   public let chatRuntime: ChatRuntime
 
@@ -157,8 +158,13 @@ public struct BYOKCoreServices {
     self.elicitationCenter = elicitationCenter
 
     self.toolRuntime = toolRuntime
+    let builtInToolRuntime = BuiltInToolRuntime(
+      conversations: conversationStore,
+      extraLocalRuntime: toolRuntime
+    )
+    self.builtInToolRuntime = builtInToolRuntime
     let conversationToolRuntime = MCPConversationToolRuntime(
-      localRuntime: toolRuntime,
+      localRuntime: builtInToolRuntime,
       mcpRuntime: mcpRuntime,
       workspace: mcpWorkspace,
       projectWorkspace: projectWorkspace,

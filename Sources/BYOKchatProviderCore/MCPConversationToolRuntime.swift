@@ -7,7 +7,7 @@ public actor MCPConversationToolRuntime: ChatConversationToolExecuting {
     var elicitationCount: Int
   }
 
-  private let localRuntime: (any ChatToolExecuting)?
+  private let localRuntime: (any ChatConversationToolExecuting)?
   private let mcpRuntime: MCPRemoteRuntime
   private let workspace: MCPWorkspaceStore
   private let projectWorkspace: ProjectWorkspaceStore?
@@ -17,7 +17,7 @@ public actor MCPConversationToolRuntime: ChatConversationToolExecuting {
   private let telemetry: ChatToolTelemetry
 
   public init(
-    localRuntime: (any ChatToolExecuting)? = nil,
+    localRuntime: (any ChatConversationToolExecuting)? = nil,
     mcpRuntime: MCPRemoteRuntime,
     workspace: MCPWorkspaceStore,
     projectWorkspace: ProjectWorkspaceStore? = nil,
@@ -39,7 +39,7 @@ public actor MCPConversationToolRuntime: ChatConversationToolExecuting {
   public func availableTools(conversationID: ConversationID) async -> [ChatToolDefinition] {
     var definitions: [ChatToolDefinition]
     if let localRuntime {
-      definitions = await localRuntime.availableTools()
+      definitions = await localRuntime.availableTools(conversationID: conversationID)
     } else {
       definitions = []
     }
@@ -84,14 +84,14 @@ public actor MCPConversationToolRuntime: ChatConversationToolExecuting {
     let startedAt = clock.now
 
     if let localRuntime {
-      let localTools = await localRuntime.availableTools()
+      let localTools = await localRuntime.availableTools(conversationID: conversationID)
       if localTools.contains(where: { $0.name == call.name }) {
         telemetry.started(
           call: call,
           conversationID: conversationID,
           source: "local"
         )
-        let result = await localRuntime.execute(call)
+        let result = await localRuntime.execute(call, conversationID: conversationID)
         telemetry.completed(
           call: call,
           conversationID: conversationID,

@@ -769,6 +769,45 @@ private struct MacShellModalPresenterHost: View {
             hasActiveClientTools: hasActiveClientTools
           )
         }()
+        let builtInToolControls: [MacBuiltInToolControl] = BuiltInToolDescriptor.all.map { descriptor in
+          let supported: Bool = {
+            guard let target, !StarterPreviewTarget.isStarterAccount(target.accountID),
+              let capabilities = targetCapabilities
+            else { return false }
+            return ModelCapabilityResolver.builtInToolSupport(
+              descriptor.id,
+              capabilities: capabilities
+            ) == .supported
+          }()
+          let description: String = {
+            guard let target, !StarterPreviewTarget.isStarterAccount(target.accountID) else {
+              return "Connect a supported provider to use built-in tools."
+            }
+            return ModelCapabilityResolver.builtInToolToggleDescription(
+              descriptor.id,
+              capabilities: targetCapabilities
+            )
+          }()
+          return MacBuiltInToolControl(
+            id: descriptor.id,
+            title: descriptor.displayName,
+            symbolName: descriptor.symbolName,
+            description: description,
+            isSupported: supported,
+            isEnabled: Binding(
+              get: { supported && chats.isBuiltInToolEnabled(descriptor.id, for: conversationID) },
+              set: { enabled in
+                Task { @MainActor in
+                  _ = await chats.setBuiltInToolEnabled(
+                    descriptor.id,
+                    enabled: enabled,
+                    for: conversationID
+                  )
+                }
+              }
+            )
+          )
+        }
         MacChatToolsView(
           mcp: mcp,
           conversationID: conversationID,
@@ -792,6 +831,7 @@ private struct MacShellModalPresenterHost: View {
           ),
           webSearchSupported: webSearchSupported,
           webSearchDescription: webSearchDescription,
+          builtInTools: builtInToolControls,
           manageServers: {
             modals.showingChatTools = false
             utilitySheets.present(.mcpServers)

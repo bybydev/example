@@ -240,7 +240,8 @@ struct ChatRuntimeTelemetry: Sendable {
     conversationID: ConversationID,
     operation: String,
     durationMilliseconds: Double,
-    webSearchEnabled: Bool = false
+    webSearchEnabled: Bool = false,
+    webFetchCount: Int = 0
   ) {
     let billing = ChatBilling.snapshot(for: message)
     var metadata: [String: String] = [
@@ -249,6 +250,9 @@ struct ChatRuntimeTelemetry: Sendable {
     ]
     if billing.webSearchCount > 0 {
       metadata["webSearchCount"] = String(billing.webSearchCount)
+    }
+    if webFetchCount > 0 {
+      metadata["webFetchCount"] = String(webFetchCount)
     }
     let citationCount = message.citations?.count ?? 0
     if citationCount > 0 {

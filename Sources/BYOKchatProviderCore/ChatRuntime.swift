@@ -262,10 +262,23 @@ public actor ChatRuntime {
       let contextWindowKind = capabilities.contextWindowKind
       var effectiveOptions = conversation.options
       effectiveOptions.reasoning = capabilities.reasoning.normalize(effectiveOptions.reasoning)
-      let tools: [ChatToolDefinition]
-      if capabilities[.tools] != .unsupported, let toolRuntime {
+      var tools: [ChatToolDefinition]
+      if !isStarterPreview, capabilities[.tools] != .unsupported, let toolRuntime {
         tools = await toolRuntime.availableTools(conversationID: conversationID)
       } else {
+        tools = []
+      }
+      let externalTools = tools.filter { BuiltInToolID(rawValue: $0.name) == nil }
+      if effectiveOptions.webSearch?.enabled == true,
+        capabilities[.webSearch] == .supported,
+        !ModelCapabilityResolver.allowsWebSearchWithFunctionTools(
+          kind: resolvedKind,
+          modelID: conversation.modelID
+        ),
+        externalTools.isEmpty
+      {
+        // Older Gemini 2.0 models reject combining google_search with function tools;
+        // suppress default-on built-in client tools so explicit Web Search still works.
         tools = []
       }
       effectiveOptions.webSearch = ModelCapabilityResolver.effectiveWebSearchOptions(
@@ -307,9 +320,11 @@ public actor ChatRuntime {
       var continuationMessages: [ProviderMessage] = []
       var accumulatedUsage: ProviderUsage?
       var accumulatedWebSearches: [ChatWebSearchActivity] = []
+      var toolCitations: [ChatCitation] = []
       var billingRequests: [ChatRequestBilling] = []
       var toolRoundCount = 0
       var totalToolCallCount = 0
+      var webFetchCallCount = 0
 
       while true {
         try Task.checkCancellation()
@@ -575,9 +590,31 @@ public actor ChatRuntime {
           results.reserveCapacity(response.toolCalls.count)
           for call in response.toolCalls {
             try Task.checkCancellation()
-            results.append(
-              await toolRuntime.execute(call, conversationID: conversationID)
-            )
+            let result: ChatToolResult
+            if call.name == BuiltInToolID.fetchURL.rawValue {
+              if webFetchCallCount >= BuiltInWebFetchTool.maxCallsPerTurn {
+                result = ChatToolResult(
+                  callID: call.id,
+                  name: call.name,
+                  content: .string(
+                    "Web Fetch limit reached for this turn (\(BuiltInWebFetchTool.maxCallsPerTurn) pages). Answer using the content already fetched."
+                  ),
+                  isError: true
+                )
+              } else {
+                webFetchCallCount += 1
+                result = await toolRuntime.execute(call, conversationID: conversationID)
+              }
+            } else {
+              result = await toolRuntime.execute(call, conversationID: conversationID)
+            }
+            try Task.checkCancellation()
+            if let citation = BuiltInWebFetchTool.citation(from: result),
+              !toolCitations.contains(where: { $0.url == citation.url })
+            {
+              toolCitations.append(citation)
+            }
+            results.append(result)
           }
 
           let round = ChatToolRound(
@@ -653,6 +690,9 @@ public actor ChatRuntime {
           accumulatedWebSearches[index].status = .completed
         }
         response.webSearches = accumulatedWebSearches
+        for citation in toolCitations where !response.citations.contains(where: { $0.url == citation.url }) {
+          response.citations.append(citation)
+        }
         response.metadata = ChatBilling.metadata(
           existing: response.metadata, requests: billingRequests, toolCallCount: totalToolCallCount
         )
@@ -669,7 +709,8 @@ public actor ChatRuntime {
           durationMilliseconds: ChatRuntimeTelemetry.milliseconds(
             turnStartedAt.duration(to: turnClock.now)
           ),
-          webSearchEnabled: effectiveOptions.webSearch?.enabled == true
+          webSearchEnabled: effectiveOptions.webSearch?.enabled == true,
+          webFetchCount: webFetchCallCount
         )
         continuation.finish()
         return

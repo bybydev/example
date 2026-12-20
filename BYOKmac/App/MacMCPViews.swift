@@ -2364,6 +2364,15 @@ private struct MacMCPToolCatalogRow: View {
   }
 }
 
+struct MacBuiltInToolControl: Identifiable {
+  let id: BuiltInToolID
+  let title: String
+  let symbolName: String
+  let description: String
+  let isSupported: Bool
+  let isEnabled: Binding<Bool>
+}
+
 struct MacChatToolsView: View {
   @Bindable var mcp: MacMCPModel
   let conversationID: ConversationID?
@@ -2374,6 +2383,7 @@ struct MacChatToolsView: View {
   let webSearchEnabled: Binding<Bool>?
   let webSearchSupported: Bool
   let webSearchDescription: String?
+  let builtInTools: [MacBuiltInToolControl]
   let manageServers: (() -> Void)?
 
   @Environment(\.dismiss) private var dismiss
@@ -2392,6 +2402,7 @@ struct MacChatToolsView: View {
     webSearchEnabled: Binding<Bool>? = nil,
     webSearchSupported: Bool = false,
     webSearchDescription: String? = nil,
+    builtInTools: [MacBuiltInToolControl] = [],
     manageServers: (() -> Void)? = nil
   ) {
     self.mcp = mcp
@@ -2404,6 +2415,7 @@ struct MacChatToolsView: View {
     self.webSearchEnabled = webSearchEnabled
     self.webSearchSupported = webSearchSupported
     self.webSearchDescription = webSearchDescription
+    self.builtInTools = builtInTools
     self.manageServers = manageServers
   }
 
@@ -2526,41 +2538,76 @@ struct MacChatToolsView: View {
 
           Divider()
 
-          if let webSearchEnabled {
-            VStack(alignment: .leading, spacing: 6) {
+          if webSearchEnabled != nil || !builtInTools.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
               Text("Built-in")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(MacDesignTokens.Colors.textMuted)
 
-              HStack(alignment: .center, spacing: 10) {
-                Label("Web Search", systemImage: "globe")
-                  .font(.body.weight(.medium))
-                  .foregroundStyle(
-                    webSearchSupported
-                      ? MacDesignTokens.Colors.textPrimary
-                      : MacDesignTokens.Colors.textMuted
-                  )
-                Spacer(minLength: 8)
-                Toggle("", isOn: webSearchEnabled)
-                  .labelsHidden()
-                  .toggleStyle(.switch)
-                  .controlSize(.small)
-                  .disabled(isGenerating || !webSearchSupported)
-                  .accessibilityLabel("Web Search")
+              if let webSearchEnabled {
+                VStack(alignment: .leading, spacing: 4) {
+                  HStack(alignment: .center, spacing: 10) {
+                    Label("Web Search", systemImage: "globe")
+                      .font(.body.weight(.medium))
+                      .foregroundStyle(
+                        webSearchSupported
+                          ? MacDesignTokens.Colors.textPrimary
+                          : MacDesignTokens.Colors.textMuted
+                      )
+                    Spacer(minLength: 8)
+                    Toggle("", isOn: webSearchEnabled)
+                      .labelsHidden()
+                      .toggleStyle(.switch)
+                      .controlSize(.small)
+                      .disabled(isGenerating || !webSearchSupported)
+                      .accessibilityLabel("Web Search")
+                  }
+
+                  if let webSearchDescription, !webSearchDescription.isEmpty {
+                    Text(webSearchDescription)
+                      .font(.caption)
+                      .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                      .fixedSize(horizontal: false, vertical: true)
+                  }
+
+                  if showsWebSearchMCPCoexistenceHint {
+                    Text(ModelCapabilityResolver.webSearchMCPCoexistenceHint)
+                      .font(.caption)
+                      .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                      .fixedSize(horizontal: false, vertical: true)
+                  }
+                }
               }
 
-              if let webSearchDescription, !webSearchDescription.isEmpty {
-                Text(webSearchDescription)
-                  .font(.caption)
-                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
-                  .fixedSize(horizontal: false, vertical: true)
-              }
+              ForEach(builtInTools) { tool in
+                if webSearchEnabled != nil || tool.id != builtInTools.first?.id {
+                  Divider()
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                  HStack(alignment: .center, spacing: 10) {
+                    Label(tool.title, systemImage: tool.symbolName)
+                      .font(.body.weight(.medium))
+                      .foregroundStyle(
+                        tool.isSupported
+                          ? MacDesignTokens.Colors.textPrimary
+                          : MacDesignTokens.Colors.textMuted
+                      )
+                    Spacer(minLength: 8)
+                    Toggle("", isOn: tool.isEnabled)
+                      .labelsHidden()
+                      .toggleStyle(.switch)
+                      .controlSize(.small)
+                      .disabled(isGenerating || !tool.isSupported)
+                      .accessibilityLabel(tool.title)
+                  }
 
-              if showsWebSearchMCPCoexistenceHint {
-                Text(ModelCapabilityResolver.webSearchMCPCoexistenceHint)
-                  .font(.caption)
-                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
-                  .fixedSize(horizontal: false, vertical: true)
+                  if !tool.description.isEmpty {
+                    Text(tool.description)
+                      .font(.caption)
+                      .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                      .fixedSize(horizontal: false, vertical: true)
+                  }
+                }
               }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

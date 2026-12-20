@@ -418,7 +418,10 @@ final class MCPManagementModel {
   }
 
   func toolDisplayName(_ exposedToolName: String) -> String {
-    toolDisplayNamesByExposedName[exposedToolName] ?? exposedToolName
+    if let builtInName = BuiltInToolDescriptor.displayName(forToolName: exposedToolName) {
+      return builtInName
+    }
+    return toolDisplayNamesByExposedName[exposedToolName] ?? exposedToolName
   }
 
   func pendingApprovals(for conversationID: ConversationID) -> [MCPToolApprovalRequest] {

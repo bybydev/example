@@ -445,6 +445,30 @@ public enum ModelCapabilityResolver {
   public static let webSearchMCPCoexistenceHint =
     "A search-capable MCP server is also active for this chat, which may run duplicate searches."
 
+  /// Whether a built-in client tool can be exposed for the given model capabilities.
+  public static func builtInToolSupport(
+    _ id: BuiltInToolID,
+    capabilities: ResolvedModelCapabilities
+  ) -> CapabilitySupport {
+    let descriptor = BuiltInToolDescriptor.descriptor(for: id)
+    if descriptor.requiresModelTools, capabilities[.tools] == .unsupported {
+      return .unsupported
+    }
+    return .supported
+  }
+
+  /// Shared 1-line subtitle displayed below a built-in client tool toggle in Tools on iOS & macOS.
+  public static func builtInToolToggleDescription(
+    _ id: BuiltInToolID,
+    capabilities: ResolvedModelCapabilities?
+  ) -> String {
+    let descriptor = BuiltInToolDescriptor.descriptor(for: id)
+    if let capabilities, builtInToolSupport(id, capabilities: capabilities) == .unsupported {
+      return "Not supported by this model."
+    }
+    return descriptor.description
+  }
+
   /// Compact subtitle displayed under the Web Search toggle inside composer `+` menus.
   public static func webSearchMenuSubtitle(
     kind: ProviderKind,

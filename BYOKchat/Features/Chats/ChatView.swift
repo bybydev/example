@@ -1278,6 +1278,44 @@ private struct ConversationToolsView: View {
       )
   }
 
+  private func isBuiltInToolSupported(_ descriptor: BuiltInToolDescriptor) -> Bool {
+    guard conversation != nil, !isStarterConversation, activeAccount != nil,
+      let capabilities = resolvedCapabilities
+    else { return false }
+    return ModelCapabilityResolver.builtInToolSupport(
+      descriptor.id,
+      capabilities: capabilities
+    ) == .supported
+  }
+
+  private func builtInToolDescription(_ descriptor: BuiltInToolDescriptor) -> String {
+    guard conversation != nil, !isStarterConversation, activeAccount != nil else {
+      return "Connect a supported provider to use built-in tools."
+    }
+    return ModelCapabilityResolver.builtInToolToggleDescription(
+      descriptor.id,
+      capabilities: resolvedCapabilities
+    )
+  }
+
+  private func builtInToolBinding(_ descriptor: BuiltInToolDescriptor) -> Binding<Bool> {
+    Binding(
+      get: {
+        isBuiltInToolSupported(descriptor)
+          && (conversation?.options.isBuiltInToolEnabled(descriptor.id) ?? descriptor.defaultEnabled)
+      },
+      set: { enabled in
+        Task { @MainActor in
+          _ = await chats.setBuiltInToolEnabled(
+            descriptor.id,
+            enabled: enabled,
+            conversationID: conversationID
+          )
+        }
+      }
+    )
+  }
+
   private var headerSummaryText: String {
     var parts: [String] = []
     if webSearchSupported && conversation?.options.webSearch?.enabled == true {
@@ -1466,6 +1504,42 @@ private struct ConversationToolsView: View {
       }
       .padding(.horizontal, 16)
       .padding(.vertical, 10)
+
+      ForEach(BuiltInToolDescriptor.all) { descriptor in
+        let supported = isBuiltInToolSupported(descriptor)
+        rowDivider(leadingInset: 58)
+
+        HStack(alignment: .top, spacing: 12) {
+          ConversationToolIconBadge(
+            symbolName: descriptor.symbolName,
+            tint: supported ? theme.accentColor : theme.secondaryForegroundColor
+          )
+          .padding(.top, 1)
+
+          VStack(alignment: .leading, spacing: 3) {
+            Text(descriptor.displayName)
+              .font(.body.weight(.medium))
+              .foregroundStyle(
+                supported
+                  ? theme.primaryForegroundColor
+                  : theme.secondaryForegroundColor
+              )
+            Text(builtInToolDescription(descriptor))
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+
+          Spacer(minLength: 8)
+
+          Toggle(descriptor.displayName, isOn: builtInToolBinding(descriptor))
+            .labelsHidden()
+            .tint(theme.accentColor)
+            .disabled(isGenerating || !supported)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+      }
 
       rowDivider(leadingInset: 16)
     }

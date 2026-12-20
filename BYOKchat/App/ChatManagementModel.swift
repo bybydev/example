@@ -872,6 +872,48 @@ final class ChatManagementModel {
     }
   }
 
+  @discardableResult
+  func setBuiltInToolEnabled(
+    _ toolID: BuiltInToolID,
+    enabled: Bool,
+    conversationID: ConversationID
+  ) async -> Bool {
+    guard !isGenerating(conversationID) else {
+      errorMessage = "Wait for the current response to finish before changing tools."
+      return false
+    }
+    let loadedConversation: ChatConversation?
+    if let existing = conversation(conversationID) {
+      loadedConversation = existing
+    } else {
+      loadedConversation = try? await conversationStore.conversation(id: conversationID)
+    }
+    guard let conversation = loadedConversation else { return false }
+
+    var updatedOptions = conversation.options
+    updatedOptions.setBuiltInTool(toolID, enabled: enabled)
+    do {
+      try await conversationStore.updateTarget(
+        conversationID,
+        providerID: conversation.providerID,
+        accountID: conversation.accountID,
+        modelID: conversation.modelID,
+        systemPrompt: conversation.systemPrompt,
+        options: updatedOptions
+      )
+      if var hydrated = hydratedConversations[conversationID] {
+        hydrated.options = updatedOptions
+        hydrated.updatedAt = .now
+        hydratedConversations[conversationID] = hydrated
+      }
+      try await reloadSnapshot()
+      return true
+    } catch {
+      errorMessage = error.localizedDescription
+      return false
+    }
+  }
+
   func updateStarterSettings(
     conversationID: ConversationID,
     systemPrompt: String,

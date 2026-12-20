@@ -311,5 +311,13 @@ struct MacQuickChatTests {
     #expect(await services.conversationStore.containsConversation(savedID))
     #expect(await services.conversationStore.attachmentData(second.id) == secondPayload)
     #expect(persistedChats.summary(savedID) != nil)
+
+    // Built-in Web Fetch defaults ON for both persisted and temporary chats and toggles cleanly.
+    #expect(persistedChats.isBuiltInToolEnabled(.fetchURL, for: nil) == true)
+    #expect(tempChats.isBuiltInToolEnabled(.fetchURL, for: nil) == true)
+    _ = await persistedChats.setBuiltInToolEnabled(.fetchURL, enabled: false, for: nil)
+    #expect(persistedChats.isBuiltInToolEnabled(.fetchURL, for: nil) == false)
+    #expect(tempChats.isBuiltInToolEnabled(.fetchURL, for: nil) == true)
+    #expect(BuiltInToolDescriptor.displayName(forToolName: "fetch_url") == "Web Fetch")
   }
 }
