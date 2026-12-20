@@ -134,8 +134,7 @@ private actor MutableProGate {
   let olderChat = try await conversations.createConversation(
     providerID: BuiltInProviders.openAIID,
     accountID: "acct-1",
-    modelID: "gpt-6.3-astra",
-    title: "Local DB Setup"
+    modelID: "gpt-6.3-astra"
   )
   let oldTurn = try await conversations.beginTurn(
     conversationID: olderChat.id,
@@ -160,7 +159,6 @@ private actor MutableProGate {
     providerID: BuiltInProviders.openAIID,
     accountID: "acct-1",
     modelID: "gpt-6.3-astra",
-    title: "Active Docker Question",
     options: fetchDisabled
   )
   let activeTurn = try await conversations.beginTurn(
@@ -216,7 +214,8 @@ private actor MutableProGate {
     conversationID: activeChat.id
   )
   #expect(saveResult.isError == false)
-  #expect(saveResult.content.objectValue?["id"] == .string("m1"))
+  let savedPayload = try #require(saveResult.content.objectValue)
+  #expect(savedPayload["id"] == .string("m1"))
   #expect(await memoryStore.items().map(\.content) == ["Prefers PostgreSQL over MySQL"])
 
   // Enable Reference Past Chats while Free -> still gated out.
@@ -248,8 +247,9 @@ private actor MutableProGate {
     conversationID: activeChat.id
   )
   #expect(searchResult.isError == false)
+  let searchPayload = try #require(searchResult.content.objectValue)
   let matches: [JSONValue]
-  if case .array(let array)? = searchResult.content.objectValue?["matches"] {
+  if case .array(let array)? = searchPayload["matches"] {
     matches = array
   } else {
     Issue.record("Expected 'matches' array in search_conversations result")
@@ -257,7 +257,9 @@ private actor MutableProGate {
   }
   #expect(!matches.isEmpty)
   let returnedIDs: [String] = matches.compactMap { entry in
-    guard case .string(let id)? = entry.objectValue?["conversation_id"] else { return nil }
+    guard let entryObject = entry.objectValue,
+      case .string(let id)? = entryObject["conversation_id"]
+    else { return nil }
     return id
   }
   #expect(returnedIDs.contains(olderChat.id.rawValue))
@@ -276,8 +278,9 @@ private actor MutableProGate {
     conversationID: activeChat.id
   )
   #expect(excerptResult.isError == false)
+  let excerptPayload = try #require(excerptResult.content.objectValue)
   let excerptText: String
-  if case .string(let text)? = excerptResult.content.objectValue?["excerpt"] {
+  if case .string(let text)? = excerptPayload["excerpt"] {
     excerptText = text
   } else {
     Issue.record("Expected 'excerpt' string in read_conversation_excerpt result")
