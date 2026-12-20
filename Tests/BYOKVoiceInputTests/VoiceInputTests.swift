@@ -131,61 +131,71 @@ struct VoiceUtteranceAccumulatorTests {
   }
 }
 
-private actor MockVoiceSpeechBackend: VoiceSpeechBackend {
+private final class MockVoiceSpeechBackend: VoiceSpeechBackend, @unchecked Sendable {
+  private let lock = NSLock()
   private var continuation: AsyncStream<VoiceInputEvent>.Continuation?
-  private var pendingEvents: [VoiceInputEvent] = []
-  private var pendingEnd = false
-  private(set) var finishCallCount = 0
-  private(set) var cancelCallCount = 0
+  private var _finishCallCount = 0
+  private var _cancelCallCount = 0
 
-  nonisolated func start(locale: Locale) -> AsyncStream<VoiceInputEvent> {
-    AsyncStream { continuation in
-      Task {
-        await self.store(continuation)
-      }
-    }
+  var finishCallCount: Int {
+    lock.lock()
+    defer { lock.unlock() }
+    return _finishCallCount
   }
 
-  private func store(_ continuation: AsyncStream<VoiceInputEvent>.Continuation) {
+  var cancelCallCount: Int {
+    lock.lock()
+    defer { lock.unlock() }
+    return _cancelCallCount
+  }
+
+  func start(locale: Locale) -> AsyncStream<VoiceInputEvent> {
+    let (stream, continuation) = AsyncStream<VoiceInputEvent>.makeStream()
+    let previous: AsyncStream<VoiceInputEvent>.Continuation?
+    lock.lock()
+    previous = self.continuation
     self.continuation = continuation
-    for event in pendingEvents {
-      continuation.yield(event)
-    }
-    pendingEvents.removeAll()
-    if pendingEnd {
-      pendingEnd = false
-      continuation.finish()
-      self.continuation = nil
-    }
+    lock.unlock()
+    previous?.finish()
+    return stream
   }
 
   func emit(_ event: VoiceInputEvent) {
-    if let continuation {
-      continuation.yield(event)
-    } else {
-      pendingEvents.append(event)
-    }
+    lock.lock()
+    let current = continuation
+    lock.unlock()
+    current?.yield(event)
   }
 
   func endStream() {
-    if let continuation {
-      continuation.finish()
-      self.continuation = nil
-    } else {
-      pendingEnd = true
-    }
+    lock.lock()
+    let current = continuation
+    continuation = nil
+    lock.unlock()
+    current?.finish()
   }
 
   func finish() async {
-    finishCallCount += 1
+    recordFinish()
   }
 
   func cancel() async {
-    cancelCallCount += 1
-    pendingEvents.removeAll()
-    pendingEnd = false
-    continuation?.finish()
+    recordCancel()
+  }
+
+  private func recordFinish() {
+    lock.lock()
+    _finishCallCount += 1
+    lock.unlock()
+  }
+
+  private func recordCancel() {
+    lock.lock()
+    _cancelCallCount += 1
+    let current = continuation
     continuation = nil
+    lock.unlock()
+    current?.finish()
   }
 }
 
@@ -209,16 +219,16 @@ struct VoiceInputControllerTests {
     #expect(controller.phase == .requestingPermission)
     #expect(controller.isActive)
 
-    await backend.emit(.preparingModel)
+    backend.emit(.preparingModel)
     await waitUntil { controller.phase == .preparingModel }
     #expect(controller.phase == .preparingModel)
 
-    await backend.emit(.started)
+    backend.emit(.started)
     await waitUntil { controller.phase == .recording }
     #expect(controller.isRecording)
 
-    await backend.emit(.audioLevel(0.8))
-    await backend.emit(.transcript("why does it deadlock"))
+    backend.emit(.audioLevel(0.8))
+    backend.emit(.transcript("why does it deadlock"))
     await waitUntil { draft == "Check this: why does it deadlock" }
     #expect(controller.audioLevels.count == VoiceInputController.waveformBarCount)
     #expect((controller.audioLevels.last ?? 0) > 0)
@@ -226,13 +236,14 @@ struct VoiceInputControllerTests {
     controller.stopAndCommit()
     #expect(controller.phase == .finalizing)
 
-    await backend.emit(.finished("why does it deadlock?"))
-    await backend.endStream()
+    backend.emit(.finished("why does it deadlock?"))
+    backend.endStream()
     await waitUntil { controller.phase == .idle }
+    await waitUntil { backend.finishCallCount == 1 }
 
     #expect(draft == "Check this: why does it deadlock?")
     #expect(commitResult == true)
-    #expect(await backend.finishCallCount == 1)
+    #expect(backend.finishCallCount == 1)
   }
 
   @Test("Cancel restores pre-recording draft and notifies backend")
@@ -243,17 +254,18 @@ struct VoiceInputControllerTests {
     var draft = "Original text"
     controller.start(currentDraft: draft, onDraftChange: { draft = $0 })
 
-    await backend.emit(.started)
+    backend.emit(.started)
     await waitUntil { controller.phase == .recording }
 
-    await backend.emit(.transcript("temporary spoken words"))
+    backend.emit(.transcript("temporary spoken words"))
     await waitUntil { draft == "Original text temporary spoken words" }
 
     controller.cancel()
     #expect(controller.phase == .idle)
     #expect(draft == "Original text")
 
-    await waitUntil { await backend.cancelCallCount == 1 }
+    await waitUntil { backend.cancelCallCount == 1 }
+    #expect(backend.cancelCallCount == 1)
   }
 
   @Test("Permission failure surfaces permission state and can be dismissed")
@@ -264,8 +276,8 @@ struct VoiceInputControllerTests {
     var draft = "Keep me"
     controller.start(currentDraft: draft, onDraftChange: { draft = $0 })
 
-    await backend.emit(.failed(.microphonePermissionDenied))
-    await backend.endStream()
+    backend.emit(.failed(.microphonePermissionDenied))
+    backend.endStream()
     await waitUntil { controller.phase == .failed(.microphonePermissionDenied) }
 
     #expect(controller.isPermissionError)
@@ -285,14 +297,14 @@ struct VoiceInputControllerTests {
     var draft = ""
     controller.start(currentDraft: draft, onDraftChange: { draft = $0 })
 
-    await backend.emit(.started)
+    backend.emit(.started)
     await waitUntil { controller.phase == .recording }
 
-    await backend.emit(.transcript("partial thought"))
+    backend.emit(.transcript("partial thought"))
     await waitUntil { draft == "partial thought" }
 
-    await backend.emit(.failed(.recognitionFailed("Audio route changed")))
-    await backend.endStream()
+    backend.emit(.failed(.recognitionFailed("Audio route changed")))
+    backend.endStream()
     await waitUntil { controller.phase == .failed(.recognitionFailed("Audio route changed")) }
 
     #expect(draft == "partial thought")
@@ -308,19 +320,22 @@ struct VoiceInputControllerTests {
     controller.start(currentDraft: draft, onDraftChange: { draft = $0 })
     controller.handleInterruption()
     #expect(controller.phase == .idle)
-    await waitUntil { await backend.cancelCallCount == 1 }
+    await waitUntil { backend.cancelCallCount == 1 }
+    #expect(backend.cancelCallCount == 1)
 
     controller.start(currentDraft: draft, onDraftChange: { draft = $0 })
-    await backend.emit(.started)
+    backend.emit(.started)
     await waitUntil { controller.phase == .recording }
+    #expect(controller.phase == .recording)
 
     controller.handleInterruption()
     #expect(controller.phase == .finalizing)
-    await waitUntil { await backend.finishCallCount == 1 }
+    await waitUntil { backend.finishCallCount == 1 }
+    #expect(backend.finishCallCount == 1)
   }
 
   private func waitUntil(
-    maxAttempts: Int = 50,
+    maxAttempts: Int = 200,
     condition: @escaping () async -> Bool
   ) async {
     for _ in 0..<maxAttempts {

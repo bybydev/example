@@ -824,9 +824,9 @@ enum BYOKBackupArchiveIO {
     guard let root = rawObject as? [String: Any] else {
       throw ProviderError.invalidRequest("Backup workspace metadata is not a valid JSON object.")
     }
-    guard let rawSchema = root["schemaVersion"],
-      !(rawSchema is Bool),
-      let schemaVersion = rawSchema as? Int
+    guard let rawSchema = root["schemaVersion"] as? NSNumber,
+      CFGetTypeID(rawSchema) != CFBooleanGetTypeID(),
+      let schemaVersion = Int(exactly: rawSchema)
     else {
       throw ProviderError.invalidRequest("Backup workspace metadata is missing its schema version.")
     }
