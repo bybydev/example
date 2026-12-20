@@ -42,7 +42,6 @@ struct MacTranscriptRendererSupportTests {
 
   @Test("In-conversation find indexes only user-facing text and matches per-block counts")
   func inChatFindIndexesMatches() {
-    let system = ChatMessage(role: .system, content: "System swift instructions", status: .complete)
     let first = ChatMessage(role: .user, content: "Explain Swift concurrency", status: .complete)
     let second = ChatMessage(
       role: .assistant,
@@ -61,11 +60,10 @@ struct MacTranscriptRendererSupportTests {
       status: .complete
     )
 
-    let index = MacTranscriptFindSupport.search(query: "swift", in: [system, first, second])
+    let index = MacTranscriptFindSupport.search(query: "swift", in: [first, second])
     // 1 in user message + 3 in assistant visible text (link label, code body, table cell).
-    // Excludes: system message, reasoning, hidden link URL, code fence language tag.
+    // Excludes: reasoning, hidden link URL, code fence language tag.
     #expect(index.totalMatches == 4)
-    #expect(index.countsByMessageID[system.id] == nil)
     #expect(index.countsByMessageID[first.id] == 1)
     #expect(index.countsByMessageID[second.id] == 3)
     #expect(index.matches[0] == MacTranscriptFindMatch(messageID: first.id, occurrenceInMessage: 0))

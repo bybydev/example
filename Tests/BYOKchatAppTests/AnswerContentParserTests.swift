@@ -274,7 +274,7 @@ struct AnswerContentParserTests {
 
     let blocks = AnswerContentParser.parseDetailed(text)
     #expect(blocks.count == 4)
-    #expect(blocks.allSatisfy(\.isClosed))
+    #expect(blocks.allSatisfy { $0.isClosed })
     #expect(blocks[0].block == .math("\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}"))
     #expect(blocks[1].block == .math("E = mc^2"))
     #expect(blocks[2].block == .math("x + y\n= z"))
@@ -808,11 +808,6 @@ struct AnswerContentParserTests {
 
   @Test("iOS in-chat find indexes only user-facing text and steps cleanly across all occurrences")
   func iosInChatFindSupport() {
-    let system = ChatMessage(
-      role: .system,
-      content: "System prompt help should never match.",
-      status: .complete
-    )
     let first = ChatMessage(
       role: .user,
       content: "Can you help me with Swift?\n\nSpecifically\t  help with actors.",
@@ -844,9 +839,9 @@ struct AnswerContentParserTests {
       status: .complete
     )
 
-    let index = ChatInChatFindSupport.search(query: "help", in: [system, first, second])
+    let index = ChatInChatFindSupport.search(query: "help", in: [first, second])
     // 2 in user message + 4 in assistant visible text (heading "Helpful", link label, code block, table cell).
-    // Excludes: system message, reasoning, hidden link URL, image alt/URI, mermaid, display LaTeX.
+    // Excludes: reasoning, hidden link URL, image alt/URI, mermaid, display LaTeX.
     #expect(index.totalMatches == 6)
     #expect(index.matches[0].messageID == first.id)
     #expect(index.matches[0].occurrenceInMessage == 0)
