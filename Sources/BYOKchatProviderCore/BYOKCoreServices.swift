@@ -187,7 +187,8 @@ public struct BYOKCoreServices {
       providerWorkspace: providerWorkspace,
       conversations: conversationStore,
       toolRuntime: conversationToolRuntime,
-      telemetryRecorder: telemetryRecorder
+      telemetryRecorder: telemetryRecorder,
+      injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext
     )
     self.chatRuntime = chatRuntime
 

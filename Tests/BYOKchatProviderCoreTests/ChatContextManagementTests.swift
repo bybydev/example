@@ -622,4 +622,135 @@ private actor ContextRecordingSuccessRuntime: ProviderStreamingRuntime {
   }
 
   func requestCount() -> Int { requests.count }
+  func recordedRequests() -> [ProviderRequest] { requests }
+}
+
+@Test func currentDateContextLineFormatsDateAndTimeZoneWithoutClockTime() throws {
+  // 2026-12-20 12:34:56 UTC
+  var utcComponents = DateComponents()
+  utcComponents.calendar = Calendar(identifier: .gregorian)
+  utcComponents.timeZone = TimeZone(secondsFromGMT: 0)
+  utcComponents.year = 2026
+  utcComponents.month = 12
+  utcComponents.day = 20
+  utcComponents.hour = 12
+  utcComponents.minute = 34
+  utcComponents.second = 56
+  let fixedDate = try #require(utcComponents.date)
+
+  let hcm = try #require(TimeZone(identifier: "Asia/Ho_Chi_Minh"))
+  let hcmLine = ChatContextBuilder.currentDateContextLine(date: fixedDate, timeZone: hcm)
+  #expect(hcmLine == "Current local date: Sunday, December 20, 2026 (Asia/Ho_Chi_Minh, UTC+7).")
+  #expect(!hcmLine.contains("19:34"))
+  #expect(!hcmLine.contains("12:34"))
+
+  let kolkata = try #require(TimeZone(identifier: "Asia/Kolkata"))
+  let kolkataLine = ChatContextBuilder.currentDateContextLine(date: fixedDate, timeZone: kolkata)
+  #expect(kolkataLine == "Current local date: Sunday, December 20, 2026 (Asia/Kolkata, UTC+5:30).")
+
+  let utc = try #require(TimeZone(secondsFromGMT: 0))
+  let utcLine = ChatContextBuilder.currentDateContextLine(date: fixedDate, timeZone: utc)
+  #expect(utcLine == "Current local date: Sunday, December 20, 2026 (UTC).")
+
+  #expect(BYOKFeatureFlags.injectCurrentDateContext == true)
+
+  var withPrompt = ChatConversation(
+    providerID: "openrouter",
+    accountID: "acct",
+    modelID: "model",
+    systemPrompt: "Be concise."
+  )
+  withPrompt.messages = [ChatMessage(role: .user, content: "Hi", status: .complete)]
+  let builtWithPrompt = try ChatContextBuilder.build(
+    conversation: withPrompt,
+    contextWindow: 4_096,
+    currentDateContext: hcmLine
+  )
+  #expect(builtWithPrompt.messages.first?.role == .system)
+  #expect(builtWithPrompt.messages.first?.content == "Be concise.\n\n\(hcmLine)")
+
+  var withoutPrompt = ChatConversation(
+    providerID: "openrouter",
+    accountID: "acct",
+    modelID: "model",
+    systemPrompt: ""
+  )
+  withoutPrompt.messages = [ChatMessage(role: .user, content: "Hi", status: .complete)]
+  let builtWithoutPrompt = try ChatContextBuilder.build(
+    conversation: withoutPrompt,
+    contextWindow: 4_096,
+    currentDateContext: hcmLine
+  )
+  #expect(builtWithoutPrompt.messages.first?.role == .system)
+  #expect(builtWithoutPrompt.messages.first?.content == hcmLine)
+}
+
+@Test func chatRuntimeInjectsCurrentDateContextOnlyWhenFlagEnabled() async throws {
+  let providerWorkspace = ProviderWorkspaceStore(
+    persistence: InMemoryProviderWorkspacePersistence()
+  )
+  try await providerWorkspace.load()
+  let account = ProviderAccount(
+    kind: .openRouter,
+    providerID: "openrouter",
+    label: "OpenRouter"
+  )
+  try await providerWorkspace.upsertAccount(account)
+
+  let conversations = ConversationStore(
+    persistence: InMemoryConversationWorkspacePersistence(),
+    blobs: InMemoryAttachmentBlobStore(),
+    searchIndex: nil
+  )
+  try await conversations.load()
+
+  let conversation = try await conversations.createConversation(
+    providerID: "openrouter",
+    accountID: account.id,
+    modelID: "openai/gpt-5.2",
+    systemPrompt: "Custom instructions."
+  )
+
+  var utcComponents = DateComponents()
+  utcComponents.calendar = Calendar(identifier: .gregorian)
+  utcComponents.timeZone = TimeZone(secondsFromGMT: 0)
+  utcComponents.year = 2026
+  utcComponents.month = 12
+  utcComponents.day = 20
+  utcComponents.hour = 12
+  let fixedDate = try #require(utcComponents.date)
+  let hcm = try #require(TimeZone(identifier: "Asia/Ho_Chi_Minh"))
+
+  let enabledProvider = ContextRecordingSuccessRuntime()
+  let enabledChat = ChatRuntime(
+    providerRuntime: enabledProvider,
+    providerWorkspace: providerWorkspace,
+    conversations: conversations,
+    injectCurrentDateContext: true,
+    currentDateProvider: { fixedDate },
+    currentTimeZoneProvider: { hcm }
+  )
+  for try await _ in await enabledChat.send(conversationID: conversation.id, userText: "What day is it?") {}
+
+  let enabledRequest = try #require(await enabledProvider.recordedRequests().first)
+  #expect(
+    enabledRequest.messages.first?.content
+      == "Custom instructions.\n\nCurrent local date: Sunday, December 20, 2026 (Asia/Ho_Chi_Minh, UTC+7)."
+  )
+  let stored = try await conversations.conversation(id: conversation.id)
+  #expect(stored.systemPrompt == "Custom instructions.")
+
+  let disabledProvider = ContextRecordingSuccessRuntime()
+  let disabledChat = ChatRuntime(
+    providerRuntime: disabledProvider,
+    providerWorkspace: providerWorkspace,
+    conversations: conversations,
+    injectCurrentDateContext: false,
+    currentDateProvider: { fixedDate },
+    currentTimeZoneProvider: { hcm }
+  )
+  for try await _ in await disabledChat.send(conversationID: conversation.id, userText: "Second turn") {}
+
+  let disabledRequest = try #require(await disabledProvider.recordedRequests().first)
+  #expect(disabledRequest.messages.first?.content == "Custom instructions.")
 }

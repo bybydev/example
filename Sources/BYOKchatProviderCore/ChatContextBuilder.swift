@@ -69,6 +69,45 @@ public struct ChatContextPolicy: Sendable, Equatable {
 }
 
 public enum ChatContextBuilder {
+  /// Formats a cache-stable local calendar date + timezone line (intentionally omitting
+  /// hours/minutes/seconds so prompt caching stays intact throughout the day).
+  public static func currentDateContextLine(
+    date: Date = .now,
+    timeZone: TimeZone = .current
+  ) -> String {
+    let formatter = DateFormatter()
+    formatter.calendar = Calendar(identifier: .gregorian)
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.timeZone = timeZone
+    formatter.dateFormat = "EEEE, MMMM d, yyyy"
+    let dateString = formatter.string(from: date)
+    let offsetSeconds = timeZone.secondsFromGMT(for: date)
+    let offsetLabel = formattedUTCOffset(seconds: offsetSeconds)
+    let identifier = timeZone.identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+    let isGenericUTC =
+      offsetSeconds == 0
+      && (identifier == "GMT" || identifier == "UTC" || identifier == "Etc/UTC"
+        || identifier == "Etc/GMT" || identifier.hasPrefix("GMT+") || identifier.hasPrefix("GMT-")
+        || identifier.hasPrefix("UTC+") || identifier.hasPrefix("UTC-"))
+    if identifier.isEmpty || identifier == offsetLabel || isGenericUTC {
+      return "Current local date: \(dateString) (\(offsetLabel))."
+    }
+    return "Current local date: \(dateString) (\(identifier), \(offsetLabel))."
+  }
+
+  private static func formattedUTCOffset(seconds: Int) -> String {
+    guard seconds != 0 else { return "UTC" }
+    let sign = seconds > 0 ? "+" : "-"
+    let absoluteSeconds = abs(seconds)
+    let hours = absoluteSeconds / 3600
+    let minutes = (absoluteSeconds % 3600) / 60
+    if minutes == 0 {
+      return "UTC\(sign)\(hours)"
+    }
+    let paddedMinutes = minutes < 10 ? "0\(minutes)" : "\(minutes)"
+    return "UTC\(sign)\(hours):\(paddedMinutes)"
+  }
+
   public static func build(
     conversation: ChatConversation,
     contextWindow: Int?,
@@ -79,7 +118,8 @@ public enum ChatContextBuilder {
     requiredTailMessages: [ProviderMessage] = [],
     policy: ChatContextPolicy = .automatic,
     capabilities: ResolvedModelCapabilities? = nil,
-    providerKind: ProviderKind? = nil
+    providerKind: ProviderKind? = nil,
+    currentDateContext: String? = nil
   ) throws -> ChatContextResult {
     let outputReserve = policy.outputReserve(
       requested: reservedOutputTokens ?? conversation.options.maxOutputTokens,
@@ -96,8 +136,11 @@ public enum ChatContextBuilder {
 
     var fixedMessages: [ProviderMessage] = []
     let trimmedSystem = conversation.systemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
-    if !trimmedSystem.isEmpty {
-      fixedMessages.append(.init(role: .system, content: trimmedSystem))
+    let trimmedDateContext =
+      currentDateContext?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    let systemParts = [trimmedSystem, trimmedDateContext].filter { !$0.isEmpty }
+    if !systemParts.isEmpty {
+      fixedMessages.append(.init(role: .system, content: systemParts.joined(separator: "\n\n")))
     }
 
     let latestUserIndex = conversation.messages.lastIndex { $0.role == .user }

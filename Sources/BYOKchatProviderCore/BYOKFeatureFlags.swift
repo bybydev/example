@@ -1,0 +1,17 @@
+import Foundation
+
+/// Compile-time global feature flags shared across `BYOKchatProviderCore`, iOS, and macOS.
+///
+/// Flip defaults here before compiling, or override with Swift active compilation
+/// conditions (e.g. `-DBYOK_DISABLE_DATE_CONTEXT`) without editing source.
+public enum BYOKFeatureFlags {
+  /// Injects the current local calendar date and timezone (without clock time,
+  /// preserving prompt caching) into the system prompt at request-build time.
+  public static let injectCurrentDateContext: Bool = {
+    #if BYOK_DISABLE_DATE_CONTEXT
+      false
+    #else
+      true
+    #endif
+  }()
+}

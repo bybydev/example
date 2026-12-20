@@ -198,7 +198,8 @@ final class MacChatSessionModel {
       providerWorkspace: services.providerWorkspace,
       conversations: temporaryStore,
       toolRuntime: temporaryBuiltInTools,
-      telemetryRecorder: nil
+      telemetryRecorder: nil,
+      injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext
     )
     return MacChatSessionModel(
       store: temporaryStore,

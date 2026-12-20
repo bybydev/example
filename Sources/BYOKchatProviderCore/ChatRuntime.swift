@@ -77,6 +77,9 @@ public actor ChatRuntime {
   /// request messages right before the provider call. nil (tests) skips the
   /// fetch, matching legacy in-memory fixtures.
   private let attachmentByteLoader: (@Sendable (String) async -> Data?)?
+  private let injectCurrentDateContext: Bool
+  private let currentDateProvider: @Sendable () -> Date
+  private let currentTimeZoneProvider: @Sendable () -> TimeZone
 
   private struct ActiveGenerationState: Sendable {
     var assistantID: ChatMessageID
@@ -97,7 +100,10 @@ public actor ChatRuntime {
     telemetryRecorder: TelemetryRecorder? = nil,
     maxToolRounds: Int = 8,
     partialPersistenceInterval: Duration = .milliseconds(300),
-    attachmentByteLoader: (@Sendable (String) async -> Data?)? = nil
+    attachmentByteLoader: (@Sendable (String) async -> Data?)? = nil,
+    injectCurrentDateContext: Bool = false,
+    currentDateProvider: @escaping @Sendable () -> Date = { .now },
+    currentTimeZoneProvider: @escaping @Sendable () -> TimeZone = { .current }
   ) {
     self.providerRuntime = providerRuntime
     self.providerWorkspace = providerWorkspace
@@ -108,6 +114,9 @@ public actor ChatRuntime {
     self.partialPersistenceInterval = partialPersistenceInterval
     self.attachmentByteLoader = attachmentByteLoader
       ?? { [conversations] id in await conversations.attachmentData(id) }
+    self.injectCurrentDateContext = injectCurrentDateContext
+    self.currentDateProvider = currentDateProvider
+    self.currentTimeZoneProvider = currentTimeZoneProvider
   }
 
   public func send(
@@ -289,6 +298,14 @@ public actor ChatRuntime {
         hasActiveClientTools: !tools.isEmpty
       )
 
+      // Computed once per turn so multi-round tool continuations preserve an identical system prefix.
+      let turnDateContext: String? = injectCurrentDateContext
+        ? ChatContextBuilder.currentDateContextLine(
+          date: currentDateProvider(),
+          timeZone: currentTimeZoneProvider()
+        )
+        : nil
+
       let context = try ChatContextBuilder.build(
         conversation: conversation,
         contextWindow: capabilities.contextWindow,
@@ -297,7 +314,8 @@ public actor ChatRuntime {
         modelMaxOutputTokens: capabilities.maxOutputTokens,
         tools: tools,
         capabilities: capabilities,
-        providerKind: resolvedKind
+        providerKind: resolvedKind,
+        currentDateContext: turnDateContext
       )
       try await conversations.setContextOmissionCount(
         context.omittedMessageCount,
@@ -656,7 +674,8 @@ public actor ChatRuntime {
             tools: tools,
             requiredTailMessages: continuationMessages,
             capabilities: capabilities,
-            providerKind: resolvedKind
+            providerKind: resolvedKind,
+            currentDateContext: turnDateContext
           )
           requestMessages = continuedContext.messages
           // Tool-round continuations rebuild context; the newest fetched bytes
