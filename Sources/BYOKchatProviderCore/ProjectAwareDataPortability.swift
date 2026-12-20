@@ -62,6 +62,7 @@ public actor ProjectAwareDataPortabilityService {
   private let conversations: ConversationStore
   private let library: LibraryStore?
   private let blobs: any AttachmentBlobStoring
+  private let memory: MemoryStore?
   private let projectPortability: ProjectPortabilityService
 
   public init(
@@ -69,13 +70,15 @@ public actor ProjectAwareDataPortabilityService {
     projects: ProjectWorkspaceStore,
     conversations: ConversationStore,
     library: LibraryStore? = nil,
-    blobs: any AttachmentBlobStoring = InMemoryAttachmentBlobStore()
+    blobs: any AttachmentBlobStoring = InMemoryAttachmentBlobStore(),
+    memory: MemoryStore? = nil
   ) {
     self.base = base
     self.projects = projects
     self.conversations = conversations
     self.library = library
     self.blobs = blobs
+    self.memory = memory
     self.projectPortability = ProjectPortabilityService(workspace: projects)
   }
 
@@ -88,6 +91,7 @@ public actor ProjectAwareDataPortabilityService {
     let chatMetrics = await conversations.backupExportMetrics()
     let projectMetrics = await projects.backupExportMetrics()
     let libraryExport = await library?.exportMetadataEntries()
+    let memorySnapshot = await memory?.snapshot()
 
     var deduplicatedAttachmentBytes: [String: Int] = chatMetrics.blobIDs
     for (id, byteCount) in projectMetrics.blobIDs where deduplicatedAttachmentBytes[id] == nil {
@@ -96,6 +100,7 @@ public actor ProjectAwareDataPortabilityService {
 
     let trimmedDefaultPrompt = defaultSystemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
     let cleanGlobalPrompts = GlobalPromptPresetPolicy.sanitized(globalPromptPresets)
+    let memoryCount = memorySnapshot?.items.count ?? 0
     let estimatedMetadata = Int64(
       max(
         4_096,
@@ -104,6 +109,7 @@ public actor ProjectAwareDataPortabilityService {
           + providerState.accounts.count * 512
           + (mcpState?.servers.count ?? 0) * 512
           + (libraryExport?.entries.count ?? 0) * 256
+          + memoryCount * 256
       )
     )
 
@@ -123,6 +129,7 @@ public actor ProjectAwareDataPortabilityService {
       mcpServerCount: mcpState?.servers.count ?? 0,
       hasDefaultSystemPrompt: !trimmedDefaultPrompt.isEmpty,
       globalPromptCount: cleanGlobalPrompts.count,
+      memoryItemCount: memoryCount,
       estimatedMetadataBytes: estimatedMetadata
     )
     return BYOKBackupExportPreview(availability: availability)
@@ -245,6 +252,14 @@ public actor ProjectAwareDataPortabilityService {
       )
       : nil
 
+    let exportedMemory: MemoryWorkspaceState?
+    if selection.includeMemory, let memory {
+      let state = await memory.snapshot()
+      exportedMemory = state.items.isEmpty ? nil : state
+    } else {
+      exportedMemory = nil
+    }
+
     let allBlobRecords = blobRecordsByID.values.sorted { $0.id < $1.id }
     let availability = BYOKBackupAvailability(
       providerAccountCount: exportedProviders?.accounts.count ?? 0,
@@ -262,6 +277,7 @@ public actor ProjectAwareDataPortabilityService {
       mcpServerCount: exportedMCP?.servers.count ?? 0,
       hasDefaultSystemPrompt: selection.includePrompts && !trimmedDefaultPrompt.isEmpty,
       globalPromptCount: selection.includePrompts ? cleanGlobalPrompts.count : 0,
+      memoryItemCount: exportedMemory?.items.count ?? 0,
       estimatedMetadataBytes: preview.availability.estimatedMetadataBytes
     )
 
@@ -288,6 +304,7 @@ public actor ProjectAwareDataPortabilityService {
       projectWorkspace: exportedProjects,
       libraryEntries: exportedLibrary,
       preferences: exportedPreferences,
+      memoryWorkspace: exportedMemory,
       blobRecords: allBlobRecords.isEmpty ? nil : allBlobRecords
     )
 
@@ -380,6 +397,7 @@ public actor ProjectAwareDataPortabilityService {
     if extracted.failedCategories.contains(.library) { effectiveSelection.includeLibrary = false }
     if extracted.failedCategories.contains(.mcp) { effectiveSelection.includeMCP = false }
     if extracted.failedCategories.contains(.prompts) { effectiveSelection.includePrompts = false }
+    if extracted.failedCategories.contains(.memory) { effectiveSelection.includeMemory = false }
 
     // Stream extracted blob files into the blob store one at a time before mutating
     // persistent metadata so peak memory stays flat and failed commits only leave
@@ -508,6 +526,10 @@ public actor ProjectAwareDataPortabilityService {
     let previousProjects = (shouldMutateProjects || effectiveSelection.includeChats)
       ? await projectPortability.exportWorkspace()
       : nil
+    let shouldMutateMemory = effectiveSelection.includeMemory && memory != nil && (
+      extracted.workspace.memoryWorkspace != nil || strategy == .replaceExisting
+    )
+    let previousMemory = shouldMutateMemory ? await memory?.snapshot() : nil
 
     let transaction: DataPortabilityImportTransaction
     do {
@@ -541,6 +563,7 @@ public actor ProjectAwareDataPortabilityService {
 
     var restoredProjectCount = 0
     var restoredLibraryCount = 0
+    var restoredMemoryCount = 0
     var projectWarnings: [String] = []
 
     do {
@@ -567,6 +590,13 @@ public actor ProjectAwareDataPortabilityService {
         try await library.restoreMetadataEntries(entriesToRestore, strategy: strategy)
         restoredLibraryCount = entriesToRestore.count
       }
+
+      if shouldMutateMemory, let memory {
+        restoredMemoryCount = try await memory.restoreFromBackup(
+          extracted.workspace.memoryWorkspace,
+          strategy: strategy
+        )
+      }
     } catch let importError {
       do {
         let rollbackMapping = try await base.rollbackImport(transaction)
@@ -581,6 +611,9 @@ public actor ProjectAwareDataPortabilityService {
               bestEffort: true
             )
           }
+        }
+        if let previousMemory, let memory {
+          try await memory.replaceStateForImport(previousMemory)
         }
       } catch let rollbackError {
         throw ProviderError.importConflict(
@@ -609,6 +642,7 @@ public actor ProjectAwareDataPortabilityService {
     var summary = await base.commitImport(transaction)
     summary.projectCount = restoredProjectCount
     summary.libraryEntryCount = restoredLibraryCount
+    summary.memoryItemCount = restoredMemoryCount
     summary.restoredAttachmentCount = effectiveSelection.includeAttachments
       ? restoredBlobIDs.subtracting(
         Set((extracted.workspace.libraryEntries ?? []).map { $0.id.rawValue })

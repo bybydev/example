@@ -39,6 +39,7 @@ public enum BYOKBackupCategory: String, CaseIterable, Identifiable, Codable, Sen
   case library
   case mcp
   case prompts
+  case memory
 
   public var id: String { rawValue }
 
@@ -51,6 +52,7 @@ public enum BYOKBackupCategory: String, CaseIterable, Identifiable, Codable, Sen
     case .library: "Library"
     case .mcp: "MCP Servers"
     case .prompts: "Prompts"
+    case .memory: "Memory"
     }
   }
 
@@ -63,6 +65,7 @@ public enum BYOKBackupCategory: String, CaseIterable, Identifiable, Codable, Sen
     case .library: "photo.on.rectangle.angled"
     case .mcp: "shippingbox"
     case .prompts: "text.bubble"
+    case .memory: "brain"
     }
   }
 }
@@ -83,6 +86,7 @@ public struct BYOKBackupAvailability: Codable, Sendable, Equatable {
   public var mcpServerCount: Int
   public var hasDefaultSystemPrompt: Bool
   public var globalPromptCount: Int
+  public var memoryItemCount: Int
   public var estimatedMetadataBytes: Int64
 
   public init(
@@ -101,6 +105,7 @@ public struct BYOKBackupAvailability: Codable, Sendable, Equatable {
     mcpServerCount: Int = 0,
     hasDefaultSystemPrompt: Bool = false,
     globalPromptCount: Int = 0,
+    memoryItemCount: Int = 0,
     estimatedMetadataBytes: Int64 = 0
   ) {
     self.providerAccountCount = providerAccountCount
@@ -118,7 +123,55 @@ public struct BYOKBackupAvailability: Codable, Sendable, Equatable {
     self.mcpServerCount = mcpServerCount
     self.hasDefaultSystemPrompt = hasDefaultSystemPrompt
     self.globalPromptCount = globalPromptCount
+    self.memoryItemCount = memoryItemCount
     self.estimatedMetadataBytes = estimatedMetadataBytes
+  }
+
+  private enum CodingKeys: String, CodingKey {
+    case providerAccountCount
+    case customProviderCount
+    case conversationCount
+    case chatAttachmentBlobCount
+    case chatAttachmentBlobBytes
+    case projectCount
+    case projectFileBlobCount
+    case projectFileBlobBytes
+    case deduplicatedAttachmentBlobCount
+    case deduplicatedAttachmentBlobBytes
+    case libraryEntryCount
+    case libraryBlobBytes
+    case mcpServerCount
+    case hasDefaultSystemPrompt
+    case globalPromptCount
+    case memoryItemCount
+    case estimatedMetadataBytes
+  }
+
+  public init(from decoder: any Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    providerAccountCount = try container.decode(Int.self, forKey: .providerAccountCount)
+    customProviderCount = try container.decode(Int.self, forKey: .customProviderCount)
+    conversationCount = try container.decode(Int.self, forKey: .conversationCount)
+    chatAttachmentBlobCount = try container.decode(Int.self, forKey: .chatAttachmentBlobCount)
+    chatAttachmentBlobBytes = try container.decode(Int64.self, forKey: .chatAttachmentBlobBytes)
+    projectCount = try container.decode(Int.self, forKey: .projectCount)
+    projectFileBlobCount = try container.decode(Int.self, forKey: .projectFileBlobCount)
+    projectFileBlobBytes = try container.decode(Int64.self, forKey: .projectFileBlobBytes)
+    deduplicatedAttachmentBlobCount = try container.decode(
+      Int.self,
+      forKey: .deduplicatedAttachmentBlobCount
+    )
+    deduplicatedAttachmentBlobBytes = try container.decode(
+      Int64.self,
+      forKey: .deduplicatedAttachmentBlobBytes
+    )
+    libraryEntryCount = try container.decode(Int.self, forKey: .libraryEntryCount)
+    libraryBlobBytes = try container.decode(Int64.self, forKey: .libraryBlobBytes)
+    mcpServerCount = try container.decode(Int.self, forKey: .mcpServerCount)
+    hasDefaultSystemPrompt = try container.decode(Bool.self, forKey: .hasDefaultSystemPrompt)
+    globalPromptCount = try container.decode(Int.self, forKey: .globalPromptCount)
+    memoryItemCount = try container.decodeIfPresent(Int.self, forKey: .memoryItemCount) ?? 0
+    estimatedMetadataBytes = try container.decode(Int64.self, forKey: .estimatedMetadataBytes)
   }
 
   public func isAvailable(_ category: BYOKBackupCategory) -> Bool {
@@ -139,6 +192,8 @@ public struct BYOKBackupAvailability: Codable, Sendable, Equatable {
       mcpServerCount > 0
     case .prompts:
       hasDefaultSystemPrompt || globalPromptCount > 0
+    case .memory:
+      memoryItemCount > 0
     }
   }
 
@@ -223,6 +278,8 @@ public struct BYOKBackupAvailability: Codable, Sendable, Equatable {
       default:
         return "None"
       }
+    case .memory:
+      return memoryItemCount == 1 ? "1 memory" : "\(memoryItemCount) memories"
     }
   }
 }
@@ -235,6 +292,7 @@ public struct BYOKBackupSelection: Sendable, Equatable {
   public var includeLibrary: Bool
   public var includeMCP: Bool
   public var includePrompts: Bool
+  public var includeMemory: Bool
 
   public init(
     includeProviders: Bool = true,
@@ -243,7 +301,8 @@ public struct BYOKBackupSelection: Sendable, Equatable {
     includeProjects: Bool = true,
     includeLibrary: Bool = true,
     includeMCP: Bool = true,
-    includePrompts: Bool = true
+    includePrompts: Bool = true,
+    includeMemory: Bool = true
   ) {
     self.includeProviders = includeProviders
     self.includeChats = includeChats
@@ -252,6 +311,7 @@ public struct BYOKBackupSelection: Sendable, Equatable {
     self.includeLibrary = includeLibrary
     self.includeMCP = includeMCP
     self.includePrompts = includePrompts
+    self.includeMemory = includeMemory
   }
 
   public static func allAvailable(for availability: BYOKBackupAvailability) -> BYOKBackupSelection {
@@ -262,7 +322,8 @@ public struct BYOKBackupSelection: Sendable, Equatable {
       includeProjects: availability.isAvailable(.projects),
       includeLibrary: availability.isAvailable(.library),
       includeMCP: availability.isAvailable(.mcp),
-      includePrompts: availability.isAvailable(.prompts)
+      includePrompts: availability.isAvailable(.prompts),
+      includeMemory: availability.isAvailable(.memory)
     )
     selection.normalize(for: availability, requireProvidersForChats: true)
     return selection
@@ -275,6 +336,7 @@ public struct BYOKBackupSelection: Sendable, Equatable {
       || includeLibrary
       || includeMCP
       || includePrompts
+      || includeMemory
   }
 
   public func isSelected(_ category: BYOKBackupCategory) -> Bool {
@@ -286,6 +348,7 @@ public struct BYOKBackupSelection: Sendable, Equatable {
     case .library: includeLibrary
     case .mcp: includeMCP
     case .prompts: includePrompts
+    case .memory: includeMemory
     }
   }
 
@@ -303,6 +366,7 @@ public struct BYOKBackupSelection: Sendable, Equatable {
     case .library: includeLibrary = value
     case .mcp: includeMCP = value
     case .prompts: includePrompts = value
+    case .memory: includeMemory = value
     }
     normalize(for: availability, requireProvidersForChats: requireProvidersForChats)
   }
@@ -317,6 +381,7 @@ public struct BYOKBackupSelection: Sendable, Equatable {
     if !availability.isAvailable(.library) { includeLibrary = false }
     if !availability.isAvailable(.mcp) { includeMCP = false }
     if !availability.isAvailable(.prompts) { includePrompts = false }
+    if !availability.isAvailable(.memory) { includeMemory = false }
 
     if requireProvidersForChats, includeChats, availability.isAvailable(.providers) {
       includeProviders = true
@@ -344,7 +409,7 @@ public struct BYOKBackupSelection: Sendable, Equatable {
         (includeChats && availability.chatAttachmentBlobCount > 0)
         || (includeProjects && availability.projectFileBlobCount > 0)
       return !hasSelectedOwner
-    case .chats, .projects, .library, .mcp, .prompts:
+    case .chats, .projects, .library, .mcp, .prompts, .memory:
       return false
     }
   }
@@ -464,6 +529,7 @@ struct BYOKBackupArchiveWorkspace: Codable, Sendable, Equatable {
   var projectWorkspace: ProjectWorkspaceState?
   var libraryEntries: [LibraryEntry]?
   var preferences: BYOKchatBackupPreferences?
+  var memoryWorkspace: MemoryWorkspaceState?
   var blobRecords: [BYOKBackupBlobRecord]?
 
   init(
@@ -474,6 +540,7 @@ struct BYOKBackupArchiveWorkspace: Codable, Sendable, Equatable {
     projectWorkspace: ProjectWorkspaceState? = nil,
     libraryEntries: [LibraryEntry]? = nil,
     preferences: BYOKchatBackupPreferences? = nil,
+    memoryWorkspace: MemoryWorkspaceState? = nil,
     blobRecords: [BYOKBackupBlobRecord]? = nil
   ) {
     self.schemaVersion = schemaVersion
@@ -483,6 +550,7 @@ struct BYOKBackupArchiveWorkspace: Codable, Sendable, Equatable {
     self.projectWorkspace = projectWorkspace
     self.libraryEntries = libraryEntries
     self.preferences = preferences
+    self.memoryWorkspace = memoryWorkspace
     self.blobRecords = blobRecords
   }
 }
@@ -909,6 +977,14 @@ enum BYOKBackupArchiveIO {
         as: BYOKchatBackupPreferences.self,
         category: .prompts,
         label: "Prompts"
+      )
+    }
+    if selection.includeMemory {
+      workspace.memoryWorkspace = decodeSection(
+        key: "memoryWorkspace",
+        as: MemoryWorkspaceState.self,
+        category: .memory,
+        label: "Memory"
       )
     }
     if selection.includeAttachments || selection.includeLibrary {

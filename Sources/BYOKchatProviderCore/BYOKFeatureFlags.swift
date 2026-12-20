@@ -23,4 +23,13 @@ public enum BYOKFeatureFlags {
       true
     #endif
   }()
+
+  /// Enables Unified Memory (Saved Memories + Pro Reference Past Chats) across Core, iOS, and macOS.
+  public static let memory: Bool = {
+    #if BYOK_DISABLE_MEMORY
+      false
+    #else
+      true
+    #endif
+  }()
 }

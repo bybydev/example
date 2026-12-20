@@ -65,6 +65,7 @@ public struct BYOKStorageLayout: Sendable, Equatable {
   public static let libraryFileName = "library-v1.json"
   public static let projectsFileName = "projects-v1.json"
   public static let mcpServersFileName = "mcp-servers-v1.json"
+  public static let memoryFileName = "memory-v1.json"
   public static let filesDirectoryName = "files-v1"
   public static let searchDirectoryName = "search-v1"
   public static let searchIndexFileName = "conversations-fts.sqlite"
@@ -102,6 +103,10 @@ public struct BYOKStorageLayout: Sendable, Equatable {
 
   public var mcpServersFile: URL {
     rootDirectory.appendingPathComponent(Self.mcpServersFileName, isDirectory: false)
+  }
+
+  public var memoryFile: URL {
+    rootDirectory.appendingPathComponent(Self.memoryFileName, isDirectory: false)
   }
 
   public var filesDirectory: URL {
@@ -164,6 +169,7 @@ public struct BYOKStorageLayout: Sendable, Equatable {
       libraryFile,
       projectsFile,
       mcpServersFile,
+      memoryFile,
     ]
     var otherBytes: Int64 = metadataURLs.reduce(0) { $0 + Self.fileSize(at: $1) }
     otherBytes += Self.directorySize(at: recoveryDirectory, fileManager: fileManager)

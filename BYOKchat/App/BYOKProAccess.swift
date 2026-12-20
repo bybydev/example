@@ -54,7 +54,7 @@ enum BYOKProFeature: String, Sendable {
     case .analytics:
       "Every analytics feature is free for today. Upgrade to Pro to explore your usage, performance, reliability, and breakdowns across earlier dates."
     case .chatSearch:
-      "Search chat titles for free. Upgrade to Pro to search across every message and attachment name in your history."
+      "Search chat titles for free. Upgrade to Pro to search across every message and attachment name in your history and let AI reference past chats."
     }
   }
 
@@ -115,7 +115,7 @@ enum BYOKProAccess {
       id: "chat-search",
       systemImage: "magnifyingglass",
       title: "Chat search",
-      message: "Search chat titles for free. Pro unlocks fast full-text search across every message and attachment name.",
+      message: "Search chat titles for free. Pro unlocks fast full-text search across every message, attachment name, and AI past-chat recall.",
       freeValue: "Titles",
       proValue: "Full text search"
     ),

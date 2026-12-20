@@ -8,8 +8,11 @@ Built-in tools are a major differentiator: most users will not configure externa
 
 ## Current Baseline (Shipped on iOS & macOS)
 
-- **Extensible Built-In Tool Foundation:** `BuiltInToolID`, `BuiltInToolDescriptor`, `BuiltInToolRuntime`, and backward-compatible `ProviderRequestOptions.builtInTools` overrides in `BYOKchatProviderCore` (automatically wired into both main chats and macOS Temporary Quick Chat).
-- **Web Fetch (`fetch_url`):** Shipped as the first built-in client tool — per-chat toggle defaulting **ON** in `Tools → Built-in` whenever the active model supports tool calling, SSRF-protected on initial URL and every redirect hop, ephemeral/cookieless, HTML/text/Markdown/JSON/XML/CSV extraction, per-turn cap, and auto-merged into `ChatMessage.citations` (Sources).
+- **Extensible Built-In Tool Foundation:** `BuiltInToolID`, `BuiltInToolDescriptor`, `BuiltInToolRuntime`, compile-time `BYOKFeatureFlags`, and backward-compatible `ProviderRequestOptions.builtInTools` overrides in `BYOKchatProviderCore` (automatically wired into both main chats and macOS Temporary Quick Chat).
+- **Web Fetch (`fetch_url`):** Shipped as the first user-configurable built-in tool — per-chat toggle defaulting **ON** in `Tools → Built-in` whenever the active model supports tool calling, SSRF-protected on initial URL and every redirect hop, ephemeral/cookieless, HTML/text/Markdown/JSON/XML/CSV extraction, per-turn cap, and auto-merged into `ChatMessage.citations` (Sources).
+- **Local Date & Timezone Context:** Cache-safe local calendar date + timezone injection into system context behind `BYOKFeatureFlags.injectCurrentDateContext` (no clock time, zero Settings clutter).
+- **Sandboxed JavaScript (`run_js` / `JavaScript`):** Always-on ambient `JavaScriptCore` evaluator behind `BYOKFeatureFlags.builtInRunJS` (hidden from `Tools`, visible as `JavaScript` in the reasoning timeline, App Store-safe loop guard & timeout).
+- **Unified Memory (`manage_memory`, `search_conversations`, `read_conversation_excerpt`):** Shipped under `Settings → Memory` behind `BYOKFeatureFlags.memory` (see [unified-memory-plan.md](./unified-memory-plan.md)) — Free **Saved Memories** (default OFF, editable local list + cache-safe prompt injection) and Pro **Reference Past Chats** (default OFF, SQLite FTS5 past-chat recall tied to the `chatSearch` Pro entitlement; both always disabled in Temporary Quick Chat and Starter Preview).
 - **Native Web Search (Server-Side):** Shipped for OpenAI, Anthropic, Gemini, xAI, OpenRouter, and DeepSeek (see [web-search-plan.md](./web-search-plan.md)).
 - **Remote MCP Presets:** Streamable HTTP MCP servers (including Exa, Tavily, GitHub, Linear, Context7, Stripe, Supabase, etc.) via `MCPServerCatalog.json`.
 

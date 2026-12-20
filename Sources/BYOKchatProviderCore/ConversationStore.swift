@@ -564,6 +564,17 @@ public actor ConversationStore {
     isFullTextSearchEnabled = enabled
   }
 
+  /// Returns whether Pro full-text search is currently enabled on this store.
+  public func fullTextSearchEnabled() -> Bool {
+    isFullTextSearchEnabled
+  }
+
+  /// Reads a conversation without populating or evicting the bounded UI LRU cache.
+  /// Used by past-chat recall tools so reading an older chat does not evict active threads.
+  public func readConversationForSearch(id: ConversationID) async throws -> ChatConversation {
+    try await readConversationWithoutCaching(id: id)
+  }
+
   public func searchIndexStatus() async -> ConversationSearchIndexStatus {
     let eligible = eligibleIndexEntries()
     let excludedCount = max(0, indexEntries.count - eligible.count)

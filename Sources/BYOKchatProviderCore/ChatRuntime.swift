@@ -80,6 +80,8 @@ public actor ChatRuntime {
   private let injectCurrentDateContext: Bool
   private let currentDateProvider: @Sendable () -> Date
   private let currentTimeZoneProvider: @Sendable () -> TimeZone
+  private let memoryStore: MemoryStore?
+  private let memoryEnabled: Bool
 
   private struct ActiveGenerationState: Sendable {
     var assistantID: ChatMessageID
@@ -103,7 +105,9 @@ public actor ChatRuntime {
     attachmentByteLoader: (@Sendable (String) async -> Data?)? = nil,
     injectCurrentDateContext: Bool = false,
     currentDateProvider: @escaping @Sendable () -> Date = { .now },
-    currentTimeZoneProvider: @escaping @Sendable () -> TimeZone = { .current }
+    currentTimeZoneProvider: @escaping @Sendable () -> TimeZone = { .current },
+    memoryStore: MemoryStore? = nil,
+    memoryEnabled: Bool = false
   ) {
     self.providerRuntime = providerRuntime
     self.providerWorkspace = providerWorkspace
@@ -117,6 +121,8 @@ public actor ChatRuntime {
     self.injectCurrentDateContext = injectCurrentDateContext
     self.currentDateProvider = currentDateProvider
     self.currentTimeZoneProvider = currentTimeZoneProvider
+    self.memoryStore = memoryStore
+    self.memoryEnabled = memoryEnabled
   }
 
   public func send(
@@ -306,6 +312,16 @@ public actor ChatRuntime {
         )
         : nil
 
+      let turnMemoryContext: String?
+      if memoryEnabled, !isStarterPreview, let memoryStore {
+        let memoryState = await memoryStore.snapshot()
+        turnMemoryContext = memoryState.settings.savedMemoriesEnabled
+          ? MemoryStore.formatForSystemPrompt(items: memoryState.items)
+          : nil
+      } else {
+        turnMemoryContext = nil
+      }
+
       let context = try ChatContextBuilder.build(
         conversation: conversation,
         contextWindow: capabilities.contextWindow,
@@ -315,7 +331,8 @@ public actor ChatRuntime {
         tools: tools,
         capabilities: capabilities,
         providerKind: resolvedKind,
-        currentDateContext: turnDateContext
+        currentDateContext: turnDateContext,
+        memoryContext: turnMemoryContext
       )
       try await conversations.setContextOmissionCount(
         context.omittedMessageCount,
@@ -344,6 +361,8 @@ public actor ChatRuntime {
       var totalToolCallCount = 0
       var webFetchCallCount = 0
       var runJSCallCount = 0
+      var memoryCallCount = 0
+      var pastChatSearchCallCount = 0
 
       while true {
         try Task.checkCancellation()
@@ -638,6 +657,36 @@ public actor ChatRuntime {
                 runJSCallCount += 1
                 result = await toolRuntime.execute(call, conversationID: conversationID)
               }
+            } else if call.name == BuiltInToolID.manageMemory.rawValue {
+              if memoryCallCount >= BuiltInMemoryTool.maxCallsPerTurn {
+                result = ChatToolResult(
+                  callID: call.id,
+                  name: call.name,
+                  content: .string(
+                    "Memory update limit reached for this turn (\(BuiltInMemoryTool.maxCallsPerTurn) operations). Continue responding to the user."
+                  ),
+                  isError: true
+                )
+              } else {
+                memoryCallCount += 1
+                result = await toolRuntime.execute(call, conversationID: conversationID)
+              }
+            } else if call.name == BuiltInToolID.searchConversations.rawValue
+              || call.name == BuiltInToolID.readConversationExcerpt.rawValue
+            {
+              if pastChatSearchCallCount >= BuiltInConversationSearchTool.maxCallsPerTurn {
+                result = ChatToolResult(
+                  callID: call.id,
+                  name: call.name,
+                  content: .string(
+                    "Past chat search limit reached for this turn (\(BuiltInConversationSearchTool.maxCallsPerTurn) lookups). Answer using the context already retrieved."
+                  ),
+                  isError: true
+                )
+              } else {
+                pastChatSearchCallCount += 1
+                result = await toolRuntime.execute(call, conversationID: conversationID)
+              }
             } else {
               result = await toolRuntime.execute(call, conversationID: conversationID)
             }
@@ -690,7 +739,8 @@ public actor ChatRuntime {
             requiredTailMessages: continuationMessages,
             capabilities: capabilities,
             providerKind: resolvedKind,
-            currentDateContext: turnDateContext
+            currentDateContext: turnDateContext,
+            memoryContext: turnMemoryContext
           )
           requestMessages = continuedContext.messages
           // Tool-round continuations rebuild context; the newest fetched bytes
@@ -745,7 +795,9 @@ public actor ChatRuntime {
           ),
           webSearchEnabled: effectiveOptions.webSearch?.enabled == true,
           webFetchCount: webFetchCallCount,
-          runJSCount: runJSCallCount
+          runJSCount: runJSCallCount,
+          memoryCallCount: memoryCallCount,
+          pastChatSearchCount: pastChatSearchCallCount
         )
         continuation.finish()
         return

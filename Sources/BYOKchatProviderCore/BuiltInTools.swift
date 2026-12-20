@@ -4,6 +4,9 @@ import Foundation
 public enum BuiltInToolID: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
   case fetchURL = "fetch_url"
   case runJS = "run_js"
+  case manageMemory = "manage_memory"
+  case searchConversations = "search_conversations"
+  case readConversationExcerpt = "read_conversation_excerpt"
 
   public var id: String { rawValue }
 }
@@ -58,9 +61,42 @@ public struct BuiltInToolDescriptor: Sendable, Equatable, Identifiable {
     isUserConfigurable: false
   )
 
+  public static let manageMemory = BuiltInToolDescriptor(
+    id: .manageMemory,
+    displayName: "Memory",
+    symbolName: "brain",
+    description: "Saves, updates, or deletes durable user facts and preferences stored locally across all providers.",
+    defaultEnabled: false,
+    requiresModelTools: true,
+    isUserConfigurable: false
+  )
+
+  public static let searchConversations = BuiltInToolDescriptor(
+    id: .searchConversations,
+    displayName: "Past Chats",
+    symbolName: "magnifyingglass",
+    description: "Searches past conversations locally using Pro full-text search.",
+    defaultEnabled: false,
+    requiresModelTools: true,
+    isUserConfigurable: false
+  )
+
+  public static let readConversationExcerpt = BuiltInToolDescriptor(
+    id: .readConversationExcerpt,
+    displayName: "Past Chats",
+    symbolName: "text.magnifyingglass",
+    description: "Reads a bounded text excerpt from a matched past conversation.",
+    defaultEnabled: false,
+    requiresModelTools: true,
+    isUserConfigurable: false
+  )
+
   public static let all: [BuiltInToolDescriptor] = [
     .fetchURL,
     .runJS,
+    .manageMemory,
+    .searchConversations,
+    .readConversationExcerpt,
   ]
 
   public static var userConfigurable: [BuiltInToolDescriptor] {
@@ -73,6 +109,12 @@ public struct BuiltInToolDescriptor: Sendable, Equatable, Identifiable {
       return .fetchURL
     case .runJS:
       return .runJS
+    case .manageMemory:
+      return .manageMemory
+    case .searchConversations:
+      return .searchConversations
+    case .readConversationExcerpt:
+      return .readConversationExcerpt
     }
   }
 
@@ -91,19 +133,35 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
   private let webFetchTool: BuiltInWebFetchTool
   private let runJSTool: BuiltInRunJSTool
   private let runJSEnabled: Bool
+  private let memoryStore: MemoryStore?
+  private let memoryEnabled: Bool
+  private let memoryTool: BuiltInMemoryTool
+  private let conversationSearchTool: BuiltInConversationSearchTool
+  private let isPastChatSearchAllowed: @Sendable () async -> Bool
 
   public init(
     conversations: ConversationStore,
     extraLocalRuntime: (any ChatConversationToolExecuting)? = nil,
     webFetchTool: BuiltInWebFetchTool = BuiltInWebFetchTool(),
     runJSTool: BuiltInRunJSTool = BuiltInRunJSTool(),
-    runJSEnabled: Bool = BYOKFeatureFlags.builtInRunJS
+    runJSEnabled: Bool = BYOKFeatureFlags.builtInRunJS,
+    memoryStore: MemoryStore? = nil,
+    memoryEnabled: Bool = BYOKFeatureFlags.memory,
+    memoryTool: BuiltInMemoryTool = BuiltInMemoryTool(),
+    conversationSearchTool: BuiltInConversationSearchTool = BuiltInConversationSearchTool(),
+    isPastChatSearchAllowed: (@Sendable () async -> Bool)? = nil
   ) {
     self.conversations = conversations
     self.extraLocalRuntime = extraLocalRuntime
     self.webFetchTool = webFetchTool
     self.runJSTool = runJSTool
     self.runJSEnabled = runJSEnabled
+    self.memoryStore = memoryStore
+    self.memoryEnabled = memoryEnabled
+    self.memoryTool = memoryTool
+    self.conversationSearchTool = conversationSearchTool
+    self.isPastChatSearchAllowed = isPastChatSearchAllowed
+      ?? { [conversations] in await conversations.fullTextSearchEnabled() }
   }
 
   public func availableTools(conversationID: ConversationID) async -> [ChatToolDefinition] {
@@ -113,6 +171,13 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
     }
     if await isRunJSEnabled(conversationID: conversationID) {
       tools.append(BuiltInRunJSTool.definition)
+    }
+    if await isSavedMemoriesEnabled(conversationID: conversationID) {
+      tools.append(BuiltInMemoryTool.definition)
+    }
+    if await isReferencePastChatsEnabled(conversationID: conversationID) {
+      tools.append(BuiltInConversationSearchTool.searchDefinition)
+      tools.append(BuiltInConversationSearchTool.readExcerptDefinition)
     }
     if let extraLocalRuntime {
       let existingNames = Set(tools.map(\.name))
@@ -154,6 +219,50 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
       return await runJSTool.execute(call)
     }
 
+    if call.name == BuiltInToolID.manageMemory.rawValue {
+      guard await isSavedMemoriesEnabled(conversationID: conversationID), let memoryStore else {
+        return ChatToolResult(
+          callID: call.id,
+          name: call.name,
+          content: .string("Saved Memories is disabled."),
+          isError: true
+        )
+      }
+      return await memoryTool.execute(call, memoryStore: memoryStore)
+    }
+
+    if call.name == BuiltInToolID.searchConversations.rawValue {
+      guard await isReferencePastChatsEnabled(conversationID: conversationID) else {
+        return ChatToolResult(
+          callID: call.id,
+          name: call.name,
+          content: .string("Reference Past Chats is disabled or requires BYOK Pro."),
+          isError: true
+        )
+      }
+      return await conversationSearchTool.executeSearch(
+        call,
+        currentConversationID: conversationID,
+        conversations: conversations
+      )
+    }
+
+    if call.name == BuiltInToolID.readConversationExcerpt.rawValue {
+      guard await isReferencePastChatsEnabled(conversationID: conversationID) else {
+        return ChatToolResult(
+          callID: call.id,
+          name: call.name,
+          content: .string("Reference Past Chats is disabled or requires BYOK Pro."),
+          isError: true
+        )
+      }
+      return await conversationSearchTool.executeReadExcerpt(
+        call,
+        currentConversationID: conversationID,
+        conversations: conversations
+      )
+    }
+
     if let extraLocalRuntime {
       return await extraLocalRuntime.execute(call, conversationID: conversationID)
     }
@@ -170,6 +279,25 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
     guard runJSEnabled, BuiltInRunJSTool.isSupportedOnCurrentPlatform else {
       return false
     }
+    guard let conversation = try? await conversations.conversation(id: conversationID) else {
+      return false
+    }
+    return !StarterPreviewTarget.isStarterConversation(conversation)
+  }
+
+  private func isSavedMemoriesEnabled(conversationID: ConversationID) async -> Bool {
+    guard memoryEnabled, let memoryStore else { return false }
+    guard await memoryStore.settings().savedMemoriesEnabled else { return false }
+    guard let conversation = try? await conversations.conversation(id: conversationID) else {
+      return false
+    }
+    return !StarterPreviewTarget.isStarterConversation(conversation)
+  }
+
+  private func isReferencePastChatsEnabled(conversationID: ConversationID) async -> Bool {
+    guard memoryEnabled, let memoryStore else { return false }
+    guard await memoryStore.settings().referencePastChatsEnabled else { return false }
+    guard await isPastChatSearchAllowed() else { return false }
     guard let conversation = try? await conversations.conversation(id: conversationID) else {
       return false
     }

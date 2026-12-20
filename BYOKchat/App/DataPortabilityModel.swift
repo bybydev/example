@@ -102,6 +102,7 @@ final class DataPortabilityModel {
   private let projectsModel: ProjectManagementModel
   private let libraryModel: LibraryManagementModel
   private let mcpModel: MCPManagementModel
+  private let memoryModel: MemoryManagementModel?
   private let storageEnvironment: BYOKStorageEnvironment?
   private let fileBlobStore: FileAttachmentBlobStore?
   private let telemetryRecorder: TelemetryRecorder?
@@ -124,6 +125,7 @@ final class DataPortabilityModel {
     projectsModel: ProjectManagementModel,
     libraryModel: LibraryManagementModel,
     mcpModel: MCPManagementModel,
+    memoryModel: MemoryManagementModel? = nil,
     storageEnvironment: BYOKStorageEnvironment? = nil,
     fileBlobStore: FileAttachmentBlobStore? = nil,
     telemetryRecorder: TelemetryRecorder? = nil
@@ -137,6 +139,7 @@ final class DataPortabilityModel {
     self.projectsModel = projectsModel
     self.libraryModel = libraryModel
     self.mcpModel = mcpModel
+    self.memoryModel = memoryModel
     self.storageEnvironment = storageEnvironment
     self.fileBlobStore = fileBlobStore
     self.telemetryRecorder = telemetryRecorder
@@ -170,6 +173,9 @@ final class DataPortabilityModel {
     if selection.includePrompts
       && (preferences.hasDefaultSystemPrompt || !preferences.globalPromptPresets.isEmpty)
     {
+      return true
+    }
+    if selection.includeMemory && !(memoryModel?.items.isEmpty ?? true) {
       return true
     }
     return false
@@ -402,6 +408,7 @@ final class DataPortabilityModel {
     chatsModel.errorMessage = nil
     mcpModel.errorMessage = nil
     libraryModel.errorMessage = nil
+    memoryModel?.errorMessage = nil
 
     await providersModel.reloadFromStorage()
     await projectsModel.reloadFromStorage()
@@ -410,6 +417,7 @@ final class DataPortabilityModel {
     preferences.prunePinnedConversations(keeping: validConversationIDs)
     SidebarPinStore.prune(keeping: validConversationIDs, in: .standard)
     await libraryModel.reloadFromStorage()
+    await memoryModel?.reloadFromStorage()
     await projectsModel.reconcile(conversations: chatsModel.conversations)
     await mcpModel.reloadFromStorage()
     AttachmentThumbnailLoader.clearMemoryCache()
@@ -420,6 +428,7 @@ final class DataPortabilityModel {
       chatsModel.errorMessage,
       libraryModel.errorMessage,
       mcpModel.errorMessage,
+      memoryModel?.errorMessage,
     ].compactMap { $0 }
     return errors.isEmpty ? nil : errors.joined(separator: "\n")
   }

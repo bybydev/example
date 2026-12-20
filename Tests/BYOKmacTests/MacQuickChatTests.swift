@@ -319,5 +319,24 @@ struct MacQuickChatTests {
     #expect(persistedChats.isBuiltInToolEnabled(.fetchURL, for: nil) == false)
     #expect(tempChats.isBuiltInToolEnabled(.fetchURL, for: nil) == true)
     #expect(BuiltInToolDescriptor.displayName(forToolName: "fetch_url") == "Web Fetch")
+    #expect(BuiltInToolDescriptor.displayName(forToolName: "manage_memory") == "Memory")
+    #expect(BuiltInToolDescriptor.displayName(forToolName: "search_conversations") == "Past Chats")
+
+    // Unified Memory defaults OFF, updates via MacMemoryModel, and stays isolated from Temporary Quick Chat.
+    let memoryModel = MacMemoryModel(store: services.memoryStore)
+    await memoryModel.load()
+    #expect(memoryModel.settings.savedMemoriesEnabled == false)
+    #expect(memoryModel.settings.referencePastChatsEnabled == false)
+    await memoryModel.setSavedMemoriesEnabled(true)
+    await memoryModel.setReferencePastChatsEnabled(true)
+    let added = await memoryModel.addMemory("Uses macOS menu bar quick chat")
+    #expect(added == true)
+    #expect(memoryModel.items.count == 1)
+
+    await services.conversationStore.setFullTextSearchEnabled(true)
+    let persistedTools = await services.builtInToolRuntime.availableTools(conversationID: savedID)
+    #expect(persistedTools.map(\.name).contains("manage_memory"))
+    #expect(persistedTools.map(\.name).contains("search_conversations"))
+    #expect(persistedTools.map(\.name).contains("read_conversation_excerpt"))
   }
 }

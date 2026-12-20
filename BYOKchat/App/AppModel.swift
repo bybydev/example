@@ -12,6 +12,7 @@ final class AppModel {
   let library: LibraryManagementModel
   let projects: ProjectManagementModel
   let mcp: MCPManagementModel
+  let memory: MemoryManagementModel
   let preferences: AppPreferencesModel
   let reviewPrompt: AppReviewPromptController
   let dataPortability: DataPortabilityModel
@@ -116,6 +117,7 @@ final class AppModel {
       approvals: coreServices.approvalCenter,
       elicitations: coreServices.elicitationCenter
     )
+    let memoryModel = MemoryManagementModel(store: coreServices.memoryStore)
 
     providers = providerModel
     starterPreview = starterPreviewModel
@@ -127,6 +129,7 @@ final class AppModel {
     chatModel.backgroundKeeper = backgroundKeeper
     library = libraryModel
     mcp = mcpModel
+    memory = memoryModel
     mcpModel.beginChatConfiguration = { [weak chatModel] id, key in
       chatModel?.beginConfiguration(id, key: key) ?? false
     }
@@ -148,12 +151,15 @@ final class AppModel {
       await projectModel?.reloadFromStorage()
       await mcpModel?.reloadFromStorage()
     }
-    chatModel.onTurnOutcome = { [weak reviewPrompt] conversationID, succeeded, isRegenerate in
+    chatModel.onTurnOutcome = { [weak reviewPrompt, weak memoryModel] conversationID, succeeded, isRegenerate in
       if succeeded {
         reviewPrompt?.recordCompletedTurn(
           conversationID: conversationID,
           isRegenerate: isRegenerate
         )
+        Task { @MainActor in
+          await memoryModel?.refreshFromStore()
+        }
       } else {
         reviewPrompt?.recordSessionError()
       }
@@ -168,6 +174,7 @@ final class AppModel {
       projectsModel: projectModel,
       libraryModel: libraryModel,
       mcpModel: mcpModel,
+      memoryModel: memoryModel,
       storageEnvironment: coreServices.environment,
       fileBlobStore: coreServices.fileBlobStore,
       telemetryRecorder: coreServices.telemetryRecorder
@@ -252,6 +259,8 @@ final class AppModel {
     guard chats.errorMessage == nil else { return }
     await library.load()
     guard library.errorMessage == nil else { return }
+    await memory.load()
+    guard memory.errorMessage == nil else { return }
     await chats.recoverUnsentNewChats()
     guard chats.errorMessage == nil else { return }
     await projects.reconcile(conversations: chats.conversations)

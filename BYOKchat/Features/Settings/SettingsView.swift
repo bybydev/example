@@ -220,6 +220,22 @@ struct SettingsView: View {
       }
       .listRowBackground(theme.surfaceColor)
 
+      if BYOKFeatureFlags.memory {
+        Section("Memory") {
+          NavigationLink {
+            MemorySettingsView(memory: model.memory, purchases: purchases)
+          } label: {
+            LabeledContent {
+              Text(model.memory.summaryText(hasPro: purchases.hasPro))
+                .foregroundStyle(theme.secondaryForegroundColor)
+            } label: {
+              Label("Memory", systemImage: "brain")
+            }
+          }
+        }
+        .listRowBackground(theme.surfaceColor)
+      }
+
       Section {
         NavigationLink {
           StorageManagementView(
@@ -280,7 +296,7 @@ struct SettingsView: View {
         Text("Data Management")
       } footer: {
         Text(
-          "Backups include chats, files, projects, connections, MCP servers, and prompts. API keys and MCP credentials are never included."
+          "Backups include chats, files, projects, connections, MCP servers, prompts, and memory. API keys and MCP credentials are never included."
         )
         .foregroundStyle(theme.secondaryForegroundColor)
       }

@@ -119,7 +119,8 @@ public enum ChatContextBuilder {
     policy: ChatContextPolicy = .automatic,
     capabilities: ResolvedModelCapabilities? = nil,
     providerKind: ProviderKind? = nil,
-    currentDateContext: String? = nil
+    currentDateContext: String? = nil,
+    memoryContext: String? = nil
   ) throws -> ChatContextResult {
     let outputReserve = policy.outputReserve(
       requested: reservedOutputTokens ?? conversation.options.maxOutputTokens,
@@ -136,9 +137,11 @@ public enum ChatContextBuilder {
 
     var fixedMessages: [ProviderMessage] = []
     let trimmedSystem = conversation.systemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+    let trimmedMemoryContext =
+      memoryContext?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     let trimmedDateContext =
       currentDateContext?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-    let systemParts = [trimmedSystem, trimmedDateContext].filter { !$0.isEmpty }
+    let systemParts = [trimmedSystem, trimmedMemoryContext, trimmedDateContext].filter { !$0.isEmpty }
     if !systemParts.isEmpty {
       fixedMessages.append(.init(role: .system, content: systemParts.joined(separator: "\n\n")))
     }

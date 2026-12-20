@@ -58,6 +58,25 @@ struct MacSettingsView: View {
         }
         .tag(MacSettingsTab.prompts)
 
+        if BYOKFeatureFlags.memory {
+          tabContent(for: .memory) {
+            MacSettingsTabScrollContainer(
+              maxHeight: Self.maxTabHeight,
+              measuredHeight: tabHeights[.memory],
+              onHeightChange: { tabHeights[.memory] = $0 }
+            ) {
+              MacMemorySettingsView(
+                memory: model.memory,
+                purchaseManager: purchaseManager
+              )
+            }
+          }
+          .tabItem {
+            Label("Memory", systemImage: "brain")
+          }
+          .tag(MacSettingsTab.memory)
+        }
+
         tabContent(for: .data) {
           MacDataSettingsView(
             model: model,

@@ -148,6 +148,7 @@ final class MacAppModel {
   private(set) var temporaryQuickChats: MacChatSessionModel?
   private(set) var workspace: MacWorkspaceModel?
   private(set) var mcp: MacMCPModel?
+  private(set) var memory: MacMemoryModel?
   private(set) var dataManagement: MacDataManagementModel?
   private(set) var diagnostics: MacDiagnosticsModel?
   private(set) var pendingAttachmentStore: MacPendingAttachmentStore?
@@ -343,6 +344,7 @@ final class MacAppModel {
     let mcpRuntime = services.mcpRuntime
     let conversationStore = services.conversationStore
     let libraryStore = services.libraryStore
+    let memoryStore = services.memoryStore
 
     async let pendingLoad: Void = pendingStore.load()
     async let providersLoad: Void = providerModel.load()
@@ -350,6 +352,7 @@ final class MacAppModel {
     async let mcpRuntimeLoad: Void = mcpRuntime.load()
     async let chatsLoad: Void = conversationStore.load()
     async let libraryLoad: Void = libraryStore.load()
+    async let memoryLoad: Void = memoryStore.load()
 
     await pendingLoad
     try await providersLoad
@@ -357,6 +360,11 @@ final class MacAppModel {
     try await mcpRuntimeLoad
     try await chatsLoad
     try await libraryLoad
+    try await memoryLoad
+
+    let reloadedMemory = memory ?? MacMemoryModel(store: memoryStore)
+    await reloadedMemory.refreshFromStore()
+    memory = reloadedMemory
 
     await conversationStore.setFullTextSearchEnabled(isFullTextSearchEnabled)
 
@@ -595,6 +603,7 @@ final class MacAppModel {
       let mcpRuntime = services.mcpRuntime
       let conversationStore = services.conversationStore
       let libraryStore = services.libraryStore
+      let memoryStore = services.memoryStore
 
       async let pendingLoad: Void = pendingStore.load()
       async let providersLoad: Void = Self.runStage(.loadingProviders) {
@@ -612,6 +621,9 @@ final class MacAppModel {
       async let libraryLoad: Void = Self.runStage(.loadingLibrary) {
         try await libraryStore.load()
       }
+      async let memoryLoad: Void = Self.runStage(.loadingWorkspace) {
+        try await memoryStore.load()
+      }
 
       await pendingLoad
       try await providersLoad
@@ -619,6 +631,11 @@ final class MacAppModel {
       try await mcpRuntimeLoad
       try await chatsLoad
       try await libraryLoad
+      try await memoryLoad
+
+      let memoryModel = MacMemoryModel(store: memoryStore)
+      await memoryModel.refreshFromStore()
+      memory = memoryModel
 
       await conversationStore.setFullTextSearchEnabled(isFullTextSearchEnabled)
 
@@ -836,6 +853,7 @@ final class MacAppModel {
     temporaryQuickChats = nil
     workspace = nil
     mcp = nil
+    memory = nil
     dataManagement = nil
     diagnostics = nil
     pendingAttachmentStore = nil

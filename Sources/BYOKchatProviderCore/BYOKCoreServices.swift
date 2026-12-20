@@ -24,6 +24,7 @@ public struct BYOKCoreServices {
   public let conversationStore: ConversationStore
   public let libraryStore: LibraryStore
   public let projectWorkspace: ProjectWorkspaceStore
+  public let memoryStore: MemoryStore
 
   public let mcpWorkspace: MCPWorkspaceStore
   public let mcpCredentialVault: any MCPCredentialVault
@@ -139,6 +140,11 @@ public struct BYOKCoreServices {
     )
     self.projectWorkspace = projectWorkspace
 
+    let memoryStore = MemoryStore(
+      persistence: JSONFileMemoryWorkspacePersistence(fileURL: layout.memoryFile)
+    )
+    self.memoryStore = memoryStore
+
     let mcpWorkspace = MCPWorkspaceStore(
       persistence: JSONFileMCPWorkspacePersistence(fileURL: layout.mcpServersFile)
     )
@@ -160,7 +166,9 @@ public struct BYOKCoreServices {
     self.toolRuntime = toolRuntime
     let builtInToolRuntime = BuiltInToolRuntime(
       conversations: conversationStore,
-      extraLocalRuntime: toolRuntime
+      extraLocalRuntime: toolRuntime,
+      memoryStore: memoryStore,
+      memoryEnabled: BYOKFeatureFlags.memory
     )
     self.builtInToolRuntime = builtInToolRuntime
     let conversationToolRuntime = MCPConversationToolRuntime(
@@ -188,7 +196,9 @@ public struct BYOKCoreServices {
       conversations: conversationStore,
       toolRuntime: conversationToolRuntime,
       telemetryRecorder: telemetryRecorder,
-      injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext
+      injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext,
+      memoryStore: memoryStore,
+      memoryEnabled: BYOKFeatureFlags.memory
     )
     self.chatRuntime = chatRuntime
 
@@ -205,7 +215,8 @@ public struct BYOKCoreServices {
       projects: projectWorkspace,
       conversations: conversationStore,
       library: libraryStore,
-      blobs: fileBlobStore
+      blobs: fileBlobStore,
+      memory: memoryStore
     )
   }
 
@@ -220,6 +231,7 @@ public struct BYOKCoreServices {
     try await mcpRuntime.load()
     try await conversationStore.load()
     try await libraryStore.load()
+    try await memoryStore.load()
   }
 }
 

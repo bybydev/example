@@ -242,7 +242,9 @@ struct ChatRuntimeTelemetry: Sendable {
     durationMilliseconds: Double,
     webSearchEnabled: Bool = false,
     webFetchCount: Int = 0,
-    runJSCount: Int = 0
+    runJSCount: Int = 0,
+    memoryCallCount: Int = 0,
+    pastChatSearchCount: Int = 0
   ) {
     let billing = ChatBilling.snapshot(for: message)
     var metadata: [String: String] = [
@@ -257,6 +259,12 @@ struct ChatRuntimeTelemetry: Sendable {
     }
     if runJSCount > 0 {
       metadata["runJSCount"] = String(runJSCount)
+    }
+    if memoryCallCount > 0 {
+      metadata["memoryCallCount"] = String(memoryCallCount)
+    }
+    if pastChatSearchCount > 0 {
+      metadata["pastChatSearchCount"] = String(pastChatSearchCount)
     }
     let citationCount = message.citations?.count ?? 0
     if citationCount > 0 {

@@ -12,6 +12,7 @@ enum MacWindowID {
 enum MacSettingsTab: String, CaseIterable, Hashable, Sendable {
   case general
   case prompts
+  case memory
   case data
   case theme
   case plan
@@ -282,7 +283,7 @@ enum MacProFeature: String, CaseIterable, Identifiable, Sendable {
     case .analytics:
       "Every analytics view is free for today. Upgrade to BYOK Pro to explore usage, cost, performance, and reliability across 7-day, 30-day, monthly, and all-time history."
     case .chatSearch:
-      "Search chat titles for free. Upgrade to BYOK Pro for fast full-text search across every message and attachment name in your history."
+      "Search chat titles for free. Upgrade to BYOK Pro for fast full-text search across every message, attachment name, and AI past-chat recall."
     case .themes:
       "Basic themes are free. Upgrade to BYOK Pro to unlock every built-in macOS theme."
     }

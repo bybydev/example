@@ -192,14 +192,20 @@ final class MacChatSessionModel {
       blobs: temporaryBlobs,
       searchIndex: nil
     )
-    let temporaryBuiltInTools = BuiltInToolRuntime(conversations: temporaryStore)
+    let temporaryBuiltInTools = BuiltInToolRuntime(
+      conversations: temporaryStore,
+      memoryStore: nil,
+      memoryEnabled: false
+    )
     let temporaryRuntime = ChatRuntime(
       providerRuntime: services.streamingRuntime,
       providerWorkspace: services.providerWorkspace,
       conversations: temporaryStore,
       toolRuntime: temporaryBuiltInTools,
       telemetryRecorder: nil,
-      injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext
+      injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext,
+      memoryStore: nil,
+      memoryEnabled: false
     )
     return MacChatSessionModel(
       store: temporaryStore,

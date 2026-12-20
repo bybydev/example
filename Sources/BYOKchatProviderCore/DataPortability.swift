@@ -410,6 +410,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
   public var mcpServerCount: Int
   public var projectCount: Int
   public var libraryEntryCount: Int
+  public var memoryItemCount: Int
   public var restoredAttachmentCount: Int
   public var defaultSystemPrompt: String
   public var globalPromptPresets: [ProjectPromptPreset]
@@ -427,6 +428,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
     mcpServerCount: Int = 0,
     projectCount: Int = 0,
     libraryEntryCount: Int = 0,
+    memoryItemCount: Int = 0,
     restoredAttachmentCount: Int = 0,
     defaultSystemPrompt: String,
     globalPromptPresets: [ProjectPromptPreset] = [],
@@ -443,6 +445,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
     self.mcpServerCount = mcpServerCount
     self.projectCount = projectCount
     self.libraryEntryCount = libraryEntryCount
+    self.memoryItemCount = memoryItemCount
     self.restoredAttachmentCount = restoredAttachmentCount
     self.defaultSystemPrompt = defaultSystemPrompt
     self.globalPromptPresets = globalPromptPresets

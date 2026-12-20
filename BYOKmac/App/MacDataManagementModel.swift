@@ -131,6 +131,9 @@ final class MacDataManagementModel {
     {
       return true
     }
+    if selection.includeMemory && !(app.memory?.items.isEmpty ?? true) {
+      return true
+    }
     return false
   }
 
