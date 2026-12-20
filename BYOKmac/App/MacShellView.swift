@@ -769,7 +769,7 @@ private struct MacShellModalPresenterHost: View {
             hasActiveClientTools: hasActiveClientTools
           )
         }()
-        let builtInToolControls: [MacBuiltInToolControl] = BuiltInToolDescriptor.all.map { descriptor in
+        let builtInToolControls: [MacBuiltInToolControl] = BuiltInToolDescriptor.userConfigurable.map { descriptor in
           let supported: Bool = {
             guard let target, !StarterPreviewTarget.isStarterAccount(target.accountID),
               let capabilities = targetCapabilities

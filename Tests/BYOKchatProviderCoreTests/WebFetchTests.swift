@@ -293,7 +293,7 @@ private actor ScriptedStreamingRuntime: ProviderStreamingRuntime {
     modelID: StarterPreviewTarget.modelID
   )
 
-  let runtime = BuiltInToolRuntime(conversations: store)
+  let runtime = BuiltInToolRuntime(conversations: store, runJSEnabled: false)
   let defaultTools = await runtime.availableTools(conversationID: defaultChat.id)
   #expect(defaultTools.map(\.name) == ["fetch_url"])
 

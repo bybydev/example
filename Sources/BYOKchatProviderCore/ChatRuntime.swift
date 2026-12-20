@@ -343,6 +343,7 @@ public actor ChatRuntime {
       var toolRoundCount = 0
       var totalToolCallCount = 0
       var webFetchCallCount = 0
+      var runJSCallCount = 0
 
       while true {
         try Task.checkCancellation()
@@ -623,6 +624,20 @@ public actor ChatRuntime {
                 webFetchCallCount += 1
                 result = await toolRuntime.execute(call, conversationID: conversationID)
               }
+            } else if call.name == BuiltInToolID.runJS.rawValue {
+              if runJSCallCount >= BuiltInRunJSTool.maxCallsPerTurn {
+                result = ChatToolResult(
+                  callID: call.id,
+                  name: call.name,
+                  content: .string(
+                    "JavaScript execution limit reached for this turn (\(BuiltInRunJSTool.maxCallsPerTurn) runs). Answer using the results already computed."
+                  ),
+                  isError: true
+                )
+              } else {
+                runJSCallCount += 1
+                result = await toolRuntime.execute(call, conversationID: conversationID)
+              }
             } else {
               result = await toolRuntime.execute(call, conversationID: conversationID)
             }
@@ -729,7 +744,8 @@ public actor ChatRuntime {
             turnStartedAt.duration(to: turnClock.now)
           ),
           webSearchEnabled: effectiveOptions.webSearch?.enabled == true,
-          webFetchCount: webFetchCallCount
+          webFetchCount: webFetchCallCount,
+          runJSCount: runJSCallCount
         )
         continuation.finish()
         return

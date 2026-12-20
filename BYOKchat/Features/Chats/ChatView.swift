@@ -1505,7 +1505,7 @@ private struct ConversationToolsView: View {
       .padding(.horizontal, 16)
       .padding(.vertical, 10)
 
-      ForEach(BuiltInToolDescriptor.all) { descriptor in
+      ForEach(BuiltInToolDescriptor.userConfigurable) { descriptor in
         let supported = isBuiltInToolSupported(descriptor)
         rowDivider(leadingInset: 58)
 

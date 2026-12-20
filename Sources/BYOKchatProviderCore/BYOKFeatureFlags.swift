@@ -14,4 +14,13 @@ public enum BYOKFeatureFlags {
       true
     #endif
   }()
+
+  /// Exposes the sandboxed local `run_js` tool (`JavaScriptCore`) on tool-capable models.
+  public static let builtInRunJS: Bool = {
+    #if BYOK_DISABLE_RUN_JS
+      false
+    #else
+      true
+    #endif
+  }()
 }
