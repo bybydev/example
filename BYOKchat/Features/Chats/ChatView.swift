@@ -1577,6 +1577,7 @@ private struct ConversationToolsView: View {
 
     let rowContent = HStack(alignment: .center, spacing: 12) {
       ConversationToolIconBadge(
+        assetName: MCPServerLogoCatalog.assetName(for: server),
         symbolName: "puzzlepiece.extension.fill",
         tint: iconTint
       )
@@ -2025,11 +2026,12 @@ private struct ConversationServerToolsView: View {
 }
 
 private struct ConversationToolIconBadge: View {
+  var assetName: String? = nil
   let symbolName: String
   let tint: Color
 
   var body: some View {
-    Image(systemName: symbolName)
+    iconContent
       .font(.system(size: 14, weight: .semibold))
       .foregroundStyle(tint)
       .frame(width: 30, height: 30)
@@ -2038,6 +2040,19 @@ private struct ConversationToolIconBadge: View {
         in: RoundedRectangle(cornerRadius: 8, style: .continuous)
       )
       .accessibilityHidden(true)
+  }
+
+  @ViewBuilder
+  private var iconContent: some View {
+    if let assetName, UIImage(named: assetName) != nil {
+      Image(assetName)
+        .renderingMode(.template)
+        .resizable()
+        .scaledToFit()
+        .padding(6.5)
+    } else {
+      Image(systemName: symbolName)
+    }
   }
 }
 

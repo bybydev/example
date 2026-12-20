@@ -108,4 +108,46 @@ struct MCPServerCatalogTests {
     forbiddenAdditionalHeader.servers[0].additionalHeaders = ["Authorization": "Bearer leak"]
     #expect(try MCPServerCatalog.decode(encoder.encode(forbiddenAdditionalHeader)) == nil)
   }
+
+  @Test("Every bundled catalog server resolves to a monochrome logo asset")
+  func bundledCatalogLogoAssets() throws {
+    let catalog = try #require(MCPServerCatalog.bundled)
+    for entry in catalog.servers {
+      let assetName = MCPServerLogoCatalog.assetName(for: entry)
+      #expect(assetName != nil, "Expected logo asset for \(entry.id)")
+    }
+
+    #expect(
+      MCPServerLogoCatalog.assetName(for: try #require(catalog.entry(id: "huggingface")))
+        == "provider.huggingface"
+    )
+    #expect(
+      MCPServerLogoCatalog.assetName(for: try #require(catalog.entry(id: "github")))
+        == "mcp.github"
+    )
+  }
+
+  @Test("Configured remote servers match catalog logos by endpoint or host and fall back cleanly")
+  func configuredServerLogoMatching() {
+    let supabaseReadOnly = MCPRemoteServer(
+      name: "Production DB",
+      endpoint: URL(string: "HTTPS://MCP.SUPABASE.COM:443/mcp/?read_only=true")!,
+      authentication: MCPAuthentication(kind: .bearer)
+    )
+    #expect(MCPServerLogoCatalog.assetName(for: supabaseReadOnly) == "mcp.supabase")
+
+    let customNeonEndpoint = MCPRemoteServer(
+      name: "Neon Staging",
+      endpoint: URL(string: "https://staging.mcp.neon.tech/v2")!,
+      authentication: MCPAuthentication(kind: .bearer)
+    )
+    #expect(MCPServerLogoCatalog.assetName(for: customNeonEndpoint) == "mcp.neon")
+
+    let customServer = MCPRemoteServer(
+      name: "Internal Tools",
+      endpoint: URL(string: "https://mcp.internal.example.com/mcp")!,
+      authentication: MCPAuthentication(kind: .bearer)
+    )
+    #expect(MCPServerLogoCatalog.assetName(for: customServer) == nil)
+  }
 }

@@ -460,11 +460,12 @@ private struct MacMCPSearchField: View {
 }
 
 private struct MacMCPCategoryIcon: View {
+  var assetName: String? = nil
   let symbolName: String
   let size: CGFloat
 
   var body: some View {
-    Image(systemName: symbolName)
+    iconContent
       .font(.system(size: size * 0.44, weight: .semibold))
       .foregroundStyle(MacDesignTokens.Colors.accent)
       .frame(width: size, height: size)
@@ -473,6 +474,19 @@ private struct MacMCPCategoryIcon: View {
         in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
       )
       .accessibilityHidden(true)
+  }
+
+  @ViewBuilder
+  private var iconContent: some View {
+    if let assetName, NSImage(named: assetName) != nil {
+      Image(assetName)
+        .renderingMode(.template)
+        .resizable()
+        .scaledToFit()
+        .padding(size * 0.21)
+    } else {
+      Image(systemName: symbolName)
+    }
   }
 }
 
@@ -566,7 +580,11 @@ private struct MacSuggestedMCPServersCatalogView: View {
       onSelect(entry)
     } label: {
       HStack(alignment: .top, spacing: 11) {
-        MacMCPCategoryIcon(symbolName: category.symbolName, size: 34)
+        MacMCPCategoryIcon(
+          assetName: MCPServerLogoCatalog.assetName(for: entry),
+          symbolName: category.symbolName,
+          size: 34
+        )
 
         VStack(alignment: .leading, spacing: 4) {
           HStack(spacing: 6) {
@@ -664,6 +682,7 @@ private struct MacSuggestedMCPServerDetailView: View {
         Divider().frame(height: 24)
 
         MacMCPCategoryIcon(
+          assetName: MCPServerLogoCatalog.assetName(for: entry),
           symbolName: category?.symbolName ?? "shippingbox",
           size: 34
         )
@@ -884,6 +903,7 @@ private struct MacMCPInsetGroup<Content: View>: View {
 }
 
 private struct MacMCPServerIcon: View {
+  var assetName: String? = nil
   let isEnabled: Bool
   let hasIssue: Bool
   let size: CGFloat
@@ -895,7 +915,7 @@ private struct MacMCPServerIcon: View {
   }
 
   var body: some View {
-    Image(systemName: "shippingbox")
+    iconContent
       .font(.system(size: size * 0.45, weight: .semibold))
       .foregroundStyle(tint)
       .frame(width: size, height: size)
@@ -904,6 +924,19 @@ private struct MacMCPServerIcon: View {
         in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
       )
       .accessibilityHidden(true)
+  }
+
+  @ViewBuilder
+  private var iconContent: some View {
+    if let assetName, NSImage(named: assetName) != nil {
+      Image(assetName)
+        .renderingMode(.template)
+        .resizable()
+        .scaledToFit()
+        .padding(size * 0.21)
+    } else {
+      Image(systemName: "shippingbox")
+    }
   }
 }
 
@@ -962,6 +995,7 @@ private struct MacMCPServerListRow: View {
     HStack(spacing: 14) {
       HStack(spacing: 11) {
         MacMCPServerIcon(
+          assetName: MCPServerLogoCatalog.assetName(for: server),
           isEnabled: server.isEnabled,
           hasIssue: server.isEnabled && missingCredential,
           size: 30
@@ -1433,6 +1467,8 @@ struct MacMCPServerSettingsView: View {
       Divider().frame(height: 24)
 
       MacMCPServerIcon(
+        assetName: server.flatMap { MCPServerLogoCatalog.assetName(for: $0) }
+          ?? prefill.flatMap { MCPServerLogoCatalog.assetName(for: $0) },
         isEnabled: server?.isEnabled ?? true,
         hasIssue: (server?.isEnabled ?? true) && missingSavedCredential,
         size: 34
@@ -2946,6 +2982,7 @@ private struct MacMCPServerConfigCard: View {
         }
 
         MacMCPServerIcon(
+          assetName: MCPServerLogoCatalog.assetName(for: server),
           isEnabled: server.isEnabled,
           hasIssue: server.isEnabled && missingCredential,
           size: 30

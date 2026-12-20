@@ -1,6 +1,7 @@
 import AppFoundation
 import BYOKchatProviderCore
 import SwiftUI
+import UIKit
 
 nonisolated func mcpToolCountLabel(_ count: Int) -> String {
   count == 1 ? "1 tool" : "\(count) tools"
@@ -367,8 +368,12 @@ struct MCPServerListView: View {
     }()
 
     HStack(spacing: 12) {
-      MCPServerIconView(color: iconColor, size: 36)
-        .opacity(server.isEnabled ? 1 : 0.6)
+      MCPServerIconView(
+        color: iconColor,
+        assetName: MCPServerLogoCatalog.assetName(for: server),
+        size: 36
+      )
+      .opacity(server.isEnabled ? 1 : 0.6)
 
       VStack(alignment: .leading, spacing: 3) {
         HStack(spacing: 7) {
@@ -413,11 +418,12 @@ struct MCPServerListView: View {
 
 private struct MCPServerIconView: View {
   let color: Color
+  var assetName: String? = nil
   var symbolName: String = "puzzlepiece.extension.fill"
   var size: CGFloat = 36
 
   var body: some View {
-    Image(systemName: symbolName)
+    iconContent
       .font(.system(size: size * 0.45, weight: .semibold))
       .foregroundStyle(color)
       .frame(width: size, height: size)
@@ -426,6 +432,19 @@ private struct MCPServerIconView: View {
         in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous)
       )
       .accessibilityHidden(true)
+  }
+
+  @ViewBuilder
+  private var iconContent: some View {
+    if let assetName, UIImage(named: assetName) != nil {
+      Image(assetName)
+        .renderingMode(.template)
+        .resizable()
+        .scaledToFit()
+        .padding(size * 0.22)
+    } else {
+      Image(systemName: symbolName)
+    }
   }
 }
 
@@ -489,6 +508,7 @@ private struct SuggestedMCPServersCatalogView: View {
     HStack(spacing: 12) {
       MCPServerIconView(
         color: theme.accentColor,
+        assetName: MCPServerLogoCatalog.assetName(for: entry),
         symbolName: category.symbolName,
         size: 34
       )
@@ -555,6 +575,7 @@ private struct SuggestedMCPServerDetailView: View {
           HStack(spacing: 12) {
             MCPServerIconView(
               color: theme.accentColor,
+              assetName: MCPServerLogoCatalog.assetName(for: entry),
               symbolName: category?.symbolName ?? "puzzlepiece.extension.fill",
               size: 42
             )

@@ -354,3 +354,69 @@ public struct MCPServerCatalog: Codable, Sendable, Equatable {
     return true
   }
 }
+
+/// Monochrome template brand marks bundled in the shared app asset catalog for
+/// recommended MCP servers and matching configured remote servers.
+public enum MCPServerLogoCatalog: Sendable {
+  public struct Entry: Sendable, Equatable {
+    public let serverID: String
+    public let assetName: String
+    public let hostSuffixes: [String]
+
+    public init(serverID: String, assetName: String, hostSuffixes: [String] = []) {
+      self.serverID = serverID
+      self.assetName = assetName
+      self.hostSuffixes = hostSuffixes
+    }
+  }
+
+  public static let entries: [Entry] = [
+    .init(serverID: "deepwiki", assetName: "mcp.deepwiki", hostSuffixes: ["deepwiki.com"]),
+    .init(serverID: "context7", assetName: "mcp.context7", hostSuffixes: ["context7.com"]),
+    .init(
+      serverID: "microsoft-learn", assetName: "mcp.microsoft-learn",
+      hostSuffixes: ["learn.microsoft.com"]),
+    .init(
+      serverID: "aws-knowledge", assetName: "mcp.aws-knowledge",
+      hostSuffixes: ["knowledge-mcp.global.api.aws"]),
+    .init(serverID: "exa", assetName: "mcp.exa", hostSuffixes: ["exa.ai"]),
+    .init(serverID: "tavily", assetName: "mcp.tavily", hostSuffixes: ["tavily.com"]),
+    .init(
+      serverID: "huggingface", assetName: "provider.huggingface",
+      hostSuffixes: ["huggingface.co"]),
+    .init(serverID: "coingecko", assetName: "mcp.coingecko", hostSuffixes: ["coingecko.com"]),
+    .init(
+      serverID: "github", assetName: "mcp.github",
+      hostSuffixes: ["api.githubcopilot.com", "github.com"]),
+    .init(serverID: "cloudflare", assetName: "mcp.cloudflare", hostSuffixes: ["cloudflare.com"]),
+    .init(serverID: "supabase", assetName: "mcp.supabase", hostSuffixes: ["supabase.com"]),
+    .init(serverID: "neon", assetName: "mcp.neon", hostSuffixes: ["neon.tech", "neon.com"]),
+    .init(serverID: "linear", assetName: "mcp.linear", hostSuffixes: ["linear.app"]),
+    .init(serverID: "stripe", assetName: "mcp.stripe", hostSuffixes: ["stripe.com"]),
+  ]
+
+  public static func assetName(for entry: MCPServerCatalog.Entry) -> String? {
+    if let matched = entries.first(where: { $0.serverID == entry.id }) {
+      return matched.assetName
+    }
+    return assetName(forEndpoint: entry.endpoint)
+  }
+
+  public static func assetName(for server: MCPRemoteServer) -> String? {
+    if let catalog = MCPServerCatalog.bundled,
+      let matchedEntry = catalog.servers.first(where: { $0.matches(server: server) })
+    {
+      return assetName(for: matchedEntry)
+    }
+    return assetName(forEndpoint: server.endpoint)
+  }
+
+  public static func assetName(forEndpoint url: URL) -> String? {
+    guard let host = url.host?.lowercased(), !host.isEmpty else { return nil }
+    return entries.first { entry in
+      entry.hostSuffixes.contains { suffix in
+        host == suffix || host.hasSuffix(".\(suffix)")
+      }
+    }?.assetName
+  }
+}
