@@ -1,5 +1,7 @@
 # Unified Memory Design & Implementation Plan (iOS & macOS)
 
+> **Status:** Shipped (Phase 1 Saved Memories + Phase 2 Pro Reference Past Chats) across `BYOKchatProviderCore`, iOS (`BYOKchat`), and macOS (`BYOKmac`).
+
 A unified **Memory** architecture for BYOKchat across **shared core (`BYOKchatProviderCore`)**, **iOS (`BYOKchat`)**, and **macOS (`BYOKmac`)**.
 
 Normal users do not distinguish between *"saved profile facts"* and *"full-text search over past transcripts."* To them, both answer one question: **"Does the AI remember me and what we talked about before?"** Grouping both capabilities under a single **`Memory`** umbrella in Settings gives BYOKchat a clean, ChatGPT/Claude-familiar mental model while delivering cross-provider continuity across all 20 supported providers (OpenAI, Anthropic, Gemini, DeepSeek, Ollama, LM Studio, OpenRouter, custom servers, etc.).

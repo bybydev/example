@@ -20,10 +20,12 @@ Built-in tools are a major differentiator: most users will not configure externa
 
 ## Product & UX Guardrails
 
-- **Hierarchy — Modes vs. Ambient Built-In Tools:**
-  - Top-level chat modes (like **Web Search**, which carry provider fees and change answer behavior) live in the composer `+` menu, removable pill, and `Tools`.
-  - **Built-in client tools** live strictly inside **`Tools → Built-in`** — never cluttering the composer `+` menu, never adding per-tool composer pills, and never inflating the composer's MCP `Tools · N` badge.
-- **Keep Default-ON Tools to 2–3 Max:** Every enabled tool schema adds ~100–200 input tokens per turn. Keep only ultra-universal, pure-compute / read-only tools default-ON (`fetch_url`, and later `run_js`). Make anything personal, stateful, or permissioned (`search_conversations`, `memory`, `calendar`, `folder_reader`) **opt-in** (default OFF).
+- **Hierarchy — Modes vs. Ambient Built-In Tools vs. Personal Features:**
+  - Top-level chat modes (like **Web Search**, which carry provider fees and change answer behavior) live in `Tools → Built-in` (with a macOS composer pill and iOS `+` menu `Tools` shortcut).
+  - **User-configurable built-in tools** (like `fetch_url` / **Web Fetch**) live strictly inside **`Tools → Built-in`** — never cluttering the composer `+` menu, never adding per-tool composer pills, and never inflating the composer's MCP `Tools · N` badge.
+  - **Always-on ambient utilities** (like `run_js` / **JavaScript**) are hidden from `Tools` (controlled via compile-time `BYOKFeatureFlags`) while still surfacing every call transparently in the reasoning timeline.
+  - **Personal / stateful features** (like **Unified Memory**) live under their own **`Settings`** section (default OFF / opt-in) rather than per-chat `Tools` toggles, and stay disabled in Temporary Quick Chat and Starter Preview.
+- **Keep Default-ON Tool Schemas Lean:** Every enabled tool schema adds ~100–200 input tokens per turn. Keep only ultra-universal, pure-compute / read-only tools enabled by default (`fetch_url`, `run_js`). Make anything personal, stateful, or permissioned (`Memory`, `Calendar`, `Folder Reader`) **opt-in** (default OFF).
 - **Don't Rebuild SaaS Connectors:** GitHub, Linear, Stripe, Supabase, Notion, Slack, etc. belong in Remote MCP (`MCPServerCatalog.json`), not built-in client tools.
 - **Approval-Gate Writes & Sensitive Reads:** Calendar/reminder writes, clipboard/screenshot access, and any destructive actions require explicit user confirmation before executing.
 - **Request Permissions Lazily:** Never prompt for `EventKit`, `CoreLocation`, `Contacts`, or `HealthKit` at onboarding — only when the user enables that tool or approves a call.
@@ -32,44 +34,43 @@ Built-in tools are a major differentiator: most users will not configure externa
 
 ---
 
-## Prioritized Recommended Tools
+## Next Candidates (Prioritized Roadmap)
 
-### Tier 1 — Highest ROI Next (Shared iOS & macOS, Zero API Keys)
+### Tier 1 — Strongest Next Picks
 
-| Tool | Platforms | Framework / Existing Infra | Default State | Why It Earns Its Spot |
+| Candidate | Platforms | Framework / Existing Infra | Default State | Why It Earns Its Spot |
 | :--- | :--- | :--- | :---: | :--- |
-| **`run_js` (Sandboxed JS / Math / Data Evaluator)** | iOS & macOS | `JavaScriptCore` | Default ON | Zero binary bloat, 100% sandbox-safe, zero permissions/network. Eliminates LLM errors on exact arithmetic, finance math, date/timezone math, regex, JSON transforms, and CSV stats. Enforce strict execution timeout (2–3s) and capped output size. |
-| **`search_conversations` (Past-Chat Recall)** | iOS & macOS | Existing `ConversationSearchIndexStore` (SQLite `FTS5`) | Opt-in (Off by default; disabled in Temp Quick Chat) | Reuses existing FTS5 index to deliver ChatGPT/Claude-style past-chat recall across all 20 providers, 100% locally (`search_conversations` + `read_conversation_excerpt`). |
-| **Extend `fetch_url` with PDFs & YouTube** | iOS & macOS | `PDFKit` + captions/transcript parser | Inherits `fetch_url` | **Zero extra tool-schema tokens.** Unlocks `application/pdf` links (arXiv papers, whitepapers, manuals) via `PDFKit` and extracts title/chapters/transcripts when a YouTube URL is passed to `fetch_url`. |
-
-> **Note on Current Date/Time:** Avoid spending a full tool round-trip on a dedicated `get_current_datetime` tool. Injecting current local date/timezone into system context (and letting `run_js` handle complex timezone/date arithmetic) is faster and cheaper.
+| **Client-Side BYOK `web_search`** *(Web Search Phase 2)* | iOS & macOS | `URLSession` (Brave, Tavily, Exa, self-hosted SearXNG) | Auto-fallback via `Settings → Web Search` | Closes the biggest cross-provider gap: brings the existing **Web Search** toggle + **Sources** chips to Ollama, LM Studio, Groq, Together, Fireworks, Mistral, and custom OpenAI-compatible servers (and gives OpenAI/Anthropic users a cheaper/private search option). Reuses existing chat UI and pairs naturally with `fetch_url` (see [web-search-plan.md](./web-search-plan.md)). |
+| **Scoped Local Folder Reader** (`list_files`, `grep_search`, `read_file_lines`) | macOS *(Mac-first)* | Security-Scoped Bookmarks + `FileManager` | Opt-in (per-chat / per-Project) | 100% Mac App Store sandbox-safe, read-only local folder access. Lets models inspect only needed files/lines in a codebase, docs repo, or Obsidian vault without manually dragging files into context. |
+| **Project & Library File Search** (`search_project_files`, `read_project_file`, `search_library`) | iOS & macOS | Existing `ProjectWorkspace` & `LibraryStore` | Opt-in | Lets models search and pull only relevant excerpts from saved Project and Library files instead of attaching whole files on every turn. Highest value when paired with local `PDFKit` text extraction for stored PDFs. |
+| **Calendar & Reminders (`EventKit`)** | iOS & macOS *(shines on iPhone)* | `EventKit` | Opt-in (lazy permission + write confirmation) | True native Apple differentiator that web ChatGPT/Claude cannot match: read upcoming schedule, find free slots, and create events/reminders behind an explicit user confirmation prompt. |
 
 ---
 
-### Tier 2 — Strong Retention Moats (Shared iOS & macOS)
+### Tier 2 — Lightweight / Zero-Schema Enhancements & Supporting Capabilities
 
-| Tool | Platforms | Framework / Existing Infra | Default State | Why It Earns Its Spot |
-| :--- | :--- | :--- | :---: | :--- |
-| **Cross-Provider Local Memory** (`save_memory`, `search_memory`, `delete_memory`) | iOS & macOS | Local store + Backup/iCloud sync | Opt-in | Major BYOK differentiator: one portable memory layer shared across Claude, GPT, Gemini, DeepSeek, and Ollama, inspectable/editable in Settings. |
-| **Library & Project File Search** (`search_library`, `read_library_file`) | iOS & macOS | Existing `LibraryStore` & `ProjectWorkspaceStore` | Opt-in | Lets models search and pull only relevant excerpts from saved Library and Project files instead of attaching whole files into context. |
-| **Client-Side BYOK `web_search`** | iOS & macOS | `URLSession` (Brave, Tavily, Exa, self-hosted SearXNG) | Auto-fallback / Settings | Brings native-feeling web search + Sources chips to Ollama, LM Studio, Groq, Together, and Fireworks without MCP setup or using a free MCP slot (see [web-search-plan.md](./web-search-plan.md) Phase 2). |
-| **On-Device OCR / Document Text Extraction** | iOS & macOS | `PDFKit` + `Vision` (`VNRecognizeTextRequest`) | Opt-in / On-demand | Extracts text locally from scanned PDFs, receipts, and screenshots — cuts vision-token costs and unlocks documents for text-only models. |
+| Capability | Platforms | Framework / Existing Infra | Notes |
+| :--- | :--- | :--- | :--- |
+| **YouTube Transcript Extraction in `fetch_url`** | iOS & macOS | `URLSession` captions/transcript parser | **Zero extra tool-schema tokens.** Extracts title/chapters/transcript when a user pastes a YouTube URL and `fetch_url` runs. |
+| **Local `PDFKit` + `Vision` OCR Fallback for Dropped Attachments** | iOS & macOS | `PDFKit` + `VNRecognizeTextRequest` | Not a tool call — transparently extracts local text from dropped PDFs/scanned docs/screenshots so text-only or OpenAI-compatible models (DeepSeek, Ollama, LM Studio, Groq) can consume dropped PDFs natively without failing. |
+
+> **Deferred / Explicitly Skipped for Now:**
+> - **Remote PDF fetching inside `fetch_url`:** Intentionally deferred — downloading and parsing arbitrary remote PDFs mid-turn is heavy and slow, and users normally download PDFs themselves and drop them into chat rather than expecting `fetch_url` to scrape remote PDFs.
+> - **Dedicated `get_current_datetime` tool:** Superseded by cache-safe local date/timezone system context injection + `run_js` for date/timezone math.
 
 ---
 
-### Tier 3 — Native Apple Ecosystem Differentiators (Platform-Specific, Opt-In)
+### Tier 3 — Platform-Specific & Niche Ecosystem Ideas (Opt-In)
 
 #### macOS (`BYOKmac`)
-- **Scoped Local Folder Reader (`list_files`, `grep_search`, `read_file_lines`):** Uses Security-Scoped Bookmarks on user-picked folders (100% Mac App Store sandbox-safe). Pulls only needed lines so BYOKmac doubles as a fast local codebase, Markdown, and Obsidian vault explorer.
 - **Apple Shortcuts Bridge:** Lets users whitelist specific Apple Shortcuts as callable tools — a safe, user-controlled gateway to Apple Notes, Mail, Things, Bear, Obsidian, and home automation.
 - **Clipboard & Active Screenshot (Confirmation-Gated):** Optional quick capture behind an explicit approval prompt.
 - **Shell Execution & Local File Patching *(Direct/Notarized Build Only)*:** Blocked by the Mac App Store sandbox; only consider if shipping a direct-download build outside the App Store, with explicit confirmation on every write/command.
 
-#### iOS (`BYOKchat`) & Shared Apple Frameworks
-- **Calendar & Reminders (`EventKit` — iOS & macOS):** Read upcoming events, find free slots, and create calendar events or reminders behind an explicit confirmation UI. High everyday utility on iPhone, especially paired with camera capture.
-- **Nearby Places & Local Search (`MapKit` `MKLocalSearch`, opt-in `CoreLocation` — iOS):** Free, fast local business hours, ratings, and distance lookups without requiring a paid Google Maps API key.
-- **Voice Note & Audio Transcription (`Speech` / On-Device STT — iOS):** Transcribe imported audio clips locally before sending to text models.
-- **Contacts / HealthKit (Read-Only, Strictly Opt-In — iOS, Optional Niche):** High personal utility, but lower priority due to App Store privacy-review overhead.
+#### iOS (`BYOKchat`)
+- **Nearby Places & Local Search (`MapKit` `MKLocalSearch`, opt-in `CoreLocation`):** Free, fast local business hours, ratings, and distance lookups without requiring a paid Google Maps API key.
+- **Voice Note & Audio Transcription (`Speech` / On-Device STT):** Transcribe imported audio clips locally before sending to text models.
+- **Contacts / HealthKit (Read-Only, Strictly Opt-In, Optional Niche):** High personal utility, but lower priority due to App Store privacy-review overhead.
 
 ---
 

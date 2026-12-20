@@ -1,6 +1,6 @@
 # Web Search Support Plan (iOS & macOS)
 
-> **Status:** Phase 1 Finalized (Ready for Implementation); Phases 2–3 Future Roadmap.
+> **Status:** Phase 1 Shipped (Native Web Search + Built-In `fetch_url`); Phase 2 (Client-Side BYOK `web_search`) & Phase 3 Future Roadmap.
 > **Scope:** Shared core (`BYOKchatProviderCore`), iOS (`BYOKchat`), and macOS (`BYOKmac`).
 
 This document lays out a three-phase architecture for adding web search to BYOKchat across iOS and macOS, covering native provider search, client-side built-in search & URL reading, and remote MCP search integration.
