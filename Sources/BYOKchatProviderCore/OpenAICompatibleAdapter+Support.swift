@@ -334,6 +334,26 @@ extension OpenAICompatibleAdapter {
       if streaming {
         body["stream_options"] = .object(["include_usage": .bool(true)])
       }
+    case .vercelAI:
+      if let reasoning = request.options.reasoning {
+        var object: [String: JSONValue] = [:]
+        if reasoning.enabled == false {
+          object["enabled"] = .bool(false)
+        } else {
+          if let value = reasoning.maxTokens {
+            object["max_tokens"] = .number(Double(value))
+          } else if let value = reasoning.effort {
+            object["effort"] = .string(value.rawValue)
+          } else if reasoning.enabled == true {
+            object["enabled"] = .bool(true)
+          }
+          if reasoning.excludeFromResponse { object["exclude"] = .bool(true) }
+        }
+        if !object.isEmpty { body["reasoning"] = .object(object) }
+      }
+      if streaming {
+        body["stream_options"] = .object(["include_usage": .bool(true)])
+      }
     case .nvidia, .anthropic, .gemini, .genericOpenAICompatible:
       break
     }

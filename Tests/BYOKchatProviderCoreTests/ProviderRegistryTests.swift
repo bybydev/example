@@ -10,8 +10,8 @@ import Testing
     Set(definitions.map(\.id))
       == [
         "openai", "xai", "meta", "deepseek", "zai", "moonshot", "minimax", "qwen", "mistral",
-        "groq", "together", "fireworks", "openrouter", "nvidia", "anthropic", "gemini", "ollama",
-        "lmstudio",
+        "groq", "together", "fireworks", "openrouter", "vercel", "nvidia", "anthropic", "gemini",
+        "ollama", "lmstudio",
       ]
   )
   #expect(definitions.first { $0.id == "anthropic" }?.apiFamily == .anthropicMessages)
@@ -319,6 +319,37 @@ import Testing
   #expect(ProviderKind.fireworks.defaultProviderID == "fireworks")
   #expect(ProviderKind.fireworks.logo == .brand(assetName: "provider.fireworks"))
   #expect(ProviderKind.fireworks.reasoningDefault == nil)
+
+  let vercel = try #require(definitions.first { $0.id == "vercel" })
+  #expect(vercel.defaultBaseURL.absoluteString == "https://ai-gateway.vercel.sh/v1")
+  #expect(vercel.apiFamily == .openAIChatCompletions)
+  #expect(vercel.behavior == .vercelAI)
+  #expect(vercel.authentication == .bearer)
+  #expect(vercel.modelsPath == "/models")
+  #expect(vercel.chatCompletionsPath == "/chat/completions")
+  #expect(vercel.kind == .vercelAI)
+  #expect(ProviderKind.vercelAI.supportsDiscovery)
+  #expect(
+    vercel.seedModels.map(\.id)
+      == [
+        "openai/gpt-6.3-astra",
+        "anthropic/claude-sonnet-5.5",
+        "anthropic/claude-opus-5.5",
+        "google/gemini-3.8-flash",
+      ]
+  )
+  let vercelAstra = try #require(vercel.seedModels.first { $0.id == "openai/gpt-6.3-astra" })
+  #expect(vercelAstra.contextWindow == 1_050_000)
+  #expect(vercelAstra.maxOutputTokens == 128_000)
+  #expect(vercelAstra.inputModalities.contains("image"))
+  #expect(vercelAstra.inputModalities.contains("file"))
+  #expect(vercelAstra.supportedParameters.contains("tools"))
+  #expect(vercelAstra.supportedParameters.contains("reasoning"))
+
+  #expect(ProviderKind.catalog.contains(.vercelAI))
+  #expect(ProviderKind.vercelAI.defaultProviderID == "vercel")
+  #expect(ProviderKind.vercelAI.logo == .brand(assetName: "provider.vercel-ai"))
+  #expect(ProviderKind.vercelAI.reasoningDefault == nil)
 
   let nvidia = try #require(definitions.first { $0.id == "nvidia" })
   #expect(nvidia.defaultBaseURL.absoluteString == "https://integrate.api.nvidia.com/v1")

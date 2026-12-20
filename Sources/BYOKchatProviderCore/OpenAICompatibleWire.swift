@@ -653,6 +653,8 @@ struct ModelWire: Decodable {
   var contextWindow: Int?
   var maxOutputTokens: Int?
   var maxCompletionTokens: Int?
+  var maxTokens: Int?
+  var tags: [String]?
   var inputModalities: [String]?
   var outputModalities: [String]?
   var effort: ModelEffortWire?
@@ -670,7 +672,7 @@ struct ModelWire: Decodable {
   var created: ModelTimestampWire?
   var createdAt: ModelTimestampWire?
   enum CodingKeys: String, CodingKey {
-    case id, name, type, active, architecture, pricing, capabilities, archived, effort, reasoning, endpoints, created
+    case id, name, type, active, architecture, pricing, capabilities, archived, effort, reasoning, endpoints, created, tags
     case displayName = "display_name"
     case createdAt = "created_at"
     case contextLength = "context_length"
@@ -678,6 +680,7 @@ struct ModelWire: Decodable {
     case contextWindow = "context_window"
     case maxOutputTokens = "max_output_tokens"
     case maxCompletionTokens = "max_completion_tokens"
+    case maxTokens = "max_tokens"
     case inputModalities = "input_modalities"
     case outputModalities = "output_modalities"
     case supportedParameters = "supported_parameters"

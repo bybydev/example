@@ -490,6 +490,7 @@ extension ProviderDefinition {
     case .together: return .together
     case .fireworks: return .fireworks
     case .openRouter: return .openRouter
+    case .vercelAI: return .vercelAI
     case .nvidia: return .nvidia
     case .anthropic: return .anthropic
     case .gemini: return .gemini

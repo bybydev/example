@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 2026121701,
-  "version": "2026-12-17",
-  "generatedAt": "2026-12-17T00:00:00Z",
+  "revision": 2026122001,
+  "version": "2026-12-20",
+  "generatedAt": "2026-12-20T00:00:00Z",
   "providers": {
     "openai": {
       "models": [
@@ -1395,6 +1395,72 @@
         {
           "match": {
             "exactAny": ["openrouter/free"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["low", "medium", "high"],
+            "allowsOff": false
+          }
+        }
+      ]
+    },
+    "vercel": {
+      "models": [
+        {
+          "id": "openai/gpt-6.3-astra",
+          "displayName": "GPT-6.3 Astra",
+          "contextWindow": 1050000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-12-11"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.5",
+          "displayName": "Claude Sonnet 5.5",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-09-28"
+        },
+        {
+          "id": "anthropic/claude-opus-5.5",
+          "displayName": "Claude Opus 5.5",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-09-22"
+        },
+        {
+          "id": "google/gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 65536,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-09-02"
+        }
+      ],
+      "reasoningRules": [
+        {
+          "match": {
+            "prefixAny": [
+              "openai/gpt-6",
+              "anthropic/claude-sonnet-5",
+              "anthropic/claude-opus-5",
+              "google/gemini-3.8",
+              "google/gemini-4"
+            ]
           },
           "control": {
             "kind": "efforts",

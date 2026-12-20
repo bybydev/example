@@ -16,6 +16,7 @@ final class ProviderWorkspaceTests: XCTestCase {
         BuiltInProviders.metaID,
         BuiltInProviders.nvidiaID,
         BuiltInProviders.openRouterID,
+        BuiltInProviders.vercelAIID,
         BuiltInProviders.deepSeekID,
         BuiltInProviders.zAIID,
         BuiltInProviders.moonshotID,

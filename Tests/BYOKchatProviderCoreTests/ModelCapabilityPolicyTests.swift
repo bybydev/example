@@ -152,6 +152,13 @@ struct ModelCapabilityPolicyTests {
     #expect(museEmber.label(for: nil) == "Default (Max)")
     #expect(museEmber.normalize(.init(enabled: false)) == nil)
 
+    let vercelSonnet = ModelCapabilityResolver.reasoningControl(
+      kind: .vercelAI, modelID: "anthropic/claude-sonnet-5.5"
+    )
+    #expect(vercelSonnet.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
+    #expect(vercelSonnet.normalize(.init(enabled: false)) == nil)
+    #expect(vercelSonnet.normalize(.init(enabled: true, effort: .high))?.effort == .high)
+
     let glm54 = ModelCapabilityResolver.reasoningControl(kind: .zAI, modelID: "glm-5.4")
     #expect(glm54.choices == [.providerDefault, .effort(.low), .effort(.high), .effort(.max)])
     #expect(glm54.label(for: nil) == "Default (Max)")

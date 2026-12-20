@@ -411,6 +411,29 @@ struct ComposerTargetLabelFormatterTests {
     #expect(wonder == "Muse Wonder 1.0")
   }
 
+  @Test("Vercel AI Gateway preserves real model vendor and uses Vercel shorthand for custom families")
+  func vercelAIGatewayLabels() {
+    let claude = ComposerTargetLabelFormatter.make(
+      providerID: BuiltInProviders.vercelAIID,
+      providerName: "Vercel AI Gateway",
+      modelName: "anthropic/claude-sonnet-5.5",
+      modelID: "anthropic/claude-sonnet-5.5",
+      supportedParameters: ["reasoning"],
+      reasoning: .init(enabled: true, effort: .high)
+    )
+    #expect(claude == "Claude Sonnet 5.5 · High")
+
+    let customFamily = ComposerTargetLabelFormatter.make(
+      providerID: BuiltInProviders.vercelAIID,
+      providerName: "Vercel AI Gateway",
+      modelName: "Nova 3.1",
+      modelID: "vendor/nova-3.1",
+      supportedParameters: ["reasoning"],
+      reasoning: nil
+    )
+    #expect(customFamily == "Vercel · Nova 3.1")
+  }
+
   @Test("Hyphenated custom provider name still strips duplicate prefix from normalized model")
   func hyphenatedCustomProviderPrefix() {
     let label = ComposerTargetLabelFormatter.make(

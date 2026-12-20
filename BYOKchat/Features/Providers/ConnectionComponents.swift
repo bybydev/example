@@ -146,7 +146,7 @@ enum ProviderLogoCatalog {
       "snowflake", aliases: ["snowflake", "snowflake-cortex"],
       hosts: ["snowflakecomputing.com"]),
     .init(
-      "vercel-ai", aliases: ["vercel", "vercel-ai", "vercel-ai-gateway"],
+      "vercel-ai", aliases: ["vercel", "vercel-ai", "vercel-ai-gateway", "ai-gateway"],
       hosts: ["ai-gateway.vercel.sh"]),
     .init("ollama", aliases: ["ollama"]),
     .init("lmstudio", aliases: ["lm-studio", "lmstudio"]),

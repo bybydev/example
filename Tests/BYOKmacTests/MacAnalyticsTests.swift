@@ -9,7 +9,7 @@ import Testing
 struct MacAnalyticsTests {
   // MARK: - Provider & Model Display Name Resolution
 
-  @Test("macUsageDisplayName resolves all 19 ProviderKinds, account labels, and UUID fallbacks")
+  @Test("macUsageDisplayName resolves all 20 ProviderKinds, account labels, and UUID fallbacks")
   func usageDisplayNameCoversAllProviderKindsAndAccounts() {
     let expectedBuiltInNames: [(ProviderKind, String)] = [
       (.anthropic, "Anthropic"),
@@ -27,6 +27,7 @@ struct MacAnalyticsTests {
       (.together, "Together AI"),
       (.fireworks, "Fireworks AI"),
       (.openRouter, "OpenRouter"),
+      (.vercelAI, "Vercel AI Gateway"),
       (.nvidia, "NVIDIA"),
       (.ollama, "Ollama"),
       (.lmStudio, "LM Studio"),

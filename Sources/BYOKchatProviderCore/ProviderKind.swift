@@ -22,6 +22,7 @@ public enum ProviderKind: String, Codable, CaseIterable, Sendable {
   case together
   case fireworks
   case openRouter
+  case vercelAI = "vercel"
   case nvidia
   case ollama
   case lmStudio = "lmstudio"
@@ -29,7 +30,7 @@ public enum ProviderKind: String, Codable, CaseIterable, Sendable {
 
   /// Cloud providers shown under the "Cloud Providers" group in pickers.
   public static var cloudCatalog: [ProviderKind] {
-    [.anthropic, .openai, .xAI, .gemini, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia]
+    [.anthropic, .openai, .xAI, .gemini, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .vercelAI, .nvidia]
   }
 
   /// Local and custom providers shown under the "Local & Custom" group in pickers.
@@ -62,6 +63,7 @@ public enum ProviderKind: String, Codable, CaseIterable, Sendable {
     case .together: "together"
     case .fireworks: "fireworks"
     case .openRouter: "openrouter"
+    case .vercelAI: "vercel"
     case .nvidia: "nvidia"
     case .ollama: "ollama"
     case .lmStudio: "lmstudio"
@@ -139,6 +141,7 @@ public extension ProviderKind {
     case .together: "Together AI"
     case .fireworks: "Fireworks AI"
     case .openRouter: "OpenRouter"
+    case .vercelAI: "Vercel AI Gateway"
     case .nvidia: "NVIDIA"
     case .ollama: "Ollama"
     case .lmStudio: "LM Studio"
@@ -151,7 +154,7 @@ public extension ProviderKind {
     case .anthropic: .anthropicMessages
     case .openai, .xAI: .openAIResponses
     case .gemini: .geminiGenerateContent
-    case .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: .openAIChatCompletions
+    case .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .vercelAI, .nvidia, .ollama, .lmStudio, .openAICompatible: .openAIChatCompletions
     }
   }
 
@@ -159,7 +162,7 @@ public extension ProviderKind {
     switch self {
     case .anthropic: .header(name: "x-api-key")
     case .gemini: .header(name: "x-goog-api-key")
-    case .openai, .xAI, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio: .bearer
+    case .openai, .xAI, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .vercelAI, .nvidia, .ollama, .lmStudio: .bearer
     case .openAICompatible: .userChoice
     }
   }
@@ -240,6 +243,7 @@ public extension ProviderKind {
     case .together: .fixed(chat: "/chat/completions", models: "/models")
     case .fireworks: .fixed(chat: "/chat/completions", models: "/models")
     case .openRouter: .fixed(chat: "/chat/completions", models: "/models")
+    case .vercelAI: .fixed(chat: "/chat/completions", models: "/models")
     case .nvidia: .fixed(chat: "/chat/completions", models: "/models")
     case .ollama, .lmStudio: .fixed(chat: "/chat/completions", models: "/models")
     case .openAICompatible: .userEditable
@@ -273,6 +277,7 @@ public extension ProviderKind {
     case .together: .brand(assetName: "provider.together")
     case .fireworks: .brand(assetName: "provider.fireworks")
     case .openRouter: .brand(assetName: "provider.openrouter")
+    case .vercelAI: .brand(assetName: "provider.vercel-ai")
     case .nvidia: .brand(assetName: "provider.nvidia")
     case .ollama: .brand(assetName: "provider.ollama")
     case .lmStudio: .brand(assetName: "provider.lmstudio")
@@ -286,14 +291,14 @@ public extension ProviderKind {
     switch self {
     case .deepSeek, .anthropic, .xAI: .init(enabled: true, effort: .high)
     case .gemini: .init(enabled: true, effort: .medium)
-    case .openai, .meta, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: nil
+    case .openai, .meta, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .vercelAI, .nvidia, .ollama, .lmStudio, .openAICompatible: nil
     }
   }
 
   var contextWindowKind: ProviderContextWindowKind {
     switch self {
     case .anthropic, .gemini: .inputOnly
-    case .openai, .xAI, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .nvidia, .ollama, .lmStudio, .openAICompatible: .combined
+    case .openai, .xAI, .meta, .deepSeek, .zAI, .moonshot, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .openRouter, .vercelAI, .nvidia, .ollama, .lmStudio, .openAICompatible: .combined
     }
   }
 
@@ -450,6 +455,7 @@ public extension ProviderKind {
     case .together: URL(string: "https://api.together.ai/v1")
     case .fireworks: URL(string: "https://api.fireworks.ai/inference/v1")
     case .openRouter: URL(string: "https://openrouter.ai/api/v1")
+    case .vercelAI: URL(string: "https://ai-gateway.vercel.sh/v1")
     case .nvidia: URL(string: "https://integrate.api.nvidia.com/v1")
     case .ollama: URL(string: "http://localhost:11434/v1")
     case .lmStudio: URL(string: "http://localhost:1234/v1")
@@ -473,6 +479,7 @@ public extension ProviderKind {
     case .together: .together
     case .fireworks: .fireworks
     case .openRouter: .openRouter
+    case .vercelAI: .vercelAI
     case .nvidia: .nvidia
     case .ollama, .lmStudio, .openAICompatible: .genericOpenAICompatible
     }

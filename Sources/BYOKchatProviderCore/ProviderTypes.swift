@@ -511,7 +511,7 @@ public enum ProviderAPIFamily: String, Codable, Sendable {
 }
 
 public enum ProviderBehaviorID: String, Codable, Sendable {
-  case meta, deepSeek, zAI, moonshot, minimax, qwen, mistral, groq, together, fireworks, openRouter, nvidia, anthropic, gemini, genericOpenAICompatible
+  case meta, deepSeek, zAI, moonshot, minimax, qwen, mistral, groq, together, fireworks, openRouter, vercelAI, nvidia, anthropic, gemini, genericOpenAICompatible
 }
 
 public enum ProviderAuthentication: Codable, Sendable, Equatable {

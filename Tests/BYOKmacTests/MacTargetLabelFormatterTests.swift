@@ -421,6 +421,29 @@ struct MacTargetLabelFormatterTests {
     #expect(wonder == "Muse Wonder 1.0")
   }
 
+  @Test("Vercel AI Gateway preserves real model vendor and uses Vercel shorthand for custom families")
+  func vercelAIGatewayLabels() {
+    let claude = MacTargetLabelFormatter.make(
+      providerID: BuiltInProviders.vercelAIID,
+      providerName: "Vercel AI Gateway",
+      modelName: "anthropic/claude-sonnet-5.5",
+      modelID: "anthropic/claude-sonnet-5.5",
+      supportedParameters: ["reasoning"],
+      reasoning: .init(enabled: true, effort: .high)
+    )
+    #expect(claude == "Claude Sonnet 5.5 · High")
+
+    let customFamily = MacTargetLabelFormatter.make(
+      providerID: BuiltInProviders.vercelAIID,
+      providerName: "Vercel AI Gateway",
+      modelName: "Nova 3.1",
+      modelID: "vendor/nova-3.1",
+      supportedParameters: ["reasoning"],
+      reasoning: nil
+    )
+    #expect(customFamily == "Vercel · Nova 3.1")
+  }
+
   @Test("Local providers preserve Ollama and LM Studio short names for custom models")
   func localProviderShortNames() {
     let ollama = MacTargetLabelFormatter.make(

@@ -4696,6 +4696,7 @@ func providerSymbol(_ kind: ProviderKind) -> String {
   case .together: "circle.grid.2x2.fill"
   case .fireworks: "flame.fill"
   case .openRouter: "arrow.triangle.branch"
+  case .vercelAI: "triangle.fill"
   case .nvidia: "memorychip.fill"
   case .ollama: "desktopcomputer"
   case .lmStudio: "laptopcomputer"

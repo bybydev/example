@@ -768,6 +768,9 @@ struct ProviderLogoCatalogTests {
       ProviderLogoCatalog.assetName(for: BuiltInProviders.fireworks)
         == "provider.fireworks")
     #expect(
+      ProviderLogoCatalog.assetName(for: BuiltInProviders.vercelAI)
+        == "provider.vercel-ai")
+    #expect(
       ProviderLogoCatalog.assetName(for: BuiltInProviders.ollama)
         == "provider.ollama")
     #expect(
@@ -787,6 +790,9 @@ struct ProviderLogoCatalogTests {
     #expect(ProviderLogoCatalog.assetName(for: definition) == "provider.groq")
     let metaDefinition = customDefinition(name: "Muse endpoint", url: "https://api.meta.ai/v1")
     #expect(ProviderLogoCatalog.assetName(for: metaDefinition) == "provider.meta")
+    let vercelDefinition = customDefinition(
+      name: "Gateway endpoint", url: "https://ai-gateway.vercel.sh/v1")
+    #expect(ProviderLogoCatalog.assetName(for: vercelDefinition) == "provider.vercel-ai")
   }
 
   @Test("Unknown custom provider keeps the monogram fallback")

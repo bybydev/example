@@ -43,7 +43,7 @@ public enum BYOKProductAnalyticsEvent: String, CaseIterable, Sendable {
 
 /// Only fixed categories may be uploaded; never content or resource identifiers.
 public enum BYOKProductAnalyticsDimension: String, Sendable {
-  case anthropic, openai, xai, gemini, meta, deepseek, zai, moonshot, minimax, qwen, mistral, groq, together, fireworks, openrouter, nvidia, ollama, lmstudio, custom
+  case anthropic, openai, xai, gemini, meta, deepseek, zai, moonshot, minimax, qwen, mistral, groq, together, fireworks, openrouter, vercel, nvidia, ollama, lmstudio, custom
   case starterPreview = "starter_preview"
   case starterHero = "starter_hero"
   case starterInfo = "starter_info"
@@ -72,6 +72,7 @@ public enum BYOKProductAnalyticsDimension: String, Sendable {
     case .together: self = .together
     case .fireworks: self = .fireworks
     case .openRouter: self = .openrouter
+    case .vercelAI: self = .vercel
     case .nvidia: self = .nvidia
     case .ollama: self = .ollama
     case .lmStudio: self = .lmstudio

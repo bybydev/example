@@ -14,6 +14,7 @@ public enum BuiltInProviders {
   public static let togetherID: ProviderID = "together"
   public static let fireworksID: ProviderID = "fireworks"
   public static let openRouterID: ProviderID = "openrouter"
+  public static let vercelAIID: ProviderID = "vercel"
   public static let nvidiaID: ProviderID = "nvidia"
   public static let ollamaID: ProviderID = "ollama"
   public static let lmStudioID: ProviderID = "lmstudio"
@@ -206,6 +207,20 @@ public enum BuiltInProviders {
     )
   }
 
+  public static var vercelAI: ProviderDefinition {
+    ProviderDefinition(
+      id: vercelAIID,
+      displayName: "Vercel AI Gateway",
+      behavior: .vercelAI,
+      defaultBaseURL: URL(string: "https://ai-gateway.vercel.sh/v1")!,
+      modelsPath: "/models",
+      authentication: .bearer,
+      seedModels: ProviderKind.vercelAI.seedModels,
+      isBuiltIn: true,
+      kind: .vercelAI
+    )
+  }
+
   public static var nvidia: ProviderDefinition {
     ProviderDefinition(
       id: nvidiaID,
@@ -283,7 +298,7 @@ public enum BuiltInProviders {
   public static var all: [ProviderDefinition] {
     [
       openAI, xAI, meta, deepSeek, zAI, moonshot, minimax, qwen, mistral, groq, together, fireworks,
-      openRouter, nvidia, anthropic, gemini, ollama, lmStudio,
+      openRouter, vercelAI, nvidia, anthropic, gemini, ollama, lmStudio,
     ]
   }
 }

@@ -2479,3 +2479,150 @@ func openRouterNonStreamingCostIncludingZeroAndInvalid(cost: String) async throw
   let req = try #require(await transport.lastRequest())
   #expect(req.url?.absoluteString == "https://api.meta.ai/v1/models")
 }
+
+@Test func vercelAIStreamSendsReasoningObjectAndUsageOption() async throws {
+  let sse = """
+    data: {"id":"vc1","model":"anthropic/claude-sonnet-5.5","choices":[{"delta":{"reasoning":"Step 1. "},"finish_reason":null}]}
+
+    data: {"id":"vc1","model":"anthropic/claude-sonnet-5.5","choices":[{"delta":{"content":"Answer"},"finish_reason":"stop"}]}
+
+    data: {"id":"vc1","model":"anthropic/claude-sonnet-5.5","choices":[],"usage":{"prompt_tokens":200,"completion_tokens":50,"prompt_tokens_details":{"cached_tokens":80},"completion_tokens_details":{"reasoning_tokens":30}}}
+
+    data: [DONE]
+
+    """
+  let transport = MockTransport(streamChunks: [Data(sse.utf8)])
+  let adapter = OpenAICompatibleAdapter(definition: BuiltInProviders.vercelAI, transport: transport)
+  var completed: ProviderResponse?
+  for try await event in adapter.stream(
+    request: ProviderRequest(
+      model: "anthropic/claude-sonnet-5.5",
+      messages: [.init(role: .user, content: "Solve this")],
+      options: .init(maxOutputTokens: 4096, reasoning: .init(enabled: true, effort: .high))
+    ),
+    account: account(providerID: "vercel")
+  ) {
+    if case .completed(let response) = event { completed = response }
+  }
+  let response = try #require(completed)
+  #expect(response.reasoning == "Step 1. ")
+  #expect(response.text == "Answer")
+  #expect(response.usage?.inputTokens == 200)
+  #expect(response.usage?.cachedInputTokens == 80)
+  #expect(response.usage?.reasoningTokens == 30)
+
+  let sent = try #require(await transport.lastRequest())
+  #expect(sent.url?.absoluteString == "https://ai-gateway.vercel.sh/v1/chat/completions")
+  let bodyData = try #require(sent.httpBody)
+  guard case .object(let root) = try JSONDecoder.provider.decode(JSONValue.self, from: bodyData)
+  else {
+    Issue.record("Expected JSON object request body")
+    return
+  }
+  #expect(root["reasoning"] == .object(["effort": .string("high")]))
+  #expect(root["max_tokens"] == .number(4096))
+  #expect(root["stream_options"] == .object(["include_usage": .bool(true)]))
+
+  let probeTransport = MockTransport(
+    data: Data(
+      #"{"id":"vc2","model":"openai/gpt-6.3-astra","choices":[{"message":{"content":"OK"},"finish_reason":"stop"}]}"#
+        .utf8
+    )
+  )
+  let probeAdapter = OpenAICompatibleAdapter(
+    definition: BuiltInProviders.vercelAI, transport: probeTransport
+  )
+  try await probeAdapter.testConnection(
+    account: account(providerID: "vercel"), model: "openai/gpt-6.3-astra"
+  )
+  let probeBody = try #require(await probeTransport.lastRequest()?.httpBody)
+  guard case .object(let probeRoot) = try JSONDecoder.provider.decode(JSONValue.self, from: probeBody)
+  else {
+    Issue.record("Expected JSON object request body")
+    return
+  }
+  #expect(probeRoot["reasoning"] == .object(["effort": .string("low")]))
+  #expect(probeRoot["max_tokens"] == .number(1024))
+}
+
+@Test func vercelAIListModelsFiltersNonLanguageParsesTagsAndPerTokenPricing() async throws {
+  let payload = """
+    {
+      "object": "list",
+      "data": [
+        {
+          "id": "anthropic/claude-sonnet-5.5",
+          "object": "model",
+          "name": "Claude Sonnet 5.5",
+          "type": "language",
+          "context_window": 1000000,
+          "max_tokens": 128000,
+          "tags": ["reasoning", "tool-use", "vision", "file-input"],
+          "pricing": {
+            "input": "0.000003",
+            "output": "0.000015",
+            "input_cache_read": "0.0000003",
+            "input_cache_write": "0.00000375"
+          }
+        },
+        {
+          "id": "acme/nova-pro",
+          "object": "model",
+          "name": "Nova Pro",
+          "type": "language",
+          "context_window": 128000,
+          "max_tokens": 16384,
+          "tags": ["reasoning", "tool-use", "vision"],
+          "pricing": {
+            "input": "0.000001",
+            "output": "0.000004"
+          }
+        },
+        {
+          "id": "openai/text-embedding-3-large",
+          "object": "model",
+          "type": "embedding"
+        },
+        {
+          "id": "bfl/flux-pro",
+          "object": "model",
+          "type": "image"
+        }
+      ]
+    }
+    """
+  let transport = MockTransport(data: Data(payload.utf8))
+  let adapter = OpenAICompatibleAdapter(definition: BuiltInProviders.vercelAI, transport: transport)
+  let models = try await adapter.listModels(account: account(providerID: "vercel"))
+
+  let ids = Set(models.map(\.id))
+  #expect(ids.contains("anthropic/claude-sonnet-5.5"))
+  #expect(ids.contains("acme/nova-pro"))
+  #expect(!ids.contains("openai/text-embedding-3-large"))
+  #expect(!ids.contains("bfl/flux-pro"))
+
+  let nova = try #require(models.first { $0.id == "acme/nova-pro" })
+  #expect(nova.contextWindow == 128_000)
+  #expect(nova.maxOutputTokens == 16_384)
+  #expect(nova.inputModalities.contains("image"))
+  #expect(nova.supportedParameters.contains("tools"))
+  #expect(nova.supportedParameters.contains("reasoning"))
+  #expect(nova.capabilityEvidence?.reasoningControl?.efforts == [.low, .medium, .high])
+
+  let sonnet = try #require(models.first { $0.id == "anthropic/claude-sonnet-5.5" })
+  #expect(sonnet.inputModalities.contains("file"))
+  let vercelAccount = ProviderAccount(
+    kind: .vercelAI, id: "vercel-acct", providerID: "vercel", label: "Vercel AI Gateway"
+  )
+  let pricing = try #require(
+    ModelPriceResolver.resolve(account: vercelAccount, modelID: sonnet.id, model: sonnet)
+  )
+  #expect(pricing.source == "providerModelAPI")
+  #expect(pricing.rates.input == "3")
+  #expect(pricing.rates.output == "15")
+  #expect(pricing.rates.cachedInput == "0.3")
+  #expect(pricing.rates.cacheWrite == "3.75")
+
+  let req = try #require(await transport.lastRequest())
+  #expect(req.url?.absoluteString == "https://ai-gateway.vercel.sh/v1/models")
+}

@@ -33,6 +33,7 @@ KNOWN_PROVIDERS = {
     "together",
     "fireworks",
     "openrouter",
+    "vercel",
     "nvidia",
     "anthropic",
     "gemini",

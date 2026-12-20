@@ -87,6 +87,9 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     if definition.behavior == .openRouter, !Self.isOpenRouterInteractiveChatModel(wire) {
       return nil
     }
+    if definition.behavior == .vercelAI, !Self.isVercelInteractiveChatModel(wire) {
+      return nil
+    }
     if definition.behavior == .mistral,
       wire.archived == true || wire.capabilities?.completionChat == false
     {
@@ -149,6 +152,25 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
       evidence.set(.imageInput, supported: supportsImageInput, source: .discovery)
       if supportsImageInput { inputModalities.insert("image") }
     }
+    if definition.behavior == .vercelAI, let rawTags = wire.tags {
+      let tags = Set(rawTags.map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() })
+      if tags.contains("vision") {
+        evidence.set(.imageInput, supported: true, source: .discovery)
+        inputModalities.insert("image")
+      }
+      if tags.contains("file-input") {
+        evidence.set(.fileInput, supported: true, source: .discovery)
+        inputModalities.insert("file")
+      }
+      if tags.contains("tool-use") || tags.contains("tools") {
+        evidence.set(.tools, supported: true, source: .discovery)
+        supportedParameters.insert("tools")
+      }
+      if tags.contains("reasoning") {
+        evidence.set(.reasoning, supported: true, source: .discovery)
+        supportedParameters.insert("reasoning")
+      }
+    }
     if definition.behavior == .deepSeek, let effortWire = wire.effort {
       var parsedEfforts: [ReasoningEffort] = []
       for rawLevel in effortWire.supportedLevels ?? [] {
@@ -183,9 +205,10 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     let outputLimit = Self.firstPositive(
       wire.maxOutputTokens,
       wire.maxCompletionTokens,
+      wire.maxTokens,
       wire.topProvider?.maxCompletionTokens
     )
-    if definition.behavior == .openRouter {
+    if definition.behavior == .openRouter || definition.behavior == .vercelAI {
       if let reasoningWire = wire.reasoning {
         let rawLevels = reasoningWire.supportedEfforts ?? []
         let hasNone = rawLevels.contains { $0.lowercased() == "none" }
@@ -266,6 +289,14 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
     var promptPricePerToken = wire.pricing?.prompt
     var completionPricePerToken = wire.pricing?.completion
     var cachedInputPricePerToken = wire.pricing?.cachedInput
+    if definition.behavior == .vercelAI, let pricing = wire.pricing {
+      if promptPricePerToken == nil, let input = pricing.inputPerMillion?.value {
+        promptPricePerToken = ChatBilling.decimalString(input)
+      }
+      if completionPricePerToken == nil, let output = pricing.outputPerMillion?.value {
+        completionPricePerToken = ChatBilling.decimalString(output)
+      }
+    }
     if definition.behavior == .together, let pricing = wire.pricing,
       (pricing.hourly?.value ?? 0) == 0,
       ((pricing.inputPerMillion?.value ?? 0) > 0 || (pricing.outputPerMillion?.value ?? 0) > 0)
@@ -986,6 +1017,29 @@ public struct OpenAICompatibleAdapter: ProviderAdapter, Sendable {
       }
     }
     return true
+  }
+
+  /// Vercel AI Gateway's `GET /v1/models` mixes `"language"` chat models with
+  /// `"embedding"`, `"image"`, and `"video"` models.
+  private static func isVercelInteractiveChatModel(_ wire: ModelWire) -> Bool {
+    if let type = wire.type?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+      !type.isEmpty
+    {
+      return type == "language" || type == "chat"
+    }
+    let lowered = wire.id.lowercased()
+    let nonChatSubstrings = [
+      "embed", "rerank", "imagen", "flux", "dall-e", "whisper", "moderation",
+      "video", "veo", "sora", "kling",
+    ]
+    if nonChatSubstrings.contains(where: { lowered.contains($0) }) {
+      return false
+    }
+    let tokens = Set(
+      lowered.split { $0 == "/" || $0 == "-" || $0 == "_" || $0 == "." }.map(String.init)
+    )
+    let nonChatTokens: Set<String> = ["tts", "asr", "stt"]
+    return tokens.isDisjoint(with: nonChatTokens)
   }
 }
 

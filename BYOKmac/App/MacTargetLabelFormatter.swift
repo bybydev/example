@@ -241,6 +241,7 @@ enum MacTargetLabelFormatter {
   private static func shortProviderName(providerID: ProviderID, displayName: String) -> String {
     switch providerID {
     case BuiltInProviders.openRouterID: return "OR"
+    case BuiltInProviders.vercelAIID: return "Vercel"
     case BuiltInProviders.nvidiaID: return "NV"
     case BuiltInProviders.deepSeekID: return "DS"
     case BuiltInProviders.metaID: return "Meta"

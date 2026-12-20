@@ -2141,7 +2141,7 @@ nonisolated enum ChatSettingsSupport {
       return !id.hasPrefix("kimi-k3")
         && !id.hasPrefix("kimi-k2.6")
         && !id.hasPrefix("kimi-k2.5")
-    case .xAI, .meta, .openRouter, .zAI, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .nvidia, .ollama, .lmStudio, .openAICompatible:
+    case .xAI, .meta, .openRouter, .vercelAI, .zAI, .minimax, .qwen, .mistral, .groq, .together, .fireworks, .nvidia, .ollama, .lmStudio, .openAICompatible:
       return true
     }
   }
