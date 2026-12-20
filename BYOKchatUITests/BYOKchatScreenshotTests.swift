@@ -42,7 +42,7 @@ final class BYOKchatScreenshotTests: XCTestCase {
     openModelPicker()
     assertExists(app.navigationBars["Model"], timeout: 8, context: "06_Model_Picker")
     capture("06_Model_Picker")
-    dismissTopSheet()
+    dismissTopSheet(preferredLabel: "Done")
 
     // 14_Sidebar
     openSidebar()
@@ -63,7 +63,7 @@ final class BYOKchatScreenshotTests: XCTestCase {
     assertExists(app.navigationBars["Message Info"], timeout: 8, context: "12_Message_Info")
     assertExists(app.staticTexts["Usage"], timeout: 6, context: "12_Message_Info Usage")
     capture("12_Message_Info")
-    dismissTopSheet()
+    dismissTopSheet(preferredLabel: "Done")
 
     // 07_Chat_Tools (opened from composer '+' menu)
     let composerOptions = app.buttons["Add attachment or prompt"]
@@ -76,7 +76,7 @@ final class BYOKchatScreenshotTests: XCTestCase {
     toolsButton.tap()
     assertExists(app.navigationBars["Tools"], timeout: 8, context: "07_Chat_Tools")
     capture("07_Chat_Tools")
-    dismissTopSheet()
+    dismissTopSheet(preferredLabel: "Done")
 
     // 02_Chat_Timeline_Search (expanded Reasoning + Web Search + Tool timeline & Sources)
     openSidebar()
@@ -114,7 +114,7 @@ final class BYOKchatScreenshotTests: XCTestCase {
     assertExists(app.navigationBars["Connect Provider"], timeout: 8, context: "05_Providers_Catalog")
     assertTextOrButtonContaining("Anthropic", timeout: 6, context: "05_Providers_Catalog Anthropic")
     capture("05_Providers_Catalog")
-    dismissTopSheet()
+    dismissTopSheet(preferredLabel: "Close")
 
     // 11_MCP_Servers
     openSidebar()
@@ -170,14 +170,18 @@ final class BYOKchatScreenshotTests: XCTestCase {
     assertExists(settings, timeout: 6, context: "10_Settings_Themes button")
     settings.tap()
     assertExists(app.navigationBars["Settings"], timeout: 8, context: "10_Settings_Themes")
-    assertTextOrButtonContaining("Appearance", timeout: 6, context: "10_Settings_Themes Appearance")
+    assertExists(app.staticTexts["Appearance"], timeout: 8, context: "10_Settings_Themes Appearance")
     capture("10_Settings_Themes")
   }
 
   /// Launches directly into the full Paywall sheet while keeping the selected theme.
   func test02PaywallScreenshot() throws {
     launchSeededApp(openPaywall: true)
-    assertTextOrButtonContaining("Upgrade to BYOK Pro", timeout: 15, context: "16_Paywall")
+    assertExists(
+      staticTextContaining("Choose the plan that fits you"),
+      timeout: 15,
+      context: "16_Paywall"
+    )
     assertTextOrButtonContaining("Monthly", timeout: 6, context: "16_Paywall Monthly")
     capture("16_Paywall")
   }
@@ -255,8 +259,13 @@ final class BYOKchatScreenshotTests: XCTestCase {
     targetButton.tap()
   }
 
-  private func dismissTopSheet() {
-    for label in ["Done", "Close", "Cancel"] {
+  private func dismissTopSheet(preferredLabel: String? = nil) {
+    let defaultLabels = ["Done", "Close", "Cancel"]
+    let labels = preferredLabel.map { preferred in
+      [preferred] + defaultLabels.filter { $0 != preferred }
+    } ?? defaultLabels
+
+    for label in labels {
       let button = app.buttons[label].firstMatch
       if button.exists && button.isHittable {
         button.tap()
