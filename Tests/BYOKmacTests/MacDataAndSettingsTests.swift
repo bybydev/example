@@ -28,14 +28,23 @@ struct MacDataAndSettingsTests {
       accountID: ProviderAccountID(rawValue: "acct-storage"),
       modelID: ModelID(rawValue: "gpt-4o")
     )
+    // Write a referenced attachment blob plus a derived cached thumbnail so
+    // orphan sweeps during reload preserve the original attachment.
+    let blobData = Data(repeating: 0xAB, count: 4_096)
+    let attachment = ChatAttachment(
+      id: "blob-1",
+      kind: .file,
+      filename: "attachment.bin",
+      mimeType: "application/octet-stream",
+      data: blobData
+    )
     _ = try await services.conversationStore.beginTurn(
       conversationID: conversation.id,
-      userText: "Storage breakdown verification message"
+      userText: "Storage breakdown verification message",
+      attachments: [attachment]
     )
     try await services.conversationStore.rebuildSearchIndex()
 
-    // Write an original attachment blob plus a derived cached thumbnail.
-    let blobData = Data(repeating: 0xAB, count: 4_096)
     try await services.fileBlobStore.writeIfAbsent("blob-1", data: blobData, metadata: nil)
     let derivedDir = context.storage.layout.derivedThumbnailsDirectory
     try FileManager.default.createDirectory(at: derivedDir, withIntermediateDirectories: true)

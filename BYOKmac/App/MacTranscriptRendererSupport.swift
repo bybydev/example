@@ -1668,6 +1668,7 @@ enum MacSelectableMarkdownBuilder {
     let selectedPlain = (attributedString.string as NSString).substring(with: selectedRange)
     var collectedBlocks: [String] = []
     var seenRanges = Set<String>()
+    var coveredWholeSingleBlock = false
 
     attributedString.enumerateAttribute(
       markdownSourceAttributeKey,
@@ -1689,13 +1690,18 @@ enum MacSelectableMarkdownBuilder {
         && (selectedRange.location + selectedRange.length) >= (fullBlockRange.location + fullBlockRange.length)
       if coversWholeBlock || seenRanges.count > 1 {
         collectedBlocks.append(raw)
+        if coversWholeBlock && seenRanges.count == 1 {
+          coveredWholeSingleBlock = true
+        }
       }
     }
 
     if collectedBlocks.count > 1 {
       return collectedBlocks.joined(separator: "\n\n")
     }
-    if collectedBlocks.count == 1, selectedPlain.count >= max(1, collectedBlocks[0].count / 2) {
+    if collectedBlocks.count == 1,
+      coveredWholeSingleBlock || selectedPlain.count >= max(1, collectedBlocks[0].count / 2)
+    {
       return collectedBlocks[0]
     }
     return selectedPlain

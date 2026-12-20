@@ -197,7 +197,7 @@ final class MacAppModel {
   ) {
     self.storageEnvironment = storageEnvironment
     self.coreServicesFactory = coreServicesFactory
-    preferences = MacPreferencesModel()
+    preferences = MacPreferencesModel(defaults: storageEnvironment.makeUserDefaults())
     themeStore = MacThemeFoundation.store
   }
 
