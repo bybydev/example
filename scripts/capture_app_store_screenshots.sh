@@ -26,9 +26,9 @@ case "${IOS_VERSION}" in
 esac
 
 case "${THEME}" in
-  midnight|aubergine|obsidian|evergreen|velvet|daylight|paper|iris|sage|sakura) ;;
+  midnight|aubergine|obsidian|evergreen|velvet|ember|fjord|daylight|paper|iris|sage|sakura|glacier|stone) ;;
   *)
-    echo "error: unsupported theme '${THEME}'. Expected one of: midnight, aubergine, obsidian, evergreen, velvet, daylight, paper, iris, sage, sakura." >&2
+    echo "error: unsupported theme '${THEME}'. Expected one of: midnight, aubergine, obsidian, evergreen, velvet, ember, fjord, daylight, paper, iris, sage, sakura, glacier, stone." >&2
     exit 1
     ;;
 esac
@@ -280,20 +280,20 @@ attachments = pathlib.Path(os.environ["ATTACHMENTS_DIR"])
 output = pathlib.Path(os.environ["OUTPUT_DIR"])
 expected = [
     "01_Chat_Hero",
-    "02_Chat_RichRender",
-    "03_Providers",
-    "04_Model_Picker",
-    "05_MCP_Servers",
-    "06_Project_Detail",
-    "07_Analytics",
-    "08_Sidebar",
-    "09_Library",
-    "10_Home_NewChat",
-    "11_Projects_List",
-    "12_Chat_Tools",
-    "13_Reasoning_Sheet",
-    "14_Message_Info",
-    "15_Settings_Themes",
+    "02_Chat_Timeline_Search",
+    "03_Chat_RichRender",
+    "04_Providers",
+    "05_Providers_Catalog",
+    "06_Model_Picker",
+    "07_Chat_Tools",
+    "08_Project_Detail",
+    "09_Analytics",
+    "10_Settings_Themes",
+    "11_MCP_Servers",
+    "12_Message_Info",
+    "13_Projects_List",
+    "14_Sidebar",
+    "15_Library",
     "16_Paywall",
 ]
 expected_set = set(expected)

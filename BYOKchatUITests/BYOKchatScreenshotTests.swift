@@ -38,133 +38,146 @@ final class BYOKchatScreenshotTests: XCTestCase {
   func test01ShowcaseScreenshots() throws {
     launchSeededApp(openPaywall: false)
 
-    // 10_Home_NewChat
-    capture("10_Home_NewChat")
-
-    // 04_Model_Picker
+    // 06_Model_Picker
     openModelPicker()
-    assertExists(app.navigationBars["Model"], timeout: 8, context: "04_Model_Picker")
-    capture("04_Model_Picker")
+    assertExists(app.navigationBars["Model"], timeout: 8, context: "06_Model_Picker")
+    capture("06_Model_Picker")
     dismissTopSheet()
 
-    // 08_Sidebar
+    // 14_Sidebar
     openSidebar()
-    capture("08_Sidebar")
+    capture("14_Sidebar")
 
     // 01_Chat_Hero (sidebar is already open)
-    tapChatInOpenSidebar(title: "Ship a native iOS AI client", expectedContent: "Launch readiness")
+    tapChatInOpenSidebar(title: "API gateway caching strategy", expectedContent: "Caching rollout plan")
     capture("01_Chat_Hero")
 
-    // 13_Reasoning_Sheet
-    let reasoningButton = app.buttons["Reasoning"].firstMatch
-    ensureElementVisible(reasoningButton, scrollDownFirst: false)
-    assertExists(reasoningButton, timeout: 6, context: "13_Reasoning_Sheet button")
-    reasoningButton.tap()
-    assertExists(app.navigationBars["Reasoning"], timeout: 8, context: "13_Reasoning_Sheet")
-    capture("13_Reasoning_Sheet")
-    dismissTopSheet()
-
-    // 14_Message_Info
+    // 12_Message_Info
     let moreButton = app.buttons["More"].firstMatch
     ensureElementVisible(moreButton, scrollDownFirst: true)
-    assertExists(moreButton, timeout: 6, context: "14_Message_Info More button")
+    assertExists(moreButton, timeout: 6, context: "12_Message_Info More button")
     moreButton.tap()
     let infoButton = app.buttons["Message Info"]
-    assertExists(infoButton, timeout: 6, context: "14_Message_Info menu item")
+    assertExists(infoButton, timeout: 6, context: "12_Message_Info menu item")
     infoButton.tap()
-    assertExists(app.navigationBars["Message Info"], timeout: 8, context: "14_Message_Info")
-    assertExists(app.staticTexts["Usage"], timeout: 6, context: "14_Message_Info Usage")
-    capture("14_Message_Info")
+    assertExists(app.navigationBars["Message Info"], timeout: 8, context: "12_Message_Info")
+    assertExists(app.staticTexts["Usage"], timeout: 6, context: "12_Message_Info Usage")
+    capture("12_Message_Info")
     dismissTopSheet()
 
-    // 12_Chat_Tools
-    let moreOptions = app.buttons["More options"]
-    assertExists(moreOptions, timeout: 6, context: "12_Chat_Tools More options")
-    moreOptions.tap()
-    let toolsButton = app.buttons["Tools"]
-    assertExists(toolsButton, timeout: 6, context: "12_Chat_Tools menu item")
+    // 07_Chat_Tools (opened from composer '+' menu)
+    let composerOptions = app.buttons["Add attachment or prompt"]
+    assertExists(composerOptions, timeout: 6, context: "07_Chat_Tools composer options")
+    composerOptions.tap()
+    let toolsButton = app.buttons.matching(
+      NSPredicate(format: "label BEGINSWITH %@", "Tools")
+    ).firstMatch
+    assertExists(toolsButton, timeout: 6, context: "07_Chat_Tools menu item")
     toolsButton.tap()
-    assertExists(app.navigationBars["Tools"], timeout: 8, context: "12_Chat_Tools")
-    capture("12_Chat_Tools")
+    assertExists(app.navigationBars["Tools"], timeout: 8, context: "07_Chat_Tools")
+    capture("07_Chat_Tools")
     dismissTopSheet()
 
-    // 02_Chat_RichRender
+    // 02_Chat_Timeline_Search (expanded Reasoning + Web Search + Tool timeline & Sources)
     openSidebar()
-    tapChatInOpenSidebar(title: "Sync architecture & cost model", expectedContent: "Direct request flow")
-    sleep(1)
-    capture("02_Chat_RichRender")
+    tapChatInOpenSidebar(
+      title: "Swift 6.2 concurrency migration",
+      expectedContent: "Recommended migration steps"
+    )
+    let timelineToggle = app.buttons.matching(
+      NSPredicate(format: "label BEGINSWITH %@", "Thought for")
+    ).firstMatch
+    ensureElementVisible(timelineToggle, scrollDownFirst: false)
+    assertExists(timelineToggle, timeout: 6, context: "02_Chat_Timeline_Search timeline toggle")
+    timelineToggle.tap()
+    assertTextOrButtonContaining("Searched", timeout: 6, context: "02_Chat_Timeline_Search web search")
+    assertTextOrButtonContaining("Sources", timeout: 6, context: "02_Chat_Timeline_Search Sources")
+    capture("02_Chat_Timeline_Search")
 
-    // 03_Providers
+    // 03_Chat_RichRender
+    openSidebar()
+    tapChatInOpenSidebar(title: "Direct BYOK request architecture", expectedContent: "Direct request flow")
+    sleep(1)
+    capture("03_Chat_RichRender")
+
+    // 04_Providers
     openSidebar()
     tapSidebarDestination("AI Providers")
-    assertExists(app.navigationBars["AI Providers"], timeout: 8, context: "03_Providers")
-    assertTextOrButtonContaining("Anthropic", timeout: 6, context: "03_Providers Anthropic")
-    capture("03_Providers")
+    assertExists(app.navigationBars["AI Providers"], timeout: 8, context: "04_Providers")
+    assertTextOrButtonContaining("Anthropic", timeout: 6, context: "04_Providers Anthropic")
+    capture("04_Providers")
 
-    // 05_MCP_Servers
+    // 05_Providers_Catalog
+    let addConnection = app.buttons["Add Connection"]
+    assertExists(addConnection, timeout: 6, context: "05_Providers_Catalog Add Connection")
+    addConnection.tap()
+    assertExists(app.navigationBars["Connect Provider"], timeout: 8, context: "05_Providers_Catalog")
+    assertTextOrButtonContaining("Anthropic", timeout: 6, context: "05_Providers_Catalog Anthropic")
+    capture("05_Providers_Catalog")
+    dismissTopSheet()
+
+    // 11_MCP_Servers
     openSidebar()
     tapSidebarDestination("MCP Servers")
-    assertExists(app.navigationBars["MCP Servers"], timeout: 8, context: "05_MCP_Servers")
-    assertTextOrButtonContaining("GitHub", timeout: 6, context: "05_MCP_Servers GitHub")
-    capture("05_MCP_Servers")
+    assertExists(app.navigationBars["MCP Servers"], timeout: 8, context: "11_MCP_Servers")
+    assertTextOrButtonContaining("GitHub", timeout: 6, context: "11_MCP_Servers GitHub")
+    capture("11_MCP_Servers")
 
-    // 11_Projects_List
+    // 13_Projects_List
     openSidebar()
     tapSidebarDestination("Projects")
     let launchProject = buttonContaining("Product Launch")
-    assertExists(launchProject, timeout: 8, context: "11_Projects_List Product Launch")
-    assertTextOrButtonContaining("Core Architecture", timeout: 4, context: "11_Projects_List Core Architecture")
-    capture("11_Projects_List")
+    assertExists(launchProject, timeout: 8, context: "13_Projects_List Product Launch")
+    assertTextOrButtonContaining("Core Architecture", timeout: 4, context: "13_Projects_List Core Architecture")
+    capture("13_Projects_List")
 
-    // 06_Project_Detail
+    // 08_Project_Detail
     launchProject.tap()
-    assertExists(app.navigationBars["Product Launch"], timeout: 8, context: "06_Project_Detail")
-    capture("06_Project_Detail")
+    assertExists(app.navigationBars["Product Launch"], timeout: 8, context: "08_Project_Detail")
+    capture("08_Project_Detail")
     navigateBackIfNeeded()
 
-    // 07_Analytics
+    // 09_Analytics
     openSidebar()
     tapSidebarDestination("Analytics")
-    assertExists(app.navigationBars["Analytics"], timeout: 8, context: "07_Analytics")
-    let rangeMenu = app.buttons.matching(
-      NSPredicate(format: "label BEGINSWITH %@", "Analytics date range")
-    ).firstMatch
-    if rangeMenu.waitForExistence(timeout: 5) {
-      rangeMenu.tap()
-      let thirtyDays = app.buttons["30D"]
-      if thirtyDays.waitForExistence(timeout: 4) {
-        thirtyDays.tap()
-      }
-    }
-    assertTextOrButtonContaining("Spend", timeout: 8, context: "07_Analytics Spend")
+    assertExists(app.navigationBars["Analytics"], timeout: 8, context: "09_Analytics")
+    let thirtyDays = app.buttons["30D"]
+    assertExists(thirtyDays, timeout: 6, context: "09_Analytics 30D segment")
+    thirtyDays.tap()
+    assertExists(
+      app.buttons["Analytics date range, 30D"],
+      timeout: 6,
+      context: "09_Analytics 30D selected"
+    )
+    waitForAbsence(
+      staticTextContaining("Loading usage and spend"),
+      timeout: 8
+    )
+    assertTextOrButtonContaining("Reliability", timeout: 8, context: "09_Analytics Reliability")
     sleep(1)
-    capture("07_Analytics")
+    capture("09_Analytics")
 
-    // 09_Library
+    // 15_Library
     openSidebar()
     tapSidebarDestination("Library")
-    assertTextOrButtonContaining("latency-benchmark.png", timeout: 8, context: "09_Library")
+    assertTextOrButtonContaining("latency-benchmark.png", timeout: 8, context: "15_Library")
     sleep(1)
-    capture("09_Library")
+    capture("15_Library")
 
-    // 15_Settings_Themes
+    // 10_Settings_Themes
     openSidebar()
     let settings = app.buttons["Settings"]
-    assertExists(settings, timeout: 6, context: "15_Settings_Themes button")
+    assertExists(settings, timeout: 6, context: "10_Settings_Themes button")
     settings.tap()
-    assertExists(app.navigationBars["Settings"], timeout: 8, context: "15_Settings_Themes")
-    assertTextOrButtonContaining("Appearance", timeout: 6, context: "15_Settings_Themes Appearance")
-    capture("15_Settings_Themes")
+    assertExists(app.navigationBars["Settings"], timeout: 8, context: "10_Settings_Themes")
+    assertTextOrButtonContaining("Appearance", timeout: 6, context: "10_Settings_Themes Appearance")
+    capture("10_Settings_Themes")
   }
 
   /// Launches directly into the full Paywall sheet while keeping the selected theme.
   func test02PaywallScreenshot() throws {
     launchSeededApp(openPaywall: true)
-    assertExists(
-      staticTextContaining("Choose the plan that fits you"),
-      timeout: 15,
-      context: "16_Paywall"
-    )
+    assertTextOrButtonContaining("Upgrade to BYOK Pro", timeout: 15, context: "16_Paywall")
     assertTextOrButtonContaining("Monthly", timeout: 6, context: "16_Paywall Monthly")
     capture("16_Paywall")
   }
@@ -204,7 +217,7 @@ final class BYOKchatScreenshotTests: XCTestCase {
     assertExists(sidebar, timeout: 8, context: "Open sidebar")
     sidebar.tap()
     assertExists(app.buttons["AI Providers"], timeout: 6, context: "Sidebar AI Providers")
-    assertExists(app.buttons["Ship a native iOS AI client"], timeout: 6, context: "Sidebar hero chat")
+    assertExists(app.buttons["API gateway caching strategy"], timeout: 6, context: "Sidebar hero chat")
   }
 
   private func tapSidebarDestination(_ title: String) {
@@ -322,6 +335,14 @@ final class BYOKchatScreenshotTests: XCTestCase {
     app.buttons.matching(
       NSPredicate(format: "label CONTAINS[c] %@", text)
     ).firstMatch
+  }
+
+  private func waitForAbsence(_ element: XCUIElement, timeout: TimeInterval) {
+    let deadline = Date().addingTimeInterval(timeout)
+    while Date() < deadline {
+      if !element.exists { return }
+      RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+    }
   }
 
   /// Avoids `app.descendants(matching: .any)` which can stall `testmanagerd`

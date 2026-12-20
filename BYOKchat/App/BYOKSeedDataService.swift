@@ -22,7 +22,7 @@ enum BYOKSeedPreset: String, CaseIterable, Identifiable, Sendable {
   var subtitle: String {
     switch self {
     case .showcase:
-      "5 providers, 4 projects, 3 MCP servers, 6 rich chats, Library images/PDFs, and 21 days of analytics."
+      "9 providers, 8 projects, 7 MCP servers, 15 rich chats, 12 Library files, and 24 days of analytics."
     case .rendererTest:
       "Shared 10-turn all-features renderer chat + 4 realistic companion chats, 4 projects, 3 MCP servers, Library files, and 14 days of analytics."
     case .uiTest:
@@ -154,37 +154,64 @@ enum BYOKSeedDataService {
   // MARK: - Stable Seed Identifiers
 
   static let heroConversationID: ConversationID = "seed-chat-hero"
+  static let timelineSearchConversationID: ConversationID = "seed-chat-timeline-search"
   static let richRenderConversationID: ConversationID = "seed-chat-rich-render"
   static let reviewConversationID: ConversationID = "seed-chat-swift-audit"
   static let researchConversationID: ConversationID = "seed-chat-model-latency"
   static let travelConversationID: ConversationID = "seed-chat-tokyo-trip"
   static let designConversationID: ConversationID = "seed-chat-sidebar-polish"
+  static let launchPricingConversationID: ConversationID = "seed-chat-launch-pricing"
+  static let launchOnboardingConversationID: ConversationID = "seed-chat-launch-onboarding"
+  static let launchBetaConversationID: ConversationID = "seed-chat-launch-beta"
+  static let launchChecklistConversationID: ConversationID = "seed-chat-launch-checklist"
+  static let launchMetricsConversationID: ConversationID = "seed-chat-launch-metrics"
+  static let designTokensConversationID: ConversationID = "seed-chat-design-tokens"
+  static let sdkDocsConversationID: ConversationID = "seed-chat-sdk-docs"
+  static let homelabConversationID: ConversationID = "seed-chat-homelab-qwen"
 
   static let heroAssistantMessageID: ChatMessageID = "seed-msg-hero-assistant"
+  static let timelineSearchAssistantMessageID: ChatMessageID = "seed-msg-timeline-search-assistant"
   static let richAssistantMessageID: ChatMessageID = "seed-msg-rich-assistant"
 
   static let anthropicAccountID: ProviderAccountID = "seed-account-anthropic"
   static let openAIAccountID: ProviderAccountID = "seed-account-openai"
   static let geminiAccountID: ProviderAccountID = "seed-account-gemini"
+  static let deepSeekAccountID: ProviderAccountID = "seed-account-deepseek"
   static let openRouterAccountID: ProviderAccountID = "seed-account-openrouter"
+  static let xAIAccountID: ProviderAccountID = "seed-account-xai"
+  static let mistralAccountID: ProviderAccountID = "seed-account-mistral"
   static let ollamaAccountID: ProviderAccountID = "seed-account-ollama"
+  static let lmStudioAccountID: ProviderAccountID = "seed-account-lmstudio"
 
   static let launchProjectID: ProjectID = "seed-project-launch"
   static let architectureProjectID: ProjectID = "seed-project-architecture"
+  static let designSystemProjectID: ProjectID = "seed-project-design-system"
   static let researchProjectID: ProjectID = "seed-project-research"
+  static let apiDocsProjectID: ProjectID = "seed-project-api-docs"
+  static let marketingProjectID: ProjectID = "seed-project-marketing"
   static let travelProjectID: ProjectID = "seed-project-travel"
+  static let homeLabProjectID: ProjectID = "seed-project-homelab"
 
   static let githubServerID: MCPServerID = "seed-mcp-github"
   static let webServerID: MCPServerID = "seed-mcp-web"
   static let linearServerID: MCPServerID = "seed-mcp-linear"
+  static let notionServerID: MCPServerID = "seed-mcp-notion"
+  static let supabaseServerID: MCPServerID = "seed-mcp-supabase"
+  static let context7ServerID: MCPServerID = "seed-mcp-context7"
+  static let figmaServerID: MCPServerID = "seed-mcp-figma"
 
   private static let launchChecklistAttachmentID = "seed-file-launch-checklist"
   private static let projectBriefAttachmentID = "seed-file-architecture-brief"
   private static let modelNotesAttachmentID = "seed-file-model-notes"
+  private static let concurrencyNotesAttachmentID = "seed-file-concurrency-notes"
+  private static let mcpSecurityAttachmentID = "seed-file-mcp-security"
+  private static let onboardingCopyAttachmentID = "seed-file-onboarding-copy"
+  private static let kyotoPlanAttachmentID = "seed-file-kyoto-plan"
 
   private static let simulatedPurchasesKey = "byokchat.simulatedPurchases"
   private static let themeStorageKey = "byokchat.themeState.v1"
   private static let onboardingCompletedKey = "byokchat.onboarding.completed.v1"
+  private static let monthlyBudgetKey = "byokchat.usage.monthlyBudgetUSD"
 
   // MARK: - Public Entry Points
 
@@ -395,13 +422,23 @@ enum BYOKSeedDataService {
 
     let pinnedIDs: Set<String> = switch configuration.preset {
     case .showcase:
-      [heroConversationID.rawValue, richRenderConversationID.rawValue]
+      [
+        heroConversationID.rawValue,
+        timelineSearchConversationID.rawValue,
+        richRenderConversationID.rawValue,
+      ]
     case .rendererTest:
       [BYOKSeedFixtures.rendererAllInOneConversationID.rawValue]
     case .uiTest:
       [heroConversationID.rawValue]
     }
     defaults.set(SidebarPinStore.serialize(pinnedIDs), forKey: SidebarPinStore.storageKey)
+
+    if configuration.preset == .showcase {
+      defaults.set(30.0, forKey: monthlyBudgetKey)
+    } else {
+      defaults.removeObject(forKey: monthlyBudgetKey)
+    }
   }
 
   @MainActor
@@ -443,7 +480,15 @@ enum BYOKSeedDataService {
 
     let credentialVault = KeychainCredentialVault(service: environment.credentialService)
     let accountsNeedingKeys: [ProviderAccountID] = isRichWorkspace
-      ? [anthropicAccountID, openAIAccountID, geminiAccountID, openRouterAccountID]
+      ? [
+        anthropicAccountID,
+        openAIAccountID,
+        geminiAccountID,
+        deepSeekAccountID,
+        openRouterAccountID,
+        xAIAccountID,
+        mistralAccountID,
+      ]
       : [anthropicAccountID, openAIAccountID]
     for accountID in accountsNeedingKeys {
       try await credentialVault.setSecret(
@@ -465,6 +510,10 @@ enum BYOKSeedDataService {
       try await mcpVault.setCredential("byok-mcp-github-token", serverID: githubServerID)
       if isRichWorkspace {
         try await mcpVault.setCredential("byok-mcp-linear-token", serverID: linearServerID)
+        try await mcpVault.setCredential("byok-mcp-notion-token", serverID: notionServerID)
+        try await mcpVault.setCredential("byok-mcp-supabase-token", serverID: supabaseServerID)
+        try await mcpVault.setCredential("byok-mcp-context7-token", serverID: context7ServerID)
+        try await mcpVault.setCredential("byok-mcp-figma-token", serverID: figmaServerID)
       }
     }
 
@@ -521,7 +570,7 @@ enum BYOKSeedDataService {
           conversationIDs: seededConversations.map(\.id),
           primaryProviderID: BuiltInProviders.anthropicID,
           primaryAccountID: anthropicAccountID,
-          primaryModelID: "claude-sonnet-4-5"
+          primaryModelID: "claude-sonnet-5-5"
         )
         : telemetryEvents(now: now, isShowcase: isShowcase)
       for event in seededTelemetry {
@@ -647,11 +696,11 @@ enum BYOKSeedDataService {
   private static func providerState(now: Date, isShowcase: Bool) -> ProviderWorkspaceState {
     let claudeSonnet = ProviderModel(
       providerID: BuiltInProviders.anthropicID,
-      id: "claude-sonnet-4-5",
-      displayName: "Claude Sonnet 4.5",
+      id: "claude-sonnet-5-5",
+      displayName: "Claude Sonnet 5.5",
       contextWindow: 1_000_000,
       contextWindowKind: .inputOnly,
-      maxOutputTokens: 64_000,
+      maxOutputTokens: 128_000,
       supportedParameters: ["max_tokens", "thinking", "effort", "tools"],
       inputModalities: ["text", "image", "file"],
       promptPricePerToken: "0.000003",
@@ -660,22 +709,61 @@ enum BYOKSeedDataService {
     )
     let claudeOpus = ProviderModel(
       providerID: BuiltInProviders.anthropicID,
-      id: "claude-opus-4-1",
-      displayName: "Claude Opus 4.1",
-      contextWindow: 200_000,
+      id: "claude-opus-5-5",
+      displayName: "Claude Opus 5.5",
+      contextWindow: 1_000_000,
       contextWindowKind: .inputOnly,
-      maxOutputTokens: 32_000,
+      maxOutputTokens: 128_000,
       supportedParameters: ["max_tokens", "thinking", "effort", "tools"],
       inputModalities: ["text", "image", "file"],
       promptPricePerToken: "0.000015",
       completionPricePerToken: "0.000075",
       cachedInputPricePerToken: "0.0000015"
     )
-    let gpt5 = ProviderModel(
+    let claudeHaiku = ProviderModel(
+      providerID: BuiltInProviders.anthropicID,
+      id: "claude-haiku-5-5",
+      displayName: "Claude Haiku 5.5",
+      contextWindow: 1_000_000,
+      contextWindowKind: .inputOnly,
+      maxOutputTokens: 64_000,
+      supportedParameters: ["max_tokens", "thinking", "effort", "tools"],
+      inputModalities: ["text", "image", "file"],
+      promptPricePerToken: "0.000001",
+      completionPricePerToken: "0.000005",
+      cachedInputPricePerToken: "0.0000001"
+    )
+    let claudeFable = ProviderModel(
+      providerID: BuiltInProviders.anthropicID,
+      id: "claude-fable-5-2",
+      displayName: "Claude Fable 5.2",
+      contextWindow: 1_000_000,
+      contextWindowKind: .inputOnly,
+      maxOutputTokens: 64_000,
+      supportedParameters: ["max_tokens", "thinking", "effort", "tools"],
+      inputModalities: ["text", "image", "file"],
+      promptPricePerToken: "0.000004",
+      completionPricePerToken: "0.00002",
+      cachedInputPricePerToken: "0.0000004"
+    )
+    let claudeMythos = ProviderModel(
+      providerID: BuiltInProviders.anthropicID,
+      id: "claude-mythos-5-2",
+      displayName: "Claude Mythos 5.2",
+      contextWindow: 1_000_000,
+      contextWindowKind: .inputOnly,
+      maxOutputTokens: 128_000,
+      supportedParameters: ["max_tokens", "thinking", "effort", "tools"],
+      inputModalities: ["text", "image", "file"],
+      promptPricePerToken: "0.00001",
+      completionPricePerToken: "0.00005",
+      cachedInputPricePerToken: "0.000001"
+    )
+    let gptAstra = ProviderModel(
       providerID: BuiltInProviders.openAIID,
-      id: "gpt-5.2",
-      displayName: "GPT-5.2",
-      contextWindow: 400_000,
+      id: "gpt-6.3-astra",
+      displayName: "GPT-6.3 Astra",
+      contextWindow: 1_050_000,
       contextWindowKind: .combined,
       maxOutputTokens: 128_000,
       supportedParameters: ["max_output_tokens", "reasoning", "tools"],
@@ -684,22 +772,34 @@ enum BYOKSeedDataService {
       completionPricePerToken: "0.00001",
       cachedInputPricePerToken: "0.000000625"
     )
-    let gpt5Mini = ProviderModel(
+    let gptSol = ProviderModel(
       providerID: BuiltInProviders.openAIID,
-      id: "gpt-5-mini",
-      displayName: "GPT-5 Mini",
-      contextWindow: 400_000,
+      id: "gpt-6.2-sol",
+      displayName: "GPT-6.2 Sol",
+      contextWindow: 1_050_000,
+      contextWindowKind: .combined,
+      maxOutputTokens: 128_000,
+      supportedParameters: ["max_output_tokens", "reasoning", "tools"],
+      inputModalities: ["text", "image", "file"],
+      promptPricePerToken: "0.0000012",
+      completionPricePerToken: "0.000006"
+    )
+    let gptTerra = ProviderModel(
+      providerID: BuiltInProviders.openAIID,
+      id: "gpt-6.1-terra",
+      displayName: "GPT-6.1 Terra",
+      contextWindow: 1_050_000,
       contextWindowKind: .combined,
       maxOutputTokens: 64_000,
       supportedParameters: ["max_output_tokens", "reasoning", "tools"],
       inputModalities: ["text", "image", "file"],
-      promptPricePerToken: "0.00000025",
+      promptPricePerToken: "0.0000004",
       completionPricePerToken: "0.000002"
     )
-    let geminiPro = ProviderModel(
+    let geminiHydrogen = ProviderModel(
       providerID: BuiltInProviders.geminiID,
-      id: "gemini-2.5-pro",
-      displayName: "Gemini 2.5 Pro",
+      id: "gemini-4-hydrogen",
+      displayName: "Gemini 4 Hydrogen",
       contextWindow: 1_048_576,
       contextWindowKind: .inputOnly,
       maxOutputTokens: 65_536,
@@ -708,10 +808,22 @@ enum BYOKSeedDataService {
       promptPricePerToken: "0.00000125",
       completionPricePerToken: "0.00001"
     )
+    let geminiCarbon = ProviderModel(
+      providerID: BuiltInProviders.geminiID,
+      id: "gemini-4-carbon",
+      displayName: "Gemini 4 Carbon",
+      contextWindow: 1_048_576,
+      contextWindowKind: .inputOnly,
+      maxOutputTokens: 65_536,
+      supportedParameters: ["maxOutputTokens", "thinkingConfig", "tools"],
+      inputModalities: ["text", "image", "audio", "file"],
+      promptPricePerToken: "0.0000008",
+      completionPricePerToken: "0.000005"
+    )
     let geminiFlash = ProviderModel(
       providerID: BuiltInProviders.geminiID,
-      id: "gemini-2.5-flash",
-      displayName: "Gemini 2.5 Flash",
+      id: "gemini-3.8-flash",
+      displayName: "Gemini 3.8 Flash",
       contextWindow: 1_048_576,
       contextWindowKind: .inputOnly,
       maxOutputTokens: 65_536,
@@ -720,22 +832,80 @@ enum BYOKSeedDataService {
       promptPricePerToken: "0.0000003",
       completionPricePerToken: "0.0000025"
     )
-    let openRouterClaude = ProviderModel(
-      providerID: BuiltInProviders.openRouterID,
-      id: "anthropic/claude-sonnet-4.5",
-      displayName: "Claude Sonnet 4.5",
+    let deepSeekPro = ProviderModel(
+      providerID: BuiltInProviders.deepSeekID,
+      id: "deepseek-v4-pro",
+      displayName: "DeepSeek V4 Pro",
       contextWindow: 1_000_000,
       contextWindowKind: .combined,
       maxOutputTokens: 64_000,
+      supportedParameters: ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+      inputModalities: ["text"],
+      promptPricePerToken: "0.00000055",
+      completionPricePerToken: "0.0000022"
+    )
+    let deepSeekFlash = ProviderModel(
+      providerID: BuiltInProviders.deepSeekID,
+      id: "deepseek-flash",
+      displayName: "DeepSeek Flash",
+      contextWindow: 1_000_000,
+      contextWindowKind: .combined,
+      maxOutputTokens: 32_000,
+      supportedParameters: ["temperature", "top_p", "max_tokens", "tools"],
+      inputModalities: ["text"],
+      promptPricePerToken: "0.0000002",
+      completionPricePerToken: "0.0000008"
+    )
+    let openRouterClaude = ProviderModel(
+      providerID: BuiltInProviders.openRouterID,
+      id: "anthropic/claude-sonnet-5.5",
+      displayName: "Claude Sonnet 5.5",
+      contextWindow: 1_000_000,
+      contextWindowKind: .combined,
+      maxOutputTokens: 128_000,
       supportedParameters: ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
       inputModalities: ["text", "image", "file"],
       promptPricePerToken: "0.000003",
       completionPricePerToken: "0.000015"
     )
+    let grokFlagship = ProviderModel(
+      providerID: BuiltInProviders.xAIID,
+      id: "grok-4.7",
+      displayName: "Grok 4.7",
+      contextWindow: 500_000,
+      contextWindowKind: .combined,
+      maxOutputTokens: 64_000,
+      supportedParameters: ["max_output_tokens", "reasoning", "tools"],
+      inputModalities: ["text", "image"],
+      promptPricePerToken: "0.000003",
+      completionPricePerToken: "0.000015"
+    )
+    let mistralLarge = ProviderModel(
+      providerID: BuiltInProviders.mistralID,
+      id: "mistral-large-4-0",
+      displayName: "Mistral Large 4",
+      contextWindow: 1_048_576,
+      contextWindowKind: .combined,
+      maxOutputTokens: 32_000,
+      supportedParameters: ["temperature", "top_p", "max_tokens", "tools"],
+      inputModalities: ["text", "image"],
+      promptPricePerToken: "0.000002",
+      completionPricePerToken: "0.000006"
+    )
     let qwenLocal = ProviderModel(
       providerID: BuiltInProviders.ollamaID,
       id: "qwen3:32b",
       displayName: "Qwen 3 32B",
+      contextWindow: 131_072,
+      contextWindowKind: .combined,
+      maxOutputTokens: 16_384,
+      supportedParameters: ["temperature", "top_p", "max_tokens", "tools"],
+      inputModalities: ["text"]
+    )
+    let llamaLocal = ProviderModel(
+      providerID: BuiltInProviders.lmStudioID,
+      id: "llama-3.3-70b-instruct",
+      displayName: "Llama 3.3 70B",
       contextWindow: 131_072,
       contextWindowKind: .combined,
       maxOutputTokens: 16_384,
@@ -749,16 +919,16 @@ enum BYOKSeedDataService {
         id: anthropicAccountID,
         label: "Personal",
         defaultModelID: claudeSonnet.id,
-        createdAt: now.addingTimeInterval(-86_400 * 24),
-        updatedAt: now.addingTimeInterval(-1_200)
+        createdAt: now.addingTimeInterval(-86_400 * 28),
+        updatedAt: now.addingTimeInterval(-900)
       ),
       ProviderAccount(
         kind: .openai,
         id: openAIAccountID,
         label: "Work",
-        defaultModelID: gpt5.id,
-        createdAt: now.addingTimeInterval(-86_400 * 19),
-        updatedAt: now.addingTimeInterval(-2_400)
+        defaultModelID: gptAstra.id,
+        createdAt: now.addingTimeInterval(-86_400 * 24),
+        updatedAt: now.addingTimeInterval(-1_800)
       ),
     ]
 
@@ -779,14 +949,14 @@ enum BYOKSeedDataService {
       ),
       AccountModelRecord(
         accountID: openAIAccountID,
-        model: gpt5,
+        model: gptAstra,
         isFavorite: true,
         isManual: false,
         isAvailable: true
       ),
       AccountModelRecord(
         accountID: openAIAccountID,
-        model: gpt5Mini,
+        model: gptSol,
         isFavorite: false,
         isManual: false,
         isAvailable: true
@@ -798,18 +968,57 @@ enum BYOKSeedDataService {
       BuiltInProviders.openAIID.rawValue: openAIAccountID.rawValue,
     ]
     var refreshTimes: [String: Date] = [
-      anthropicAccountID.rawValue: now.addingTimeInterval(-1_200),
-      openAIAccountID.rawValue: now.addingTimeInterval(-2_400),
+      anthropicAccountID.rawValue: now.addingTimeInterval(-900),
+      openAIAccountID.rawValue: now.addingTimeInterval(-1_800),
     ]
 
     if isShowcase {
+      records.append(contentsOf: [
+        AccountModelRecord(
+          accountID: anthropicAccountID,
+          model: claudeHaiku,
+          isFavorite: false,
+          isManual: false,
+          isAvailable: true
+        ),
+        AccountModelRecord(
+          accountID: anthropicAccountID,
+          model: claudeFable,
+          isFavorite: false,
+          isManual: false,
+          isAvailable: true
+        ),
+        AccountModelRecord(
+          accountID: anthropicAccountID,
+          model: claudeMythos,
+          isFavorite: false,
+          isManual: false,
+          isAvailable: true
+        ),
+        AccountModelRecord(
+          accountID: openAIAccountID,
+          model: gptTerra,
+          isFavorite: false,
+          isManual: false,
+          isAvailable: true
+        ),
+      ])
+
       accounts.append(contentsOf: [
         ProviderAccount(
           kind: .gemini,
           id: geminiAccountID,
-          label: "Fast",
-          defaultModelID: geminiFlash.id,
-          createdAt: now.addingTimeInterval(-86_400 * 14),
+          label: "Personal",
+          defaultModelID: geminiHydrogen.id,
+          createdAt: now.addingTimeInterval(-86_400 * 21),
+          updatedAt: now.addingTimeInterval(-2_700)
+        ),
+        ProviderAccount(
+          kind: .deepSeek,
+          id: deepSeekAccountID,
+          label: "Personal",
+          defaultModelID: deepSeekPro.id,
+          createdAt: now.addingTimeInterval(-86_400 * 18),
           updatedAt: now.addingTimeInterval(-3_600)
         ),
         ProviderAccount(
@@ -818,24 +1027,55 @@ enum BYOKSeedDataService {
           label: "Research",
           metadata: ["appTitle": "BYOK Chat"],
           defaultModelID: openRouterClaude.id,
-          createdAt: now.addingTimeInterval(-86_400 * 11),
+          createdAt: now.addingTimeInterval(-86_400 * 15),
+          updatedAt: now.addingTimeInterval(-4_500)
+        ),
+        ProviderAccount(
+          kind: .xAI,
+          id: xAIAccountID,
+          label: "Personal",
+          defaultModelID: grokFlagship.id,
+          createdAt: now.addingTimeInterval(-86_400 * 12),
           updatedAt: now.addingTimeInterval(-5_400)
+        ),
+        ProviderAccount(
+          kind: .mistral,
+          id: mistralAccountID,
+          label: "Personal",
+          defaultModelID: mistralLarge.id,
+          createdAt: now.addingTimeInterval(-86_400 * 10),
+          updatedAt: now.addingTimeInterval(-6_300)
         ),
         ProviderAccount(
           kind: .ollama,
           id: ollamaAccountID,
           label: "Local Mac",
           defaultModelID: qwenLocal.id,
-          createdAt: now.addingTimeInterval(-86_400 * 7),
+          createdAt: now.addingTimeInterval(-86_400 * 8),
           updatedAt: now.addingTimeInterval(-7_200)
+        ),
+        ProviderAccount(
+          kind: .lmStudio,
+          id: lmStudioAccountID,
+          label: "Mac Studio",
+          defaultModelID: llamaLocal.id,
+          createdAt: now.addingTimeInterval(-86_400 * 5),
+          updatedAt: now.addingTimeInterval(-8_100)
         ),
       ])
 
       records.append(contentsOf: [
         AccountModelRecord(
           accountID: geminiAccountID,
-          model: geminiPro,
+          model: geminiHydrogen,
           isFavorite: true,
+          isManual: false,
+          isAvailable: true
+        ),
+        AccountModelRecord(
+          accountID: geminiAccountID,
+          model: geminiCarbon,
+          isFavorite: false,
           isManual: false,
           isAvailable: true
         ),
@@ -847,10 +1087,38 @@ enum BYOKSeedDataService {
           isAvailable: true
         ),
         AccountModelRecord(
+          accountID: deepSeekAccountID,
+          model: deepSeekPro,
+          isFavorite: true,
+          isManual: false,
+          isAvailable: true
+        ),
+        AccountModelRecord(
+          accountID: deepSeekAccountID,
+          model: deepSeekFlash,
+          isFavorite: false,
+          isManual: false,
+          isAvailable: true
+        ),
+        AccountModelRecord(
           accountID: openRouterAccountID,
           model: openRouterClaude,
           isFavorite: true,
           isManual: true,
+          isAvailable: true
+        ),
+        AccountModelRecord(
+          accountID: xAIAccountID,
+          model: grokFlagship,
+          isFavorite: true,
+          isManual: false,
+          isAvailable: true
+        ),
+        AccountModelRecord(
+          accountID: mistralAccountID,
+          model: mistralLarge,
+          isFavorite: true,
+          isManual: false,
           isAvailable: true
         ),
         AccountModelRecord(
@@ -860,15 +1128,30 @@ enum BYOKSeedDataService {
           isManual: false,
           isAvailable: true
         ),
+        AccountModelRecord(
+          accountID: lmStudioAccountID,
+          model: llamaLocal,
+          isFavorite: true,
+          isManual: false,
+          isAvailable: true
+        ),
       ])
 
       providerDefaults[BuiltInProviders.geminiID.rawValue] = geminiAccountID.rawValue
+      providerDefaults[BuiltInProviders.deepSeekID.rawValue] = deepSeekAccountID.rawValue
       providerDefaults[BuiltInProviders.openRouterID.rawValue] = openRouterAccountID.rawValue
+      providerDefaults[BuiltInProviders.xAIID.rawValue] = xAIAccountID.rawValue
+      providerDefaults[BuiltInProviders.mistralID.rawValue] = mistralAccountID.rawValue
       providerDefaults[BuiltInProviders.ollamaID.rawValue] = ollamaAccountID.rawValue
+      providerDefaults[BuiltInProviders.lmStudioID.rawValue] = lmStudioAccountID.rawValue
 
-      refreshTimes[geminiAccountID.rawValue] = now.addingTimeInterval(-3_600)
-      refreshTimes[openRouterAccountID.rawValue] = now.addingTimeInterval(-5_400)
+      refreshTimes[geminiAccountID.rawValue] = now.addingTimeInterval(-2_700)
+      refreshTimes[deepSeekAccountID.rawValue] = now.addingTimeInterval(-3_600)
+      refreshTimes[openRouterAccountID.rawValue] = now.addingTimeInterval(-4_500)
+      refreshTimes[xAIAccountID.rawValue] = now.addingTimeInterval(-5_400)
+      refreshTimes[mistralAccountID.rawValue] = now.addingTimeInterval(-6_300)
       refreshTimes[ollamaAccountID.rawValue] = now.addingTimeInterval(-7_200)
+      refreshTimes[lmStudioAccountID.rawValue] = now.addingTimeInterval(-8_100)
     }
 
     return ProviderWorkspaceState(
@@ -894,10 +1177,19 @@ enum BYOKSeedDataService {
 
     if isShowcase {
       list.append(contentsOf: [
+        timelineSearchConversation(now: now),
+        launchPricingConversation(now: now),
+        launchOnboardingConversation(now: now),
         reviewConversation(now: now),
-        researchConversation(now: now),
-        travelConversation(now: now),
+        launchBetaConversation(now: now),
+        launchChecklistConversation(now: now),
         designConversation(now: now),
+        researchConversation(now: now),
+        launchMetricsConversation(now: now),
+        travelConversation(now: now),
+        designTokensConversation(now: now),
+        sdkDocsConversation(now: now),
+        homelabConversation(now: now),
       ])
     }
     return list
@@ -906,11 +1198,11 @@ enum BYOKSeedDataService {
   private static func rendererTestConversations(now: Date) -> [ChatConversation] {
     let specs = BYOKSeedFixtures.allConversations(referenceDate: now)
     let targets: [(ProviderID, ProviderAccountID, ModelID)] = [
-      (BuiltInProviders.anthropicID, anthropicAccountID, "claude-sonnet-4-5"),
-      (BuiltInProviders.openAIID, openAIAccountID, "gpt-5.2"),
-      (BuiltInProviders.geminiID, geminiAccountID, "gemini-2.5-pro"),
-      (BuiltInProviders.openRouterID, openRouterAccountID, "anthropic/claude-sonnet-4.5"),
-      (BuiltInProviders.geminiID, geminiAccountID, "gemini-2.5-flash"),
+      (BuiltInProviders.anthropicID, anthropicAccountID, "claude-sonnet-5-5"),
+      (BuiltInProviders.openAIID, openAIAccountID, "gpt-6.3-astra"),
+      (BuiltInProviders.geminiID, geminiAccountID, "gemini-4-hydrogen"),
+      (BuiltInProviders.openRouterID, openRouterAccountID, "anthropic/claude-sonnet-5.5"),
+      (BuiltInProviders.geminiID, geminiAccountID, "gemini-3.8-flash"),
     ]
     return specs.enumerated().map { index, spec in
       let convID: ConversationID = index == 0
@@ -934,16 +1226,16 @@ enum BYOKSeedDataService {
     assets: SeedAssets
   ) -> ProjectWorkspaceState {
     let accountMapping: [String: (ProviderAccountID, ModelID)] = [
-      "architecture": (anthropicAccountID, "claude-sonnet-4-5"),
-      "research": (openRouterAccountID, "anthropic/claude-sonnet-4.5"),
-      "launch": (openAIAccountID, "gpt-5.2"),
-      "travel": (geminiAccountID, "gemini-2.5-flash"),
+      "architecture": (anthropicAccountID, "claude-sonnet-5-5"),
+      "research": (openRouterAccountID, "anthropic/claude-sonnet-5.5"),
+      "launch": (openAIAccountID, "gpt-6.3-astra"),
+      "travel": (geminiAccountID, "gemini-3.8-flash"),
     ]
     var projectIDByKey: [String: ProjectID] = [:]
     let projects: [ChatProject] = BYOKSeedFixtures.projects.enumerated().map { index, spec in
       let projectID = ProjectID(rawValue: "seed-project-\(spec.key)")
       projectIDByKey[spec.key] = projectID
-      let accountTarget = accountMapping[spec.key] ?? (anthropicAccountID, "claude-sonnet-4-5")
+      let accountTarget = accountMapping[spec.key] ?? (anthropicAccountID, "claude-sonnet-5-5")
       let files: [ProjectFile]? = spec.key == "architecture"
         ? [
           ProjectFile(
@@ -1057,10 +1349,10 @@ enum BYOKSeedDataService {
     let userDate = now.addingTimeInterval(-1_500)
     let assistantDate = now.addingTimeInterval(-1_200)
 
-    let checklistAttachment = ChatAttachment(
+    let specAttachment = ChatAttachment(
       id: launchChecklistAttachmentID,
       kind: .file,
-      filename: "launch-checklist.md",
+      filename: "architecture-spec.md",
       mimeType: "text/markdown",
       data: assets.launchChecklistMarkdown
     )
@@ -1076,7 +1368,7 @@ enum BYOKSeedDataService {
           id: "seed-hero-tool-call-1",
           name: searchToolName,
           arguments: .object([
-            "query": .string("PrivacyInfo.xcprivacy ITSAppUsesNonExemptEncryption")
+            "query": .string("GatewayCachePolicy staleWhileRevalidate")
           ])
         )
       ],
@@ -1086,66 +1378,67 @@ enum BYOKSeedDataService {
           name: searchToolName,
           content: .object([
             "status": .string("complete"),
-            "matches": .number(2),
-            "summary": .string("Privacy manifest and export compliance verified in BYOKchat/Resources.")
+            "matches": .number(3),
+            "summary": .string("Verified GatewayCachePolicy and edge TTL headers in Sources/Gateway.")
           ])
         )
       ],
-      assistantText: "I checked the repository compliance files before summarizing the release plan.",
-      assistantReasoning: "Confirm privacy manifest and export flags in source control before listing final ship items.",
-      usage: ProviderUsage(inputTokens: 640, outputTokens: 128, cachedInputTokens: 320),
+      assistantText: "",
+      assistantReasoning: "",
+      usage: ProviderUsage(inputTokens: 12_400, outputTokens: 640, cachedInputTokens: 7_200),
       createdAt: assistantDate.addingTimeInterval(-35)
     )
 
     return ChatConversation(
       id: heroConversationID,
-      title: "Ship a native iOS AI client",
+      title: "API gateway caching strategy",
       createdAt: now.addingTimeInterval(-86_400 * 3),
       updatedAt: assistantDate,
       providerID: BuiltInProviders.anthropicID,
       accountID: anthropicAccountID,
-      modelID: "claude-sonnet-4-5",
-      systemPrompt: "Be concise, practical, and release-focused.",
+      modelID: "claude-sonnet-5-5",
+      systemPrompt: "Be concise, practical, and architecture-focused.",
       options: ProviderRequestOptions(
-        reasoning: ReasoningOptions(enabled: true, effort: .high)
+        reasoning: ReasoningOptions(enabled: true, effort: .high),
+        webSearch: WebSearchOptions(enabled: true)
       ),
       messages: [
         ChatMessage(
           id: "seed-msg-hero-user",
           role: .user,
-          content: "Review our launch checklist and turn it into the smallest high-confidence release plan.",
-          attachments: [checklistAttachment],
+          content: "Review our gateway spec and turn it into the smallest high-confidence edge caching plan.",
+          attachments: [specAttachment],
           createdAt: userDate,
           updatedAt: userDate,
           status: .complete,
           providerID: BuiltInProviders.anthropicID,
           accountID: anthropicAccountID,
-          modelID: "claude-sonnet-4-5"
+          modelID: "claude-sonnet-5-5"
         ),
         ChatMessage(
           id: heroAssistantMessageID,
           role: .assistant,
           content: """
-          ## Launch readiness
+          ## Caching rollout plan
 
-          Your privacy manifest and export-compliance flag are already verified. Focus on these three remaining steps:
+          Your origin read paths are already idempotent. Focus on these three high-leverage steps:
 
-          1. **Capture deterministic raw screenshots** across Dark and Light themes with clean `9:41` status bars.
-          2. **Verify cold-start recovery** on a clean iPhone install before TestFlight external review.
-          3. **Pin the default release model** so first-run chat latency stays under one second.
+          1. **Serve stale-while-revalidate** for catalog responses so p95 stays under 40 ms during spikes.
+          2. **Partition cache keys by tenant & locale** to prevent cross-account leaks on personalized headers.
+          3. **Emit structured hit-rate telemetry** so cold-start regressions surface before traffic shifts.
 
           ```swift
-          let plan = ReleasePlan(
-            screenshots: [.midnight, .paper],
-            coldStartBudget: .milliseconds(450),
-            directProvidersOnly: true
+          let policy = GatewayCachePolicy(
+            maxAge: .seconds(60),
+            staleWhileRevalidate: .seconds(300),
+            varyHeaders: ["Accept-Language", "X-Tenant-ID"]
           )
           ```
           """,
           reasoning: """
-          1. Checked `PrivacyInfo.xcprivacy` and `ITSAppUsesNonExemptEncryption` via GitHub MCP — both are present and valid.
-          2. Filtered out already-shipped items from `launch-checklist.md` to keep the final checklist actionable.
-          3. Prioritized visual App Store proof, clean-install reliability, and fast first-token latency.
+          1. Checked `GatewayCachePolicy.swift` via GitHub MCP — existing middleware already parses `Vary` headers cleanly.
+          2. Kept the rollout to three incremental changes that avoid rewriting origin invalidation hooks.
+          3. Included a concrete Swift configuration struct matching the existing gateway module.
           """,
           toolRounds: [toolRound],
           createdAt: assistantDate,
@@ -1153,19 +1446,156 @@ enum BYOKSeedDataService {
           status: .complete,
           providerID: BuiltInProviders.anthropicID,
           accountID: anthropicAccountID,
-          modelID: "claude-sonnet-4-5",
+          modelID: "claude-sonnet-5-5",
           finishReason: "stop",
           usage: ProviderUsage(
-            inputTokens: 4_820,
-            outputTokens: 940,
-            cachedInputTokens: 2_640,
-            reasoningTokens: 368
+            inputTokens: 48_200,
+            outputTokens: 6_420,
+            cachedInputTokens: 29_400,
+            reasoningTokens: 1_840
           ),
           metadata: [
-            ChatBilling.costKey: "0.064",
+            ChatBilling.costKey: "0.482",
             ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
+            ChatBilling.completenessKey: "true",
+            ChatBilling.inputPriceKey: "0.000003",
+            ChatBilling.outputPriceKey: "0.000015",
             ChatBilling.modelRequestCountKey: "2",
             ChatBilling.toolCallCountKey: "1",
+            "reasoningDurationSeconds": "5",
+          ]
+        ),
+      ]
+    )
+  }
+
+  private static func timelineSearchConversation(now: Date) -> ChatConversation {
+    let userDate = now.addingTimeInterval(-2_700)
+    let assistantDate = now.addingTimeInterval(-2_400)
+
+    let searchToolName = MCPToolNamespace.exposedName(
+      serverID: githubServerID,
+      remoteName: "search_code"
+    )
+    let toolRound = ChatToolRound(
+      id: "seed-timeline-tool-round",
+      calls: [
+        ChatToolCall(
+          id: "seed-timeline-tool-call-1",
+          name: searchToolName,
+          arguments: .object([
+            "query": .string("SWIFT_DEFAULT_ACTOR_ISOLATION nonisolated")
+          ])
+        )
+      ],
+      results: [
+        ChatToolResult(
+          callID: "seed-timeline-tool-call-1",
+          name: searchToolName,
+          content: .object([
+            "status": .string("complete"),
+            "matches": .number(4),
+            "summary": .string("Found 4 shared core modules using explicit nonisolated helpers.")
+          ])
+        )
+      ],
+      assistantText: "",
+      assistantReasoning: "",
+      usage: ProviderUsage(inputTokens: 9_800, outputTokens: 520, cachedInputTokens: 4_600),
+      createdAt: assistantDate.addingTimeInterval(-22)
+    )
+
+    let searchResults = [
+      ChatWebSearchResult(
+        url: "https://www.swift.org/blog/swift-6.2-released/",
+        title: "Swift 6.2 Approachable Concurrency"
+      ),
+      ChatWebSearchResult(
+        url: "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0466-control-default-actor-isolation.md",
+        title: "SE-0466: Control Default Actor Isolation"
+      ),
+      ChatWebSearchResult(
+        url: "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md",
+        title: "SE-0461: Run nonisolated async on Caller"
+      ),
+      ChatWebSearchResult(
+        url: "https://developer.apple.com/documentation/swift/adoptingswift6",
+        title: "Migrating to Swift 6 Concurrency"
+      ),
+    ]
+
+    let webSearch = ChatWebSearchActivity(
+      id: "seed-timeline-web-search-1",
+      query: "Swift 6.2 default MainActor isolation",
+      status: .completed,
+      resultCount: searchResults.count,
+      results: searchResults
+    )
+
+    let citations = searchResults.map {
+      ChatCitation(url: $0.url, title: $0.title)
+    }
+
+    return ChatConversation(
+      id: timelineSearchConversationID,
+      title: "Swift 6.2 concurrency migration",
+      createdAt: now.addingTimeInterval(-86_400 * 2),
+      updatedAt: assistantDate,
+      providerID: BuiltInProviders.anthropicID,
+      accountID: anthropicAccountID,
+      modelID: "claude-sonnet-5-5",
+      options: ProviderRequestOptions(
+        reasoning: ReasoningOptions(enabled: true, effort: .medium),
+        webSearch: WebSearchOptions(enabled: true)
+      ),
+      messages: [
+        ChatMessage(
+          id: "seed-msg-timeline-user",
+          role: .user,
+          content: "What changes when we enable Swift 6.2 default MainActor isolation in our iOS app target?",
+          createdAt: userDate,
+          updatedAt: userDate,
+          status: .complete,
+          providerID: BuiltInProviders.anthropicID,
+          accountID: anthropicAccountID,
+          modelID: "claude-sonnet-5-5"
+        ),
+        ChatMessage(
+          id: timelineSearchAssistantMessageID,
+          role: .assistant,
+          content: """
+          ### Recommended migration steps
+
+          1. **Keep the app target on `@MainActor` by default** so UI models and SwiftUI views drop repetitive annotations [1].
+          2. **Mark pure parsers and I/O helpers `nonisolated`** or move CPU-heavy work into `@concurrent` async functions so it never blocks the main thread [2].
+          3. **Leave your shared core package unisolated** — `SE-0461` keeps `nonisolated async` methods running on the caller's executor without extra hops [3].
+          """,
+          reasoning: "Cross-checked SE-0466 and SE-0461 against the repository's existing nonisolated core helpers to keep UI ergonomics clean without regressing background throughput.",
+          toolRounds: [toolRound],
+          citations: citations,
+          webSearches: [webSearch],
+          createdAt: assistantDate,
+          updatedAt: assistantDate,
+          status: .complete,
+          providerID: BuiltInProviders.anthropicID,
+          accountID: anthropicAccountID,
+          modelID: "claude-sonnet-5-5",
+          finishReason: "stop",
+          usage: ProviderUsage(
+            inputTokens: 34_600,
+            outputTokens: 4_850,
+            cachedInputTokens: 18_200,
+            reasoningTokens: 1_240
+          ),
+          metadata: [
+            ChatBilling.costKey: "0.394",
+            ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
+            ChatBilling.completenessKey: "true",
+            ChatBilling.inputPriceKey: "0.000003",
+            ChatBilling.outputPriceKey: "0.000015",
+            ChatBilling.modelRequestCountKey: "2",
+            ChatBilling.toolCallCountKey: "1",
+            "reasoningDurationSeconds": "6",
           ]
         ),
       ]
@@ -1178,12 +1608,12 @@ enum BYOKSeedDataService {
 
     return ChatConversation(
       id: richRenderConversationID,
-      title: "Sync architecture & cost model",
+      title: "Direct BYOK request architecture",
       createdAt: now.addingTimeInterval(-86_400 * 2),
       updatedAt: assistantDate,
       providerID: BuiltInProviders.openAIID,
       accountID: openAIAccountID,
-      modelID: "gpt-5.2",
+      modelID: "gpt-6.3-astra",
       options: ProviderRequestOptions(
         reasoning: ReasoningOptions(enabled: true, effort: .medium)
       ),
@@ -1197,7 +1627,7 @@ enum BYOKSeedDataService {
           status: .complete,
           providerID: BuiltInProviders.openAIID,
           accountID: openAIAccountID,
-          modelID: "gpt-5.2"
+          modelID: "gpt-6.3-astra"
         ),
         ChatMessage(
           id: richAssistantMessageID,
@@ -1217,10 +1647,10 @@ enum BYOKSeedDataService {
 
           | Provider | Median TTFT | Speed | Context |
           | :--- | ---: | ---: | ---: |
-          | Anthropic | 0.78 s | 84 tok/s | 1M |
-          | OpenAI | 0.92 s | 79 tok/s | 400K |
-          | Gemini | 0.64 s | 112 tok/s | 1M |
-          | Local Ollama | 0.31 s | 62 tok/s | 128K |
+          | Anthropic | 0.72 s | 92 tok/s | 1M |
+          | OpenAI | 0.84 s | 88 tok/s | 1M |
+          | Gemini | 0.58 s | 124 tok/s | 1M |
+          | Local Ollama | 0.31 s | 64 tok/s | 128K |
 
           ### Blended turn cost
 
@@ -1232,210 +1662,329 @@ enum BYOKSeedDataService {
           status: .complete,
           providerID: BuiltInProviders.openAIID,
           accountID: openAIAccountID,
-          modelID: "gpt-5.2",
+          modelID: "gpt-6.3-astra",
           finishReason: "stop",
           usage: ProviderUsage(
-            inputTokens: 2_310,
-            outputTokens: 615,
-            cachedInputTokens: 960,
-            reasoningTokens: 210
+            inputTokens: 42_800,
+            outputTokens: 7_420,
+            cachedInputTokens: 21_400,
+            reasoningTokens: 1_560
           ),
           metadata: [
-            ChatBilling.costKey: "0.038",
+            ChatBilling.costKey: "0.640",
             ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
-            ChatBilling.modelRequestCountKey: "1",
+            ChatBilling.completenessKey: "true",
+            ChatBilling.inputPriceKey: "0.0000025",
+            ChatBilling.outputPriceKey: "0.00001",
+            ChatBilling.modelRequestCountKey: "2",
             ChatBilling.toolCallCountKey: "0",
+            "reasoningDurationSeconds": "4",
           ]
         ),
       ]
+    )
+  }
+
+  private static func makeShowcaseChat(
+    id: ConversationID,
+    title: String,
+    daysAgo: Double,
+    providerID: ProviderID,
+    accountID: ProviderAccountID,
+    modelID: ModelID,
+    userPrompt: String,
+    assistantReply: String,
+    inputTokens: Int,
+    outputTokens: Int,
+    cachedInputTokens: Int = 0,
+    reasoningTokens: Int = 0,
+    costUSD: String,
+    requestCount: Int = 2,
+    toolCallCount: Int = 0,
+    now: Date
+  ) -> ChatConversation {
+    let assistantDate = now.addingTimeInterval(-86_400 * daysAgo)
+    let userDate = assistantDate.addingTimeInterval(-180)
+    return ChatConversation(
+      id: id,
+      title: title,
+      createdAt: assistantDate.addingTimeInterval(-3_600),
+      updatedAt: assistantDate,
+      providerID: providerID,
+      accountID: accountID,
+      modelID: modelID,
+      messages: [
+        ChatMessage(
+          id: ChatMessageID(rawValue: "\(id.rawValue)-user"),
+          role: .user,
+          content: userPrompt,
+          createdAt: userDate,
+          updatedAt: userDate,
+          status: .complete,
+          providerID: providerID,
+          accountID: accountID,
+          modelID: modelID
+        ),
+        ChatMessage(
+          id: ChatMessageID(rawValue: "\(id.rawValue)-assistant"),
+          role: .assistant,
+          content: assistantReply,
+          createdAt: assistantDate,
+          updatedAt: assistantDate,
+          status: .complete,
+          providerID: providerID,
+          accountID: accountID,
+          modelID: modelID,
+          finishReason: "stop",
+          usage: ProviderUsage(
+            inputTokens: inputTokens,
+            outputTokens: outputTokens,
+            cachedInputTokens: cachedInputTokens > 0 ? cachedInputTokens : nil,
+            reasoningTokens: reasoningTokens > 0 ? reasoningTokens : nil
+          ),
+          metadata: [
+            ChatBilling.costKey: costUSD,
+            ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
+            ChatBilling.completenessKey: "true",
+            ChatBilling.modelRequestCountKey: String(requestCount),
+            ChatBilling.toolCallCountKey: String(toolCallCount),
+          ]
+        ),
+      ]
+    )
+  }
+
+  private static func launchPricingConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: launchPricingConversationID,
+      title: "Usage-based pricing tier analysis",
+      daysAgo: 0.14,
+      providerID: BuiltInProviders.anthropicID,
+      accountID: anthropicAccountID,
+      modelID: "claude-opus-5-5",
+      userPrompt: "Compare flat monthly vs annual + lifetime tiers for a solo developer tool.",
+      assistantReply: "Anchor the annual tier around 35% savings over monthly, keep lifetime at roughly 1.7x annual so early adopters fund roadmap work, and keep the core chat experience generous on Free.",
+      inputTokens: 64_200,
+      outputTokens: 8_940,
+      cachedInputTokens: 32_100,
+      reasoningTokens: 2_400,
+      costUSD: "1.840",
+      requestCount: 3,
+      toolCallCount: 1,
+      now: now
+    )
+  }
+
+  private static func launchOnboardingConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: launchOnboardingConversationID,
+      title: "First-run onboarding copy polish",
+      daysAgo: 0.38,
+      providerID: BuiltInProviders.openAIID,
+      accountID: openAIAccountID,
+      modelID: "gpt-6.3-astra",
+      userPrompt: "Tighten our three onboarding slides so every headline stays under six words.",
+      assistantReply: "Lead with concrete user value: 'Bring your own API keys', 'Connect tools on your terms', and 'Track every token locally'. Keep each subtitle to a single crisp sentence.",
+      inputTokens: 52_400,
+      outputTokens: 7_180,
+      cachedInputTokens: 26_200,
+      costUSD: "0.940",
+      requestCount: 3,
+      now: now
     )
   }
 
   private static func reviewConversation(now: Date) -> ChatConversation {
-    let userDate = now.addingTimeInterval(-8_400)
-    let assistantDate = now.addingTimeInterval(-8_100)
-
-    return ChatConversation(
+    makeShowcaseChat(
       id: reviewConversationID,
       title: "Swift 6 actor isolation audit",
-      createdAt: now.addingTimeInterval(-86_400 * 4),
-      updatedAt: assistantDate,
+      daysAgo: 1.12,
       providerID: BuiltInProviders.openAIID,
       accountID: openAIAccountID,
-      modelID: "gpt-5.2",
-      messages: [
-        ChatMessage(
-          id: "seed-msg-review-user",
-          role: .user,
-          content: "What is the safest pattern for serializing actor writes while awaiting disk I/O?",
-          createdAt: userDate,
-          updatedAt: userDate,
-          status: .complete,
-          providerID: BuiltInProviders.openAIID,
-          accountID: openAIAccountID,
-          modelID: "gpt-5.2"
-        ),
-        ChatMessage(
-          id: "seed-msg-review-assistant",
-          role: .assistant,
-          content: "Queue mutations with a lightweight FIFO continuation gate inside the actor, compute the candidate snapshot after acquiring the gate, and publish in-memory state only after atomic persistence succeeds.",
-          createdAt: assistantDate,
-          updatedAt: assistantDate,
-          status: .complete,
-          providerID: BuiltInProviders.openAIID,
-          accountID: openAIAccountID,
-          modelID: "gpt-5.2",
-          finishReason: "stop",
-          usage: ProviderUsage(inputTokens: 1_840, outputTokens: 412, cachedInputTokens: 640),
-          metadata: [
-            ChatBilling.costKey: "0.029",
-            ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
-            ChatBilling.modelRequestCountKey: "1",
-            ChatBilling.toolCallCountKey: "0",
-          ]
-        ),
-      ]
+      modelID: "gpt-6.3-astra",
+      userPrompt: "What is the safest pattern for serializing actor writes while awaiting disk I/O?",
+      assistantReply: "Queue mutations with a lightweight FIFO continuation gate inside the actor, compute the candidate snapshot after acquiring the gate, and publish in-memory state only after atomic persistence succeeds.",
+      inputTokens: 78_600,
+      outputTokens: 11_420,
+      cachedInputTokens: 39_000,
+      reasoningTokens: 2_100,
+      costUSD: "1.420",
+      requestCount: 4,
+      toolCallCount: 2,
+      now: now
     )
   }
 
-  private static func researchConversation(now: Date) -> ChatConversation {
-    let userDate = now.addingTimeInterval(-86_400 * 1 - 1_800)
-    let assistantDate = now.addingTimeInterval(-86_400 * 1 - 1_500)
-
-    return ChatConversation(
-      id: researchConversationID,
-      title: "Local vs cloud model latency",
-      createdAt: now.addingTimeInterval(-86_400 * 6),
-      updatedAt: assistantDate,
-      providerID: BuiltInProviders.openRouterID,
-      accountID: openRouterAccountID,
-      modelID: "anthropic/claude-sonnet-4.5",
-      messages: [
-        ChatMessage(
-          id: "seed-msg-research-user",
-          role: .user,
-          content: "When should I route prompts to Ollama on LAN instead of a cloud model?",
-          createdAt: userDate,
-          updatedAt: userDate,
-          status: .complete,
-          providerID: BuiltInProviders.openRouterID,
-          accountID: openRouterAccountID,
-          modelID: "anthropic/claude-sonnet-4.5"
-        ),
-        ChatMessage(
-          id: "seed-msg-research-assistant",
-          role: .assistant,
-          content: "Use local models over Wi-Fi for sensitive drafts, offline workflows, and zero-cost iteration. Switch to cloud frontier models when you need deep multi-step reasoning, long context, or complex MCP tool chains.",
-          createdAt: assistantDate,
-          updatedAt: assistantDate,
-          status: .complete,
-          providerID: BuiltInProviders.openRouterID,
-          accountID: openRouterAccountID,
-          modelID: "anthropic/claude-sonnet-4.5",
-          finishReason: "stop",
-          usage: ProviderUsage(inputTokens: 3_120, outputTokens: 780),
-          metadata: [
-            ChatBilling.costKey: "0.044",
-            ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
-            ChatBilling.modelRequestCountKey: "1",
-            ChatBilling.toolCallCountKey: "0",
-          ]
-        ),
-      ]
-    )
-  }
-
-  private static func travelConversation(now: Date) -> ChatConversation {
-    let userDate = now.addingTimeInterval(-86_400 * 2 - 4_200)
-    let assistantDate = now.addingTimeInterval(-86_400 * 2 - 3_900)
-
-    return ChatConversation(
-      id: travelConversationID,
-      title: "Four-day Tokyo work trip",
-      createdAt: now.addingTimeInterval(-86_400 * 5),
-      updatedAt: assistantDate,
+  private static func launchBetaConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: launchBetaConversationID,
+      title: "Beta feedback synthesis — Week 3",
+      daysAgo: 1.85,
       providerID: BuiltInProviders.geminiID,
       accountID: geminiAccountID,
-      modelID: "gemini-2.5-flash",
-      messages: [
-        ChatMessage(
-          id: "seed-msg-travel-user",
-          role: .user,
-          content: "Plan a calm four-day Tokyo itinerary with mornings reserved for deep work.",
-          createdAt: userDate,
-          updatedAt: userDate,
-          status: .complete,
-          providerID: BuiltInProviders.geminiID,
-          accountID: geminiAccountID,
-          modelID: "gemini-2.5-flash"
-        ),
-        ChatMessage(
-          id: "seed-msg-travel-assistant",
-          role: .assistant,
-          content: "Stay near Shibuya or Aoyama, block 8:00–12:00 for focused work, and pair each afternoon with one walkable neighborhood: Daikanyama, Yanaka, Ginza, and Kichijoji.",
-          createdAt: assistantDate,
-          updatedAt: assistantDate,
-          status: .complete,
-          providerID: BuiltInProviders.geminiID,
-          accountID: geminiAccountID,
-          modelID: "gemini-2.5-flash",
-          finishReason: "stop",
-          usage: ProviderUsage(inputTokens: 1_540, outputTokens: 390),
-          metadata: [
-            ChatBilling.costKey: "0.012",
-            ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
-            ChatBilling.modelRequestCountKey: "1",
-            ChatBilling.toolCallCountKey: "0",
-          ]
-        ),
-      ]
+      modelID: "gemini-4-hydrogen",
+      userPrompt: "Cluster the top 25 beta notes into ship blockers, polish items, and post-launch ideas.",
+      assistantReply: "Three themes dominate: faster model switching from the composer, clearer cache-hit visibility in Message Info, and one-tap portable backups between iPhone and Mac.",
+      inputTokens: 96_400,
+      outputTokens: 14_200,
+      cachedInputTokens: 48_000,
+      costUSD: "1.180",
+      requestCount: 4,
+      now: now
+    )
+  }
+
+  private static func launchChecklistConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: launchChecklistConversationID,
+      title: "Release readiness verification",
+      daysAgo: 2.6,
+      providerID: BuiltInProviders.anthropicID,
+      accountID: anthropicAccountID,
+      modelID: "claude-sonnet-5-5",
+      userPrompt: "Turn our engineering sign-off criteria into a focused pre-release QA checklist.",
+      assistantReply: "Verify cold-start recovery on a fresh install, test streaming cancellation under packet loss, confirm Keychain migration across updates, and run backup round-trips between iOS and macOS.",
+      inputTokens: 84_500,
+      outputTokens: 10_800,
+      cachedInputTokens: 42_000,
+      reasoningTokens: 1_900,
+      costUSD: "1.560",
+      requestCount: 4,
+      toolCallCount: 2,
+      now: now
     )
   }
 
   private static func designConversation(now: Date) -> ChatConversation {
-    let userDate = now.addingTimeInterval(-86_400 * 4 - 2_000)
-    let assistantDate = now.addingTimeInterval(-86_400 * 4 - 1_700)
-
-    return ChatConversation(
+    makeShowcaseChat(
       id: designConversationID,
-      title: "Liquid Glass sidebar polish",
-      createdAt: now.addingTimeInterval(-86_400 * 8),
-      updatedAt: assistantDate,
+      title: "Navigation drawer spacing & contrast",
+      daysAgo: 3.4,
       providerID: BuiltInProviders.anthropicID,
       accountID: anthropicAccountID,
-      modelID: "claude-opus-4-1",
-      messages: [
-        ChatMessage(
-          id: "seed-msg-design-user",
-          role: .user,
-          content: "Suggest spacing and contrast refinements for our iOS 26 navigation drawer.",
-          createdAt: userDate,
-          updatedAt: userDate,
-          status: .complete,
-          providerID: BuiltInProviders.anthropicID,
-          accountID: anthropicAccountID,
-          modelID: "claude-opus-4-1"
-        ),
-        ChatMessage(
-          id: "seed-msg-design-assistant",
-          role: .assistant,
-          content: "Keep primary destinations at 42 pt minimum touch targets, cap unpinned history at 20 rows, and separate pinned workspaces with a subtle 12 pt top cadence so scanning stays effortless.",
-          createdAt: assistantDate,
-          updatedAt: assistantDate,
-          status: .complete,
-          providerID: BuiltInProviders.anthropicID,
-          accountID: anthropicAccountID,
-          modelID: "claude-opus-4-1",
-          finishReason: "stop",
-          usage: ProviderUsage(inputTokens: 2_980, outputTokens: 540, cachedInputTokens: 1_200),
-          metadata: [
-            ChatBilling.costKey: "0.092",
-            ChatBilling.accuracyKey: ChatCostAccuracy.providerReported.rawValue,
-            ChatBilling.modelRequestCountKey: "1",
-            ChatBilling.toolCallCountKey: "0",
-          ]
-        ),
-      ]
+      modelID: "claude-opus-5-5",
+      userPrompt: "Suggest spacing and contrast refinements for our iOS 26 navigation drawer.",
+      assistantReply: "Keep primary destinations at 42 pt minimum touch targets, cap unpinned history at 20 rows, and separate pinned workspaces with a subtle 12 pt top cadence so scanning stays effortless.",
+      inputTokens: 92_000,
+      outputTokens: 12_600,
+      cachedInputTokens: 54_000,
+      reasoningTokens: 2_800,
+      costUSD: "2.340",
+      requestCount: 3,
+      now: now
+    )
+  }
+
+  private static func researchConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: researchConversationID,
+      title: "Local Ollama vs cloud latency",
+      daysAgo: 4.5,
+      providerID: BuiltInProviders.openRouterID,
+      accountID: openRouterAccountID,
+      modelID: "anthropic/claude-sonnet-5.5",
+      userPrompt: "When should I route prompts to Ollama on LAN instead of a cloud model?",
+      assistantReply: "Use local models over Wi-Fi for sensitive drafts, offline workflows, and zero-cost iteration. Switch to cloud frontier models when you need deep multi-step reasoning, long context, or complex MCP tool chains.",
+      inputTokens: 74_200,
+      outputTokens: 9_800,
+      cachedInputTokens: 24_000,
+      costUSD: "1.380",
+      requestCount: 3,
+      toolCallCount: 1,
+      now: now
+    )
+  }
+
+  private static func launchMetricsConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: launchMetricsConversationID,
+      title: "Launch week metrics & retention plan",
+      daysAgo: 6.2,
+      providerID: BuiltInProviders.deepSeekID,
+      accountID: deepSeekAccountID,
+      modelID: "deepseek-v4-pro",
+      userPrompt: "Outline a privacy-respecting launch dashboard using only anonymous aggregate counters.",
+      assistantReply: "Track first-provider connection rate, 7-day active chat return, and backup/restore completion using coarse counters—never log prompts, model responses, or user identifiers.",
+      inputTokens: 88_400,
+      outputTokens: 13_100,
+      cachedInputTokens: 31_000,
+      costUSD: "0.780",
+      requestCount: 3,
+      now: now
+    )
+  }
+
+  private static func travelConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: travelConversationID,
+      title: "Four-day Kyoto & Tokyo itinerary",
+      daysAgo: 8.4,
+      providerID: BuiltInProviders.geminiID,
+      accountID: geminiAccountID,
+      modelID: "gemini-3.8-flash",
+      userPrompt: "Plan a calm four-day Japan work trip with mornings reserved for deep work.",
+      assistantReply: "Block 8:00–12:00 at quiet hotel lounges, take the midday Shinkansen to Kyoto, and pair each afternoon with one walkable district: Higashiyama, Arashiyama, Daikanyama, and Yanaka.",
+      inputTokens: 68_500,
+      outputTokens: 11_900,
+      costUSD: "0.520",
+      requestCount: 4,
+      now: now
+    )
+  }
+
+  private static func designTokensConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: designTokensConversationID,
+      title: "Dark mode contrast tokens audit",
+      daysAgo: 11.3,
+      providerID: BuiltInProviders.xAIID,
+      accountID: xAIAccountID,
+      modelID: "grok-4.7",
+      userPrompt: "Audit our surface, border, and secondary foreground tokens for WCAG AA across 14 themes.",
+      assistantReply: "Raise secondary text luminance slightly on OLED dark themes like Obsidian and Midnight, and keep elevated surfaces at least 6% lighter than the canvas for clear card separation.",
+      inputTokens: 72_100,
+      outputTokens: 10_400,
+      cachedInputTokens: 28_000,
+      costUSD: "1.460",
+      requestCount: 3,
+      now: now
+    )
+  }
+
+  private static func sdkDocsConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: sdkDocsConversationID,
+      title: "Streaming SSE error recovery guide",
+      daysAgo: 15.2,
+      providerID: BuiltInProviders.mistralID,
+      accountID: mistralAccountID,
+      modelID: "mistral-large-4-0",
+      userPrompt: "Document clean retry semantics for mid-stream HTTP 429 and dropped SSE sockets.",
+      assistantReply: "Distinguish pre-first-token failures (safe to retry automatically with jittered backoff) from partial-stream drops (preserve received output and prompt the user before retrying).",
+      inputTokens: 104_000,
+      outputTokens: 15_600,
+      costUSD: "1.620",
+      requestCount: 4,
+      toolCallCount: 1,
+      now: now
+    )
+  }
+
+  private static func homelabConversation(now: Date) -> ChatConversation {
+    makeShowcaseChat(
+      id: homelabConversationID,
+      title: "Quantized Qwen 3 32B on Mac Studio",
+      daysAgo: 19.6,
+      providerID: BuiltInProviders.ollamaID,
+      accountID: ollamaAccountID,
+      modelID: "qwen3:32b",
+      userPrompt: "Compare Q4_K_M vs Q6_K memory footprint and tok/s on 64 GB unified memory.",
+      assistantReply: "Q4_K_M fits comfortably at ~20 GB leaving headroom for 64K context at ~58–65 tok/s, while Q6_K improves subtle code refactoring accuracy at ~27 GB with ~46 tok/s.",
+      inputTokens: 61_400,
+      outputTokens: 8_900,
+      costUSD: "0",
+      requestCount: 3,
+      now: now
     )
   }
 
@@ -1461,14 +2010,14 @@ enum BYOKSeedDataService {
       symbolName: "paperplane.fill",
       accentID: "blue",
       accountID: anthropicAccountID,
-      modelID: "claude-sonnet-4-5",
-      instructions: "Keep recommendations crisp, native to iOS 26, and focused on shipping a clean release.",
-      createdAt: now.addingTimeInterval(-86_400 * 14),
+      modelID: "claude-sonnet-5-5",
+      instructions: "Keep recommendations crisp, native to iOS 26, and focused on shipping a high-quality release.",
+      createdAt: now.addingTimeInterval(-86_400 * 18),
       updatedAt: now.addingTimeInterval(-1_200),
       files: [
         ProjectFile(
           id: launchChecklistAttachmentID,
-          filename: "launch-checklist.md",
+          filename: "architecture-spec.md",
           mimeType: "text/markdown",
           data: assets.launchChecklistMarkdown,
           createdAt: now.addingTimeInterval(-86_400 * 5)
@@ -1480,9 +2029,18 @@ enum BYOKSeedDataService {
           data: assets.releaseBriefPDF,
           createdAt: now.addingTimeInterval(-86_400 * 3)
         ),
+        ProjectFile(
+          id: onboardingCopyAttachmentID,
+          filename: "onboarding-copy-v3.md",
+          mimeType: "text/markdown",
+          data: assets.onboardingCopyMarkdown,
+          createdAt: now.addingTimeInterval(-86_400 * 1)
+        ),
       ],
       mcpConfiguration: MCPChatToolConfiguration(
-        enabledServerIDs: isShowcase ? [githubServerID, webServerID] : [githubServerID],
+        enabledServerIDs: isShowcase
+          ? [githubServerID, webServerID, linearServerID, context7ServerID]
+          : [githubServerID],
         toolPolicies: [
           searchCodeTool: .alwaysAllow,
           openPRTool: .disabled,
@@ -1492,12 +2050,17 @@ enum BYOKSeedDataService {
         ProjectPromptPreset(
           id: "seed-preset-release-review",
           name: "Release Review",
-          prompt: "Audit the current release checklist and call out any remaining ship blockers."
+          prompt: "Audit the current release plan and call out any remaining ship blockers."
         ),
         ProjectPromptPreset(
           id: "seed-preset-changelog",
-          name: "App Store Notes",
-          prompt: "Draft concise What's New notes highlighting direct BYOK privacy and MCP tools."
+          name: "Release Notes",
+          prompt: "Draft concise What's New notes highlighting direct BYOK privacy, Web Search, and MCP tools."
+        ),
+        ProjectPromptPreset(
+          id: "seed-preset-qa",
+          name: "Edge-Case QA",
+          prompt: "Generate a focused failure-mode checklist covering offline recovery and backup restore."
         ),
       ]
     )
@@ -1515,10 +2078,10 @@ enum BYOKSeedDataService {
           symbolName: "cpu.fill",
           accentID: "indigo",
           accountID: openAIAccountID,
-          modelID: "gpt-5.2",
+          modelID: "gpt-6.3-astra",
           instructions: "Enforce Swift 6 strict concurrency, atomic persistence, and zero third-party proxies.",
-          createdAt: now.addingTimeInterval(-86_400 * 12),
-          updatedAt: now.addingTimeInterval(-3_300),
+          createdAt: now.addingTimeInterval(-86_400 * 16),
+          updatedAt: now.addingTimeInterval(-2_400),
           files: [
             ProjectFile(
               id: modelNotesAttachmentID,
@@ -1526,6 +2089,33 @@ enum BYOKSeedDataService {
               mimeType: "application/pdf",
               data: assets.pricingSheetPDF,
               createdAt: now.addingTimeInterval(-86_400 * 4)
+            ),
+            ProjectFile(
+              id: concurrencyNotesAttachmentID,
+              filename: "swift-concurrency-notes.md",
+              mimeType: "text/markdown",
+              data: assets.concurrencyNotesMarkdown,
+              createdAt: now.addingTimeInterval(-86_400 * 2)
+            ),
+          ]
+        ),
+        ChatProject(
+          id: designSystemProjectID,
+          name: "iOS Design System",
+          symbolName: "paintpalette.fill",
+          accentID: "pink",
+          accountID: anthropicAccountID,
+          modelID: "claude-opus-5-5",
+          instructions: "Prioritize native iOS 26 Liquid Glass hierarchy, WCAG AA contrast, and Dynamic Type.",
+          createdAt: now.addingTimeInterval(-86_400 * 14),
+          updatedAt: now.addingTimeInterval(-86_400 * 3),
+          files: [
+            ProjectFile(
+              id: mcpSecurityAttachmentID,
+              filename: "mcp-security-policy.pdf",
+              mimeType: "application/pdf",
+              data: assets.mcpSecurityPDF,
+              createdAt: now.addingTimeInterval(-86_400 * 6)
             )
           ]
         ),
@@ -1535,29 +2125,83 @@ enum BYOKSeedDataService {
           symbolName: "sparkles",
           accentID: "purple",
           accountID: openRouterAccountID,
-          modelID: "anthropic/claude-sonnet-4.5",
+          modelID: "anthropic/claude-sonnet-5.5",
           instructions: "Compare frontier cloud and local models on TTFT, reasoning accuracy, and token cost.",
+          createdAt: now.addingTimeInterval(-86_400 * 12),
+          updatedAt: now.addingTimeInterval(-86_400 * 4)
+        ),
+        ChatProject(
+          id: apiDocsProjectID,
+          name: "API Docs & SDK",
+          symbolName: "book.closed.fill",
+          accentID: "teal",
+          accountID: mistralAccountID,
+          modelID: "mistral-large-4-0",
+          instructions: "Write clear developer guides with runnable examples and explicit error semantics.",
+          createdAt: now.addingTimeInterval(-86_400 * 11),
+          updatedAt: now.addingTimeInterval(-86_400 * 6)
+        ),
+        ChatProject(
+          id: marketingProjectID,
+          name: "Marketing & Copy",
+          symbolName: "megaphone.fill",
+          accentID: "orange",
+          accountID: deepSeekAccountID,
+          modelID: "deepseek-v4-pro",
+          instructions: "Keep copy concrete, honest, and focused on privacy, speed, and native craft.",
           createdAt: now.addingTimeInterval(-86_400 * 9),
-          updatedAt: now.addingTimeInterval(-86_400 * 1)
+          updatedAt: now.addingTimeInterval(-86_400 * 7)
         ),
         ChatProject(
           id: travelProjectID,
           name: "Tokyo Work Trip",
           symbolName: "airplane",
-          accentID: "orange",
+          accentID: "green",
           accountID: geminiAccountID,
-          modelID: "gemini-2.5-flash",
+          modelID: "gemini-3.8-flash",
           instructions: "Keep transit simple, protect morning focus blocks, and favor quiet neighborhoods.",
+          createdAt: now.addingTimeInterval(-86_400 * 8),
+          updatedAt: now.addingTimeInterval(-86_400 * 8),
+          files: [
+            ProjectFile(
+              id: kyotoPlanAttachmentID,
+              filename: "kyoto-transit-plan.pdf",
+              mimeType: "application/pdf",
+              data: assets.kyotoPlanPDF,
+              createdAt: now.addingTimeInterval(-86_400 * 7)
+            )
+          ]
+        ),
+        ChatProject(
+          id: homeLabProjectID,
+          name: "Home Lab & Local AI",
+          symbolName: "server.rack",
+          accentID: "blue",
+          accountID: ollamaAccountID,
+          modelID: "qwen3:32b",
+          instructions: "Optimize local inference throughput, quantization tradeoffs, and LAN security.",
           createdAt: now.addingTimeInterval(-86_400 * 6),
-          updatedAt: now.addingTimeInterval(-86_400 * 2)
+          updatedAt: now.addingTimeInterval(-86_400 * 9)
         ),
       ])
 
+      // 7 chats in Product Launch so Project Detail looks richly populated.
+      memberships[launchPricingConversationID.rawValue] = launchProjectID.rawValue
+      memberships[launchOnboardingConversationID.rawValue] = launchProjectID.rawValue
+      memberships[launchBetaConversationID.rawValue] = launchProjectID.rawValue
+      memberships[launchChecklistConversationID.rawValue] = launchProjectID.rawValue
       memberships[designConversationID.rawValue] = launchProjectID.rawValue
+      memberships[launchMetricsConversationID.rawValue] = launchProjectID.rawValue
+
+      // Distribute remaining chats across the other projects.
+      memberships[timelineSearchConversationID.rawValue] = architectureProjectID.rawValue
       memberships[richRenderConversationID.rawValue] = architectureProjectID.rawValue
       memberships[reviewConversationID.rawValue] = architectureProjectID.rawValue
+      memberships[designTokensConversationID.rawValue] = designSystemProjectID.rawValue
       memberships[researchConversationID.rawValue] = researchProjectID.rawValue
+      memberships[sdkDocsConversationID.rawValue] = apiDocsProjectID.rawValue
       memberships[travelConversationID.rawValue] = travelProjectID.rawValue
+      memberships[homelabConversationID.rawValue] = homeLabProjectID.rawValue
     }
 
     return ProjectWorkspaceState(
@@ -1622,20 +2266,20 @@ enum BYOKSeedDataService {
     if isShowcase {
       let webServer = MCPRemoteServer(
         id: webServerID,
-        name: "Web Search",
-        endpoint: URL(string: "https://mcp.brave.com/v1")!,
+        name: "Exa Search",
+        endpoint: URL(string: "https://mcp.exa.ai/mcp")!,
         authentication: MCPAuthentication(kind: .none),
         isEnabled: true,
-        createdAt: now.addingTimeInterval(-86_400 * 12),
+        createdAt: now.addingTimeInterval(-86_400 * 14),
         updatedAt: now.addingTimeInterval(-1_500)
       )
       let webSnapshot = MCPServerSnapshot(
         serverID: webServerID,
         protocolVersion: "2025-06-18",
         era: .modern,
-        serverInfo: MCPImplementationInfo(name: "web-search", version: "1.6.0", title: "Web Search"),
+        serverInfo: MCPImplementationInfo(name: "exa-mcp", version: "1.8.0", title: "Exa Search"),
         capabilities: .object(["tools": .object([:])]),
-        instructions: "Search current documentation and fetch clean article text.",
+        instructions: "Search live web docs and extract structured article text.",
         tools: [
           MCPRemoteTool(
             remoteName: "search_web",
@@ -1664,17 +2308,17 @@ enum BYOKSeedDataService {
       let linearServer = MCPRemoteServer(
         id: linearServerID,
         name: "Linear",
-        endpoint: URL(string: "https://mcp.linear.app/v1")!,
+        endpoint: URL(string: "https://mcp.linear.app/mcp")!,
         authentication: MCPAuthentication(kind: .bearer),
         isEnabled: true,
-        createdAt: now.addingTimeInterval(-86_400 * 8),
+        createdAt: now.addingTimeInterval(-86_400 * 12),
         updatedAt: now.addingTimeInterval(-2_400)
       )
       let linearSnapshot = MCPServerSnapshot(
         serverID: linearServerID,
         protocolVersion: "2025-06-18",
         era: .modern,
-        serverInfo: MCPImplementationInfo(name: "linear-mcp", version: "1.2.0", title: "Linear"),
+        serverInfo: MCPImplementationInfo(name: "linear-mcp", version: "1.4.0", title: "Linear"),
         capabilities: .object(["tools": .object([:])]),
         instructions: "Track sprint issues, milestones, and release blockers.",
         tools: [
@@ -1696,14 +2340,186 @@ enum BYOKSeedDataService {
             description: "Open a new Linear issue in a project.",
             inputSchema: objectSchema(properties: ["title": .object(["type": .string("string")])])
           ),
+          MCPRemoteTool(
+            remoteName: "update_issue",
+            title: "Update Issue",
+            description: "Update issue state, assignee, or priority.",
+            inputSchema: objectSchema(properties: ["id": .object(["type": .string("string")])])
+          ),
         ],
         refreshedAt: now.addingTimeInterval(-2_400),
         expiresAt: now.addingTimeInterval(86_400 * 7),
         cacheScope: "authenticated"
       )
 
-      servers.append(contentsOf: [webServer, linearServer])
-      snapshots.append(contentsOf: [webSnapshot, linearSnapshot])
+      let notionServer = MCPRemoteServer(
+        id: notionServerID,
+        name: "Notion",
+        endpoint: URL(string: "https://mcp.notion.com/mcp")!,
+        authentication: MCPAuthentication(kind: .bearer),
+        isEnabled: true,
+        createdAt: now.addingTimeInterval(-86_400 * 10),
+        updatedAt: now.addingTimeInterval(-3_100)
+      )
+      let notionSnapshot = MCPServerSnapshot(
+        serverID: notionServerID,
+        protocolVersion: "2025-06-18",
+        era: .modern,
+        serverInfo: MCPImplementationInfo(name: "notion-mcp", version: "1.3.0", title: "Notion"),
+        capabilities: .object(["tools": .object([:])]),
+        instructions: "Search workspace pages, product specs, and meeting notes.",
+        tools: [
+          MCPRemoteTool(
+            remoteName: "search_pages",
+            title: "Search Pages",
+            description: "Search Notion pages and databases.",
+            inputSchema: objectSchema(properties: ["query": .object(["type": .string("string")])])
+          ),
+          MCPRemoteTool(
+            remoteName: "read_page",
+            title: "Read Page",
+            description: "Read markdown content from a Notion page.",
+            inputSchema: objectSchema(properties: ["page_id": .object(["type": .string("string")])])
+          ),
+          MCPRemoteTool(
+            remoteName: "append_block",
+            title: "Append Block",
+            description: "Append notes to an existing page.",
+            inputSchema: objectSchema(properties: ["page_id": .object(["type": .string("string")])])
+          ),
+        ],
+        refreshedAt: now.addingTimeInterval(-3_100),
+        expiresAt: now.addingTimeInterval(86_400 * 7),
+        cacheScope: "authenticated"
+      )
+
+      let supabaseServer = MCPRemoteServer(
+        id: supabaseServerID,
+        name: "Supabase",
+        endpoint: URL(string: "https://mcp.supabase.com/mcp")!,
+        authentication: MCPAuthentication(kind: .bearer),
+        isEnabled: true,
+        createdAt: now.addingTimeInterval(-86_400 * 8),
+        updatedAt: now.addingTimeInterval(-4_200)
+      )
+      let supabaseSnapshot = MCPServerSnapshot(
+        serverID: supabaseServerID,
+        protocolVersion: "2025-06-18",
+        era: .modern,
+        serverInfo: MCPImplementationInfo(name: "supabase-mcp", version: "1.5.0", title: "Supabase"),
+        capabilities: .object(["tools": .object([:])]),
+        instructions: "Inspect Postgres schemas, read migrations, and query read replicas.",
+        tools: [
+          MCPRemoteTool(
+            remoteName: "list_tables",
+            title: "List Tables",
+            description: "Inspect schemas and tables in a project.",
+            inputSchema: objectSchema(properties: ["schema": .object(["type": .string("string")])])
+          ),
+          MCPRemoteTool(
+            remoteName: "execute_sql",
+            title: "Run SQL Query",
+            description: "Execute read-only SQL queries.",
+            inputSchema: objectSchema(properties: ["query": .object(["type": .string("string")])])
+          ),
+          MCPRemoteTool(
+            remoteName: "list_migrations",
+            title: "List Migrations",
+            description: "List applied database migrations.",
+            inputSchema: objectSchema(properties: [:])
+          ),
+        ],
+        refreshedAt: now.addingTimeInterval(-4_200),
+        expiresAt: now.addingTimeInterval(86_400 * 7),
+        cacheScope: "authenticated"
+      )
+
+      let context7Server = MCPRemoteServer(
+        id: context7ServerID,
+        name: "Context7 Docs",
+        endpoint: URL(string: "https://mcp.context7.com/mcp")!,
+        authentication: MCPAuthentication(kind: .bearer),
+        isEnabled: true,
+        createdAt: now.addingTimeInterval(-86_400 * 6),
+        updatedAt: now.addingTimeInterval(-5_100)
+      )
+      let context7Snapshot = MCPServerSnapshot(
+        serverID: context7ServerID,
+        protocolVersion: "2025-06-18",
+        era: .modern,
+        serverInfo: MCPImplementationInfo(name: "context7-mcp", version: "2.1.0", title: "Context7"),
+        capabilities: .object(["tools": .object([:])]),
+        instructions: "Fetch version-specific SDK documentation and API examples.",
+        tools: [
+          MCPRemoteTool(
+            remoteName: "resolve_library",
+            title: "Resolve Library",
+            description: "Find canonical library documentation IDs.",
+            inputSchema: objectSchema(properties: ["libraryName": .object(["type": .string("string")])])
+          ),
+          MCPRemoteTool(
+            remoteName: "query_docs",
+            title: "Query Docs",
+            description: "Retrieve targeted library docs and snippets.",
+            inputSchema: objectSchema(properties: ["topic": .object(["type": .string("string")])])
+          ),
+        ],
+        refreshedAt: now.addingTimeInterval(-5_100),
+        expiresAt: now.addingTimeInterval(86_400 * 7),
+        cacheScope: "authenticated"
+      )
+
+      let figmaServer = MCPRemoteServer(
+        id: figmaServerID,
+        name: "Figma",
+        endpoint: URL(string: "https://mcp.figma.com/mcp")!,
+        authentication: MCPAuthentication(kind: .bearer),
+        isEnabled: false,
+        createdAt: now.addingTimeInterval(-86_400 * 4),
+        updatedAt: now.addingTimeInterval(-6_400)
+      )
+      let figmaSnapshot = MCPServerSnapshot(
+        serverID: figmaServerID,
+        protocolVersion: "2025-06-18",
+        era: .modern,
+        serverInfo: MCPImplementationInfo(name: "figma-mcp", version: "1.1.0", title: "Figma"),
+        capabilities: .object(["tools": .object([:])]),
+        instructions: "Read component tokens, frames, and design annotations.",
+        tools: [
+          MCPRemoteTool(
+            remoteName: "get_design_context",
+            title: "Get Design Context",
+            description: "Inspect component structure and design tokens.",
+            inputSchema: objectSchema(properties: ["file_key": .object(["type": .string("string")])])
+          ),
+          MCPRemoteTool(
+            remoteName: "get_variables",
+            title: "Get Variables",
+            description: "Fetch color and spacing variables from a file.",
+            inputSchema: objectSchema(properties: ["file_key": .object(["type": .string("string")])])
+          ),
+        ],
+        refreshedAt: now.addingTimeInterval(-6_400),
+        expiresAt: now.addingTimeInterval(86_400 * 7),
+        cacheScope: "authenticated"
+      )
+
+      servers.append(contentsOf: [
+        webServer,
+        linearServer,
+        notionServer,
+        supabaseServer,
+        context7Server,
+        figmaServer,
+      ])
+      snapshots.append(contentsOf: [
+        webSnapshot,
+        linearSnapshot,
+        notionSnapshot,
+        supabaseSnapshot,
+        context7Snapshot,
+        figmaSnapshot,
+      ])
     }
 
     let searchCodeTool = MCPToolNamespace.exposedName(
@@ -1718,6 +2534,10 @@ enum BYOKSeedDataService {
       serverID: webServerID,
       remoteName: "search_web"
     )
+    let queryDocsTool = MCPToolNamespace.exposedName(
+      serverID: context7ServerID,
+      remoteName: "query_docs"
+    )
 
     var policies: [String: ChatToolPermissionPolicy] = [
       searchCodeTool: .alwaysAllow,
@@ -1725,19 +2545,27 @@ enum BYOKSeedDataService {
     ]
     if isShowcase {
       policies[searchWebTool] = .alwaysAllow
+      policies[queryDocsTool] = .alwaysAllow
     }
 
     let heroChatTools = MCPChatToolConfiguration(
-      enabledServerIDs: isShowcase ? [githubServerID, webServerID] : [githubServerID],
+      enabledServerIDs: isShowcase
+        ? [githubServerID, webServerID, linearServerID, context7ServerID]
+        : [githubServerID],
       toolPolicies: policies
     )
+
+    var chatConfigurations: [String: MCPChatToolConfiguration] = [
+      heroConversationID.rawValue: heroChatTools
+    ]
+    if isShowcase {
+      chatConfigurations[timelineSearchConversationID.rawValue] = heroChatTools
+    }
 
     return MCPWorkspaceState(
       servers: servers,
       snapshots: snapshots,
-      chatConfigurations: [
-        heroConversationID.rawValue: heroChatTools
-      ]
+      chatConfigurations: chatConfigurations
     )
   }
 
@@ -1772,7 +2600,7 @@ enum BYOKSeedDataService {
       PortableLibraryEntry(
         entry: LibraryEntry(
           id: LibraryEntryID(rawValue: launchChecklistAttachmentID),
-          filename: "launch-checklist.md",
+          filename: "architecture-spec.md",
           kind: .file,
           mimeType: "text/markdown",
           byteCount: assets.launchChecklistMarkdown.count,
@@ -1788,16 +2616,58 @@ enum BYOKSeedDataService {
       items.append(contentsOf: [
         PortableLibraryEntry(
           entry: LibraryEntry(
+            id: "seed-lib-token-cost",
+            filename: "token-cost-breakdown.png",
+            kind: .image,
+            mimeType: "image/png",
+            byteCount: assets.tokenCostPNG.count,
+            createdAt: now.addingTimeInterval(-5_400),
+            updatedAt: now.addingTimeInterval(-5_400),
+            source: .chat(
+              conversationID: launchPricingConversationID,
+              messageID: ChatMessageID(rawValue: "\(launchPricingConversationID.rawValue)-assistant")
+            )
+          ),
+          data: assets.tokenCostPNG
+        ),
+        PortableLibraryEntry(
+          entry: LibraryEntry(
+            id: LibraryEntryID(rawValue: onboardingCopyAttachmentID),
+            filename: "onboarding-copy-v3.md",
+            kind: .file,
+            mimeType: "text/markdown",
+            byteCount: assets.onboardingCopyMarkdown.count,
+            createdAt: now.addingTimeInterval(-86_400 * 1 - 900),
+            updatedAt: now.addingTimeInterval(-86_400 * 1 - 900),
+            source: .project(launchProjectID)
+          ),
+          data: assets.onboardingCopyMarkdown
+        ),
+        PortableLibraryEntry(
+          entry: LibraryEntry(
             id: "seed-lib-sync-diagram",
             filename: "sync-architecture.png",
             kind: .image,
             mimeType: "image/png",
             byteCount: assets.architectureDiagramPNG.count,
-            createdAt: now.addingTimeInterval(-86_400 * 1 - 1_200),
-            updatedAt: now.addingTimeInterval(-86_400 * 1 - 1_200),
+            createdAt: now.addingTimeInterval(-86_400 * 1 - 3_200),
+            updatedAt: now.addingTimeInterval(-86_400 * 1 - 3_200),
             source: .manual
           ),
           data: assets.architectureDiagramPNG
+        ),
+        PortableLibraryEntry(
+          entry: LibraryEntry(
+            id: LibraryEntryID(rawValue: concurrencyNotesAttachmentID),
+            filename: "swift-concurrency-notes.md",
+            kind: .file,
+            mimeType: "text/markdown",
+            byteCount: assets.concurrencyNotesMarkdown.count,
+            createdAt: now.addingTimeInterval(-86_400 * 2 - 1_400),
+            updatedAt: now.addingTimeInterval(-86_400 * 2 - 1_400),
+            source: .project(architectureProjectID)
+          ),
+          data: assets.concurrencyNotesMarkdown
         ),
         PortableLibraryEntry(
           entry: LibraryEntry(
@@ -1806,8 +2676,8 @@ enum BYOKSeedDataService {
             kind: .image,
             mimeType: "image/png",
             byteCount: assets.wireframePNG.count,
-            createdAt: now.addingTimeInterval(-86_400 * 2 - 3_600),
-            updatedAt: now.addingTimeInterval(-86_400 * 2 - 3_600),
+            createdAt: now.addingTimeInterval(-86_400 * 2 - 4_800),
+            updatedAt: now.addingTimeInterval(-86_400 * 2 - 4_800),
             source: .project(launchProjectID)
           ),
           data: assets.wireframePNG
@@ -1827,6 +2697,19 @@ enum BYOKSeedDataService {
         ),
         PortableLibraryEntry(
           entry: LibraryEntry(
+            id: "seed-lib-theme-grid",
+            filename: "theme-palette-grid.png",
+            kind: .image,
+            mimeType: "image/png",
+            byteCount: assets.themePalettePNG.count,
+            createdAt: now.addingTimeInterval(-86_400 * 4 - 2_100),
+            updatedAt: now.addingTimeInterval(-86_400 * 4 - 2_100),
+            source: .project(designSystemProjectID)
+          ),
+          data: assets.themePalettePNG
+        ),
+        PortableLibraryEntry(
+          entry: LibraryEntry(
             id: LibraryEntryID(rawValue: modelNotesAttachmentID),
             filename: "provider-pricing-sheet.pdf",
             kind: .file,
@@ -1837,6 +2720,32 @@ enum BYOKSeedDataService {
             source: .project(architectureProjectID)
           ),
           data: assets.pricingSheetPDF
+        ),
+        PortableLibraryEntry(
+          entry: LibraryEntry(
+            id: LibraryEntryID(rawValue: mcpSecurityAttachmentID),
+            filename: "mcp-security-policy.pdf",
+            kind: .file,
+            mimeType: "application/pdf",
+            byteCount: assets.mcpSecurityPDF.count,
+            createdAt: now.addingTimeInterval(-86_400 * 6 - 1_800),
+            updatedAt: now.addingTimeInterval(-86_400 * 6 - 1_800),
+            source: .project(designSystemProjectID)
+          ),
+          data: assets.mcpSecurityPDF
+        ),
+        PortableLibraryEntry(
+          entry: LibraryEntry(
+            id: LibraryEntryID(rawValue: kyotoPlanAttachmentID),
+            filename: "kyoto-transit-plan.pdf",
+            kind: .file,
+            mimeType: "application/pdf",
+            byteCount: assets.kyotoPlanPDF.count,
+            createdAt: now.addingTimeInterval(-86_400 * 8),
+            updatedAt: now.addingTimeInterval(-86_400 * 8),
+            source: .project(travelProjectID)
+          ),
+          data: assets.kyotoPlanPDF
         ),
       ])
     }
@@ -1859,13 +2768,13 @@ enum BYOKSeedDataService {
         messageID: heroAssistantMessageID,
         providerID: BuiltInProviders.anthropicID,
         accountID: anthropicAccountID,
-        modelID: "claude-sonnet-4-5",
+        modelID: "claude-sonnet-5-5",
         durationMilliseconds: 1_940,
-        timeToFirstTokenMilliseconds: 760,
-        inputTokens: 1_980,
-        outputTokens: 184,
-        cachedInputTokens: 920,
-        metadata: ["outputTokensPerSecond": "82.4"]
+        timeToFirstTokenMilliseconds: 720,
+        inputTokens: 19_800,
+        outputTokens: 1_840,
+        cachedInputTokens: 11_200,
+        metadata: ["outputTokensPerSecond": "89.4"]
       ),
       TelemetryEvent(
         timestamp: now.addingTimeInterval(-1_220),
@@ -1877,8 +2786,8 @@ enum BYOKSeedDataService {
         messageID: heroAssistantMessageID,
         providerID: BuiltInProviders.anthropicID,
         accountID: anthropicAccountID,
-        modelID: "claude-sonnet-4-5",
-        durationMilliseconds: 340
+        modelID: "claude-sonnet-5-5",
+        durationMilliseconds: 310
       ),
       TelemetryEvent(
         timestamp: now.addingTimeInterval(-1_215),
@@ -1888,7 +2797,7 @@ enum BYOKSeedDataService {
         outcome: .success,
         conversationID: heroConversationID,
         messageID: heroAssistantMessageID,
-        durationMilliseconds: 310
+        durationMilliseconds: 280
       ),
       TelemetryEvent(
         timestamp: now.addingTimeInterval(-1_200),
@@ -1900,14 +2809,34 @@ enum BYOKSeedDataService {
         messageID: heroAssistantMessageID,
         providerID: BuiltInProviders.anthropicID,
         accountID: anthropicAccountID,
-        modelID: "claude-sonnet-4-5",
-        durationMilliseconds: 3_120,
-        timeToFirstTokenMilliseconds: 810,
-        inputTokens: 2_840,
-        outputTokens: 756,
-        cachedInputTokens: 1_720,
-        reasoningTokens: 368,
-        metadata: ["outputTokensPerSecond": "86.2"]
+        modelID: "claude-sonnet-5-5",
+        durationMilliseconds: 2_980,
+        timeToFirstTokenMilliseconds: 780,
+        inputTokens: 28_400,
+        outputTokens: 4_580,
+        cachedInputTokens: 18_200,
+        reasoningTokens: 1_840,
+        metadata: ["outputTokensPerSecond": "92.8"]
+      ),
+      // Linked to timelineSearchAssistantMessageID.
+      TelemetryEvent(
+        timestamp: now.addingTimeInterval(-2_400),
+        dataClass: .analytics,
+        category: .provider,
+        name: .providerRequestCompleted,
+        outcome: .success,
+        conversationID: timelineSearchConversationID,
+        messageID: timelineSearchAssistantMessageID,
+        providerID: BuiltInProviders.anthropicID,
+        accountID: anthropicAccountID,
+        modelID: "claude-sonnet-5-5",
+        durationMilliseconds: 3_140,
+        timeToFirstTokenMilliseconds: 760,
+        inputTokens: 34_600,
+        outputTokens: 4_850,
+        cachedInputTokens: 18_200,
+        reasoningTokens: 1_240,
+        metadata: ["outputTokensPerSecond": "90.6"]
       ),
       // Linked to richAssistantMessageID.
       TelemetryEvent(
@@ -1920,14 +2849,14 @@ enum BYOKSeedDataService {
         messageID: richAssistantMessageID,
         providerID: BuiltInProviders.openAIID,
         accountID: openAIAccountID,
-        modelID: "gpt-5.2",
-        durationMilliseconds: 2_890,
-        timeToFirstTokenMilliseconds: 910,
-        inputTokens: 2_310,
-        outputTokens: 615,
-        cachedInputTokens: 960,
-        reasoningTokens: 210,
-        metadata: ["outputTokensPerSecond": "79.5"]
+        modelID: "gpt-6.3-astra",
+        durationMilliseconds: 2_690,
+        timeToFirstTokenMilliseconds: 840,
+        inputTokens: 42_800,
+        outputTokens: 7_420,
+        cachedInputTokens: 21_400,
+        reasoningTokens: 1_560,
+        metadata: ["outputTokensPerSecond": "88.2"]
       ),
     ]
 
@@ -1948,24 +2877,31 @@ enum BYOKSeedDataService {
 
     let samples: [SampleSpec] = [
       // Today
-      .init(daysAgo: 0.08, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-2.5-flash", ttftMs: 580, durationMs: 1_820, speed: 118.4, inputTokens: 1_420, outputTokens: 480, hasTool: false),
-      .init(daysAgo: 0.14, providerID: BuiltInProviders.ollamaID, accountID: ollamaAccountID, modelID: "qwen3:32b", ttftMs: 310, durationMs: 2_150, speed: 64.0, inputTokens: 980, outputTokens: 390, hasTool: false),
-      .init(daysAgo: 0.21, providerID: BuiltInProviders.openRouterID, accountID: openRouterAccountID, modelID: "anthropic/claude-sonnet-4.5", ttftMs: 1_040, durationMs: 3_420, speed: 74.8, inputTokens: 3_210, outputTokens: 810, hasTool: true),
-      // Last 7 days
-      .init(daysAgo: 1.1, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-sonnet-4-5", ttftMs: 790, durationMs: 2_760, speed: 83.2, inputTokens: 3_640, outputTokens: 740, hasTool: true),
-      .init(daysAgo: 1.4, providerID: BuiltInProviders.openAIID, accountID: openAIAccountID, modelID: "gpt-5.2", ttftMs: 930, durationMs: 3_050, speed: 78.0, inputTokens: 2_890, outputTokens: 690, hasTool: false),
-      .init(daysAgo: 2.2, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-2.5-pro", ttftMs: 740, durationMs: 2_480, speed: 96.5, inputTokens: 4_120, outputTokens: 910, hasTool: false),
-      .init(daysAgo: 2.6, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-opus-4-1", ttftMs: 1_180, durationMs: 4_210, speed: 62.4, inputTokens: 5_200, outputTokens: 1_040, hasTool: true),
-      .init(daysAgo: 3.3, providerID: BuiltInProviders.openAIID, accountID: openAIAccountID, modelID: "gpt-5-mini", ttftMs: 520, durationMs: 1_640, speed: 109.0, inputTokens: 1_640, outputTokens: 420, hasTool: false),
-      .init(daysAgo: 4.1, providerID: BuiltInProviders.openRouterID, accountID: openRouterAccountID, modelID: "anthropic/claude-sonnet-4.5", ttftMs: 1_120, durationMs: 3_680, speed: 72.1, inputTokens: 3_880, outputTokens: 860, hasTool: true),
-      .init(daysAgo: 5.2, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-2.5-flash", ttftMs: 610, durationMs: 1_790, speed: 115.2, inputTokens: 2_050, outputTokens: 540, hasTool: false),
-      .init(daysAgo: 6.0, providerID: BuiltInProviders.ollamaID, accountID: ollamaAccountID, modelID: "qwen3:32b", ttftMs: 340, durationMs: 2_440, speed: 61.5, inputTokens: 1_240, outputTokens: 440, hasTool: false),
-      // 8–21 days ago
-      .init(daysAgo: 8.5, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-sonnet-4-5", ttftMs: 820, durationMs: 2_980, speed: 84.0, inputTokens: 4_400, outputTokens: 920, hasTool: true),
-      .init(daysAgo: 10.2, providerID: BuiltInProviders.openAIID, accountID: openAIAccountID, modelID: "gpt-5.2", ttftMs: 890, durationMs: 2_940, speed: 80.1, inputTokens: 3_150, outputTokens: 760, hasTool: false),
-      .init(daysAgo: 12.4, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-2.5-pro", ttftMs: 770, durationMs: 2_610, speed: 94.0, inputTokens: 3_910, outputTokens: 830, hasTool: false),
-      .init(daysAgo: 15.0, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-sonnet-4-5", ttftMs: 750, durationMs: 2_640, speed: 85.4, inputTokens: 3_560, outputTokens: 780, hasTool: true),
-      .init(daysAgo: 18.3, providerID: BuiltInProviders.openRouterID, accountID: openRouterAccountID, modelID: "anthropic/claude-sonnet-4.5", ttftMs: 1_090, durationMs: 3_510, speed: 73.6, inputTokens: 2_920, outputTokens: 670, hasTool: false),
+      .init(daysAgo: 0.06, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-3.8-flash", ttftMs: 540, durationMs: 1_720, speed: 126.4, inputTokens: 14_200, outputTokens: 3_480, hasTool: false),
+      .init(daysAgo: 0.14, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-opus-5-5", ttftMs: 1_040, durationMs: 3_880, speed: 71.2, inputTokens: 32_100, outputTokens: 4_470, hasTool: true),
+      .init(daysAgo: 0.24, providerID: BuiltInProviders.ollamaID, accountID: ollamaAccountID, modelID: "qwen3:32b", ttftMs: 310, durationMs: 2_150, speed: 64.0, inputTokens: 9_800, outputTokens: 2_390, hasTool: false),
+      .init(daysAgo: 0.38, providerID: BuiltInProviders.openAIID, accountID: openAIAccountID, modelID: "gpt-6.3-astra", ttftMs: 860, durationMs: 2_920, speed: 86.5, inputTokens: 26_200, outputTokens: 3_590, hasTool: false),
+      // Days 1–7
+      .init(daysAgo: 1.1, providerID: BuiltInProviders.openAIID, accountID: openAIAccountID, modelID: "gpt-6.3-astra", ttftMs: 890, durationMs: 3_040, speed: 85.0, inputTokens: 39_300, outputTokens: 5_710, hasTool: true),
+      .init(daysAgo: 1.4, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-sonnet-5-5", ttftMs: 740, durationMs: 2_680, speed: 91.2, inputTokens: 28_600, outputTokens: 4_200, hasTool: true),
+      .init(daysAgo: 1.85, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-4-hydrogen", ttftMs: 680, durationMs: 2_420, speed: 104.5, inputTokens: 48_200, outputTokens: 7_100, hasTool: false),
+      .init(daysAgo: 2.3, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-sonnet-5-5", ttftMs: 770, durationMs: 2_820, speed: 89.8, inputTokens: 42_250, outputTokens: 5_400, hasTool: true),
+      .init(daysAgo: 3.1, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-opus-5-5", ttftMs: 1_120, durationMs: 4_120, speed: 68.4, inputTokens: 46_000, outputTokens: 6_300, hasTool: true),
+      .init(daysAgo: 3.7, providerID: BuiltInProviders.openAIID, accountID: openAIAccountID, modelID: "gpt-6.2-sol", ttftMs: 560, durationMs: 1_840, speed: 112.0, inputTokens: 21_400, outputTokens: 3_900, hasTool: false),
+      .init(daysAgo: 4.5, providerID: BuiltInProviders.openRouterID, accountID: openRouterAccountID, modelID: "anthropic/claude-sonnet-5.5", ttftMs: 980, durationMs: 3_480, speed: 78.4, inputTokens: 37_100, outputTokens: 4_900, hasTool: true),
+      .init(daysAgo: 5.2, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-3.8-flash", ttftMs: 580, durationMs: 1_790, speed: 121.2, inputTokens: 24_500, outputTokens: 4_540, hasTool: false),
+      .init(daysAgo: 6.2, providerID: BuiltInProviders.deepSeekID, accountID: deepSeekAccountID, modelID: "deepseek-v4-pro", ttftMs: 810, durationMs: 2_940, speed: 82.5, inputTokens: 44_200, outputTokens: 6_550, hasTool: false),
+      .init(daysAgo: 7.0, providerID: BuiltInProviders.ollamaID, accountID: ollamaAccountID, modelID: "qwen3:32b", ttftMs: 330, durationMs: 2_380, speed: 62.5, inputTokens: 16_400, outputTokens: 3_120, hasTool: false),
+      // Days 8–24
+      .init(daysAgo: 8.4, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-3.8-flash", ttftMs: 600, durationMs: 1_890, speed: 119.0, inputTokens: 34_250, outputTokens: 5_950, hasTool: false),
+      .init(daysAgo: 9.6, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-sonnet-5-5", ttftMs: 790, durationMs: 2_890, speed: 90.4, inputTokens: 41_800, outputTokens: 6_100, hasTool: true),
+      .init(daysAgo: 11.3, providerID: BuiltInProviders.xAIID, accountID: xAIAccountID, modelID: "grok-4.7", ttftMs: 840, durationMs: 2_960, speed: 84.2, inputTokens: 36_050, outputTokens: 5_200, hasTool: false),
+      .init(daysAgo: 13.1, providerID: BuiltInProviders.openAIID, accountID: openAIAccountID, modelID: "gpt-6.3-astra", ttftMs: 870, durationMs: 2_880, speed: 87.6, inputTokens: 33_400, outputTokens: 5_100, hasTool: false),
+      .init(daysAgo: 15.2, providerID: BuiltInProviders.mistralID, accountID: mistralAccountID, modelID: "mistral-large-4-0", ttftMs: 760, durationMs: 2_640, speed: 93.1, inputTokens: 52_000, outputTokens: 7_800, hasTool: true),
+      .init(daysAgo: 17.4, providerID: BuiltInProviders.anthropicID, accountID: anthropicAccountID, modelID: "claude-sonnet-5-5", ttftMs: 750, durationMs: 2_640, speed: 91.8, inputTokens: 38_600, outputTokens: 5_780, hasTool: true),
+      .init(daysAgo: 19.6, providerID: BuiltInProviders.ollamaID, accountID: ollamaAccountID, modelID: "qwen3:32b", ttftMs: 320, durationMs: 2_410, speed: 63.4, inputTokens: 30_700, outputTokens: 4_450, hasTool: false),
+      .init(daysAgo: 21.8, providerID: BuiltInProviders.openRouterID, accountID: openRouterAccountID, modelID: "anthropic/claude-sonnet-5.5", ttftMs: 1_010, durationMs: 3_510, speed: 76.6, inputTokens: 29_200, outputTokens: 4_670, hasTool: false),
+      .init(daysAgo: 23.5, providerID: BuiltInProviders.geminiID, accountID: geminiAccountID, modelID: "gemini-4-hydrogen", ttftMs: 710, durationMs: 2_540, speed: 102.0, inputTokens: 35_400, outputTokens: 5_420, hasTool: false),
     ]
 
     for sample in samples {
@@ -2022,11 +2958,17 @@ enum BYOKSeedDataService {
 
 private struct SeedAssets: Sendable {
   let launchChecklistMarkdown: Data
+  let onboardingCopyMarkdown: Data
+  let concurrencyNotesMarkdown: Data
   let latencyChartPNG: Data
   let architectureDiagramPNG: Data
   let wireframePNG: Data
+  let tokenCostPNG: Data
+  let themePalettePNG: Data
   let releaseBriefPDF: Data
   let pricingSheetPDF: Data
+  let mcpSecurityPDF: Data
+  let kyotoPlanPDF: Data
 }
 
 @MainActor
@@ -2034,19 +2976,35 @@ private enum SeedAssetGenerator {
   static func generate(isShowcase: Bool) -> SeedAssets {
     let checklist = Data(
       """
-      # BYOK Chat 1.2 Launch Checklist
-      - [x] PrivacyInfo.xcprivacy verified
-      - [x] ITSAppUsesNonExemptEncryption set to false
-      - [x] Direct provider transport & Keychain vault audit
-      - [ ] Capture deterministic raw App Store screenshots
-      - [ ] Clean-install TestFlight verification pass
-      - [ ] Pin default release model configuration
+      # Edge Gateway Caching Spec (v1.8)
+      - Target p95 latency: < 40 ms on catalog read endpoints
+      - Partition cache keys by `Accept-Language` and `X-Tenant-ID`
+      - Use `stale-while-revalidate=300` for zero-jitter origin refresh
+      - Emit hit-rate and origin-fallback metrics per region
+      """.utf8
+    )
+    let onboardingCopy = Data(
+      """
+      # Onboarding Slide Copy v3
+      1. Bring your own API keys — direct to cloud and local providers.
+      2. Connect tools on your terms — built-in web search and remote MCP.
+      3. Track every token locally — on-device usage, spend, and backups.
+      """.utf8
+    )
+    let concurrencyNotes = Data(
+      """
+      # Swift 6.2 Migration Notes
+      - Default `@MainActor` isolation on the iOS app target
+      - Explicit `nonisolated` on core parsing and persistence helpers
+      - Verified zero actor-hop regressions under Instruments
       """.utf8
     )
 
     let latencyChart = renderLatencyChartPNG()
     let architectureDiagram = isShowcase ? renderArchitectureDiagramPNG() : latencyChart
     let wireframe = isShowcase ? renderWireframePNG() : latencyChart
+    let tokenCost = isShowcase ? renderTokenCostPNG() : latencyChart
+    let themePalette = isShowcase ? renderThemePalettePNG() : latencyChart
     let releaseBrief = renderPDF(
       title: "BYOK Chat · Q4 Release Brief",
       lines: [
@@ -2060,21 +3018,47 @@ private enum SeedAssetGenerator {
       ? renderPDF(
           title: "Provider Latency & Token Cost Notes",
           lines: [
-            "Anthropic Claude Sonnet 4.5 — $3 / $15 per 1M tokens · 1M context.",
-            "OpenAI GPT-5.2 — $2.50 / $10 per 1M tokens · 400K context.",
-            "Google Gemini 2.5 Flash — $0.30 / $2.50 per 1M tokens · 1M context.",
+            "Anthropic Claude Sonnet 5.5 — $3 / $15 per 1M tokens · 1M context.",
+            "OpenAI GPT-6.3 Astra — $2.50 / $10 per 1M tokens · 1M context.",
+            "Google Gemini 3.8 Flash — $0.30 / $2.50 per 1M tokens · 1M context.",
             "Local Ollama (Qwen 3 32B) — $0 local inference on private LAN.",
+          ]
+        )
+      : releaseBrief
+    let mcpSecurity = isShowcase
+      ? renderPDF(
+          title: "MCP Tool Permission Policy",
+          lines: [
+            "1. Read-only search and docs tools default to Always Allow per project.",
+            "2. Mutating tools (create issue, open PR) require explicit per-call approval.",
+            "3. Bearer tokens stay in Keychain and are never written to backups.",
+          ]
+        )
+      : releaseBrief
+    let kyotoPlan = isShowcase
+      ? renderPDF(
+          title: "Kyoto & Tokyo Work Trip — Transit Notes",
+          lines: [
+            "Day 1–2: Tokyo (Shibuya / Daikanyama) — morning deep work 08:00–12:00.",
+            "Day 3–4: Kyoto (Higashiyama / Arashiyama) — Nozomi Shinkansen at 12:30.",
+            "ICOCA loaded in Apple Wallet; quiet cafe list pinned in workspace.",
           ]
         )
       : releaseBrief
 
     return SeedAssets(
       launchChecklistMarkdown: checklist,
+      onboardingCopyMarkdown: onboardingCopy,
+      concurrencyNotesMarkdown: concurrencyNotes,
       latencyChartPNG: latencyChart,
       architectureDiagramPNG: architectureDiagram,
       wireframePNG: wireframe,
+      tokenCostPNG: tokenCost,
+      themePalettePNG: themePalette,
       releaseBriefPDF: releaseBrief,
-      pricingSheetPDF: pricingSheet
+      pricingSheetPDF: pricingSheet,
+      mcpSecurityPDF: mcpSecurity,
+      kyotoPlanPDF: kyotoPlan
     )
   }
 
@@ -2109,9 +3093,9 @@ private enum SeedAssetGenerator {
 
       let bars: [(String, CGFloat, String, UIColor)] = [
         ("Ollama Local", 0.34, "0.31 s", UIColor(red: 0.20, green: 0.83, blue: 0.60, alpha: 1)),
-        ("Gemini 2.5", 0.56, "0.64 s", UIColor(red: 0.37, green: 0.66, blue: 1.00, alpha: 1)),
-        ("Anthropic", 0.68, "0.78 s", UIColor(red: 0.66, green: 0.51, blue: 0.98, alpha: 1)),
-        ("OpenAI", 0.80, "0.92 s", UIColor(red: 0.98, green: 0.62, blue: 0.29, alpha: 1)),
+        ("Gemini 3.8", 0.54, "0.58 s", UIColor(red: 0.37, green: 0.66, blue: 1.00, alpha: 1)),
+        ("Anthropic", 0.66, "0.72 s", UIColor(red: 0.66, green: 0.51, blue: 0.98, alpha: 1)),
+        ("OpenAI", 0.78, "0.84 s", UIColor(red: 0.98, green: 0.62, blue: 0.29, alpha: 1)),
       ]
 
       let labelAttrs: [NSAttributedString.Key: Any] = [
@@ -2135,6 +3119,86 @@ private enum SeedAssetGenerator {
         let fill = UIBezierPath(roundedRect: CGRect(x: 104, y: y + 40, width: 736 * item.1, height: 22), cornerRadius: 11)
         item.3.setFill()
         fill.fill()
+      }
+    }
+    return image.pngData() ?? Data()
+  }
+
+  private static func renderTokenCostPNG() -> Data {
+    let size = CGSize(width: 960, height: 680)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    let renderer = UIGraphicsImageRenderer(size: size, format: format)
+    let image = renderer.image { context in
+      let cg = context.cgContext
+      UIColor(red: 0.05, green: 0.10, blue: 0.09, alpha: 1).setFill()
+      cg.fill(CGRect(origin: .zero, size: size))
+
+      let titleAttrs: [NSAttributedString.Key: Any] = [
+        .font: UIFont.systemFont(ofSize: 34, weight: .bold),
+        .foregroundColor: UIColor(red: 0.91, green: 0.96, blue: 0.94, alpha: 1),
+      ]
+      ("Monthly Token & Spend Mix" as NSString).draw(at: CGPoint(x: 72, y: 64), withAttributes: titleAttrs)
+
+      let heights: [CGFloat] = [0.42, 0.56, 0.48, 0.72, 0.64, 0.88, 0.76, 0.68, 0.82, 0.92]
+      for (index, ratio) in heights.enumerated() {
+        let barHeight = 360 * ratio
+        let x = CGFloat(78 + index * 82)
+        let y = 560 - barHeight
+        let rect = CGRect(x: x, y: y, width: 52, height: barHeight)
+        let path = UIBezierPath(roundedRect: rect, cornerRadius: 14)
+        let accent = index == heights.count - 1
+          ? UIColor(red: 0.20, green: 0.83, blue: 0.60, alpha: 1)
+          : UIColor(red: 0.20, green: 0.83, blue: 0.60, alpha: 0.38)
+        accent.setFill()
+        path.fill()
+      }
+    }
+    return image.pngData() ?? Data()
+  }
+
+  private static func renderThemePalettePNG() -> Data {
+    let size = CGSize(width: 960, height: 680)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    let renderer = UIGraphicsImageRenderer(size: size, format: format)
+    let image = renderer.image { context in
+      let cg = context.cgContext
+      UIColor(red: 0.11, green: 0.09, blue: 0.16, alpha: 1).setFill()
+      cg.fill(CGRect(origin: .zero, size: size))
+
+      let titleAttrs: [NSAttributedString.Key: Any] = [
+        .font: UIFont.systemFont(ofSize: 32, weight: .bold),
+        .foregroundColor: UIColor.white,
+      ]
+      ("BYOK Theme Swatches" as NSString).draw(at: CGPoint(x: 72, y: 58), withAttributes: titleAttrs)
+
+      let swatches: [(String, UIColor, UIColor)] = [
+        ("Aubergine", UIColor(red: 0.13, green: 0.10, blue: 0.16, alpha: 1), UIColor(red: 0.72, green: 0.51, blue: 0.95, alpha: 1)),
+        ("Midnight", UIColor(red: 0.03, green: 0.07, blue: 0.12, alpha: 1), UIColor(red: 0.37, green: 0.66, blue: 1.00, alpha: 1)),
+        ("Evergreen", UIColor(red: 0.03, green: 0.08, blue: 0.07, alpha: 1), UIColor(red: 0.20, green: 0.83, blue: 0.60, alpha: 1)),
+        ("Ember", UIColor(red: 0.09, green: 0.07, blue: 0.05, alpha: 1), UIColor(red: 0.96, green: 0.62, blue: 0.04, alpha: 1)),
+        ("Paper", UIColor(red: 0.94, green: 0.92, blue: 0.87, alpha: 1), UIColor(red: 0.76, green: 0.35, blue: 0.16, alpha: 1)),
+        ("Glacier", UIColor(red: 0.92, green: 0.96, blue: 0.96, alpha: 1), UIColor(red: 0.04, green: 0.48, blue: 0.59, alpha: 1)),
+      ]
+
+      for (index, item) in swatches.enumerated() {
+        let col = index % 3
+        let row = index / 3
+        let rect = CGRect(x: 72 + col * 282, y: 140 + row * 240, width: 252, height: 210)
+        let card = UIBezierPath(roundedRect: rect, cornerRadius: 24)
+        item.1.setFill()
+        card.fill()
+
+        let dot = UIBezierPath(ovalIn: CGRect(x: rect.minX + 24, y: rect.minY + 24, width: 48, height: 48))
+        item.2.setFill()
+        dot.fill()
+
+        let labelAttrs: [NSAttributedString.Key: Any] = [
+          .font: UIFont.systemFont(ofSize: 22, weight: .semibold),
+          .foregroundColor: item.2,
+        ]
+        (item.0 as NSString).draw(at: CGPoint(x: rect.minX + 24, y: rect.maxY - 52), withAttributes: labelAttrs)
       }
     }
     return image.pngData() ?? Data()

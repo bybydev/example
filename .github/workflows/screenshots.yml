@@ -26,11 +26,15 @@ on:
           - obsidian
           - evergreen
           - velvet
+          - ember
+          - fjord
           - daylight
           - paper
           - iris
           - sage
           - sakura
+          - glacier
+          - stone
       ios_version:
         description: Simulator iOS version
         required: true
@@ -142,7 +146,12 @@ jobs:
           xcrun simctl list runtimes
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          fi
 
       - name: Cache Swift package sources
         uses: actions/cache@v4

@@ -66,6 +66,15 @@ private func sampleFunctionTool() -> ChatToolDefinition {
   )
 }
 
+private func decodedRequestBody(
+  from transport: WebSearchMockTransport
+) async throws -> [String: JSONValue] {
+  let httpRequest = try #require(await transport.lastRequest())
+  let httpBody = try #require(httpRequest.httpBody)
+  let decoded = try JSONDecoder.provider.decode(JSONValue.self, from: httpBody)
+  return try #require(decoded.objectValue)
+}
+
 @Test func webSearchCapabilitiesResolveAcrossSupportedAndUnsupportedProviders() {
   #expect(
     ModelCapabilityResolver.resolve(kind: .openai, modelID: "gpt-6.3-astra")[.webSearch]
@@ -210,23 +219,25 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     }
   }
 
-  let httpRequest = try #require(await transport.lastRequest())
-  let body = try #require(
-    JSONDecoder.provider.decode(JSONValue.self, from: try #require(httpRequest.httpBody)).objectValue
-  )
+  let body = try await decodedRequestBody(from: transport)
   let tools = try #require(body["tools"]?.arrayValue)
   #expect(tools.count == 2)
   #expect(tools.contains(.object(["type": .string("web_search")])))
   let include = try #require(body["include"]?.arrayValue)
   #expect(include.contains(.string("web_search_call.action.sources")))
 
-  #expect(activities.contains(where: { $0.id == "ws_1" && $0.status == .searching }))
-  #expect(activities.contains(where: {
-    $0.id == "ws_1"
-      && $0.query == "swift 6.2 release"
-      && $0.status == .completed
-      && $0.results?.map(\.url) == ["https://swift.org/blog/swift-6.2/"]
-  }))
+  let hasSearchingActivity = activities.contains { activity in
+    activity.id == "ws_1" && activity.status == .searching
+  }
+  #expect(hasSearchingActivity)
+  let hasCompletedActivity = activities.contains { activity in
+    let urls = activity.results?.map(\.url)
+    return activity.id == "ws_1"
+      && activity.query == "swift 6.2 release"
+      && activity.status == .completed
+      && urls == ["https://swift.org/blog/swift-6.2/"]
+  }
+  #expect(hasCompletedActivity)
 
   let response = try #require(completed)
   #expect(response.webSearches.count == 1)
@@ -311,10 +322,7 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     }
   }
 
-  let httpRequest = try #require(await transport.lastRequest())
-  let body = try #require(
-    JSONDecoder.provider.decode(JSONValue.self, from: try #require(httpRequest.httpBody)).objectValue
-  )
+  let body = try await decodedRequestBody(from: transport)
   let tools = try #require(body["tools"]?.arrayValue)
   #expect(tools.count == 2)
   #expect(
@@ -338,8 +346,14 @@ private func sampleFunctionTool() -> ChatToolDefinition {
   )
   #expect(response.usage?.webSearchCount == 1)
   #expect(response.usage?.hasUnpricedCharges == true)
-  #expect(activities.contains(where: { $0.id == "srv_1" && $0.status == .searching }))
-  #expect(activities.contains(where: { $0.id == "srv_1" && $0.status == .completed && $0.resultCount == 1 }))
+  let hasSearchingActivity = activities.contains { activity in
+    activity.id == "srv_1" && activity.status == .searching
+  }
+  #expect(hasSearchingActivity)
+  let hasCompletedActivity = activities.contains { activity in
+    activity.id == "srv_1" && activity.status == .completed && activity.resultCount == 1
+  }
+  #expect(hasCompletedActivity)
 }
 
 @Test func geminiGoogleSearchParsesQueriesAndGuardsLegacyModelsWithMCPTools() async throws {
@@ -361,10 +375,7 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     account: webSearchAccount(kind: .gemini, providerID: BuiltInProviders.geminiID)
   )
 
-  let httpRequest = try #require(await transport.lastRequest())
-  let body = try #require(
-    JSONDecoder.provider.decode(JSONValue.self, from: try #require(httpRequest.httpBody)).objectValue
-  )
+  let body = try await decodedRequestBody(from: transport)
   let tools = try #require(body["tools"]?.arrayValue)
   #expect(tools.count == 2)
   #expect(tools.contains(.object(["google_search": .object([:])])))
@@ -405,10 +416,7 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     account: webSearchAccount(kind: .xAI, providerID: BuiltInProviders.xAIID)
   )
 
-  let httpRequest = try #require(await transport.lastRequest())
-  let body = try #require(
-    JSONDecoder.provider.decode(JSONValue.self, from: try #require(httpRequest.httpBody)).objectValue
-  )
+  let body = try await decodedRequestBody(from: transport)
   #expect(body["tools"] == .array([.object(["type": .string("web_search")])]))
   #expect(response.webSearches.count == 1)
   #expect(response.usage?.webSearchCount == 1)
@@ -433,10 +441,7 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     account: webSearchAccount(kind: .openRouter, providerID: BuiltInProviders.openRouterID)
   )
 
-  let httpRequest = try #require(await transport.lastRequest())
-  let body = try #require(
-    JSONDecoder.provider.decode(JSONValue.self, from: try #require(httpRequest.httpBody)).objectValue
-  )
+  let body = try await decodedRequestBody(from: transport)
   #expect(body["plugins"] == nil)
   #expect(body["model"] == .string("openai/gpt-5.2"))
   #expect(body["tools"] == .array([.object(["type": .string("openrouter:web_search")])]))
@@ -480,10 +485,7 @@ private func sampleFunctionTool() -> ChatToolDefinition {
     }
   }
 
-  let httpRequest = try #require(await transport.lastRequest())
-  let body = try #require(
-    JSONDecoder.provider.decode(JSONValue.self, from: try #require(httpRequest.httpBody)).objectValue
-  )
+  let body = try await decodedRequestBody(from: transport)
   #expect(
     body["tools"]
       == .array([
@@ -496,7 +498,10 @@ private func sampleFunctionTool() -> ChatToolDefinition {
 
   let response = try #require(completed)
   #expect(response.toolCalls.isEmpty)
-  #expect(activities.contains(where: { $0.id == "ds_ws_1" && $0.query == "deepseek v4" }))
+  let hasSearchActivity = activities.contains { activity in
+    activity.id == "ds_ws_1" && activity.query == "deepseek v4"
+  }
+  #expect(hasSearchActivity)
   #expect(response.webSearches.count == 1)
   #expect(response.usage?.webSearchCount == 1)
   #expect(response.usage?.hasUnpricedCharges != true)
