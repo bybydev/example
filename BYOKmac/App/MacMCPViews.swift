@@ -2445,6 +2445,15 @@ struct MacChatToolsView: View {
     mcp.isBusy || isGenerating
   }
 
+  private var showsWebSearchMCPCoexistenceHint: Bool {
+    webSearchSupported
+      && webSearchEnabled?.wrappedValue == true
+      && currentConfiguration.hasActiveWebSearchTool(
+        servers: mcp.servers.filter { mcp.isServerUsable($0) },
+        toolsForServer: { mcp.tools(for: $0) }
+      )
+  }
+
   private var headerSubtitle: String {
     let toolCount = mcp.activeToolCount(for: currentConfiguration)
     let webSearchActive = webSearchSupported && (webSearchEnabled?.wrappedValue == true)
@@ -2542,6 +2551,13 @@ struct MacChatToolsView: View {
 
               if let webSearchDescription, !webSearchDescription.isEmpty {
                 Text(webSearchDescription)
+                  .font(.caption)
+                  .foregroundStyle(MacDesignTokens.Colors.textMuted)
+                  .fixedSize(horizontal: false, vertical: true)
+              }
+
+              if showsWebSearchMCPCoexistenceHint {
+                Text(ModelCapabilityResolver.webSearchMCPCoexistenceHint)
                   .font(.caption)
                   .foregroundStyle(MacDesignTokens.Colors.textMuted)
                   .fixedSize(horizontal: false, vertical: true)

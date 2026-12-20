@@ -8,8 +8,8 @@ import Testing
 #endif
 
 private actor WebSearchMockTransport: ProviderHTTPTransport {
-  private var dataResponse: ProviderHTTPResponse
-  private var streamResponse: ProviderHTTPByteStream
+  private var dataResponses: [ProviderHTTPResponse]
+  private var streamSequences: [ProviderHTTPByteStream]
   private var requests: [URLRequest] = []
 
   init(
@@ -18,28 +18,66 @@ private actor WebSearchMockTransport: ProviderHTTPTransport {
     statusCode: Int = 200,
     headers: [String: String] = [:]
   ) {
-    dataResponse = ProviderHTTPResponse(statusCode: statusCode, headers: headers, data: data)
-    streamResponse = ProviderHTTPByteStream(
-      statusCode: statusCode,
-      headers: headers,
-      chunks: AsyncThrowingStream { continuation in
-        for chunk in streamChunks { continuation.yield(chunk) }
-        continuation.finish()
-      }
-    )
+    dataResponses = [ProviderHTTPResponse(statusCode: statusCode, headers: headers, data: data)]
+    streamSequences = [
+      ProviderHTTPByteStream(
+        statusCode: statusCode,
+        headers: headers,
+        chunks: AsyncThrowingStream { continuation in
+          for chunk in streamChunks { continuation.yield(chunk) }
+          continuation.finish()
+        }
+      )
+    ]
+  }
+
+  init(
+    queuedData: [Data],
+    statusCode: Int = 200,
+    headers: [String: String] = [:]
+  ) {
+    dataResponses = queuedData.map {
+      ProviderHTTPResponse(statusCode: statusCode, headers: headers, data: $0)
+    }
+    streamSequences = []
+  }
+
+  init(
+    queuedStreams: [[Data]],
+    statusCode: Int = 200,
+    headers: [String: String] = [:]
+  ) {
+    dataResponses = []
+    streamSequences = queuedStreams.map { chunks in
+      ProviderHTTPByteStream(
+        statusCode: statusCode,
+        headers: headers,
+        chunks: AsyncThrowingStream { continuation in
+          for chunk in chunks { continuation.yield(chunk) }
+          continuation.finish()
+        }
+      )
+    }
   }
 
   func data(for request: URLRequest) async throws -> ProviderHTTPResponse {
     requests.append(request)
-    return dataResponse
+    guard !dataResponses.isEmpty else {
+      throw ProviderError.invalidResponse
+    }
+    return dataResponses.count == 1 ? dataResponses[0] : dataResponses.removeFirst()
   }
 
   func stream(for request: URLRequest) async throws -> ProviderHTTPByteStream {
     requests.append(request)
-    return streamResponse
+    guard !streamSequences.isEmpty else {
+      throw ProviderError.invalidResponse
+    }
+    return streamSequences.count == 1 ? streamSequences[0] : streamSequences.removeFirst()
   }
 
   func lastRequest() -> URLRequest? { requests.last }
+  func allRequests() -> [URLRequest] { requests }
 }
 
 private func webSearchAccount(
@@ -381,7 +419,12 @@ private func decodedRequestBody(
   #expect(tools.contains(.object(["google_search": .object([:])])))
   #expect(result.webSearches.count == 2)
   #expect(result.webSearches.map(\.query) == ["swift concurrency", "xcode 26"])
-  #expect(result.webSearches.allSatisfy { $0.results == nil })
+  #expect(result.webSearches.first?.results == nil)
+  #expect(result.webSearches.last?.resultCount == 1)
+  #expect(
+    result.webSearches.last?.results
+      == [ChatWebSearchResult(url: "https://apple.com", title: "Apple")]
+  )
   #expect(result.usage?.webSearchCount == 2)
   #expect(result.usage?.hasUnpricedCharges == true)
 
@@ -688,6 +731,291 @@ private func decodedRequestBody(
       ChatWebSearchResult(url: "https://itldc.com/post", title: "Best Mac Terminal Apps"),
       ChatWebSearchResult(url: "https://docs.warp.dev/tabs", title: "Vertical Tabs"),
     ]
+  )
+}
+
+@Test func anthropicWebSearchAutoContinuesPauseTurnInGenerateAndStream() async throws {
+  let pausedGenerate = Data(
+    """
+    {"id":"msg_p1","model":"claude-sonnet-5-5","content":[{"type":"server_tool_use","id":"srv_1","name":"web_search","input":{"query":"swift 6.2"}},{"type":"web_search_tool_result","tool_use_id":"srv_1","content":[{"type":"web_search_result","url":"https://swift.org","title":"Swift"}]}],"stop_reason":"pause_turn","usage":{"input_tokens":50,"output_tokens":10,"server_tool_use":{"web_search_requests":1}}}
+    """.utf8
+  )
+  let resumedGenerate = Data(
+    """
+    {"id":"msg_p2","model":"claude-sonnet-5-5","content":[{"type":"text","text":"Swift 6.2 shipped."}],"stop_reason":"end_turn","usage":{"input_tokens":70,"output_tokens":15,"server_tool_use":{"web_search_requests":1}}}
+    """.utf8
+  )
+  let generateTransport = WebSearchMockTransport(queuedData: [pausedGenerate, resumedGenerate])
+  let generateAdapter = AnthropicMessagesAdapter(
+    definition: BuiltInProviders.anthropic,
+    transport: generateTransport
+  )
+  let generateResult = try await generateAdapter.generate(
+    request: ProviderRequest(
+      model: "claude-sonnet-5-5",
+      messages: [.init(role: .user, content: "What's new in Swift?")],
+      options: .init(webSearch: .init(enabled: true))
+    ),
+    account: webSearchAccount(kind: .anthropic, providerID: BuiltInProviders.anthropicID)
+  )
+
+  let generateRequests = await generateTransport.allRequests()
+  #expect(generateRequests.count == 2)
+  let secondGenerateBody = try JSONDecoder.provider.decode(
+    JSONValue.self,
+    from: try #require(generateRequests[1].httpBody)
+  )
+  let secondGenerateMessages = try #require(secondGenerateBody.objectValue?["messages"]?.arrayValue)
+  #expect(secondGenerateMessages.count == 2)
+  #expect(secondGenerateMessages.last?.objectValue?["role"] == .string("assistant"))
+  #expect(secondGenerateMessages.last?.objectValue?["content"]?.arrayValue?.count == 2)
+  #expect(generateResult.text == "Swift 6.2 shipped.")
+  #expect(generateResult.finishReason == "end_turn")
+  #expect(generateResult.webSearches.count == 1)
+  #expect(generateResult.webSearches.first?.query == "swift 6.2")
+  #expect(generateResult.usage?.inputTokens == 120)
+  #expect(generateResult.usage?.outputTokens == 25)
+  #expect(generateResult.usage?.webSearchCount == 2)
+  #expect(generateResult.usage?.hasUnpricedCharges == true)
+
+  let pausedSSE = Data(
+    """
+    event: message_start
+    data: {"type":"message_start","message":{"id":"msg_s1","model":"claude-sonnet-5-5","usage":{"input_tokens":40,"output_tokens":1}}}
+
+    event: content_block_start
+    data: {"type":"content_block_start","index":0,"content_block":{"type":"server_tool_use","id":"srv_s1","name":"web_search","input":{}}}
+
+    event: content_block_delta
+    data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\\"query\\":\\"claude pause turn\\"}"}}
+
+    event: content_block_stop
+    data: {"type":"content_block_stop","index":0}
+
+    event: content_block_start
+    data: {"type":"content_block_start","index":1,"content_block":{"type":"web_search_tool_result","tool_use_id":"srv_s1","content":[{"type":"web_search_result","url":"https://docs.anthropic.com","title":"Anthropic Docs"}]}}
+
+    event: content_block_stop
+    data: {"type":"content_block_stop","index":1}
+
+    event: message_delta
+    data: {"type":"message_delta","delta":{"stop_reason":"pause_turn"},"usage":{"output_tokens":8,"server_tool_use":{"web_search_requests":1}}}
+
+    event: message_stop
+    data: {"type":"message_stop"}
+
+    """.utf8
+  )
+  let resumedSSE = Data(
+    """
+    event: message_start
+    data: {"type":"message_start","message":{"id":"msg_s2","model":"claude-sonnet-5-5","usage":{"input_tokens":60,"output_tokens":1}}}
+
+    event: content_block_start
+    data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+    event: content_block_delta
+    data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Resumed cleanly."}}
+
+    event: content_block_stop
+    data: {"type":"content_block_stop","index":0}
+
+    event: message_delta
+    data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":12}}
+
+    event: message_stop
+    data: {"type":"message_stop"}
+
+    """.utf8
+  )
+  let streamTransport = WebSearchMockTransport(queuedStreams: [[pausedSSE], [resumedSSE]])
+  let streamAdapter = AnthropicMessagesAdapter(
+    definition: BuiltInProviders.anthropic,
+    transport: streamTransport
+  )
+  var streamedText = ""
+  var streamedActivities: [ChatWebSearchActivity] = []
+  var streamedCompleted: ProviderResponse?
+  for try await event in streamAdapter.stream(
+    request: ProviderRequest(
+      model: "claude-sonnet-5-5",
+      messages: [.init(role: .user, content: "Explain pause_turn")],
+      options: .init(webSearch: .init(enabled: true))
+    ),
+    account: webSearchAccount(kind: .anthropic, providerID: BuiltInProviders.anthropicID)
+  ) {
+    switch event {
+    case .textDelta(let chunk):
+      streamedText += chunk
+    case .webSearchActivity(let activity):
+      streamedActivities.append(activity)
+    case .completed(let response):
+      streamedCompleted = response
+    default:
+      break
+    }
+  }
+
+  let streamRequests = await streamTransport.allRequests()
+  #expect(streamRequests.count == 2)
+  let secondStreamBody = try JSONDecoder.provider.decode(
+    JSONValue.self,
+    from: try #require(streamRequests[1].httpBody)
+  )
+  let secondStreamMessages = try #require(secondStreamBody.objectValue?["messages"]?.arrayValue)
+  let replayedBlocks = try #require(secondStreamMessages.last?.objectValue?["content"]?.arrayValue)
+  #expect(replayedBlocks.count == 2)
+  #expect(replayedBlocks.first?.objectValue?["input"]?.objectValue?["query"] == .string("claude pause turn"))
+
+  let finalStreamResponse = try #require(streamedCompleted)
+  #expect(streamedText == "Resumed cleanly.")
+  #expect(finalStreamResponse.text == "Resumed cleanly.")
+  #expect(finalStreamResponse.finishReason == "end_turn")
+  #expect(finalStreamResponse.webSearches.count == 1)
+  #expect(finalStreamResponse.webSearches.first?.query == "claude pause turn")
+  #expect(finalStreamResponse.usage?.inputTokens == 100)
+  #expect(finalStreamResponse.usage?.outputTokens == 20)
+  #expect(finalStreamResponse.usage?.webSearchCount == 1)
+  #expect(streamedActivities.contains { $0.id == "srv_s1" && $0.status == .completed })
+}
+
+@Test func openAIAndXAIResponsesParseOpenPageFindInPageAndQueriesActions() async throws {
+  let openAIData = Data(
+    """
+    {"id":"resp_actions","model":"gpt-6.3-astra","status":"completed","output":[{"id":"ws_q","type":"web_search_call","status":"completed","action":{"type":"search","queries":["swift 6","strict concurrency"]}},{"id":"ws_open","type":"web_search_call","status":"completed","action":{"type":"open_page","url":"https://www.docs.swift.org/swift-book/"}},{"id":"ws_find","type":"web_search_call","status":"completed","action":{"type":"find_in_page","url":"https://www.docs.swift.org/swift-book/","pattern":"Sendable"}},{"id":"msg_1","type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}],"usage":{"input_tokens":50,"output_tokens":10}}
+    """.utf8
+  )
+  let openAIAdapter = OpenAIResponsesAdapter(
+    definition: BuiltInProviders.openAI,
+    transport: WebSearchMockTransport(data: openAIData)
+  )
+  let openAIResponse = try await openAIAdapter.generate(
+    request: ProviderRequest(
+      model: "gpt-6.3-astra",
+      messages: [.init(role: .user, content: "Inspect Swift docs")],
+      options: .init(webSearch: .init(enabled: true))
+    ),
+    account: webSearchAccount(kind: .openai, providerID: BuiltInProviders.openAIID)
+  )
+
+  #expect(openAIResponse.webSearches.count == 3)
+  #expect(openAIResponse.webSearches[0].actionKind == .search)
+  #expect(openAIResponse.webSearches[0].query == "swift 6, strict concurrency")
+  #expect(openAIResponse.webSearches[0].displayLabel == "Searched “swift 6, strict concurrency”")
+
+  #expect(openAIResponse.webSearches[1].actionKind == .openPage)
+  #expect(openAIResponse.webSearches[1].query == "docs.swift.org")
+  #expect(openAIResponse.webSearches[1].displayLabel == "Opened docs.swift.org")
+  #expect(
+    openAIResponse.webSearches[1].results?.map(\.url) == ["https://www.docs.swift.org/swift-book/"]
+  )
+
+  #expect(openAIResponse.webSearches[2].actionKind == .findInPage)
+  #expect(openAIResponse.webSearches[2].query == "Sendable")
+  #expect(openAIResponse.webSearches[2].displayLabel == "Searched page for “Sendable”")
+  #expect(
+    openAIResponse.webSearches[2].results?.map(\.url) == ["https://www.docs.swift.org/swift-book/"]
+  )
+
+  let xAIData = Data(
+    """
+    {"id":"resp_xai_open","model":"grok-4.7","status":"completed","output":[{"id":"ws_xopen","type":"web_search_call","status":"completed","action":{"type":"open_page","url":"https://x.ai/news"}},{"id":"msg_1","type":"message","role":"assistant","content":[{"type":"output_text","text":"Opened."}]}],"usage":{"input_tokens":20,"output_tokens":5}}
+    """.utf8
+  )
+  let xAIAdapter = XAIResponsesAdapter(
+    definition: BuiltInProviders.xAI,
+    transport: WebSearchMockTransport(data: xAIData)
+  )
+  let xAIResponse = try await xAIAdapter.generate(
+    request: ProviderRequest(
+      model: "grok-4.7",
+      messages: [.init(role: .user, content: "Read x.ai news")],
+      options: .init(webSearch: .init(enabled: true))
+    ),
+    account: webSearchAccount(kind: .xAI, providerID: BuiltInProviders.xAIID)
+  )
+  #expect(xAIResponse.webSearches.count == 1)
+  #expect(xAIResponse.webSearches.first?.actionKind == .openPage)
+  #expect(xAIResponse.webSearches.first?.displayLabel == "Opened x.ai")
+  #expect(xAIResponse.webSearches.first?.results?.map(\.url) == ["https://x.ai/news"])
+}
+
+@Test func mcpChatToolConfigurationDetectsOverlappingWebSearchServersConservatively() throws {
+  let exa = MCPRemoteServer(
+    id: "exa",
+    name: "Exa",
+    endpoint: try #require(URL(string: "https://mcp.exa.ai/mcp"))
+  )
+  let github = MCPRemoteServer(
+    id: "github",
+    name: "GitHub",
+    endpoint: try #require(URL(string: "https://api.githubcopilot.com/mcp/"))
+  )
+  let custom = MCPRemoteServer(
+    id: "custom",
+    name: "Custom Tools",
+    endpoint: try #require(URL(string: "https://tools.example.com/mcp"))
+  )
+
+  let toolsByServer: [MCPServerID: [MCPToolBinding]] = [
+    "exa": [
+      MCPToolBinding(
+        serverID: "exa",
+        remoteTool: MCPRemoteTool(
+          remoteName: "web_search_exa",
+          description: "Search the web",
+          inputSchema: .object([:])
+        ),
+        exposedName: "mcp_exa_web_search_exa"
+      )
+    ],
+    "github": [
+      MCPToolBinding(
+        serverID: "github",
+        remoteTool: MCPRemoteTool(
+          remoteName: "search_code",
+          description: "Search repository code",
+          inputSchema: .object([:])
+        ),
+        exposedName: "mcp_github_search_code"
+      )
+    ],
+    "custom": [
+      MCPToolBinding(
+        serverID: "custom",
+        remoteTool: MCPRemoteTool(
+          remoteName: "web-search",
+          description: "Run web search",
+          inputSchema: .object([:])
+        ),
+        exposedName: "mcp_custom_web_search"
+      )
+    ],
+  ]
+
+  let servers = [exa, github, custom]
+  let toolsLookup: (MCPServerID) -> [MCPToolBinding] = { toolsByServer[$0] ?? [] }
+
+  // GitHub code search alone must not trigger the web-search coexistence hint.
+  let githubOnly = MCPChatToolConfiguration(enabledServerIDs: ["github"])
+  #expect(githubOnly.hasActiveWebSearchTool(servers: servers, toolsForServer: toolsLookup) == false)
+
+  // Enabled Exa search tool triggers the hint unless disabled by policy.
+  let exaEnabled = MCPChatToolConfiguration(enabledServerIDs: ["exa"])
+  #expect(exaEnabled.hasActiveWebSearchTool(servers: servers, toolsForServer: toolsLookup) == true)
+
+  let exaDisabledTool = MCPChatToolConfiguration(
+    enabledServerIDs: ["exa"],
+    toolPolicies: ["mcp_exa_web_search_exa": .disabled]
+  )
+  #expect(
+    exaDisabledTool.hasActiveWebSearchTool(servers: servers, toolsForServer: toolsLookup) == false
+  )
+
+  // Custom server exposing a web-search tool triggers the hint.
+  let customEnabled = MCPChatToolConfiguration(enabledServerIDs: ["custom"])
+  #expect(
+    customEnabled.hasActiveWebSearchTool(servers: servers, toolsForServer: toolsLookup) == true
   )
 }
 

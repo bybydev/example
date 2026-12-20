@@ -440,6 +440,11 @@ public enum ModelCapabilityResolver {
     }
   }
 
+  /// Non-blocking hint shown in Tools when native Web Search and a search-capable
+  /// MCP server are both active for the same chat.
+  public static let webSearchMCPCoexistenceHint =
+    "A search-capable MCP server is also active for this chat, which may run duplicate searches."
+
   /// Compact subtitle displayed under the Web Search toggle inside composer `+` menus.
   public static func webSearchMenuSubtitle(
     kind: ProviderKind,

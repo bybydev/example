@@ -33,6 +33,65 @@ public struct MCPChatToolConfiguration: Codable, Sendable, Equatable {
   public func policy(for exposedToolName: String) -> ChatToolPermissionPolicy {
     toolPolicies[exposedToolName] ?? .ask
   }
+
+  /// Returns `true` when at least one enabled MCP server exposes an active
+  /// (non-disabled) web-search tool, used to surface a non-blocking hint when
+  /// native Web Search is also enabled in the same chat.
+  public func hasActiveWebSearchTool(
+    servers: [MCPRemoteServer],
+    toolsForServer: (MCPServerID) -> [MCPToolBinding]
+  ) -> Bool {
+    let explicitToolTokens = [
+      "web_search",
+      "websearch",
+      "search_web",
+      "internet_search",
+      "online_search",
+      "tavily_search",
+      "exa_search",
+      "brave_search",
+      "google_search",
+      "perplexity_search",
+      "kagi_search",
+      "searxng",
+    ]
+    let dedicatedSearchHosts = [
+      "exa.ai",
+      "tavily.com",
+      "firecrawl.dev",
+      "brave.com",
+      "kagi.com",
+      "searx",
+    ]
+
+    for server in servers where server.isEnabled && isServerEnabled(server.id) {
+      let activeTools = toolsForServer(server.id).filter {
+        policy(for: $0.exposedName) != .disabled
+      }
+      guard !activeTools.isEmpty else { continue }
+
+      let host = server.endpoint.host?.lowercased() ?? ""
+      let serverName = server.name.lowercased()
+      let isDedicatedSearchServer = dedicatedSearchHosts.contains { token in
+        host.contains(token) || serverName.contains(token)
+      }
+
+      for tool in activeTools {
+        let normalizedName = tool.remoteTool.remoteName
+          .trimmingCharacters(in: .whitespacesAndNewlines)
+          .lowercased()
+          .replacingOccurrences(of: "-", with: "_")
+          .replacingOccurrences(of: " ", with: "_")
+        if explicitToolTokens.contains(where: { normalizedName.contains($0) }) {
+          return true
+        }
+        if isDedicatedSearchServer && normalizedName.contains("search") {
+          return true
+        }
+      }
+    }
+    return false
+  }
 }
 
 public enum MCPToolApprovalDecision: String, Sendable, Equatable {

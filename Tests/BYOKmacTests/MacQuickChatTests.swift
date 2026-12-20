@@ -107,13 +107,20 @@ struct MacQuickChatTests {
 
     quickChat.conversationID = convoA
     quickChat.freshDraft = "hello"
+    quickChat.freshWebSearch = WebSearchOptions(enabled: true)
     let focusBefore = quickChat.composerFocusRequestID
 
     await quickChat.startNewQuickChat(pendingStore: nil)
     #expect(quickChat.conversationID == nil)
     #expect(quickChat.freshDraft.isEmpty)
+    #expect(quickChat.freshWebSearch == nil)
     #expect(quickChat.pendingAttachments.isEmpty)
     #expect(quickChat.composerFocusRequestID == focusBefore + 1)
+
+    quickChat.freshWebSearch = WebSearchOptions(enabled: true)
+    quickChat.openPersistedConversation(convoA, temporaryChats: nil)
+    #expect(quickChat.conversationID == convoA)
+    #expect(quickChat.freshWebSearch == nil)
 
     quickChat.conversationID = convoA
     await quickChat.reconcileDeletedConversations(validIDs: [convoA, convoB], pendingStore: nil)

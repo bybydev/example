@@ -199,6 +199,7 @@ final class MacQuickChatModel {
   var isTemporary = false
   var freshDraft = ""
   var freshTarget: MacChatTarget?
+  var freshWebSearch: WebSearchOptions?
   var pendingAttachments: [ChatAttachment] = []
   var isSending = false
   var importingAttachmentCount = 0
@@ -325,6 +326,7 @@ final class MacQuickChatModel {
     let wasTemporary = isTemporary
     conversationID = nil
     freshDraft = ""
+    freshWebSearch = nil
     pendingAttachments = []
 
     if wasTemporary {
@@ -350,6 +352,7 @@ final class MacQuickChatModel {
       pendingAttachments = []
       freshDraft = ""
     }
+    freshWebSearch = nil
     conversationID = id
     if let previousTemporaryID, let temporaryChats {
       Task { @MainActor in
@@ -513,13 +516,15 @@ final class MacQuickChatModel {
       conversationID: sourceConversationID,
       text: text,
       attachments: preparedAttachments,
-      target: sourceConversationID == nil ? effectiveTarget(providers: providers, chats: chats) : nil
+      target: sourceConversationID == nil ? effectiveTarget(providers: providers, chats: chats) : nil,
+      webSearch: sourceConversationID == nil ? freshWebSearch : nil
     )
 
     guard let id = createdOrActiveID else { return }
 
     if sourceConversationID == nil {
       freshDraft = ""
+      freshWebSearch = nil
       if !sendIsTemporary {
         await transferFreshAttachments(to: id, appModel: appModel)
       }
@@ -589,6 +594,7 @@ final class MacQuickChatModel {
       }
       conversationID = nil
       freshDraft = ""
+      freshWebSearch = nil
       pendingAttachments = []
       requestComposerFocus()
     }

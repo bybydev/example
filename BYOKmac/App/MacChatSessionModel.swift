@@ -1177,7 +1177,8 @@ final class MacChatSessionModel {
     conversationID: ConversationID?,
     text: String,
     attachments: [ChatAttachment] = [],
-    target: MacChatTarget? = nil
+    target: MacChatTarget? = nil,
+    webSearch: WebSearchOptions? = nil
   ) async -> ConversationID? {
     if let conversationID {
       return await send(conversationID: conversationID, text: text, attachments: attachments)
@@ -1235,6 +1236,7 @@ final class MacChatSessionModel {
       let systemPrompt = preferences.defaultSystemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
       var options = ProviderRequestOptions()
       options.reasoning = effectiveTarget.reasoning
+      options.webSearch = webSearch
 
       let conversation = try await store.createConversation(
         providerID: account.providerID,

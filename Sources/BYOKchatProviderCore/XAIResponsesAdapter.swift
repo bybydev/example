@@ -845,9 +845,39 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
     let rawID = stringValue(object["id"])?.trimmingCharacters(in: .whitespacesAndNewlines)
     let id = (rawID?.isEmpty == false ? rawID : nil) ?? "xai-web-search-\(fallbackIndex)"
     let action = object["action"]?.objectValue
-    let rawQuery = (stringValue(action?["query"]) ?? stringValue(object["query"]))?
-      .trimmingCharacters(in: .whitespacesAndNewlines)
-    let query = rawQuery?.isEmpty == false ? rawQuery : nil
+    let actionType = stringValue(action?["type"])?.lowercased()
+    let actionKind: ChatWebSearchActionKind? = switch actionType {
+    case "open_page": .openPage
+    case "find_in_page": .findInPage
+    case "search": .search
+    default: nil
+    }
+    let actionURL = stringValue(action?["url"])?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let normalizedActionURL = actionURL?.isEmpty == false ? actionURL : nil
+
+    let query: String? = {
+      switch actionKind {
+      case .openPage:
+        return normalizedActionURL.flatMap(ChatWebSearchActivity.compactHostLabel(for:))
+      case .findInPage:
+        let pattern = stringValue(action?["pattern"])?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let pattern, !pattern.isEmpty { return pattern }
+        return normalizedActionURL.flatMap(ChatWebSearchActivity.compactHostLabel(for:))
+      case .search, .none:
+        let direct = (stringValue(action?["query"]) ?? stringValue(object["query"]))?
+          .trimmingCharacters(in: .whitespacesAndNewlines)
+        if let direct, !direct.isEmpty { return direct }
+        if case .array(let rawQueries)? = action?["queries"] {
+          let queries = rawQueries.compactMap {
+            let trimmed = stringValue($0)?.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed?.isEmpty == false ? trimmed : nil
+          }
+          if !queries.isEmpty { return queries.joined(separator: ", ") }
+        }
+        return nil
+      }
+    }()
+
     let rawStatus = stringValue(object["status"])?.lowercased()
     let status: ChatWebSearchStatus = switch rawStatus {
     case "failed", "incomplete": .failed
@@ -859,12 +889,20 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       if case .array(let arr)? = object["sources"] { return arr }
       return []
     }()
-    let parsedResults = rawSources.compactMap { item -> ChatWebSearchResult? in
+    var parsedResults = rawSources.compactMap { item -> ChatWebSearchResult? in
       guard let dict = item.objectValue,
         let url = stringValue(dict["url"])?.trimmingCharacters(in: .whitespacesAndNewlines),
         !url.isEmpty
       else { return nil }
       return ChatWebSearchResult(url: url, title: stringValue(dict["title"]))
+    }
+    if let normalizedActionURL {
+      parsedResults.append(
+        ChatWebSearchResult(
+          url: normalizedActionURL,
+          title: stringValue(action?["title"])
+        )
+      )
     }
     let results = ChatWebSearchActivity.deduplicatedResults(parsedResults)
     return ChatWebSearchActivity(
@@ -872,7 +910,8 @@ public struct XAIResponsesAdapter: ProviderAdapter, Sendable {
       query: query,
       status: status,
       resultCount: results.isEmpty ? nil : results.count,
-      results: results.isEmpty ? nil : results
+      results: results.isEmpty ? nil : results,
+      actionKind: actionKind
     )
   }
 

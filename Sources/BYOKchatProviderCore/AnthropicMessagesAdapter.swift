@@ -142,43 +142,101 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     return mergeModels(seed: definition.seedModels, discovered: discovered)
   }
 
+  private static let maxPauseTurnContinuations = 3
+
   public func generate(request: ProviderRequest, account: ResolvedProviderAccount) async throws
     -> ProviderResponse
   {
     let validated = try validateRequest(request, account: account)
     let url = try endpoint(for: account, path: definition.chatCompletionsPath)
-    var urlRequest = try makeRequest(url: url, method: "POST", account: account, streaming: false)
-    urlRequest.httpBody = try JSONEncoder.providerEncoder.encode(
-      JSONValue.object(try requestBody(validated, streaming: false))
-    )
-    let response = try await transport.data(for: urlRequest)
-    try validate(response)
+    var body = try requestBody(validated, streaming: false)
 
-    let decoded: AnthropicMessageResponse
-    do {
-      decoded = try JSONDecoder.provider.decode(AnthropicMessageResponse.self, from: response.data)
-    } catch {
-      throw ProviderError.invalidResponse
+    var text = ""
+    var reasoning = ""
+    var citations: [ChatCitation] = []
+    var webSearches: [ChatWebSearchActivity] = []
+    var allContentBlocks: [AnthropicContentBlock] = []
+    var accumulatedUsage: ProviderUsage?
+    var responseID: String?
+    var modelID = validated.model
+    var lastStopReason: String?
+    var lastStopDetails: AnthropicStopDetails?
+    var lastStatusCode = 200
+    var lastToolCalls: [ChatToolCall] = []
+    var pauseTurnCount = 0
+
+    while true {
+      try Task.checkCancellation()
+      var urlRequest = try makeRequest(url: url, method: "POST", account: account, streaming: false)
+      urlRequest.httpBody = try JSONEncoder.providerEncoder.encode(JSONValue.object(body))
+      let response = try await transport.data(for: urlRequest)
+      try validate(response)
+      lastStatusCode = response.statusCode
+
+      let decoded: AnthropicMessageResponse
+      do {
+        decoded = try JSONDecoder.provider.decode(AnthropicMessageResponse.self, from: response.data)
+      } catch {
+        throw ProviderError.invalidResponse
+      }
+
+      if let id = decoded.id { responseID = id }
+      if let model = decoded.model { modelID = ModelID(rawValue: model) }
+      lastStopReason = decoded.stopReason
+      lastStopDetails = decoded.stopDetails
+
+      let baseOffset = text.utf16.count
+      let attemptText = decoded.content.compactMap { $0.type == "text" ? $0.text : nil }.joined()
+      let attemptReasoning = decoded.content.compactMap { $0.type == "thinking" ? $0.thinking : nil }.joined()
+      let attemptToolCalls = try decoded.content.compactMap(normalizedToolCall)
+      let attemptCitations = collectAnthropicCitations(from: decoded.content, baseOffset: baseOffset)
+      let attemptWebSearches = collectAnthropicWebSearches(from: decoded.content)
+
+      text += attemptText
+      reasoning += attemptReasoning
+      for citation in attemptCitations where !citations.contains(citation) {
+        citations.append(citation)
+      }
+      for search in attemptWebSearches {
+        Self.upsertWebSearch(search, into: &webSearches)
+      }
+      allContentBlocks.append(contentsOf: decoded.content)
+      accumulatedUsage = Self.addingUsage(accumulatedUsage, decoded.usage?.normalized)
+      lastToolCalls = attemptToolCalls
+
+      if decoded.stopReason == "pause_turn",
+        attemptToolCalls.isEmpty,
+        pauseTurnCount < Self.maxPauseTurnContinuations,
+        let raw = try? JSONDecoder.provider.decode([String: JSONValue].self, from: response.data),
+        case .array(let rawContentBlocks)? = raw["content"],
+        !rawContentBlocks.isEmpty
+      {
+        Self.appendingPausedAssistantBlocks(rawContentBlocks, to: &body)
+        pauseTurnCount += 1
+        continue
+      }
+      break
     }
 
-    let text = decoded.content.compactMap { $0.type == "text" ? $0.text : nil }.joined()
-    let reasoning = decoded.content.compactMap { $0.type == "thinking" ? $0.thinking : nil }.joined()
-    let toolCalls = try decoded.content.compactMap(normalizedToolCall)
-    let citations = collectAnthropicCitations(from: decoded.content)
-    let webSearches = collectAnthropicWebSearches(from: decoded.content)
     let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    if decoded.stopReason == "refusal", !hasVisibleText, toolCalls.isEmpty {
+    if lastStopReason == "refusal", !hasVisibleText, lastToolCalls.isEmpty {
       throw ProviderError.provider(
-        status: response.statusCode,
-        message: Self.refusalMessage(stopDetails: decoded.stopDetails)
+        status: lastStatusCode,
+        message: Self.refusalMessage(stopDetails: lastStopDetails)
       )
     }
-    guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
+    if lastStopReason == "pause_turn", !hasVisibleText, !hasReasoning, lastToolCalls.isEmpty {
+      throw ProviderError.provider(
+        status: lastStatusCode,
+        message: "Anthropic paused the response before generating an answer."
+      )
+    }
+    guard hasVisibleText || hasReasoning || !lastToolCalls.isEmpty else {
       throw ProviderError.emptyOutput
     }
 
-    var normalizedUsage = decoded.usage?.normalized
+    var normalizedUsage = accumulatedUsage
     let completedSearches = webSearches.filter { $0.status != .failed }.count
     if completedSearches > 0 {
       var resolved = normalizedUsage ?? ProviderUsage()
@@ -190,16 +248,19 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     }
 
     return ProviderResponse(
-      id: decoded.id,
+      id: responseID,
       text: text,
       reasoning: reasoning,
       providerID: definition.id,
       accountID: account.id,
-      modelID: ModelID(rawValue: decoded.model ?? validated.model.rawValue),
-      finishReason: decoded.stopReason,
+      modelID: modelID,
+      finishReason: lastStopReason,
       usage: normalizedUsage,
-      toolCalls: toolCalls,
-      toolContinuation: anthropicContinuation(content: decoded.content, hasToolCalls: !toolCalls.isEmpty),
+      toolCalls: lastToolCalls,
+      toolContinuation: anthropicContinuation(
+        content: allContentBlocks,
+        hasToolCalls: !lastToolCalls.isEmpty
+      ),
       citations: citations,
       webSearches: webSearches
     )
@@ -213,92 +274,134 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         do {
           let validated = try validateRequest(request, account: account)
           let url = try endpoint(for: account, path: definition.chatCompletionsPath)
-          var urlRequest = try makeRequest(url: url, method: "POST", account: account, streaming: true)
-          urlRequest.httpBody = try JSONEncoder.providerEncoder.encode(
-            JSONValue.object(try requestBody(validated, streaming: true))
-          )
-          let stream = try await transport.stream(for: urlRequest)
-          guard (200..<300).contains(stream.statusCode) else {
-            var data = Data()
-            for try await chunk in stream.chunks { data.append(chunk) }
-            throw mapHTTPError(status: stream.statusCode, headers: stream.headers, data: data)
-          }
+          var body = try requestBody(validated, streaming: true)
 
-          var decoder = SSEDecoder()
           var text = ""
           var reasoning = ""
-          var rawUsage: AnthropicUsage?
+          var accumulatedUsage: ProviderUsage?
           var responseID: String?
           var modelID = validated.model
           var finishReason: String?
           var stopDetails: AnthropicStopDetails?
-          var completed = false
-          var toolFragments: [Int: AnthropicToolAccumulator] = [:]
-          var thinkingFragments: [Int: AnthropicThinkingAccumulator] = [:]
-          var serverSearchFragments: [Int: AnthropicServerSearchAccumulator] = [:]
           var citations: [ChatCitation] = []
           var webSearches: [ChatWebSearchActivity] = []
+          var allThinkingBlocks: [AnthropicThinkingAccumulator] = []
+          var lastToolCalls: [ChatToolCall] = []
+          var pauseTurnCount = 0
 
-          for try await chunk in stream.chunks {
+          while true {
             try Task.checkCancellation()
-            for event in try decoder.append(chunk) {
+            var urlRequest = try makeRequest(url: url, method: "POST", account: account, streaming: true)
+            urlRequest.httpBody = try JSONEncoder.providerEncoder.encode(JSONValue.object(body))
+            let stream = try await transport.stream(for: urlRequest)
+            guard (200..<300).contains(stream.statusCode) else {
+              var data = Data()
+              for try await chunk in stream.chunks { data.append(chunk) }
+              throw mapHTTPError(status: stream.statusCode, headers: stream.headers, data: data)
+            }
+
+            var decoder = SSEDecoder()
+            var attemptRawUsage: AnthropicUsage?
+            var attemptFinishReason: String?
+            var attemptStopDetails: AnthropicStopDetails?
+            var completed = false
+            var toolFragments: [Int: AnthropicToolAccumulator] = [:]
+            var thinkingFragments: [Int: AnthropicThinkingAccumulator] = [:]
+            var serverSearchFragments: [Int: AnthropicServerSearchAccumulator] = [:]
+            var blockAccumulators: [Int: AnthropicPausedBlockAccumulator] = [:]
+
+            for try await chunk in stream.chunks {
+              try Task.checkCancellation()
+              for event in try decoder.append(chunk) {
+                try process(
+                  event,
+                  continuation: continuation,
+                  text: &text,
+                  reasoning: &reasoning,
+                  priorUsage: accumulatedUsage,
+                  rawUsage: &attemptRawUsage,
+                  responseID: &responseID,
+                  modelID: &modelID,
+                  finishReason: &attemptFinishReason,
+                  stopDetails: &attemptStopDetails,
+                  completed: &completed,
+                  toolFragments: &toolFragments,
+                  thinkingFragments: &thinkingFragments,
+                  serverSearchFragments: &serverSearchFragments,
+                  blockAccumulators: &blockAccumulators,
+                  citations: &citations,
+                  webSearches: &webSearches
+                )
+              }
+            }
+            for event in try decoder.finish() {
               try process(
                 event,
                 continuation: continuation,
                 text: &text,
                 reasoning: &reasoning,
-                rawUsage: &rawUsage,
+                priorUsage: accumulatedUsage,
+                rawUsage: &attemptRawUsage,
                 responseID: &responseID,
                 modelID: &modelID,
-                finishReason: &finishReason,
-                stopDetails: &stopDetails,
+                finishReason: &attemptFinishReason,
+                stopDetails: &attemptStopDetails,
                 completed: &completed,
                 toolFragments: &toolFragments,
                 thinkingFragments: &thinkingFragments,
                 serverSearchFragments: &serverSearchFragments,
+                blockAccumulators: &blockAccumulators,
                 citations: &citations,
                 webSearches: &webSearches
               )
             }
-          }
-          for event in try decoder.finish() {
-            try process(
-              event,
-              continuation: continuation,
-              text: &text,
-              reasoning: &reasoning,
-              rawUsage: &rawUsage,
-              responseID: &responseID,
-              modelID: &modelID,
-              finishReason: &finishReason,
-              stopDetails: &stopDetails,
-              completed: &completed,
-              toolFragments: &toolFragments,
-              thinkingFragments: &thinkingFragments,
-              serverSearchFragments: &serverSearchFragments,
-              citations: &citations,
-              webSearches: &webSearches
+
+            guard completed else { throw ProviderError.prematureStreamEnd }
+            finishReason = attemptFinishReason
+            stopDetails = attemptStopDetails
+            accumulatedUsage = Self.addingUsage(accumulatedUsage, attemptRawUsage?.normalized)
+            allThinkingBlocks.append(
+              contentsOf: thinkingFragments.keys.sorted().compactMap { thinkingFragments[$0] }
             )
+            lastToolCalls = try normalizedToolCalls(toolFragments)
+
+            let attemptRawBlocks = blockAccumulators.keys.sorted().compactMap {
+              blockAccumulators[$0]?.finalizedJSON()
+            }
+            if attemptFinishReason == "pause_turn",
+              lastToolCalls.isEmpty,
+              !attemptRawBlocks.isEmpty,
+              pauseTurnCount < Self.maxPauseTurnContinuations
+            {
+              Self.appendingPausedAssistantBlocks(attemptRawBlocks, to: &body)
+              pauseTurnCount += 1
+              continue
+            }
+            break
           }
 
-          guard completed else { throw ProviderError.prematureStreamEnd }
           for index in webSearches.indices where webSearches[index].status == .searching {
             webSearches[index].status = .completed
           }
-          let toolCalls = try normalizedToolCalls(toolFragments)
           let hasVisibleText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
           let hasReasoning = !reasoning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-          if finishReason == "refusal", !hasVisibleText, toolCalls.isEmpty {
+          if finishReason == "refusal", !hasVisibleText, lastToolCalls.isEmpty {
             throw ProviderError.midStreamProvider(
               code: "refusal",
               message: Self.refusalMessage(stopDetails: stopDetails)
             )
           }
-          guard hasVisibleText || hasReasoning || !toolCalls.isEmpty else {
+          if finishReason == "pause_turn", !hasVisibleText, !hasReasoning, lastToolCalls.isEmpty {
+            throw ProviderError.midStreamProvider(
+              code: "pause_turn",
+              message: "Anthropic paused the response before generating an answer."
+            )
+          }
+          guard hasVisibleText || hasReasoning || !lastToolCalls.isEmpty else {
             throw ProviderError.emptyOutput
           }
 
-          var normalizedUsage = rawUsage?.normalized
+          var normalizedUsage = accumulatedUsage
           let completedSearches = webSearches.filter { $0.status != .failed }.count
           if completedSearches > 0 {
             var resolved = normalizedUsage ?? ProviderUsage()
@@ -320,10 +423,10 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
                 modelID: modelID,
                 finishReason: finishReason,
                 usage: normalizedUsage,
-                toolCalls: toolCalls,
+                toolCalls: lastToolCalls,
                 toolContinuation: anthropicContinuation(
-                  thinkingFragments: thinkingFragments,
-                  hasToolCalls: !toolCalls.isEmpty
+                  thinkingBlocks: allThinkingBlocks,
+                  hasToolCalls: !lastToolCalls.isEmpty
                 ),
                 citations: citations,
                 webSearches: webSearches
@@ -344,6 +447,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     continuation: AsyncThrowingStream<ProviderStreamEvent, Error>.Continuation,
     text: inout String,
     reasoning: inout String,
+    priorUsage: ProviderUsage?,
     rawUsage: inout AnthropicUsage?,
     responseID: inout String?,
     modelID: inout ModelID,
@@ -353,6 +457,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     toolFragments: inout [Int: AnthropicToolAccumulator],
     thinkingFragments: inout [Int: AnthropicThinkingAccumulator],
     serverSearchFragments: inout [Int: AnthropicServerSearchAccumulator],
+    blockAccumulators: inout [Int: AnthropicPausedBlockAccumulator],
     citations: inout [ChatCitation],
     webSearches: inout [ChatWebSearchActivity]
   ) throws {
@@ -372,11 +477,18 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         if let incoming = message.usage {
           let merged = rawUsage?.merging(incoming) ?? incoming
           rawUsage = merged
-          continuation.yield(.usage(merged.normalized))
+          if let visibleUsage = Self.addingUsage(priorUsage, merged.normalized) {
+            continuation.yield(.usage(visibleUsage))
+          }
         }
       }
     case "content_block_start":
       if let index = decoded.index, let block = decoded.contentBlock {
+        if let rawEvent = try? JSONDecoder.provider.decode([String: JSONValue].self, from: payload),
+          case .object(let rawBlock)? = rawEvent["content_block"]
+        {
+          blockAccumulators[index] = AnthropicPausedBlockAccumulator(object: rawBlock)
+        }
         if block.type == "tool_use" {
           toolFragments[index] = AnthropicToolAccumulator(id: block.id, name: block.name)
         } else if block.type == "server_tool_use", block.name == "web_search" {
@@ -431,18 +543,30 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       guard let delta = decoded.delta else { return }
       if delta.type == "text_delta", let value = delta.text, !value.isEmpty {
         text += value
+        if let index = decoded.index {
+          blockAccumulators[index]?.appendString(value, forKey: "text")
+        }
         continuation.yield(.textDelta(value))
-      } else if delta.type == "citations_delta",
-        let normalized = delta.citation?.normalizedCitation(endIndex: text.utf16.count),
-        !citations.contains(normalized)
-      {
-        citations.append(normalized)
+      } else if delta.type == "citations_delta" {
+        if let index = decoded.index,
+          let rawEvent = try? JSONDecoder.provider.decode([String: JSONValue].self, from: payload),
+          case .object(let rawDelta)? = rawEvent["delta"],
+          let rawCitation = rawDelta["citation"]
+        {
+          blockAccumulators[index]?.appendCitation(rawCitation)
+        }
+        if let normalized = delta.citation?.normalizedCitation(endIndex: text.utf16.count),
+          !citations.contains(normalized)
+        {
+          citations.append(normalized)
+        }
       } else if delta.type == "thinking_delta", let value = delta.thinking, !value.isEmpty {
         reasoning += value
         if let index = decoded.index {
           var accumulator = thinkingFragments[index] ?? AnthropicThinkingAccumulator()
           accumulator.thinking += value
           thinkingFragments[index] = accumulator
+          blockAccumulators[index]?.appendString(value, forKey: "thinking")
         }
         continuation.yield(.reasoningDelta(value))
       } else if delta.type == "signature_delta", let value = delta.signature,
@@ -451,10 +575,12 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         var accumulator = thinkingFragments[index] ?? AnthropicThinkingAccumulator()
         accumulator.signature = (accumulator.signature ?? "") + value
         thinkingFragments[index] = accumulator
+        blockAccumulators[index]?.appendString(value, forKey: "signature")
       } else if delta.type == "input_json_delta",
         let index = decoded.index,
         let value = delta.partialJSON
       {
+        blockAccumulators[index]?.partialJSON += value
         if var searchAcc = serverSearchFragments[index] {
           searchAcc.partialJSON += value
           if let parsed = Self.queryString(fromJSONString: searchAcc.partialJSON) {
@@ -473,7 +599,9 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
       if let incoming = decoded.usage {
         let merged = rawUsage?.merging(incoming) ?? incoming
         rawUsage = merged
-        continuation.yield(.usage(merged.normalized))
+        if let visibleUsage = Self.addingUsage(priorUsage, merged.normalized) {
+          continuation.yield(.usage(visibleUsage))
+        }
       }
     case "message_stop":
       completed = true
@@ -840,12 +968,11 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
   }
 
   private func anthropicContinuation(
-    thinkingFragments: [Int: AnthropicThinkingAccumulator],
+    thinkingBlocks: [AnthropicThinkingAccumulator],
     hasToolCalls: Bool
   ) -> ProviderToolContinuation? {
     guard hasToolCalls else { return nil }
-    let blocks = thinkingFragments.keys.sorted().compactMap { index -> JSONValue? in
-      guard let block = thinkingFragments[index] else { return nil }
+    let blocks = thinkingBlocks.compactMap { block -> JSONValue? in
       switch block.kind {
       case .thinking:
         guard let signature = block.signature, !signature.isEmpty else { return nil }
@@ -864,6 +991,56 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     }
     guard !blocks.isEmpty else { return nil }
     return ProviderToolContinuation(apiFamily: .anthropicMessages, payload: .array(blocks))
+  }
+
+  private static func appendingPausedAssistantBlocks(
+    _ blocks: [JSONValue],
+    to body: inout [String: JSONValue]
+  ) {
+    guard case .array(var messages)? = body["messages"] else { return }
+    if let last = messages.last,
+      case .object(var lastObject) = last,
+      case .string("assistant")? = lastObject["role"],
+      case .array(var existingBlocks)? = lastObject["content"]
+    {
+      existingBlocks.append(contentsOf: blocks)
+      lastObject["content"] = .array(existingBlocks)
+      messages[messages.count - 1] = .object(lastObject)
+    } else {
+      messages.append(
+        .object([
+          "role": .string("assistant"),
+          "content": .array(blocks),
+        ])
+      )
+    }
+    body["messages"] = .array(messages)
+  }
+
+  private static func addingUsage(
+    _ lhs: ProviderUsage?,
+    _ rhs: ProviderUsage?
+  ) -> ProviderUsage? {
+    guard let lhs else { return rhs }
+    guard let rhs else { return lhs }
+    func add(_ a: Int?, _ b: Int?) -> Int? {
+      guard a != nil || b != nil else { return nil }
+      return (a ?? 0) + (b ?? 0)
+    }
+    let hasUnpriced: Bool? =
+      (lhs.hasUnpricedCharges == true || rhs.hasUnpricedCharges == true)
+      ? true
+      : (lhs.hasUnpricedCharges ?? rhs.hasUnpricedCharges)
+    return ProviderUsage(
+      inputTokens: add(lhs.inputTokens, rhs.inputTokens),
+      outputTokens: add(lhs.outputTokens, rhs.outputTokens),
+      cachedInputTokens: add(lhs.cachedInputTokens, rhs.cachedInputTokens),
+      reasoningTokens: add(lhs.reasoningTokens, rhs.reasoningTokens),
+      cacheWriteTokens: add(lhs.cacheWriteTokens, rhs.cacheWriteTokens),
+      longCacheWriteTokens: add(lhs.longCacheWriteTokens, rhs.longCacheWriteTokens),
+      hasUnpricedCharges: hasUnpriced,
+      webSearchCount: add(lhs.webSearchCount, rhs.webSearchCount)
+    )
   }
 
   private func endpoint(for account: ResolvedProviderAccount, path: String) throws -> URL {
@@ -961,9 +1138,12 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
     }
   }
 
-  private func collectAnthropicCitations(from blocks: [AnthropicContentBlock]) -> [ChatCitation] {
+  private func collectAnthropicCitations(
+    from blocks: [AnthropicContentBlock],
+    baseOffset: Int = 0
+  ) -> [ChatCitation] {
     var citations: [ChatCitation] = []
-    var textOffset = 0
+    var textOffset = baseOffset
     for block in blocks {
       if block.type == "text", let value = block.text {
         textOffset += value.utf16.count
@@ -1087,6 +1267,37 @@ private struct AnthropicServerSearchAccumulator: Sendable {
   var id: String
   var query: String?
   var partialJSON = ""
+}
+
+private struct AnthropicPausedBlockAccumulator: Sendable {
+  var object: [String: JSONValue]
+  var partialJSON = ""
+
+  mutating func appendString(_ value: String, forKey key: String) {
+    if case .string(let existing)? = object[key] {
+      object[key] = .string(existing + value)
+    } else {
+      object[key] = .string(value)
+    }
+  }
+
+  mutating func appendCitation(_ citation: JSONValue) {
+    if case .array(var existing)? = object["citations"] {
+      existing.append(citation)
+      object["citations"] = .array(existing)
+    } else {
+      object["citations"] = .array([citation])
+    }
+  }
+
+  func finalizedJSON() -> JSONValue {
+    var result = object
+    let trimmed = partialJSON.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !trimmed.isEmpty, let parsed = try? JSONValue.parseJSONString(trimmed) {
+      result["input"] = parsed
+    }
+    return .object(result)
+  }
 }
 
 private struct AnthropicToolAccumulator: Sendable {

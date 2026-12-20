@@ -719,9 +719,37 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     let rawID = object["id"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
     let id = (rawID?.isEmpty == false ? rawID : nil) ?? "openai-web-search-\(fallbackIndex)"
     let action = object["action"]?.objectValue
-    let rawQuery = (action?["query"]?.stringValue ?? object["query"]?.stringValue)?
-      .trimmingCharacters(in: .whitespacesAndNewlines)
-    let query = rawQuery?.isEmpty == false ? rawQuery : nil
+    let actionType = action?["type"]?.stringValue?.lowercased()
+    let actionKind: ChatWebSearchActionKind? = switch actionType {
+    case "open_page": .openPage
+    case "find_in_page": .findInPage
+    case "search": .search
+    default: nil
+    }
+    let actionURL = action?["url"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let normalizedActionURL = actionURL?.isEmpty == false ? actionURL : nil
+
+    let query: String? = {
+      switch actionKind {
+      case .openPage:
+        return normalizedActionURL.flatMap(ChatWebSearchActivity.compactHostLabel(for:))
+      case .findInPage:
+        let pattern = action?["pattern"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let pattern, !pattern.isEmpty { return pattern }
+        return normalizedActionURL.flatMap(ChatWebSearchActivity.compactHostLabel(for:))
+      case .search, .none:
+        let direct = (action?["query"]?.stringValue ?? object["query"]?.stringValue)?
+          .trimmingCharacters(in: .whitespacesAndNewlines)
+        if let direct, !direct.isEmpty { return direct }
+        let queries = (action?["queries"]?.arrayValue ?? []).compactMap {
+          let trimmed = $0.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
+          return trimmed?.isEmpty == false ? trimmed : nil
+        }
+        if !queries.isEmpty { return queries.joined(separator: ", ") }
+        return nil
+      }
+    }()
+
     let rawStatus = object["status"]?.stringValue?.lowercased()
     let status: ChatWebSearchStatus = switch rawStatus {
     case "failed", "incomplete": .failed
@@ -729,12 +757,20 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
     default: .completed
     }
     let rawSources = action?["sources"]?.arrayValue ?? object["sources"]?.arrayValue ?? []
-    let parsedResults = rawSources.compactMap { item -> ChatWebSearchResult? in
+    var parsedResults = rawSources.compactMap { item -> ChatWebSearchResult? in
       guard let dict = item.objectValue,
         let url = dict["url"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines),
         !url.isEmpty
       else { return nil }
       return ChatWebSearchResult(url: url, title: dict["title"]?.stringValue)
+    }
+    if let normalizedActionURL {
+      parsedResults.append(
+        ChatWebSearchResult(
+          url: normalizedActionURL,
+          title: action?["title"]?.stringValue
+        )
+      )
     }
     let results = ChatWebSearchActivity.deduplicatedResults(parsedResults)
     return ChatWebSearchActivity(
@@ -742,7 +778,8 @@ public struct OpenAIResponsesAdapter: ProviderAdapter, Sendable {
       query: query,
       status: status,
       resultCount: results.isEmpty ? nil : results.count,
-      results: results.isEmpty ? nil : results
+      results: results.isEmpty ? nil : results,
+      actionKind: actionKind
     )
   }
 

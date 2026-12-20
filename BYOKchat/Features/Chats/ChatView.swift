@@ -1269,6 +1269,15 @@ private struct ConversationToolsView: View {
     )
   }
 
+  private var showsWebSearchMCPCoexistenceHint: Bool {
+    webSearchSupported
+      && conversation?.options.webSearch?.enabled == true
+      && mcp.chatConfiguration(for: conversationID).hasActiveWebSearchTool(
+        servers: mcp.servers,
+        toolsForServer: { mcp.tools(for: $0) }
+      )
+  }
+
   private var headerSummaryText: String {
     var parts: [String] = []
     if webSearchSupported && conversation?.options.webSearch?.enabled == true {
@@ -1439,6 +1448,13 @@ private struct ConversationToolsView: View {
             .font(.caption)
             .foregroundStyle(theme.secondaryForegroundColor)
             .fixedSize(horizontal: false, vertical: true)
+          if showsWebSearchMCPCoexistenceHint {
+            Text(ModelCapabilityResolver.webSearchMCPCoexistenceHint)
+              .font(.caption)
+              .foregroundStyle(theme.secondaryForegroundColor)
+              .fixedSize(horizontal: false, vertical: true)
+              .padding(.top, 2)
+          }
         }
 
         Spacer(minLength: 8)

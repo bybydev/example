@@ -306,6 +306,12 @@ public enum ChatWebSearchStatus: String, Codable, Sendable, Equatable, Hashable 
   case failed
 }
 
+public enum ChatWebSearchActionKind: String, Codable, Sendable, Equatable, Hashable {
+  case search
+  case openPage
+  case findInPage
+}
+
 public struct ChatWebSearchResult: Codable, Sendable, Equatable, Hashable, Identifiable {
   public var url: String
   public var title: String?
@@ -324,19 +330,61 @@ public struct ChatWebSearchActivity: Codable, Sendable, Equatable, Hashable, Ide
   public var status: ChatWebSearchStatus
   public var resultCount: Int?
   public var results: [ChatWebSearchResult]?
+  public var actionKind: ChatWebSearchActionKind?
 
   public init(
     id: String = UUID().uuidString.lowercased(),
     query: String? = nil,
     status: ChatWebSearchStatus = .searching,
     resultCount: Int? = nil,
-    results: [ChatWebSearchResult]? = nil
+    results: [ChatWebSearchResult]? = nil,
+    actionKind: ChatWebSearchActionKind? = nil
   ) {
     self.id = id
     self.query = query
     self.status = status
     self.resultCount = resultCount
     self.results = results
+    self.actionKind = actionKind
+  }
+
+  /// User-facing single-line status/history label shared across iOS and macOS timelines.
+  public var displayLabel: String {
+    let trimmedQuery = query?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let label = trimmedQuery?.isEmpty == false ? trimmedQuery : nil
+    switch actionKind ?? .search {
+    case .search:
+      if status == .searching {
+        if let label { return "Searching “\(label)”…" }
+        return "Searching the web…"
+      }
+      if let label { return "Searched “\(label)”" }
+      return status == .failed ? "Web search" : "Searched the web"
+    case .openPage:
+      let pageLabel = label ?? results?.first.flatMap { Self.compactHostLabel(for: $0.url) }
+      if status == .searching {
+        if let pageLabel { return "Opening \(pageLabel)…" }
+        return "Opening page…"
+      }
+      if let pageLabel { return "Opened \(pageLabel)" }
+      return status == .failed ? "Open page" : "Opened page"
+    case .findInPage:
+      if status == .searching {
+        if let label { return "Finding “\(label)”…" }
+        return "Searching page…"
+      }
+      if let label { return "Searched page for “\(label)”" }
+      return status == .failed ? "Find in page" : "Searched page"
+    }
+  }
+
+  public static func compactHostLabel(for rawURL: String) -> String? {
+    let trimmed = rawURL.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return nil }
+    if let host = URLComponents(string: trimmed)?.host, !host.isEmpty {
+      return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+    }
+    return trimmed
   }
 
   /// Deduplicates search results by normalized URL while preserving order
@@ -366,6 +414,7 @@ public struct ChatWebSearchActivity: Codable, Sendable, Equatable, Hashable, Ide
   public func merging(_ newer: ChatWebSearchActivity) -> ChatWebSearchActivity {
     var merged = self
     if let query = newer.query, !query.isEmpty { merged.query = query }
+    if let actionKind = newer.actionKind { merged.actionKind = actionKind }
     merged.status = newer.status
     if let incomingResults = newer.results, !incomingResults.isEmpty {
       let combined = Self.deduplicatedResults((merged.results ?? []) + incomingResults)

@@ -828,24 +828,15 @@ public struct GeminiGenerateContentAdapter: ProviderAdapter, Sendable {
       }
     }
 
-    if queries.count == 1, let onlyQuery = queries.first {
-      return [
-        ChatWebSearchActivity(
-          id: "gemini-search-\(onlyQuery.lowercased())",
-          query: onlyQuery,
-          status: .completed,
-          resultCount: chunkResults.isEmpty ? nil : chunkResults.count,
-          results: chunkResults.isEmpty ? nil : chunkResults
-        )
-      ]
-    }
-
     if !queries.isEmpty {
-      return queries.map { query in
-        ChatWebSearchActivity(
+      return queries.enumerated().map { index, query in
+        let isLast = index == queries.count - 1
+        return ChatWebSearchActivity(
           id: "gemini-search-\(query.lowercased())",
           query: query,
-          status: .completed
+          status: .completed,
+          resultCount: isLast && !chunkResults.isEmpty ? chunkResults.count : nil,
+          results: isLast && !chunkResults.isEmpty ? chunkResults : nil
         )
       }
     }

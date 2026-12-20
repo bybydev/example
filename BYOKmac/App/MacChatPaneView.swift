@@ -2910,6 +2910,8 @@ struct MacComposerView: View {
   @Binding var showingTargetPopover: Bool
   var compactLayout = false
   var showsToolsAndProjects = true
+  var showsWebSearch = true
+  var webSearchOverride: Binding<WebSearchOptions?>? = nil
   var draftOverride: Binding<String>? = nil
   var targetOverride: MacChatTarget? = nil
   var onApplyTargetOverride: (@MainActor (MacChatTarget) async -> Bool)? = nil
@@ -3068,7 +3070,7 @@ struct MacComposerView: View {
   }
 
   private var webSearchSupported: Bool {
-    guard showsToolsAndProjects, !isStarterTarget, let target else { return false }
+    guard showsWebSearch, !isStarterTarget, let target else { return false }
     let kind = selectedAccount?.kind ?? .openAICompatible
     let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
     return ModelCapabilityResolver.effectiveWebSearchOptions(
@@ -3080,8 +3082,15 @@ struct MacComposerView: View {
     ) != nil
   }
 
+  private var isWebSearchEnabled: Bool {
+    if conversationID == nil, let webSearchOverride {
+      return webSearchOverride.wrappedValue?.enabled == true
+    }
+    return chats.isWebSearchEnabled(for: conversationID)
+  }
+
   private var isWebSearchActive: Bool {
-    webSearchSupported && chats.isWebSearchEnabled(for: conversationID)
+    webSearchSupported && isWebSearchEnabled
   }
 
   private var showsWebSearchPill: Bool {
@@ -3106,6 +3115,10 @@ struct MacComposerView: View {
     Binding(
       get: { isWebSearchActive },
       set: { enabled in
+        if conversationID == nil, let webSearchOverride {
+          webSearchOverride.wrappedValue = enabled ? WebSearchOptions(enabled: true) : nil
+          return
+        }
         Task { @MainActor in
           _ = await chats.setWebSearchEnabled(enabled, for: conversationID)
         }
@@ -3706,9 +3719,11 @@ struct MacComposerView: View {
       }
     }
 
-    if showsToolsAndProjects {
+    if showsWebSearch || showsToolsAndProjects {
       MacThemedPopoverDivider()
+    }
 
+    if showsWebSearch {
       MacThemedPopoverToggleRow(
         title: "Web Search",
         subtitle: webSearchMenuSubtitle,
@@ -3717,7 +3732,9 @@ struct MacComposerView: View {
         isOn: webSearchBinding
       )
       .disabled(!webSearchSupported || isStreaming || isSending)
+    }
 
+    if showsToolsAndProjects {
       MacThemedPopoverActionRow(
         title: enabledToolCount == 0 ? "Tools" : "Tools · \(enabledToolCount)",
         systemImage: "wrench.and.screwdriver"
@@ -3895,14 +3912,21 @@ struct MacComposerView: View {
   private var webSearchPillButton: some View {
     MacComposerWebSearchPillButton(
       isDisabled: isStreaming || isSending,
-      openTools: configureTools,
+      openTools: showsToolsAndProjects
+        ? configureTools
+        : {
+          attachmentPopoverPage = .main
+          showingAttachmentPopover = true
+        },
       remove: {
-        Task { @MainActor in
-          _ = await chats.setWebSearchEnabled(false, for: conversationID)
-        }
+        webSearchBinding.wrappedValue = false
       }
     )
-    .help("Web Search is on for this chat — click to configure or remove")
+    .help(
+      showsToolsAndProjects
+        ? "Web Search is on for this chat — click to configure or remove"
+        : "Web Search is on for this chat — click × to turn off"
+    )
   }
 
   private var toolsPillButton: some View {

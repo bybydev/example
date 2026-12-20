@@ -1487,6 +1487,7 @@ nonisolated enum ChatAssistantActivityTimeline {
     let webSearchCount: Int
     let activeWebSearchCount: Int
     let activeWebSearchQuery: String?
+    let activeWebSearchLabel: String?
     let failedWebSearchCount: Int
     let activeToolCallCount: Int
     let waitingApprovalCount: Int
@@ -1537,6 +1538,7 @@ nonisolated enum ChatAssistantActivityTimeline {
     var webSearchCount = 0
     var activeWebSearchCount = 0
     var activeWebSearchQuery: String?
+    var activeWebSearchLabel: String?
     var failedWebSearchCount = 0
     var activeToolCallCount = 0
     var waitingApprovalCount = 0
@@ -1592,11 +1594,13 @@ nonisolated enum ChatAssistantActivityTimeline {
       webSearchCount += 1
       if search.status == .searching {
         activeWebSearchCount += 1
-        if activeWebSearchQuery == nil,
-          let query = search.query?.trimmingCharacters(in: .whitespacesAndNewlines),
-          !query.isEmpty
-        {
+        let trimmedQuery = search.query?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let hasQuery = trimmedQuery?.isEmpty == false
+        if activeWebSearchQuery == nil, hasQuery, let query = trimmedQuery {
           activeWebSearchQuery = query
+        }
+        if activeWebSearchLabel == nil || (hasQuery && activeWebSearchLabel == "Searching the web…") {
+          activeWebSearchLabel = search.displayLabel
         }
       } else if search.status == .failed {
         failedWebSearchCount += 1
@@ -1640,6 +1644,7 @@ nonisolated enum ChatAssistantActivityTimeline {
       webSearchCount: webSearchCount,
       activeWebSearchCount: activeWebSearchCount,
       activeWebSearchQuery: activeWebSearchQuery,
+      activeWebSearchLabel: activeWebSearchLabel,
       failedWebSearchCount: failedWebSearchCount,
       activeToolCallCount: activeToolCallCount,
       waitingApprovalCount: waitingApprovalCount,
@@ -1688,6 +1693,9 @@ nonisolated enum ChatAssistantActivityTimeline {
       }
 
       if summary.activeWebSearchCount > 0 {
+        if let label = summary.activeWebSearchLabel, !label.isEmpty {
+          return (label, nil)
+        }
         if let query = summary.activeWebSearchQuery, !query.isEmpty {
           return ("Searching “\(query)”…", nil)
         }
@@ -1985,16 +1993,7 @@ private struct ChatWebSearchActivityRow: View {
   }
 
   private var labelText: String {
-    if activity.status == .searching {
-      if let query = activity.query, !query.isEmpty {
-        return "Searching “\(query)”…"
-      }
-      return "Searching the web…"
-    }
-    if let query = activity.query, !query.isEmpty {
-      return "Searched “\(query)”"
-    }
-    return activity.status == .failed ? "Web search" : "Searched the web"
+    activity.displayLabel
   }
 
   private var accessibilitySummary: String {

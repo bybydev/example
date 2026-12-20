@@ -266,6 +266,8 @@ private struct MacQuickChatReadyView: View {
           showingTargetPopover: $showingTargetPopover,
           compactLayout: true,
           showsToolsAndProjects: false,
+          showsWebSearch: true,
+          webSearchOverride: conversationID == nil ? $quickChat.freshWebSearch : nil,
           draftOverride: conversationID == nil ? $quickChat.freshDraft : nil,
           targetOverride: conversationID == nil ? effectiveTarget : nil,
           onApplyTargetOverride: { newTarget in
