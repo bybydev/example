@@ -1147,8 +1147,9 @@ enum MacAnswerContentParser {
       let afterOpen = trimmed.dropFirst(openDelim.count)
       if trimmed == openDelim || !afterOpen.contains(closeDelim) {
         var mathLines: [String] = []
-        if !afterOpen.trimmingCharacters(in: .whitespaces).isEmpty {
-          mathLines.append(String(afterOpen))
+        let trimmedAfterOpen = afterOpen.trimmingCharacters(in: .whitespaces)
+        if !trimmedAfterOpen.isEmpty {
+          mathLines.append(trimmedAfterOpen)
         }
         var index = startIndex + 1
         var isComplete = false
@@ -1162,9 +1163,11 @@ enum MacAnswerContentParser {
             break
           }
           if nextCandidate.hasSuffix(closeDelim), !isEscapedSuffix(closeDelim, in: nextCandidate) {
-            let beforeClose = String(nextCandidate.dropLast(closeDelim.count))
-            if !beforeClose.trimmingCharacters(in: .whitespaces).isEmpty {
-              mathLines.append(beforeClose)
+            let trimmedBeforeClose = nextCandidate
+              .dropLast(closeDelim.count)
+              .trimmingCharacters(in: .whitespaces)
+            if !trimmedBeforeClose.isEmpty {
+              mathLines.append(trimmedBeforeClose)
             }
             isComplete = true
             index += 1
