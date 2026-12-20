@@ -3,13 +3,16 @@ import Foundation
 public struct ProjectImportResult: Sendable, Equatable {
   public var projectIDMapping: [ProjectID: ProjectID]
   public var importedProjectCount: Int
+  public var warnings: [String]
 
   public init(
     projectIDMapping: [ProjectID: ProjectID] = [:],
-    importedProjectCount: Int = 0
+    importedProjectCount: Int = 0,
+    warnings: [String] = []
   ) {
     self.projectIDMapping = projectIDMapping
     self.importedProjectCount = importedProjectCount
+    self.warnings = warnings
   }
 }
 
@@ -28,7 +31,8 @@ public actor ProjectPortabilityService {
   public func importWorkspace(
     _ imported: ProjectWorkspaceState?,
     strategy: ProviderImportStrategy,
-    conversationIDMapping: [ConversationID: ConversationID]
+    conversationIDMapping: [ConversationID: ConversationID],
+    bestEffort: Bool = false
   ) async throws -> ProjectImportResult {
     guard let imported else {
       if case .replaceExisting = strategy {
@@ -37,24 +41,47 @@ public actor ProjectPortabilityService {
       return ProjectImportResult()
     }
 
-    let sanitized = try await Self.validatedState(imported)
-    try Self.validateConversationReferences(
-      sanitized,
-      conversationIDMapping: conversationIDMapping
-    )
-
-    switch strategy {
-    case .replaceExisting:
-      return try await replace(
-        with: sanitized,
-        conversationIDMapping: conversationIDMapping
-      )
-    case .keepExisting:
-      return try await merge(
+    var sanitized: ProjectWorkspaceState
+    var warnings: [String] = []
+    if bestEffort {
+      let result = try ProjectWorkspaceStore.sanitizedForImport(imported)
+      sanitized = result.state
+      warnings = result.warnings
+      let originalMembershipCount = sanitized.conversationProjectIDs.count
+      sanitized.conversationProjectIDs = sanitized.conversationProjectIDs.filter { key, _ in
+        conversationIDMapping[ConversationID(rawValue: key)] != nil
+      }
+      let droppedConversationLinks = originalMembershipCount - sanitized.conversationProjectIDs.count
+      if droppedConversationLinks > 0 {
+        warnings.append(
+          "\(droppedConversationLinks) project chat \(droppedConversationLinks == 1 ? "link" : "links") pointing to unavailable chats \(droppedConversationLinks == 1 ? "was" : "were") removed."
+        )
+      }
+    } else {
+      sanitized = try await Self.validatedState(imported)
+      try Self.validateConversationReferences(
         sanitized,
         conversationIDMapping: conversationIDMapping
       )
     }
+
+    var importResult: ProjectImportResult
+    switch strategy {
+    case .replaceExisting:
+      importResult = try await replace(
+        with: sanitized,
+        conversationIDMapping: conversationIDMapping,
+        dropUnmapped: bestEffort
+      )
+    case .keepExisting:
+      importResult = try await merge(
+        sanitized,
+        conversationIDMapping: conversationIDMapping,
+        dropUnmapped: bestEffort
+      )
+    }
+    importResult.warnings = warnings
+    return importResult
   }
 
   public static func validatedState(_ state: ProjectWorkspaceState) async throws
@@ -65,14 +92,16 @@ public actor ProjectPortabilityService {
 
   private func replace(
     with imported: ProjectWorkspaceState,
-    conversationIDMapping: [ConversationID: ConversationID]
+    conversationIDMapping: [ConversationID: ConversationID],
+    dropUnmapped: Bool = false
   ) async throws -> ProjectImportResult {
     var candidate = imported
     candidate.conversationProjectIDs = try Self.remappedMemberships(
       imported.conversationProjectIDs,
       projectIDMapping: Dictionary(uniqueKeysWithValues: imported.projects.map { ($0.id, $0.id) }),
       conversationIDMapping: conversationIDMapping,
-      preservingExisting: nil
+      preservingExisting: nil,
+      dropUnmapped: dropUnmapped
     )
 
     // Preserve imported Project IDs and file payloads exactly. One store commit publishes
@@ -86,7 +115,8 @@ public actor ProjectPortabilityService {
 
   private func merge(
     _ imported: ProjectWorkspaceState,
-    conversationIDMapping: [ConversationID: ConversationID]
+    conversationIDMapping: [ConversationID: ConversationID],
+    dropUnmapped: Bool = false
   ) async throws -> ProjectImportResult {
     var candidate = await workspace.snapshot()
     var projectMapping: [ProjectID: ProjectID] = [:]
@@ -119,7 +149,8 @@ public actor ProjectPortabilityService {
       imported.conversationProjectIDs,
       projectIDMapping: projectMapping,
       conversationIDMapping: conversationIDMapping,
-      preservingExisting: candidate.conversationProjectIDs
+      preservingExisting: candidate.conversationProjectIDs,
+      dropUnmapped: dropUnmapped
     )
 
     // Imported Project payloads and memberships publish in one candidate-state commit.
@@ -134,7 +165,8 @@ public actor ProjectPortabilityService {
     _ sourceMemberships: [String: String],
     projectIDMapping: [ProjectID: ProjectID],
     conversationIDMapping: [ConversationID: ConversationID],
-    preservingExisting existingMemberships: [String: String]?
+    preservingExisting existingMemberships: [String: String]?,
+    dropUnmapped: Bool = false
   ) throws -> [String: String] {
     var result = existingMemberships ?? [:]
     for (sourceConversationValue, sourceProjectValue) in sourceMemberships {
@@ -143,6 +175,9 @@ public actor ProjectPortabilityService {
       guard let destinationConversationID = conversationIDMapping[sourceConversationID],
         let destinationProjectID = projectIDMapping[sourceProjectID]
       else {
+        if dropUnmapped {
+          continue
+        }
         throw ProviderError.importConflict(
           "A project membership could not be mapped to its restored conversation."
         )

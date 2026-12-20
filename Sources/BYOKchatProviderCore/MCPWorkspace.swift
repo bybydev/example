@@ -404,6 +404,20 @@ public actor MCPWorkspaceStore {
     try await commit(candidate)
   }
 
+  public func reconcileConversationIDs(_ validIDs: Set<ConversationID>) async throws {
+    await beginMutation()
+    defer { endMutation() }
+
+    guard let existing = state.chatConfigurations, !existing.isEmpty else { return }
+    let validRawIDs = Set(validIDs.map(\.rawValue))
+    let filtered = existing.filter { validRawIDs.contains($0.key) }
+    guard filtered.count != existing.count else { return }
+
+    var candidate = state
+    candidate.chatConfigurations = filtered.isEmpty ? nil : filtered
+    try await commit(candidate)
+  }
+
   private func resolvedChatConfiguration(
     in candidate: MCPWorkspaceState,
     conversationID: ConversationID,
@@ -537,6 +551,110 @@ public actor MCPWorkspaceStore {
         }
       }
     }
+  }
+
+  public static func sanitizedForImport(
+    _ workspace: MCPWorkspaceState,
+    validConversationIDs: Set<String>? = nil
+  ) -> SanitizedImportResult<MCPWorkspaceState> {
+    var result = workspace
+
+    var seenServerIDs: Set<MCPServerID> = []
+    var cleanServers: [MCPRemoteServer] = []
+    var skippedServers = 0
+
+    for server in workspace.servers {
+      guard seenServerIDs.insert(server.id).inserted else {
+        skippedServers += 1
+        continue
+      }
+      do {
+        try validateServer(server)
+        cleanServers.append(server)
+      } catch {
+        skippedServers += 1
+      }
+    }
+    result.servers = cleanServers
+    let validServerIDs = Set(cleanServers.map(\.id))
+
+    var seenSnapshotIDs: Set<MCPServerID> = []
+    var cleanSnapshots: [MCPServerSnapshot] = []
+    var droppedSnapshots = 0
+    for snapshot in workspace.snapshots {
+      guard validServerIDs.contains(snapshot.serverID),
+        seenSnapshotIDs.insert(snapshot.serverID).inserted
+      else {
+        droppedSnapshots += 1
+        continue
+      }
+      cleanSnapshots.append(snapshot)
+    }
+    result.snapshots = cleanSnapshots
+
+    var droppedChatConfigs = 0
+    var droppedToolPolicies = 0
+    if let sourceConfigs = workspace.chatConfigurations {
+      var cleanConfigs: [String: MCPChatToolConfiguration] = [:]
+      for (conversationID, config) in sourceConfigs {
+        let trimmedConversationID = conversationID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedConversationID.isEmpty else {
+          droppedChatConfigs += 1
+          continue
+        }
+        if let validConversationIDs, !validConversationIDs.contains(trimmedConversationID) {
+          droppedChatConfigs += 1
+          continue
+        }
+
+        let enabledServerIDs = Array(Set(config.enabledServerIDs.filter(validServerIDs.contains)))
+          .sorted { $0.rawValue < $1.rawValue }
+        var cleanPolicies: [String: ChatToolPermissionPolicy] = [:]
+        for (rawName, policy) in config.toolPolicies {
+          let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+          guard !name.isEmpty, name.count <= MCPToolNamespace.maximumExposedNameLength else {
+            droppedToolPolicies += 1
+            continue
+          }
+          if policy != .ask {
+            cleanPolicies[name] = policy
+          }
+        }
+
+        if enabledServerIDs.isEmpty && cleanPolicies.isEmpty {
+          droppedChatConfigs += 1
+          continue
+        }
+        cleanConfigs[trimmedConversationID] = MCPChatToolConfiguration(
+          enabledServerIDs: enabledServerIDs,
+          toolPolicies: cleanPolicies
+        )
+      }
+      result.chatConfigurations = cleanConfigs.isEmpty ? nil : cleanConfigs
+    }
+
+    var warnings: [String] = []
+    if skippedServers > 0 {
+      warnings.append(
+        "\(skippedServers) invalid MCP \(skippedServers == 1 ? "server was" : "servers were") skipped."
+      )
+    }
+    if droppedSnapshots > 0 {
+      warnings.append(
+        "\(droppedSnapshots) stale MCP discovery \(droppedSnapshots == 1 ? "cache was" : "caches were") removed."
+      )
+    }
+    if droppedChatConfigs > 0 {
+      warnings.append(
+        "\(droppedChatConfigs) stale MCP chat \(droppedChatConfigs == 1 ? "setting was" : "settings were") removed."
+      )
+    }
+    if droppedToolPolicies > 0 {
+      warnings.append(
+        "\(droppedToolPolicies) invalid MCP tool \(droppedToolPolicies == 1 ? "policy was" : "policies were") removed."
+      )
+    }
+    return SanitizedImportResult(state: result, warnings: warnings)
   }
 
   public static func validateServer(_ server: MCPRemoteServer) throws {

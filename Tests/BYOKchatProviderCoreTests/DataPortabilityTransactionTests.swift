@@ -709,6 +709,532 @@ struct DataPortabilityTransactionTests {
     }
     #expect(failed)
   }
+
+  @Test("Orphaned chats with deleted connections restore cleanly and do not falsely lock Connections")
+  func orphanedChatsRestoreWithoutLockingProviders() async throws {
+    let source = try await makePortabilityFixture()
+    let deletedAccount = try await installAccount(
+      in: source,
+      accountID: "deleted-account",
+      modelID: "orphan-model"
+    )
+    _ = try await createCompletedConversation(
+      in: source,
+      account: deletedAccount,
+      modelID: "orphan-model",
+      userText: "Orphaned chat"
+    )
+    // Delete the connection while preserving its chat (matches real app deleteAccount behavior).
+    _ = try await source.accountManager.deleteAccount(deletedAccount.id)
+
+    let zeroProviderURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: zeroProviderURL) }
+    let zeroManifest = try await source.service.exportBackupArchive(
+      to: zeroProviderURL,
+      defaultSystemPrompt: ""
+    )
+    #expect(zeroManifest.availability.providerAccountCount == 0)
+    #expect(zeroManifest.availability.conversationCount == 1)
+
+    let destination = try await makePortabilityFixture()
+    #expect(
+      !(await destination.service.requiresProvidersForChatsImport(
+        manifest: zeroManifest,
+        strategy: .keepExisting
+      ))
+    )
+    #expect(
+      !(await destination.service.requiresProvidersForChatsImport(
+        manifest: zeroManifest,
+        strategy: .replaceExisting
+      ))
+    )
+
+    let replaceSummary = try await destination.service.importBackupArchive(
+      from: zeroProviderURL,
+      strategy: .replaceExisting
+    )
+    #expect(replaceSummary.conversationCount == 1)
+    #expect(await destination.conversations.allConversations().count == 1)
+
+    // Backup that has an unrelated provider account + an orphaned chat should also not lock Connections.
+    _ = try await installAccount(in: source, accountID: "unrelated-account", modelID: "m1")
+    let mixedURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: mixedURL) }
+    let mixedManifest = try await source.service.exportBackupArchive(
+      to: mixedURL,
+      defaultSystemPrompt: ""
+    )
+    #expect(
+      !(await destination.service.requiresProvidersForChatsImport(
+        manifest: mixedManifest,
+        strategy: .keepExisting
+      ))
+    )
+    #expect(
+      !(await destination.service.requiresProvidersForChatsImport(
+        manifest: mixedManifest,
+        strategy: .replaceExisting
+      ))
+    )
+
+    // Replacing Connections without replacing Chats succeeds even when local chats reference an old account.
+    let providersOnly = BYOKBackupSelection(
+      includeProviders: true,
+      includeChats: false,
+      includeAttachments: false,
+      includeProjects: false,
+      includeLibrary: false,
+      includeMCP: false,
+      includePrompts: false
+    )
+    let providerSummary = try await destination.service.importBackupArchive(
+      from: mixedURL,
+      strategy: .replaceExisting,
+      selection: providersOnly
+    )
+    #expect(providerSummary.accountCount == 1)
+    #expect(await destination.conversations.allConversations().count == 1)
+  }
+
+  @Test("Corrupt or empty single blob is skipped with a warning while healthy blobs restore")
+  func singleBadBlobSkippedWithWarning() async throws {
+    let account = ProviderAccount(
+      kind: ProviderKind(providerID: "deepseek"),
+      id: "acct-blob",
+      providerID: "deepseek",
+      label: "DeepSeek",
+      defaultModelID: "m1"
+    )
+    let badAttachment = ChatAttachment(
+      id: "bad-blob",
+      kind: .file,
+      filename: "corrupt.bin",
+      mimeType: "application/octet-stream",
+      data: Data(),
+      declaredByteCount: 64
+    )
+    let goodBytes = Data("healthy attachment".utf8)
+    let goodAttachment = ChatAttachment(
+      id: "good-blob",
+      kind: .file,
+      filename: "good.txt",
+      mimeType: "text/plain",
+      data: Data(),
+      declaredByteCount: goodBytes.count
+    )
+    let conversation = ChatConversation(
+      id: "conv-blob",
+      title: "Blob Test",
+      providerID: account.providerID,
+      accountID: account.id,
+      modelID: "m1",
+      messages: [
+        ChatMessage(role: .user, content: "", attachments: [badAttachment], status: .complete),
+        ChatMessage(role: .assistant, content: "ok", status: .complete),
+        ChatMessage(role: .user, content: "Good file", attachments: [goodAttachment], status: .complete),
+        ChatMessage(role: .assistant, content: "got it", status: .complete),
+      ]
+    )
+    let availability = BYOKBackupAvailability(
+      providerAccountCount: 1,
+      conversationCount: 1,
+      chatAttachmentBlobCount: 2,
+      deduplicatedAttachmentBlobCount: 2
+    )
+    let manifest = BYOKBackupManifest(
+      includesAttachments: true,
+      availability: availability,
+      blobCount: 2,
+      totalBlobBytes: Int64(goodBytes.count),
+      conversationAccountIDs: [account.id],
+      providerAccountIDs: [account.id]
+    )
+    let workspace = BYOKBackupArchiveWorkspace(
+      providerWorkspace: ProviderWorkspaceState(accounts: [account]),
+      conversationWorkspace: ConversationWorkspaceState(conversations: [conversation]),
+      blobRecords: [
+        BYOKBackupBlobRecord(
+          id: "good-blob",
+          filename: "good.txt",
+          mimeType: "text/plain",
+          byteCount: goodBytes.count,
+          createdAt: .now
+        )
+      ]
+    )
+    let archiveURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: archiveURL) }
+    try BYOKBackupArchiveIO.writeRawArchive(
+      to: archiveURL,
+      manifestData: JSONEncoder.providerEncoder.encode(manifest),
+      workspaceData: JSONEncoder.providerEncoderWithoutAttachmentData.encode(workspace),
+      blobs: [
+        "bad-blob": Data(), // 0-byte corrupt entry
+        "good-blob": goodBytes,
+      ]
+    )
+
+    let destination = try await makePortabilityFixture()
+    let summary = try await destination.service.importBackupArchive(
+      from: archiveURL,
+      strategy: .replaceExisting
+    )
+    #expect(summary.conversationCount == 1)
+    #expect(!summary.warnings.isEmpty)
+    #expect(try await destination.blobs.loadData("good-blob") == goodBytes)
+    let restoredChat = try #require(await destination.conversations.allConversations().first)
+    #expect(restoredChat.messages[0].content == ConversationStore.missingAttachmentFallbackContent)
+    #expect(restoredChat.messages[0].attachments == nil)
+    #expect(restoredChat.messages[2].attachments?.map(\.id) == ["good-blob"])
+  }
+
+  @Test("Dangling Project and MCP links and invalid items are sanitized with warnings instead of aborting")
+  func danglingLinksAndInvalidItemsSanitized() async throws {
+    let validAccount = ProviderAccount(
+      kind: ProviderKind(providerID: "deepseek"),
+      id: "valid-acct",
+      providerID: "deepseek",
+      label: "Valid",
+      defaultModelID: "m1"
+    )
+    let providerState = ProviderWorkspaceState(
+      accounts: [validAccount],
+      defaultAccountID: "missing-default-account"
+    )
+    let duplicateMsgID = ChatMessageID(rawValue: "dup-msg-1")
+    let chat1 = ChatConversation(
+      id: "chat-1",
+      title: "Chat 1",
+      providerID: validAccount.providerID,
+      accountID: validAccount.id,
+      modelID: "m1",
+      messages: [
+        ChatMessage(id: duplicateMsgID, role: .user, content: "   ", status: .complete),
+        ChatMessage(role: .assistant, content: "Reply 1", status: .complete),
+      ]
+    )
+    let chat2 = ChatConversation(
+      id: "chat-2",
+      title: "Chat 2",
+      providerID: validAccount.providerID,
+      accountID: validAccount.id,
+      modelID: "m1",
+      messages: [
+        ChatMessage(id: duplicateMsgID, role: .user, content: "Hello 2", status: .complete),
+        ChatMessage(role: .assistant, content: "Reply 2", status: .complete),
+      ]
+    )
+
+    let validProject = ChatProject(
+      id: "proj-1",
+      name: "Project One",
+      promptPresets: [
+        ProjectPromptPreset(id: "p1", name: "Good", prompt: "Prompt body"),
+        ProjectPromptPreset(id: "p2", name: "good", prompt: "Duplicate name"),
+        ProjectPromptPreset(id: "p3", name: "   ", prompt: "Empty name"),
+      ]
+    )
+    let projectState = ProjectWorkspaceState(
+      projects: [validProject],
+      conversationProjectIDs: [
+        "chat-1": validProject.id.rawValue,
+        "deleted-chat": validProject.id.rawValue,
+        "chat-2": "missing-project",
+      ]
+    )
+
+    let validServer = MCPRemoteServer(
+      id: "mcp-good",
+      name: "Good MCP",
+      endpoint: URL(string: "https://good.example.com/mcp")!
+    )
+    let invalidServer = MCPRemoteServer(
+      id: "mcp-bad",
+      name: "Bad HTTP MCP",
+      endpoint: URL(string: "http://insecure.example.com/mcp")!
+    )
+    let mcpState = MCPWorkspaceState(
+      servers: [validServer, invalidServer],
+      snapshots: [
+        MCPServerSnapshot(
+          serverID: "ghost-server",
+          protocolVersion: "2025-03-26",
+          era: .modern,
+          tools: []
+        )
+      ],
+      chatConfigurations: [
+        "chat-1": MCPChatToolConfiguration(enabledServerIDs: [validServer.id, invalidServer.id]),
+        "missing-chat": MCPChatToolConfiguration(enabledServerIDs: [validServer.id]),
+      ]
+    )
+
+    let availability = BYOKBackupAvailability(
+      providerAccountCount: 1,
+      conversationCount: 2,
+      projectCount: 1,
+      mcpServerCount: 2
+    )
+    let manifest = BYOKBackupManifest(
+      includesAttachments: false,
+      availability: availability,
+      blobCount: 0,
+      totalBlobBytes: 0,
+      conversationAccountIDs: [validAccount.id],
+      providerAccountIDs: [validAccount.id]
+    )
+    let workspace = BYOKBackupArchiveWorkspace(
+      providerWorkspace: providerState,
+      conversationWorkspace: ConversationWorkspaceState(conversations: [chat1, chat2]),
+      mcpWorkspace: mcpState,
+      projectWorkspace: projectState
+    )
+    let archiveURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: archiveURL) }
+    try BYOKBackupArchiveIO.writeRawArchive(
+      to: archiveURL,
+      manifestData: JSONEncoder.providerEncoder.encode(manifest),
+      workspaceData: JSONEncoder.providerEncoderWithoutAttachmentData.encode(workspace)
+    )
+
+    let destination = try await makePortabilityFixture()
+    let summary = try await destination.service.importBackupArchive(
+      from: archiveURL,
+      strategy: .replaceExisting
+    )
+    #expect(summary.accountCount == 1)
+    #expect(summary.conversationCount == 2)
+    #expect(summary.projectCount == 1)
+    #expect(summary.mcpServerCount == 1)
+    #expect(!summary.warnings.isEmpty)
+
+    let restoredProviders = await destination.providers.snapshot()
+    #expect(restoredProviders.defaultAccountID == nil)
+
+    let restoredProjects = await destination.projects.allProjects()
+    #expect(restoredProjects.count == 1)
+    #expect(restoredProjects[0].projectPromptPresets.map(\.name) == ["Good"])
+
+    let restoredServers = await destination.mcp.allServers()
+    #expect(restoredServers.map(\.id) == [validServer.id])
+  }
+
+  @Test("Section-isolated workspace decoding skips malformed section and restores valid selected categories")
+  func partialWorkspaceDecodeRestoresHealthySections() async throws {
+    let availability = BYOKBackupAvailability(
+      conversationCount: 1,
+      hasDefaultSystemPrompt: true
+    )
+    let manifest = BYOKBackupManifest(
+      includesAttachments: false,
+      availability: availability,
+      blobCount: 0,
+      totalBlobBytes: 0
+    )
+    let rawWorkspaceJSON = """
+      {
+        "schemaVersion": 1,
+        "conversationWorkspace": "corrupted-not-an-object",
+        "preferences": {
+          "defaultSystemPrompt": "Recovered prompt"
+        }
+      }
+      """
+    let archiveURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: archiveURL) }
+    try BYOKBackupArchiveIO.writeRawArchive(
+      to: archiveURL,
+      manifestData: JSONEncoder.providerEncoder.encode(manifest),
+      workspaceData: Data(rawWorkspaceJSON.utf8)
+    )
+
+    let destination = try await makePortabilityFixture()
+    let localAccount = try await installAccount(
+      in: destination,
+      accountID: "keep-local",
+      modelID: "m1"
+    )
+    _ = try await createCompletedConversation(
+      in: destination,
+      account: localAccount,
+      modelID: "m1",
+      userText: "Existing local chat must survive failed chat decode"
+    )
+
+    // Unselected corrupted section succeeds cleanly with zero warnings.
+    let promptsOnly = BYOKBackupSelection(
+      includeProviders: false,
+      includeChats: false,
+      includeAttachments: false,
+      includeProjects: false,
+      includeLibrary: false,
+      includeMCP: false,
+      includePrompts: true
+    )
+    let promptsSummary = try await destination.service.importBackupArchive(
+      from: archiveURL,
+      strategy: .replaceExisting,
+      selection: promptsOnly
+    )
+    #expect(promptsSummary.restoredPrompts)
+    #expect(promptsSummary.defaultSystemPrompt == "Recovered prompt")
+    #expect(promptsSummary.warnings.isEmpty)
+
+    // Selecting both Chats (corrupted) and Prompts (valid) in Replace mode restores Prompts,
+    // emits a warning, and does NOT wipe existing local chats.
+    let bothSelection = BYOKBackupSelection(
+      includeProviders: false,
+      includeChats: true,
+      includeAttachments: false,
+      includeProjects: false,
+      includeLibrary: false,
+      includeMCP: false,
+      includePrompts: true
+    )
+    let partialSummary = try await destination.service.importBackupArchive(
+      from: archiveURL,
+      strategy: .replaceExisting,
+      selection: bothSelection
+    )
+    #expect(partialSummary.restoredPrompts)
+    #expect(partialSummary.conversationCount == 0)
+    #expect(partialSummary.warnings.contains(where: { $0.contains("Chats") }))
+    #expect(await destination.conversations.allConversations().count == 1)
+
+    // Selecting ONLY the corrupted section fails cleanly.
+    let chatsOnly = BYOKBackupSelection(
+      includeProviders: false,
+      includeChats: true,
+      includeAttachments: false,
+      includeProjects: false,
+      includeLibrary: false,
+      includeMCP: false,
+      includePrompts: false
+    )
+    var failedChatsOnly = false
+    do {
+      _ = try await destination.service.importBackupArchive(
+        from: archiveURL,
+        strategy: .replaceExisting,
+        selection: chatsOnly
+      )
+    } catch {
+      failedChatsOnly = true
+    }
+    #expect(failedChatsOnly)
+  }
+
+  @Test("Replace Chats reconciles stale MCP chat configs and Merge only prompts newly added credentials")
+  func replaceReconcilesMCPAndMergeReportsNewlyAddedItems() async throws {
+    let source = try await makePortabilityFixture()
+    let sharedAccount = try await installAccount(
+      in: source,
+      accountID: "shared-acct",
+      modelID: "m1"
+    )
+    let newAccount = try await installAccount(
+      in: source,
+      accountID: "new-acct",
+      modelID: "m2"
+    )
+    _ = try await createCompletedConversation(
+      in: source,
+      account: sharedAccount,
+      modelID: "m1",
+      userText: "Already exists locally"
+    )
+    _ = try await createCompletedConversation(
+      in: source,
+      account: newAccount,
+      modelID: "m2",
+      userText: "Brand new chat"
+    )
+    let sharedMCP = MCPRemoteServer(
+      id: "mcp-shared",
+      name: "Shared MCP",
+      endpoint: URL(string: "https://shared.example.com/mcp")!,
+      authentication: MCPAuthentication(kind: .bearer)
+    )
+    let newMCP = MCPRemoteServer(
+      id: "mcp-new",
+      name: "New MCP",
+      endpoint: URL(string: "https://new.example.com/mcp")!,
+      authentication: MCPAuthentication(kind: .bearer)
+    )
+    try await source.mcp.upsertServer(sharedMCP)
+    try await source.mcp.upsertServer(newMCP)
+
+    let backupURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: backupURL) }
+    _ = try await source.service.exportBackupArchive(to: backupURL, defaultSystemPrompt: "")
+
+    let destination = try await makePortabilityFixture()
+    let localShared = try await installAccount(
+      in: destination,
+      accountID: "shared-acct",
+      modelID: "m1"
+    )
+    let existingChatID = try await createCompletedConversation(
+      in: destination,
+      account: localShared,
+      modelID: "m1",
+      userText: "Already exists locally"
+    )
+    try await destination.mcp.upsertServer(sharedMCP)
+    try await destination.mcp.setChatServerEnabled(
+      true,
+      serverID: sharedMCP.id,
+      conversationID: existingChatID
+    )
+
+    // Merge: only `new-acct`, `New MCP`, and `Brand new chat` are newly added.
+    let mergeSummary = try await destination.service.importBackupArchive(
+      from: backupURL,
+      strategy: .keepExisting
+    )
+    #expect(mergeSummary.accountCount == 1)
+    #expect(mergeSummary.importedAccountLabels == [newAccount.label])
+    #expect(mergeSummary.mcpServerCount == 1)
+    #expect(mergeSummary.importedMCPServerNames == [newMCP.name])
+    #expect(mergeSummary.conversationCount == 1)
+
+    // Replace Chats while keeping MCP unselected: stale MCP chat configs for old chats are cleared.
+    let replaceChatsOnly = BYOKBackupSelection(
+      includeProviders: false,
+      includeChats: true,
+      includeAttachments: false,
+      includeProjects: false,
+      includeLibrary: false,
+      includeMCP: false,
+      includePrompts: false
+    )
+    _ = try await destination.service.importBackupArchive(
+      from: backupURL,
+      strategy: .replaceExisting,
+      selection: replaceChatsOnly
+    )
+    let mcpSnapshotAfterReplace = await destination.mcp.snapshot()
+    #expect(mcpSnapshotAfterReplace.servers.count == 2)
+    #expect(mcpSnapshotAfterReplace.chatConfigurations == nil)
+  }
+
+  @Test("Staging security-scoped backup archive copies locally and cleans up temp directory")
+  func stageAndCleanupArchiveHelper() async throws {
+    let sourceURL = makeTempBackupURL()
+    defer { try? FileManager.default.removeItem(at: sourceURL) }
+    let payload = Data("staged archive payload".utf8)
+    try payload.write(to: sourceURL, options: .atomic)
+
+    let stagedURL = try await BYOKBackupPolicy.stageSecurityScopedArchive(from: sourceURL)
+    #expect(stagedURL != sourceURL)
+    #expect(stagedURL.lastPathComponent == sourceURL.lastPathComponent)
+    #expect(try Data(contentsOf: stagedURL) == payload)
+
+    let stagingDir = stagedURL.deletingLastPathComponent()
+    BYOKBackupPolicy.cleanupStagedArchive(at: stagedURL)
+    #expect(!FileManager.default.fileExists(atPath: stagingDir.path))
+  }
 }
 
 private func makeTempBackupURL() -> URL {

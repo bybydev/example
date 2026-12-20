@@ -148,7 +148,19 @@ struct SettingsView: View {
       ) { result in
         switch result {
         case .success(let url):
-          pendingRestore = PendingBackupRestore(url: url)
+          Task { @MainActor in
+            do {
+              let stagedURL = try await BYOKBackupPolicy.stageSecurityScopedArchive(from: url)
+              pendingRestore = PendingBackupRestore(url: stagedURL)
+            } catch {
+              BYOKAppAnalytics.reportError(
+                operation: "backup_import_stage",
+                component: "data",
+                error: error
+              )
+              model.dataPortability.errorMessage = error.localizedDescription
+            }
+          }
         case .failure(let error):
           if (error as? CocoaError)?.code != .userCancelled {
             BYOKAppAnalytics.reportError(

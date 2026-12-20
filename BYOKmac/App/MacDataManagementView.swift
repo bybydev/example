@@ -377,7 +377,17 @@ struct MacDataManagementView: View {
       panel.canChooseDirectories = false
       let response = await presentPanel(panel)
       guard response == .OK, let url = panel.url else { return }
-      pendingRestoreArchive = PendingRestoreArchive(url: url)
+      do {
+        let stagedURL = try await BYOKBackupPolicy.stageSecurityScopedArchive(from: url)
+        pendingRestoreArchive = PendingRestoreArchive(url: stagedURL)
+      } catch {
+        MacAppAnalytics.reportError(
+          operation: "backup_import_stage",
+          component: "data",
+          error: error
+        )
+        data.errorMessage = error.localizedDescription
+      }
     }
   }
 

@@ -356,6 +356,9 @@ struct MacBackupRestoreWizardSheet: View {
     .task {
       await loadManifest()
     }
+    .onDisappear {
+      BYOKBackupPolicy.cleanupStagedArchive(at: archiveURL)
+    }
     .confirmationDialog(
       "Replace selected local data?",
       isPresented: $confirmReplace,
@@ -615,12 +618,31 @@ struct MacBackupRestoreWizardSheet: View {
           }
         }
 
-        if let cleanupWarning {
+        if !summary.warnings.isEmpty || cleanupWarning != nil {
           MacSettingsCard("Attention") {
-            Text(cleanupWarning)
-              .font(.caption)
-              .foregroundStyle(theme.warning)
-              .fixedSize(horizontal: false, vertical: true)
+            ForEach(Array(summary.warnings.enumerated()), id: \.offset) { index, warning in
+              if index > 0 {
+                MacSettingsDivider()
+              }
+              HStack(alignment: .top, spacing: 6) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                  .font(.caption)
+                  .foregroundStyle(theme.warning)
+                Text(warning)
+                  .font(.caption)
+                  .foregroundStyle(theme.warning)
+                  .fixedSize(horizontal: false, vertical: true)
+              }
+            }
+            if let cleanupWarning {
+              if !summary.warnings.isEmpty {
+                MacSettingsDivider()
+              }
+              Text(cleanupWarning)
+                .font(.caption)
+                .foregroundStyle(theme.warning)
+                .fixedSize(horizontal: false, vertical: true)
+            }
           }
         }
       }
@@ -647,17 +669,23 @@ struct MacBackupRestoreWizardSheet: View {
         : nil,
     ].compactMap { $0 }
 
-    ForEach(Array(items.enumerated()), id: \.offset) { index, item in
-      if index > 0 {
-        MacSettingsDivider()
-      }
-      HStack {
-        Text(item.0)
-          .foregroundStyle(theme.textPrimary)
-        Spacer()
-        Text(item.1)
-          .font(.caption)
-          .foregroundStyle(theme.textSecondary)
+    if items.isEmpty {
+      Text("No new items needed to be added.")
+        .font(.caption)
+        .foregroundStyle(theme.textSecondary)
+    } else {
+      ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+        if index > 0 {
+          MacSettingsDivider()
+        }
+        HStack {
+          Text(item.0)
+            .foregroundStyle(theme.textPrimary)
+          Spacer()
+          Text(item.1)
+            .font(.caption)
+            .foregroundStyle(theme.textSecondary)
+        }
       }
     }
   }

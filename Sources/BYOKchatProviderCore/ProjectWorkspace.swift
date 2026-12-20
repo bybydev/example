@@ -1035,6 +1035,170 @@ public actor ProjectWorkspaceStore {
     return result
   }
 
+  /// Best-effort sanitization for backup archive restore. Keeps schema version strict,
+  /// repairs project names, and drops individual invalid files, presets, or dangling
+  /// memberships with concise warnings rather than aborting the whole restore.
+  static func sanitizedForImport(
+    _ value: ProjectWorkspaceState
+  ) throws -> SanitizedImportResult<ProjectWorkspaceState> {
+    guard value.schemaVersion == ProjectWorkspaceState.currentSchemaVersion else {
+      throw ProjectWorkspaceError.unsupportedVersion(value.schemaVersion)
+    }
+
+    var result = value
+    result.tombstones = SyncTombstonePolicy.pruned(result.tombstones)
+
+    var seenProjectIDs: Set<ProjectID> = []
+    var seenNamesLowercased: Set<String> = []
+    var cleanProjects: [ChatProject] = []
+    cleanProjects.reserveCapacity(result.projects.count)
+
+    var skippedDuplicateProjects = 0
+    var droppedFiles = 0
+    var droppedPresets = 0
+
+    for var project in result.projects {
+      guard seenProjectIDs.insert(project.id).inserted else {
+        skippedDuplicateProjects += 1
+        continue
+      }
+
+      let rawTrimmed = project.name.trimmingCharacters(in: .whitespacesAndNewlines)
+      let baseName = String((rawTrimmed.isEmpty ? "Project" : rawTrimmed).prefix(Self.maxNameLength))
+      var resolvedName = baseName
+      if seenNamesLowercased.contains(resolvedName.lowercased()) {
+        var suffixIndex = 2
+        while true {
+          let suffix = " (\(suffixIndex))"
+          let maxBase = max(1, Self.maxNameLength - suffix.count)
+          let truncatedBase = String(baseName.prefix(maxBase))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+          let candidate = "\(truncatedBase.isEmpty ? "Project" : truncatedBase)\(suffix)"
+          if !seenNamesLowercased.contains(candidate.lowercased()) {
+            resolvedName = candidate
+            break
+          }
+          suffixIndex += 1
+        }
+      }
+      seenNamesLowercased.insert(resolvedName.lowercased())
+      project.name = resolvedName
+
+      // Sanitize project files
+      var seenFileIDs: Set<String> = []
+      var cleanFiles: [ProjectFile] = []
+      var totalBytes = 0
+      for file in project.projectFiles {
+        guard cleanFiles.count < Self.maxFileCount else {
+          droppedFiles += 1
+          continue
+        }
+        guard seenFileIDs.insert(file.id).inserted else {
+          droppedFiles += 1
+          continue
+        }
+        let isUnbackfilledLegacyRow = file.data.isEmpty && file.declaredByteCount == nil
+        let validByteCount = isUnbackfilledLegacyRow
+          || (file.byteCount > 0 && file.byteCount <= Self.maxFileBytes)
+        guard validByteCount, totalBytes + file.byteCount <= Self.maxTotalFileBytes else {
+          droppedFiles += 1
+          continue
+        }
+        totalBytes += file.byteCount
+        cleanFiles.append(file)
+      }
+      project.files = cleanFiles.isEmpty ? nil : cleanFiles
+
+      // Sanitize prompt presets
+      var seenPromptNames: Set<String> = []
+      var cleanPrompts: [ProjectPromptPreset] = []
+      for var preset in project.projectPromptPresets {
+        guard cleanPrompts.count < Self.maxPresetCount else {
+          droppedPresets += 1
+          continue
+        }
+        preset.name = preset.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        preset.prompt = preset.prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !preset.name.isEmpty, !preset.prompt.isEmpty else {
+          droppedPresets += 1
+          continue
+        }
+        if preset.name.count > Self.maxPresetNameLength {
+          preset.name = String(preset.name.prefix(Self.maxPresetNameLength))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        guard !preset.name.isEmpty,
+          seenPromptNames.insert(preset.name.lowercased()).inserted
+        else {
+          droppedPresets += 1
+          continue
+        }
+        cleanPrompts.append(preset)
+      }
+      project.promptPresets = cleanPrompts.isEmpty ? nil : cleanPrompts
+
+      // Sanitize tool presets
+      var seenToolNames: Set<String> = []
+      var cleanTools: [ProjectToolPreset] = []
+      for var preset in project.projectToolPresets {
+        guard cleanTools.count < Self.maxPresetCount else {
+          droppedPresets += 1
+          continue
+        }
+        preset.name = preset.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !preset.name.isEmpty else {
+          droppedPresets += 1
+          continue
+        }
+        if preset.name.count > Self.maxPresetNameLength {
+          preset.name = String(preset.name.prefix(Self.maxPresetNameLength))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        guard !preset.name.isEmpty,
+          seenToolNames.insert(preset.name.lowercased()).inserted
+        else {
+          droppedPresets += 1
+          continue
+        }
+        cleanTools.append(preset)
+      }
+      project.toolPresets = cleanTools.isEmpty ? nil : cleanTools
+
+      cleanProjects.append(project)
+    }
+
+    result.projects = cleanProjects
+    let validProjectIDs = Set(cleanProjects.map { $0.id.rawValue })
+    let originalMembershipCount = result.conversationProjectIDs.count
+    result.conversationProjectIDs = result.conversationProjectIDs.filter {
+      validProjectIDs.contains($0.value)
+    }
+    let droppedMemberships = originalMembershipCount - result.conversationProjectIDs.count
+
+    var warnings: [String] = []
+    if skippedDuplicateProjects > 0 {
+      warnings.append(
+        "\(skippedDuplicateProjects) duplicate \(skippedDuplicateProjects == 1 ? "project was" : "projects were") skipped."
+      )
+    }
+    if droppedFiles > 0 {
+      warnings.append(
+        "\(droppedFiles) invalid or oversized project \(droppedFiles == 1 ? "file was" : "files were") omitted."
+      )
+    }
+    if droppedPresets > 0 {
+      warnings.append(
+        "\(droppedPresets) invalid or duplicate project \(droppedPresets == 1 ? "preset was" : "presets were") skipped."
+      )
+    }
+    if droppedMemberships > 0 {
+      warnings.append(
+        "\(droppedMemberships) stale project chat \(droppedMemberships == 1 ? "link was" : "links were") removed."
+      )
+    }
+    return SanitizedImportResult(state: result, warnings: warnings)
+  }
+
   private static func sanitized(
     _ value: ProjectWorkspaceState,
     allowUnbackfilledMetadata: Bool = false

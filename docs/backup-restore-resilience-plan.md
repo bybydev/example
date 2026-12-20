@@ -1,6 +1,6 @@
 # Backup & Restore Resilience Plan
 
-> **Status:** Proposal / Implementation Plan — not yet implemented.
+> **Status:** Implemented (shared core, iOS, and macOS).
 > **Scope:** Shared core (`BYOKchatProviderCore`), plus platform-specific restore flows for iOS (`BYOKchat`) and macOS (`BYOKmac`).
 
 ---

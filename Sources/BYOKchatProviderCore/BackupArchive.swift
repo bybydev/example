@@ -371,6 +371,7 @@ public struct BYOKBackupManifest: Codable, Sendable, Equatable {
   public var blobCount: Int
   public var totalBlobBytes: Int64
   public var conversationAccountIDs: [ProviderAccountID]?
+  public var providerAccountIDs: [ProviderAccountID]?
   public var archiveFileBytes: Int64?
 
   public init(
@@ -384,6 +385,7 @@ public struct BYOKBackupManifest: Codable, Sendable, Equatable {
     blobCount: Int,
     totalBlobBytes: Int64,
     conversationAccountIDs: [ProviderAccountID]? = nil,
+    providerAccountIDs: [ProviderAccountID]? = nil,
     archiveFileBytes: Int64? = nil
   ) {
     self.formatVersion = formatVersion
@@ -396,6 +398,7 @@ public struct BYOKBackupManifest: Codable, Sendable, Equatable {
     self.blobCount = blobCount
     self.totalBlobBytes = totalBlobBytes
     self.conversationAccountIDs = conversationAccountIDs
+    self.providerAccountIDs = providerAccountIDs
     self.archiveFileBytes = archiveFileBytes
   }
 }
@@ -488,6 +491,9 @@ struct BYOKExtractedBackupArchive: Sendable {
   let manifest: BYOKBackupManifest
   let workspace: BYOKBackupArchiveWorkspace
   let extractedBlobURLs: [String: URL]
+  let skippedBlobIDs: Set<String>
+  let failedCategories: Set<BYOKBackupCategory>
+  let decodeWarnings: [String]
   let tempDirectoryURL: URL
 }
 
@@ -720,20 +726,19 @@ enum BYOKBackupArchiveIO {
         manifest.archiveFileBytes = size.int64Value
       }
 
+      let effectiveSelection = selection ?? .allAvailable(for: manifest.availability)
+
       let workspaceData = try extractBoundedData(
         from: archive,
         entry: workspaceEntry,
         maxBytes: maxWorkspaceBytes
       )
-      let workspace = try JSONDecoder.provider.decode(
-        BYOKBackupArchiveWorkspace.self,
-        from: workspaceData
+      let decoded = try decodeWorkspaceSectionIsolated(
+        from: workspaceData,
+        selection: effectiveSelection
       )
-      guard workspace.schemaVersion == BYOKBackupArchiveWorkspace.currentSchemaVersion else {
-        throw ProviderError.backupVersionUnsupported(workspace.schemaVersion)
-      }
+      let workspace = decoded.workspace
 
-      let effectiveSelection = selection ?? .allAvailable(for: manifest.availability)
       let neededBlobIDs = requiredBlobIDs(in: workspace, selection: effectiveSelection)
 
       let fileManager = FileManager.default
@@ -743,29 +748,39 @@ enum BYOKBackupArchiveIO {
 
       do {
         var extractedURLs: [String: URL] = [:]
+        var skippedBlobIDs: Set<String> = []
         let sortedBlobIDs = neededBlobIDs.sorted()
         let totalUnits = max(1, sortedBlobIDs.count + 2)
         for (index, blobID) in sortedBlobIDs.enumerated() {
           guard isValidBlobID(blobID) else {
-            throw ProviderError.invalidRequest("Backup references an invalid file identifier.")
+            skippedBlobIDs.insert(blobID)
+            continue
           }
           guard let entry = archive["\(blobsPrefix)\(blobID)"] else {
             continue
           }
-          guard entry.type == .file else {
-            throw ProviderError.invalidRequest("Backup archive contains an invalid file entry.")
-          }
-          guard entry.uncompressedSize > 0, entry.uncompressedSize <= UInt64(maxBlobBytes) else {
-            throw ProviderError.invalidRequest("A file in this backup exceeds the 20 MB limit.")
+          guard entry.type == .file,
+            entry.uncompressedSize > 0,
+            entry.uncompressedSize <= UInt64(maxBlobBytes)
+          else {
+            skippedBlobIDs.insert(blobID)
+            continue
           }
           let targetURL = tempDir.appendingPathComponent(blobID, isDirectory: false)
-          _ = try archive.extract(entry, to: targetURL)
-          let attrs = try fileManager.attributesOfItem(atPath: targetURL.path)
-          let actualSize = (attrs[.size] as? NSNumber)?.intValue ?? 0
-          guard actualSize > 0, actualSize <= maxBlobBytes else {
-            throw ProviderError.invalidRequest("A file in this backup has an invalid size.")
+          do {
+            _ = try archive.extract(entry, to: targetURL)
+            let attrs = try fileManager.attributesOfItem(atPath: targetURL.path)
+            let actualSize = (attrs[.size] as? NSNumber)?.intValue ?? 0
+            guard actualSize > 0, actualSize <= maxBlobBytes else {
+              try? fileManager.removeItem(at: targetURL)
+              skippedBlobIDs.insert(blobID)
+              continue
+            }
+            extractedURLs[blobID] = targetURL
+          } catch {
+            try? fileManager.removeItem(at: targetURL)
+            skippedBlobIDs.insert(blobID)
           }
-          extractedURLs[blobID] = targetURL
           onProgress?(
             BYOKBackupProgress(
               stage: .restoringFiles,
@@ -780,6 +795,9 @@ enum BYOKBackupArchiveIO {
           manifest: manifest,
           workspace: workspace,
           extractedBlobURLs: extractedURLs,
+          skippedBlobIDs: skippedBlobIDs,
+          failedCategories: decoded.failedCategories,
+          decodeWarnings: decoded.warnings,
           tempDirectoryURL: tempDir
         )
       } catch {
@@ -787,6 +805,132 @@ enum BYOKBackupArchiveIO {
         throw error
       }
     }.value
+  }
+
+  private static func decodeWorkspaceSectionIsolated(
+    from workspaceData: Data,
+    selection: BYOKBackupSelection
+  ) throws -> (
+    workspace: BYOKBackupArchiveWorkspace,
+    failedCategories: Set<BYOKBackupCategory>,
+    warnings: [String]
+  ) {
+    let rawObject: Any
+    do {
+      rawObject = try JSONSerialization.jsonObject(with: workspaceData, options: [])
+    } catch {
+      throw ProviderError.invalidRequest("Backup workspace metadata is corrupted and could not be read.")
+    }
+    guard let root = rawObject as? [String: Any] else {
+      throw ProviderError.invalidRequest("Backup workspace metadata is not a valid JSON object.")
+    }
+    guard let rawSchema = root["schemaVersion"],
+      !(rawSchema is Bool),
+      let schemaVersion = rawSchema as? Int
+    else {
+      throw ProviderError.invalidRequest("Backup workspace metadata is missing its schema version.")
+    }
+    guard schemaVersion == BYOKBackupArchiveWorkspace.currentSchemaVersion else {
+      throw ProviderError.backupVersionUnsupported(schemaVersion)
+    }
+
+    var workspace = BYOKBackupArchiveWorkspace(schemaVersion: schemaVersion)
+    var failedCategories: Set<BYOKBackupCategory> = []
+    var warnings: [String] = []
+    var decodedSelectedCount = 0
+
+    func decodeSection<T: Decodable>(
+      key: String,
+      as type: T.Type,
+      category: BYOKBackupCategory,
+      label: String
+    ) -> T? {
+      guard let rawValue = root[key], !(rawValue is NSNull) else {
+        return nil
+      }
+      do {
+        guard JSONSerialization.isValidJSONObject(rawValue) else {
+          throw ProviderError.invalidRequest("Invalid \(label) section.")
+        }
+        let sectionData = try JSONSerialization.data(withJSONObject: rawValue, options: [])
+        let decoded = try JSONDecoder.provider.decode(type, from: sectionData)
+        decodedSelectedCount += 1
+        return decoded
+      } catch {
+        failedCategories.insert(category)
+        warnings.append("\(label) could not be read from this backup and were skipped.")
+        return nil
+      }
+    }
+
+    if selection.includeProviders {
+      workspace.providerWorkspace = decodeSection(
+        key: "providerWorkspace",
+        as: ProviderWorkspaceState.self,
+        category: .providers,
+        label: "Connections & Models"
+      )
+    }
+    if selection.includeChats {
+      workspace.conversationWorkspace = decodeSection(
+        key: "conversationWorkspace",
+        as: ConversationWorkspaceState.self,
+        category: .chats,
+        label: "Chats"
+      )
+    }
+    if selection.includeMCP {
+      workspace.mcpWorkspace = decodeSection(
+        key: "mcpWorkspace",
+        as: MCPWorkspaceState.self,
+        category: .mcp,
+        label: "MCP Servers"
+      )
+    }
+    if selection.includeProjects {
+      workspace.projectWorkspace = decodeSection(
+        key: "projectWorkspace",
+        as: ProjectWorkspaceState.self,
+        category: .projects,
+        label: "Projects"
+      )
+    }
+    if selection.includeLibrary {
+      workspace.libraryEntries = decodeSection(
+        key: "libraryEntries",
+        as: [LibraryEntry].self,
+        category: .library,
+        label: "Library files"
+      )
+    }
+    if selection.includePrompts {
+      workspace.preferences = decodeSection(
+        key: "preferences",
+        as: BYOKchatBackupPreferences.self,
+        category: .prompts,
+        label: "Prompts"
+      )
+    }
+    if selection.includeAttachments || selection.includeLibrary {
+      if let rawBlobRecords = root["blobRecords"], !(rawBlobRecords is NSNull) {
+        if JSONSerialization.isValidJSONObject(rawBlobRecords),
+          let sectionData = try? JSONSerialization.data(withJSONObject: rawBlobRecords, options: []),
+          let decoded = try? JSONDecoder.provider.decode([BYOKBackupBlobRecord].self, from: sectionData)
+        {
+          workspace.blobRecords = decoded
+        } else {
+          warnings.append("File metadata could not be read; restored files will use fallback names.")
+        }
+      }
+    }
+
+    if !failedCategories.isEmpty && decodedSelectedCount == 0 {
+      throw ProviderError.invalidRequest(
+        "None of the selected sections could be decoded from this backup."
+      )
+    }
+
+    return (workspace, failedCategories, warnings)
   }
 
   private static func openReadableArchive(at url: URL) throws -> Archive {
@@ -899,5 +1043,47 @@ enum BYOKBackupArchiveIO {
     }
     let ext = (filename as NSString).pathExtension.lowercased()
     return ["txt", "md", "json", "csv", "xml", "html", "css", "js", "ts", "swift", "py", "yaml", "yml", "svg", "log"].contains(ext)
+  }
+
+  static func writeRawArchive(
+    to destinationURL: URL,
+    manifestData: Data,
+    workspaceData: Data,
+    blobs: [String: Data] = [:]
+  ) throws {
+    let fileManager = FileManager.default
+    let stagingDir = fileManager.temporaryDirectory
+      .appendingPathComponent("byok-raw-archive-\(UUID().uuidString)", isDirectory: true)
+    let blobsDir = stagingDir.appendingPathComponent("blobs", isDirectory: true)
+    try fileManager.createDirectory(at: blobsDir, withIntermediateDirectories: true)
+    defer { try? fileManager.removeItem(at: stagingDir) }
+
+    try manifestData.write(
+      to: stagingDir.appendingPathComponent(manifestEntryPath, isDirectory: false),
+      options: .atomic
+    )
+    try workspaceData.write(
+      to: stagingDir.appendingPathComponent(workspaceEntryPath, isDirectory: false),
+      options: .atomic
+    )
+    for (blobID, data) in blobs {
+      try data.write(
+        to: blobsDir.appendingPathComponent(blobID, isDirectory: false),
+        options: .atomic
+      )
+    }
+
+    let stagedArchiveURL = stagingDir.appendingPathComponent("archive.byokchat", isDirectory: false)
+    let archive = try Archive(url: stagedArchiveURL, accessMode: .create)
+    try archive.addEntry(with: manifestEntryPath, relativeTo: stagingDir, compressionMethod: .deflate)
+    try archive.addEntry(with: workspaceEntryPath, relativeTo: stagingDir, compressionMethod: .deflate)
+    for blobID in blobs.keys.sorted() {
+      try archive.addEntry(
+        with: "\(blobsPrefix)\(blobID)",
+        relativeTo: stagingDir,
+        compressionMethod: .none
+      )
+    }
+    try copyStagedArchive(from: stagedArchiveURL, to: destinationURL)
   }
 }

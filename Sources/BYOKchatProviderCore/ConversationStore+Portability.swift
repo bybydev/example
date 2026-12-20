@@ -1,5 +1,11 @@
 import Foundation
 
+struct ConversationImportOutcome: Sendable {
+  var mapping: [ConversationID: ConversationID]
+  var importedCount: Int
+  var skippedCount: Int
+}
+
 extension ConversationStore {
   static let missingAttachmentFallbackContent = "[Attachment unavailable in backup]"
   static let omittedAttachmentFallbackContent = "[Attachment omitted from backup]"
@@ -20,15 +26,72 @@ extension ConversationStore {
   func importWorkspaceState(
     _ imported: ConversationWorkspaceState,
     strategy: ProviderImportStrategy,
-    allowMetadataOnlyAttachments: Bool = false
+    allowMetadataOnlyAttachments: Bool = false,
+    skipStrictValidation: Bool = false,
+    bestEffort: Bool = false
   ) async throws -> [ConversationID: ConversationID] {
+    let outcome = try await importWorkspaceStateWithOutcome(
+      imported,
+      strategy: strategy,
+      allowMetadataOnlyAttachments: allowMetadataOnlyAttachments,
+      skipStrictValidation: skipStrictValidation,
+      bestEffort: bestEffort
+    )
+    return outcome.mapping
+  }
+
+  func importWorkspaceStateWithOutcome(
+    _ imported: ConversationWorkspaceState,
+    strategy: ProviderImportStrategy,
+    allowMetadataOnlyAttachments: Bool = false,
+    skipStrictValidation: Bool = false,
+    bestEffort: Bool = false
+  ) async throws -> ConversationImportOutcome {
     guard imported.schemaVersion == ConversationWorkspaceState.currentSchemaVersion else {
       throw ProviderError.conversationVersionUnsupported(imported.schemaVersion)
     }
-    try WorkspaceImportValidator.validateConversationWorkspace(
-      imported,
-      allowMetadataOnlyAttachments: allowMetadataOnlyAttachments
-    )
+    if !skipStrictValidation && !bestEffort {
+      try WorkspaceImportValidator.validateConversationWorkspace(
+        imported,
+        allowMetadataOnlyAttachments: allowMetadataOnlyAttachments
+      )
+    }
+
+    // Validate and prepare every conversation BEFORE mutating or deleting local chats
+    // so Replace mode never destroys existing data before imported chats are ready.
+    struct PreparedImportItem {
+      let sourceID: ConversationID
+      let fingerprint: String
+      let restored: ChatConversation
+    }
+
+    var preparedItems: [PreparedImportItem] = []
+    preparedItems.reserveCapacity(imported.conversations.count)
+    var skippedCount = 0
+
+    for source in imported.conversations {
+      if bestEffort {
+        do {
+          let restored = try Self.preparePortableConversation(source, bestEffort: true)
+          let fingerprint = try Self.portableFingerprint(source)
+          preparedItems.append(
+            PreparedImportItem(sourceID: source.id, fingerprint: fingerprint, restored: restored)
+          )
+        } catch {
+          skippedCount += 1
+        }
+      } else {
+        let restored = try Self.preparePortableConversation(source, bestEffort: false)
+        let fingerprint = try Self.portableFingerprint(source)
+        preparedItems.append(
+          PreparedImportItem(sourceID: source.id, fingerprint: fingerprint, restored: restored)
+        )
+      }
+    }
+
+    if bestEffort, !imported.conversations.isEmpty, preparedItems.isEmpty {
+      throw ProviderError.invalidRequest("No valid chats could be restored from this backup.")
+    }
 
     let replacing: Bool
     switch strategy {
@@ -45,39 +108,69 @@ extension ConversationStore {
     var fingerprintToID: [String: ConversationID] = [:]
     if !replacing {
       for conversation in current {
-        fingerprintToID[try Self.portableFingerprint(conversation)] = conversation.id
+        if let fingerprint = try? Self.portableFingerprint(conversation) {
+          fingerprintToID[fingerprint] = conversation.id
+        }
       }
     }
 
     var mapping: [ConversationID: ConversationID] = [:]
+    var importedCount = 0
     var didImportAny = false
-    for source in imported.conversations {
-      if !replacing, let existing = existingByID[source.id] {
-        mapping[source.id] = existing.id
+    var lastCommitError: Error?
+
+    for item in preparedItems {
+      if !replacing, let existing = existingByID[item.sourceID] {
+        mapping[item.sourceID] = existing.id
         continue
       }
 
-      let fingerprint = try Self.portableFingerprint(source)
-      if !replacing, let existingID = fingerprintToID[fingerprint] {
-        mapping[source.id] = existingID
+      if !replacing, let existingID = fingerprintToID[item.fingerprint] {
+        mapping[item.sourceID] = existingID
         continue
       }
 
-      let restoredID = try await restorePortableConversation(source)
-      mapping[source.id] = restoredID
-      fingerprintToID[fingerprint] = restoredID
-      didImportAny = true
+      if bestEffort {
+        do {
+          try await commitImportedConversation(item.restored)
+          mapping[item.sourceID] = item.restored.id
+          fingerprintToID[item.fingerprint] = item.restored.id
+          importedCount += 1
+          didImportAny = true
+        } catch {
+          skippedCount += 1
+          lastCommitError = error
+        }
+      } else {
+        try await commitImportedConversation(item.restored)
+        mapping[item.sourceID] = item.restored.id
+        fingerprintToID[item.fingerprint] = item.restored.id
+        importedCount += 1
+        didImportAny = true
+      }
     }
+
+    if bestEffort, importedCount == 0, let lastCommitError, mapping.isEmpty {
+      throw lastCommitError
+    }
+
     if didImportAny {
       try await flushImportedIndex()
       if isFullTextSearchEnabled {
         await reconcileSearchIndex()
       }
     }
-    return mapping
+    return ConversationImportOutcome(
+      mapping: mapping,
+      importedCount: importedCount,
+      skippedCount: skippedCount
+    )
   }
 
-  private func restorePortableConversation(_ source: ChatConversation) async throws -> ConversationID {
+  private static func preparePortableConversation(
+    _ source: ChatConversation,
+    bestEffort: Bool
+  ) throws -> ChatConversation {
     let trimmedTitle = source.title.trimmingCharacters(in: .whitespacesAndNewlines)
     let title = trimmedTitle.isEmpty ? "New Chat" : trimmedTitle
     let draft = source.draftText?.isEmpty == true ? nil : source.draftText
@@ -93,10 +186,14 @@ extension ConversationStore {
         continue
       }
 
-      let trimmedUser = message.content.trimmingCharacters(in: .whitespacesAndNewlines)
+      var trimmedUser = message.content.trimmingCharacters(in: .whitespacesAndNewlines)
       let userAttachments = message.attachments ?? []
-      guard !trimmedUser.isEmpty || !userAttachments.isEmpty else {
-        throw ProviderError.invalidMessages
+      if trimmedUser.isEmpty && userAttachments.isEmpty {
+        if bestEffort {
+          trimmedUser = Self.missingAttachmentFallbackContent
+        } else {
+          throw ProviderError.invalidMessages
+        }
       }
 
       let userMessage = ChatMessage(
@@ -200,7 +297,7 @@ extension ConversationStore {
       }
     }
 
-    let restored = ChatConversation(
+    return ChatConversation(
       id: ConversationID(),
       title: title,
       createdAt: source.createdAt,
@@ -214,8 +311,6 @@ extension ConversationStore {
       lastContextOmittedMessageCount: max(0, source.lastContextOmittedMessageCount),
       draftText: draft
     )
-    try await commitImportedConversation(restored)
-    return restored.id
   }
 
   private static func portableFingerprint(_ conversation: ChatConversation) throws -> String {

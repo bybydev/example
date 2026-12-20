@@ -265,6 +265,10 @@ public actor ProjectAwareDataPortabilityService {
       estimatedMetadataBytes: preview.availability.estimatedMetadataBytes
     )
 
+    let exportedProviderAccountIDs: [ProviderAccountID]? = exportedProviders.map {
+      $0.accounts.map(\.id).sorted { $0.rawValue < $1.rawValue }
+    }
+
     let manifest = BYOKBackupManifest(
       exportedAt: .now,
       sourcePlatform: metadata.platform,
@@ -274,7 +278,8 @@ public actor ProjectAwareDataPortabilityService {
       availability: availability,
       blobCount: allBlobRecords.count,
       totalBlobBytes: allBlobRecords.reduce(0) { $0 + Int64($1.byteCount) },
-      conversationAccountIDs: conversationAccountIDs
+      conversationAccountIDs: conversationAccountIDs,
+      providerAccountIDs: exportedProviderAccountIDs
     )
     let workspace = BYOKBackupArchiveWorkspace(
       providerWorkspace: exportedProviders,
@@ -306,16 +311,36 @@ public actor ProjectAwareDataPortabilityService {
     strategy: ProviderImportStrategy
   ) async -> Bool {
     guard manifest.availability.isAvailable(.chats),
-      manifest.availability.isAvailable(.providers)
+      manifest.availability.isAvailable(.providers),
+      manifest.availability.providerAccountCount > 0
     else { return false }
+
+    let chatAccountIDs = Set(manifest.conversationAccountIDs ?? [])
+    if manifest.conversationAccountIDs != nil, chatAccountIDs.isEmpty {
+      return false
+    }
+
+    let candidateAccountIDs: Set<ProviderAccountID>
+    if let backupProviderAccountIDs = manifest.providerAccountIDs {
+      candidateAccountIDs = chatAccountIDs.intersection(Set(backupProviderAccountIDs))
+      if candidateAccountIDs.isEmpty {
+        return false
+      }
+    } else {
+      if case .replaceExisting = strategy {
+        return true
+      }
+      guard !chatAccountIDs.isEmpty else {
+        return true
+      }
+      candidateAccountIDs = chatAccountIDs
+    }
+
     if case .replaceExisting = strategy {
       return true
     }
-    guard let requiredAccounts = manifest.conversationAccountIDs, !requiredAccounts.isEmpty else {
-      return true
-    }
     let localAccounts = await base.providerAccountIDs()
-    return !Set(requiredAccounts).isSubset(of: localAccounts)
+    return !candidateAccountIDs.isSubset(of: localAccounts)
   }
 
   public func importBackupArchive(
@@ -345,26 +370,46 @@ public actor ProjectAwareDataPortabilityService {
     )
     defer { try? FileManager.default.removeItem(at: extracted.tempDirectoryURL) }
 
+    var warnings = extracted.decodeWarnings
+
+    // Never wipe or mutate a category whose section failed to decode from `workspace.json`.
+    var effectiveSelection = selection
+    if extracted.failedCategories.contains(.providers) { effectiveSelection.includeProviders = false }
+    if extracted.failedCategories.contains(.chats) { effectiveSelection.includeChats = false }
+    if extracted.failedCategories.contains(.projects) { effectiveSelection.includeProjects = false }
+    if extracted.failedCategories.contains(.library) { effectiveSelection.includeLibrary = false }
+    if extracted.failedCategories.contains(.mcp) { effectiveSelection.includeMCP = false }
+    if extracted.failedCategories.contains(.prompts) { effectiveSelection.includePrompts = false }
+
     // Stream extracted blob files into the blob store one at a time before mutating
     // persistent metadata so peak memory stays flat and failed commits only leave
-    // sweepable orphan blobs.
+    // sweepable orphan blobs. One unreadable/unwritable blob is skipped with a warning.
     let metadataByID = Dictionary(
       uniqueKeysWithValues: (extracted.workspace.blobRecords ?? []).map { ($0.id, $0) }
     )
     var restoredBlobIDs: Set<String> = []
+    var failedWriteBlobCount = 0
     let sortedBlobIDs = extracted.extractedBlobURLs.keys.sorted()
     for (index, blobID) in sortedBlobIDs.enumerated() {
       guard let fileURL = extracted.extractedBlobURLs[blobID] else { continue }
-      let bytes = try Data(contentsOf: fileURL, options: .mappedIfSafe)
-      let record = metadataByID[blobID]
-      let blobMetadata = AttachmentBlobMetadata(
-        filename: record?.filename ?? "file",
-        mimeType: record?.mimeType ?? "application/octet-stream",
-        byteCount: bytes.count,
-        createdAt: record?.createdAt ?? extracted.manifest.exportedAt
-      )
-      try await blobs.writeIfAbsent(blobID, data: bytes, metadata: blobMetadata)
-      restoredBlobIDs.insert(blobID)
+      do {
+        let bytes = try Data(contentsOf: fileURL, options: .mappedIfSafe)
+        guard !bytes.isEmpty else {
+          failedWriteBlobCount += 1
+          continue
+        }
+        let record = metadataByID[blobID]
+        let blobMetadata = AttachmentBlobMetadata(
+          filename: record?.filename ?? "file",
+          mimeType: record?.mimeType ?? "application/octet-stream",
+          byteCount: bytes.count,
+          createdAt: record?.createdAt ?? extracted.manifest.exportedAt
+        )
+        try await blobs.writeIfAbsent(blobID, data: bytes, metadata: blobMetadata)
+        restoredBlobIDs.insert(blobID)
+      } catch {
+        failedWriteBlobCount += 1
+      }
       onProgress?(
         BYOKBackupProgress(
           stage: .restoringFiles,
@@ -377,15 +422,19 @@ public actor ProjectAwareDataPortabilityService {
 
     let availableBlobIDs = ((try? await blobs.storedIDs()) ?? []).union(restoredBlobIDs)
 
-    // Prepare conversation workspace respecting `selection.includeAttachments` and
+    var unavailableChatAttachmentCount = 0
+    var unavailableProjectFileCount = 0
+    var unavailableLibraryEntryCount = 0
+
+    // Prepare conversation workspace respecting `effectiveSelection.includeAttachments` and
     // stripping any attachment whose blob was absent from both archive and local store.
     var preparedConversations = extracted.workspace.conversationWorkspace
-    if selection.includeChats, var conversationState = preparedConversations {
+    if effectiveSelection.includeChats, var conversationState = preparedConversations {
       for convIndex in conversationState.conversations.indices {
         for msgIndex in conversationState.conversations[convIndex].messages.indices {
           let message = conversationState.conversations[convIndex].messages[msgIndex]
           guard let attachments = message.attachments, !attachments.isEmpty else { continue }
-          if !selection.includeAttachments {
+          if !effectiveSelection.includeAttachments {
             conversationState.conversations[convIndex].messages[msgIndex].attachments = nil
             if message.role == .user,
               message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -395,6 +444,7 @@ public actor ProjectAwareDataPortabilityService {
             }
           } else {
             let kept = attachments.filter { availableBlobIDs.contains($0.id) }
+            unavailableChatAttachmentCount += attachments.count - kept.count
             conversationState.conversations[convIndex].messages[msgIndex].attachments =
               kept.isEmpty ? nil : kept
             if kept.isEmpty,
@@ -410,29 +460,36 @@ public actor ProjectAwareDataPortabilityService {
       preparedConversations = conversationState
     }
 
-    // Prepare project workspace respecting `selection.includeAttachments` and `selection.includeChats`.
+    // Prepare project workspace respecting `effectiveSelection.includeAttachments` and
+    // `effectiveSelection.includeChats`. Dangling conversation/project links and invalid
+    // presets/files are sanitized best-effort inside `projectPortability.importWorkspace`.
     var preparedProjects = extracted.workspace.projectWorkspace
-    if selection.includeProjects, var projectState = preparedProjects {
-      if !selection.includeChats {
+    if effectiveSelection.includeProjects, var projectState = preparedProjects {
+      if !effectiveSelection.includeChats {
         projectState.conversationProjectIDs = [:]
       }
       for index in projectState.projects.indices {
         guard let files = projectState.projects[index].files, !files.isEmpty else { continue }
-        if !selection.includeAttachments {
+        if !effectiveSelection.includeAttachments {
           projectState.projects[index].files = nil
         } else {
           let kept = files.filter { availableBlobIDs.contains($0.id) }
+          unavailableProjectFileCount += files.count - kept.count
           projectState.projects[index].files = kept.isEmpty ? nil : kept
         }
       }
-      _ = try await ProjectPortabilityService.validatedState(projectState)
-      if selection.includeChats, let conversationState = preparedConversations {
-        try Self.validateProjectConversationReferences(
-          projectState,
-          conversations: conversationState.conversations
-        )
-      }
       preparedProjects = projectState
+    }
+
+    if unavailableChatAttachmentCount > 0 {
+      warnings.append(
+        "\(unavailableChatAttachmentCount) unavailable \(unavailableChatAttachmentCount == 1 ? "attachment was" : "attachments were") omitted."
+      )
+    }
+    if unavailableProjectFileCount > 0 {
+      warnings.append(
+        "\(unavailableProjectFileCount) unavailable project \(unavailableProjectFileCount == 1 ? "file was" : "files were") omitted."
+      )
     }
 
     onProgress?(
@@ -445,10 +502,10 @@ public actor ProjectAwareDataPortabilityService {
     )
 
     // Keep a self-contained Project snapshot whenever Projects or Conversations may change.
-    let shouldMutateProjects = selection.includeProjects && (
+    let shouldMutateProjects = effectiveSelection.includeProjects && (
       preparedProjects != nil || strategy == .replaceExisting
     )
-    let previousProjects = (shouldMutateProjects || selection.includeChats)
+    let previousProjects = (shouldMutateProjects || effectiveSelection.includeChats)
       ? await projectPortability.exportWorkspace()
       : nil
 
@@ -460,8 +517,9 @@ public actor ProjectAwareDataPortabilityService {
         mcpWorkspace: extracted.workspace.mcpWorkspace,
         preferences: extracted.workspace.preferences,
         strategy: strategy,
-        selection: selection,
-        allowMetadataOnlyAttachments: true
+        selection: effectiveSelection,
+        allowMetadataOnlyAttachments: true,
+        bestEffort: true
       )
     } catch let rolledBack as DataPortabilityRolledBackImportError {
       if let previousProjects, !rolledBack.conversationIDMapping.isEmpty {
@@ -469,7 +527,8 @@ public actor ProjectAwareDataPortabilityService {
           _ = try await projectPortability.importWorkspace(
             previousProjects,
             strategy: .replaceExisting,
-            conversationIDMapping: rolledBack.conversationIDMapping
+            conversationIDMapping: rolledBack.conversationIDMapping,
+            bestEffort: true
           )
         } catch let projectRollbackError {
           throw ProviderError.importConflict(
@@ -482,24 +541,29 @@ public actor ProjectAwareDataPortabilityService {
 
     var restoredProjectCount = 0
     var restoredLibraryCount = 0
+    var projectWarnings: [String] = []
 
     do {
       if shouldMutateProjects {
         let projectResult = try await projectPortability.importWorkspace(
           preparedProjects,
           strategy: strategy,
-          conversationIDMapping: transaction.conversationIDMapping
+          conversationIDMapping: transaction.conversationIDMapping,
+          bestEffort: true
         )
         restoredProjectCount = projectResult.importedProjectCount
-      } else if selection.includeChats, case .replaceExisting = strategy {
+        projectWarnings = projectResult.warnings
+      } else if effectiveSelection.includeChats, case .replaceExisting = strategy {
         // Conversations were replaced while Projects were kept: clear stale memberships.
         try await projects.reconcileConversationIDs(Set(transaction.conversationIDMapping.values))
       }
 
-      if selection.includeLibrary, let library {
-        let entriesToRestore = (extracted.workspace.libraryEntries ?? []).filter {
+      if effectiveSelection.includeLibrary, let library {
+        let allEntries = extracted.workspace.libraryEntries ?? []
+        let entriesToRestore = allEntries.filter {
           availableBlobIDs.contains($0.id.rawValue)
         }
+        unavailableLibraryEntryCount = allEntries.count - entriesToRestore.count
         try await library.restoreMetadataEntries(entriesToRestore, strategy: strategy)
         restoredLibraryCount = entriesToRestore.count
       }
@@ -513,7 +577,8 @@ public actor ProjectAwareDataPortabilityService {
             _ = try await projectPortability.importWorkspace(
               previousProjects,
               strategy: .replaceExisting,
-              conversationIDMapping: rollbackMapping
+              conversationIDMapping: rollbackMapping,
+              bestEffort: true
             )
           }
         }
@@ -525,14 +590,31 @@ public actor ProjectAwareDataPortabilityService {
       throw importError
     }
 
+    if unavailableLibraryEntryCount > 0 {
+      warnings.append(
+        "\(unavailableLibraryEntryCount) unavailable Library \(unavailableLibraryEntryCount == 1 ? "file was" : "files were") skipped."
+      )
+    }
+    let totalBlobIssues = extracted.skippedBlobIDs.count + failedWriteBlobCount
+    if totalBlobIssues > 0
+      && unavailableChatAttachmentCount == 0
+      && unavailableProjectFileCount == 0
+      && unavailableLibraryEntryCount == 0
+    {
+      warnings.append(
+        "\(totalBlobIssues) unreadable or oversized backup \(totalBlobIssues == 1 ? "file was" : "files were") skipped."
+      )
+    }
+
     var summary = await base.commitImport(transaction)
     summary.projectCount = restoredProjectCount
     summary.libraryEntryCount = restoredLibraryCount
-    summary.restoredAttachmentCount = selection.includeAttachments
+    summary.restoredAttachmentCount = effectiveSelection.includeAttachments
       ? restoredBlobIDs.subtracting(
         Set((extracted.workspace.libraryEntries ?? []).map { $0.id.rawValue })
       ).count
       : 0
+    summary.warnings = warnings + summary.warnings + projectWarnings
 
     onProgress?(
       BYOKBackupProgress(
@@ -560,19 +642,5 @@ public actor ProjectAwareDataPortabilityService {
       conversationID: conversationID,
       accountLabel: accountLabel
     )
-  }
-
-  private static func validateProjectConversationReferences(
-    _ workspace: ProjectWorkspaceState,
-    conversations: [ChatConversation]
-  ) throws {
-    let conversationIDs = Set(conversations.map { $0.id.rawValue })
-    for conversationID in workspace.conversationProjectIDs.keys {
-      guard conversationIDs.contains(conversationID) else {
-        throw ProviderError.importConflict(
-          "Project settings reference conversation \(conversationID), which is not present in the backup."
-        )
-      }
-    }
   }
 }

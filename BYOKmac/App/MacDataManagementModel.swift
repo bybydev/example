@@ -240,6 +240,7 @@ final class MacDataManagementModel {
         statusMessage =
           "Backup imported, but the app could not refresh its views: \(error.localizedDescription)"
       }
+      await app.sweepOrphanFilesIfIdle()
       await refreshStorageUsage()
 
       if let cleanupWarning = BYOKBackupPolicy.credentialCleanupWarningMessage(

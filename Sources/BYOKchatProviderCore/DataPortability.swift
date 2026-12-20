@@ -268,6 +268,90 @@ public enum BYOKBackupPolicy {
       return try Data(contentsOf: url, options: .mappedIfSafe)
     }.value
   }
+
+  private static let stagedRestoreDirectoryPrefix = "byok-staged-restore-"
+
+  /// Copies a user-selected backup archive into a local temporary directory while
+  /// security-scoped access is active and coordinated with `NSFileCoordinator` (so
+  /// iCloud Drive and third-party File Providers download and vend the file reliably).
+  public static func stageSecurityScopedArchive(from sourceURL: URL) async throws -> URL {
+    try await Task.detached(priority: .userInitiated) {
+      #if canImport(Darwin)
+        let accessed = sourceURL.startAccessingSecurityScopedResource()
+        defer { if accessed { sourceURL.stopAccessingSecurityScopedResource() } }
+      #endif
+
+      let fileManager = FileManager.default
+      let stagingDir = fileManager.temporaryDirectory
+        .appendingPathComponent("\(stagedRestoreDirectoryPrefix)\(UUID().uuidString)", isDirectory: true)
+      try fileManager.createDirectory(at: stagingDir, withIntermediateDirectories: true)
+
+      let rawFilename = sourceURL.lastPathComponent
+      let safeFilename: String
+      if rawFilename.isEmpty || rawFilename == "." || rawFilename == ".."
+        || rawFilename.contains("/") || rawFilename.contains("\\") || rawFilename.contains("\0")
+      {
+        safeFilename = "backup.\(fileExtension)"
+      } else {
+        safeFilename = rawFilename
+      }
+      let stagedURL = stagingDir.appendingPathComponent(safeFilename, isDirectory: false)
+
+      do {
+        #if canImport(Darwin)
+          var coordinatorError: NSError?
+          var copyError: Error?
+          let coordinator = NSFileCoordinator()
+          coordinator.coordinate(readingItemAt: sourceURL, options: [], error: &coordinatorError) {
+            coordinatedURL in
+            do {
+              try streamCopyFile(from: coordinatedURL, to: stagedURL)
+            } catch {
+              copyError = error
+            }
+          }
+          if let coordinatorError { throw coordinatorError }
+          if let copyError { throw copyError }
+        #else
+          try streamCopyFile(from: sourceURL, to: stagedURL)
+        #endif
+        return stagedURL
+      } catch {
+        try? fileManager.removeItem(at: stagingDir)
+        throw error
+      }
+    }.value
+  }
+
+  /// Removes a temporary directory previously created by `stageSecurityScopedArchive(from:)`.
+  public static func cleanupStagedArchive(at stagedURL: URL) {
+    let parentDir = stagedURL.deletingLastPathComponent().standardizedFileURL
+    let tempRoot = FileManager.default.temporaryDirectory.standardizedFileURL
+    guard parentDir.deletingLastPathComponent().path == tempRoot.path,
+      parentDir.lastPathComponent.hasPrefix(stagedRestoreDirectoryPrefix)
+    else { return }
+    try? FileManager.default.removeItem(at: parentDir)
+  }
+
+  private static func streamCopyFile(from sourceURL: URL, to destinationURL: URL) throws {
+    let fileManager = FileManager.default
+    if !fileManager.fileExists(atPath: destinationURL.path) {
+      guard fileManager.createFile(atPath: destinationURL.path, contents: nil) else {
+        throw ProviderError.invalidRequest("Could not create temporary staging file for backup restore.")
+      }
+    }
+    let reader = try FileHandle(forReadingFrom: sourceURL)
+    defer { try? reader.close() }
+    let writer = try FileHandle(forWritingTo: destinationURL)
+    defer { try? writer.close() }
+    try writer.truncate(atOffset: 0)
+    let chunkSize = 262_144
+    while true {
+      let chunk = try reader.read(upToCount: chunkSize) ?? Data()
+      if chunk.isEmpty { break }
+      try writer.write(contentsOf: chunk)
+    }
+  }
 }
 
 public struct BYOKchatBackupPreferences: Codable, Sendable, Equatable {
@@ -334,6 +418,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
   public var importedMCPServerNames: [String]
   public var credentialCleanupFailures: [ProviderAccountID]
   public var mcpCredentialCleanupFailures: [MCPServerID]
+  public var warnings: [String]
 
   public init(
     providerCount: Int,
@@ -349,7 +434,8 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
     importedAccountLabels: [String] = [],
     importedMCPServerNames: [String] = [],
     credentialCleanupFailures: [ProviderAccountID] = [],
-    mcpCredentialCleanupFailures: [MCPServerID] = []
+    mcpCredentialCleanupFailures: [MCPServerID] = [],
+    warnings: [String] = []
   ) {
     self.providerCount = providerCount
     self.accountCount = accountCount
@@ -365,6 +451,7 @@ public struct BYOKchatImportSummary: Sendable, Equatable {
     self.importedMCPServerNames = importedMCPServerNames
     self.credentialCleanupFailures = credentialCleanupFailures
     self.mcpCredentialCleanupFailures = mcpCredentialCleanupFailures
+    self.warnings = warnings
   }
 }
 
@@ -506,28 +593,57 @@ public actor DataPortabilityService {
     preferences importedPreferences: BYOKchatBackupPreferences?,
     strategy: ProviderImportStrategy,
     selection: BYOKBackupSelection,
-    allowMetadataOnlyAttachments: Bool
+    allowMetadataOnlyAttachments: Bool,
+    bestEffort: Bool = false
   ) async throws -> DataPortabilityImportTransaction {
     let shouldImportProviders = selection.includeProviders && importedProviders != nil
     let shouldImportChats = selection.includeChats && importedConversations != nil
     let shouldImportMCP = selection.includeMCP && mcp != nil && (
       importedMCP != nil || strategy == .replaceExisting
     )
+    let shouldReconcileMCPOnChatReplace =
+      !shouldImportMCP && shouldImportChats && strategy == .replaceExisting && mcp != nil
 
+    var warnings: [String] = []
+
+    let preparedProviders: ProviderWorkspaceState?
     if let importedProviders, shouldImportProviders {
       guard importedProviders.schemaVersion == ProviderWorkspaceState.currentSchemaVersion else {
         throw ProviderError.invalidRequest("The backup contains an unsupported provider workspace version.")
       }
-      try WorkspaceImportValidator.validateProviderWorkspace(importedProviders)
+      if bestEffort {
+        let sanitized = WorkspaceImportValidator.sanitizeProviderWorkspace(importedProviders)
+        preparedProviders = sanitized.state
+        warnings.append(contentsOf: sanitized.warnings)
+      } else {
+        try WorkspaceImportValidator.validateProviderWorkspace(importedProviders)
+        preparedProviders = importedProviders
+      }
+    } else {
+      preparedProviders = nil
     }
+
+    let preparedConversations: ConversationWorkspaceState?
     if let importedConversations, shouldImportChats {
       guard importedConversations.schemaVersion == ConversationWorkspaceState.currentSchemaVersion else {
         throw ProviderError.invalidRequest("The backup contains an unsupported conversation workspace version.")
       }
-      try WorkspaceImportValidator.validateConversationWorkspace(
-        importedConversations,
-        allowMetadataOnlyAttachments: allowMetadataOnlyAttachments
-      )
+      if bestEffort {
+        let sanitized = WorkspaceImportValidator.sanitizeConversationWorkspace(
+          importedConversations,
+          allowMetadataOnlyAttachments: allowMetadataOnlyAttachments
+        )
+        preparedConversations = sanitized.state
+        warnings.append(contentsOf: sanitized.warnings)
+      } else {
+        try WorkspaceImportValidator.validateConversationWorkspace(
+          importedConversations,
+          allowMetadataOnlyAttachments: allowMetadataOnlyAttachments
+        )
+        preparedConversations = importedConversations
+      }
+    } else {
+      preparedConversations = nil
     }
 
     let preparedMCP: MCPWorkspaceState?
@@ -539,30 +655,46 @@ public actor DataPortabilityService {
       if !shouldImportChats {
         candidateMCP.chatConfigurations = nil
       }
-      try MCPWorkspaceStore.validate(candidateMCP)
-      if shouldImportChats, let importedConversations {
-        try validateMCPConversationReferences(
+      if bestEffort {
+        let validChatIDs = shouldImportChats
+          ? preparedConversations.map { Set($0.conversations.map { $0.id.rawValue }) }
+          : nil
+        let sanitized = MCPWorkspaceStore.sanitizedForImport(
           candidateMCP,
-          conversations: importedConversations.conversations
+          validConversationIDs: validChatIDs
         )
+        preparedMCP = sanitized.state
+        warnings.append(contentsOf: sanitized.warnings)
+      } else {
+        try MCPWorkspaceStore.validate(candidateMCP)
+        if shouldImportChats, let preparedConversations {
+          try validateMCPConversationReferences(
+            candidateMCP,
+            conversations: preparedConversations.conversations
+          )
+        }
+        preparedMCP = candidateMCP
       }
-      preparedMCP = candidateMCP
     } else {
       preparedMCP = nil
     }
 
-    // Validate conversation -> account referential integrity across both selected and
-    // untouched workspaces so selective imports can never orphan conversations.
+    let existingLocalAccountIDs = Set(await providers.allAccounts().map(\.id))
+    let existingLocalMCPServerIDs = Set(await mcp?.allServers().map(\.id) ?? [])
+
+    // Validate conversation -> account referential integrity. In resilient backup restore
+    // (`bestEffort`), missing accounts (e.g. deleted connections) are permitted while real
+    // providerID mismatches against an existing account still fail strictly.
     let effectiveAccounts: [ProviderAccount]
-    if shouldImportProviders, let importedProviders {
+    if shouldImportProviders, let preparedProviders {
       switch strategy {
       case .replaceExisting:
-        effectiveAccounts = importedProviders.accounts
+        effectiveAccounts = preparedProviders.accounts
       case .keepExisting:
         var values = Dictionary(
           uniqueKeysWithValues: await providers.allAccounts().map { ($0.id, $0) }
         )
-        for account in importedProviders.accounts where values[account.id] == nil {
+        for account in preparedProviders.accounts where values[account.id] == nil {
           values[account.id] = account
         }
         effectiveAccounts = Array(values.values)
@@ -571,16 +703,18 @@ public actor DataPortabilityService {
       effectiveAccounts = await providers.allAccounts()
     }
 
-    if shouldImportChats, let importedConversations {
+    if shouldImportChats, let preparedConversations {
       try WorkspaceImportValidator.validateConversationTargets(
-        importedConversations.conversations,
-        accounts: effectiveAccounts
+        preparedConversations.conversations,
+        accounts: effectiveAccounts,
+        allowMissingAccounts: bestEffort
       )
     }
     if shouldImportProviders, !shouldImportChats, case .replaceExisting = strategy {
       try WorkspaceImportValidator.validateConversationTargets(
         await conversations.allConversations(),
-        accounts: effectiveAccounts
+        accounts: effectiveAccounts,
+        allowMissingAccounts: bestEffort
       )
     }
 
@@ -588,35 +722,57 @@ public actor DataPortabilityService {
     let previousConversations = shouldImportChats
       ? await conversations.exportWorkspaceState(excludingEmptyIOSPlaceholders: false)
       : nil
-    let previousMCP = shouldImportMCP ? try await mcp?.exportConfiguration() : nil
+    let previousMCP = (shouldImportMCP || shouldReconcileMCPOnChatReplace)
+      ? try await mcp?.exportConfiguration()
+      : nil
     let previousAccountIDs = shouldImportProviders ? await providers.allAccounts().map(\.id) : []
     let previousMCPServerIDs = shouldImportMCP ? (await mcp?.allServers().map(\.id) ?? []) : []
 
     var conversationIDMapping: [ConversationID: ConversationID] = [:]
+    var importedConversationCount = 0
 
     do {
-      if shouldImportProviders, let importedProviders {
-        let providerData = try JSONEncoder.providerEncoder.encode(importedProviders)
+      if shouldImportProviders, let preparedProviders {
+        let providerData = try JSONEncoder.providerEncoder.encode(preparedProviders)
         try await providers.importConfiguration(providerData, strategy: strategy)
       }
-      if shouldImportChats, let importedConversations {
-        conversationIDMapping = try await conversations.importWorkspaceState(
-          importedConversations,
+      if shouldImportChats, let preparedConversations {
+        let outcome = try await conversations.importWorkspaceStateWithOutcome(
+          preparedConversations,
           strategy: strategy,
-          allowMetadataOnlyAttachments: allowMetadataOnlyAttachments
+          allowMetadataOnlyAttachments: allowMetadataOnlyAttachments,
+          bestEffort: bestEffort
         )
+        conversationIDMapping = outcome.mapping
+        importedConversationCount = outcome.importedCount
+        if outcome.skippedCount > 0 {
+          warnings.append(
+            "\(outcome.skippedCount) unreadable \(outcome.skippedCount == 1 ? "chat was" : "chats were") skipped."
+          )
+        }
       }
       if shouldImportMCP, let mcp {
         if let preparedMCP {
-          let remappedMCP = shouldImportChats
-            ? try remapMCPWorkspace(preparedMCP, conversationIDMapping: conversationIDMapping)
-            : preparedMCP
+          let remappedMCP: MCPWorkspaceState
+          if shouldImportChats {
+            let remapResult = try remapMCPWorkspace(
+              preparedMCP,
+              conversationIDMapping: conversationIDMapping,
+              bestEffort: bestEffort
+            )
+            remappedMCP = remapResult.state
+            warnings.append(contentsOf: remapResult.warnings)
+          } else {
+            remappedMCP = preparedMCP
+          }
           let mcpData = try JSONEncoder.providerEncoder.encode(remappedMCP)
           try await mcp.importConfiguration(mcpData, strategy: strategy)
         } else if case .replaceExisting = strategy {
           let empty = try JSONEncoder.providerEncoder.encode(MCPWorkspaceState())
           try await mcp.importConfiguration(empty, strategy: .replaceExisting)
         }
+      } else if shouldReconcileMCPOnChatReplace, let mcp {
+        try await mcp.reconcileConversationIDs(Set(conversationIDMapping.values))
       }
     } catch let importError {
       let rollbackMapping: [ConversationID: ConversationID]
@@ -637,26 +793,53 @@ public actor DataPortabilityService {
       )
     }
 
-    let importedAccountLabels = shouldImportProviders
-      ? (importedProviders?.accounts.map(\.label) ?? [])
-      : []
-    let importedMCPServerNames = shouldImportMCP
-      ? (preparedMCP?.servers.filter { $0.authentication.kind != .none }.map(\.name) ?? [])
-      : []
+    let newlyEffectiveAccounts: [ProviderAccount]
+    if shouldImportProviders, let preparedProviders {
+      switch strategy {
+      case .replaceExisting:
+        newlyEffectiveAccounts = preparedProviders.accounts
+      case .keepExisting:
+        newlyEffectiveAccounts = preparedProviders.accounts.filter {
+          !existingLocalAccountIDs.contains($0.id)
+        }
+      }
+    } else {
+      newlyEffectiveAccounts = []
+    }
+
+    let newlyEffectiveMCPServers: [MCPRemoteServer]
+    if shouldImportMCP, let preparedMCP {
+      switch strategy {
+      case .replaceExisting:
+        newlyEffectiveMCPServers = preparedMCP.servers
+      case .keepExisting:
+        newlyEffectiveMCPServers = preparedMCP.servers.filter {
+          !existingLocalMCPServerIDs.contains($0.id)
+        }
+      }
+    } else {
+      newlyEffectiveMCPServers = []
+    }
+
+    let importedAccountLabels = newlyEffectiveAccounts.map(\.label)
+    let importedMCPServerNames = newlyEffectiveMCPServers
+      .filter { $0.authentication.kind != .none }
+      .map(\.name)
 
     return DataPortabilityImportTransaction(
       summary: BYOKchatImportSummary(
-        providerCount: shouldImportProviders ? (importedProviders?.customProviders.count ?? 0) : 0,
-        accountCount: shouldImportProviders ? (importedProviders?.accounts.count ?? 0) : 0,
-        conversationCount: shouldImportChats ? (importedConversations?.conversations.count ?? 0) : 0,
-        mcpServerCount: shouldImportMCP ? (preparedMCP?.servers.count ?? 0) : 0,
+        providerCount: shouldImportProviders ? (preparedProviders?.customProviders.count ?? 0) : 0,
+        accountCount: newlyEffectiveAccounts.count,
+        conversationCount: shouldImportChats ? importedConversationCount : 0,
+        mcpServerCount: newlyEffectiveMCPServers.count,
         defaultSystemPrompt: selection.includePrompts ? (importedPreferences?.defaultSystemPrompt ?? "") : "",
         globalPromptPresets: selection.includePrompts
           ? (importedPreferences?.resolvedGlobalPromptPresets ?? [])
           : [],
         restoredPrompts: selection.includePrompts && importedPreferences != nil,
         importedAccountLabels: importedAccountLabels,
-        importedMCPServerNames: importedMCPServerNames
+        importedMCPServerNames: importedMCPServerNames,
+        warnings: warnings
       ),
       conversationIDMapping: conversationIDMapping,
       previousProviders: previousProviders,
@@ -765,7 +948,9 @@ public actor DataPortabilityService {
     if let previousConversations {
       rollbackMapping = try await conversations.importWorkspaceState(
         previousConversations,
-        strategy: .replaceExisting
+        strategy: .replaceExisting,
+        skipStrictValidation: true,
+        bestEffort: true
       )
     }
     if let mcp, let previousMCP {
@@ -774,8 +959,9 @@ public actor DataPortabilityService {
       if previousConversations != nil {
         remappedPreviousMCP = try remapMCPWorkspace(
           previousMCPState,
-          conversationIDMapping: rollbackMapping
-        )
+          conversationIDMapping: rollbackMapping,
+          bestEffort: true
+        ).state
       } else {
         remappedPreviousMCP = previousMCPState
       }
@@ -825,20 +1011,31 @@ public actor DataPortabilityService {
 
   private func remapMCPWorkspace(
     _ workspace: MCPWorkspaceState,
-    conversationIDMapping: [ConversationID: ConversationID]
-  ) throws -> MCPWorkspaceState {
+    conversationIDMapping: [ConversationID: ConversationID],
+    bestEffort: Bool = false
+  ) throws -> (state: MCPWorkspaceState, warnings: [String]) {
     var result = workspace
-    guard let sourceConfigurations = workspace.chatConfigurations else { return result }
+    guard let sourceConfigurations = workspace.chatConfigurations else { return (result, []) }
 
     var remapped: [String: MCPChatToolConfiguration] = [:]
+    var droppedUnmapped = 0
+    var skippedCollisions = 0
     for (sourceIDValue, configuration) in sourceConfigurations {
       let sourceID = ConversationID(rawValue: sourceIDValue)
       guard let destinationID = conversationIDMapping[sourceID] else {
+        if bestEffort {
+          droppedUnmapped += 1
+          continue
+        }
         throw ProviderError.importConflict(
           "MCP tool settings could not be mapped to restored conversation \(sourceIDValue)."
         )
       }
       if let existing = remapped[destinationID.rawValue], existing != configuration {
+        if bestEffort {
+          skippedCollisions += 1
+          continue
+        }
         throw ProviderError.importConflict(
           "Multiple imported MCP tool settings map to the same restored conversation."
         )
@@ -846,7 +1043,19 @@ public actor DataPortabilityService {
       remapped[destinationID.rawValue] = configuration
     }
     result.chatConfigurations = remapped.isEmpty ? nil : remapped
-    return result
+
+    var warnings: [String] = []
+    if droppedUnmapped > 0 {
+      warnings.append(
+        "\(droppedUnmapped) unmapped MCP chat \(droppedUnmapped == 1 ? "setting was" : "settings were") removed."
+      )
+    }
+    if skippedCollisions > 0 {
+      warnings.append(
+        "\(skippedCollisions) duplicate MCP chat \(skippedCollisions == 1 ? "setting was" : "settings were") merged using the existing configuration."
+      )
+    }
+    return (result, warnings)
   }
 
   private func removeMCPCredentialsBestEffort(serverIDs: [MCPServerID]) async -> [MCPServerID] {

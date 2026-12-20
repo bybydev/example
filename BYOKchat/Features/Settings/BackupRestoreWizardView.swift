@@ -372,6 +372,9 @@ struct BackupRestoreWizardSheet: View {
     .task {
       await loadManifest()
     }
+    .onDisappear {
+      BYOKBackupPolicy.cleanupStagedArchive(at: archiveURL)
+    }
     .alert("Replace selected local data?", isPresented: $confirmReplace) {
       Button("Cancel", role: .cancel) {}
       Button("Replace", role: .destructive) {
@@ -581,6 +584,14 @@ struct BackupRestoreWizardSheet: View {
       .listRowBackground(theme.surfaceColor)
 
       Section("Restored") {
+        let hasRestoredItems =
+          summary.accountCount > 0
+          || summary.conversationCount > 0
+          || summary.restoredAttachmentCount > 0
+          || summary.projectCount > 0
+          || summary.libraryEntryCount > 0
+          || summary.mcpServerCount > 0
+          || summary.restoredPrompts
         if summary.accountCount > 0 {
           LabeledContent("Connections", value: "\(summary.accountCount)")
         }
@@ -605,6 +616,11 @@ struct BackupRestoreWizardSheet: View {
             : "\(summary.globalPromptPresets.count) saved"
           LabeledContent("Prompts", value: label)
         }
+        if !hasRestoredItems {
+          Text("No new items needed to be added.")
+            .font(.subheadline)
+            .foregroundStyle(theme.secondaryForegroundColor)
+        }
       }
       .listRowBackground(theme.surfaceColor)
 
@@ -625,11 +641,24 @@ struct BackupRestoreWizardSheet: View {
         .listRowBackground(theme.surfaceColor)
       }
 
-      if let cleanupWarning {
+      if !summary.warnings.isEmpty || cleanupWarning != nil {
         Section("Attention") {
-          Text(cleanupWarning)
-            .font(.caption)
-            .foregroundStyle(Color.orange)
+          ForEach(Array(summary.warnings.enumerated()), id: \.offset) { _, warning in
+            Label {
+              Text(warning)
+                .font(.caption)
+                .foregroundStyle(Color.orange)
+            } icon: {
+              Image(systemName: "exclamationmark.triangle.fill")
+                .font(.caption)
+                .foregroundStyle(Color.orange)
+            }
+          }
+          if let cleanupWarning {
+            Text(cleanupWarning)
+              .font(.caption)
+              .foregroundStyle(Color.orange)
+          }
         }
         .listRowBackground(theme.surfaceColor)
       }

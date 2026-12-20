@@ -365,6 +365,8 @@ final class MacAppModel {
 
     let conversations = await conversationStore.conversationSummaries()
     let validConversationIDs = Set(conversations.map(\.id))
+    preferences.prunePinnedConversations(keeping: validConversationIDs)
+    MacSidebarPinStore.prune(keeping: validConversationIDs, in: .standard)
     try? await pendingStore.pruneConversationKeys(keeping: validConversationIDs)
     if quickChat.isTemporary {
       if let tempID = quickChat.conversationID {

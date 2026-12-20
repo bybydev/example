@@ -1,5 +1,15 @@
 import Foundation
 
+public struct SanitizedImportResult<State: Sendable>: Sendable {
+  public var state: State
+  public var warnings: [String]
+
+  public init(state: State, warnings: [String] = []) {
+    self.state = state
+    self.warnings = warnings
+  }
+}
+
 public enum WorkspaceImportValidator {
   private struct AccountModelKey: Hashable {
     var accountID: ProviderAccountID
@@ -223,7 +233,8 @@ public enum WorkspaceImportValidator {
 
   public static func validateConversationTargets(
     _ conversations: [ChatConversation],
-    accounts: [ProviderAccount]
+    accounts: [ProviderAccount],
+    allowMissingAccounts: Bool = false
   ) throws {
     try requireUnique(
       accounts,
@@ -233,6 +244,9 @@ public enum WorkspaceImportValidator {
     let accountsByID = Dictionary(uniqueKeysWithValues: accounts.map { ($0.id, $0) })
     for conversation in conversations {
       guard let account = accountsByID[conversation.accountID] else {
+        if allowMissingAccounts {
+          continue
+        }
         throw ProviderError.importConflict(
           "Conversation \(conversation.title) references unknown provider account \(conversation.accountID.rawValue)."
         )
@@ -243,6 +257,410 @@ public enum WorkspaceImportValidator {
         )
       }
     }
+  }
+
+  public static func sanitizeProviderWorkspace(
+    _ workspace: ProviderWorkspaceState
+  ) -> SanitizedImportResult<ProviderWorkspaceState> {
+    var result = workspace
+    let builtInByID = Dictionary(uniqueKeysWithValues: BuiltInProviders.all.map { ($0.id, $0) })
+
+    var skippedCustomProviders = 0
+    var skippedAccounts = 0
+    var droppedOrphanModels = 0
+    var repairedModelCapabilities = 0
+    var repairedDefaults = 0
+    var strippedAccountHeaders = 0
+
+    func sanitizedModel(_ model: ProviderModel) -> ProviderModel {
+      var value = model
+      var repaired = false
+      if let cw = value.contextWindow, cw <= 0 {
+        value.contextWindow = nil
+        repaired = true
+      }
+      if let maxOut = value.maxOutputTokens, maxOut <= 0 {
+        value.maxOutputTokens = nil
+        repaired = true
+      }
+      if value.capabilityEvidence != nil {
+        do {
+          try validateCapabilityEvidence(value)
+        } catch {
+          value.capabilityEvidence = nil
+          repaired = true
+        }
+      }
+      if repaired {
+        repairedModelCapabilities += 1
+      }
+      return value
+    }
+
+    var seenCustomProviderIDs: Set<ProviderID> = []
+    var cleanCustomProviders: [ProviderDefinition] = []
+    for var definition in workspace.customProviders {
+      guard seenCustomProviderIDs.insert(definition.id).inserted else {
+        skippedCustomProviders += 1
+        continue
+      }
+      guard !definition.isBuiltIn else {
+        skippedCustomProviders += 1
+        continue
+      }
+      do {
+        try ProviderRegistry.validate(definition)
+      } catch {
+        skippedCustomProviders += 1
+        continue
+      }
+
+      var seenSeedIDs: Set<ModelID> = []
+      var cleanSeeds: [ProviderModel] = []
+      for model in definition.seedModels {
+        guard model.providerID == definition.id,
+          seenSeedIDs.insert(model.id).inserted
+        else {
+          droppedOrphanModels += 1
+          continue
+        }
+        cleanSeeds.append(sanitizedModel(model))
+      }
+      definition.seedModels = cleanSeeds
+      cleanCustomProviders.append(definition)
+    }
+    result.customProviders = cleanCustomProviders
+
+    var seenAccountIDs: Set<ProviderAccountID> = []
+    var cleanAccounts: [ProviderAccount] = []
+    for var account in workspace.accounts {
+      guard seenAccountIDs.insert(account.id).inserted else {
+        skippedAccounts += 1
+        continue
+      }
+      guard !account.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        skippedAccounts += 1
+        continue
+      }
+
+      let definition: ProviderDefinition
+      if account.kind == .openAICompatible {
+        guard account.baseURLOverride != nil else {
+          skippedAccounts += 1
+          continue
+        }
+        definition = account.definition
+      } else {
+        guard let expectedProviderID = account.kind.defaultProviderID,
+          expectedProviderID == account.providerID,
+          let builtIn = builtInByID[expectedProviderID]
+        else {
+          skippedAccounts += 1
+          continue
+        }
+        definition = builtIn
+      }
+
+      if let baseURL = account.baseURLOverride {
+        do {
+          try ProviderHTTP.validateBaseURL(
+            baseURL,
+            allowsLocalHTTP: definition.allowsLocalHTTP
+              || (account.kind == .openAICompatible && isPrivateNetworkURL(baseURL))
+          )
+        } catch {
+          skippedAccounts += 1
+          continue
+        }
+      }
+
+      if account.kind == .openAICompatible,
+        let auth = account.authChoice,
+        case .header(let name) = auth,
+        ProviderHTTP.isForbiddenCustomHeader(name)
+      {
+        skippedAccounts += 1
+        continue
+      }
+
+      let filteredHeaders = account.additionalHeaders.filter {
+        !ProviderHTTP.isForbiddenCustomHeader($0.key)
+      }
+      if filteredHeaders.count != account.additionalHeaders.count {
+        strippedAccountHeaders += account.additionalHeaders.count - filteredHeaders.count
+        account.additionalHeaders = filteredHeaders
+      }
+
+      cleanAccounts.append(account)
+    }
+    result.accounts = cleanAccounts
+
+    let validAccountsByID = Dictionary(uniqueKeysWithValues: cleanAccounts.map { ($0.id, $0) })
+
+    var seenModelKeys: Set<AccountModelKey> = []
+    var cleanModelRecords: [AccountModelRecord] = []
+    for var record in workspace.modelRecords {
+      let key = AccountModelKey(accountID: record.accountID, modelID: record.model.id)
+      guard seenModelKeys.insert(key).inserted else {
+        droppedOrphanModels += 1
+        continue
+      }
+      guard let account = validAccountsByID[record.accountID],
+        record.model.providerID == account.providerID
+      else {
+        droppedOrphanModels += 1
+        continue
+      }
+      record.model = sanitizedModel(record.model)
+      cleanModelRecords.append(record)
+    }
+    result.modelRecords = cleanModelRecords
+
+    if let defaultAccountID = result.defaultAccountID,
+      validAccountsByID[defaultAccountID] == nil
+    {
+      result.defaultAccountID = nil
+      repairedDefaults += 1
+    }
+
+    var cleanProviderDefaults: [String: String] = [:]
+    for (providerValue, accountValue) in result.providerDefaultAccountIDs {
+      let accountID = ProviderAccountID(rawValue: accountValue)
+      if let account = validAccountsByID[accountID], account.providerID.rawValue == providerValue {
+        cleanProviderDefaults[providerValue] = accountValue
+      } else {
+        repairedDefaults += 1
+      }
+    }
+    result.providerDefaultAccountIDs = cleanProviderDefaults
+
+    var warnings: [String] = []
+    if skippedCustomProviders > 0 {
+      warnings.append(
+        "\(skippedCustomProviders) invalid custom \(skippedCustomProviders == 1 ? "provider was" : "providers were") skipped."
+      )
+    }
+    if skippedAccounts > 0 {
+      warnings.append(
+        "\(skippedAccounts) invalid \(skippedAccounts == 1 ? "connection was" : "connections were") skipped."
+      )
+    }
+    if strippedAccountHeaders > 0 {
+      warnings.append(
+        "\(strippedAccountHeaders) unsupported connection \(strippedAccountHeaders == 1 ? "header was" : "headers were") removed."
+      )
+    }
+    if droppedOrphanModels > 0 {
+      warnings.append(
+        "\(droppedOrphanModels) orphaned model \(droppedOrphanModels == 1 ? "record was" : "records were") removed."
+      )
+    }
+    if repairedModelCapabilities > 0 {
+      warnings.append(
+        "\(repairedModelCapabilities) model capability \(repairedModelCapabilities == 1 ? "entry was" : "entries were") repaired."
+      )
+    }
+    if repairedDefaults > 0 {
+      warnings.append(
+        "\(repairedDefaults) stale default connection \(repairedDefaults == 1 ? "reference was" : "references were") cleared."
+      )
+    }
+    return SanitizedImportResult(state: result, warnings: warnings)
+  }
+
+  public static func sanitizeConversationWorkspace(
+    _ workspace: ConversationWorkspaceState,
+    allowMetadataOnlyAttachments: Bool = false
+  ) -> SanitizedImportResult<ConversationWorkspaceState> {
+    var result = workspace
+    var seenConversationIDs: Set<ConversationID> = []
+    var seenMessageIDs: Set<ChatMessageID> = []
+
+    var skippedDuplicateConversations = 0
+    var deduplicatedMessageIDs = 0
+    var droppedAttachments = 0
+    var repairedEmptyMessages = 0
+    var droppedToolRounds = 0
+    var droppedContinuations = 0
+
+    func sanitizedContinuation(_ continuation: ProviderToolContinuation?) -> ProviderToolContinuation? {
+      guard let continuation else { return nil }
+      let byteCount = continuation.payload.compactJSONString().utf8.count
+      guard byteCount <= 1_024 * 1_024 else {
+        droppedContinuations += 1
+        return nil
+      }
+      return continuation
+    }
+
+    func sanitizedToolRounds(_ rounds: [ChatToolRound]) -> [ChatToolRound] {
+      var seenRoundIDs: Set<String> = []
+      var cleanRounds: [ChatToolRound] = []
+      for var round in rounds {
+        guard cleanRounds.count < 8 else {
+          droppedToolRounds += 1
+          continue
+        }
+        guard seenRoundIDs.insert(round.id).inserted else {
+          droppedToolRounds += 1
+          continue
+        }
+        guard !round.calls.isEmpty, round.calls.count <= 32 else {
+          droppedToolRounds += 1
+          continue
+        }
+        var seenCallIDs: Set<String> = []
+        var callsByID: [String: ChatToolCall] = [:]
+        var callsValid = true
+        for call in round.calls {
+          guard !call.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            !call.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            seenCallIDs.insert(call.id).inserted
+          else {
+            callsValid = false
+            break
+          }
+          callsByID[call.id] = call
+        }
+        guard callsValid else {
+          droppedToolRounds += 1
+          continue
+        }
+
+        var seenResultIDs: Set<String> = []
+        var resultsValid = true
+        for resultItem in round.results {
+          guard !resultItem.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            seenResultIDs.insert(resultItem.callID).inserted,
+            callsByID[resultItem.callID]?.name == resultItem.name
+          else {
+            resultsValid = false
+            break
+          }
+        }
+        guard resultsValid, seenResultIDs == seenCallIDs else {
+          droppedToolRounds += 1
+          continue
+        }
+
+        round.providerContinuation = sanitizedContinuation(round.providerContinuation)
+        cleanRounds.append(round)
+      }
+      return cleanRounds
+    }
+
+    var cleanConversations: [ChatConversation] = []
+    cleanConversations.reserveCapacity(workspace.conversations.count)
+
+    for var conversation in workspace.conversations {
+      guard seenConversationIDs.insert(conversation.id).inserted else {
+        skippedDuplicateConversations += 1
+        continue
+      }
+
+      for msgIndex in conversation.messages.indices {
+        var message = conversation.messages[msgIndex]
+        if !seenMessageIDs.insert(message.id).inserted {
+          message.id = ChatMessageID()
+          seenMessageIDs.insert(message.id)
+          deduplicatedMessageIDs += 1
+        }
+
+        if let attachments = message.attachments, !attachments.isEmpty {
+          var seenAttachmentIDs: Set<String> = []
+          var keptAttachments: [ChatAttachment] = []
+          var totalBytes = 0
+          for var attachment in attachments {
+            guard keptAttachments.count < 8 else {
+              droppedAttachments += 1
+              continue
+            }
+            guard seenAttachmentIDs.insert(attachment.id).inserted else {
+              droppedAttachments += 1
+              continue
+            }
+            let hasBytes = allowMetadataOnlyAttachments
+              ? attachment.byteCount > 0
+              : !attachment.data.isEmpty
+            guard hasBytes,
+              attachment.byteCount <= 20 * 1_024 * 1_024,
+              totalBytes + attachment.byteCount <= 40 * 1_024 * 1_024
+            else {
+              droppedAttachments += 1
+              continue
+            }
+            if attachment.filename.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+              attachment.filename = "file"
+            }
+            if attachment.mimeType.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+              attachment.mimeType = "application/octet-stream"
+            }
+            totalBytes += attachment.byteCount
+            keptAttachments.append(attachment)
+          }
+          message.attachments = keptAttachments.isEmpty ? nil : keptAttachments
+        }
+
+        message.providerContinuation = sanitizedContinuation(message.providerContinuation)
+
+        if let rounds = message.toolRounds, !rounds.isEmpty {
+          if message.role == .user {
+            droppedToolRounds += rounds.count
+            message.toolRounds = nil
+          } else {
+            let cleanRounds = sanitizedToolRounds(rounds)
+            message.toolRounds = cleanRounds.isEmpty ? nil : cleanRounds
+          }
+        }
+
+        if message.role == .user,
+          message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+          (message.attachments ?? []).isEmpty
+        {
+          message.content = ConversationStore.missingAttachmentFallbackContent
+          repairedEmptyMessages += 1
+        }
+
+        conversation.messages[msgIndex] = message
+      }
+
+      cleanConversations.append(conversation)
+    }
+
+    result.conversations = cleanConversations
+
+    var warnings: [String] = []
+    if skippedDuplicateConversations > 0 {
+      warnings.append(
+        "\(skippedDuplicateConversations) duplicate \(skippedDuplicateConversations == 1 ? "chat was" : "chats were") skipped."
+      )
+    }
+    if deduplicatedMessageIDs > 0 {
+      warnings.append(
+        "\(deduplicatedMessageIDs) duplicate message \(deduplicatedMessageIDs == 1 ? "ID was" : "IDs were") repaired."
+      )
+    }
+    if droppedAttachments > 0 {
+      warnings.append(
+        "\(droppedAttachments) invalid or oversized \(droppedAttachments == 1 ? "attachment was" : "attachments were") omitted."
+      )
+    }
+    if repairedEmptyMessages > 0 {
+      warnings.append(
+        "\(repairedEmptyMessages) empty user \(repairedEmptyMessages == 1 ? "message was" : "messages were") repaired with placeholder text."
+      )
+    }
+    if droppedToolRounds > 0 {
+      warnings.append(
+        "\(droppedToolRounds) invalid tool-call \(droppedToolRounds == 1 ? "round was" : "rounds were") omitted."
+      )
+    }
+    if droppedContinuations > 0 {
+      warnings.append(
+        "\(droppedContinuations) oversized continuation \(droppedContinuations == 1 ? "payload was" : "payloads were") cleared."
+      )
+    }
+    return SanitizedImportResult(state: result, warnings: warnings)
   }
 
   private static func validateAttachments(
