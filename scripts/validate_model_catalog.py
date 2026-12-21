@@ -227,6 +227,11 @@ def validate_catalog(
             errors.append(f"providers.{provider_key}.reasoningRules must be a list.")
             rules = []
 
+        if provider_key == "nvidia" and rules:
+            errors.append(
+                "providers.nvidia.reasoningRules must be empty (ModelCapabilities ignores static reasoning rules for NVIDIA NIM)."
+            )
+
         for idx, rule in enumerate(rules):
             ctx = f"providers.{provider_key}.reasoningRules[{idx}]"
             if not isinstance(rule, dict):
@@ -253,6 +258,18 @@ def validate_catalog(
                         if v != v.lower() or "_" in v:
                             errors.append(
                                 f"{ctx}.match.{k} entry {v!r} must be lowercase with hyphens (Swift normalizes IDs with lowercased() and '_' -> '-')."
+                            )
+                if provider_key == "openrouter":
+                    if "prefixAny" in present_keys or "containsAny" in present_keys:
+                        errors.append(
+                            f"{ctx}.match: OpenRouter reasoningRules must not use prefixAny/containsAny; "
+                            "routed models rely on live /models discovery metadata and reasoning-free probes."
+                        )
+                    for v in match.get("exactAny") or []:
+                        if isinstance(v, str) and not v.startswith("openrouter/"):
+                            errors.append(
+                                f"{ctx}.match.exactAny entry {v!r}: OpenRouter reasoningRules may only target "
+                                "'openrouter/*' meta-routers; routed upstream models rely on live /models discovery."
                             )
 
             if not isinstance(control, dict):

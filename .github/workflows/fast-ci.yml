@@ -60,6 +60,12 @@ jobs:
           set -euo pipefail
           python3 scripts/validate_model_catalog.py
 
+      - name: Validate MCP server catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_mcp_server_catalog.py
+
       - name: Cache SwiftPM build artifacts
         uses: actions/cache@v4
         with:
