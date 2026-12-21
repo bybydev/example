@@ -1532,7 +1532,7 @@ const ProjectsFancyScene: React.FC<IosFancyScreenshotProps> = ({
 );
 
 /* -------------------------------------------------------------------------- */
-/*          6. ANALYTICS — Aubergine (Matches 01_hero) + Real Device          */
+/*       6. ANALYTICS — Smoked Slate + Warm Bronze + Real Analytics Device    */
 /* -------------------------------------------------------------------------- */
 
 const AnalyticsFancyScene: React.FC<IosFancyScreenshotProps> = ({
@@ -1542,15 +1542,15 @@ const AnalyticsFancyScene: React.FC<IosFancyScreenshotProps> = ({
   mainImage = "apps/BYOKchat/iOS/1.8/09-analytics.png",
 }) => (
   <ThumbnailBackground
-    base="linear-gradient(155deg, #2B1F3A 0%, #1C1426 48%, #100B17 100%)"
-    glowA="#B783F2"
-    glowAOpacity={0.38}
-    glowB="#6E8BFF"
-    glowBOpacity={0.28}
+    base="linear-gradient(162deg, #2D2F3F 0%, #232436 52%, #131A2E 100%)"
+    glowA="#A67A5B"
+    glowAOpacity={0.28}
+    glowB="#6D507A"
+    glowBOpacity={0.18}
     grid
     gridColor="255,255,255"
-    gridOpacity={0.038}
-    gridDivisions={24}
+    gridOpacity={0.045}
+    gridDivisions={18}
   >
     <div
       style={{
@@ -1565,23 +1565,23 @@ const AnalyticsFancyScene: React.FC<IosFancyScreenshotProps> = ({
         headlineLines={headlineLines}
         highlightLine={highlightLine}
         subheadLines={subheadLines}
-        ink="#F8F2FD"
-        subheadInk="#CBBADE"
-        highlightGradient="linear-gradient(96deg, #F8F1FF 0%, #D9BBFF 36%, #B783F2 68%, #6E8BFF 100%)"
+        ink="#F8F5F1"
+        subheadInk="#B8B6C4"
+        highlightGradient="linear-gradient(96deg, #FDF6EE 0%, #E7C3A1 48%, #C9936B 100%)"
         headlineSize={112}
         lineHeight={1.03}
         subheadSize={36}
-        textShadow="0 14px 44px rgba(8, 4, 16, 0.52)"
+        textShadow="0 14px 44px rgba(10, 12, 22, 0.56)"
         pills={["On-Device", "Per-Token Cost", "Model Share"]}
         pillStyle={{
-          bg: "rgba(183, 131, 242, 0.14)",
-          border: "rgba(216, 180, 254, 0.34)",
-          color: "#EAD8FF",
+          bg: "rgba(217, 170, 130, 0.12)",
+          border: "rgba(229, 189, 152, 0.30)",
+          color: "#EED5BC",
         }}
       />
     </div>
 
-    {/* Soft aubergine/lavender halo behind the left-aligned device */}
+    {/* Soft warm-bronze/smoked-plum halo behind the left-aligned device */}
     <div
       style={{
         position: "absolute",
@@ -1591,7 +1591,7 @@ const AnalyticsFancyScene: React.FC<IosFancyScreenshotProps> = ({
         height: 1960,
         zIndex: 1,
         background:
-          "radial-gradient(ellipse at 46% 48%, rgba(183, 131, 242, 0.32) 0%, rgba(110, 139, 255, 0.14) 44%, transparent 72%)",
+          "radial-gradient(ellipse at 46% 48%, rgba(166, 122, 91, 0.22) 0%, rgba(109, 80, 122, 0.12) 46%, transparent 72%)",
         filter: "blur(42px)",
       }}
     />
@@ -1603,7 +1603,7 @@ const AnalyticsFancyScene: React.FC<IosFancyScreenshotProps> = ({
       y={652}
       frameWidth={1110}
       frame="burgundy"
-      glowColor="rgba(183, 131, 242, 0.24)"
+      glowColor="rgba(201, 147, 107, 0.20)"
     />
 
     <GrainOverlay dark />
@@ -1611,33 +1611,166 @@ const AnalyticsFancyScene: React.FC<IosFancyScreenshotProps> = ({
 );
 
 /* -------------------------------------------------------------------------- */
-/*     7. THEMES — Warm Sand Bento (Matches 02_providers) + Center Picker     */
+/*   7. THEMES — Warm Sand Bento (Matches 02_providers) + Liquid Glass Picker */
 /* -------------------------------------------------------------------------- */
+
+const ThemeSparklesIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 34,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M11 3.5c.6 4.4 2 5.9 6.5 6.5-4.5.6-5.9 2.1-6.5 6.5-.6-4.4-2-5.9-6.5-6.5 4.5-.6 5.9-2.1 6.5-6.5Z"
+      fill={color}
+    />
+    <path
+      d="M18.2 15c.3 1.7.9 2.3 2.6 2.6-1.7.3-2.3.9-2.6 2.6-.3-1.7-.9-2.3-2.6-2.6 1.7-.3 2.3-.9 2.6-2.6Z"
+      fill={color}
+      opacity={0.85}
+    />
+  </svg>
+);
+
+const ThemeSunIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 34,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="4.2" fill={color} />
+    <path
+      d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"
+      stroke={color}
+      strokeWidth="2.1"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const ThemeGemIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 30,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M6.5 4.5h11l3.5 5.5-9 10-9-10 3.5-5.5Z"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path d="M3 10h18M9 4.5 7.5 10 12 20l4.5-10L15 4.5" stroke={color} strokeWidth="1.6" strokeLinejoin="round" />
+  </svg>
+);
+
+const ThemePaperIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 30,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <rect
+      x="4.5"
+      y="3.5"
+      width="15"
+      height="17"
+      rx="3"
+      stroke={color}
+      strokeWidth="2"
+    />
+    <path
+      d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const ThemeIrisIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 30,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="7.5" r="3.2" stroke={color} strokeWidth="2" />
+    <circle cx="12" cy="16.5" r="3.2" stroke={color} strokeWidth="2" />
+    <circle cx="7.5" cy="12" r="3.2" stroke={color} strokeWidth="2" />
+    <circle cx="16.5" cy="12" r="3.2" stroke={color} strokeWidth="2" />
+    <circle cx="12" cy="12" r="1.8" fill={color} />
+  </svg>
+);
+
+const ThemeMoonIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 28,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10Z"
+      fill={color}
+    />
+  </svg>
+);
+
+const ThemeLeafIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 28,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M19.5 4.5C12 4.5 6 8.5 5 16.5c6.5.5 12-2.5 14.5-12Z"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M5 19.5c2.2-3 5.2-5.5 9.5-8"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const ThemeFlameIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 28,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M12.5 3.5c.8 3.2-1.5 5-2.5 6.8-.9 1.6-.4 3.5 1.2 4.2-.2-1.2.5-2.2 1.8-2.8.8 1.5 2.5 2.8 2.5 5a5.5 5.5 0 0 1-11 0c0-3.8 2.8-6.4 5-9.2 1-1.3 2.1-2.6 3-4Z"
+      fill={color}
+    />
+  </svg>
+);
+
+const ThemeContrastIcon: React.FC<{ color: string; size?: number }> = ({
+  color,
+  size = 28,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="8" stroke={color} strokeWidth="2" />
+    <path d="M12 4a8 8 0 0 1 0 16V4Z" fill={color} />
+  </svg>
+);
 
 const THEMES_ROW_1 = [
   {
     name: "Aubergine",
     subtitle: "Deep plum · Lavender accent",
     tag: "SIGNATURE",
-    bg: "#211A29",
-    ink: "#F8F2FD",
-    muted: "#BCA9CE",
-    accent: "#B783F2",
-    swatches: ["#211A29", "#342842", "#B783F2", "#F8F2FD"],
-    border: "rgba(183, 131, 242, 0.34)",
-    dark: true,
+    tileBg: "linear-gradient(145deg, #3D2B54 0%, #1F162B 100%)",
+    tileBorder: "#B783F2",
+    iconColor: "#F5EEFF",
+    accentDot: "#B783F2",
+    icon: ThemeSparklesIcon,
   },
   {
     name: "Daylight",
     subtitle: "Crisp studio light · High clarity",
     tag: "LIGHT",
-    bg: "rgba(255, 255, 255, 0.94)",
-    ink: "#18121E",
-    muted: "#646E85",
-    accent: "#4F6BFF",
-    swatches: ["#FFFFFF", "#EEF2FA", "#4F6BFF", "#151926"],
-    border: "rgba(24, 18, 30, 0.09)",
-    dark: false,
+    tileBg: "linear-gradient(145deg, #FFFFFF 0%, #E7EEF9 100%)",
+    tileBorder: "rgba(79, 107, 255, 0.36)",
+    iconColor: "#181E2E",
+    accentDot: "#4F6BFF",
+    icon: ThemeSunIcon,
   },
 ] as const;
 
@@ -1646,45 +1779,60 @@ const THEMES_ROW_3 = [
     name: "Velvet",
     subtitle: "Deep rose plum",
     mode: "DARK",
-    bg: "#1B0E16",
-    ink: "#FFF1F5",
-    muted: "#D4A3B3",
-    accent: "#FB7185",
-    swatches: ["#1B0E16", "#331B29", "#FB7185"],
-    border: "rgba(251, 113, 133, 0.30)",
-    dark: true,
+    tileBg: "linear-gradient(145deg, #4A1E35 0%, #1C0D16 100%)",
+    tileBorder: "rgba(251, 113, 133, 0.55)",
+    iconColor: "#FFE4E6",
+    icon: ThemeGemIcon,
   },
   {
     name: "Paper",
     subtitle: "Warm editorial",
     mode: "LIGHT",
-    bg: "#F6F0E6",
-    ink: "#261E18",
-    muted: "#78695E",
-    accent: "#C2592A",
-    swatches: ["#F6F0E6", "#E7DAC6", "#C2592A"],
-    border: "rgba(38, 30, 24, 0.12)",
-    dark: false,
+    tileBg: "linear-gradient(145deg, #FBF6EC 0%, #E8DBC5 100%)",
+    tileBorder: "rgba(194, 89, 42, 0.34)",
+    iconColor: "#B4532A",
+    icon: ThemePaperIcon,
   },
   {
     name: "Iris",
     subtitle: "Soft lavender",
     mode: "LIGHT",
-    bg: "#EFEAF8",
-    ink: "#1E1633",
-    muted: "#695C85",
-    accent: "#7C3AED",
-    swatches: ["#EFEAF8", "#DCD2F2", "#7C3AED"],
-    border: "rgba(124, 58, 237, 0.22)",
-    dark: false,
+    tileBg: "linear-gradient(145deg, #F4EEFD 0%, #DDD1F6 100%)",
+    tileBorder: "rgba(124, 58, 237, 0.36)",
+    iconColor: "#6D28D9",
+    icon: ThemeIrisIcon,
   },
 ] as const;
 
 const THEMES_ALSO_INCLUDED = [
-  { name: "Midnight", subtitle: "Deep navy", bg: "#08111F", accent: "#5EA8FF" },
-  { name: "Evergreen", subtitle: "Forest dark", bg: "#0C1B17", accent: "#34D399" },
-  { name: "Ember", subtitle: "Warm amber", bg: "#1C120C", accent: "#F59E0B" },
-  { name: "Obsidian", subtitle: "Pure stealth", bg: "#121016", accent: "#A78BFA" },
+  {
+    name: "Midnight",
+    subtitle: "Deep navy",
+    bg: "linear-gradient(145deg, #162B4D 0%, #08111F 100%)",
+    iconColor: "#7CC0FF",
+    icon: ThemeMoonIcon,
+  },
+  {
+    name: "Evergreen",
+    subtitle: "Forest dark",
+    bg: "linear-gradient(145deg, #193D32 0%, #0B1B16 100%)",
+    iconColor: "#6EE7B7",
+    icon: ThemeLeafIcon,
+  },
+  {
+    name: "Ember",
+    subtitle: "Warm amber",
+    bg: "linear-gradient(145deg, #452917 0%, #1C110B 100%)",
+    iconColor: "#FBBF24",
+    icon: ThemeFlameIcon,
+  },
+  {
+    name: "Obsidian",
+    subtitle: "Pure stealth",
+    bg: "linear-gradient(145deg, #272430 0%, #100E14 100%)",
+    iconColor: "#D8B4FE",
+    icon: ThemeContrastIcon,
+  },
 ] as const;
 
 const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
@@ -1729,6 +1877,36 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
         }}
       />
 
+      {/* Luminous lavender + coral refraction bloom sitting directly behind Row 2 Liquid Glass */}
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 1080,
+          width: 780,
+          height: 760,
+          zIndex: 2,
+          background:
+            "radial-gradient(circle, rgba(167, 139, 250, 0.34) 0%, rgba(167, 139, 250, 0) 68%)",
+          filter: "blur(46px)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: 40,
+          top: 1120,
+          width: 760,
+          height: 740,
+          zIndex: 2,
+          background:
+            "radial-gradient(circle, rgba(244, 143, 120, 0.30) 0%, rgba(244, 143, 120, 0) 68%)",
+          filter: "blur(46px)",
+          pointerEvents: "none",
+        }}
+      />
+
       <div
         style={{
           position: "absolute",
@@ -1765,129 +1943,119 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
           gap: 28,
         }}
       >
-        {/* Row 1: Flagship 2-up (Aubergine + Daylight) */}
-        <div style={{ display: "flex", gap: 28, height: 446 }}>
-          {THEMES_ROW_1.map((t) => (
-            <div
-              key={t.name}
-              style={{
-                flex: 1,
-                borderRadius: 42,
-                padding: 40,
-                background: t.bg,
-                border: `1.5px solid ${t.border}`,
-                boxShadow: t.dark
-                  ? "0 22px 48px rgba(34, 22, 18, 0.22)"
-                  : "0 20px 44px rgba(38, 26, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
+        {/* Row 1: Flagship 2-up Crisp White Cards (Aubergine + Daylight) */}
+        <div style={{ display: "flex", gap: 28, height: 426 }}>
+          {THEMES_ROW_1.map((t) => {
+            const Icon = t.icon;
+            return (
               <div
+                key={t.name}
                 style={{
+                  flex: 1,
+                  borderRadius: 42,
+                  padding: 40,
+                  background: "rgba(255, 255, 255, 0.92)",
+                  border: "1.5px solid rgba(24, 18, 30, 0.08)",
+                  boxShadow:
+                    "0 22px 48px rgba(38, 26, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
                   display: "flex",
-                  alignItems: "center",
+                  flexDirection: "column",
                   justifyContent: "space-between",
                 }}
               >
                 <div
                   style={{
-                    width: 92,
-                    height: 92,
-                    borderRadius: 26,
-                    background: t.accent,
-                    boxShadow: `0 14px 28px ${t.accent}44`,
                     display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
                   }}
                 >
+                  {/* Authentic mini in-app theme preview tile */}
                   <div
                     style={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: 999,
-                      background: t.dark ? "#211A29" : "#FFFFFF",
-                      opacity: 0.9,
+                      width: 158,
+                      height: 106,
+                      borderRadius: 26,
+                      padding: "16px 18px",
+                      boxSizing: "border-box",
+                      background: t.tileBg,
+                      border: `2px solid ${t.tileBorder}`,
+                      boxShadow: "0 14px 28px rgba(24, 18, 30, 0.14)",
+                      display: "flex",
+                      alignItems: "flex-end",
+                      justifyContent: "space-between",
                     }}
-                  />
-                </div>
-                <div
-                  style={{
-                    padding: "10px 18px",
-                    borderRadius: 999,
-                    background: t.dark
-                      ? "rgba(183, 131, 242, 0.16)"
-                      : "rgba(24, 18, 30, 0.06)",
-                    border: t.dark
-                      ? "1px solid rgba(183, 131, 242, 0.34)"
-                      : "1px solid rgba(24, 18, 30, 0.08)",
-                    fontFamily: monoFamily,
-                    fontSize: 19,
-                    fontWeight: 700,
-                    letterSpacing: 1.4,
-                    color: t.dark ? "#E9D5FF" : "#3F3549",
-                  }}
-                >
-                  {t.tag}
-                </div>
-              </div>
-
-              <div>
-                <div
-                  style={{
-                    fontSize: 48,
-                    fontWeight: 800,
-                    letterSpacing: -1.4,
-                    color: t.ink,
-                    lineHeight: 1.1,
-                  }}
-                >
-                  {t.name}
-                </div>
-                <div
-                  style={{
-                    marginTop: 10,
-                    fontSize: 26,
-                    fontWeight: 500,
-                    color: t.muted,
-                  }}
-                >
-                  {t.subtitle}
-                </div>
-                {/* Clean 4-swatch palette strip */}
-                <div style={{ display: "flex", gap: 10, marginTop: 22 }}>
-                  {t.swatches.map((hex) => (
+                  >
+                    <Icon color={t.iconColor} size={34} />
                     <div
-                      key={hex}
                       style={{
-                        flex: 1,
-                        height: 16,
+                        width: 18,
+                        height: 18,
                         borderRadius: 999,
-                        background: hex,
-                        border: t.dark
-                          ? "1px solid rgba(255, 255, 255, 0.16)"
-                          : "1px solid rgba(24, 18, 30, 0.12)",
+                        background: t.accentDot,
+                        alignSelf: "flex-start",
                       }}
                     />
-                  ))}
+                  </div>
+
+                  <div
+                    style={{
+                      padding: "10px 18px",
+                      borderRadius: 999,
+                      background: "rgba(24, 18, 30, 0.05)",
+                      fontFamily: monoFamily,
+                      fontSize: 19,
+                      fontWeight: 700,
+                      letterSpacing: 1.4,
+                      color: "#3F3549",
+                    }}
+                  >
+                    {t.tag}
+                  </div>
+                </div>
+
+                <div>
+                  <div
+                    style={{
+                      fontSize: 48,
+                      fontWeight: 800,
+                      letterSpacing: -1.4,
+                      color: "#18121E",
+                      lineHeight: 1.1,
+                    }}
+                  >
+                    {t.name}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 10,
+                      fontSize: 27,
+                      fontWeight: 500,
+                      color: "#665A70",
+                    }}
+                  >
+                    {t.subtitle}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Row 2: CENTER HERO — Dark/Black Emphasis Card with Real In-App Theme Picker */}
+        {/* Row 2: CENTER HERO — Light Liquid Glass Card framing Real In-App Theme Picker */}
         <div
           style={{
-            height: 644,
-            borderRadius: 42,
+            height: 650,
+            borderRadius: 44,
             padding: "38px 44px 40px",
             boxSizing: "border-box",
-            background: "linear-gradient(145deg, #21192B 0%, #130E1A 100%)",
-            border: "1.5px solid rgba(255, 255, 255, 0.12)",
-            boxShadow: "0 26px 56px rgba(20, 12, 32, 0.28)",
+            background:
+              "linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 248, 255, 0.50) 100%)",
+            backdropFilter: "blur(28px) saturate(180%)",
+            WebkitBackdropFilter: "blur(28px) saturate(180%)",
+            border: "1.5px solid rgba(255, 255, 255, 0.88)",
+            boxShadow:
+              "0 28px 64px rgba(74, 42, 112, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(124, 58, 237, 0.12)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -1900,27 +2068,25 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
               justifyContent: "space-between",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              <span
-                style={{
-                  fontFamily: monoFamily,
-                  fontSize: 21,
-                  fontWeight: 700,
-                  letterSpacing: 1.8,
-                  color: "#D8B4FE",
-                  textTransform: "uppercase",
-                }}
-              >
-                LIVE THEME PICKER
-              </span>
-            </div>
+            <span
+              style={{
+                fontFamily: monoFamily,
+                fontSize: 21,
+                fontWeight: 700,
+                letterSpacing: 1.8,
+                color: "#6D28D9",
+                textTransform: "uppercase",
+              }}
+            >
+              LIVE THEME PICKER
+            </span>
             <div
               style={{
                 padding: "9px 18px",
                 borderRadius: 999,
-                background: "rgba(217, 119, 87, 0.18)",
-                border: "1px solid rgba(244, 169, 140, 0.38)",
-                color: "#FBD1BE",
+                background: "rgba(255, 255, 255, 0.68)",
+                border: "1px solid rgba(109, 40, 217, 0.20)",
+                color: "#5B21B6",
                 fontFamily: monoFamily,
                 fontSize: 19,
                 fontWeight: 700,
@@ -1931,13 +2097,14 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
             </div>
           </div>
 
-          {/* Real in-app theme picker crop with smooth right-edge carousel fade */}
+          {/* Real in-app theme picker crop with clean carousel fade & Midnigl mask */}
           <div
             style={{
               position: "relative",
               width: 1056,
               borderRadius: 32,
               overflow: "hidden",
+              boxShadow: "0 20px 44px rgba(24, 14, 38, 0.24)",
             }}
           >
             <RawCropCard
@@ -1948,18 +2115,32 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
               cropH={392}
               displayWidth={1056}
               radius={32}
-              borderColor="rgba(255, 255, 255, 0.10)"
-              shadow="0 16px 36px rgba(0, 0, 0, 0.36)"
+              borderColor="rgba(255, 255, 255, 0.22)"
+              shadow="none"
             />
+            {/* Smooth horizontal carousel fade over right-edge tile */}
             <div
               style={{
                 position: "absolute",
                 top: 0,
                 right: 0,
                 bottom: 0,
-                width: 170,
+                width: 240,
                 background:
-                  "linear-gradient(90deg, rgba(46, 36, 56, 0) 0%, rgba(46, 36, 56, 0.88) 76%, #2E2438 100%)",
+                  "linear-gradient(90deg, rgba(46, 36, 56, 0) 0%, rgba(46, 36, 56, 0.72) 52%, #2E2438 92%)",
+                pointerEvents: "none",
+              }}
+            />
+            {/* Clean mask covering clipped "Midnigl" label at bottom-right */}
+            <div
+              style={{
+                position: "absolute",
+                right: 0,
+                bottom: 0,
+                width: 225,
+                height: 92,
+                background:
+                  "linear-gradient(90deg, rgba(46, 36, 56, 0) 0%, #2E2438 22%, #2E2438 100%)",
                 pointerEvents: "none",
               }}
             />
@@ -1968,8 +2149,8 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
           <div
             style={{
               fontSize: 27,
-              fontWeight: 500,
-              color: "#C4B4D4",
+              fontWeight: 600,
+              color: "#433652",
               lineHeight: 1.32,
             }}
           >
@@ -1977,95 +2158,87 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
           </div>
         </div>
 
-        {/* Row 3: 3-up Compact Theme Cards (Velvet, Paper, Iris) */}
+        {/* Row 3: 3-up Crisp White Theme Cards (Velvet, Paper, Iris) */}
         <div style={{ display: "flex", gap: 28, height: 392 }}>
-          {THEMES_ROW_3.map((t) => (
-            <div
-              key={t.name}
-              style={{
-                flex: 1,
-                borderRadius: 38,
-                padding: 34,
-                background: t.bg,
-                border: `1.5px solid ${t.border}`,
-                boxShadow: t.dark
-                  ? "0 20px 42px rgba(34, 22, 18, 0.20)"
-                  : "0 18px 38px rgba(38, 26, 18, 0.08)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
+          {THEMES_ROW_3.map((t) => {
+            const Icon = t.icon;
+            return (
               <div
+                key={t.name}
                 style={{
+                  flex: 1,
+                  borderRadius: 38,
+                  padding: 34,
+                  background: "rgba(255, 255, 255, 0.90)",
+                  border: "1.5px solid rgba(24, 18, 30, 0.08)",
+                  boxShadow: "0 18px 40px rgba(38, 26, 18, 0.07)",
                   display: "flex",
-                  alignItems: "center",
+                  flexDirection: "column",
                   justifyContent: "space-between",
                 }}
               >
                 <div
                   style={{
-                    width: 74,
-                    height: 74,
-                    borderRadius: 22,
-                    background: t.accent,
-                    boxShadow: `0 12px 24px ${t.accent}40`,
-                  }}
-                />
-                <span
-                  style={{
-                    fontFamily: monoFamily,
-                    fontSize: 17,
-                    fontWeight: 700,
-                    letterSpacing: 1.3,
-                    color: t.muted,
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
                   }}
                 >
-                  {t.mode}
-                </span>
-              </div>
+                  <div
+                    style={{
+                      width: 124,
+                      height: 86,
+                      borderRadius: 22,
+                      padding: "14px 16px",
+                      boxSizing: "border-box",
+                      background: t.tileBg,
+                      border: `1.5px solid ${t.tileBorder}`,
+                      boxShadow: "0 10px 22px rgba(24, 18, 30, 0.10)",
+                      display: "flex",
+                      alignItems: "flex-end",
+                    }}
+                  >
+                    <Icon color={t.iconColor} size={30} />
+                  </div>
+                  <span
+                    style={{
+                      fontFamily: monoFamily,
+                      fontSize: 17,
+                      fontWeight: 700,
+                      letterSpacing: 1.3,
+                      color: "#7A6D85",
+                    }}
+                  >
+                    {t.mode}
+                  </span>
+                </div>
 
-              <div>
-                <div
-                  style={{
-                    fontSize: 40,
-                    fontWeight: 800,
-                    letterSpacing: -1.1,
-                    color: t.ink,
-                    lineHeight: 1.1,
-                  }}
-                >
-                  {t.name}
-                </div>
-                <div
-                  style={{
-                    marginTop: 8,
-                    fontSize: 24,
-                    fontWeight: 500,
-                    color: t.muted,
-                  }}
-                >
-                  {t.subtitle}
-                </div>
-                <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
-                  {t.swatches.map((hex) => (
-                    <div
-                      key={hex}
-                      style={{
-                        flex: 1,
-                        height: 12,
-                        borderRadius: 999,
-                        background: hex,
-                        border: t.dark
-                          ? "1px solid rgba(255, 255, 255, 0.16)"
-                          : "1px solid rgba(24, 18, 30, 0.12)",
-                      }}
-                    />
-                  ))}
+                <div>
+                  <div
+                    style={{
+                      fontSize: 38,
+                      fontWeight: 800,
+                      letterSpacing: -1,
+                      color: "#18121E",
+                      lineHeight: 1.12,
+                    }}
+                  >
+                    {t.name}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 8,
+                      fontSize: 24,
+                      fontWeight: 500,
+                      color: "#6B5F75",
+                    }}
+                  >
+                    {t.subtitle}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Row 4: Asymmetric 7:5 Contrast Pair (Also Included + 14+ Stat Card) */}
@@ -2125,68 +2298,64 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
                 gap: 18,
               }}
             >
-              {THEMES_ALSO_INCLUDED.map((item) => (
-                <div
-                  key={item.name}
-                  style={{
-                    height: 124,
-                    borderRadius: 26,
-                    padding: "0 22px",
-                    boxSizing: "border-box",
-                    background: "#F7F3EC",
-                    border: "1px solid rgba(24, 18, 30, 0.08)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 16,
-                  }}
-                >
+              {THEMES_ALSO_INCLUDED.map((item) => {
+                const Icon = item.icon;
+                return (
                   <div
+                    key={item.name}
                     style={{
-                      width: 60,
-                      height: 60,
-                      borderRadius: 18,
-                      background: item.bg,
-                      border: "1px solid rgba(255, 255, 255, 0.14)",
+                      height: 132,
+                      borderRadius: 26,
+                      padding: "0 22px",
+                      boxSizing: "border-box",
+                      background: "#F7F3EC",
+                      border: "1px solid rgba(24, 18, 30, 0.08)",
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
+                      gap: 16,
                     }}
                   >
                     <div
                       style={{
-                        width: 24,
-                        height: 24,
-                        borderRadius: 999,
-                        background: item.accent,
-                      }}
-                    />
-                  </div>
-                  <div style={{ minWidth: 0 }}>
-                    <div
-                      style={{
-                        fontSize: 27,
-                        fontWeight: 800,
-                        letterSpacing: -0.6,
-                        color: "#18121E",
-                        lineHeight: 1.15,
+                        width: 64,
+                        height: 64,
+                        borderRadius: 18,
+                        background: item.bg,
+                        border: "1px solid rgba(255, 255, 255, 0.14)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
                       }}
                     >
-                      {item.name}
+                      <Icon color={item.iconColor} size={28} />
                     </div>
-                    <div
-                      style={{
-                        marginTop: 4,
-                        fontSize: 21,
-                        fontWeight: 500,
-                        color: "#6B5F75",
-                      }}
-                    >
-                      {item.subtitle}
+                    <div style={{ minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontSize: 27,
+                          fontWeight: 800,
+                          letterSpacing: -0.6,
+                          color: "#18121E",
+                          lineHeight: 1.15,
+                        }}
+                      >
+                        {item.name}
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 4,
+                          fontSize: 21,
+                          fontWeight: 500,
+                          color: "#6B5F75",
+                        }}
+                      >
+                        {item.subtitle}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div
@@ -2197,9 +2366,10 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
                 letterSpacing: 1.1,
                 color: "#6B5F75",
                 textTransform: "uppercase",
+                whiteSpace: "nowrap",
               }}
             >
-              NATIVE IOS CONTRAST · MATCH SYSTEM OR LOCK FAVORITE
+              MATCH SYSTEM OR PICK YOUR FAVORITE
             </div>
           </div>
 
@@ -2427,7 +2597,7 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
         style={{
           position: "absolute",
           inset: 0,
-          padding: "140px 88px 132px",
+          padding: "136px 88px 120px",
           boxSizing: "border-box",
           zIndex: 6,
           display: "flex",
@@ -2443,47 +2613,216 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
           ink="#18121E"
           subheadInk="#574C61"
           highlightGradient="linear-gradient(96deg, #6D28D9 0%, #9333EA 50%, #D97757 100%)"
-          headlineSize={136}
+          headlineSize={132}
           lineHeight={0.99}
           subheadSize={37}
+          pills={["No Proxy Servers", "No Telemetry", "Full Backup Export"]}
+          pillStyle={{
+            bg: "rgba(24, 18, 30, 0.06)",
+            border: "rgba(24, 18, 30, 0.14)",
+            color: "#382B42",
+          }}
         />
 
-        {/* 4 Uniform Full-Width Privacy Pillar Cards (card 02 emphasized in dark Aubergine) */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+        {/* 4 Privacy Pillar Cards — Card 02 dominant dark hero (~2.2× height) with embedded direct-flow diagram */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
           {PRIVACY_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
+
+            if (pillar.dark) {
+              return (
+                <div
+                  key={pillar.index}
+                  style={{
+                    minHeight: 740,
+                    borderRadius: 44,
+                    padding: "56px 52px",
+                    boxSizing: "border-box",
+                    background:
+                      "linear-gradient(145deg, #21192B 0%, #130E1A 100%)",
+                    border: "1.5px solid rgba(255, 255, 255, 0.12)",
+                    boxShadow: "0 28px 60px rgba(20, 12, 32, 0.28)",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    gap: 44,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 36,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: 116,
+                        height: 116,
+                        borderRadius: 30,
+                        background: pillar.tileBg,
+                        boxShadow: `0 16px 32px ${pillar.tileBg}48`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                        marginTop: 6,
+                      }}
+                    >
+                      <Icon />
+                    </div>
+
+                    <div style={{ flex: 1 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 14,
+                          fontFamily: monoFamily,
+                          fontSize: 22,
+                          fontWeight: 700,
+                          letterSpacing: 1.8,
+                          color: pillar.eyebrowColor,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        <span>{pillar.index}</span>
+                        <span style={{ opacity: 0.45 }}>·</span>
+                        <span>{pillar.eyebrow}</span>
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 14,
+                          fontSize: 56,
+                          fontWeight: 800,
+                          letterSpacing: -1.6,
+                          color: "#F8F2FD",
+                          lineHeight: 1.08,
+                        }}
+                      >
+                        {pillar.title}
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 18,
+                          fontSize: 32,
+                          fontWeight: 500,
+                          color: "#C4B4D4",
+                          lineHeight: 1.44,
+                        }}
+                      >
+                        {pillar.body}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Embedded direct-flow route diagram inside Card 02 */}
+                  <div
+                    style={{
+                      borderRadius: 30,
+                      padding: "44px 36px",
+                      background: "rgba(255, 255, 255, 0.05)",
+                      border: "1.5px solid rgba(255, 255, 255, 0.12)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <div
+                      style={{
+                        padding: "18px 30px",
+                        borderRadius: 20,
+                        background: "rgba(255, 255, 255, 0.08)",
+                        border: "1px solid rgba(255, 255, 255, 0.18)",
+                        fontSize: 28,
+                        fontWeight: 700,
+                        color: "#FAF5FF",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Your iPhone
+                    </div>
+
+                    <div
+                      style={{
+                        flex: 1,
+                        margin: "0 28px",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: 14,
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontFamily: monoFamily,
+                          fontSize: 20,
+                          fontWeight: 700,
+                          letterSpacing: 1.8,
+                          color: "#F4A98C",
+                          textTransform: "uppercase",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        DIRECT HTTPS · YOUR KEY
+                      </div>
+                      <div
+                        style={{
+                          width: "100%",
+                          height: 4,
+                          background:
+                            "linear-gradient(90deg, rgba(183, 131, 242, 0.36) 0%, #D8B4FE 48%, #D97757 100%)",
+                          borderRadius: 999,
+                        }}
+                      />
+                    </div>
+
+                    <div
+                      style={{
+                        padding: "18px 30px",
+                        borderRadius: 20,
+                        background: "rgba(217, 119, 87, 0.22)",
+                        border: "1px solid rgba(244, 169, 140, 0.45)",
+                        fontSize: 28,
+                        fontWeight: 700,
+                        color: "#FFF1EB",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      AI Provider
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
             return (
               <div
                 key={pillar.index}
                 style={{
                   borderRadius: 42,
-                  padding: "48px 50px",
-                  background: pillar.dark
-                    ? "linear-gradient(145deg, #21192B 0%, #130E1A 100%)"
-                    : "rgba(255, 255, 255, 0.92)",
-                  border: pillar.dark
-                    ? "1.5px solid rgba(255, 255, 255, 0.12)"
-                    : "1.5px solid rgba(24, 18, 30, 0.08)",
-                  boxShadow: pillar.dark
-                    ? "0 24px 52px rgba(20, 12, 32, 0.24)"
-                    : "0 20px 44px rgba(38, 26, 18, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                  padding: "42px 48px",
+                  background: "rgba(255, 255, 255, 0.92)",
+                  border: "1.5px solid rgba(24, 18, 30, 0.08)",
+                  boxShadow:
+                    "0 20px 44px rgba(38, 26, 18, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
                   display: "flex",
                   alignItems: "flex-start",
-                  gap: 36,
+                  gap: 34,
                 }}
               >
                 <div
                   style={{
-                    width: 112,
-                    height: 112,
-                    borderRadius: 30,
+                    width: 108,
+                    height: 108,
+                    borderRadius: 28,
                     background: pillar.tileBg,
                     boxShadow: `0 14px 28px ${pillar.tileBg}40`,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
-                    marginTop: 6,
+                    marginTop: 4,
                   }}
                 >
                   <Icon />
@@ -2496,7 +2835,7 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                       alignItems: "center",
                       gap: 14,
                       fontFamily: monoFamily,
-                      fontSize: 22,
+                      fontSize: 21,
                       fontWeight: 700,
                       letterSpacing: 1.8,
                       color: pillar.eyebrowColor,
@@ -2509,11 +2848,11 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                   </div>
                   <div
                     style={{
-                      marginTop: 12,
-                      fontSize: 48,
+                      marginTop: 10,
+                      fontSize: 46,
                       fontWeight: 800,
                       letterSpacing: -1.4,
-                      color: pillar.dark ? "#F8F2FD" : "#18121E",
+                      color: "#18121E",
                       lineHeight: 1.1,
                     }}
                   >
@@ -2521,11 +2860,11 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                   </div>
                   <div
                     style={{
-                      marginTop: 14,
-                      fontSize: 31,
+                      marginTop: 12,
+                      fontSize: 30,
                       fontWeight: 500,
-                      color: pillar.dark ? "#C4B4D4" : "#574C61",
-                      lineHeight: 1.44,
+                      color: "#574C61",
+                      lineHeight: 1.42,
                     }}
                   >
                     {pillar.body}
@@ -2534,104 +2873,6 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
               </div>
             );
           })}
-        </div>
-
-        {/* Bottom direct-flow trust strip (light card matching 02_providers) */}
-        <div
-          style={{
-            borderRadius: 38,
-            padding: "40px 46px",
-            background: "rgba(255, 255, 255, 0.90)",
-            border: "1.5px solid rgba(24, 18, 30, 0.08)",
-            boxShadow:
-              "0 20px 44px rgba(38, 26, 18, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
-            display: "flex",
-            flexDirection: "column",
-            gap: 24,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div
-              style={{
-                padding: "16px 28px",
-                borderRadius: 20,
-                background: "#F7F3EC",
-                border: "1px solid rgba(24, 18, 30, 0.10)",
-                fontSize: 27,
-                fontWeight: 700,
-                color: "#18121E",
-              }}
-            >
-              Your iPhone
-            </div>
-
-            <div
-              style={{
-                flex: 1,
-                margin: "0 26px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 10,
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: monoFamily,
-                  fontSize: 20,
-                  fontWeight: 700,
-                  letterSpacing: 1.8,
-                  color: "#6D28D9",
-                  textTransform: "uppercase",
-                }}
-              >
-                DIRECT HTTPS · YOUR KEY
-              </div>
-              <div
-                style={{
-                  width: "100%",
-                  height: 3,
-                  background:
-                    "linear-gradient(90deg, rgba(109, 40, 217, 0.28) 0%, #7C3AED 50%, #D97757 100%)",
-                  borderRadius: 999,
-                }}
-              />
-            </div>
-
-            <div
-              style={{
-                padding: "16px 28px",
-                borderRadius: 20,
-                background: "rgba(217, 119, 87, 0.12)",
-                border: "1px solid rgba(217, 119, 87, 0.34)",
-                fontSize: 27,
-                fontWeight: 700,
-                color: "#9A3412",
-              }}
-            >
-              AI Provider
-            </div>
-          </div>
-
-          <div
-            style={{
-              textAlign: "center",
-              fontFamily: monoFamily,
-              fontSize: 20,
-              fontWeight: 600,
-              letterSpacing: 1.4,
-              color: "#6B5F75",
-              textTransform: "uppercase",
-            }}
-          >
-            No proxy servers · No telemetry · Full backup export &amp; import
-          </div>
         </div>
       </div>
 
