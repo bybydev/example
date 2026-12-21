@@ -2597,12 +2597,11 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
         style={{
           position: "absolute",
           inset: 0,
-          padding: "136px 88px 120px",
+          padding: "136px 88px 0",
           boxSizing: "border-box",
           zIndex: 6,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
           fontFamily,
         }}
       >
@@ -2624,8 +2623,16 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
           }}
         />
 
-        {/* 4 Privacy Pillar Cards — Card 02 dominant dark hero (~2.2× height) with embedded direct-flow diagram */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
+        {/* 4 Privacy Pillar Cards — equal empty space above (below pills) and below (to canvas bottom) */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            gap: 36,
+          }}
+        >
           {PRIVACY_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
 
@@ -2634,9 +2641,8 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                 <div
                   key={pillar.index}
                   style={{
-                    minHeight: 740,
                     borderRadius: 44,
-                    padding: "56px 52px",
+                    padding: "60px 54px",
                     boxSizing: "border-box",
                     background:
                       "linear-gradient(145deg, #21192B 0%, #130E1A 100%)",
@@ -2644,8 +2650,7 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                     boxShadow: "0 28px 60px rgba(20, 12, 32, 0.28)",
                     display: "flex",
                     flexDirection: "column",
-                    justifyContent: "space-between",
-                    gap: 44,
+                    gap: 48,
                   }}
                 >
                   <div
@@ -2720,7 +2725,7 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                   <div
                     style={{
                       borderRadius: 30,
-                      padding: "44px 36px",
+                      padding: "46px 38px",
                       background: "rgba(255, 255, 255, 0.05)",
                       border: "1.5px solid rgba(255, 255, 255, 0.12)",
                       display: "flex",
@@ -2801,7 +2806,7 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                 key={pillar.index}
                 style={{
                   borderRadius: 42,
-                  padding: "42px 48px",
+                  padding: "46px 50px",
                   background: "rgba(255, 255, 255, 0.92)",
                   border: "1.5px solid rgba(24, 18, 30, 0.08)",
                   boxShadow:
