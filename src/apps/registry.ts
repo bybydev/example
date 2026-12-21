@@ -1,6 +1,6 @@
 import type { ScreenshotTarget } from "../shared/types";
 import { byokchatIOS14 } from "./BYOKchat/iOS/1.4";
-import { byokchatIOS18 } from "./BYOKchat/iOS/1.8";
+import { byokchatIOS18Targets } from "./BYOKchat/iOS/1.8";
 import { byokchatMacOS10Targets } from "./BYOKchat/macOS/1.0";
 import { spokioMacOS114Targets } from "./Spokio/macOS/1.14";
 
@@ -15,6 +15,6 @@ import { spokioMacOS114Targets } from "./Spokio/macOS/1.14";
 export const SCREENSHOT_TARGETS: readonly ScreenshotTarget[] = [
   ...byokchatMacOS10Targets,
   byokchatIOS14,
-  byokchatIOS18,
+  ...byokchatIOS18Targets,
   ...spokioMacOS114Targets,
 ];

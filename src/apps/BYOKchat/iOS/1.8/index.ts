@@ -1,5 +1,6 @@
 import { createSlide, type ScreenshotTarget } from "../../../../shared/types";
 import { IosAppStoreScreenshot } from "../../components/IosAppStoreScreenshot";
+import { IosFancyScreenshot } from "../../components/IosFancyScreenshot";
 
 export const byokchatIOS18: ScreenshotTarget = {
   app: "BYOKchat",
@@ -127,3 +128,139 @@ export const byokchatIOS18: ScreenshotTarget = {
     }),
   ],
 };
+
+export const byokchatIOS18Fancy: ScreenshotTarget = {
+  app: "BYOKchat",
+  platform: "iOS",
+  version: "1.8",
+  variant: "fancy",
+  slides: [
+    createSlide({
+      slug: "hero",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "hero",
+        headlineLines: ["Your keys.", "Your models.", "Your AI."],
+        highlightLine: 2,
+        subheadLines: [
+          "Bring your own API keys and chat with any AI model",
+          "— directly from your iPhone.",
+        ],
+        mainImage: "apps/BYOKchat/iOS/1.8/01-chat-hero.png",
+      },
+    }),
+    createSlide({
+      slug: "providers",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "providers",
+        headlineLines: ["All your AI.", "One app."],
+        highlightLine: 1,
+        subheadLines: [
+          "Connect cloud and local providers with your own keys —",
+          "switch models in a tap.",
+        ],
+      },
+    }),
+    createSlide({
+      slug: "rich-render",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "rich-render",
+        headlineLines: ["Every answer,", "beautifully rendered."],
+        highlightLine: 1,
+        subheadLines: [
+          "Streaming markdown with diagrams, benchmark tables,",
+          "LaTeX math, and syntax-highlighted code — all native.",
+        ],
+        mainImage: "apps/BYOKchat/iOS/1.8/03-chat-rich-render.png",
+      },
+    }),
+    createSlide({
+      slug: "tools",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "tools",
+        headlineLines: ["Give every chat", "its own tools."],
+        highlightLine: 1,
+        subheadLines: [
+          "Connect remote MCP servers like GitHub, Linear, and Exa.",
+          "Choose exactly which tools each chat can use.",
+        ],
+        mainImage: "apps/BYOKchat/iOS/1.8/07-chat-tools.png",
+      },
+    }),
+    createSlide({
+      slug: "projects",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "projects",
+        headlineLines: ["Start every chat", "with full context."],
+        highlightLine: 1,
+        subheadLines: [
+          "Keep chats, instructions, files, prompts, model",
+          "defaults, and tool presets inside dedicated projects.",
+        ],
+        mainImage: "apps/BYOKchat/iOS/1.8/13-projects-list.png",
+      },
+    }),
+    createSlide({
+      slug: "analytics",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "analytics",
+        headlineLines: ["Know your spend,", "down to the token."],
+        highlightLine: 1,
+        subheadLines: [
+          "Track cost, cache hits, speed, and model share across",
+          "every provider — computed locally on your iPhone.",
+        ],
+      },
+    }),
+    createSlide({
+      slug: "themes",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "themes",
+        headlineLines: ["A theme for", "every mood."],
+        highlightLine: 1,
+        subheadLines: [
+          "From Aubergine and Velvet to Daylight and Paper —",
+          "richly crafted themes that feel native to iOS.",
+        ],
+      },
+    }),
+    createSlide({
+      slug: "privacy",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "privacy",
+        headlineLines: ["Private", "by design."],
+        highlightLine: 1,
+        subheadLines: [
+          "Your API keys stay in Apple Keychain. Your chats stay",
+          "on-device. Requests go straight to your AI provider.",
+        ],
+      },
+    }),
+    createSlide({
+      slug: "library",
+      component: IosFancyScreenshot,
+      props: {
+        scene: "library",
+        headlineLines: ["Every file,", "within reach."],
+        highlightLine: 1,
+        subheadLines: [
+          "Search, preview, and reuse images, documents, and",
+          "screenshots saved across every conversation.",
+        ],
+        mainImage: "apps/BYOKchat/iOS/1.8/15-library.png",
+      },
+    }),
+  ],
+};
+
+export const byokchatIOS18Targets: readonly ScreenshotTarget[] = [
+  byokchatIOS18,
+  byokchatIOS18Fancy,
+];
