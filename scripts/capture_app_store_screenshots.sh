@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 PHONE="${PHONE:-iPhone 17 Pro Max}"
+SCREEN="${SCREEN:-outer}"
 IOS_VERSION="${IOS_VERSION:-26}"
 THEME="${THEME:-midnight}"
 ORIENTATION="${ORIENTATION:-portrait}"
@@ -33,6 +34,19 @@ case "${THEME}" in
     ;;
 esac
 
+case "${SCREEN}" in
+  outer|inner) ;;
+  *)
+    echo "error: unsupported screen '${SCREEN}'. Expected one of: outer, inner." >&2
+    exit 1
+    ;;
+esac
+
+if [[ "${SCREEN}" == "inner" && "${PHONE}" != "iPhone Duo" ]]; then
+  echo "error: screen 'inner' is only supported for 'iPhone Duo' (got '${PHONE}')." >&2
+  exit 1
+fi
+
 case "${ORIENTATION}" in
   portrait|landscape) ;;
   *)
@@ -47,7 +61,11 @@ command -v xcodegen >/dev/null 2>&1 || {
 }
 
 PHONE_SLUG="$(echo "${PHONE}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
-RUN_SLUG="${PHONE_SLUG}-ios${IOS_VERSION}-${THEME}-${ORIENTATION}"
+if [[ "${PHONE}" == "iPhone Duo" ]]; then
+  RUN_SLUG="${PHONE_SLUG}-${SCREEN}-ios${IOS_VERSION}-${THEME}-${ORIENTATION}"
+else
+  RUN_SLUG="${PHONE_SLUG}-ios${IOS_VERSION}-${THEME}-${ORIENTATION}"
+fi
 
 BUILD_DIR="${BUILD_DIR:-${ROOT_DIR}/.build/app-store-screenshots/${RUN_SLUG}}"
 RESULT_BUNDLE="${BUILD_DIR}/BYOKchatScreenshots.xcresult"
@@ -187,6 +205,9 @@ esac
 
 echo "Selected runtime: ${RUNTIME_ID}"
 echo "Selected device:  ${PHONE} (${SIMULATOR_UDID})"
+if [[ "${PHONE}" == "iPhone Duo" ]]; then
+  echo "Screen:           ${SCREEN}"
+fi
 echo "Theme:            ${THEME}"
 echo "Orientation:      ${ORIENTATION}"
 echo "Preset:           ${PRESET}"
@@ -247,6 +268,7 @@ xcrun simctl status_bar "${SIMULATOR_UDID}" override \
 # simulator first-launch hiccups.
 TEST_RUNNER_SCREENSHOT_THEME="${THEME}" \
 TEST_RUNNER_SCREENSHOT_ORIENTATION="${ORIENTATION}" \
+TEST_RUNNER_SCREENSHOT_SCREEN="${SCREEN}" \
 TEST_RUNNER_SCREENSHOT_PRESET="${PRESET}" \
 xcodebuild \
   -project BYOKchat.xcodeproj \

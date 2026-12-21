@@ -24,6 +24,13 @@ final class BYOKchatScreenshotTests: XCTestCase {
     return raw == "landscape" ? .landscapeLeft : .portrait
   }
 
+  private var targetScreen: String {
+    let raw = ProcessInfo.processInfo.environment["SCREENSHOT_SCREEN"]?
+      .trimmingCharacters(in: .whitespacesAndNewlines)
+      .lowercased()
+    return raw == "inner" ? "inner" : "outer"
+  }
+
   override func setUpWithError() throws {
     continueAfterFailure = false
     app = XCUIApplication()
@@ -189,6 +196,7 @@ final class BYOKchatScreenshotTests: XCTestCase {
   // MARK: - Helpers
 
   private func launchSeededApp(openPaywall: Bool) {
+    configureFoldableScreenIfNeeded()
     XCUIDevice.shared.orientation = targetOrientation
 
     var arguments = [
@@ -213,6 +221,31 @@ final class BYOKchatScreenshotTests: XCTestCase {
 
     if !openPaywall {
       assertExists(app.staticTexts["How can I help?"], timeout: 15, context: "waitForHome")
+    }
+  }
+
+  /// Controls the foldable hinge on iPhone Duo (Xcode 27.3+ `XCUIDevice.hinge`
+  /// / `XCUIHinge.angle`) via runtime Objective-C selectors so the test target
+  /// compiles cleanly on both Xcode 26 and Xcode 27 SDKs.
+  private func configureFoldableScreenIfNeeded() {
+    let wantsInner = targetScreen == "inner"
+    let targetAngle = wantsInner ? Double.pi : 0.0
+    let hingeSelector = NSSelectorFromString("hinge")
+    let setAngleSelector = NSSelectorFromString("setAngle:")
+
+    if XCUIDevice.shared.responds(to: hingeSelector),
+       let hinge = XCUIDevice.shared.value(forKey: "hinge") as? NSObject,
+       hinge.responds(to: setAngleSelector)
+    {
+      hinge.setValue(NSNumber(value: targetAngle), forKey: "angle")
+      usleep(500_000)
+      return
+    }
+
+    if wantsInner {
+      XCTFail(
+        "iPhone Duo inner screen capture requires Xcode 27.3+ (XCUIDevice.hinge / XCUIHinge is unavailable on this Xcode or simulator runtime)."
+      )
     }
   }
 

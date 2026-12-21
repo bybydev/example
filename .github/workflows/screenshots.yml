@@ -15,6 +15,14 @@ on:
           - iPhone 18 Pro
           - iPhone 18 Pro Max
           - iPhone Duo
+      screen:
+        description: Display screen (iPhone Duo only — outer or inner)
+        required: true
+        type: choice
+        default: outer
+        options:
+          - outer
+          - inner
       theme:
         description: App theme
         required: true
@@ -56,7 +64,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: byokchat-screenshots-${{ github.repository }}-${{ inputs.phone }}-${{ inputs.ios_version }}-${{ inputs.theme }}-${{ inputs.orientation }}
+  group: byokchat-screenshots-${{ github.repository }}-${{ inputs.phone }}-${{ inputs.screen }}-${{ inputs.ios_version }}-${{ inputs.theme }}-${{ inputs.orientation }}
   cancel-in-progress: false
 
 jobs:
@@ -131,11 +139,13 @@ jobs:
       - name: Show selection and toolchain
         env:
           PHONE: ${{ inputs.phone }}
+          SCREEN: ${{ inputs.screen }}
           THEME: ${{ inputs.theme }}
           IOS_VERSION: ${{ inputs.ios_version }}
           ORIENTATION: ${{ inputs.orientation }}
         run: |
           echo "Phone:       $PHONE"
+          echo "Screen:      $SCREEN"
           echo "Theme:       $THEME"
           echo "iOS Version: $IOS_VERSION"
           echo "Orientation: $ORIENTATION"
@@ -165,6 +175,7 @@ jobs:
         id: release
         env:
           PHONE: ${{ inputs.phone }}
+          SCREEN: ${{ inputs.screen }}
           THEME: ${{ inputs.theme }}
           IOS_VERSION: ${{ inputs.ios_version }}
           ORIENTATION: ${{ inputs.orientation }}
@@ -173,8 +184,13 @@ jobs:
           set -euo pipefail
           phone_slug="$(echo "$PHONE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
           tag="screenshots-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          slug="${phone_slug}-ios${IOS_VERSION}-${THEME}-${ORIENTATION}"
-          title="Screenshots · ${PHONE} · iOS ${IOS_VERSION} · ${THEME} · ${ORIENTATION}"
+          if [[ "$PHONE" == "iPhone Duo" ]]; then
+            slug="${phone_slug}-${SCREEN}-ios${IOS_VERSION}-${THEME}-${ORIENTATION}"
+            title="Screenshots · ${PHONE} (${SCREEN}) · iOS ${IOS_VERSION} · ${THEME} · ${ORIENTATION}"
+          else
+            slug="${phone_slug}-ios${IOS_VERSION}-${THEME}-${ORIENTATION}"
+            title="Screenshots · ${PHONE} · iOS ${IOS_VERSION} · ${THEME} · ${ORIENTATION}"
+          fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "slug=$slug" >> "$GITHUB_OUTPUT"
           echo "title=$title" >> "$GITHUB_OUTPUT"
@@ -184,6 +200,7 @@ jobs:
       - name: Capture raw screenshots
         env:
           PHONE: ${{ inputs.phone }}
+          SCREEN: ${{ inputs.screen }}
           THEME: ${{ inputs.theme }}
           IOS_VERSION: ${{ inputs.ios_version }}
           ORIENTATION: ${{ inputs.orientation }}
@@ -233,16 +250,21 @@ jobs:
           RELEASE_TITLE: ${{ steps.release.outputs.title }}
           RELEASE_SHA: ${{ steps.release.outputs.release_sha }}
           PHONE: ${{ inputs.phone }}
+          SCREEN: ${{ inputs.screen }}
           THEME: ${{ inputs.theme }}
           IOS_VERSION: ${{ inputs.ios_version }}
           ORIENTATION: ${{ inputs.orientation }}
         shell: bash
         run: |
           set -euo pipefail
+          SCREEN_LINE=""
+          if [[ "$PHONE" == "iPhone Duo" ]]; then
+            SCREEN_LINE=$'\n- **Screen:** '"${SCREEN}"
+          fi
           NOTES="$(cat <<EOF
           Raw iOS screenshots captured from \`${RELEASE_SHA}\`.
 
-          - **Phone:** ${PHONE}
+          - **Phone:** ${PHONE}${SCREEN_LINE}
           - **iOS:** ${IOS_VERSION}
           - **Theme:** ${THEME}
           - **Orientation:** ${ORIENTATION}
