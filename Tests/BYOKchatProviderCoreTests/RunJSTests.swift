@@ -176,13 +176,10 @@ private actor RunJSScriptedStreamingRuntime: ProviderStreamingRuntime {
     )
     try await store.load()
 
-    var fetchDisabled = ProviderRequestOptions()
-    fetchDisabled.setBuiltInTool(.fetchURL, enabled: false)
     let chat = try await store.createConversation(
       providerID: BuiltInProviders.openAIID,
       accountID: openAIAccount.id,
-      modelID: "gpt-6.3-astra",
-      options: fetchDisabled
+      modelID: "gpt-6.3-astra"
     )
     let starterChat = try await store.createConversation(
       providerID: StarterPreviewTarget.providerID,
@@ -191,12 +188,20 @@ private actor RunJSScriptedStreamingRuntime: ProviderStreamingRuntime {
     )
 
     // run_js remains active even when fetch_url is toggled off, and stays hidden on Starter Preview.
-    let enabledRuntime = BuiltInToolRuntime(conversations: store, runJSEnabled: true)
+    let enabledRuntime = BuiltInToolRuntime(
+      conversations: store,
+      isWebFetchEnabled: { false },
+      runJSEnabled: true
+    )
     #expect(await enabledRuntime.availableTools(conversationID: chat.id).map(\.name) == ["run_js"])
     #expect(await enabledRuntime.availableTools(conversationID: starterChat.id).isEmpty)
 
     // Feature flag OFF hides and rejects run_js.
-    let disabledRuntime = BuiltInToolRuntime(conversations: store, runJSEnabled: false)
+    let disabledRuntime = BuiltInToolRuntime(
+      conversations: store,
+      isWebFetchEnabled: { false },
+      runJSEnabled: false
+    )
     #expect(await disabledRuntime.availableTools(conversationID: chat.id).isEmpty)
     let rejected = await disabledRuntime.execute(
       ChatToolCall(id: "js_off", name: "run_js", arguments: .object(["code": .string("1 + 1")])),

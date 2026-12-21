@@ -117,7 +117,7 @@ private actor MutableProGate {
   #expect(BuiltInToolDescriptor.displayName(forToolName: "read_conversation_excerpt") == "Past Chats")
 
   let configurableIDs = Set(BuiltInToolDescriptor.userConfigurable.map(\.id))
-  #expect(configurableIDs.contains(.fetchURL))
+  #expect(!configurableIDs.contains(.fetchURL))
   #expect(!configurableIDs.contains(.manageMemory))
   #expect(!configurableIDs.contains(.searchConversations))
   #expect(!configurableIDs.contains(.readConversationExcerpt))
@@ -153,13 +153,10 @@ private actor MutableProGate {
     )
   )
 
-  var fetchDisabled = ProviderRequestOptions()
-  fetchDisabled.setBuiltInTool(.fetchURL, enabled: false)
   let activeChat = try await conversations.createConversation(
     providerID: BuiltInProviders.openAIID,
     accountID: "acct-1",
-    modelID: "gpt-6.3-astra",
-    options: fetchDisabled
+    modelID: "gpt-6.3-astra"
   )
   let activeTurn = try await conversations.beginTurn(
     conversationID: activeChat.id,
@@ -187,6 +184,7 @@ private actor MutableProGate {
   let proGate = MutableProGate(false)
   let runtime = BuiltInToolRuntime(
     conversations: conversations,
+    isWebFetchEnabled: { false },
     runJSEnabled: false,
     memoryStore: memoryStore,
     memoryEnabled: true,
