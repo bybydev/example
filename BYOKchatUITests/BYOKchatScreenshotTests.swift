@@ -177,7 +177,7 @@ final class BYOKchatScreenshotTests: XCTestCase {
     assertExists(settings, timeout: 6, context: "10_Settings_Themes button")
     settings.tap()
     assertExists(app.navigationBars["Settings"], timeout: 8, context: "10_Settings_Themes")
-    assertExists(app.staticTexts["Appearance"], timeout: 8, context: "10_Settings_Themes Appearance")
+    assertExists(app.staticTexts["Theme"], timeout: 8, context: "10_Settings_Themes Theme")
     capture("10_Settings_Themes")
   }
 
