@@ -1124,51 +1124,104 @@ const RichRenderFancyScene: React.FC<IosFancyScreenshotProps> = ({
 );
 
 /* -------------------------------------------------------------------------- */
-/*          4. TOOLS — Espresso+Amber Left MCP Stack + Right-Bleed Phone      */
+/*     4. TOOLS — Espresso+Amber Built-In Tools Stack + Right-Bleed Phone     */
 /* -------------------------------------------------------------------------- */
 
-const MCP_STACK = [
+const GlobeToolIcon: React.FC = () => (
+  <svg width={34} height={34} viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="9" stroke="#FDF8F2" strokeWidth="2" />
+    <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="#FDF8F2" strokeWidth="2" />
+    <path d="M3.5 9.5h17M3.5 14.5h17" stroke="#FDF8F2" strokeWidth="2" />
+  </svg>
+);
+
+const FetchToolIcon: React.FC = () => (
+  <svg width={34} height={34} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M6 3.5h8l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20.5v-15.5A1.5 1.5 0 0 1 6.5 3.5Z"
+      stroke="#FDF8F2"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M14 3.5v4h4M8.5 12h7M8.5 16h5"
+      stroke="#FDF8F2"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const CodeToolIcon: React.FC = () => (
+  <svg width={34} height={34} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M8.5 7.5 3.5 12l5 4.5M15.5 7.5l5 4.5-5 4.5M13.5 5.5l-3 13"
+      stroke="#FDF8F2"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const MemoryToolIcon: React.FC = () => (
+  <svg width={34} height={34} viewBox="0 0 24 24" fill="none">
+    <path
+      d="M12 3.5c.6 4.5 2.1 6 6.5 6.5-4.4.5-5.9 2-6.5 6.5-.6-4.5-2.1-6-6.5-6.5 4.4-.5 5.9-2 6.5-6.5Z"
+      stroke="#FDF8F2"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M18.5 15.5c.3 1.7.9 2.3 2.5 2.5-1.6.2-2.2.8-2.5 2.5-.3-1.7-.9-2.3-2.5-2.5 1.6-.2 2.2-.8 2.5-2.5Z"
+      fill="#FDF8F2"
+    />
+  </svg>
+);
+
+const SearchToolIcon: React.FC = () => (
+  <svg width={34} height={34} viewBox="0 0 24 24" fill="none">
+    <circle cx="10.8" cy="10.8" r="6.8" stroke="#FDF8F2" strokeWidth="2" />
+    <path
+      d="M16 16l4.5 4.5"
+      stroke="#FDF8F2"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const BUILT_IN_TOOLS_STACK = [
   {
-    name: "GitHub",
-    meta: "3 of 4 tools",
-    icon: "apps/BYOKchat/shared/icons/mcp-github.svg",
+    name: "Web Search",
+    meta: "Live sources",
+    icon: GlobeToolIcon,
     accent: "#F59E0B",
   },
   {
-    name: "Linear",
-    meta: "4 of 4 tools",
-    icon: "apps/BYOKchat/shared/icons/mcp-linear.svg",
+    name: "Web Fetch",
+    meta: "Read webpages",
+    icon: FetchToolIcon,
+    accent: "#FB923C",
+  },
+  {
+    name: "JavaScript",
+    meta: "Local sandbox",
+    icon: CodeToolIcon,
     accent: "#A78BFA",
   },
   {
-    name: "Context7",
-    meta: "2 of 2 tools",
-    icon: "apps/BYOKchat/shared/icons/mcp-context7.svg",
-    accent: "#38BDF8",
+    name: "Memory",
+    meta: "Saved facts",
+    icon: MemoryToolIcon,
+    accent: "#FB7185",
   },
   {
-    name: "Exa Search",
-    meta: "3 of 3 tools",
-    icon: "apps/BYOKchat/shared/icons/mcp-exa.svg",
-    accent: "#34D399",
-  },
-  {
-    name: "Supabase",
-    meta: "Database",
-    icon: "apps/BYOKchat/shared/icons/mcp-supabase.svg",
-    accent: "#10B981",
-  },
-  {
-    name: "Stripe",
-    meta: "Payments",
-    icon: "apps/BYOKchat/shared/icons/mcp-stripe.svg",
-    accent: "#818CF8",
-  },
-  {
-    name: "Cloudflare",
-    meta: "Docs & Edge",
-    icon: "apps/BYOKchat/shared/icons/mcp-cloudflare.svg",
-    accent: "#FB923C",
+    name: "Past Chats",
+    meta: "Local search",
+    icon: SearchToolIcon,
+    accent: "#FBBF24",
   },
 ] as const;
 
@@ -1215,101 +1268,99 @@ const ToolsFancyScene: React.FC<IosFancyScreenshotProps> = ({
         />
       </div>
 
-      {/* Left floating MCP server stack */}
+      {/* Left floating built-in tools + approval guard stack (vertically centered to phone) */}
       <div
         style={{
           position: "absolute",
           left: 72,
-          top: 716,
-          bottom: 132,
-          width: 376,
+          top: 708,
+          bottom: 0,
+          width: 412,
           zIndex: 6,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          justifyContent: "center",
+          gap: 24,
           fontFamily,
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          {MCP_STACK.map((server) => (
-            <div
-              key={server.name}
-              style={{
-                borderRadius: 30,
-                padding: "26px 24px",
-                background:
-                  "linear-gradient(145deg, rgba(46, 37, 32, 0.92) 0%, rgba(27, 21, 18, 0.94) 100%)",
-                border: "1.5px solid rgba(255, 240, 220, 0.13)",
-                boxShadow:
-                  "0 20px 44px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16)",
-                display: "flex",
-                alignItems: "center",
-                gap: 18,
-              }}
-            >
+          {BUILT_IN_TOOLS_STACK.map((tool) => {
+            const Icon = tool.icon;
+            return (
               <div
+                key={tool.name}
                 style={{
-                  width: 68,
-                  height: 68,
-                  borderRadius: 20,
-                  background: `${server.accent}24`,
-                  border: `1.5px solid ${server.accent}52`,
+                  borderRadius: 30,
+                  padding: "26px 24px",
+                  background:
+                    "linear-gradient(145deg, rgba(46, 37, 32, 0.92) 0%, rgba(27, 21, 18, 0.94) 100%)",
+                  border: "1.5px solid rgba(255, 240, 220, 0.13)",
+                  boxShadow:
+                    "0 20px 44px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16)",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
+                  gap: 18,
                 }}
               >
-                <Img
-                  src={staticFile(server.icon)}
-                  style={{
-                    width: 36,
-                    height: 36,
-                    filter: "brightness(0) invert(1)",
-                    display: "block",
-                  }}
-                />
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
                 <div
                   style={{
-                    fontSize: 30,
-                    fontWeight: 800,
-                    letterSpacing: -0.6,
-                    color: "#FDF8F2",
-                    lineHeight: 1.15,
-                  }}
-                >
-                  {server.name}
-                </div>
-                <div
-                  style={{
-                    marginTop: 5,
+                    width: 68,
+                    height: 68,
+                    borderRadius: 20,
+                    background: `${tool.accent}24`,
+                    border: `1.5px solid ${tool.accent}52`,
                     display: "flex",
                     alignItems: "center",
-                    gap: 8,
-                    fontSize: 21,
-                    fontWeight: 500,
-                    color: "#C4B5A5",
+                    justifyContent: "center",
+                    flexShrink: 0,
                   }}
                 >
-                  <span
+                  <Icon />
+                </div>
+
+                <div
+                  style={{ display: "flex", flexDirection: "column", minWidth: 0 }}
+                >
+                  <div
                     style={{
-                      width: 9,
-                      height: 9,
-                      borderRadius: 999,
-                      background: "#4ADE80",
-                      boxShadow: "0 0 10px rgba(74, 222, 128, 0.8)",
-                      display: "inline-block",
-                      flexShrink: 0,
+                      fontSize: 30,
+                      fontWeight: 800,
+                      letterSpacing: -0.6,
+                      color: "#FDF8F2",
+                      lineHeight: 1.15,
                     }}
-                  />
-                  <span>{server.meta}</span>
+                  >
+                    {tool.name}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 5,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      fontSize: 21,
+                      fontWeight: 500,
+                      color: "#C4B5A5",
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 9,
+                        height: 9,
+                        borderRadius: 999,
+                        background: "#4ADE80",
+                        boxShadow: "0 0 10px rgba(74, 222, 128, 0.8)",
+                        display: "inline-block",
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span>{tool.meta}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Approval guard card */}
@@ -1378,7 +1429,7 @@ const ToolsFancyScene: React.FC<IosFancyScreenshotProps> = ({
       {/* Off-center right phone bleeding off right & bottom edges (all server labels 100% readable) */}
       <FramedPhone
         image={mainImage}
-        x={486}
+        x={518}
         y={690}
         frameWidth={1120}
         frame="burgundy"
@@ -1391,7 +1442,7 @@ const ToolsFancyScene: React.FC<IosFancyScreenshotProps> = ({
 };
 
 /* -------------------------------------------------------------------------- */
-/*     5. PROJECTS — Deep Aubergine + Dual Layered Burgundy Phones            */
+/*     5. PROJECTS — Espresso+Amber + Dual Layered Burgundy Phones            */
 /* -------------------------------------------------------------------------- */
 
 const ProjectsFancyScene: React.FC<IosFancyScreenshotProps> = ({
@@ -1401,14 +1452,14 @@ const ProjectsFancyScene: React.FC<IosFancyScreenshotProps> = ({
   mainImage = "apps/BYOKchat/iOS/1.8/13-projects-list.png",
 }) => (
   <ThumbnailBackground
-    base="linear-gradient(158deg, #241B30 0%, #161020 52%, #0D0914 100%)"
-    glowA="#34D399"
-    glowAOpacity={0.22}
+    base="linear-gradient(160deg, #1E1713 0%, #14100E 52%, #0B0807 100%)"
+    glowA="#F59E0B"
+    glowAOpacity={0.28}
     glowB="#B783F2"
-    glowBOpacity={0.3}
+    glowBOpacity={0.2}
     grid
-    gridColor="255,255,255"
-    gridOpacity={0.038}
+    gridColor="255,244,230"
+    gridOpacity={0.035}
     gridDivisions={24}
   >
     <div
@@ -1424,23 +1475,23 @@ const ProjectsFancyScene: React.FC<IosFancyScreenshotProps> = ({
         headlineLines={headlineLines}
         highlightLine={highlightLine}
         subheadLines={subheadLines}
-        ink="#F8F2FD"
-        subheadInk="#CBBADE"
-        highlightGradient="linear-gradient(96deg, #F3E8FF 0%, #B783F2 42%, #34D399 100%)"
+        ink="#FDF8F2"
+        subheadInk="#D3C4B4"
+        highlightGradient="linear-gradient(96deg, #FEF3C7 0%, #FBBF24 46%, #F59E0B 100%)"
         headlineSize={114}
         lineHeight={1.02}
         subheadSize={35}
-        textShadow="0 12px 42px rgba(8, 4, 16, 0.52)"
+        textShadow="0 12px 42px rgba(0, 0, 0, 0.55)"
         pills={["Instructions", "Files", "Prompts", "Model & MCP"]}
         pillStyle={{
-          bg: "rgba(52, 211, 153, 0.12)",
-          border: "rgba(52, 211, 153, 0.34)",
-          color: "#A7F3D0",
+          bg: "rgba(245, 158, 11, 0.14)",
+          border: "rgba(251, 191, 36, 0.38)",
+          color: "#FDE68A",
         }}
       />
     </div>
 
-    {/* Soft aubergine-emerald halo behind the layered devices */}
+    {/* Soft amber-copper halo behind the layered devices */}
     <div
       style={{
         position: "absolute",
@@ -1450,7 +1501,7 @@ const ProjectsFancyScene: React.FC<IosFancyScreenshotProps> = ({
         height: 1920,
         zIndex: 1,
         background:
-          "radial-gradient(ellipse at 52% 48%, rgba(183, 131, 242, 0.28) 0%, rgba(52, 211, 153, 0.14) 46%, transparent 72%)",
+          "radial-gradient(ellipse at 52% 48%, rgba(245, 158, 11, 0.26) 0%, rgba(251, 146, 60, 0.14) 46%, transparent 72%)",
         filter: "blur(44px)",
       }}
     />
@@ -1472,7 +1523,7 @@ const ProjectsFancyScene: React.FC<IosFancyScreenshotProps> = ({
         frameWidth={880}
         rotate={-4.5}
         frame="burgundy"
-        shadowColor="rgba(0, 0, 0, 0.54)"
+        shadowColor="rgba(0, 0, 0, 0.58)"
         zIndex={2}
       />
     </div>
@@ -1484,8 +1535,8 @@ const ProjectsFancyScene: React.FC<IosFancyScreenshotProps> = ({
       y={1040}
       frameWidth={980}
       frame="burgundy"
-      shadowColor="rgba(4, 2, 10, 0.72)"
-      glowColor="rgba(52, 211, 153, 0.20)"
+      shadowColor="rgba(8, 5, 3, 0.72)"
+      glowColor="rgba(245, 158, 11, 0.22)"
       zIndex={4}
     />
 
@@ -1885,7 +1936,7 @@ const ThemesFancyScene: React.FC<IosFancyScreenshotProps> = ({
 };
 
 /* -------------------------------------------------------------------------- */
-/*          8. PRIVACY — Deep Swiss Cobalt Manifesto (No Device)              */
+/*     8. PRIVACY — Obsidian Aubergine + 4 Clean Full-Width Pillar Cards      */
 /* -------------------------------------------------------------------------- */
 
 const LockIcon: React.FC = () => (
@@ -1896,16 +1947,16 @@ const LockIcon: React.FC = () => (
       width="15"
       height="10.5"
       rx="3"
-      stroke="#93C5FD"
+      stroke="#E9D5FF"
       strokeWidth="2"
     />
     <path
       d="M8 10.5V7.5a4 4 0 0 1 8 0v3"
-      stroke="#93C5FD"
+      stroke="#E9D5FF"
       strokeWidth="2"
       strokeLinecap="round"
     />
-    <circle cx="12" cy="15.5" r="1.5" fill="#E0F2FE" />
+    <circle cx="12" cy="15.5" r="1.5" fill="#F8F1FF" />
   </svg>
 );
 
@@ -1913,7 +1964,7 @@ const DirectIcon: React.FC = () => (
   <svg width={52} height={52} viewBox="0 0 24 24" fill="none">
     <path
       d="M13 2.5L4.5 13.5h6.5L10 21.5l9.5-11.5h-6.5l0-7.5Z"
-      stroke="#7DD3FC"
+      stroke="#D8B4FE"
       strokeWidth="2"
       strokeLinejoin="round"
     />
@@ -1924,13 +1975,13 @@ const ShieldIcon: React.FC = () => (
   <svg width={52} height={52} viewBox="0 0 24 24" fill="none">
     <path
       d="M12 2.8L4.5 6v5.4c0 4.9 3.2 9 7.5 10.2 4.3-1.2 7.5-5.3 7.5-10.2V6L12 2.8Z"
-      stroke="#C4B5FD"
+      stroke="#A7F3D0"
       strokeWidth="2"
       strokeLinejoin="round"
     />
     <path
       d="M9 12.2l2.1 2.1 4.2-4.4"
-      stroke="#E9D5FF"
+      stroke="#ECFDF5"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -1939,7 +1990,7 @@ const ShieldIcon: React.FC = () => (
 );
 
 const EyeOffIcon: React.FC = () => (
-  <svg width={54} height={54} viewBox="0 0 24 24" fill="none">
+  <svg width={52} height={52} viewBox="0 0 24 24" fill="none">
     <path
       d="M3.5 3.5l17 17"
       stroke="#6EE7B7"
@@ -1962,6 +2013,41 @@ const EyeOffIcon: React.FC = () => (
   </svg>
 );
 
+const PRIVACY_PILLARS = [
+  {
+    index: "01",
+    eyebrow: "KEYCHAIN STORAGE",
+    title: "Apple Keychain",
+    body: "API keys are encrypted inside Apple Keychain on your device and never uploaded to third-party servers.",
+    accent: "#C084FC",
+    icon: LockIcon,
+  },
+  {
+    index: "02",
+    eyebrow: "ZERO MIDDLEMAN",
+    title: "Direct to Provider",
+    body: "Requests travel straight from your iPhone to Anthropic, OpenAI, Gemini, or your local Ollama host — no proxy, no markup.",
+    accent: "#D8B4FE",
+    icon: DirectIcon,
+  },
+  {
+    index: "03",
+    eyebrow: "ON-DEVICE FIRST",
+    title: "Local-First History",
+    body: "Chats, projects, files, and usage stats stay locally on your iPhone with full backup export & import.",
+    accent: "#6EE7B7",
+    icon: ShieldIcon,
+  },
+  {
+    index: "04",
+    eyebrow: "ZERO DATA COLLECTION",
+    title: "No Telemetry",
+    body: "This app does not collect any data. No tracking, no third-party analytics, and no telemetry — ever.",
+    accent: "#34D399",
+    icon: EyeOffIcon,
+  },
+] as const;
+
 const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
   headlineLines,
   highlightLine,
@@ -1971,14 +2057,14 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
 
   return (
     <ThumbnailBackground
-      base="linear-gradient(162deg, #0D1B38 0%, #081226 52%, #050B18 100%)"
-      glowA="#3B82F6"
-      glowAOpacity={0.34}
-      glowB="#10B981"
-      glowBOpacity={0.22}
+      base="linear-gradient(162deg, #251A32 0%, #160F20 52%, #0C0812 100%)"
+      glowA="#B783F2"
+      glowAOpacity={0.3}
+      glowB="#34D399"
+      glowBOpacity={0.2}
       grid
-      gridColor="191,219,254"
-      gridOpacity={0.04}
+      gridColor="245,235,255"
+      gridOpacity={0.038}
       gridDivisions={24}
     >
       {/* Concentric architectural radar arcs top-right */}
@@ -2001,22 +2087,23 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
             cy="440"
             r={r}
             fill="none"
-            stroke="rgba(147, 197, 253, 0.11)"
+            stroke="rgba(216, 180, 254, 0.10)"
             strokeWidth="2"
           />
         ))}
       </svg>
 
-      {/* Editorial header + asymmetric 1 + 2 + 1 privacy bento */}
+      {/* Vertically balanced manifesto stack */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          padding: "148px 88px 140px",
+          padding: "140px 88px 132px",
           boxSizing: "border-box",
           zIndex: 6,
           display: "flex",
           flexDirection: "column",
+          justifyContent: "space-between",
           fontFamily,
         }}
       >
@@ -2024,337 +2111,54 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
           headlineLines={headlineLines}
           highlightLine={highlightLine}
           subheadLines={subheadLines}
-          ink="#F4F8FF"
-          subheadInk="#AFC4E3"
-          highlightGradient="linear-gradient(96deg, #E0F2FE 0%, #60A5FA 52%, #818CF8 100%)"
-          headlineSize={140}
+          ink="#F8F2FD"
+          subheadInk="#CBBADE"
+          highlightGradient="linear-gradient(96deg, #F8F1FF 0%, #D8B4FE 48%, #6EE7B7 100%)"
+          headlineSize={136}
           lineHeight={0.99}
           subheadSize={37}
-          textShadow="0 14px 48px rgba(4, 10, 26, 0.58)"
+          textShadow="0 14px 48px rgba(8, 4, 16, 0.56)"
         />
 
-        {/* Bento grid (fills remaining space cleanly with zero empty voids) */}
-        <div
-          style={{
-            marginTop: 84,
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
-          {/* Row 1: Full-width Apple Keychain card */}
-          <div
-            style={{
-              height: 468,
-              borderRadius: 42,
-              padding: "52px 52px",
-              boxSizing: "border-box",
-              background:
-                "linear-gradient(148deg, rgba(22, 39, 74, 0.90) 0%, rgba(11, 21, 43, 0.95) 100%)",
-              border: "1.5px solid rgba(96, 165, 250, 0.30)",
-              boxShadow:
-                "0 26px 56px rgba(2, 6, 18, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.16)",
-              display: "flex",
-              alignItems: "center",
-              gap: 40,
-            }}
-          >
-            <div
-              style={{
-                width: 118,
-                height: 118,
-                borderRadius: 32,
-                background: "rgba(96, 165, 250, 0.18)",
-                border: "1.5px solid rgba(96, 165, 250, 0.48)",
-                boxShadow: "0 0 38px rgba(96, 165, 250, 0.24)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <LockIcon />
-            </div>
-
-            <div style={{ flex: 1 }}>
+        {/* 4 Uniform Full-Width Privacy Pillar Cards (clean v1 card style) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+          {PRIVACY_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
               <div
+                key={pillar.index}
                 style={{
+                  borderRadius: 42,
+                  padding: "48px 50px",
+                  background:
+                    "linear-gradient(148deg, rgba(46, 34, 62, 0.88) 0%, rgba(23, 17, 33, 0.94) 100%)",
+                  border: `1.5px solid ${pillar.accent}3E`,
+                  boxShadow:
+                    "0 26px 56px rgba(6, 3, 12, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
                   display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                  fontFamily: monoFamily,
-                  fontSize: 22,
-                  fontWeight: 700,
-                  letterSpacing: 1.8,
-                  color: "#60A5FA",
-                  textTransform: "uppercase",
-                }}
-              >
-                <span>01</span>
-                <span style={{ opacity: 0.45 }}>·</span>
-                <span>KEYCHAIN STORAGE</span>
-              </div>
-              <div
-                style={{
-                  marginTop: 14,
-                  fontSize: 52,
-                  fontWeight: 800,
-                  letterSpacing: -1.4,
-                  color: "#F6FAFF",
-                  lineHeight: 1.08,
-                }}
-              >
-                Apple Keychain
-              </div>
-              <div
-                style={{
-                  marginTop: 16,
-                  fontSize: 32,
-                  fontWeight: 500,
-                  color: "#B4C7E3",
-                  lineHeight: 1.42,
-                }}
-              >
-                API keys stay encrypted inside Apple Keychain on your device and
-                are never uploaded anywhere.
-              </div>
-            </div>
-          </div>
-
-          {/* Row 2: 2-up Asymmetric Pair (Direct to Provider + Local-First History) */}
-          <div style={{ display: "flex", gap: 32, height: 696 }}>
-            <div
-              style={{
-                flex: 1,
-                borderRadius: 42,
-                padding: "46px 44px",
-                boxSizing: "border-box",
-                background:
-                  "linear-gradient(155deg, rgba(19, 39, 72, 0.90) 0%, rgba(10, 21, 42, 0.95) 100%)",
-                border: "1.5px solid rgba(56, 189, 248, 0.30)",
-                boxShadow:
-                  "0 26px 56px rgba(2, 6, 18, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
+                  alignItems: "flex-start",
+                  gap: 36,
                 }}
               >
                 <div
                   style={{
-                    width: 106,
-                    height: 106,
+                    width: 112,
+                    height: 112,
                     borderRadius: 30,
-                    background: "rgba(56, 189, 248, 0.16)",
-                    border: "1.5px solid rgba(56, 189, 248, 0.46)",
-                    boxShadow: "0 0 32px rgba(56, 189, 248, 0.22)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <DirectIcon />
-                </div>
-                <span
-                  style={{
-                    fontFamily: monoFamily,
-                    fontSize: 22,
-                    fontWeight: 700,
-                    letterSpacing: 1.6,
-                    color: "#38BDF8",
-                  }}
-                >
-                  02
-                </span>
-              </div>
-
-              <div>
-                <div
-                  style={{
-                    fontFamily: monoFamily,
-                    fontSize: 20,
-                    fontWeight: 700,
-                    letterSpacing: 1.7,
-                    color: "#38BDF8",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  ZERO MIDDLEMAN
-                </div>
-                <div
-                  style={{
-                    marginTop: 12,
-                    fontSize: 46,
-                    fontWeight: 800,
-                    letterSpacing: -1.3,
-                    color: "#F6FAFF",
-                    lineHeight: 1.1,
-                  }}
-                >
-                  Direct to Provider
-                </div>
-                <div
-                  style={{
-                    marginTop: 16,
-                    fontSize: 30,
-                    fontWeight: 500,
-                    color: "#B4C7E3",
-                    lineHeight: 1.44,
-                  }}
-                >
-                  Requests travel straight from your iPhone to your AI provider
-                  or local host — no proxy, no markup.
-                </div>
-              </div>
-            </div>
-
-            <div
-              style={{
-                flex: 1,
-                borderRadius: 42,
-                padding: "46px 44px",
-                boxSizing: "border-box",
-                background:
-                  "linear-gradient(155deg, rgba(28, 34, 72, 0.90) 0%, rgba(13, 18, 40, 0.95) 100%)",
-                border: "1.5px solid rgba(167, 139, 250, 0.30)",
-                boxShadow:
-                  "0 26px 56px rgba(2, 6, 18, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div
-                  style={{
-                    width: 106,
-                    height: 106,
-                    borderRadius: 30,
-                    background: "rgba(167, 139, 250, 0.16)",
-                    border: "1.5px solid rgba(167, 139, 250, 0.46)",
-                    boxShadow: "0 0 32px rgba(167, 139, 250, 0.22)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <ShieldIcon />
-                </div>
-                <span
-                  style={{
-                    fontFamily: monoFamily,
-                    fontSize: 22,
-                    fontWeight: 700,
-                    letterSpacing: 1.6,
-                    color: "#A78BFA",
-                  }}
-                >
-                  03
-                </span>
-              </div>
-
-              <div>
-                <div
-                  style={{
-                    fontFamily: monoFamily,
-                    fontSize: 20,
-                    fontWeight: 700,
-                    letterSpacing: 1.7,
-                    color: "#A78BFA",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  ON-DEVICE FIRST
-                </div>
-                <div
-                  style={{
-                    marginTop: 12,
-                    fontSize: 46,
-                    fontWeight: 800,
-                    letterSpacing: -1.3,
-                    color: "#F6FAFF",
-                    lineHeight: 1.1,
-                  }}
-                >
-                  Local-First History
-                </div>
-                <div
-                  style={{
-                    marginTop: 16,
-                    fontSize: 30,
-                    fontWeight: 500,
-                    color: "#B4C7E3",
-                    lineHeight: 1.44,
-                  }}
-                >
-                  Chats, projects, files, and usage stats stay locally on your
-                  iPhone with full backup export.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Row 3: Full-width No Telemetry spotlight card */}
-          <div
-            style={{
-              height: 540,
-              borderRadius: 42,
-              padding: "52px 52px",
-              boxSizing: "border-box",
-              background:
-                "linear-gradient(148deg, rgba(16, 56, 58, 0.88) 0%, rgba(9, 28, 38, 0.96) 100%)",
-              border: "1.5px solid rgba(52, 211, 153, 0.44)",
-              boxShadow:
-                "0 28px 60px rgba(2, 10, 18, 0.52), 0 0 56px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(209, 250, 229, 0.22)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 24,
-                }}
-              >
-                <div
-                  style={{
-                    width: 110,
-                    height: 110,
-                    borderRadius: 30,
-                    background: "rgba(52, 211, 153, 0.18)",
-                    border: "1.5px solid rgba(52, 211, 153, 0.52)",
-                    boxShadow: "0 0 38px rgba(52, 211, 153, 0.26)",
+                    background: `${pillar.accent}1E`,
+                    border: `1.5px solid ${pillar.accent}52`,
+                    boxShadow: `0 0 36px ${pillar.accent}2B`,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
+                    marginTop: 6,
                   }}
                 >
-                  <EyeOffIcon />
+                  <Icon />
                 </div>
-                <div>
+
+                <div style={{ flex: 1 }}>
                   <div
                     style={{
                       display: "flex",
@@ -2364,170 +2168,136 @@ const PrivacyFancyScene: React.FC<IosFancyScreenshotProps> = ({
                       fontSize: 22,
                       fontWeight: 700,
                       letterSpacing: 1.8,
-                      color: "#34D399",
+                      color: pillar.accent,
                       textTransform: "uppercase",
                     }}
                   >
-                    <span>04</span>
+                    <span>{pillar.index}</span>
                     <span style={{ opacity: 0.45 }}>·</span>
-                    <span>ZERO DATA COLLECTION</span>
+                    <span>{pillar.eyebrow}</span>
                   </div>
                   <div
                     style={{
-                      marginTop: 10,
-                      fontSize: 56,
+                      marginTop: 12,
+                      fontSize: 48,
                       fontWeight: 800,
-                      letterSpacing: -1.6,
-                      color: "#ECFDF5",
-                      lineHeight: 1.06,
+                      letterSpacing: -1.4,
+                      color: "#FAF5FF",
+                      lineHeight: 1.1,
                     }}
                   >
-                    No Telemetry
+                    {pillar.title}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 14,
+                      fontSize: 31,
+                      fontWeight: 500,
+                      color: "#CEC0DE",
+                      lineHeight: 1.44,
+                    }}
+                  >
+                    {pillar.body}
                   </div>
                 </div>
               </div>
+            );
+          })}
+        </div>
 
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "13px 24px",
-                  borderRadius: 999,
-                  background: "rgba(52, 211, 153, 0.16)",
-                  border: "1.5px solid rgba(110, 231, 183, 0.42)",
-                  fontFamily: monoFamily,
-                  fontSize: 20,
-                  fontWeight: 700,
-                  letterSpacing: 1.4,
-                  color: "#A7F3D0",
-                  textTransform: "uppercase",
-                }}
-              >
-                <span
-                  style={{
-                    width: 11,
-                    height: 11,
-                    borderRadius: 999,
-                    background: "#34D399",
-                    boxShadow: "0 0 12px rgba(52, 211, 153, 0.9)",
-                    display: "inline-block",
-                  }}
-                />
-                <span>0 DATA COLLECTED</span>
-              </div>
-            </div>
-
-            <div
-              style={{
-                fontSize: 34,
-                fontWeight: 500,
-                color: "#CBECE0",
-                lineHeight: 1.42,
-              }}
-            >
-              This app does not collect any data. No tracking, no third-party
-              analytics, and no telemetry — ever.
-            </div>
-          </div>
-
-          {/* Row 4: Bottom direct-flow trust strip */}
+        {/* Bottom direct-flow trust strip */}
+        <div
+          style={{
+            borderRadius: 38,
+            padding: "40px 46px",
+            background: "rgba(183, 131, 242, 0.10)",
+            border: "1.5px solid rgba(216, 180, 254, 0.28)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 24,
+          }}
+        >
           <div
             style={{
-              height: 244,
-              borderRadius: 38,
-              padding: "38px 46px",
-              boxSizing: "border-box",
-              background: "rgba(59, 130, 246, 0.11)",
-              border: "1.5px solid rgba(147, 197, 253, 0.30)",
               display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              gap: 24,
+              alignItems: "center",
+              justifyContent: "space-between",
             }}
           >
             <div
               style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
+                padding: "16px 28px",
+                borderRadius: 20,
+                background: "rgba(255, 255, 255, 0.08)",
+                border: "1px solid rgba(255, 255, 255, 0.16)",
+                fontSize: 27,
+                fontWeight: 700,
+                color: "#FAF5FF",
               }}
             >
-              <div
-                style={{
-                  padding: "16px 28px",
-                  borderRadius: 20,
-                  background: "rgba(255, 255, 255, 0.09)",
-                  border: "1px solid rgba(255, 255, 255, 0.18)",
-                  fontSize: 27,
-                  fontWeight: 700,
-                  color: "#F4F8FF",
-                }}
-              >
-                Your iPhone
-              </div>
-
-              <div
-                style={{
-                  flex: 1,
-                  margin: "0 26px",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: 10,
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: monoFamily,
-                    fontSize: 20,
-                    fontWeight: 700,
-                    letterSpacing: 1.8,
-                    color: "#93C5FD",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  DIRECT HTTPS · YOUR KEY
-                </div>
-                <div
-                  style={{
-                    width: "100%",
-                    height: 3,
-                    background:
-                      "linear-gradient(90deg, rgba(96, 165, 250, 0.25) 0%, #60A5FA 50%, #34D399 100%)",
-                    borderRadius: 999,
-                  }}
-                />
-              </div>
-
-              <div
-                style={{
-                  padding: "16px 28px",
-                  borderRadius: 20,
-                  background: "rgba(147, 197, 253, 0.18)",
-                  border: "1px solid rgba(147, 197, 253, 0.44)",
-                  fontSize: 27,
-                  fontWeight: 700,
-                  color: "#E0F2FE",
-                }}
-              >
-                AI Provider
-              </div>
+              Your iPhone
             </div>
 
             <div
               style={{
-                textAlign: "center",
-                fontFamily: monoFamily,
-                fontSize: 20,
-                fontWeight: 600,
-                letterSpacing: 1.4,
-                color: "#9FB8DC",
-                textTransform: "uppercase",
+                flex: 1,
+                margin: "0 26px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 10,
               }}
             >
-              No proxy servers · No tracking · Full backup export &amp; import
+              <div
+                style={{
+                  fontFamily: monoFamily,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  letterSpacing: 1.8,
+                  color: "#D8B4FE",
+                  textTransform: "uppercase",
+                }}
+              >
+                DIRECT HTTPS · YOUR KEY
+              </div>
+              <div
+                style={{
+                  width: "100%",
+                  height: 3,
+                  background:
+                    "linear-gradient(90deg, rgba(183, 131, 242, 0.30) 0%, #C084FC 50%, #34D399 100%)",
+                  borderRadius: 999,
+                }}
+              />
             </div>
+
+            <div
+              style={{
+                padding: "16px 28px",
+                borderRadius: 20,
+                background: "rgba(52, 211, 153, 0.14)",
+                border: "1px solid rgba(110, 231, 183, 0.38)",
+                fontSize: 27,
+                fontWeight: 700,
+                color: "#ECFDF5",
+              }}
+            >
+              AI Provider
+            </div>
+          </div>
+
+          <div
+            style={{
+              textAlign: "center",
+              fontFamily: monoFamily,
+              fontSize: 20,
+              fontWeight: 600,
+              letterSpacing: 1.4,
+              color: "#C4B3D6",
+              textTransform: "uppercase",
+            }}
+          >
+            No proxy servers · No telemetry · Full backup export &amp; import
           </div>
         </div>
       </div>
