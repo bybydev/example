@@ -101,30 +101,106 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SELECTED_DEVELOPER_DIR=""
+          SELECTED_DEVELOPER_DIR="$(
+            python3 - "$TARGET_IOS_VERSION" <<'PY'
+          import glob
+          import json
+          import os
+          import pathlib
+          import plistlib
+          import subprocess
+          import sys
 
-          check_xcode() {
-            local dev_dir="$1"
-            [[ -d "$dev_dir" ]] || return 1
-            local matched
-            matched="$(
-              DEVELOPER_DIR="$dev_dir" xcrun simctl list runtimes -j 2>/dev/null | python3 -c 'import json, sys; target = sys.argv[1]; data = json.load(sys.stdin); print(next((r["identifier"] for r in data.get("runtimes", []) if r.get("isAvailable", False) and (r.get("platform") == "iOS" or "iOS" in r.get("identifier", "")) and (str(r.get("version", "")) == target or str(r.get("version", "")).startswith(target + "."))), ""))' "$TARGET_IOS_VERSION" 2>/dev/null || true
-            )"
-            [[ -n "$matched" ]]
-          }
+          target = sys.argv[1]
+          target_major = int(target.split(".")[0]) if target.split(".")[0].isdigit() else -1
 
-          ACTIVE_DIR="$(xcode-select -p)"
-          if check_xcode "$ACTIVE_DIR"; then
-            SELECTED_DEVELOPER_DIR="$ACTIVE_DIR"
-          else
-            for app in /Applications/Xcode*.app; do
-              [[ -d "$app/Contents/Developer" ]] || continue
-              if check_xcode "$app/Contents/Developer"; then
-                SELECTED_DEVELOPER_DIR="$app/Contents/Developer"
-                break
-              fi
-            done
-          fi
+          raw_dirs = []
+          for app in glob.glob("/Applications/Xcode*.app"):
+              dev_dir = os.path.join(app, "Contents", "Developer")
+              if os.path.isdir(dev_dir):
+                  raw_dirs.append(dev_dir)
+
+          try:
+              active = subprocess.check_output(["xcode-select", "-p"], text=True).strip()
+              if active and os.path.isdir(active):
+                  raw_dirs.append(active)
+          except Exception:
+              pass
+
+          seen = set()
+          candidates = []
+          for dev_dir in raw_dirs:
+              real_dir = os.path.realpath(dev_dir)
+              if real_dir in seen:
+                  continue
+              seen.add(real_dir)
+
+              contents_dir = pathlib.Path(real_dir).parent
+              info_plist = contents_dir / "Info.plist"
+              version_plist = contents_dir / "version.plist"
+              short_version = ""
+              build_version = ""
+              for plist_path in (version_plist, info_plist):
+                  if plist_path.is_file():
+                      try:
+                          data = plistlib.loads(plist_path.read_bytes())
+                          short_version = short_version or str(data.get("CFBundleShortVersionString", ""))
+                          build_version = build_version or str(data.get("ProductBuildVersion", data.get("DTXcodeBuild", "")))
+                      except Exception:
+                          pass
+
+              parts = [int(p) for p in short_version.split(".") if p.isdigit()]
+              while len(parts) < 3:
+                  parts.append(0)
+              version_tuple = tuple(parts)
+              major = version_tuple[0]
+              app_name = contents_dir.parent.name.lower()
+              is_prerelease = any(tok in app_name for tok in ("beta", "rc", "release_candidate"))
+
+              sort_key = (
+                  1 if major == target_major else 0,
+                  version_tuple,
+                  0 if is_prerelease else 1,
+                  build_version,
+              )
+              candidates.append((sort_key, short_version or "unknown", build_version or "unknown", real_dir))
+
+          candidates.sort(key=lambda item: item[0], reverse=True)
+
+          for _, short_ver, build_ver, dev_dir in candidates:
+              env = os.environ.copy()
+              env["DEVELOPER_DIR"] = dev_dir
+              try:
+                  out = subprocess.check_output(
+                      ["xcrun", "simctl", "list", "runtimes", "-j"],
+                      env=env,
+                      stderr=subprocess.DEVNULL,
+                      text=True,
+                  )
+                  data = json.loads(out)
+              except Exception as exc:
+                  print(f"Skipping {dev_dir} (Xcode {short_ver} {build_ver}): {exc}", file=sys.stderr)
+                  continue
+
+              matched = next(
+                  (
+                      r.get("identifier", "")
+                      for r in data.get("runtimes", [])
+                      if r.get("isAvailable", False)
+                      and (r.get("platform") == "iOS" or "iOS" in r.get("identifier", ""))
+                      and (str(r.get("version", "")) == target or str(r.get("version", "")).startswith(target + "."))
+                  ),
+                  "",
+              )
+              if matched:
+                  print(f"Matched {dev_dir} (Xcode {short_ver} {build_ver}) with runtime {matched}", file=sys.stderr)
+                  print(dev_dir)
+                  sys.exit(0)
+              print(f"No iOS {target} runtime in {dev_dir} (Xcode {short_ver} {build_ver})", file=sys.stderr)
+
+          sys.exit(0)
+          PY
+          )"
 
           if [[ -z "$SELECTED_DEVELOPER_DIR" ]]; then
             echo "error: no installed Xcode on this runner has an available iOS $TARGET_IOS_VERSION simulator runtime." >&2
