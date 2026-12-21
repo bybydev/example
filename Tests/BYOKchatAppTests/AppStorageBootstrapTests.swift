@@ -46,6 +46,172 @@ struct AppStorageBootstrapTests {
       #expect(error == .newerVersion(store: "projects", stored: 2, supported: 1))
     }
   }
+
+  @MainActor
+  @Test("Cold relaunch via AppBootstrapController preserves memory, prompts, web access, workspaces, and recovery export")
+  func coldRelaunchPreservesMemorySettingsAndWorkspaces() async throws {
+    let parent = FileManager.default.temporaryDirectory
+      .appendingPathComponent("byok-ios-relaunch-tests-\(UUID().uuidString)", isDirectory: true)
+    let suiteName = "byok-ios-relaunch-tests-\(UUID().uuidString)"
+    defer {
+      try? FileManager.default.removeItem(at: parent)
+      UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName)
+    }
+
+    let environment = BYOKStorageEnvironment(
+      rootDirectory: parent.appendingPathComponent("Workspace", isDirectory: true),
+      userDefaultsSuiteName: suiteName,
+      credentialService: "tests.byok.ios.relaunch.credentials.\(UUID().uuidString)",
+      mcpCredentialService: "tests.byok.ios.relaunch.mcp.\(UUID().uuidString)",
+      telemetryDirectory: parent.appendingPathComponent("Telemetry", isDirectory: true)
+    )
+
+    var firstServices: BYOKCoreServices?
+    let firstModel = AppModel(storageEnvironment: environment) { env, prefs in
+      let services = try BYOKCoreServices(
+        environment: env,
+        credentialVault: InMemoryCredentialVault(),
+        mcpCredentialVault: InMemoryMCPCredentialVault(),
+        isWebSearchEnabled: { @MainActor [weak prefs] in
+          prefs?.webSearchEnabled ?? true
+        },
+        isWebFetchEnabled: { @MainActor [weak prefs] in
+          prefs?.webFetchEnabled ?? true
+        }
+      )
+      firstServices = services
+      return services
+    }
+
+    let firstBootstrap = AppBootstrapController()
+    await firstBootstrap.start(model: firstModel)
+    guard case .ready = firstBootstrap.state else {
+      Issue.record("Expected first iOS launch to reach ready state")
+      return
+    }
+    let services1 = try #require(firstServices)
+
+    await firstModel.memory.setSavedMemoriesEnabled(true)
+    await firstModel.memory.setReferencePastChatsEnabled(true)
+    #expect(await firstModel.memory.addMemory("Lives in Ho Chi Minh City"))
+    #expect(firstModel.memory.errorMessage == nil)
+
+    firstModel.preferences.defaultSystemPrompt = "Be direct and concise."
+    #expect(
+      firstModel.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g-relaunch", name: "Audit", prompt: "List risks first.")
+      ) == nil
+    )
+    firstModel.preferences.webSearchEnabled = false
+    firstModel.preferences.webFetchEnabled = false
+
+    let account = try await services1.accountManager.createAccount(
+      kind: .openai,
+      label: "OpenAI",
+      credential: "sk-relaunch",
+      defaultModelID: "gpt-4o"
+    )
+    let conversation = try await services1.conversationStore.createConversation(
+      providerID: account.providerID,
+      accountID: account.id,
+      modelID: "gpt-4o"
+    )
+    let turn = try await services1.conversationStore.beginTurn(
+      conversationID: conversation.id,
+      userText: "Persist across relaunch"
+    )
+    _ = try await services1.conversationStore.completeMessage(
+      conversationID: conversation.id,
+      messageID: turn.assistantMessage.id,
+      response: ProviderResponse(
+        text: "Saved.",
+        providerID: account.providerID,
+        accountID: account.id,
+        modelID: "gpt-4o"
+      )
+    )
+    _ = try await services1.projectWorkspace.createProject(
+      name: "Relaunch Project",
+      symbolName: "folder.fill",
+      accentID: "blue",
+      accountID: account.id,
+      modelID: "gpt-4o",
+      instructions: "Keep notes crisp."
+    )
+    _ = try await services1.libraryStore.add(
+      filename: "guide.txt",
+      mimeType: "text/plain",
+      data: Data("relaunch library".utf8)
+    )
+    let server = MCPRemoteServer(
+      id: "relaunch-mcp",
+      name: "Docs",
+      endpoint: try #require(URL(string: "https://mcp.example.com/relaunch"))
+    )
+    try await services1.mcpRuntime.saveServer(server, credential: nil)
+
+    // Cold relaunch with a brand-new AppModel + AppBootstrapController on the same storage.
+    var secondServices: BYOKCoreServices?
+    let secondModel = AppModel(storageEnvironment: environment) { env, prefs in
+      let services = try BYOKCoreServices(
+        environment: env,
+        credentialVault: InMemoryCredentialVault(),
+        mcpCredentialVault: InMemoryMCPCredentialVault(),
+        isWebSearchEnabled: { @MainActor [weak prefs] in
+          prefs?.webSearchEnabled ?? true
+        },
+        isWebFetchEnabled: { @MainActor [weak prefs] in
+          prefs?.webFetchEnabled ?? true
+        }
+      )
+      secondServices = services
+      return services
+    }
+
+    let secondBootstrap = AppBootstrapController()
+    await secondBootstrap.start(model: secondModel)
+    guard case .ready = secondBootstrap.state else {
+      Issue.record("Expected relaunched iOS app to reach ready state")
+      return
+    }
+    let services2 = try #require(secondServices)
+
+    #expect(secondModel.memory.settings.savedMemoriesEnabled == true)
+    #expect(secondModel.memory.settings.referencePastChatsEnabled == true)
+    #expect(secondModel.memory.items.map(\.content) == ["Lives in Ho Chi Minh City"])
+
+    // Toggling after relaunch must not overwrite previously persisted memories.
+    await secondModel.memory.setReferencePastChatsEnabled(false)
+    #expect(secondModel.memory.settings.savedMemoriesEnabled == true)
+    #expect(secondModel.memory.settings.referencePastChatsEnabled == false)
+    #expect(secondModel.memory.items.map(\.content) == ["Lives in Ho Chi Minh City"])
+
+    #expect(secondModel.preferences.defaultSystemPrompt == "Be direct and concise.")
+    #expect(secondModel.preferences.globalPromptPresets.map(\.id) == ["g-relaunch"])
+    #expect(secondModel.preferences.webSearchEnabled == false)
+    #expect(secondModel.preferences.webFetchEnabled == false)
+    #expect(secondModel.providers.accounts.map(\.label) == ["OpenAI"])
+    #expect(secondModel.projects.projects.map(\.name) == ["Relaunch Project"])
+    #expect(secondModel.library.entries.map(\.filename) == ["guide.txt"])
+    #expect(secondModel.mcp.servers.map(\.id) == ["relaunch-mcp"])
+    #expect(secondModel.chats.conversations.contains(where: { $0.id == conversation.id }))
+
+    let toolNames = Set(
+      await services2.builtInToolRuntime.availableTools(conversationID: conversation.id).map(\.name)
+    )
+    #expect(!toolNames.contains(BuiltInToolID.fetchURL.rawValue))
+    #expect(toolNames.contains(BuiltInToolID.manageMemory.rawValue))
+    #expect(toolNames.contains(BuiltInToolID.runJS.rawValue))
+
+    let recovery = try await AppStorageBootstrap.makeRecoveryDocument(
+      failure: AppBootstrapFailure(
+        stage: .loadingChats,
+        error: ProviderError.invalidRequest("recovery check")
+      ),
+      environment: environment
+    )
+    #expect(recovery.files[BYOKStorageLayout.memoryFileName] != nil)
+  }
 }
 
 @Suite("Library view support")
@@ -737,6 +903,8 @@ struct DataManagementModelTests {
     let mcpVault: InMemoryMCPCredentialVault
     let mcpRuntime: MCPRemoteRuntime
     let mcpModel: MCPManagementModel
+    let memoryStore: MemoryStore
+    let memoryModel: MemoryManagementModel
     let preferences: AppPreferencesModel
     let defaults: UserDefaults
     let defaultsSuiteName: String
@@ -772,6 +940,9 @@ struct DataManagementModelTests {
       persistence: InMemoryLibraryWorkspacePersistence(),
       blobs: blobs
     )
+    let memoryStore = MemoryStore(
+      persistence: InMemoryMemoryWorkspacePersistence()
+    )
     let mcpWorkspace = MCPWorkspaceStore(
       persistence: InMemoryMCPWorkspacePersistence()
     )
@@ -805,7 +976,8 @@ struct DataManagementModelTests {
       projects: projectWorkspace,
       conversations: conversationStore,
       library: libraryStore,
-      blobs: blobs
+      blobs: blobs,
+      memory: memoryStore
     )
 
     let suiteName = "byokchat.tests.dataManagement.\(UUID().uuidString)"
@@ -839,6 +1011,7 @@ struct DataManagementModelTests {
       approvals: approvals,
       elicitations: elicitations
     )
+    let memoryModel = MemoryManagementModel(store: memoryStore)
     let model = DataPortabilityModel(
       service: dataPortabilityService,
       conversations: conversationStore,
@@ -848,7 +1021,8 @@ struct DataManagementModelTests {
       chatsModel: chatsModel,
       projectsModel: projectsModel,
       libraryModel: libraryModel,
-      mcpModel: mcpModel
+      mcpModel: mcpModel,
+      memoryModel: memoryModel
     )
 
     return TestHarness(
@@ -866,6 +1040,8 @@ struct DataManagementModelTests {
       mcpVault: mcpVault,
       mcpRuntime: mcpRuntime,
       mcpModel: mcpModel,
+      memoryStore: memoryStore,
+      memoryModel: memoryModel,
       preferences: preferences,
       defaults: defaults,
       defaultsSuiteName: suiteName
@@ -1032,7 +1208,7 @@ struct DataManagementModelTests {
     #expect(await harness.mcpVault.credential(serverID: server.id) == nil)
   }
 
-  @Test("iOS backup export and import round-trip workspaces, prompts, and trigger idle orphan sweep")
+  @Test("iOS backup export and import round-trip workspaces, prompts, memory, and trigger idle orphan sweep")
   func backupExportAndImportRoundTrip() async throws {
     let source = try await makeHarness()
     defer { source.defaults.removePersistentDomain(forName: source.defaultsSuiteName) }
@@ -1042,6 +1218,7 @@ struct DataManagementModelTests {
     await source.libraryModel.load()
     await source.mcpModel.load()
     await source.chatsModel.load()
+    await source.memoryModel.load()
 
     let account = try await source.accountManager.createAccount(
       kind: .openai,
@@ -1106,6 +1283,9 @@ struct DataManagementModelTests {
         ProjectPromptPreset(id: "g-ios", name: "Summarize", prompt: "Give 3 bullets.")
       ) == nil
     )
+    await source.memoryModel.setSavedMemoriesEnabled(true)
+    await source.memoryModel.setReferencePastChatsEnabled(true)
+    #expect(await source.memoryModel.addMemory("Prefers Swift 6 strict concurrency"))
 
     let preview = await source.model.loadExportPreview()
     #expect(preview.availability.isAvailable(.providers))
@@ -1115,6 +1295,7 @@ struct DataManagementModelTests {
     #expect(preview.availability.isAvailable(.library))
     #expect(preview.availability.isAvailable(.mcp))
     #expect(preview.availability.isAvailable(.prompts))
+    #expect(preview.availability.isAvailable(.memory))
 
     let exportSelection = BYOKBackupSelection.allAvailable(for: preview.availability)
     let exported = try #require(await source.model.exportBackupArchive(selection: exportSelection))
@@ -1129,6 +1310,7 @@ struct DataManagementModelTests {
     await destination.libraryModel.load()
     await destination.mcpModel.load()
     await destination.chatsModel.load()
+    await destination.memoryModel.load()
 
     let sweepObservedIdle = CallbackFlag()
     destination.model.onConversationsDeleted = { [weak destModel = destination.model] in
@@ -1143,6 +1325,7 @@ struct DataManagementModelTests {
         ProjectPromptPreset(id: "g-local", name: "Local Only", prompt: "Stay on merge.")
       ) == nil
     )
+    #expect(await destination.memoryModel.addMemory("Local iOS memory"))
 
     let inspection = try await destination.model.inspectBackupArchive(from: exported.tempURL)
     #expect(inspection.requiresProvidersForChats(strategy: .keepExisting))
@@ -1167,6 +1350,10 @@ struct DataManagementModelTests {
     #expect(destination.mcpModel.servers.map(\.id) == [server.id])
     #expect(destination.preferences.defaultSystemPrompt == "Keep local default.")
     #expect(Set(destination.preferences.globalPromptPresets.map(\.id)) == ["g-local", "g-ios"])
+    #expect(
+      Set(destination.memoryModel.items.map(\.content))
+        == ["Local iOS memory", "Prefers Swift 6 strict concurrency"]
+    )
 
     // Re-importing with Merge is idempotent even with attachments.
     _ = try #require(
@@ -1177,8 +1364,9 @@ struct DataManagementModelTests {
       )
     )
     #expect(destination.chatsModel.conversations.count == 1)
+    #expect(destination.memoryModel.items.count == 2)
 
-    // Replace overwrites default system prompt and global prompts with backup state.
+    // Replace overwrites default system prompt, global prompts, and memory with backup state.
     _ = try #require(
       await destination.model.importBackupArchive(
         from: exported.tempURL,
@@ -1189,6 +1377,9 @@ struct DataManagementModelTests {
     #expect(destination.model.errorMessage == nil)
     #expect(destination.preferences.defaultSystemPrompt == "Be concise on iOS.")
     #expect(destination.preferences.globalPromptPresets.map(\.id) == ["g-ios"])
+    #expect(destination.memoryModel.items.map(\.content) == ["Prefers Swift 6 strict concurrency"])
+    #expect(destination.memoryModel.settings.savedMemoriesEnabled == true)
+    #expect(destination.memoryModel.settings.referencePastChatsEnabled == true)
     #expect(destination.chatsModel.conversations.count == 1)
   }
 

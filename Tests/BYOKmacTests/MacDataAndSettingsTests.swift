@@ -613,6 +613,178 @@ struct MacDataAndSettingsTests {
     #expect(app.quickChat.conversationID == nil)
     #expect(app.quickChat.pendingAttachments.isEmpty)
   }
+
+  @Test("MacPreferencesModel persists and resets Web Access toggles")
+  func webAccessPreferencesPersistAndReset() {
+    let context = makeTestContext()
+    defer { context.cleanup() }
+
+    let defaults = context.storage.makeUserDefaults()
+    let preferences = MacPreferencesModel(defaults: defaults)
+    #expect(preferences.webSearchEnabled == true)
+    #expect(preferences.webFetchEnabled == true)
+
+    preferences.webSearchEnabled = false
+    preferences.webFetchEnabled = false
+
+    let reloaded = MacPreferencesModel(defaults: defaults)
+    #expect(reloaded.webSearchEnabled == false)
+    #expect(reloaded.webFetchEnabled == false)
+
+    reloaded.reset()
+    #expect(reloaded.webSearchEnabled == true)
+    #expect(reloaded.webFetchEnabled == true)
+  }
+
+  @Test("Full macOS backup export and import round-trips workspaces, prompts, and memory")
+  func fullMacBackupRoundTripIncludesMemory() async throws {
+    let sourceContext = makeTestContext()
+    defer { sourceContext.cleanup() }
+
+    let sourceApp = MacAppModel(
+      storageEnvironment: sourceContext.storage,
+      coreServicesFactory: { try makeIsolatedServices(environment: $0) }
+    )
+    await sourceApp.start()
+    #expect(sourceApp.isReady)
+
+    let sourceServices = try #require(sourceApp.coreServices)
+    let sourceMemory = try #require(sourceApp.memory)
+    let sourceData = try #require(sourceApp.dataManagement)
+
+    let account = try await sourceServices.accountManager.createAccount(
+      kind: .openai,
+      label: "OpenAI",
+      credential: "sk-mac-backup",
+      defaultModelID: "gpt-4o"
+    )
+    try await sourceServices.providerWorkspace.mergeModels(
+      [ProviderModel(providerID: account.providerID, id: "gpt-4o", displayName: "GPT-4o")],
+      for: account.id
+    )
+    let conversation = try await sourceServices.conversationStore.createConversation(
+      providerID: account.providerID,
+      accountID: account.id,
+      modelID: "gpt-4o"
+    )
+    let turn = try await sourceServices.conversationStore.beginTurn(
+      conversationID: conversation.id,
+      userText: "Backup macOS state"
+    )
+    _ = try await sourceServices.conversationStore.completeMessage(
+      conversationID: conversation.id,
+      messageID: turn.assistantMessage.id,
+      response: ProviderResponse(
+        text: "Backed up.",
+        providerID: account.providerID,
+        accountID: account.id,
+        modelID: "gpt-4o"
+      )
+    )
+    _ = try await sourceServices.projectWorkspace.createProject(
+      name: "Mac Backup Project",
+      symbolName: "folder.fill",
+      accentID: "blue",
+      accountID: account.id,
+      modelID: "gpt-4o",
+      instructions: "Project rules"
+    )
+    _ = try await sourceServices.libraryStore.add(
+      filename: "mac-doc.txt",
+      mimeType: "text/plain",
+      data: Data("library bytes".utf8)
+    )
+    let server = MCPRemoteServer(
+      id: "mac-backup-mcp",
+      name: "Docs MCP",
+      endpoint: try #require(URL(string: "https://mcp.example.com/mac"))
+    )
+    try await sourceServices.mcpRuntime.saveServer(server, credential: nil)
+
+    sourceApp.preferences.defaultSystemPrompt = "Be concise on Mac."
+    #expect(
+      sourceApp.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g-mac", name: "Summarize", prompt: "Give 3 bullets.")
+      ) == nil
+    )
+    await sourceMemory.setSavedMemoriesEnabled(true)
+    await sourceMemory.setReferencePastChatsEnabled(true)
+    #expect(await sourceMemory.addMemory("Works on macOS SwiftUI"))
+
+    let backupURL = sourceContext.parent.appendingPathComponent("mac-full-backup.byokchat")
+    let preview = await sourceData.loadExportPreview()
+    #expect(preview.availability.isAvailable(.providers))
+    #expect(preview.availability.isAvailable(.chats))
+    #expect(preview.availability.isAvailable(.projects))
+    #expect(preview.availability.isAvailable(.library))
+    #expect(preview.availability.isAvailable(.mcp))
+    #expect(preview.availability.isAvailable(.prompts))
+    #expect(preview.availability.isAvailable(.memory))
+
+    let exportSelection = BYOKBackupSelection.allAvailable(for: preview.availability)
+    let manifest = try #require(
+      await sourceData.exportBackupArchive(to: backupURL, selection: exportSelection)
+    )
+    #expect(manifest.sourcePlatform == .macos)
+    #expect(manifest.availability.isAvailable(.memory))
+
+    let destContext = makeTestContext()
+    defer { destContext.cleanup() }
+
+    let destApp = MacAppModel(
+      storageEnvironment: destContext.storage,
+      coreServicesFactory: { try makeIsolatedServices(environment: $0) }
+    )
+    await destApp.start()
+    #expect(destApp.isReady)
+
+    let destMemory = try #require(destApp.memory)
+    let destData = try #require(destApp.dataManagement)
+    destApp.preferences.defaultSystemPrompt = "Keep local Mac default."
+    #expect(
+      destApp.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g-local-mac", name: "Local Only", prompt: "Keep on merge.")
+      ) == nil
+    )
+    #expect(await destMemory.addMemory("Local Mac fact"))
+
+    let inspection = try await destData.inspectBackupArchive(at: backupURL)
+    let restoreSelection = BYOKBackupSelection.allAvailable(for: inspection.manifest.availability)
+
+    _ = try #require(
+      await destData.importBackupArchive(
+        from: backupURL,
+        strategy: .keepExisting,
+        selection: restoreSelection
+      )
+    )
+    #expect(destData.errorMessage == nil)
+    #expect(destApp.providers?.accounts.map(\.id) == [account.id])
+    #expect(destApp.chats?.conversationSummaries.count == 1)
+    #expect(destApp.workspace?.projects.map(\.name) == ["Mac Backup Project"])
+    #expect(destApp.workspace?.libraryEntries.map(\.filename) == ["mac-doc.txt"])
+    #expect(destApp.mcp?.servers.map(\.id) == ["mac-backup-mcp"])
+    #expect(destApp.preferences.defaultSystemPrompt == "Keep local Mac default.")
+    #expect(Set(destApp.preferences.globalPromptPresets.map(\.id)) == ["g-local-mac", "g-mac"])
+    #expect(
+      Set((destApp.memory?.items ?? []).map(\.content))
+        == ["Local Mac fact", "Works on macOS SwiftUI"]
+    )
+
+    _ = try #require(
+      await destData.importBackupArchive(
+        from: backupURL,
+        strategy: .replaceExisting,
+        selection: restoreSelection
+      )
+    )
+    #expect(destData.errorMessage == nil)
+    #expect(destApp.preferences.defaultSystemPrompt == "Be concise on Mac.")
+    #expect(destApp.preferences.globalPromptPresets.map(\.id) == ["g-mac"])
+    #expect(destApp.memory?.items.map(\.content) == ["Works on macOS SwiftUI"])
+    #expect(destApp.memory?.settings.savedMemoriesEnabled == true)
+    #expect(destApp.memory?.settings.referencePastChatsEnabled == true)
+  }
 }
 
 private struct MacDataAndSettingsTestContext {

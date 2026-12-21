@@ -35,22 +35,30 @@ final class AppModel {
 
   private(set) var hasLoaded = false
 
-  init() {
-    let storageEnvironment = AppStorageEnvironment.current
+  init(
+    storageEnvironment: BYOKStorageEnvironment = AppStorageEnvironment.current,
+    coreServicesFactory: (
+      @MainActor (BYOKStorageEnvironment, AppPreferencesModel) throws -> BYOKCoreServices
+    )? = nil
+  ) {
     let defaults = storageEnvironment.makeUserDefaults()
     let preferences = AppPreferencesModel(defaults: defaults)
     let coreServices: BYOKCoreServices
     let startupCompositionFailure: AppBootstrapFailure?
     do {
-      coreServices = try BYOKCoreServices.secure(
-        environment: storageEnvironment,
-        isWebSearchEnabled: { @MainActor [weak preferences] in
-          preferences?.webSearchEnabled ?? true
-        },
-        isWebFetchEnabled: { @MainActor [weak preferences] in
-          preferences?.webFetchEnabled ?? true
-        }
-      )
+      if let coreServicesFactory {
+        coreServices = try coreServicesFactory(storageEnvironment, preferences)
+      } else {
+        coreServices = try BYOKCoreServices.secure(
+          environment: storageEnvironment,
+          isWebSearchEnabled: { @MainActor [weak preferences] in
+            preferences?.webSearchEnabled ?? true
+          },
+          isWebFetchEnabled: { @MainActor [weak preferences] in
+            preferences?.webFetchEnabled ?? true
+          }
+        )
+      }
       startupCompositionFailure = nil
     } catch {
       BYOKAppAnalytics.reportError(

@@ -305,6 +305,161 @@ struct MacStartupRecoveryTests {
     #expect(!FileManager.default.fileExists(atPath: orphanThumb.path))
     #expect(!FileManager.default.fileExists(atPath: standaloneOrphanThumb.path))
   }
+
+  @Test("Cold relaunch preserves memory, prompts, web access, and workspaces")
+  func coldRelaunchPreservesMemorySettingsAndWorkspaces() async throws {
+    let context = makeMacStartupTestContext()
+    defer { context.cleanup() }
+
+    let firstApp = MacAppModel(
+      storageEnvironment: context.storage,
+      coreServicesFactory: { try makeIsolatedServices(environment: $0) }
+    )
+    await firstApp.start()
+    #expect(firstApp.isReady)
+
+    let firstServices = try #require(firstApp.coreServices)
+    let firstMemory = try #require(firstApp.memory)
+
+    await firstMemory.setSavedMemoriesEnabled(true)
+    await firstMemory.setReferencePastChatsEnabled(true)
+    #expect(await firstMemory.addMemory("Uses macOS desktop client"))
+    #expect(firstMemory.errorMessage == nil)
+
+    firstApp.preferences.defaultSystemPrompt = "Be concise on macOS."
+    #expect(
+      firstApp.preferences.upsertGlobalPromptPreset(
+        ProjectPromptPreset(id: "g-mac-relaunch", name: "Review", prompt: "Check edge cases.")
+      ) == nil
+    )
+    firstApp.preferences.webSearchEnabled = false
+    firstApp.preferences.webFetchEnabled = false
+
+    let account = try await firstServices.accountManager.createAccount(
+      kind: .openai,
+      label: "OpenAI",
+      credential: "sk-mac-relaunch",
+      defaultModelID: "gpt-4o"
+    )
+    let conversation = try await firstServices.conversationStore.createConversation(
+      providerID: account.providerID,
+      accountID: account.id,
+      modelID: "gpt-4o"
+    )
+    let turn = try await firstServices.conversationStore.beginTurn(
+      conversationID: conversation.id,
+      userText: "Persist across macOS relaunch"
+    )
+    _ = try await firstServices.conversationStore.completeMessage(
+      conversationID: conversation.id,
+      messageID: turn.assistantMessage.id,
+      response: ProviderResponse(
+        text: "Saved.",
+        providerID: account.providerID,
+        accountID: account.id,
+        modelID: "gpt-4o"
+      )
+    )
+    _ = try await firstServices.projectWorkspace.createProject(
+      name: "Mac Relaunch Project",
+      symbolName: "folder.fill",
+      accentID: "blue",
+      accountID: account.id,
+      modelID: "gpt-4o",
+      instructions: "Keep notes short."
+    )
+    _ = try await firstServices.libraryStore.add(
+      filename: "mac-guide.txt",
+      mimeType: "text/plain",
+      data: Data("mac relaunch library".utf8)
+    )
+    let server = MCPRemoteServer(
+      id: "mac-relaunch-mcp",
+      name: "Docs",
+      endpoint: try #require(URL(string: "https://mcp.example.com/mac-relaunch"))
+    )
+    try await firstServices.mcpRuntime.saveServer(server, credential: nil)
+
+    let relaunched = MacAppModel(
+      storageEnvironment: context.storage,
+      coreServicesFactory: { try makeIsolatedServices(environment: $0) }
+    )
+    await relaunched.start()
+    #expect(relaunched.isReady)
+
+    let reloadedMemory = try #require(relaunched.memory)
+    #expect(reloadedMemory.settings.savedMemoriesEnabled == true)
+    #expect(reloadedMemory.settings.referencePastChatsEnabled == true)
+    #expect(reloadedMemory.items.map(\.content) == ["Uses macOS desktop client"])
+
+    await reloadedMemory.setReferencePastChatsEnabled(false)
+    #expect(reloadedMemory.settings.savedMemoriesEnabled == true)
+    #expect(reloadedMemory.settings.referencePastChatsEnabled == false)
+    #expect(reloadedMemory.items.map(\.content) == ["Uses macOS desktop client"])
+
+    #expect(relaunched.preferences.defaultSystemPrompt == "Be concise on macOS.")
+    #expect(relaunched.preferences.globalPromptPresets.map(\.id) == ["g-mac-relaunch"])
+    #expect(relaunched.preferences.webSearchEnabled == false)
+    #expect(relaunched.preferences.webFetchEnabled == false)
+    #expect(relaunched.providers?.accounts.map(\.label) == ["OpenAI"])
+    #expect(relaunched.workspace?.projects.map(\.name) == ["Mac Relaunch Project"])
+    #expect(relaunched.workspace?.libraryEntries.map(\.filename) == ["mac-guide.txt"])
+    #expect(relaunched.mcp?.servers.map(\.id) == ["mac-relaunch-mcp"])
+    #expect(relaunched.chats?.conversationSummaries.contains(where: { $0.id == conversation.id }) == true)
+
+    let relaunchedServices = try #require(relaunched.coreServices)
+    let toolNames = Set(
+      await relaunchedServices.builtInToolRuntime.availableTools(conversationID: conversation.id)
+        .map(\.name)
+    )
+    #expect(!toolNames.contains(BuiltInToolID.fetchURL.rawValue))
+    #expect(toolNames.contains(BuiltInToolID.manageMemory.rawValue))
+    #expect(toolNames.contains(BuiltInToolID.runJS.rawValue))
+  }
+
+  @Test("Completed chat turn refreshes MacMemoryModel after assistant memory mutation")
+  func completedTurnRefreshesMemoryModelAcrossStartupAndReload() async throws {
+    let context = makeMacStartupTestContext()
+    defer { context.cleanup() }
+
+    let app = MacAppModel(
+      storageEnvironment: context.storage,
+      coreServicesFactory: { try makeIsolatedServices(environment: $0) }
+    )
+    await app.start()
+    #expect(app.isReady)
+
+    let services = try #require(app.coreServices)
+    let memory = try #require(app.memory)
+    let chats = try #require(app.chats)
+
+    _ = try await services.memoryStore.saveItem(
+      content: "Prefers dark theme",
+      source: .assistant
+    )
+    #expect(memory.items.isEmpty)
+
+    chats.onTurnFinished?()
+    for _ in 0..<50 where memory.items.isEmpty {
+      try? await Task.sleep(for: .milliseconds(10))
+    }
+    #expect(memory.items.map(\.content) == ["Prefers dark theme"])
+
+    try await app.reloadAfterDataMutation()
+    let reloadedChats = try #require(app.chats)
+    let reloadedMemory = try #require(app.memory)
+    _ = try await services.memoryStore.saveItem(
+      content: "Uses Swift 6",
+      source: .assistant
+    )
+    #expect(reloadedMemory.items.count == 1)
+
+    reloadedChats.onTurnFinished?()
+    for _ in 0..<50 where reloadedMemory.items.count < 2 {
+      try? await Task.sleep(for: .milliseconds(10))
+    }
+    #expect(Set(reloadedMemory.items.map(\.content)) == ["Prefers dark theme", "Uses Swift 6"])
+  }
 }
 
 private enum MacStartupRecoveryTestError: Error {
