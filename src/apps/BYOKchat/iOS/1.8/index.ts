@@ -195,11 +195,11 @@ export const byokchatIOS18Fancy: ScreenshotTarget = {
       component: IosFancyScreenshot,
       props: {
         scene: "projects",
-        headlineLines: ["Start every chat", "with full context."],
+        headlineLines: ["Organize work", "into projects."],
         highlightLine: 1,
         subheadLines: [
-          "Bundle instructions, reference files, prompt presets,",
-          "default models, and MCP tools inside every project.",
+          "Keep related chats together with shared instructions,",
+          "files, and presets — no more repeating yourself.",
         ],
         mainImage: "apps/BYOKchat/iOS/1.8/13-projects-list.png",
       },
