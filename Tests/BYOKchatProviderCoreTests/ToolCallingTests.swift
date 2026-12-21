@@ -587,6 +587,178 @@ import Testing
   #expect(rebuilt.messages.contains { $0.toolContinuation == continuation })
 }
 
+@Test func chatRuntimeRequestsGracefulWrapUpAtMaxToolRoundsAndStopsIfIgnored() async throws {
+  let providerWorkspace = ProviderWorkspaceStore(
+    persistence: InMemoryProviderWorkspacePersistence()
+  )
+  try await providerWorkspace.load()
+  let account = ProviderAccount(
+    kind: ProviderKind(providerID: "openrouter"),
+    id: "account",
+    providerID: "openrouter",
+    label: "OpenRouter",
+    defaultModelID: "model"
+  )
+  try await providerWorkspace.upsertAccount(account)
+  try await providerWorkspace.addManualModel(
+    ProviderModel(
+      providerID: "openrouter",
+      id: "model",
+      displayName: "Model",
+      contextWindow: 16_384,
+      maxOutputTokens: 1_024
+    ),
+    for: account.id
+  )
+
+  let conversations = ConversationStore(
+    persistence: InMemoryConversationWorkspacePersistence()
+  )
+  try await conversations.load()
+
+  let executionCounter = ToolExecutionCounter()
+  let tools = ToolRuntime()
+  try await tools.register(weatherTool()) { _ in
+    await executionCounter.increment()
+    return .object(["temperature": .number(21)])
+  }
+
+  // Case 1: Model hits maxToolRounds = 2, tries a 3rd tool call, receives soft wrap-up error,
+  // and completes gracefully with a final answer without executing the 3rd tool call.
+  let wrapUpConversation = try await conversations.createConversation(
+    providerID: account.providerID,
+    accountID: account.id,
+    modelID: "model"
+  )
+  let wrapUpProvider = ScriptedToolRoundProviderRuntime(
+    responses: [
+      ProviderResponse(
+        text: "",
+        providerID: "openrouter",
+        accountID: account.id,
+        modelID: "model",
+        finishReason: "tool_calls",
+        toolCalls: [ChatToolCall(id: "call_1", name: "get_weather", arguments: .object(["city": .string("Paris")]))]
+      ),
+      ProviderResponse(
+        text: "",
+        providerID: "openrouter",
+        accountID: account.id,
+        modelID: "model",
+        finishReason: "tool_calls",
+        toolCalls: [ChatToolCall(id: "call_2", name: "get_weather", arguments: .object(["city": .string("Tokyo")]))]
+      ),
+      ProviderResponse(
+        text: "",
+        providerID: "openrouter",
+        accountID: account.id,
+        modelID: "model",
+        finishReason: "tool_calls",
+        toolCalls: [ChatToolCall(id: "call_3", name: "get_weather", arguments: .object(["city": .string("London")]))]
+      ),
+      ProviderResponse(
+        text: "Completed summary using Paris and Tokyo.",
+        providerID: "openrouter",
+        accountID: account.id,
+        modelID: "model",
+        finishReason: "stop"
+      ),
+    ]
+  )
+  let wrapUpChat = ChatRuntime(
+    providerRuntime: wrapUpProvider,
+    providerWorkspace: providerWorkspace,
+    conversations: conversations,
+    toolRuntime: tools,
+    maxToolRounds: 2,
+    partialPersistenceInterval: .zero
+  )
+
+  var completedMessage: ChatMessage?
+  for try await event in await wrapUpChat.send(
+    conversationID: wrapUpConversation.id,
+    userText: "Check weather"
+  ) {
+    if case .completed(let message) = event {
+      completedMessage = message
+    }
+  }
+
+  let finished = try #require(completedMessage)
+  #expect(finished.status == .complete)
+  #expect(finished.content == "Completed summary using Paris and Tokyo.")
+  #expect(await executionCounter.count == 2)
+  #expect(finished.toolRounds?.count == 3)
+  #expect(finished.toolRounds?.last?.results.first?.isError == true)
+  let wrapUpRequests = await wrapUpProvider.requests
+  #expect(wrapUpRequests.count == 4)
+  // Tools remain present on the wrap-up request for prompt-cache and provider compatibility.
+  #expect(wrapUpRequests[3].tools.map(\.name) == ["get_weather"])
+
+  // Case 2: If a model ignores the wrap-up notice and calls a tool again, ChatRuntime fails cleanly.
+  let loopConversation = try await conversations.createConversation(
+    providerID: account.providerID,
+    accountID: account.id,
+    modelID: "model"
+  )
+  let loopingProvider = ScriptedToolRoundProviderRuntime(
+    responses: [
+      ProviderResponse(
+        text: "",
+        providerID: "openrouter",
+        accountID: account.id,
+        modelID: "model",
+        finishReason: "tool_calls",
+        toolCalls: [ChatToolCall(id: "loop_1", name: "get_weather", arguments: .object(["city": .string("Paris")]))]
+      ),
+      ProviderResponse(
+        text: "",
+        providerID: "openrouter",
+        accountID: account.id,
+        modelID: "model",
+        finishReason: "tool_calls",
+        toolCalls: [ChatToolCall(id: "loop_2", name: "get_weather", arguments: .object(["city": .string("Tokyo")]))]
+      ),
+      ProviderResponse(
+        text: "",
+        providerID: "openrouter",
+        accountID: account.id,
+        modelID: "model",
+        finishReason: "tool_calls",
+        toolCalls: [ChatToolCall(id: "loop_3", name: "get_weather", arguments: .object(["city": .string("London")]))]
+      ),
+    ]
+  )
+  let loopingChat = ChatRuntime(
+    providerRuntime: loopingProvider,
+    providerWorkspace: providerWorkspace,
+    conversations: conversations,
+    toolRuntime: tools,
+    maxToolRounds: 1,
+    partialPersistenceInterval: .zero
+  )
+
+  var failedMessage: ChatMessage?
+  var thrownError: Error?
+  do {
+    for try await event in await loopingChat.send(
+      conversationID: loopConversation.id,
+      userText: "Loop forever"
+    ) {
+      if case .failed(let message) = event {
+        failedMessage = message
+      }
+    }
+  } catch {
+    thrownError = error
+  }
+  #expect(thrownError != nil)
+  let failed = try #require(failedMessage)
+  #expect(failed.status == .failed)
+  #expect(failed.errorDescription?.contains("maximum of 1 consecutive tool-call rounds") == true)
+  #expect(await executionCounter.count == 3)
+}
+
 private func weatherTool() -> ChatToolDefinition {
   ChatToolDefinition(
     name: "get_weather",
@@ -698,6 +870,39 @@ private actor ToolLoopProviderRuntime: ProviderStreamingRuntime {
           )
         )
       }
+      continuation.finish()
+    }
+  }
+}
+
+private actor ToolExecutionCounter {
+  private(set) var count = 0
+
+  func increment() {
+    count += 1
+  }
+}
+
+private actor ScriptedToolRoundProviderRuntime: ProviderStreamingRuntime {
+  private(set) var requests: [ProviderRequest] = []
+  private let responses: [ProviderResponse]
+
+  init(responses: [ProviderResponse]) {
+    self.responses = responses
+  }
+
+  func stream(
+    request: ProviderRequest,
+    accountID: ProviderAccountID
+  ) async throws -> AsyncThrowingStream<ProviderStreamEvent, Error> {
+    requests.append(request)
+    let index = requests.count - 1
+    let response = responses[min(index, responses.count - 1)]
+    return AsyncThrowingStream { continuation in
+      if !response.text.isEmpty {
+        continuation.yield(.textDelta(response.text))
+      }
+      continuation.yield(.completed(response))
       continuation.finish()
     }
   }

@@ -755,7 +755,7 @@ public struct AnthropicMessagesAdapter: ProviderAdapter, Sendable {
         .object([
           "type": .string("web_search_20250305"),
           "name": .string("web_search"),
-          "max_uses": .number(Double(max(1, webSearch.maxUses ?? 5))),
+          "max_uses": .number(Double(max(1, webSearch.maxUses ?? 10))),
         ])
       )
     }

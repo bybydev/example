@@ -497,7 +497,7 @@ public enum WorkspaceImportValidator {
       var seenRoundIDs: Set<String> = []
       var cleanRounds: [ChatToolRound] = []
       for var round in rounds {
-        guard cleanRounds.count < 8 else {
+        guard cleanRounds.count < 256 else {
           droppedToolRounds += 1
           continue
         }
@@ -709,9 +709,9 @@ public enum WorkspaceImportValidator {
     _ rounds: [ChatToolRound],
     messageID: ChatMessageID
   ) throws {
-    guard rounds.count <= 8 else {
+    guard rounds.count <= 256 else {
       throw ProviderError.importConflict(
-        "Message \(messageID.rawValue) contains more than 8 tool-call rounds."
+        "Message \(messageID.rawValue) contains more than 256 tool-call rounds."
       )
     }
     try requireUnique(

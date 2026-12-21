@@ -170,6 +170,22 @@ struct ModelCapabilityPolicyTests {
     #expect(vercelSonnet.normalize(.init(enabled: false)) == nil)
     #expect(vercelSonnet.normalize(.init(enabled: true, effort: .high))?.effort == .high)
 
+    let vercelDeepSeek = ModelCapabilityResolver.reasoningControl(
+      kind: .vercelAI, modelID: "deepseek/deepseek-v4.1-flash"
+    )
+    #expect(vercelDeepSeek.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
+    #expect(vercelDeepSeek.normalize(.init(enabled: false)) == nil)
+
+    let vercelGLM = ModelCapabilityResolver.reasoningControl(
+      kind: .vercelAI, modelID: "zai/glm-5.4"
+    )
+    #expect(vercelGLM.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
+
+    let vercelGrok = ModelCapabilityResolver.reasoningControl(
+      kind: .vercelAI, modelID: "spacexai/grok-4.7"
+    )
+    #expect(vercelGrok.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
+
     let glm54 = ModelCapabilityResolver.reasoningControl(kind: .zAI, modelID: "glm-5.4")
     #expect(glm54.choices == [.providerDefault, .effort(.low), .effort(.high), .effort(.max)])
     #expect(glm54.label(for: nil) == "Default (Max)")
@@ -261,6 +277,18 @@ struct ModelCapabilityPolicyTests {
     let qwenCoder = ModelCapabilityResolver.reasoningControl(kind: .qwen, modelID: "qwen3-coder-plus")
     #expect(qwenCoder.kind == .unsupported)
     #expect(qwenCoder.choices.isEmpty)
+
+    let mistral5Flash = ModelCapabilityResolver.reasoningControl(kind: .mistral, modelID: "mistral-5-flash")
+    #expect(mistral5Flash.choices == [.providerDefault, .effort(.low), .effort(.high), .effort(.max)])
+    #expect(mistral5Flash.label(for: nil) == "Default (High)")
+    #expect(mistral5Flash.normalize(.init(enabled: false)) == nil)
+    #expect(mistral5Flash.normalize(.init(enabled: true, effort: .medium)) == nil)
+    #expect(mistral5Flash.normalize(.init(enabled: true, effort: .max))?.effort == .max)
+
+    let mistral5Nano = ModelCapabilityResolver.reasoningControl(kind: .mistral, modelID: "mistral-5-0-nano")
+    #expect(mistral5Nano.choices == [.providerDefault, .effort(.low), .effort(.high), .effort(.max)])
+    #expect(mistral5Nano.label(for: nil) == "Default (High)")
+    #expect(mistral5Nano.normalize(.init(enabled: false)) == nil)
 
     let large4 = ModelCapabilityResolver.reasoningControl(kind: .mistral, modelID: "mistral-large-4-0")
     #expect(large4.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
@@ -451,6 +479,14 @@ struct ModelCapabilityPolicyTests {
     )
     #expect(openRouterFree.normalize(.init(enabled: false)) == nil)
     #expect(openRouterFree.normalize(.init(enabled: true, effort: .high))?.effort == .high)
+
+    let openRouterAuto = ModelCapabilityResolver.reasoningControl(kind: .openRouter, modelID: "openrouter/auto")
+    #expect(openRouterAuto.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
+
+    let openRouterDeepSeek = ModelCapabilityResolver.reasoningControl(
+      kind: .openRouter, modelID: "deepseek/deepseek-v4.1-flash"
+    )
+    #expect(openRouterDeepSeek.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
 
     let openRouterUnknown = ModelCapabilityResolver.reasoningControl(kind: .openRouter, modelID: "vendor/custom")
     #expect(openRouterUnknown.kind == .unknown)

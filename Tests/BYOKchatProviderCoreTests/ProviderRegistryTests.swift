@@ -23,7 +23,7 @@ import Testing
   #expect(openAI.authentication == .bearer)
   #expect(openAI.modelsPath == "/models")
   #expect(openAI.chatCompletionsPath == "/responses")
-  #expect(openAI.seedModels.first?.id == "gpt-6.3-astra")
+  #expect(openAI.seedModels.first?.id == "gpt-6-luna")
   #expect(openAI.seedModels.contains { $0.id == "gpt-6.3-astra" })
   #expect(openAI.seedModels.contains { $0.id == "gpt-6.2-astra" })
   #expect(openAI.seedModels.contains { $0.id == "gpt-6.2-sol" })
@@ -67,7 +67,7 @@ import Testing
   #expect(ProviderKind.meta.supportsDiscovery)
   #expect(
     meta.seedModels.map(\.id)
-      == ["muse-wonder-1.0", "muse-spark-1.3", "muse-ember-1.1"]
+      == ["muse-ember-1.1", "muse-wonder-1.0", "muse-spark-1.3"]
   )
   let museWonder = try #require(meta.seedModels.first { $0.id == "muse-wonder-1.0" })
   #expect(museWonder.contextWindow == 1_048_576)
@@ -106,7 +106,7 @@ import Testing
   #expect(zAI.modelsPath == "/models")
   #expect(zAI.chatCompletionsPath == "/chat/completions")
   #expect(zAI.kind == .zAI)
-  #expect(zAI.seedModels.first?.id == "glm-5.4")
+  #expect(zAI.seedModels.first?.id == "glm-5.3-flash")
   #expect(zAI.seedModels.contains { $0.id == "glm-5.4" })
   #expect(zAI.seedModels.contains { $0.id == "glm-5.3" })
   #expect(zAI.seedModels.contains { $0.id == "glm-5.3-flash" })
@@ -161,16 +161,16 @@ import Testing
   #expect(minimax.modelsPath == "/models")
   #expect(minimax.chatCompletionsPath == "/chat/completions")
   #expect(minimax.kind == .minimax)
-  #expect(minimax.seedModels.map(\.id) == ["MiniMax-M4", "MiniMax-M4-Highspeed", "MiniMax-M3.1-Flash", "MiniMax-M3"])
-  let m4 = try #require(minimax.seedModels.first)
-  #expect(m4.id == "MiniMax-M4")
-  #expect(m4.contextWindow == 1_000_000)
-  #expect(m4.maxOutputTokens == 524_288)
-  #expect(m4.inputModalities.contains("image"))
-  let m31Flash = try #require(minimax.seedModels.first { $0.id == "MiniMax-M3.1-Flash" })
+  #expect(minimax.seedModels.map(\.id) == ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M4-Highspeed", "MiniMax-M3"])
+  let m31Flash = try #require(minimax.seedModels.first)
+  #expect(m31Flash.id == "MiniMax-M3.1-Flash")
   #expect(m31Flash.contextWindow == 1_000_000)
   #expect(m31Flash.maxOutputTokens == 512_000)
   #expect(m31Flash.inputModalities.contains("image"))
+  let m4 = try #require(minimax.seedModels.first { $0.id == "MiniMax-M4" })
+  #expect(m4.contextWindow == 1_000_000)
+  #expect(m4.maxOutputTokens == 524_288)
+  #expect(m4.inputModalities.contains("image"))
 
   #expect(ProviderKind.catalog.contains(.minimax))
   #expect(ProviderKind.minimax.defaultProviderID == "minimax")
@@ -190,18 +190,18 @@ import Testing
   #expect(!ProviderKind.qwen.supportsDiscovery)
   #expect(
     qwen.seedModels.map(\.id)
-      == ["qwen4-max", "qwen4-35b-a3b", "qwen3.8-max", "qwen3.8-flash", "qwen3.7-plus"]
+      == ["qwen4-35b-a3b", "qwen4-max", "qwen3.8-max", "qwen3.8-flash", "qwen3.7-plus"]
   )
-  let qwen4Max = try #require(qwen.seedModels.first)
-  #expect(qwen4Max.id == "qwen4-max")
+  let qwen435B = try #require(qwen.seedModels.first)
+  #expect(qwen435B.id == "qwen4-35b-a3b")
+  #expect(qwen435B.contextWindow == 1_000_000)
+  #expect(qwen435B.maxOutputTokens == 256_000)
+  #expect(qwen435B.inputModalities.contains("image"))
+  let qwen4Max = try #require(qwen.seedModels.first { $0.id == "qwen4-max" })
   #expect(qwen4Max.contextWindow == 1_000_000)
   #expect(qwen4Max.maxOutputTokens == 393_216)
   #expect(qwen4Max.inputModalities.contains("image"))
   #expect(qwen4Max.supportedParameters.contains("tools"))
-  let qwen435B = try #require(qwen.seedModels.first { $0.id == "qwen4-35b-a3b" })
-  #expect(qwen435B.contextWindow == 1_000_000)
-  #expect(qwen435B.maxOutputTokens == 256_000)
-  #expect(qwen435B.inputModalities.contains("image"))
 
   #expect(ProviderKind.catalog.contains(.qwen))
   #expect(ProviderKind.qwen.defaultProviderID == "qwen")
@@ -218,10 +218,14 @@ import Testing
   #expect(mistral.kind == .mistral)
   #expect(
     mistral.seedModels.map(\.id)
-      == ["mistral-large-4-0", "mistral-small-2603", "codestral-2508"]
+      == ["mistral-5-flash", "mistral-5-nano", "mistral-large-4-0", "mistral-small-2603", "codestral-2508"]
   )
-  let large4 = try #require(mistral.seedModels.first)
-  #expect(large4.id == "mistral-large-4-0")
+  let mistral5Flash = try #require(mistral.seedModels.first)
+  #expect(mistral5Flash.id == "mistral-5-flash")
+  #expect(mistral5Flash.contextWindow == 1_048_576)
+  #expect(mistral5Flash.maxOutputTokens == 262_144)
+  #expect(mistral5Flash.inputModalities.contains("image"))
+  let large4 = try #require(mistral.seedModels.first { $0.id == "mistral-large-4-0" })
   #expect(large4.contextWindow == 1_048_576)
   #expect(large4.inputModalities.contains("image"))
 
@@ -275,6 +279,8 @@ import Testing
         "zai-org/GLM-5.3-Flash",
         "Qwen/Qwen4-Max",
         "openai/gpt-oss-120b",
+        "zai-org/GLM-5.3",
+        "MiniMaxAI/MiniMax-M3.1-Flash",
       ]
   )
   let togetherFlash = try #require(together.seedModels.first)
@@ -305,7 +311,7 @@ import Testing
         "accounts/fireworks/models/glm-5p3-flash",
         "accounts/fireworks/models/minimax-m4",
         "accounts/fireworks/models/qwen4-max",
-        "accounts/fireworks/models/qwen3p8-max",
+        "accounts/fireworks/models/glm-5p3",
         "accounts/fireworks/models/gpt-oss-120b",
       ]
   )
@@ -320,6 +326,23 @@ import Testing
   #expect(ProviderKind.fireworks.logo == .brand(assetName: "provider.fireworks"))
   #expect(ProviderKind.fireworks.reasoningDefault == nil)
 
+  let openRouter = try #require(definitions.first { $0.id == "openrouter" })
+  #expect(
+    openRouter.seedModels.map(\.id)
+      == [
+        "openrouter/free",
+        "openrouter/auto",
+        "deepseek/deepseek-v4.1-flash",
+        "anthropic/claude-sonnet-5.5",
+        "anthropic/claude-opus-5.5",
+        "openai/gpt-6.2-sol",
+        "openai/gpt-6.3-astra",
+        "google/gemini-helium",
+        "z-ai/glm-5.3-flash",
+      ]
+  )
+  #expect(openRouter.seedModels.first?.id == "openrouter/free")
+
   let vercel = try #require(definitions.first { $0.id == "vercel" })
   #expect(vercel.defaultBaseURL.absoluteString == "https://ai-gateway.vercel.sh/v1")
   #expect(vercel.apiFamily == .openAIChatCompletions)
@@ -332,12 +355,22 @@ import Testing
   #expect(
     vercel.seedModels.map(\.id)
       == [
-        "openai/gpt-6.3-astra",
+        "deepseek/deepseek-v4.1-flash",
         "anthropic/claude-sonnet-5.5",
         "anthropic/claude-opus-5.5",
-        "google/gemini-3.8-flash",
+        "google/gemini-helium",
+        "openai/gpt-6.2-sol",
+        "openai/gpt-6.3-astra",
+        "spacexai/grok-4.7",
+        "zai/glm-5.4",
+        "zai/glm-5.3-flash",
       ]
   )
+  let vercelDefault = try #require(vercel.seedModels.first)
+  #expect(vercelDefault.id == "deepseek/deepseek-v4.1-flash")
+  #expect(vercelDefault.contextWindow == 1_000_000)
+  #expect(vercelDefault.maxOutputTokens == 384_000)
+  #expect(vercelDefault.inputModalities.contains("image"))
   let vercelAstra = try #require(vercel.seedModels.first { $0.id == "openai/gpt-6.3-astra" })
   #expect(vercelAstra.contextWindow == 1_050_000)
   #expect(vercelAstra.maxOutputTokens == 128_000)
@@ -376,8 +409,21 @@ import Testing
   )
   #expect(nvSuperVL.contextWindow == 1_048_576)
   #expect(nvSuperVL.inputModalities.contains("image"))
-  let nvQwen = try #require(nvidia.seedModels.first { $0.id == "qwen/qwen3.5-122b-a10b" })
-  #expect(nvQwen.contextWindow == 262_144)
+  #expect(
+    nvidia.seedModels.map(\.id)
+      == [
+        "deepseek-ai/deepseek-v4.1-flash",
+        "deepseek-ai/deepseek-v4-pro",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "qwen/qwen4-35b-a3b",
+        "z-ai/glm-5.3-flash",
+        "moonshotai/kimi-k3.1-pro",
+      ]
+  )
+  let nvQwen = try #require(nvidia.seedModels.first { $0.id == "qwen/qwen4-35b-a3b" })
+  #expect(nvQwen.contextWindow == 1_000_000)
+  #expect(nvQwen.maxOutputTokens == 256_000)
   #expect(nvQwen.inputModalities.contains("image"))
 
   #expect(ProviderKind.catalog.contains(.nvidia))

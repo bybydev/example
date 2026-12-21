@@ -526,6 +526,15 @@ struct ChatView: View {
           }
           .disabled(isFresh || (conversation?.messages.isEmpty ?? true))
 
+          let activeToolCount = conversation.map { mcp.activeToolCount(for: $0.id) } ?? 0
+          Button(
+            activeToolCount > 0 ? "Tools · \(activeToolCount)" : "Tools",
+            systemImage: "wrench.and.screwdriver"
+          ) {
+            showToolSettings = true
+          }
+          .disabled(conversation == nil)
+
           Button("Chat Settings", systemImage: "slider.horizontal.3") {
             showChatSettings = true
           }

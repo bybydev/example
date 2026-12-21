@@ -3,7 +3,7 @@ import Foundation
 /// Built-in client tool (`manage_memory`) for saving, updating, and deleting
 /// durable user facts in `MemoryStore`.
 public struct BuiltInMemoryTool: Sendable {
-  public static let maxCallsPerTurn = 4
+  public static let maxCallsPerTurn = 10
 
   public static let definition = ChatToolDefinition(
     name: BuiltInToolID.manageMemory.rawValue,

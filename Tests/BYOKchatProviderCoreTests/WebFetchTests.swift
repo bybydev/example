@@ -362,8 +362,9 @@ private actor ScriptedStreamingRuntime: ProviderStreamingRuntime {
     webFetchTool: BuiltInWebFetchTool(transport: fetchTransport)
   )
 
-  // Round 1 requests 5 fetch_url calls -> first 4 succeed, 5th hits per-turn cap.
-  let fiveCalls = (1...5).map { index in
+  // Round 1 requests maxCallsPerTurn + 1 fetch_url calls -> first maxCallsPerTurn succeed, last hits per-turn cap.
+  let limit = BuiltInWebFetchTool.maxCallsPerTurn
+  let calls = (1...(limit + 1)).map { index in
     ChatToolCall(
       id: "fetch_\(index)",
       name: "fetch_url",
@@ -378,7 +379,7 @@ private actor ScriptedStreamingRuntime: ProviderStreamingRuntime {
         accountID: openAIAccount.id,
         modelID: "gpt-6.3-astra",
         finishReason: "tool_calls",
-        toolCalls: fiveCalls
+        toolCalls: calls
       ),
       ProviderResponse(
         text: "Summarized all fetched pages.",
@@ -413,13 +414,13 @@ private actor ScriptedStreamingRuntime: ProviderStreamingRuntime {
   }
 
   let finished = try #require(completedMessage)
-  #expect(await fetchTransport.urls().count == BuiltInWebFetchTool.maxCallsPerTurn)
+  #expect(await fetchTransport.urls().count == limit)
   let roundResults = try #require(finished.toolRounds?.first?.results)
-  #expect(roundResults.count == 5)
-  #expect(roundResults.prefix(4).allSatisfy { !$0.isError })
+  #expect(roundResults.count == limit + 1)
+  #expect(roundResults.prefix(limit).allSatisfy { !$0.isError })
   #expect(roundResults.last?.isError == true)
-  // Native citation for page-1 is preserved without duplicating; pages 2-4 are merged.
-  #expect(finished.citations?.count == 4)
+  // Native citation for page-1 is preserved without duplicating; remaining fetched pages are merged.
+  #expect(finished.citations?.count == limit)
   #expect(finished.citations?.first?.title == "Native Citation")
 
   // Gemini 2.0 with Web Search enabled suppresses default-on fetch_url so Web Search works.

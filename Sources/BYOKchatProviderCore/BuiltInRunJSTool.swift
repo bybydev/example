@@ -326,7 +326,7 @@ public enum JavaScriptLoopGuard {
 /// Sandboxed local JavaScript (`JavaScriptCore`) built-in tool for exact math,
 /// date/timezone calculations, regex checks, and JSON/CSV transforms.
 public struct BuiltInRunJSTool: Sendable {
-  public static let maxCallsPerTurn = 4
+  public static let maxCallsPerTurn = 25
   public static let maxCodeChars = 16_000
   public static let maxOutputChars = 8_000
   public static let maxLogChars = 4_000

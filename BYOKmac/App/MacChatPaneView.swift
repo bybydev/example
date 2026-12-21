@@ -209,6 +209,19 @@ struct MacChatPane: View {
     return workspace.project(chats.newChatProjectID)
   }
 
+  private var headerEnabledToolCount: Int {
+    let configuration: MCPChatToolConfiguration
+    if let headerConversationID {
+      configuration = mcp.chatConfiguration(for: headerConversationID)
+    } else {
+      configuration = mcp.effectiveDraftConfiguration(
+        draft: chats.newChatMCPConfiguration,
+        projectID: chats.newChatProjectID
+      )
+    }
+    return mcp.activeToolCount(for: configuration)
+  }
+
   private var canExportMarkdown: Bool {
     conversationID != nil && (messageCount ?? 0) > 0
   }
@@ -238,6 +251,8 @@ struct MacChatPane: View {
             inChatFindFocusToken &+= 1
           }
         },
+        enabledToolCount: headerEnabledToolCount,
+        openTools: configureTools,
         openChatSettings: openChatSettings,
         openProject: { openProjects(headerProject?.id) },
         assignProject: { projectID in
@@ -518,6 +533,8 @@ private struct MacChatHeader: View {
   let quickChatShortcutLabel: String?
   let toggleQuickChat: () -> Void
   let openFindInChat: () -> Void
+  let enabledToolCount: Int
+  let openTools: () -> Void
   let openChatSettings: () -> Void
   let openProject: () -> Void
   let assignProject: (ProjectID?) -> Void
@@ -649,6 +666,13 @@ private struct MacChatHeader: View {
       runPopoverAction(openFindInChat)
     }
     .disabled((messageCount ?? 0) == 0)
+
+    MacThemedPopoverActionRow(
+      title: enabledToolCount > 0 ? "Tools · \(enabledToolCount)" : "Tools",
+      systemImage: "wrench.and.screwdriver"
+    ) {
+      runPopoverAction(openTools)
+    }
 
     MacThemedPopoverActionRow(title: "Chat Settings", systemImage: "slider.horizontal.3") {
       runPopoverAction(openChatSettings)

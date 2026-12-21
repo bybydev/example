@@ -209,8 +209,9 @@ private actor RunJSScriptedStreamingRuntime: ProviderStreamingRuntime {
     )
     #expect(rejected.isError == true)
 
-    // ChatRuntime enforces maxCallsPerTurn = 4 on run_js.
-    let fiveCalls = (1...5).map { idx in
+    // ChatRuntime enforces BuiltInRunJSTool.maxCallsPerTurn on run_js.
+    let limit = BuiltInRunJSTool.maxCallsPerTurn
+    let calls = (1...(limit + 1)).map { idx in
       ChatToolCall(
         id: "run_\(idx)",
         name: "run_js",
@@ -225,7 +226,7 @@ private actor RunJSScriptedStreamingRuntime: ProviderStreamingRuntime {
           accountID: openAIAccount.id,
           modelID: "gpt-6.3-astra",
           finishReason: "tool_calls",
-          toolCalls: fiveCalls
+          toolCalls: calls
         ),
         ProviderResponse(
           text: "Computed values.",
@@ -251,8 +252,8 @@ private actor RunJSScriptedStreamingRuntime: ProviderStreamingRuntime {
     }
     let message = try #require(completed)
     let results = try #require(message.toolRounds?.first?.results)
-    #expect(results.count == 5)
-    #expect(results.prefix(4).allSatisfy { !$0.isError })
+    #expect(results.count == limit + 1)
+    #expect(results.prefix(limit).allSatisfy { !$0.isError })
     #expect(results.last?.isError == true)
   }
 #endif

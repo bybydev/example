@@ -1,11 +1,22 @@
 {
   "schemaVersion": 1,
-  "revision": 2026122002,
-  "version": "2026-12-20",
-  "generatedAt": "2026-12-20T00:00:00Z",
+  "revision": 2026122101,
+  "version": "2026-12-21",
+  "generatedAt": "2026-12-21T00:00:00Z",
   "providers": {
     "openai": {
       "models": [
+        {
+          "id": "gpt-6-luna",
+          "displayName": "GPT-6 Luna",
+          "contextWindow": 1050000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-09-22"
+        },
         {
           "id": "gpt-6.3-astra",
           "displayName": "GPT-6.3 Astra",
@@ -49,17 +60,6 @@
           "outputModalities": ["text"],
           "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
           "releasedAt": "2026-10-26"
-        },
-        {
-          "id": "gpt-6-luna",
-          "displayName": "GPT-6 Luna",
-          "contextWindow": 1050000,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 128000,
-          "inputModalities": ["text", "image", "file"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["max_output_tokens", "reasoning", "tools"],
-          "releasedAt": "2026-09-22"
         },
         {
           "id": "gpt-6.1-sol",
@@ -435,6 +435,17 @@
     "meta": {
       "models": [
         {
+          "id": "muse-ember-1.1",
+          "displayName": "Muse Ember 1.1",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 524288,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-08"
+        },
+        {
           "id": "muse-wonder-1.0",
           "displayName": "Muse Wonder 1.0",
           "contextWindow": 1048576,
@@ -454,17 +465,6 @@
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
           "releasedAt": "2026-09-02"
-        },
-        {
-          "id": "muse-ember-1.1",
-          "displayName": "Muse Ember 1.1",
-          "contextWindow": 1048576,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 524288,
-          "inputModalities": ["text", "image", "file"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_completion_tokens", "reasoning_effort", "tools"],
-          "releasedAt": "2026-12-08"
         }
       ],
       "reasoningRules": [
@@ -559,6 +559,17 @@
     "zai": {
       "models": [
         {
+          "id": "glm-5.3-flash",
+          "displayName": "GLM-5.3 Flash",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-26"
+        },
+        {
           "id": "glm-5.4",
           "displayName": "GLM-5.4",
           "contextWindow": 1000000,
@@ -579,17 +590,6 @@
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
           "releasedAt": "2026-08-18"
-        },
-        {
-          "id": "glm-5.3-flash",
-          "displayName": "GLM-5.3 Flash",
-          "contextWindow": 1000000,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 128000,
-          "inputModalities": ["text", "image"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
-          "releasedAt": "2026-08-26"
         },
         {
           "id": "glm-5.3-flashx",
@@ -787,6 +787,17 @@
     "minimax": {
       "models": [
         {
+          "id": "MiniMax-M3.1-Flash",
+          "displayName": "MiniMax M3.1 Flash",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 512000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-19"
+        },
+        {
           "id": "MiniMax-M4",
           "displayName": "MiniMax M4",
           "contextWindow": 1000000,
@@ -807,17 +818,6 @@
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
           "releasedAt": "2026-12-03"
-        },
-        {
-          "id": "MiniMax-M3.1-Flash",
-          "displayName": "MiniMax M3.1 Flash",
-          "contextWindow": 1000000,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 512000,
-          "inputModalities": ["text", "image"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
-          "releasedAt": "2026-10-19"
         },
         {
           "id": "MiniMax-M3",
@@ -868,17 +868,6 @@
     "qwen": {
       "models": [
         {
-          "id": "qwen4-max",
-          "displayName": "Qwen 4 Max",
-          "contextWindow": 1000000,
-          "contextWindowKind": "combined",
-          "maxOutputTokens": 393216,
-          "inputModalities": ["text", "image"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
-          "releasedAt": "2026-11-16"
-        },
-        {
           "id": "qwen4-35b-a3b",
           "displayName": "Qwen 4 35B A3B",
           "contextWindow": 1000000,
@@ -888,6 +877,17 @@
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
           "releasedAt": "2026-12-03"
+        },
+        {
+          "id": "qwen4-max",
+          "displayName": "Qwen 4 Max",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 393216,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "thinking", "reasoning_effort", "tools"],
+          "releasedAt": "2026-11-16"
         },
         {
           "id": "qwen3.8-max",
@@ -981,6 +981,28 @@
     "mistral": {
       "models": [
         {
+          "id": "mistral-5-flash",
+          "displayName": "Mistral 5 Flash",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 262144,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-17"
+        },
+        {
+          "id": "mistral-5-nano",
+          "displayName": "Mistral 5 Nano",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 262144,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-12-17"
+        },
+        {
           "id": "mistral-large-4-0",
           "displayName": "Mistral Large 4",
           "contextWindow": 1048576,
@@ -1012,6 +1034,17 @@
         }
       ],
       "reasoningRules": [
+        {
+          "match": {
+            "prefixAny": ["mistral-5-"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["low", "high", "max"],
+            "defaultEffort": "high",
+            "allowsOff": false
+          }
+        },
         {
           "match": {
             "prefixAny": ["mistral-large-4"]
@@ -1186,6 +1219,26 @@
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
           "releasedAt": "2025-08-05"
+        },
+        {
+          "id": "zai-org/GLM-5.3",
+          "displayName": "GLM-5.3",
+          "contextWindow": 1048575,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-08-18"
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M3.1-Flash",
+          "displayName": "MiniMax M3.1 Flash",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
+          "releasedAt": "2026-10-19"
         }
       ],
       "reasoningRules": [
@@ -1294,14 +1347,14 @@
           "releasedAt": "2026-11-16"
         },
         {
-          "id": "accounts/fireworks/models/qwen3p8-max",
-          "displayName": "Qwen 3.8 Max",
+          "id": "accounts/fireworks/models/glm-5p3",
+          "displayName": "GLM-5.3",
           "contextWindow": 1048576,
           "contextWindowKind": "combined",
-          "inputModalities": ["text", "image"],
+          "inputModalities": ["text"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning_effort", "tools"],
-          "releasedAt": "2026-08-03"
+          "releasedAt": "2026-08-18"
         },
         {
           "id": "accounts/fireworks/models/gpt-oss-120b",
@@ -1389,12 +1442,114 @@
           "inputModalities": ["text"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning"]
+        },
+        {
+          "id": "openrouter/auto",
+          "displayName": "OpenRouter Auto",
+          "contextWindowKind": "combined",
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"]
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "displayName": "DeepSeek V4.1 Flash",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 384000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-12-14"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.5",
+          "displayName": "Claude Sonnet 5.5",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-09-28"
+        },
+        {
+          "id": "anthropic/claude-opus-5.5",
+          "displayName": "Claude Opus 5.5",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-09-22"
+        },
+        {
+          "id": "openai/gpt-6.2-sol",
+          "displayName": "GPT-6.2 Sol",
+          "contextWindow": 1050000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-11-17"
+        },
+        {
+          "id": "openai/gpt-6.3-astra",
+          "displayName": "GPT-6.3 Astra",
+          "contextWindow": 1050000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-12-11"
+        },
+        {
+          "id": "google/gemini-helium",
+          "displayName": "Gemini Helium",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 65536,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-12-18"
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "displayName": "GLM-5.3 Flash",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
+          "releasedAt": "2026-08-26"
         }
       ],
       "reasoningRules": [
         {
           "match": {
-            "exactAny": ["openrouter/free"]
+            "exactAny": ["openrouter/free", "openrouter/auto"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["low", "medium", "high"],
+            "allowsOff": false
+          }
+        },
+        {
+          "match": {
+            "prefixAny": [
+              "deepseek/deepseek-v4",
+              "anthropic/claude-sonnet-5",
+              "anthropic/claude-opus-5",
+              "openai/gpt-6",
+              "google/gemini-helium",
+              "z-ai/glm-5"
+            ]
           },
           "control": {
             "kind": "efforts",
@@ -1407,15 +1562,15 @@
     "vercel": {
       "models": [
         {
-          "id": "openai/gpt-6.3-astra",
-          "displayName": "GPT-6.3 Astra",
-          "contextWindow": 1050000,
+          "id": "deepseek/deepseek-v4.1-flash",
+          "displayName": "DeepSeek V4.1 Flash",
+          "contextWindow": 1000000,
           "contextWindowKind": "combined",
-          "maxOutputTokens": 128000,
-          "inputModalities": ["text", "image", "file"],
+          "maxOutputTokens": 384000,
+          "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
-          "releasedAt": "2026-12-11"
+          "releasedAt": "2026-12-14"
         },
         {
           "id": "anthropic/claude-sonnet-5.5",
@@ -1440,27 +1595,84 @@
           "releasedAt": "2026-09-22"
         },
         {
-          "id": "google/gemini-3.8-flash",
-          "displayName": "Gemini 3.8 Flash",
+          "id": "google/gemini-helium",
+          "displayName": "Gemini Helium",
           "contextWindow": 1048576,
           "contextWindowKind": "combined",
           "maxOutputTokens": 65536,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
-          "releasedAt": "2026-09-02"
+          "releasedAt": "2026-12-18"
+        },
+        {
+          "id": "openai/gpt-6.2-sol",
+          "displayName": "GPT-6.2 Sol",
+          "contextWindow": 1050000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-11-17"
+        },
+        {
+          "id": "openai/gpt-6.3-astra",
+          "displayName": "GPT-6.3 Astra",
+          "contextWindow": 1050000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-12-11"
+        },
+        {
+          "id": "spacexai/grok-4.7",
+          "displayName": "Grok 4.7",
+          "contextWindow": 500000,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-09-21"
+        },
+        {
+          "id": "zai/glm-5.4",
+          "displayName": "GLM-5.4",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-11-23"
+        },
+        {
+          "id": "zai/glm-5.3-flash",
+          "displayName": "GLM-5.3 Flash",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
+          "releasedAt": "2026-08-26"
         }
       ],
       "reasoningRules": [
         {
           "match": {
             "prefixAny": [
+              "deepseek/deepseek-v4",
               "openai/gpt-6",
               "anthropic/claude-sonnet-5",
               "anthropic/claude-opus-5",
               "google/gemini-3.8",
               "google/gemini-4",
-              "google/gemini-helium"
+              "google/gemini-helium",
+              "spacexai/grok-4.7",
+              "zai/glm-5"
             ]
           },
           "control": {
@@ -1494,16 +1706,6 @@
           "releasedAt": "2026-08-13"
         },
         {
-          "id": "nvidia/nemotron-3-ultra-550b-a55b",
-          "displayName": "Nemotron 3 Ultra 550B",
-          "contextWindow": 1000000,
-          "contextWindowKind": "combined",
-          "inputModalities": ["text"],
-          "outputModalities": ["text"],
-          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
-          "releasedAt": "2026-06-04"
-        },
-        {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "displayName": "Nemotron 3.5 Super VL 120B",
           "contextWindow": 1048576,
@@ -1514,14 +1716,45 @@
           "releasedAt": "2026-10-15"
         },
         {
-          "id": "qwen/qwen3.5-122b-a10b",
-          "displayName": "Qwen 3.5 122B A10B",
-          "contextWindow": 262144,
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "displayName": "Nemotron 3 Ultra 550B",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-06-04"
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "displayName": "Qwen 4 35B A3B",
+          "contextWindow": 1000000,
+          "contextWindowKind": "combined",
+          "maxOutputTokens": 256000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-12-03"
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "displayName": "GLM-5.3 Flash",
+          "contextWindow": 1000000,
           "contextWindowKind": "combined",
           "inputModalities": ["text", "image"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
-          "releasedAt": "2026-02-24"
+          "releasedAt": "2026-08-26"
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "displayName": "Kimi K3.1 Pro",
+          "contextWindow": 1048576,
+          "contextWindowKind": "combined",
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["temperature", "top_p", "max_tokens", "tools"],
+          "releasedAt": "2026-10-23"
         }
       ],
       "reasoningRules": []
@@ -2722,6 +2955,34 @@
         "longContextThreshold": 256001,
         "longContextInputMultiplier": "3",
         "longContextOutputMultiplier": "3"
+      },
+      {
+        "provider": "mistral",
+        "modelIDs": [
+          "mistral-5-flash",
+          "mistral-5-0-flash"
+        ],
+        "sourceURL": "https://mistral.ai/pricing",
+        "verifiedAt": "2026-12-21",
+        "rates": {
+          "input": "0.21",
+          "output": "0.6",
+          "cachedInput": "0.025"
+        }
+      },
+      {
+        "provider": "mistral",
+        "modelIDs": [
+          "mistral-5-nano",
+          "mistral-5-0-nano"
+        ],
+        "sourceURL": "https://mistral.ai/pricing",
+        "verifiedAt": "2026-12-21",
+        "rates": {
+          "input": "0.105",
+          "output": "0.3",
+          "cachedInput": "0.0125"
+        }
       },
       {
         "provider": "mistral",

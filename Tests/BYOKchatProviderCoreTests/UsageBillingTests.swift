@@ -675,6 +675,23 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
 
 @Test func mistralPricingResolvesForDefaultEndpointOnly() throws {
   let account = ProviderAccount(kind: .mistral, id: "mis", providerID: "mistral", label: "Mistral AI")
+  let flash5 = try #require(ModelPriceResolver.resolve(account: account, modelID: "mistral-5-flash", model: nil))
+  #expect(flash5.source == "bundledCatalog")
+  #expect(flash5.rates.input == "0.21")
+  #expect(flash5.rates.output == "0.6")
+  #expect(flash5.rates.cachedInput == "0.025")
+
+  let flash5Alias = try #require(ModelPriceResolver.resolve(account: account, modelID: "mistral-5-0-flash", model: nil))
+  #expect(flash5Alias.rates == flash5.rates)
+
+  let nano5 = try #require(ModelPriceResolver.resolve(account: account, modelID: "mistral-5-nano", model: nil))
+  #expect(nano5.rates.input == "0.105")
+  #expect(nano5.rates.output == "0.3")
+  #expect(nano5.rates.cachedInput == "0.0125")
+
+  let nano5Alias = try #require(ModelPriceResolver.resolve(account: account, modelID: "mistral-5-0-nano", model: nil))
+  #expect(nano5Alias.rates == nano5.rates)
+
   let large4 = try #require(ModelPriceResolver.resolve(account: account, modelID: "mistral-large-4-0", model: nil))
   #expect(large4.source == "bundledCatalog")
   #expect(large4.rates.input == "0.7")

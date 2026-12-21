@@ -667,7 +667,7 @@ public enum HTMLTextExtractor {
 
 /// Client-side `fetch_url` built-in tool for reading public webpages and text endpoints.
 public struct BuiltInWebFetchTool: Sendable {
-  public static let maxCallsPerTurn = 4
+  public static let maxCallsPerTurn = 25
   public static let defaultMaxBytes = 2 * 1024 * 1024
   public static let defaultTimeout: TimeInterval = 12
   public static let defaultMaxRedirects = 5

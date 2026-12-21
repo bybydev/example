@@ -3,7 +3,7 @@ import Foundation
 /// Built-in client tools (`search_conversations` and `read_conversation_excerpt`)
 /// enabling Pro past-chat recall backed by local SQLite FTS5 `ConversationStore`.
 public struct BuiltInConversationSearchTool: Sendable {
-  public static let maxCallsPerTurn = 4
+  public static let maxCallsPerTurn = 25
   public static let defaultLimit = 5
   public static let maximumLimit = 10
   public static let defaultWindow = 4

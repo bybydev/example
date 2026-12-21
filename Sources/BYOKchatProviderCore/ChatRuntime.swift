@@ -101,7 +101,7 @@ public actor ChatRuntime {
     conversations: ConversationStore,
     toolRuntime: (any ChatConversationToolExecuting)? = nil,
     telemetryRecorder: TelemetryRecorder? = nil,
-    maxToolRounds: Int = 8,
+    maxToolRounds: Int = 100,
     partialPersistenceInterval: Duration = .milliseconds(300),
     attachmentByteLoader: (@Sendable (String) async -> Data?)? = nil,
     injectCurrentDateContext: Bool = false,
@@ -377,6 +377,7 @@ public actor ChatRuntime {
       var toolCitations: [ChatCitation] = []
       var billingRequests: [ChatRequestBilling] = []
       var toolRoundCount = 0
+      var didRequestToolWrapUp = false
       var totalToolCallCount = 0
       var webFetchCallCount = 0
       var runJSCallCount = 0
@@ -625,97 +626,113 @@ public actor ChatRuntime {
         }
 
         if !response.toolCalls.isEmpty {
-          guard toolRoundCount < maxToolRounds else {
-            throw ProviderError.invalidRequest(
-              "The model exceeded the maximum of \(maxToolRounds) consecutive tool-call rounds."
-            )
-          }
-          guard let toolRuntime else {
-            throw ProviderError.invalidRequest(
-              "The model requested a tool, but no tool runtime is configured."
-            )
-          }
-
-          continuation.yield(
-            .toolCallsStarted(
-              messageID: turn.assistantMessage.id,
-              value: response.toolCalls
-            )
-          )
-
-          var results: [ChatToolResult] = []
-          results.reserveCapacity(response.toolCalls.count)
-          for call in response.toolCalls {
-            try Task.checkCancellation()
-            let result: ChatToolResult
-            if call.name == BuiltInToolID.fetchURL.rawValue {
-              if webFetchCallCount >= BuiltInWebFetchTool.maxCallsPerTurn {
-                result = ChatToolResult(
-                  callID: call.id,
-                  name: call.name,
-                  content: .string(
-                    "Web Fetch limit reached for this turn (\(BuiltInWebFetchTool.maxCallsPerTurn) pages). Answer using the content already fetched."
-                  ),
-                  isError: true
-                )
-              } else {
-                webFetchCallCount += 1
-                result = await toolRuntime.execute(call, conversationID: conversationID)
-              }
-            } else if call.name == BuiltInToolID.runJS.rawValue {
-              if runJSCallCount >= BuiltInRunJSTool.maxCallsPerTurn {
-                result = ChatToolResult(
-                  callID: call.id,
-                  name: call.name,
-                  content: .string(
-                    "JavaScript execution limit reached for this turn (\(BuiltInRunJSTool.maxCallsPerTurn) runs). Answer using the results already computed."
-                  ),
-                  isError: true
-                )
-              } else {
-                runJSCallCount += 1
-                result = await toolRuntime.execute(call, conversationID: conversationID)
-              }
-            } else if call.name == BuiltInToolID.manageMemory.rawValue {
-              if memoryCallCount >= BuiltInMemoryTool.maxCallsPerTurn {
-                result = ChatToolResult(
-                  callID: call.id,
-                  name: call.name,
-                  content: .string(
-                    "Memory update limit reached for this turn (\(BuiltInMemoryTool.maxCallsPerTurn) operations). Continue responding to the user."
-                  ),
-                  isError: true
-                )
-              } else {
-                memoryCallCount += 1
-                result = await toolRuntime.execute(call, conversationID: conversationID)
-              }
-            } else if call.name == BuiltInToolID.searchConversations.rawValue
-              || call.name == BuiltInToolID.readConversationExcerpt.rawValue
-            {
-              if pastChatSearchCallCount >= BuiltInConversationSearchTool.maxCallsPerTurn {
-                result = ChatToolResult(
-                  callID: call.id,
-                  name: call.name,
-                  content: .string(
-                    "Past chat search limit reached for this turn (\(BuiltInConversationSearchTool.maxCallsPerTurn) lookups). Answer using the context already retrieved."
-                  ),
-                  isError: true
-                )
-              } else {
-                pastChatSearchCallCount += 1
-                result = await toolRuntime.execute(call, conversationID: conversationID)
-              }
-            } else {
-              result = await toolRuntime.execute(call, conversationID: conversationID)
+          let results: [ChatToolResult]
+          if toolRoundCount >= maxToolRounds {
+            guard !didRequestToolWrapUp else {
+              throw ProviderError.invalidRequest(
+                "The model exceeded the maximum of \(maxToolRounds) consecutive tool-call rounds."
+              )
             }
-            try Task.checkCancellation()
-            if let citation = BuiltInWebFetchTool.citation(from: result),
-              !toolCitations.contains(where: { $0.url == citation.url })
-            {
-              toolCitations.append(citation)
+            didRequestToolWrapUp = true
+            results = response.toolCalls.map { call in
+              ChatToolResult(
+                callID: call.id,
+                name: call.name,
+                content: .string(
+                  "Tool call round limit reached for this turn (\(maxToolRounds) rounds). Do not call any more tools; answer the user now using the information already gathered, and summarize any remaining work so the user can ask to continue."
+                ),
+                isError: true
+              )
             }
-            results.append(result)
+          } else {
+            guard let toolRuntime else {
+              throw ProviderError.invalidRequest(
+                "The model requested a tool, but no tool runtime is configured."
+              )
+            }
+
+            continuation.yield(
+              .toolCallsStarted(
+                messageID: turn.assistantMessage.id,
+                value: response.toolCalls
+              )
+            )
+
+            var executedResults: [ChatToolResult] = []
+            executedResults.reserveCapacity(response.toolCalls.count)
+            for call in response.toolCalls {
+              try Task.checkCancellation()
+              let result: ChatToolResult
+              if call.name == BuiltInToolID.fetchURL.rawValue {
+                if webFetchCallCount >= BuiltInWebFetchTool.maxCallsPerTurn {
+                  result = ChatToolResult(
+                    callID: call.id,
+                    name: call.name,
+                    content: .string(
+                      "Web Fetch limit reached for this turn (\(BuiltInWebFetchTool.maxCallsPerTurn) pages). Answer using the content already fetched."
+                    ),
+                    isError: true
+                  )
+                } else {
+                  webFetchCallCount += 1
+                  result = await toolRuntime.execute(call, conversationID: conversationID)
+                }
+              } else if call.name == BuiltInToolID.runJS.rawValue {
+                if runJSCallCount >= BuiltInRunJSTool.maxCallsPerTurn {
+                  result = ChatToolResult(
+                    callID: call.id,
+                    name: call.name,
+                    content: .string(
+                      "JavaScript execution limit reached for this turn (\(BuiltInRunJSTool.maxCallsPerTurn) runs). Answer using the results already computed."
+                    ),
+                    isError: true
+                  )
+                } else {
+                  runJSCallCount += 1
+                  result = await toolRuntime.execute(call, conversationID: conversationID)
+                }
+              } else if call.name == BuiltInToolID.manageMemory.rawValue {
+                if memoryCallCount >= BuiltInMemoryTool.maxCallsPerTurn {
+                  result = ChatToolResult(
+                    callID: call.id,
+                    name: call.name,
+                    content: .string(
+                      "Memory update limit reached for this turn (\(BuiltInMemoryTool.maxCallsPerTurn) operations). Continue responding to the user."
+                    ),
+                    isError: true
+                  )
+                } else {
+                  memoryCallCount += 1
+                  result = await toolRuntime.execute(call, conversationID: conversationID)
+                }
+              } else if call.name == BuiltInToolID.searchConversations.rawValue
+                || call.name == BuiltInToolID.readConversationExcerpt.rawValue
+              {
+                if pastChatSearchCallCount >= BuiltInConversationSearchTool.maxCallsPerTurn {
+                  result = ChatToolResult(
+                    callID: call.id,
+                    name: call.name,
+                    content: .string(
+                      "Past chat search limit reached for this turn (\(BuiltInConversationSearchTool.maxCallsPerTurn) lookups). Answer using the context already retrieved."
+                    ),
+                    isError: true
+                  )
+                } else {
+                  pastChatSearchCallCount += 1
+                  result = await toolRuntime.execute(call, conversationID: conversationID)
+                }
+              } else {
+                result = await toolRuntime.execute(call, conversationID: conversationID)
+              }
+              try Task.checkCancellation()
+              if let citation = BuiltInWebFetchTool.citation(from: result),
+                !toolCitations.contains(where: { $0.url == citation.url })
+              {
+                toolCitations.append(citation)
+              }
+              executedResults.append(result)
+            }
+            results = executedResults
           }
 
           let round = ChatToolRound(

@@ -335,8 +335,9 @@ private actor MutableProGate {
     memoryEnabled: true
   )
 
-  // Round 1 makes 5 manage_memory calls -> first 4 succeed, 5th hits per-turn cap.
-  let fiveCalls = (1...5).map { index in
+  // Round 1 makes maxCallsPerTurn + 1 manage_memory calls -> first maxCallsPerTurn succeed, last hits per-turn cap.
+  let limit = BuiltInMemoryTool.maxCallsPerTurn
+  let calls = (1...(limit + 1)).map { index in
     ChatToolCall(
       id: "mem_\(index)",
       name: "manage_memory",
@@ -354,7 +355,7 @@ private actor MutableProGate {
         accountID: account.id,
         modelID: "gpt-6.3-astra",
         finishReason: "tool_calls",
-        toolCalls: fiveCalls
+        toolCalls: calls
       ),
       ProviderResponse(
         text: "Saved your preferences.",
@@ -392,10 +393,10 @@ private actor MutableProGate {
 
   let finished = try #require(completedMessage)
   let roundResults = try #require(finished.toolRounds?.first?.results)
-  #expect(roundResults.count == 5)
-  #expect(roundResults.prefix(4).allSatisfy { !$0.isError })
+  #expect(roundResults.count == limit + 1)
+  #expect(roundResults.prefix(limit).allSatisfy { !$0.isError })
   #expect(roundResults.last?.isError == true)
-  #expect(await memoryStore.items().count == 5)
+  #expect(await memoryStore.items().count == 1 + limit)
 
   // Both Round 1 and Round 2 received the exact same turn-frozen system prompt prefix (cache-safe).
   let requests = await streaming.requests()
