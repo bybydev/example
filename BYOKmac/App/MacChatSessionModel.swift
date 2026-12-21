@@ -131,6 +131,7 @@ final class MacChatSessionModel {
   var starterPreview: MacStarterPreviewModel?
   var onSummariesChanged: (([ChatConversation]) -> Void)?
   var onFileReferencesChanged: (() -> Void)?
+  var onTurnFinished: (() -> Void)?
 
   let isTemporary: Bool
   private let store: ConversationStore
@@ -1706,6 +1707,7 @@ final class MacChatSessionModel {
   private func finishGeneration(_ conversationID: ConversationID) {
     activeConversationIDs.remove(conversationID)
     generationTasks.removeValue(forKey: conversationID)
+    onTurnFinished?()
   }
 
   private func handle(_ event: ChatRuntimeEvent, conversationID: ConversationID) async {

@@ -398,6 +398,11 @@ final class MacAppModel {
     chatModel.onFileReferencesChanged = { [weak self] in
       self?.scheduleOrphanFileSweep()
     }
+    chatModel.onTurnFinished = { [weak self] in
+      Task { @MainActor [weak self] in
+        await self?.memory?.refreshFromStore()
+      }
+    }
     chats = chatModel
     temporaryQuickChats = MacChatSessionModel.makeTemporary(
       services: services,
@@ -675,6 +680,11 @@ final class MacAppModel {
       )
       chatModel.onFileReferencesChanged = { [weak self] in
         self?.scheduleOrphanFileSweep()
+      }
+      chatModel.onTurnFinished = { [weak self] in
+        Task { @MainActor [weak self] in
+          await self?.memory?.refreshFromStore()
+        }
       }
       chats = chatModel
       temporaryQuickChats = MacChatSessionModel.makeTemporary(

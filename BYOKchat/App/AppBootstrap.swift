@@ -60,6 +60,9 @@ final class AppBootstrapController {
       await model.library.load()
       try Self.throwIfModelFailed(model.library.errorMessage, stage: .loadingChats)
 
+      await model.memory.load()
+      try Self.throwIfModelFailed(model.memory.errorMessage, stage: .loadingChats)
+
       state = .loading(.reconciling)
       // Stores are fully loaded. Only records explicitly owned by the iOS
       // new-chat lifecycle are eligible; persisted user messages always survive.
@@ -301,6 +304,7 @@ enum AppStorageBootstrap {
       layout.projectsFile,
       layout.mcpServersFile,
       layout.libraryFile,
+      layout.memoryFile,
       // Legacy iCloud project-sync state; kept so resets on installs that
       // used sync still clean it up.
       root.appendingPathComponent("project-sync-local-v1.json"),
