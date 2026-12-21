@@ -53,6 +53,8 @@ final class MacPreferencesModel {
 
   private enum Key {
     static let defaultSystemPrompt = "defaultSystemPrompt"
+    static let webSearchEnabled = "byokchat.webAccess.webSearchEnabled"
+    static let webFetchEnabled = "byokchat.webAccess.webFetchEnabled"
     static let transcriptFontSize = "byokchat.transcriptFontSize"
     static let showMenuBarQuickChat = "byokchat.quickChat.showMenuBar"
     static let quickChatAlwaysOnTop = "byokchat.quickChat.alwaysOnTop"
@@ -85,6 +87,20 @@ final class MacPreferencesModel {
 
   var hasDefaultSystemPrompt: Bool {
     !Self.normalizedSystemPrompt(defaultSystemPrompt).isEmpty
+  }
+
+  var webSearchEnabled: Bool {
+    didSet {
+      guard oldValue != webSearchEnabled else { return }
+      defaults.set(webSearchEnabled, forKey: Key.webSearchEnabled)
+    }
+  }
+
+  var webFetchEnabled: Bool {
+    didSet {
+      guard oldValue != webFetchEnabled else { return }
+      defaults.set(webFetchEnabled, forKey: Key.webFetchEnabled)
+    }
   }
 
   private(set) var globalPromptPresets: [ProjectPromptPreset] = [] {
@@ -186,6 +202,8 @@ final class MacPreferencesModel {
     defaultSystemPrompt = Self.normalizedSystemPrompt(
       defaults.string(forKey: Key.defaultSystemPrompt) ?? ""
     )
+    webSearchEnabled = defaults.object(forKey: Key.webSearchEnabled) as? Bool ?? true
+    webFetchEnabled = defaults.object(forKey: Key.webFetchEnabled) as? Bool ?? true
     globalPromptPresets = GlobalPromptPresetPolicy.load(from: defaults)
     let storedFontSize = defaults.object(forKey: Key.transcriptFontSize) as? Double
     transcriptFontSize = Self.clampedTranscriptFontSize(
@@ -269,6 +287,8 @@ final class MacPreferencesModel {
 
   func reset() {
     defaultSystemPrompt = ""
+    webSearchEnabled = true
+    webFetchEnabled = true
     globalPromptPresets = []
     transcriptFontSize = Self.defaultTranscriptFontSize
     showMenuBarQuickChat = true

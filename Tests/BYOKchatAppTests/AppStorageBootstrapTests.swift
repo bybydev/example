@@ -1264,6 +1264,37 @@ struct DataManagementModelTests {
     #expect(defaults.data(forKey: GlobalPromptPresetPolicy.userDefaultsKey) == nil)
   }
 
+  @Test("AppPreferencesModel persists and resets Web Access settings and summary text")
+  func webAccessPreferencesPersistenceAndSummary() throws {
+    let suiteName = "byokchat.tests.webAccess.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defaults.removePersistentDomain(forName: suiteName)
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+
+    let preferences = AppPreferencesModel(defaults: defaults)
+    #expect(preferences.webSearchEnabled == true)
+    #expect(preferences.webFetchEnabled == true)
+    #expect(preferences.webAccessSummaryText == "Search & Fetch")
+
+    preferences.webFetchEnabled = false
+    #expect(preferences.webAccessSummaryText == "Search")
+
+    preferences.webSearchEnabled = false
+    #expect(preferences.webAccessSummaryText == "Off")
+
+    let reloaded = AppPreferencesModel(defaults: defaults)
+    #expect(reloaded.webSearchEnabled == false)
+    #expect(reloaded.webFetchEnabled == false)
+
+    reloaded.webFetchEnabled = true
+    #expect(reloaded.webAccessSummaryText == "Fetch")
+
+    reloaded.reset()
+    #expect(reloaded.webSearchEnabled == true)
+    #expect(reloaded.webFetchEnabled == true)
+    #expect(reloaded.webAccessSummaryText == "Search & Fetch")
+  }
+
   @Test("Syncing default system prompt updates staged unsent chats without overwriting project instructions or active history")
   func syncDefaultSystemPromptUpdatesOnlyEligibleStagedChats() async throws {
     let harness = try await makeHarness()

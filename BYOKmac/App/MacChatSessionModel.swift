@@ -194,6 +194,9 @@ final class MacChatSessionModel {
     )
     let temporaryBuiltInTools = BuiltInToolRuntime(
       conversations: temporaryStore,
+      isWebFetchEnabled: { @MainActor [weak preferences] in
+        preferences?.webFetchEnabled ?? true
+      },
       memoryStore: nil,
       memoryEnabled: false
     )
@@ -205,7 +208,10 @@ final class MacChatSessionModel {
       telemetryRecorder: nil,
       injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext,
       memoryStore: nil,
-      memoryEnabled: false
+      memoryEnabled: false,
+      isWebSearchEnabled: { @MainActor [weak preferences] in
+        preferences?.webSearchEnabled ?? true
+      }
     )
     return MacChatSessionModel(
       store: temporaryStore,

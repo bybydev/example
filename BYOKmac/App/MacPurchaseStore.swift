@@ -11,12 +11,18 @@ enum MacWindowID {
 
 enum MacSettingsTab: String, CaseIterable, Hashable, Sendable {
   case general
-  case prompts
-  case memory
+  case ai
   case data
   case theme
   case plan
   case about
+}
+
+enum MacAISettingsSheet: String, Identifiable, Hashable, Sendable {
+  case prompts
+  case memories
+
+  var id: String { rawValue }
 }
 
 /// Routes requests from anywhere in the app to a specific Settings tab, using
@@ -29,17 +35,24 @@ final class MacSettingsRouter {
 
   private(set) var requestID = 0
   private(set) var requestedTab: MacSettingsTab?
+  private(set) var requestedAISheet: MacAISettingsSheet?
 
   private init() {}
 
-  func request(_ tab: MacSettingsTab) {
+  func request(_ tab: MacSettingsTab, aiSheet: MacAISettingsSheet? = nil) {
     requestedTab = tab
+    requestedAISheet = tab == .ai ? aiSheet : nil
     requestID &+= 1
   }
 
   func consumeRequestedTab() -> MacSettingsTab? {
     defer { requestedTab = nil }
     return requestedTab
+  }
+
+  func consumeRequestedAISheet() -> MacAISettingsSheet? {
+    defer { requestedAISheet = nil }
+    return requestedAISheet
   }
 }
 

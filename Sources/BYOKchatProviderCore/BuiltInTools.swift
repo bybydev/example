@@ -48,7 +48,7 @@ public struct BuiltInToolDescriptor: Sendable, Equatable, Identifiable {
     description: "Lets the model read public webpages you link or reference. Runs locally with no search fee.",
     defaultEnabled: true,
     requiresModelTools: true,
-    isUserConfigurable: true
+    isUserConfigurable: false
   )
 
   public static let runJS = BuiltInToolDescriptor(
@@ -131,6 +131,7 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
   private let conversations: ConversationStore
   private let extraLocalRuntime: (any ChatConversationToolExecuting)?
   private let webFetchTool: BuiltInWebFetchTool
+  private var isWebFetchEnabledProvider: @Sendable () async -> Bool
   private let runJSTool: BuiltInRunJSTool
   private let runJSEnabled: Bool
   private let memoryStore: MemoryStore?
@@ -143,6 +144,7 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
     conversations: ConversationStore,
     extraLocalRuntime: (any ChatConversationToolExecuting)? = nil,
     webFetchTool: BuiltInWebFetchTool = BuiltInWebFetchTool(),
+    isWebFetchEnabled: (@Sendable () async -> Bool)? = nil,
     runJSTool: BuiltInRunJSTool = BuiltInRunJSTool(),
     runJSEnabled: Bool = BYOKFeatureFlags.builtInRunJS,
     memoryStore: MemoryStore? = nil,
@@ -154,6 +156,7 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
     self.conversations = conversations
     self.extraLocalRuntime = extraLocalRuntime
     self.webFetchTool = webFetchTool
+    self.isWebFetchEnabledProvider = isWebFetchEnabled ?? { true }
     self.runJSTool = runJSTool
     self.runJSEnabled = runJSEnabled
     self.memoryStore = memoryStore
@@ -164,9 +167,17 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
       ?? { [conversations] in await conversations.fullTextSearchEnabled() }
   }
 
+  public func setWebFetchEnabled(_ enabled: Bool) {
+    isWebFetchEnabledProvider = { enabled }
+  }
+
+  public func setWebFetchEnabledProvider(_ provider: @escaping @Sendable () async -> Bool) {
+    isWebFetchEnabledProvider = provider
+  }
+
   public func availableTools(conversationID: ConversationID) async -> [ChatToolDefinition] {
     var tools: [ChatToolDefinition] = []
-    if await isToolEnabled(.fetchURL, conversationID: conversationID) {
+    if await isWebFetchEnabled(conversationID: conversationID) {
       tools.append(BuiltInWebFetchTool.definition)
     }
     if await isRunJSEnabled(conversationID: conversationID) {
@@ -196,11 +207,11 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
     conversationID: ConversationID
   ) async -> ChatToolResult {
     if call.name == BuiltInToolID.fetchURL.rawValue {
-      guard await isToolEnabled(.fetchURL, conversationID: conversationID) else {
+      guard await isWebFetchEnabled(conversationID: conversationID) else {
         return ChatToolResult(
           callID: call.id,
           name: call.name,
-          content: .string("Web Fetch is disabled for this chat."),
+          content: .string("Web Fetch is disabled."),
           isError: true
         )
       }
@@ -304,16 +315,13 @@ public actor BuiltInToolRuntime: ChatConversationToolExecuting {
     return !StarterPreviewTarget.isStarterConversation(conversation)
   }
 
-  private func isToolEnabled(
-    _ id: BuiltInToolID,
-    conversationID: ConversationID
-  ) async -> Bool {
+  private func isWebFetchEnabled(conversationID: ConversationID) async -> Bool {
+    guard await isWebFetchEnabledProvider() else {
+      return false
+    }
     guard let conversation = try? await conversations.conversation(id: conversationID) else {
       return false
     }
-    guard !StarterPreviewTarget.isStarterConversation(conversation) else {
-      return false
-    }
-    return conversation.options.isBuiltInToolEnabled(id)
+    return !StarterPreviewTarget.isStarterConversation(conversation)
   }
 }

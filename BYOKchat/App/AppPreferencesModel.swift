@@ -50,6 +50,8 @@ nonisolated enum SidebarPinStore {
 final class AppPreferencesModel {
   private enum Key {
     static let defaultSystemPrompt = "defaultSystemPrompt"
+    static let webSearchEnabled = "byokchat.webAccess.webSearchEnabled"
+    static let webFetchEnabled = "byokchat.webAccess.webFetchEnabled"
   }
 
   private let defaults: UserDefaults
@@ -74,6 +76,33 @@ final class AppPreferencesModel {
     !Self.normalizedSystemPrompt(defaultSystemPrompt).isEmpty
   }
 
+  var webSearchEnabled: Bool {
+    didSet {
+      guard oldValue != webSearchEnabled else { return }
+      defaults.set(webSearchEnabled, forKey: Key.webSearchEnabled)
+    }
+  }
+
+  var webFetchEnabled: Bool {
+    didSet {
+      guard oldValue != webFetchEnabled else { return }
+      defaults.set(webFetchEnabled, forKey: Key.webFetchEnabled)
+    }
+  }
+
+  var webAccessSummaryText: String {
+    switch (webSearchEnabled, webFetchEnabled) {
+    case (true, true):
+      "Search & Fetch"
+    case (true, false):
+      "Search"
+    case (false, true):
+      "Fetch"
+    case (false, false):
+      "Off"
+    }
+  }
+
   private(set) var globalPromptPresets: [ProjectPromptPreset] = [] {
     didSet {
       guard oldValue != globalPromptPresets else { return }
@@ -86,6 +115,8 @@ final class AppPreferencesModel {
     defaultSystemPrompt = Self.normalizedSystemPrompt(
       defaults.string(forKey: Key.defaultSystemPrompt) ?? ""
     )
+    webSearchEnabled = defaults.object(forKey: Key.webSearchEnabled) as? Bool ?? true
+    webFetchEnabled = defaults.object(forKey: Key.webFetchEnabled) as? Bool ?? true
     globalPromptPresets = GlobalPromptPresetPolicy.load(from: defaults)
   }
 
@@ -127,6 +158,8 @@ final class AppPreferencesModel {
 
   func reset() {
     defaultSystemPrompt = ""
+    webSearchEnabled = true
+    webFetchEnabled = true
     globalPromptPresets = []
     clearPinnedConversations()
   }

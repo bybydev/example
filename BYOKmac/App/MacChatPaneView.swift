@@ -489,7 +489,7 @@ private struct MacChatPromptsSheetHost: View {
           globalPrompts: preferences.globalPromptPresets,
           openGlobalPrompts: {
             modalState.showingPromptsPicker = false
-            settingsRouter.request(.prompts)
+            settingsRouter.request(.ai, aiSheet: .prompts)
             openSettings()
           },
           openProjects: {
@@ -2910,8 +2910,6 @@ struct MacComposerView: View {
   @Binding var showingTargetPopover: Bool
   var compactLayout = false
   var showsToolsAndProjects = true
-  var showsWebSearch = true
-  var webSearchOverride: Binding<WebSearchOptions?>? = nil
   var draftOverride: Binding<String>? = nil
   var targetOverride: MacChatTarget? = nil
   var onApplyTargetOverride: (@MainActor (MacChatTarget) async -> Bool)? = nil
@@ -3067,63 +3065,6 @@ struct MacComposerView: View {
       )
     }
     return mcp.activeToolCount(for: configuration)
-  }
-
-  private var webSearchSupported: Bool {
-    guard showsWebSearch, !isStarterTarget, let target else { return false }
-    let kind = selectedAccount?.kind ?? .openAICompatible
-    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
-    return ModelCapabilityResolver.effectiveWebSearchOptions(
-      WebSearchOptions(enabled: true),
-      kind: kind,
-      modelID: target.modelID,
-      capabilities: capabilities,
-      hasActiveClientTools: enabledToolCount > 0
-    ) != nil
-  }
-
-  private var isWebSearchEnabled: Bool {
-    if conversationID == nil, let webSearchOverride {
-      return webSearchOverride.wrappedValue?.enabled == true
-    }
-    return chats.isWebSearchEnabled(for: conversationID)
-  }
-
-  private var isWebSearchActive: Bool {
-    webSearchSupported && isWebSearchEnabled
-  }
-
-  private var showsWebSearchPill: Bool {
-    isWebSearchActive
-  }
-
-  private var webSearchMenuSubtitle: String {
-    guard !isStarterTarget, let target else {
-      return "Connect a supported provider"
-    }
-    let kind = selectedAccount?.kind ?? .openAICompatible
-    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
-    return ModelCapabilityResolver.webSearchMenuSubtitle(
-      kind: kind,
-      modelID: target.modelID,
-      capabilities: capabilities,
-      hasActiveClientTools: enabledToolCount > 0
-    )
-  }
-
-  private var webSearchBinding: Binding<Bool> {
-    Binding(
-      get: { isWebSearchActive },
-      set: { enabled in
-        if conversationID == nil, let webSearchOverride {
-          webSearchOverride.wrappedValue = enabled ? WebSearchOptions(enabled: true) : nil
-          return
-        }
-        Task { @MainActor in
-          _ = await chats.setWebSearchEnabled(enabled, for: conversationID)
-        }
-      }
-    )
   }
 
   private var borderColor: Color {
@@ -3456,14 +3397,6 @@ struct MacComposerView: View {
       attachmentMenu
       targetButton
 
-      if showsWebSearchPill {
-        webSearchPillButton
-      }
-
-      if enabledToolCount > 0 {
-        toolsPillButton
-      }
-
       Spacer(minLength: 10)
       voiceButton
       sendButton
@@ -3719,22 +3652,9 @@ struct MacComposerView: View {
       }
     }
 
-    if showsWebSearch || showsToolsAndProjects {
-      MacThemedPopoverDivider()
-    }
-
-    if showsWebSearch {
-      MacThemedPopoverToggleRow(
-        title: "Web Search",
-        subtitle: webSearchMenuSubtitle,
-        systemImage: "globe",
-        iconTint: isWebSearchActive ? MacDesignTokens.Colors.accent : nil,
-        isOn: webSearchBinding
-      )
-      .disabled(!webSearchSupported || isStreaming || isSending)
-    }
-
     if showsToolsAndProjects {
+      MacThemedPopoverDivider()
+
       MacThemedPopoverActionRow(
         title: enabledToolCount == 0 ? "Tools" : "Tools · \(enabledToolCount)",
         systemImage: "wrench.and.screwdriver"
@@ -3841,7 +3761,7 @@ struct MacComposerView: View {
         if let openGlobalPrompts {
           openGlobalPrompts()
         } else {
-          settingsRouter.request(.prompts)
+          settingsRouter.request(.ai, aiSheet: .prompts)
           openSettings()
         }
       }
@@ -3907,36 +3827,6 @@ struct MacComposerView: View {
     .help(target == nil ? "Set up a provider" : "Change model or reasoning (\(targetDetails))")
     .accessibilityLabel("Change provider, model, and reasoning")
     .accessibilityValue(targetDetails)
-  }
-
-  private var webSearchPillButton: some View {
-    MacComposerWebSearchPillButton(
-      isDisabled: isStreaming || isSending,
-      openTools: showsToolsAndProjects
-        ? configureTools
-        : {
-          attachmentPopoverPage = .main
-          showingAttachmentPopover = true
-        },
-      remove: {
-        webSearchBinding.wrappedValue = false
-      }
-    )
-    .help(
-      showsToolsAndProjects
-        ? "Web Search is on for this chat — click to configure or remove"
-        : "Web Search is on for this chat — click × to turn off"
-    )
-  }
-
-  private var toolsPillButton: some View {
-    MacComposerToolsPillButton(
-      count: enabledToolCount,
-      isDisabled: isStreaming || isSending,
-      action: configureTools
-    )
-    .help("\(enabledToolCount) active MCP \(enabledToolCount == 1 ? "tool" : "tools") — click to configure")
-    .accessibilityLabel("Configure tools, \(enabledToolCount) active")
   }
 
   private var sendButton: some View {
@@ -4161,107 +4051,6 @@ private struct MacComposerTargetPillButton: View {
             isHovered && !isDisabled
               ? MacDesignTokens.Colors.accent.opacity(0.45)
               : MacDesignTokens.Colors.separator.opacity(0.95),
-            lineWidth: 0.75
-          )
-      }
-      .contentShape(Capsule())
-    }
-    .buttonStyle(.plain)
-    .disabled(isDisabled)
-    .opacity(isDisabled ? MacDesignTokens.Control.disabledOpacity : 1)
-    .onHover { isHovered = $0 }
-    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
-  }
-}
-
-private struct MacComposerWebSearchPillButton: View {
-  let isDisabled: Bool
-  let openTools: () -> Void
-  let remove: () -> Void
-
-  @State private var isHovered = false
-  @State private var isRemoveHovered = false
-
-  var body: some View {
-    HStack(spacing: 4) {
-      Button(action: openTools) {
-        HStack(spacing: 4) {
-          Image(systemName: "globe")
-            .font(.system(size: 10.5, weight: .semibold))
-            .foregroundStyle(MacDesignTokens.Colors.accent)
-          Text("Web")
-            .font(.system(size: 11.5, weight: .semibold))
-            .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-        }
-        .contentShape(Rectangle())
-      }
-      .buttonStyle(.plain)
-      .disabled(isDisabled)
-      .accessibilityLabel("Web Search active, configure tools")
-
-      Button(action: remove) {
-        Image(systemName: "xmark")
-          .font(.system(size: 8.5, weight: .bold))
-          .foregroundStyle(
-            isRemoveHovered && !isDisabled
-              ? MacDesignTokens.Colors.textPrimary
-              : MacDesignTokens.Colors.textMuted
-          )
-          .frame(width: 14, height: 14)
-          .contentShape(Circle())
-      }
-      .buttonStyle(.plain)
-      .disabled(isDisabled)
-      .onHover { isRemoveHovered = $0 }
-      .accessibilityLabel("Turn off Web Search")
-    }
-    .padding(.leading, 9)
-    .padding(.trailing, 6)
-    .frame(height: 26)
-    .background(
-      MacDesignTokens.Colors.accentSoft.opacity(isHovered && !isDisabled ? 0.95 : 0.65),
-      in: Capsule()
-    )
-    .overlay {
-      Capsule()
-        .stroke(
-          MacDesignTokens.Colors.accent.opacity(isHovered && !isDisabled ? 0.55 : 0.30),
-          lineWidth: 0.75
-        )
-    }
-    .opacity(isDisabled ? MacDesignTokens.Control.disabledOpacity : 1)
-    .onHover { isHovered = $0 }
-    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
-  }
-}
-
-private struct MacComposerToolsPillButton: View {
-  let count: Int
-  let isDisabled: Bool
-  let action: () -> Void
-
-  @State private var isHovered = false
-
-  var body: some View {
-    Button(action: action) {
-      HStack(spacing: 4) {
-        Image(systemName: "wrench.and.screwdriver")
-          .font(.system(size: 10.5, weight: .semibold))
-          .foregroundStyle(MacDesignTokens.Colors.accent)
-        Text("\(count)")
-          .font(.system(size: 11.5, weight: .semibold).monospacedDigit())
-          .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-      }
-      .padding(.horizontal, 9)
-      .frame(height: 26)
-      .background(
-        MacDesignTokens.Colors.accentSoft.opacity(isHovered && !isDisabled ? 0.95 : 0.65),
-        in: Capsule()
-      )
-      .overlay {
-        Capsule()
-          .stroke(
-            MacDesignTokens.Colors.accent.opacity(isHovered && !isDisabled ? 0.55 : 0.30),
             lineWidth: 0.75
           )
       }

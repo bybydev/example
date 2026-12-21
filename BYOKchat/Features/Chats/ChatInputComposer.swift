@@ -15,16 +15,6 @@ enum ChatComposerActivity: Equatable {
   }
 }
 
-struct ChatComposerWebSearchControl {
-  let isEnabled: Binding<Bool>
-  let isSupported: Bool
-  let subtitle: String
-
-  var isActive: Bool {
-    isSupported && isEnabled.wrappedValue
-  }
-}
-
 enum ChatComposerLayoutPolicy {
   static let textOnlyVisibleLineCap = 6
   static let attachmentVisibleLineCap = 3
@@ -96,9 +86,7 @@ struct ChatComposer: View {
   var openPrompts: (() -> Void)?
   /// Presents the chat tools sheet. Hidden from the menu when nil.
   var openTools: (() -> Void)?
-  /// Built-in web search toggle surfaced in the `+` menu and expanded composer pill row.
-  var webSearch: ChatComposerWebSearchControl? = nil
-  /// Active MCP tool count surfaced in the `+` menu and expanded composer pill row.
+  /// Active MCP tool count surfaced in the `+` menu.
   var activeToolCount: Int = 0
   let projectFiles: [ProjectFile]
   let attachProjectFile: (ProjectFile) -> Void
@@ -135,7 +123,6 @@ struct ChatComposer: View {
     pickFromLibrary: (() -> Void)? = nil,
     openPrompts: (() -> Void)? = nil,
     openTools: (() -> Void)? = nil,
-    webSearch: ChatComposerWebSearchControl? = nil,
     activeToolCount: Int = 0,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
@@ -158,7 +145,6 @@ struct ChatComposer: View {
     self.pickFromLibrary = pickFromLibrary
     self.openPrompts = openPrompts
     self.openTools = openTools
-    self.webSearch = webSearch
     self.activeToolCount = activeToolCount
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
@@ -184,7 +170,6 @@ struct ChatComposer: View {
     pickFromLibrary: (() -> Void)? = nil,
     openPrompts: (() -> Void)? = nil,
     openTools: (() -> Void)? = nil,
-    webSearch: ChatComposerWebSearchControl? = nil,
     activeToolCount: Int = 0,
     projectFiles: [ProjectFile] = [],
     attachProjectFile: @escaping (ProjectFile) -> Void = { _ in },
@@ -237,7 +222,6 @@ struct ChatComposer: View {
     self.pickFromLibrary = pickFromLibrary
     self.openPrompts = openPrompts
     self.openTools = openTools
-    self.webSearch = webSearch
     self.activeToolCount = activeToolCount
     self.projectFiles = projectFiles
     self.attachProjectFile = attachProjectFile
@@ -276,19 +260,11 @@ struct ChatComposer: View {
     activity != .creating
       && !isImportingAttachments
       && !voiceController.isActive
-      && (canAddMoreAttachments || openPrompts != nil || openTools != nil || webSearch != nil)
-  }
-
-  private var isWebSearchActive: Bool {
-    webSearch?.isActive == true
-  }
-
-  private var showsCapabilityPills: Bool {
-    !isCompact && !voiceController.isActive && (isWebSearchActive || activeToolCount > 0)
+      && (canAddMoreAttachments || openPrompts != nil || openTools != nil)
   }
 
   private var hasTopStrip: Bool {
-    showsCapabilityPills || !attachments.isEmpty
+    !attachments.isEmpty
   }
 
   private var isCompact: Bool {
@@ -348,11 +324,6 @@ struct ChatComposer: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      if showsCapabilityPills {
-        capabilityPillStrip
-          .padding(.top, 7)
-      }
-
       if !attachments.isEmpty {
         ChatAttachmentStrip(
           attachments: attachments,
@@ -368,7 +339,7 @@ struct ChatComposer: View {
           isImportingAttachments: isImportingAttachments
         )
         .padding(.horizontal, 10)
-        .padding(.top, showsCapabilityPills ? 6 : 9)
+        .padding(.top, 9)
       }
 
       contentViewport
@@ -699,110 +670,6 @@ struct ChatComposer: View {
     voiceController.cancel()
   }
 
-  private var capabilityPillBackground: Color {
-    colorScheme == .light ? theme.elevatedSurfaceColor : theme.surfaceColor
-  }
-
-  private var capabilityPillBorder: Color {
-    colorScheme == .light
-      ? theme.borderColor.opacity(0.70)
-      : theme.accentColor.opacity(0.32)
-  }
-
-  private var capabilityPillStrip: some View {
-    ScrollView(.horizontal, showsIndicators: false) {
-      HStack(spacing: 8) {
-        if isWebSearchActive, let webSearch {
-          webSearchPill(webSearch)
-        }
-        if activeToolCount > 0 {
-          toolsPill
-        }
-      }
-      .padding(.horizontal, 10)
-      .padding(.vertical, 3)
-    }
-  }
-
-  private func webSearchPill(_ webSearch: ChatComposerWebSearchControl) -> some View {
-    HStack(spacing: 2) {
-      Button {
-        isEditorFocused = false
-        openTools?()
-      } label: {
-        HStack(spacing: 5) {
-          Image(systemName: "globe")
-            .font(.system(size: 12.5, weight: .semibold))
-          Text("Web Search")
-            .font(.system(size: 13, weight: .semibold))
-            .lineLimit(1)
-        }
-        .foregroundStyle(theme.accentColor)
-        .frame(height: 30)
-        .contentShape(Rectangle())
-      }
-      .buttonStyle(.plain)
-      .disabled(activity.isBusy || openTools == nil)
-      .accessibilityLabel("Web Search active")
-      .accessibilityHint("Double-tap to open chat tools.")
-
-      Button {
-        webSearch.isEnabled.wrappedValue = false
-      } label: {
-        Image(systemName: "xmark")
-          .font(.system(size: 10, weight: .bold))
-          .foregroundStyle(theme.accentColor.opacity(0.85))
-          .frame(width: 22, height: 26)
-          .contentShape(Circle())
-      }
-      .buttonStyle(.plain)
-      .disabled(activity.isBusy)
-      .accessibilityLabel("Turn off Web Search")
-    }
-    .padding(.leading, 11)
-    .padding(.trailing, 5)
-    .frame(height: 30)
-    .background(capabilityPillBackground, in: Capsule())
-    .overlay(Capsule().stroke(capabilityPillBorder, lineWidth: 0.65))
-    .shadow(
-      color: colorScheme == .light ? Color.black.opacity(0.06) : .clear,
-      radius: 4,
-      y: 1.5
-    )
-    .opacity(activity.isBusy ? 0.5 : 1)
-  }
-
-  private var toolsPill: some View {
-    Button {
-      isEditorFocused = false
-      openTools?()
-    } label: {
-      HStack(spacing: 5) {
-        Image(systemName: "wrench.and.screwdriver")
-          .font(.system(size: 12, weight: .semibold))
-        Text("Tools · \(activeToolCount)")
-          .font(.system(size: 13, weight: .semibold).monospacedDigit())
-          .lineLimit(1)
-      }
-      .foregroundStyle(theme.accentColor)
-      .padding(.horizontal, 11)
-      .frame(height: 30)
-      .background(capabilityPillBackground, in: Capsule())
-      .overlay(Capsule().stroke(capabilityPillBorder, lineWidth: 0.65))
-      .shadow(
-        color: colorScheme == .light ? Color.black.opacity(0.06) : .clear,
-        radius: 4,
-        y: 1.5
-      )
-      .contentShape(Capsule())
-    }
-    .buttonStyle(.plain)
-    .disabled(activity.isBusy || openTools == nil)
-    .opacity(activity.isBusy ? 0.5 : 1)
-    .accessibilityLabel("Tools, \(activeToolCount) active")
-    .accessibilityHint("Double-tap to configure chat tools.")
-  }
-
   private var composerShape: RoundedRectangle {
     RoundedRectangle(cornerRadius: 28, style: .continuous)
   }
@@ -840,18 +707,10 @@ struct ChatComposer: View {
         }
         .disabled(!canAddMoreAttachments)
       }
-      if openPrompts != nil || openTools != nil || webSearch != nil {
+      if openPrompts != nil || openTools != nil {
         Divider()
         if let openPrompts {
           Button("Prompts", systemImage: "text.bubble", action: openPrompts)
-        }
-        if let webSearch {
-          Toggle(isOn: webSearch.isEnabled) {
-            Text("Web Search")
-            Text(webSearch.subtitle)
-            Image(systemName: "globe")
-          }
-          .disabled(!webSearch.isSupported || activity.isBusy)
         }
         if let openTools {
           Button(

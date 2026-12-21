@@ -41,41 +41,24 @@ struct MacSettingsView: View {
         }
         .tag(MacSettingsTab.general)
 
-        tabContent(for: .prompts) {
+        tabContent(for: .ai) {
           MacSettingsTabScrollContainer(
             maxHeight: Self.maxTabHeight,
-            measuredHeight: tabHeights[.prompts],
-            onHeightChange: { tabHeights[.prompts] = $0 }
+            measuredHeight: tabHeights[.ai],
+            onHeightChange: { tabHeights[.ai] = $0 }
           ) {
-            MacPromptsSettingsView(
+            MacAISettingsView(
               preferences: model.preferences,
-              chats: model.chats
+              chats: model.chats,
+              memory: model.memory,
+              purchaseManager: purchaseManager
             )
           }
         }
         .tabItem {
-          Label("Prompts", systemImage: "text.bubble")
+          Label("AI", systemImage: "sparkles")
         }
-        .tag(MacSettingsTab.prompts)
-
-        if BYOKFeatureFlags.memory {
-          tabContent(for: .memory) {
-            MacSettingsTabScrollContainer(
-              maxHeight: Self.maxTabHeight,
-              measuredHeight: tabHeights[.memory],
-              onHeightChange: { tabHeights[.memory] = $0 }
-            ) {
-              MacMemorySettingsView(
-                memory: model.memory,
-                purchaseManager: purchaseManager
-              )
-            }
-          }
-          .tabItem {
-            Label("Memory", systemImage: "brain")
-          }
-          .tag(MacSettingsTab.memory)
-        }
+        .tag(MacSettingsTab.ai)
 
         tabContent(for: .data) {
           MacDataSettingsView(
@@ -553,6 +536,201 @@ enum MacQRCodeGenerator {
       cgImage: cgImage,
       size: NSSize(width: cgImage.width, height: cgImage.height)
     )
+  }
+}
+
+private struct MacAISettingsView: View {
+  @Bindable var preferences: MacPreferencesModel
+  let chats: MacChatSessionModel?
+  let memory: MacMemoryModel?
+  let purchaseManager: PurchaseManager
+
+  @Environment(\.macAppTheme) private var theme
+  @Environment(MacSettingsRouter.self) private var settingsRouter
+  @State private var activeSheet: MacAISettingsSheet?
+
+  private var promptsSummaryText: String {
+    let hasDefault = preferences.hasDefaultSystemPrompt
+    let savedCount = preferences.globalPromptPresets.count
+    let savedLabel = savedCount == 1 ? "1 saved prompt" : "\(savedCount) saved prompts"
+    switch (hasDefault, savedCount) {
+    case (true, let count) where count > 0:
+      return "Default set · \(savedLabel)"
+    case (true, _):
+      return "Default set"
+    case (false, let count) where count > 0:
+      return savedLabel
+    default:
+      return "No default or saved prompts"
+    }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      MacSettingsCard("Prompts") {
+        HStack(alignment: .center, spacing: 10) {
+          VStack(alignment: .leading, spacing: 4) {
+            Text("Default System Prompt & Reusable Prompts")
+              .font(.system(size: 13, weight: .medium))
+              .foregroundStyle(theme.textPrimary)
+            Text(promptsSummaryText)
+              .font(.system(size: 11.5))
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+
+          Spacer(minLength: 8)
+
+          Button("Manage…") {
+            activeSheet = .prompts
+          }
+          .buttonStyle(MacSettingsButtonStyle())
+        }
+      }
+
+      if BYOKFeatureFlags.memory {
+        MacMemorySettingsCard(
+          memory: memory,
+          purchaseManager: purchaseManager,
+          onManageMemories: {
+            guard memory != nil else { return }
+            activeSheet = .memories
+          }
+        )
+      }
+
+      MacSettingsCard("Web Access") {
+        VStack(alignment: .leading, spacing: 10) {
+          VStack(alignment: .leading, spacing: 4) {
+            HStack {
+              Text("Web Search")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(theme.textPrimary)
+              Spacer()
+              Toggle("Web Search", isOn: $preferences.webSearchEnabled)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                .tint(theme.accent)
+            }
+            Text("Let supported models search the web when needed across all chats. Provider search fees may apply.")
+              .font(.system(size: 11.5))
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+
+          MacSettingsDivider()
+
+          VStack(alignment: .leading, spacing: 4) {
+            HStack {
+              Text("Web Fetch")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(theme.textPrimary)
+              Spacer()
+              Toggle("Web Fetch", isOn: $preferences.webFetchEnabled)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                .tint(theme.accent)
+            }
+            Text("Allow tool-capable models to read public webpages you link or reference across all chats. Runs locally with no search fee.")
+              .font(.system(size: 11.5))
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+        }
+      }
+
+      if BYOKFeatureFlags.memory {
+        HStack(alignment: .top, spacing: 6) {
+          Image(systemName: "info.circle")
+            .font(.system(size: 11.5))
+            .foregroundStyle(theme.textSecondary)
+            .padding(.top, 1)
+          Text(
+            "Saved memories are stored locally and sent to whichever provider you chat with while enabled. Always disabled in Temporary Quick Chat and Starter Preview."
+          )
+          .font(.system(size: 11.5))
+          .foregroundStyle(theme.textSecondary)
+          .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 2)
+      }
+    }
+    .padding(.top, 8)
+    .padding(.bottom, 4)
+    .onAppear {
+      consumePendingSheet()
+    }
+    .onChange(of: settingsRouter.requestID) { _, _ in
+      consumePendingSheet()
+    }
+    .sheet(item: $activeSheet) { sheet in
+      switch sheet {
+      case .prompts:
+        MacPromptsManagementSheet(preferences: preferences, chats: chats)
+      case .memories:
+        if let memory {
+          MacManageMemoriesSheet(memory: memory)
+        }
+      }
+    }
+  }
+
+  private func consumePendingSheet() {
+    if let requested = settingsRouter.consumeRequestedAISheet() {
+      if requested == .memories, memory == nil {
+        return
+      }
+      activeSheet = requested
+    }
+  }
+}
+
+private struct MacPromptsManagementSheet: View {
+  let preferences: MacPreferencesModel
+  let chats: MacChatSessionModel?
+
+  @Environment(\.macAppTheme) private var theme
+  @Environment(\.dismiss) private var dismiss
+
+  var body: some View {
+    VStack(spacing: 0) {
+      HStack {
+        Text("Prompts")
+          .font(.headline)
+          .foregroundStyle(theme.textPrimary)
+        Spacer()
+      }
+      .padding(16)
+
+      MacSettingsDivider()
+
+      ScrollView {
+        MacPromptsSettingsView(
+          preferences: preferences,
+          chats: chats
+        )
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+      }
+      .scrollContentBackground(.hidden)
+      .frame(minHeight: 320, maxHeight: 460)
+
+      MacSettingsDivider()
+
+      HStack {
+        Spacer()
+        Button("Done") { dismiss() }
+          .keyboardShortcut(.cancelAction)
+          .buttonStyle(.borderedProminent)
+      }
+      .padding(16)
+    }
+    .frame(width: 520)
+    .background(theme.canvas)
+    .foregroundStyle(theme.textPrimary)
+    .tint(theme.accent)
   }
 }
 

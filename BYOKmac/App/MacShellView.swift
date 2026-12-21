@@ -723,7 +723,6 @@ private struct MacShellModalPresenterHost: View {
       .sheet(isPresented: $modals.showingChatTools) {
         let conversationID = modals.toolsConversationID
         let target = chats.target(for: conversationID)
-        let targetAccount = target.flatMap { providers.account($0.accountID) }
         let targetCapabilities = target.map {
           providers.capabilities(accountID: $0.accountID, modelID: $0.modelID)
         }
@@ -731,83 +730,6 @@ private struct MacShellModalPresenterHost: View {
         let draftProjectID = conversationID == nil ? chats.newChatProjectID : nil
         let project = conversationID.flatMap { model.workspace?.project(for: $0) }
           ?? model.workspace?.project(draftProjectID)
-        let activeMCPConfiguration: MCPChatToolConfiguration = {
-          if let conversationID {
-            return mcp.chatConfiguration(for: conversationID)
-          }
-          return mcp.effectiveDraftConfiguration(
-            draft: chats.newChatMCPConfiguration,
-            projectID: draftProjectID
-          )
-        }()
-        let hasActiveClientTools = mcp.activeToolCount(for: activeMCPConfiguration) > 0
-        let targetKind = targetAccount?.kind ?? .openAICompatible
-        let targetModelID = target?.modelID ?? ""
-        let webSearchSupported: Bool = {
-          guard let target, !StarterPreviewTarget.isStarterAccount(target.accountID),
-            let capabilities = targetCapabilities
-          else { return false }
-          guard capabilities[.webSearch] == .supported else { return false }
-          if hasActiveClientTools,
-            !ModelCapabilityResolver.allowsWebSearchWithFunctionTools(
-              kind: targetKind,
-              modelID: target.modelID
-            )
-          {
-            return false
-          }
-          return true
-        }()
-        let webSearchDescription: String = {
-          guard let target, !StarterPreviewTarget.isStarterAccount(target.accountID) else {
-            return "Connect a supported provider to use native web search."
-          }
-          return ModelCapabilityResolver.webSearchToggleDescription(
-            kind: targetKind,
-            modelID: targetModelID,
-            capabilities: targetCapabilities,
-            hasActiveClientTools: hasActiveClientTools
-          )
-        }()
-        let builtInToolControls: [MacBuiltInToolControl] = BuiltInToolDescriptor.userConfigurable.map { descriptor in
-          let supported: Bool = {
-            guard let target, !StarterPreviewTarget.isStarterAccount(target.accountID),
-              let capabilities = targetCapabilities
-            else { return false }
-            return ModelCapabilityResolver.builtInToolSupport(
-              descriptor.id,
-              capabilities: capabilities
-            ) == .supported
-          }()
-          let description: String = {
-            guard let target, !StarterPreviewTarget.isStarterAccount(target.accountID) else {
-              return "Connect a supported provider to use built-in tools."
-            }
-            return ModelCapabilityResolver.builtInToolToggleDescription(
-              descriptor.id,
-              capabilities: targetCapabilities
-            )
-          }()
-          return MacBuiltInToolControl(
-            id: descriptor.id,
-            title: descriptor.displayName,
-            symbolName: descriptor.symbolName,
-            description: description,
-            isSupported: supported,
-            isEnabled: Binding(
-              get: { supported && chats.isBuiltInToolEnabled(descriptor.id, for: conversationID) },
-              set: { enabled in
-                Task { @MainActor in
-                  _ = await chats.setBuiltInToolEnabled(
-                    descriptor.id,
-                    enabled: enabled,
-                    for: conversationID
-                  )
-                }
-              }
-            )
-          )
-        }
         MacChatToolsView(
           mcp: mcp,
           conversationID: conversationID,
@@ -821,17 +743,6 @@ private struct MacShellModalPresenterHost: View {
           presets: project?.projectToolPresets ?? [],
           isGenerating: chats.isGenerating(conversationID),
           modelSupportsTools: modelSupportsTools,
-          webSearchEnabled: Binding(
-            get: { webSearchSupported && chats.isWebSearchEnabled(for: conversationID) },
-            set: { enabled in
-              Task { @MainActor in
-                _ = await chats.setWebSearchEnabled(enabled, for: conversationID)
-              }
-            }
-          ),
-          webSearchSupported: webSearchSupported,
-          webSearchDescription: webSearchDescription,
-          builtInTools: builtInToolControls,
           manageServers: {
             modals.showingChatTools = false
             utilitySheets.present(.mcpServers)

@@ -638,6 +638,12 @@ final class MacAppModel {
       memory = memoryModel
 
       await conversationStore.setFullTextSearchEnabled(isFullTextSearchEnabled)
+      await services.chatRuntime.setWebSearchEnabledProvider { @MainActor [weak preferences] in
+        preferences?.webSearchEnabled ?? true
+      }
+      await services.builtInToolRuntime.setWebFetchEnabledProvider { @MainActor [weak preferences] in
+        preferences?.webFetchEnabled ?? true
+      }
 
       pendingAttachmentStore = pendingStore
       providers = providerModel

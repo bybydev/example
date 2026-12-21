@@ -8,7 +8,7 @@ struct MacQuickChatView: View {
   let onToggleAlwaysOnTop: @MainActor () -> Void
   let onOpenInMainWindow: @MainActor (ConversationID?) -> Void
   let onOpenProvidersInMainWindow: @MainActor () -> Void
-  let onOpenSettings: @MainActor (MacSettingsTab?) -> Void
+  let onOpenSettings: @MainActor (MacSettingsTab?, MacAISettingsSheet?) -> Void
   let onClose: @MainActor () -> Void
 
   @State private var toastCenter = MacToastCenter()
@@ -153,7 +153,7 @@ private struct MacQuickChatReadyView: View {
   let onToggleAlwaysOnTop: @MainActor () -> Void
   let onOpenInMainWindow: @MainActor (ConversationID?) -> Void
   let onOpenProvidersInMainWindow: @MainActor () -> Void
-  let onOpenSettings: @MainActor (MacSettingsTab?) -> Void
+  let onOpenSettings: @MainActor (MacSettingsTab?, MacAISettingsSheet?) -> Void
   let onClose: @MainActor () -> Void
 
   @State private var composerHeight: CGFloat = 0
@@ -266,14 +266,12 @@ private struct MacQuickChatReadyView: View {
           showingTargetPopover: $showingTargetPopover,
           compactLayout: true,
           showsToolsAndProjects: false,
-          showsWebSearch: true,
-          webSearchOverride: conversationID == nil ? $quickChat.freshWebSearch : nil,
           draftOverride: conversationID == nil ? $quickChat.freshDraft : nil,
           targetOverride: conversationID == nil ? effectiveTarget : nil,
           onApplyTargetOverride: { newTarget in
             await quickChat.applyTarget(newTarget, providers: providers, chats: activeChats)
           },
-          openGlobalPrompts: { onOpenSettings(.prompts) },
+          openGlobalPrompts: { onOpenSettings(.ai, .prompts) },
           voiceInterruptRequestID: voiceInterruptRequestID,
           registerVoiceCancelHandler: { handler in
             quickChat.cancelActiveVoiceInput = handler
@@ -556,11 +554,11 @@ private struct MacQuickChatReadyView: View {
         }
 
         MacThemedPopoverActionRow(title: "Manage Prompts…", systemImage: "text.bubble") {
-          runOverflowAction { onOpenSettings(.prompts) }
+          runOverflowAction { onOpenSettings(.ai, .prompts) }
         }
 
         MacThemedPopoverActionRow(title: "Settings…", systemImage: "gearshape") {
-          runOverflowAction { onOpenSettings(nil) }
+          runOverflowAction { onOpenSettings(nil, nil) }
         }
 
         if conversationID != nil {

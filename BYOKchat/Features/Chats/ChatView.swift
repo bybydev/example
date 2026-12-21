@@ -1222,107 +1222,8 @@ private struct ConversationToolsView: View {
     }
   }
 
-  private var hasActiveClientTools: Bool {
-    activeMCPToolCount > 0
-  }
-
-  private var isStarterConversation: Bool {
-    conversation.map { StarterPreviewTarget.isStarterConversation($0) } ?? false
-  }
-
-  private var webSearchSupported: Bool {
-    guard let conversation, !isStarterConversation, let account = activeAccount,
-      let capabilities = resolvedCapabilities
-    else { return false }
-    guard capabilities[.webSearch] == .supported else { return false }
-    if hasActiveClientTools,
-      !ModelCapabilityResolver.allowsWebSearchWithFunctionTools(
-        kind: account.kind,
-        modelID: conversation.modelID
-      )
-    {
-      return false
-    }
-    return true
-  }
-
-  private var webSearchDescription: String {
-    guard let conversation, !isStarterConversation, let account = activeAccount else {
-      return "Connect a supported provider to use native web search."
-    }
-    return ModelCapabilityResolver.webSearchToggleDescription(
-      kind: account.kind,
-      modelID: conversation.modelID,
-      capabilities: resolvedCapabilities,
-      hasActiveClientTools: hasActiveClientTools
-    )
-  }
-
-  private var webSearchBinding: Binding<Bool> {
-    Binding(
-      get: { webSearchSupported && conversation?.options.webSearch?.enabled == true },
-      set: { enabled in
-        Task { @MainActor in
-          _ = await chats.setWebSearchEnabled(enabled, conversationID: conversationID)
-        }
-      }
-    )
-  }
-
-  private var showsWebSearchMCPCoexistenceHint: Bool {
-    webSearchSupported
-      && conversation?.options.webSearch?.enabled == true
-      && mcp.chatConfiguration(for: conversationID).hasActiveWebSearchTool(
-        servers: mcp.servers,
-        toolsForServer: { mcp.tools(for: $0) }
-      )
-  }
-
-  private func isBuiltInToolSupported(_ descriptor: BuiltInToolDescriptor) -> Bool {
-    guard conversation != nil, !isStarterConversation, activeAccount != nil,
-      let capabilities = resolvedCapabilities
-    else { return false }
-    return ModelCapabilityResolver.builtInToolSupport(
-      descriptor.id,
-      capabilities: capabilities
-    ) == .supported
-  }
-
-  private func builtInToolDescription(_ descriptor: BuiltInToolDescriptor) -> String {
-    guard conversation != nil, !isStarterConversation, activeAccount != nil else {
-      return "Connect a supported provider to use built-in tools."
-    }
-    return ModelCapabilityResolver.builtInToolToggleDescription(
-      descriptor.id,
-      capabilities: resolvedCapabilities
-    )
-  }
-
-  private func builtInToolBinding(_ descriptor: BuiltInToolDescriptor) -> Binding<Bool> {
-    Binding(
-      get: {
-        isBuiltInToolSupported(descriptor)
-          && (conversation?.options.isBuiltInToolEnabled(descriptor.id) ?? descriptor.defaultEnabled)
-      },
-      set: { enabled in
-        Task { @MainActor in
-          _ = await chats.setBuiltInToolEnabled(
-            descriptor.id,
-            enabled: enabled,
-            conversationID: conversationID
-          )
-        }
-      }
-    )
-  }
-
   private var headerSummaryText: String {
-    var parts: [String] = []
-    if webSearchSupported && conversation?.options.webSearch?.enabled == true {
-      parts.append("Web Search on")
-    }
-    parts.append("\(activeMCPToolCount) active \(activeMCPToolCount == 1 ? "tool" : "tools")")
-    return parts.joined(separator: " · ")
+    "\(activeMCPToolCount) active \(activeMCPToolCount == 1 ? "tool" : "tools")"
   }
 
   var body: some View {
@@ -1339,8 +1240,6 @@ private struct ConversationToolsView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 16)
           }
-
-          builtInSection
 
           if let project, !project.projectToolPresets.isEmpty {
             presetsSection(project: project)
@@ -1461,88 +1360,6 @@ private struct ConversationToolsView: View {
     .padding(.horizontal, 16)
     .padding(.top, 8)
     .padding(.bottom, 16)
-  }
-
-  private var builtInSection: some View {
-    VStack(alignment: .leading, spacing: 0) {
-      sectionHeader("Built-in")
-
-      HStack(alignment: .top, spacing: 12) {
-        ConversationToolIconBadge(
-          symbolName: "globe",
-          tint: webSearchSupported ? theme.accentColor : theme.secondaryForegroundColor
-        )
-        .padding(.top, 1)
-
-        VStack(alignment: .leading, spacing: 3) {
-          Text("Web Search")
-            .font(.body.weight(.medium))
-            .foregroundStyle(
-              webSearchSupported
-                ? theme.primaryForegroundColor
-                : theme.secondaryForegroundColor
-            )
-          Text(webSearchDescription)
-            .font(.caption)
-            .foregroundStyle(theme.secondaryForegroundColor)
-            .fixedSize(horizontal: false, vertical: true)
-          if showsWebSearchMCPCoexistenceHint {
-            Text(ModelCapabilityResolver.webSearchMCPCoexistenceHint)
-              .font(.caption)
-              .foregroundStyle(theme.secondaryForegroundColor)
-              .fixedSize(horizontal: false, vertical: true)
-              .padding(.top, 2)
-          }
-        }
-
-        Spacer(minLength: 8)
-
-        Toggle("Web Search", isOn: webSearchBinding)
-          .labelsHidden()
-          .tint(theme.accentColor)
-          .disabled(isGenerating || !webSearchSupported)
-      }
-      .padding(.horizontal, 16)
-      .padding(.vertical, 10)
-
-      ForEach(BuiltInToolDescriptor.userConfigurable) { descriptor in
-        let supported = isBuiltInToolSupported(descriptor)
-        rowDivider(leadingInset: 58)
-
-        HStack(alignment: .top, spacing: 12) {
-          ConversationToolIconBadge(
-            symbolName: descriptor.symbolName,
-            tint: supported ? theme.accentColor : theme.secondaryForegroundColor
-          )
-          .padding(.top, 1)
-
-          VStack(alignment: .leading, spacing: 3) {
-            Text(descriptor.displayName)
-              .font(.body.weight(.medium))
-              .foregroundStyle(
-                supported
-                  ? theme.primaryForegroundColor
-                  : theme.secondaryForegroundColor
-              )
-            Text(builtInToolDescription(descriptor))
-              .font(.caption)
-              .foregroundStyle(theme.secondaryForegroundColor)
-              .fixedSize(horizontal: false, vertical: true)
-          }
-
-          Spacer(minLength: 8)
-
-          Toggle(descriptor.displayName, isOn: builtInToolBinding(descriptor))
-            .labelsHidden()
-            .tint(theme.accentColor)
-            .disabled(isGenerating || !supported)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-      }
-
-      rowDivider(leadingInset: 16)
-    }
   }
 
   private func presetsSection(project: ChatProject) -> some View {

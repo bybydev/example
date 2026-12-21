@@ -269,6 +269,8 @@ enum AppStorageBootstrap {
     defaults.set(false, forKey: "byokchat.onboarding.completed.v1")
     defaults.removeObject(forKey: "byokchat.themeState.v1")
     defaults.removeObject(forKey: "defaultSystemPrompt")
+    defaults.removeObject(forKey: "byokchat.webAccess.webSearchEnabled")
+    defaults.removeObject(forKey: "byokchat.webAccess.webFetchEnabled")
     defaults.removeObject(forKey: GlobalPromptPresetPolicy.userDefaultsKey)
     SidebarPinStore.clear(in: defaults)
     return result

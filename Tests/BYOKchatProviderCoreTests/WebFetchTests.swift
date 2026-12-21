@@ -297,11 +297,16 @@ private actor ScriptedStreamingRuntime: ProviderStreamingRuntime {
   let defaultTools = await runtime.availableTools(conversationID: defaultChat.id)
   #expect(defaultTools.map(\.name) == ["fetch_url"])
 
-  let disabledTools = await runtime.availableTools(conversationID: disabledChat.id)
-  #expect(disabledTools.isEmpty)
+  // Legacy per-chat builtInTools overrides no longer suppress global Web Fetch.
+  let legacyDisabledTools = await runtime.availableTools(conversationID: disabledChat.id)
+  #expect(legacyDisabledTools.map(\.name) == ["fetch_url"])
 
   let starterTools = await runtime.availableTools(conversationID: starterChat.id)
   #expect(starterTools.isEmpty)
+
+  await runtime.setWebFetchEnabled(false)
+  let globallyDisabledTools = await runtime.availableTools(conversationID: defaultChat.id)
+  #expect(globallyDisabledTools.isEmpty)
 
   let rejectedCall = await runtime.execute(
     ChatToolCall(
@@ -309,9 +314,13 @@ private actor ScriptedStreamingRuntime: ProviderStreamingRuntime {
       name: "fetch_url",
       arguments: .object(["url": .string("https://example.com")])
     ),
-    conversationID: disabledChat.id
+    conversationID: defaultChat.id
   )
   #expect(rejectedCall.isError == true)
+
+  await runtime.setWebFetchEnabled(true)
+  let reenabledTools = await runtime.availableTools(conversationID: defaultChat.id)
+  #expect(reenabledTools.map(\.name) == ["fetch_url"])
   #expect(BuiltInToolDescriptor.displayName(forToolName: "fetch_url") == "Web Fetch")
 }
 
@@ -445,4 +454,86 @@ private actor ScriptedStreamingRuntime: ProviderStreamingRuntime {
   let geminiRequest = try #require(await geminiStreaming.requests().first)
   #expect(geminiRequest.tools.isEmpty)
   #expect(geminiRequest.options.webSearch?.enabled == true)
+}
+
+@Test func chatRuntimeGlobalWebSearchProviderOverridesPerChatOptionsAndExcludesStarterPreview() async throws {
+  let providerWorkspace = ProviderWorkspaceStore(
+    persistence: InMemoryProviderWorkspacePersistence()
+  )
+  try await providerWorkspace.load()
+  let openAIAccount = ProviderAccount(
+    kind: .openai,
+    providerID: BuiltInProviders.openAIID,
+    label: "OpenAI"
+  )
+  try await providerWorkspace.upsertAccount(openAIAccount)
+
+  let store = ConversationStore(
+    persistence: InMemoryConversationWorkspacePersistence(),
+    blobs: InMemoryAttachmentBlobStore(),
+    searchIndex: nil
+  )
+  try await store.load()
+
+  let streaming = ScriptedStreamingRuntime(
+    responses: [
+      ProviderResponse(
+        text: "Answer 1",
+        providerID: BuiltInProviders.openAIID,
+        accountID: openAIAccount.id,
+        modelID: "gpt-6.3-astra",
+        finishReason: "stop"
+      ),
+      ProviderResponse(
+        text: "Answer 2",
+        providerID: BuiltInProviders.openAIID,
+        accountID: openAIAccount.id,
+        modelID: "gpt-6.3-astra",
+        finishReason: "stop"
+      ),
+      ProviderResponse(
+        text: "Starter answer",
+        providerID: StarterPreviewTarget.providerID,
+        accountID: StarterPreviewTarget.accountID,
+        modelID: StarterPreviewTarget.modelID,
+        finishReason: "stop"
+      ),
+    ]
+  )
+  let runtime = ChatRuntime(
+    providerRuntime: streaming,
+    providerWorkspace: providerWorkspace,
+    conversations: store,
+    isWebSearchEnabled: { true }
+  )
+
+  let chatWithoutOption = try await store.createConversation(
+    providerID: BuiltInProviders.openAIID,
+    accountID: openAIAccount.id,
+    modelID: "gpt-6.3-astra"
+  )
+  for try await _ in await runtime.send(conversationID: chatWithoutOption.id, userText: "Hi") {}
+
+  await runtime.setWebSearchEnabled(false)
+  let chatWithLegacyOption = try await store.createConversation(
+    providerID: BuiltInProviders.openAIID,
+    accountID: openAIAccount.id,
+    modelID: "gpt-6.3-astra",
+    options: ProviderRequestOptions(webSearch: WebSearchOptions(enabled: true))
+  )
+  for try await _ in await runtime.send(conversationID: chatWithLegacyOption.id, userText: "Hi again") {}
+
+  await runtime.setWebSearchEnabled(true)
+  let starterChat = try await store.createConversation(
+    providerID: StarterPreviewTarget.providerID,
+    accountID: StarterPreviewTarget.accountID,
+    modelID: StarterPreviewTarget.modelID
+  )
+  for try await _ in await runtime.send(conversationID: starterChat.id, userText: "Starter hi") {}
+
+  let requests = await streaming.requests()
+  #expect(requests.count == 3)
+  #expect(requests[0].options.webSearch?.enabled == true)
+  #expect(requests[1].options.webSearch == nil)
+  #expect(requests[2].options.webSearch == nil)
 }

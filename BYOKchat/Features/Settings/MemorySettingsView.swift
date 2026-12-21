@@ -8,6 +8,7 @@ struct MemorySettingsView: View {
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var editorTarget: EditorTarget?
+  @State private var confirmEnableSavedMemories = false
   @State private var confirmClearAll = false
   @State private var showChatSearchUpsell = false
 
@@ -54,6 +55,43 @@ struct MemorySettingsView: View {
 
   var body: some View {
     Form {
+      Section {
+        if purchases.hasPro {
+          Toggle("Reference Past Chats", isOn: referencePastChatsBinding)
+        } else {
+          Button {
+            showChatSearchUpsell = true
+          } label: {
+            HStack(spacing: 8) {
+              Text("Reference Past Chats")
+                .foregroundStyle(theme.primaryForegroundColor)
+              Text("PRO")
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(theme.accentColor)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(
+                  Capsule(style: .continuous)
+                    .fill(theme.accentColor.opacity(0.15))
+                )
+              Spacer()
+              Toggle("Reference Past Chats", isOn: .constant(false))
+                .labelsHidden()
+                .allowsHitTesting(false)
+            }
+          }
+          .buttonStyle(.plain)
+        }
+      } header: {
+        Text("Past Chats")
+      } footer: {
+        Text(
+          "Let AI search your earlier conversations locally using Pro full-text search. Excludes the current chat and Starter Preview."
+        )
+        .foregroundStyle(theme.secondaryForegroundColor)
+      }
+      .listRowBackground(theme.surfaceColor)
+
       Section {
         Toggle("Saved Memories", isOn: savedMemoriesBinding)
       } header: {
@@ -109,7 +147,11 @@ struct MemorySettingsView: View {
           Text("Memories (\(memory.items.count) / \(MemoryStore.maxItems))")
           Spacer()
           Button {
-            editorTarget = .create
+            if memory.settings.savedMemoriesEnabled {
+              editorTarget = .create
+            } else {
+              confirmEnableSavedMemories = true
+            }
           } label: {
             Image(systemName: "plus")
               .font(.subheadline.weight(.semibold))
@@ -117,43 +159,6 @@ struct MemorySettingsView: View {
           .disabled(memory.atLimit)
           .accessibilityLabel("Add memory")
         }
-      }
-      .listRowBackground(theme.surfaceColor)
-
-      Section {
-        if purchases.hasPro {
-          Toggle("Reference Past Chats", isOn: referencePastChatsBinding)
-        } else {
-          Button {
-            showChatSearchUpsell = true
-          } label: {
-            HStack(spacing: 8) {
-              Text("Reference Past Chats")
-                .foregroundStyle(theme.primaryForegroundColor)
-              Text("PRO")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(theme.accentColor)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(
-                  Capsule(style: .continuous)
-                    .fill(theme.accentColor.opacity(0.15))
-                )
-              Spacer()
-              Toggle("Reference Past Chats", isOn: .constant(false))
-                .labelsHidden()
-                .allowsHitTesting(false)
-            }
-          }
-          .buttonStyle(.plain)
-        }
-      } header: {
-        Text("Past Chats")
-      } footer: {
-        Text(
-          "Let AI search your earlier conversations locally using Pro full-text search. Excludes the current chat and Starter Preview."
-        )
-        .foregroundStyle(theme.secondaryForegroundColor)
       }
       .listRowBackground(theme.surfaceColor)
     }
@@ -177,6 +182,21 @@ struct MemorySettingsView: View {
     }
     .sheet(isPresented: $showChatSearchUpsell) {
       BYOKProUpsellFlow(feature: .chatSearch)
+    }
+    .alert("Turn on Saved Memories?", isPresented: $confirmEnableSavedMemories) {
+      Button("Cancel", role: .cancel) {}
+      Button("Turn On & Add") {
+        Task {
+          await memory.setSavedMemoriesEnabled(true)
+          if memory.settings.savedMemoriesEnabled {
+            editorTarget = .create
+          }
+        }
+      }
+    } message: {
+      Text(
+        "Saved Memories is currently off. Turn it on to add a memory and share saved memories with your chats."
+      )
     }
     .alert("Clear all saved memories?", isPresented: $confirmClearAll) {
       Button("Cancel", role: .cancel) {}

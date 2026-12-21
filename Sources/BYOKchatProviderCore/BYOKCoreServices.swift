@@ -48,7 +48,9 @@ public struct BYOKCoreServices {
     toolRuntime: ToolRuntime = ToolRuntime(),
     telemetryRecorder: TelemetryRecorder? = nil,
     modelCatalog: ModelCatalogStore? = nil,
-    starterPreviewService: StarterPreviewService? = nil
+    starterPreviewService: StarterPreviewService? = nil,
+    isWebSearchEnabled: (@Sendable () async -> Bool)? = nil,
+    isWebFetchEnabled: (@Sendable () async -> Bool)? = nil
   ) throws {
     let providerRegistry = try ProviderRegistry.builtIn()
     self.init(
@@ -59,7 +61,9 @@ public struct BYOKCoreServices {
       toolRuntime: toolRuntime,
       telemetryRecorder: telemetryRecorder,
       modelCatalog: modelCatalog,
-      starterPreviewService: starterPreviewService
+      starterPreviewService: starterPreviewService,
+      isWebSearchEnabled: isWebSearchEnabled,
+      isWebFetchEnabled: isWebFetchEnabled
     )
   }
 
@@ -75,7 +79,9 @@ public struct BYOKCoreServices {
     toolRuntime: ToolRuntime = ToolRuntime(),
     telemetryRecorder: TelemetryRecorder? = nil,
     modelCatalog: ModelCatalogStore? = nil,
-    starterPreviewService: StarterPreviewService? = nil
+    starterPreviewService: StarterPreviewService? = nil,
+    isWebSearchEnabled: (@Sendable () async -> Bool)? = nil,
+    isWebFetchEnabled: (@Sendable () async -> Bool)? = nil
   ) {
     self.environment = environment
     let telemetryRecorder = telemetryRecorder ?? environment.makeTelemetryRecorder()
@@ -167,6 +173,7 @@ public struct BYOKCoreServices {
     let builtInToolRuntime = BuiltInToolRuntime(
       conversations: conversationStore,
       extraLocalRuntime: toolRuntime,
+      isWebFetchEnabled: isWebFetchEnabled,
       memoryStore: memoryStore,
       memoryEnabled: BYOKFeatureFlags.memory
     )
@@ -198,7 +205,8 @@ public struct BYOKCoreServices {
       telemetryRecorder: telemetryRecorder,
       injectCurrentDateContext: BYOKFeatureFlags.injectCurrentDateContext,
       memoryStore: memoryStore,
-      memoryEnabled: BYOKFeatureFlags.memory
+      memoryEnabled: BYOKFeatureFlags.memory,
+      isWebSearchEnabled: isWebSearchEnabled
     )
     self.chatRuntime = chatRuntime
 
@@ -244,7 +252,9 @@ public struct BYOKCoreServices {
       environment: BYOKStorageEnvironment,
       toolRuntime: ToolRuntime = ToolRuntime(),
       telemetryRecorder: TelemetryRecorder? = nil,
-      starterPreviewConfiguration: StarterPreviewConfiguration? = .fromBundle()
+      starterPreviewConfiguration: StarterPreviewConfiguration? = .fromBundle(),
+      isWebSearchEnabled: (@Sendable () async -> Bool)? = nil,
+      isWebFetchEnabled: (@Sendable () async -> Bool)? = nil
     ) throws -> BYOKCoreServices {
       let starterPreviewService: StarterPreviewService? = starterPreviewConfiguration.map { config in
         let installationStore = UserDefaultsStarterInstallationIDStore(
@@ -263,7 +273,9 @@ public struct BYOKCoreServices {
         ),
         toolRuntime: toolRuntime,
         telemetryRecorder: telemetryRecorder,
-        starterPreviewService: starterPreviewService
+        starterPreviewService: starterPreviewService,
+        isWebSearchEnabled: isWebSearchEnabled,
+        isWebFetchEnabled: isWebFetchEnabled
       )
     }
 

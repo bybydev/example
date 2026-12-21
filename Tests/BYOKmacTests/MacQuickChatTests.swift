@@ -97,6 +97,17 @@ struct MacQuickChatTests {
     #expect(afterClear.quickChatAlwaysOnTop == true)
     #expect(afterClear.quickChatShortcut == .defaultShortcut)
     #expect(afterClear.quickChatPanelFrame == nil)
+    #expect(afterClear.webSearchEnabled == true)
+    #expect(afterClear.webFetchEnabled == true)
+
+    afterClear.webSearchEnabled = false
+    afterClear.webFetchEnabled = false
+    let reloadedWebAccess = MacPreferencesModel(defaults: defaults)
+    #expect(reloadedWebAccess.webSearchEnabled == false)
+    #expect(reloadedWebAccess.webFetchEnabled == false)
+    reloadedWebAccess.reset()
+    #expect(reloadedWebAccess.webSearchEnabled == true)
+    #expect(reloadedWebAccess.webFetchEnabled == true)
   }
 
   @Test("Quick Chat model resets cleanly and reconciles deleted conversations")
@@ -107,20 +118,16 @@ struct MacQuickChatTests {
 
     quickChat.conversationID = convoA
     quickChat.freshDraft = "hello"
-    quickChat.freshWebSearch = WebSearchOptions(enabled: true)
     let focusBefore = quickChat.composerFocusRequestID
 
     await quickChat.startNewQuickChat(pendingStore: nil)
     #expect(quickChat.conversationID == nil)
     #expect(quickChat.freshDraft.isEmpty)
-    #expect(quickChat.freshWebSearch == nil)
     #expect(quickChat.pendingAttachments.isEmpty)
     #expect(quickChat.composerFocusRequestID == focusBefore + 1)
 
-    quickChat.freshWebSearch = WebSearchOptions(enabled: true)
     quickChat.openPersistedConversation(convoA, temporaryChats: nil)
     #expect(quickChat.conversationID == convoA)
-    #expect(quickChat.freshWebSearch == nil)
 
     quickChat.conversationID = convoA
     await quickChat.reconcileDeletedConversations(validIDs: [convoA, convoB], pendingStore: nil)

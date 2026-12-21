@@ -188,9 +188,9 @@ final class MacQuickChatPanelController: NSObject, NSWindowDelegate {
       onOpenProvidersInMainWindow: { [weak self] in
         self?.openProvidersInMainWindow()
       },
-      onOpenSettings: { [weak self] tab in
+      onOpenSettings: { [weak self] tab, aiSheet in
         if let tab {
-          MacSettingsRouter.shared.request(tab)
+          MacSettingsRouter.shared.request(tab, aiSheet: aiSheet)
         }
         self?.onOpenSettings()
       },

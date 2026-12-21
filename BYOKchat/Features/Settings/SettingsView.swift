@@ -193,11 +193,12 @@ struct SettingsView: View {
     Form {
       ProPlanSettingsSection(
         purchaseManager: purchases.manager,
+        configuration: ProPlanSettingsConfiguration(sectionTitle: "Plan"),
         onUpgrade: { showPaywall = true }
       )
       .listRowBackground(theme.surfaceColor)
 
-      Section("Appearance") {
+      Section("Theme") {
         ThemePickerView(
           manager: model.themeManager,
           title: nil,
@@ -206,7 +207,7 @@ struct SettingsView: View {
       }
       .listRowBackground(theme.surfaceColor)
 
-      Section("Prompts") {
+      Section("AI") {
         NavigationLink {
           PromptsSettingsView(preferences: model.preferences, chats: model.chats)
         } label: {
@@ -217,11 +218,8 @@ struct SettingsView: View {
             Label("Prompts", systemImage: "text.bubble")
           }
         }
-      }
-      .listRowBackground(theme.surfaceColor)
 
-      if BYOKFeatureFlags.memory {
-        Section("Memory") {
+        if BYOKFeatureFlags.memory {
           NavigationLink {
             MemorySettingsView(memory: model.memory, purchases: purchases)
           } label: {
@@ -233,8 +231,19 @@ struct SettingsView: View {
             }
           }
         }
-        .listRowBackground(theme.surfaceColor)
+
+        NavigationLink {
+          WebAccessSettingsView(preferences: model.preferences)
+        } label: {
+          LabeledContent {
+            Text(model.preferences.webAccessSummaryText)
+              .foregroundStyle(theme.secondaryForegroundColor)
+          } label: {
+            Label("Web Access", systemImage: "globe")
+          }
+        }
       }
+      .listRowBackground(theme.surfaceColor)
 
       Section {
         NavigationLink {
@@ -293,7 +302,7 @@ struct SettingsView: View {
           }
         }
       } header: {
-        Text("Data Management")
+        Text("Data")
       } footer: {
         Text(
           "Backups include chats, files, projects, connections, MCP servers, prompts, and memory. API keys and MCP credentials are never included."

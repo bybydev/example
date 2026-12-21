@@ -37,10 +37,20 @@ final class AppModel {
 
   init() {
     let storageEnvironment = AppStorageEnvironment.current
+    let defaults = storageEnvironment.makeUserDefaults()
+    let preferences = AppPreferencesModel(defaults: defaults)
     let coreServices: BYOKCoreServices
     let startupCompositionFailure: AppBootstrapFailure?
     do {
-      coreServices = try BYOKCoreServices.secure(environment: storageEnvironment)
+      coreServices = try BYOKCoreServices.secure(
+        environment: storageEnvironment,
+        isWebSearchEnabled: { @MainActor [weak preferences] in
+          preferences?.webSearchEnabled ?? true
+        },
+        isWebFetchEnabled: { @MainActor [weak preferences] in
+          preferences?.webFetchEnabled ?? true
+        }
+      )
       startupCompositionFailure = nil
     } catch {
       BYOKAppAnalytics.reportError(
@@ -66,8 +76,6 @@ final class AppModel {
     toolRuntime = coreServices.toolRuntime
     fileBlobStore = coreServices.fileBlobStore
 
-    let defaults = storageEnvironment.makeUserDefaults()
-    let preferences = AppPreferencesModel(defaults: defaults)
     self.preferences = preferences
     let reviewPrompt = AppReviewPromptController(defaults: defaults)
     self.reviewPrompt = reviewPrompt

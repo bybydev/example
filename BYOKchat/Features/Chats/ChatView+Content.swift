@@ -271,44 +271,6 @@ extension ChatView {
       ? { showPromptsPicker = true }
       : nil
     let activeToolCount = mcp.activeToolCount(for: conversation.id)
-    let activeAccount = providers.accounts.first { $0.id == conversation.accountID }
-    let resolvedCapabilities = providers.capabilities(
-      accountID: conversation.accountID,
-      modelID: conversation.modelID
-    )
-    let webSearchSupported: Bool = {
-      guard !isStarter, let account = activeAccount else { return false }
-      return ModelCapabilityResolver.effectiveWebSearchOptions(
-        WebSearchOptions(enabled: true),
-        kind: account.kind,
-        modelID: conversation.modelID,
-        capabilities: resolvedCapabilities,
-        hasActiveClientTools: activeToolCount > 0
-      ) != nil
-    }()
-    let webSearchSubtitle: String = {
-      guard !isStarter, let account = activeAccount else {
-        return "Connect a supported provider"
-      }
-      return ModelCapabilityResolver.webSearchMenuSubtitle(
-        kind: account.kind,
-        modelID: conversation.modelID,
-        capabilities: resolvedCapabilities,
-        hasActiveClientTools: activeToolCount > 0
-      )
-    }()
-    let webSearchControl = ChatComposerWebSearchControl(
-      isEnabled: Binding(
-        get: { webSearchSupported && conversation.options.webSearch?.enabled == true },
-        set: { enabled in
-          Task { @MainActor in
-            _ = await chats.setWebSearchEnabled(enabled, conversationID: conversationID)
-          }
-        }
-      ),
-      isSupported: webSearchSupported,
-      subtitle: webSearchSubtitle
-    )
 
     return ChatInputComposer(
       draft: $draft,
@@ -332,7 +294,6 @@ extension ChatView {
       pickFromLibrary: { openLibraryPicker() },
       openPrompts: openPromptsAction,
       openTools: { showToolSettings = true },
-      webSearch: webSearchControl,
       activeToolCount: activeToolCount,
       projectFiles: projectFiles,
       attachProjectFile: { file in

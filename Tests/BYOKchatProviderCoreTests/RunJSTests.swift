@@ -35,8 +35,9 @@ private actor RunJSScriptedStreamingRuntime: ProviderStreamingRuntime {
   #expect(BYOKFeatureFlags.builtInRunJS == true)
   #expect(BuiltInToolDescriptor.displayName(forToolName: "run_js") == "JavaScript")
   #expect(BuiltInToolDescriptor.runJS.isUserConfigurable == false)
+  #expect(BuiltInToolDescriptor.fetchURL.isUserConfigurable == false)
   #expect(!BuiltInToolDescriptor.userConfigurable.contains(where: { $0.id == .runJS }))
-  #expect(BuiltInToolDescriptor.userConfigurable.contains(where: { $0.id == .fetchURL }))
+  #expect(!BuiltInToolDescriptor.userConfigurable.contains(where: { $0.id == .fetchURL }))
 }
 
 @Test func javaScriptLoopGuardInstrumentsLoopsWithoutMutatingStringsOrComments() {

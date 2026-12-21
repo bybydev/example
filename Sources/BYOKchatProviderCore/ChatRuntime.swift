@@ -82,6 +82,7 @@ public actor ChatRuntime {
   private let currentTimeZoneProvider: @Sendable () -> TimeZone
   private let memoryStore: MemoryStore?
   private let memoryEnabled: Bool
+  private var isWebSearchEnabledProvider: (@Sendable () async -> Bool)?
 
   private struct ActiveGenerationState: Sendable {
     var assistantID: ChatMessageID
@@ -107,7 +108,8 @@ public actor ChatRuntime {
     currentDateProvider: @escaping @Sendable () -> Date = { .now },
     currentTimeZoneProvider: @escaping @Sendable () -> TimeZone = { .current },
     memoryStore: MemoryStore? = nil,
-    memoryEnabled: Bool = false
+    memoryEnabled: Bool = false,
+    isWebSearchEnabled: (@Sendable () async -> Bool)? = nil
   ) {
     self.providerRuntime = providerRuntime
     self.providerWorkspace = providerWorkspace
@@ -123,6 +125,15 @@ public actor ChatRuntime {
     self.currentTimeZoneProvider = currentTimeZoneProvider
     self.memoryStore = memoryStore
     self.memoryEnabled = memoryEnabled
+    self.isWebSearchEnabledProvider = isWebSearchEnabled
+  }
+
+  public func setWebSearchEnabled(_ enabled: Bool) {
+    isWebSearchEnabledProvider = { enabled }
+  }
+
+  public func setWebSearchEnabledProvider(_ provider: (@Sendable () async -> Bool)?) {
+    isWebSearchEnabledProvider = provider
   }
 
   public func send(
@@ -277,6 +288,14 @@ public actor ChatRuntime {
       let contextWindowKind = capabilities.contextWindowKind
       var effectiveOptions = conversation.options
       effectiveOptions.reasoning = capabilities.reasoning.normalize(effectiveOptions.reasoning)
+      if let isWebSearchEnabledProvider {
+        if !isStarterPreview, await isWebSearchEnabledProvider() {
+          let existingMaxUses = effectiveOptions.webSearch?.maxUses
+          effectiveOptions.webSearch = WebSearchOptions(enabled: true, maxUses: existingMaxUses)
+        } else {
+          effectiveOptions.webSearch = nil
+        }
+      }
       var tools: [ChatToolDefinition]
       if !isStarterPreview, capabilities[.tools] != .unsupported, let toolRuntime {
         tools = await toolRuntime.availableTools(conversationID: conversationID)
