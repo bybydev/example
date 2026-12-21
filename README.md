@@ -64,7 +64,7 @@ Components resolve raw images with `resolveVariantAsset(assetDir, imageFile, var
 The workflow in `.github/workflows/render.yml` runs **only on manual trigger** (`workflow_dispatch`):
 
 1. Open **Actions → Render App Screenshots → Run workflow**.
-2. Choose **App name** (`BYOKchat`), **Platform** (`macOS` or `iOS`), **Version** (`1.0` or `1.4`), **Variant** (`all`, `light`, `dark`, `fancy`, or `default`), and **Format** (`png` or `jpeg`).
+2. Choose **App name** (`BYOKchat`), **Platform** (`macOS` or `iOS`), **Version** (`1.0`, `1.4`, or `1.8`), **Variant** (`all`, `light`, `dark`, `fancy`, or `default`), and **Format** (`png` or `jpeg`).
 3. The workflow renders the selected variant(s) and publishes a **new GitHub prerelease** tagged `remotion-build-<OutputSlug>-<run_id>-<attempt>` containing:
    - All individual screenshot files (`*.png` / `*.jpg`)
    - A `.zip` bundle (`<OutputSlug>_screenshots.zip`)
