@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 import { resolveVariantAsset } from "../../../shared/assets";
 import { useAppFonts } from "../../../shared/fonts";
+import { ThumbnailBackground } from "../../../shared/ThumbnailBackground";
 import { BYOKCHAT_FONTS, BYOKCHAT_THEME } from "../theme";
 
 export type MacScreenshotLayout = "centered" | "split-left" | "split-right";
@@ -202,65 +203,10 @@ export const MacScreenshot: React.FC<MacScreenshotProps> = ({
     );
   };
 
-  return (
-    <AbsoluteFill
-      style={{
-        background: styles.canvasBackground,
-        fontFamily,
-        color: styles.headlineColor,
-        overflow: "hidden",
-      }}
-    >
-      {/* Ambient glows */}
-      <div
-        style={{
-          position: "absolute",
-          width: 1450,
-          height: 1450,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${accentColor}${styles.primaryGlowOpacity} 0%, transparent 66%)`,
-          top: -540,
-          left: isSplitRight ? -320 : 140,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          width: 1350,
-          height: 1350,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${secondaryGlowColor}${styles.secondaryGlowOpacity} 0%, transparent 68%)`,
-          bottom: -520,
-          right: isSplitRight ? 120 : -260,
-        }}
-      />
+  const useThumbnailBackdrop = variant !== "light";
 
-      {styles.useGridOverlay ? (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              width: 1100,
-              height: 1100,
-              borderRadius: "50%",
-              background:
-                "radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, transparent 68%)",
-              top: 260,
-              left: "34%",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage:
-                "linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
-              backgroundSize: "72px 72px",
-            }}
-          />
-        </>
-      ) : null}
-
+  const content = (
+    <>
       {!isSplit ? (
         /* Centered Hero / Analytics Layout */
         <div
@@ -459,6 +405,54 @@ export const MacScreenshot: React.FC<MacScreenshotProps> = ({
           })}
         </div>
       )}
+    </>
+  );
+
+  if (useThumbnailBackdrop) {
+    return (
+      <ThumbnailBackground
+        glowA={accentColor}
+        glowB={secondaryGlowColor}
+        style={{ fontFamily, color: styles.headlineColor }}
+      >
+        {content}
+      </ThumbnailBackground>
+    );
+  }
+
+  return (
+    <AbsoluteFill
+      style={{
+        background: styles.canvasBackground,
+        fontFamily,
+        color: styles.headlineColor,
+        overflow: "hidden",
+      }}
+    >
+      {/* Ambient glows (light variant keeps the warm sunrise backdrop) */}
+      <div
+        style={{
+          position: "absolute",
+          width: 1450,
+          height: 1450,
+          borderRadius: "50%",
+          background: `radial-gradient(circle, ${accentColor}${styles.primaryGlowOpacity} 0%, transparent 66%)`,
+          top: -540,
+          left: isSplitRight ? -320 : 140,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          width: 1350,
+          height: 1350,
+          borderRadius: "50%",
+          background: `radial-gradient(circle, ${secondaryGlowColor}${styles.secondaryGlowOpacity} 0%, transparent 68%)`,
+          bottom: -520,
+          right: isSplitRight ? 120 : -260,
+        }}
+      />
+      {content}
     </AbsoluteFill>
   );
 };

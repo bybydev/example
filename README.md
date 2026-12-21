@@ -5,6 +5,7 @@ Generate App Store and Mac App Store marketing screenshots with Remotion across 
 ## Project Structure
 
 ```text
+public/fonts/                 # Shared bundled fonts reused by any app/component
 public/apps/<App>/
   fonts/                      # Bundled .woff2/.ttf/.otf fonts (renders identically in Linux CI)
   shared/                     # App icons and shared graphics
@@ -17,7 +18,9 @@ src/
     presets.ts                # Default canvas sizes per platform
     ids.ts                    # Canonical target keys & Remotion-safe Still IDs
     assets.ts                 # resolveVariantAsset() with automatic fallback via getStaticFiles()
-    fonts.ts                  # useAppFonts() FontFace + staticFile() loader
+    fonts.ts                  # useAppFonts() + SHARED_FONTS / SHARED_FONT_FAMILIES
+    Background.tsx            # Reusable glow/grid canvas background (any platform)
+    ThumbnailBackground.tsx   # Thumbnail-style blueprint backdrop for macOS screens
   apps/
     registry.ts               # Central registry of all screenshot targets
     BYOKchat/

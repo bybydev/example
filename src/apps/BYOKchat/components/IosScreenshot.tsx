@@ -1,7 +1,14 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
+import {
+  Background,
+  type BackgroundProps,
+  type Glow,
+} from "../../../shared/Background";
 import { useAppFonts } from "../../../shared/fonts";
 import { BYOKCHAT_FONTS, BYOKCHAT_THEME } from "../theme";
+
+export type IosBackgroundOptions = Omit<BackgroundProps, "panel" | "children">;
 
 export type IosScreenshotProps = {
   eyebrow: string;
@@ -14,6 +21,11 @@ export type IosScreenshotProps = {
   mockModel: string;
   mockPrompt: string;
   mockReply: string;
+  /**
+   * Optional overrides for the shared Background (variant, glows, grid, base...).
+   * Defaults to glows derived from `accentColor` + the brand indigo.
+   */
+  background?: IosBackgroundOptions;
 };
 
 export const IosScreenshot: React.FC<IosScreenshotProps> = ({
@@ -26,49 +38,34 @@ export const IosScreenshot: React.FC<IosScreenshotProps> = ({
   mockModel,
   mockPrompt,
   mockReply,
+  background,
 }) => {
   useAppFonts(BYOKCHAT_FONTS);
   const { colors, fontFamily, monoFamily } = BYOKCHAT_THEME;
 
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: colors.background,
-        fontFamily,
-        color: colors.textPrimary,
-        overflow: "hidden",
-        padding: "130px 92px 0 92px",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-      }}
-    >
-      {/* Ambient background glows */}
-      <div
-        style={{
-          position: "absolute",
-          width: 1100,
-          height: 1100,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${accentColor}3A 0%, transparent 68%)`,
-          top: -360,
-          left: -240,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          width: 1000,
-          height: 1000,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${colors.indigo}30 0%, transparent 70%)`,
-          bottom: -240,
-          right: -240,
-        }}
-      />
+  const accentGlows: readonly Glow[] = [
+    [0.235, 0.066, 0.2, accentColor, 0.23],
+    [0.803, 0.909, 0.19, colors.indigo, 0.19],
+  ];
+  const useAccentGlows = !background?.variant && !background?.glows;
 
-      {/* Marketing copy */}
-      <div
+  return (
+    <Background
+      {...(background ?? {})}
+      glows={background?.glows ?? (useAccentGlows ? accentGlows : undefined)}
+    >
+      <AbsoluteFill
+        style={{
+          fontFamily,
+          color: colors.textPrimary,
+          padding: "130px 92px 0 92px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        {/* Marketing copy */}
+        <div
         style={{
           position: "relative",
           zIndex: 1,
@@ -283,6 +280,7 @@ export const IosScreenshot: React.FC<IosScreenshotProps> = ({
           )}
         </div>
       </div>
-    </AbsoluteFill>
+      </AbsoluteFill>
+    </Background>
   );
 };

@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 import { resolveVariantAsset } from "../../../shared/assets";
 import { useAppFonts } from "../../../shared/fonts";
+import { ThumbnailBackground } from "../../../shared/ThumbnailBackground";
 import { BYOKCHAT_FONTS, BYOKCHAT_THEME } from "../theme";
 import type { MacVisualVariant } from "./MacScreenshot";
 
@@ -134,62 +135,10 @@ export const MacDualThemeScreenshot: React.FC<MacDualThemeScreenshotProps> = ({
     </div>
   );
 
-  return (
-    <AbsoluteFill
-      style={{
-        boxSizing: "border-box",
-        background: canvasBackground,
-        fontFamily,
-        color: headlineColor,
-        overflow: "hidden",
-        padding: "104px 112px 0 112px",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-      }}
-    >
-      {/* Left cool indigo/blue halo behind Dark Themes window */}
-      <div
-        style={{
-          position: "absolute",
-          width: 1500,
-          height: 1500,
-          borderRadius: "50%",
-          background: isLight
-            ? "radial-gradient(circle, rgba(79, 107, 255, 0.20) 0%, transparent 68%)"
-            : "radial-gradient(circle, rgba(99, 102, 241, 0.38) 0%, rgba(56, 189, 248, 0.14) 38%, transparent 70%)",
-          bottom: -240,
-          left: -120,
-        }}
-      />
+  const useThumbnailBackdrop = !isLight;
 
-      {/* Right warm Blossom rose halo behind Light Theme window */}
-      <div
-        style={{
-          position: "absolute",
-          width: 1500,
-          height: 1500,
-          borderRadius: "50%",
-          background: isLight
-            ? "radial-gradient(circle, rgba(236, 72, 153, 0.20) 0%, transparent 68%)"
-            : "radial-gradient(circle, rgba(236, 72, 153, 0.36) 0%, rgba(251, 146, 60, 0.14) 40%, transparent 70%)",
-          bottom: -240,
-          right: -120,
-        }}
-      />
-
-      {isFancy ? (
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
-            backgroundSize: "72px 72px",
-          }}
-        />
-      ) : null}
-
+  const content = (
+    <>
       {/* Header */}
       <div
         style={{
@@ -294,6 +243,74 @@ export const MacDualThemeScreenshot: React.FC<MacDualThemeScreenshotProps> = ({
           isLight ? "rgba(120, 74, 42, 0.18)" : "rgba(255, 255, 255, 0.24)"
         )}
       </div>
+    </>
+  );
+
+  if (useThumbnailBackdrop) {
+    return (
+      <ThumbnailBackground
+        glowA={colors.blossomPink}
+        glowB={colors.byokBlue}
+        style={{ fontFamily, color: headlineColor }}
+      >
+        <AbsoluteFill
+          style={{
+            boxSizing: "border-box",
+            padding: "104px 112px 0 112px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          {content}
+        </AbsoluteFill>
+      </ThumbnailBackground>
+    );
+  }
+
+  return (
+    <AbsoluteFill
+      style={{
+        boxSizing: "border-box",
+        background: canvasBackground,
+        fontFamily,
+        color: headlineColor,
+        overflow: "hidden",
+        padding: "104px 112px 0 112px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      {/* Left cool indigo/blue halo behind Dark Themes window */}
+      <div
+        style={{
+          position: "absolute",
+          width: 1500,
+          height: 1500,
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(79, 107, 255, 0.20) 0%, transparent 68%)",
+          bottom: -240,
+          left: -120,
+        }}
+      />
+
+      {/* Right warm Blossom rose halo behind Light Theme window */}
+      <div
+        style={{
+          position: "absolute",
+          width: 1500,
+          height: 1500,
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(236, 72, 153, 0.20) 0%, transparent 68%)",
+          bottom: -240,
+          right: -120,
+        }}
+      />
+
+      {content}
     </AbsoluteFill>
   );
 };

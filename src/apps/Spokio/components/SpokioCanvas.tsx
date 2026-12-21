@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { useAppFonts } from "../../../shared/fonts";
+import { ThumbnailBackground } from "../../../shared/ThumbnailBackground";
 import { SPOKIO_FONTS, SPOKIO_THEME } from "../theme";
 
 export type SpokioVisualVariant = "light" | "dark";
@@ -124,6 +125,21 @@ export const SpokioCanvas: React.FC<SpokioCanvasProps> = ({
   const secondary =
     secondaryGlowColor ??
     (styles.isDark ? SPOKIO_THEME.colors.indigo : SPOKIO_THEME.colors.orchid);
+
+  if (styles.isDark) {
+    return (
+      <ThumbnailBackground
+        glowA={styles.accent}
+        glowB={secondary}
+        style={{
+          fontFamily: SPOKIO_THEME.bodyFontFamily,
+          color: styles.headlineColor,
+        }}
+      >
+        {children}
+      </ThumbnailBackground>
+    );
+  }
 
   return (
     <AbsoluteFill
