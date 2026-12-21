@@ -59,31 +59,36 @@ struct MemorySettingsView: View {
         if purchases.hasPro {
           Toggle("Reference Past Chats", isOn: referencePastChatsBinding)
         } else {
-          Button {
-            showChatSearchUpsell = true
-          } label: {
-            HStack(spacing: 8) {
-              Text("Reference Past Chats")
-                .foregroundStyle(theme.primaryForegroundColor)
-              Text("PRO")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(theme.accentColor)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(
-                  Capsule(style: .continuous)
-                    .fill(theme.accentColor.opacity(0.15))
-                )
-              Spacer()
-              Toggle("Reference Past Chats", isOn: .constant(false))
-                .labelsHidden()
-                .allowsHitTesting(false)
-            }
+          HStack(spacing: 8) {
+            Text("Reference Past Chats")
+              .foregroundStyle(theme.primaryForegroundColor)
+            Text("PRO")
+              .font(.caption2.weight(.bold))
+              .foregroundStyle(theme.accentColor)
+              .padding(.horizontal, 6)
+              .padding(.vertical, 2)
+              .background(
+                Capsule(style: .continuous)
+                  .fill(theme.accentColor.opacity(0.15))
+              )
+            Spacer()
+            Toggle("Reference Past Chats", isOn: .constant(false))
+              .labelsHidden()
           }
-          .buttonStyle(.plain)
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
+          .overlay {
+            Button {
+              showChatSearchUpsell = true
+            } label: {
+              Color.clear
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Reference Past Chats, Pro")
+            .accessibilityHint("Shows BYOK Pro upgrade options.")
+          }
         }
-      } header: {
-        Text("Past Chats")
       } footer: {
         Text(
           "Let AI search your earlier conversations locally using Pro full-text search. Excludes the current chat and Starter Preview."
@@ -94,8 +99,6 @@ struct MemorySettingsView: View {
 
       Section {
         Toggle("Saved Memories", isOn: savedMemoriesBinding)
-      } header: {
-        Text("Saved Memories")
       } footer: {
         Text(
           "Allow AI to remember key facts and preferences across all providers. Saved memories are stored locally and sent with chats while enabled."
