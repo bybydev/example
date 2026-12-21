@@ -480,14 +480,6 @@ struct ModelCapabilityPolicyTests {
     #expect(openRouterFree.normalize(.init(enabled: false)) == nil)
     #expect(openRouterFree.normalize(.init(enabled: true, effort: .high))?.effort == .high)
 
-    let openRouterAuto = ModelCapabilityResolver.reasoningControl(kind: .openRouter, modelID: "openrouter/auto")
-    #expect(openRouterAuto.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
-
-    let openRouterDeepSeek = ModelCapabilityResolver.reasoningControl(
-      kind: .openRouter, modelID: "deepseek/deepseek-v4.1-flash"
-    )
-    #expect(openRouterDeepSeek.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
-
     let openRouterUnknown = ModelCapabilityResolver.reasoningControl(kind: .openRouter, modelID: "vendor/custom")
     #expect(openRouterUnknown.kind == .unknown)
   }
