@@ -198,8 +198,8 @@ export const byokchatIOS18Fancy: ScreenshotTarget = {
         headlineLines: ["Start every chat", "with full context."],
         highlightLine: 1,
         subheadLines: [
-          "Keep chats, instructions, files, prompts, model",
-          "defaults, and tool presets inside dedicated projects.",
+          "Bundle instructions, reference files, prompt presets,",
+          "default models, and MCP tools inside every project.",
         ],
         mainImage: "apps/BYOKchat/iOS/1.8/13-projects-list.png",
       },
@@ -215,6 +215,7 @@ export const byokchatIOS18Fancy: ScreenshotTarget = {
           "Track cost, cache hits, speed, and model share across",
           "every provider — computed locally on your iPhone.",
         ],
+        mainImage: "apps/BYOKchat/iOS/1.8/09-analytics.png",
       },
     }),
     createSlide({

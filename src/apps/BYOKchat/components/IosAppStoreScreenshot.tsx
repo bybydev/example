@@ -124,6 +124,8 @@ export const TopCopy: React.FC<{
               key={`${index}-${line}`}
               style={{
                 display: "block",
+                paddingBottom: "0.16em",
+                marginBottom: "-0.10em",
                 backgroundImage: `linear-gradient(100deg, #F8F1FF 0%, #D9BBFF 32%, ${accentColor} 62%, ${secondaryAccent} 100%)`,
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
