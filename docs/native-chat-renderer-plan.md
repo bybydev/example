@@ -230,7 +230,7 @@ When opening a long conversation, resizing a macOS window, changing Dynamic Type
 ## 7. Rich Content Rendering Specifications
 
 ### 7.1 Markdown, Inline Math, Citations & GFM Extensions
-- **Parser:** Single-pass AST parser (either `swift-markdown` / `cmark-gfm` or an upgraded shared version of [AnswerContentParser.swift](../BYOKchat/Features/Chats/AnswerContentParser.swift)) producing typed blocks + inline runs.
+- **Parser:** `apple/swift-markdown` (`cmark-gfm`) for spec-compliant GFM block & inline parsing, paired with lightweight pre/post passes for BYOK-specific extensions (math `$`/`$$`, GFM callouts, `<details>`, footnotes, inline citations).
 - **Inline Math (`$...$`, `\(...\)`):** Pre-measure/render LaTeX expressions off-main into vector/high-DPI glyphs with ascent/descent metrics, then embed them inline via **`CTRunDelegate`** so inline math flows naturally alongside **bold**, *italic*, `inline code`, and `[links](url)`.
 - **Inline Citations (`[1]`, structured OpenAI/Anthropic/Gemini citations):** Render as compact rounded citation chips inline using `CTRunDelegate` + hit-test rects, opening the sources popover/sheet on tap/hover.
 - **GFM Callouts (`> [!NOTE]`, `[!WARNING]`, etc.) & `<details>`:** First-class block types with themed accent bars and collapsible state stored by `BlockID`.
@@ -326,7 +326,7 @@ This section serves as the **living implementation checklist** across the shared
 | 16 | **Message Action Bar & Forking / Message Info** (Copy, Retry, Edit, Fork, Message Details sheet, Sources count) | ✅ | ✅ | Custom SwiftUI | **Custom** UIKit / AppKit recycled footer cell | `[ ]` | `[ ]` | `[ ]` | **Low** | Lightweight recycled footer cell firing callbacks into existing app sheets/actions. |
 | 17 | **Error & Interrupted Notices + Omitted Context Banner** (left-bar error styling, inline Retry, truncated-history banner) | ✅ | ✅ | Custom SwiftUI | **Custom** UIKit / AppKit banner cell | `[ ]` | `[ ]` | `[ ]` | **Low** | Simple fixed/measured banner cells. |
 | 18 | **Sandboxed HTML / SVG Artifact Preview** (`WKWebView` live preview toggle with scroll-wheel passthrough) | — | ✅ | `WebKit` (`WKWebView`) | **Keep `WebKit` (`WKWebView`)** (lazy-instantiated only when Preview is toggled on) | `[ ]` | `[ ]` | `[ ]` | **Medium** | Reuse `MacSandboxedArtifactWebView` inside an isolated cell; optionally bring to iOS too. |
-| 19 | **In-Conversation Find (`⌘F` / `⌘G` / `⇧⌘G`)** (match count, active/inactive match highlighting, scroll-to-match) | — | ✅ | Custom (`MacTranscriptFindIndex` + `NSViewRepresentable` scroll anchor) | **Custom** (`TranscriptSearchEngine` + `FenwickHeightIndex` + `CoreTextBlockDrawer` highlight rects) | `[ ]` | `[ ]` | `[ ]` | **Medium–High** | Cleaner than current SwiftUI anchor workaround: exact O(log N) jump to `(blockOffset + lineY)` and zero view rebuilds. |
+| 19 | **In-Conversation Find (`⌘F` / `⌘G` / `⇧⌘G`)** (match count, active/inactive match highlighting, scroll-to-match) | ✅ | ✅ | Custom (`MacTranscriptFindIndex` / iOS `findScrollBridge`) | **Custom** (`TranscriptSearchEngine` + `FenwickHeightIndex` + `CoreTextBlockDrawer` highlight rects) | `[ ]` | `[ ]` | `[ ]` | **Medium–High** | Cleaner than current SwiftUI anchor workaround: exact O(log N) jump to `(blockOffset + lineY)` and zero view rebuilds. |
 | 20 | **Transcript Font Zoom (`⌘+`/`⌘-`/`⌘0`) & iOS Dynamic Type** | ✅ | ✅ | SwiftUI Environment | **Custom** `TranscriptTheme` + viewport-first re-layout in `TranscriptLayoutEngine` | `[ ]` | `[ ]` | `[ ]` | **Medium** | Preserves reading anchor during live zoom / Dynamic Type changes. |
 | 21 | **Text Selection (Single-Block Native Selection & Context Menus)** | ✅ | ✅ | SwiftUI `.textSelection` + AppKit `NSTextView` (macOS) | Stage 1: **Lazy TextKit 2** `UITextView`/`NSTextView` overlay on interaction; Stage 2: **Custom CoreText** selection controller | `[ ]` | `[ ]` | `[ ]` | **High** | Stage 1 overlay must match CoreText line breaks pixel-for-pixel so text never shifts on click/long-press. |
 | 22 | **Scroll Anchoring, Bottom-Pinning & Centered Floating `↓` Button State** | ✅ | ✅ | SwiftUI `List` / `ScrollViewProxy` + `MacTranscriptScrollPolicy` | **Native** `UICollectionView` (`TranscriptCollectionViewLayout`) + `NSTableView` (`NSScrollView`) | `[ ]` | `[ ]` | `[ ]` | **Medium** | Direct `contentOffset` control makes bottom-pinning, pagination anchoring, and `↓` button state deterministic. |
@@ -470,3 +470,146 @@ Do **not** replace the existing renderers up front. Validate the architecture em
 7. **Text selection strategy:** Defer Stage 1 (lazy `UITextView`/`NSTextView` overlay per block) vs. Stage 2 (unified CoreText cross-block selection + Copy as Markdown) until Phase 0 confirms scroll numbers.
 8. **Optional `CGImage` tile baking:** Only build `TileBakeCache` if Phase 0/1 Instruments traces show `CTFrameDraw` or table canvas drawing exceeding the 8.3 ms (120Hz) frame budget.
 9. **Quick Chat (macOS) scope:** Keep `MacQuickChatView` on SwiftUI during Phase 0–1 until the main transcript renderer proves out.
+
+---
+
+## 14. New-Session Agent Handoff & Phase 0 Blueprint
+
+This section gives a fresh coding session everything needed to implement **Phase 0** cleanly without guesswork.
+
+### 14.1 Agent Execution Protocol (Must Follow)
+1. **Scope Phase 0 strictly:** Implement **Phase 0 only** (shared `BYOKChatRendererCore` + macOS `BYOKChatRendererAppKit` host + `#if DEBUG` Developer Tools toggle + 200-message stress-test seeder + `SwaTex` math PoC + unit tests + CI wiring). **Stop at the Phase 0 Go/No-Go gate** and report back so the user can profile in Instruments before starting iOS Phase 0 / Phase 1.
+2. **Keep Release untouched:** Every import and call site in `BYOKmac` (and later `BYOKchat`) that switches to the experimental renderer **must** sit inside `#if DEBUG`, gated by `@AppStorage("byokchat.dev.experimentalNativeRenderer.v1")` with default `false`.
+3. **Respect all repo & design rules:**
+   - Never edit `BYOKchat.xcodeproj` directly (edit [project.yml](../project.yml) only; XcodeGen runs in CI).
+   - Never run local builds, compilers, or test suites (`swift test`, `xcodebuild`, etc.) unless the user explicitly asks.
+   - Keep CI workflows `workflow_dispatch`-only.
+   - Never break [reasoning-timeline-design.md](./reasoning-timeline-design.md), never move or touch the centered floating scroll-to-bottom button (`↓`), and never hide the iOS composer/toolbar.
+4. **Update checklist as you go:** Check off completed items in **Section 10.1 / 10.2** (`[ ]` → `[~]` / `[x]`) in the same PR/commit when a feature lands.
+
+### 14.2 Package & DTO Contract (`Packages/BYOKChatRenderer`)
+
+Keep `Packages/BYOKChatRenderer` **100% decoupled from `BYOKchatProviderCore`, `AppFoundation`, and `MacAppFoundation`** (no `path: "../.."` parent-package dependency). Each app target maps its own `ChatMessage` and theme struct into pure `Sendable` DTOs at the `#if DEBUG` bridge.
+
+```swift
+// Packages/BYOKChatRenderer/Package.swift
+// swift-tools-version: 6.2
+import PackageDescription
+
+let package = Package(
+  name: "BYOKChatRenderer",
+  platforms: [.iOS(.v26), .macOS(.v15)],
+  products: [
+    .library(name: "BYOKChatRendererCore", targets: ["BYOKChatRendererCore"]),
+    .library(name: "BYOKChatRendererUIKit", targets: ["BYOKChatRendererUIKit"]),
+    .library(name: "BYOKChatRendererAppKit", targets: ["BYOKChatRendererAppKit"]),
+  ],
+  dependencies: [
+    .package(url: "https://github.com/apple/swift-markdown.git", exact: "<pin-latest-tag>"),
+    .package(url: "https://github.com/PhraseHQ/SwaTex.git", exact: "<pin-latest-tag>"),
+  ],
+  targets: [
+    .target(
+      name: "BYOKChatRendererCore",
+      dependencies: [
+        .product(name: "Markdown", package: "swift-markdown"),
+        .product(name: "SwaTex", package: "SwaTex"),
+      ]
+    ),
+    .target(name: "BYOKChatRendererUIKit", dependencies: ["BYOKChatRendererCore"]),
+    .target(name: "BYOKChatRendererAppKit", dependencies: ["BYOKChatRendererCore"]),
+    .testTarget(name: "BYOKChatRendererCoreTests", dependencies: ["BYOKChatRendererCore"]),
+  ],
+  swiftLanguageModes: [.v6]
+)
+```
+
+> **Swift 6 Strict Concurrency Rules:**
+> - CoreFoundation types (`CTFrame`, `CTLine`, `CGImage`, `CGColor`) must be wrapped in tiny `final class SendableCTFrame: @unchecked Sendable` / `SendableCGImage: @unchecked Sendable` value-immutable boxes created off-main and read-only thereafter.
+> - Wrap platform target sources in `#if canImport(UIKit)` (`BYOKChatRendererUIKit`) and `#if canImport(AppKit)` (`BYOKChatRendererAppKit`) so `swift test --package-path Packages/BYOKChatRenderer` builds cleanly on macOS CI runners without failing on UIKit imports.
+> - Pin exact release tags for `swift-markdown` and `SwaTex` (matching [project.yml](../project.yml) `exactVersion` discipline).
+
+#### Core Input DTOs (`BYOKChatRendererCore/Model/`)
+```swift
+public struct TranscriptInputMessage: Identifiable, Hashable, Sendable {
+  public let id: UUID
+  public let role: TranscriptRole          // .user, .assistant, .system
+  public let markdown: String
+  public let isStreaming: Bool
+  public let errorMessage: String?
+  public let contentVersion: UInt64        // Fast change token for diffing
+}
+
+public struct TranscriptTheme: Hashable, Sendable {
+  public let revision: UInt64
+  public let isDark: Bool
+  public let baseFontSize: CGFloat
+  public let textPrimaryRGBA: RGBA
+  public let textSecondaryRGBA: RGBA
+  public let surfaceRGBA: RGBA
+  public let codeBackgroundRGBA: RGBA
+  public let borderRGBA: RGBA
+  public let accentRGBA: RGBA
+  public let userBubbleBackgroundRGBA: RGBA
+}
+```
+
+### 14.3 Exact XcodeGen (`project.yml`) & CI Wiring
+
+1. **`project.yml` changes:**
+   - Under top-level `packages:`:
+     ```yaml
+     BYOKChatRenderer:
+       path: Packages/BYOKChatRenderer
+     ```
+   - Under `targets.BYOKmac.dependencies:` (Phase 0):
+     ```yaml
+     - package: BYOKChatRenderer
+       product: BYOKChatRendererCore
+     - package: BYOKChatRenderer
+       product: BYOKChatRendererAppKit
+     ```
+   - Under `targets.BYOKchat.dependencies:` (when iOS host is wired):
+     ```yaml
+     - package: BYOKChatRenderer
+       product: BYOKChatRendererCore
+     - package: BYOKChatRenderer
+       product: BYOKChatRendererUIKit
+     ```
+2. **CI workflows ([fast-ci.yml](../.github/workflows/fast-ci.yml) and [full-ci.yml](../.github/workflows/full-ci.yml)):**
+   - Add a `Run chat renderer package tests` step right after `Run package tests` (`swift test`):
+     ```yaml
+     - name: Run chat renderer package tests
+       shell: bash
+       run: |
+         set -euo pipefail
+         swift test --package-path Packages/BYOKChatRenderer
+     ```
+   - Include `Packages/BYOKChatRenderer/Package.swift` and `Packages/BYOKChatRenderer/Package.resolved` in the SwiftPM cache key hashes.
+
+### 14.4 Exact App Integration Seams (`#if DEBUG` Only)
+
+| Platform | Shared Storage Key | Transcript Integration Seam | Developer Tools Seam |
+| :--- | :--- | :--- | :--- |
+| **macOS (`BYOKmac`)** | `@AppStorage("byokchat.dev.experimentalNativeRenderer.v1")` (default `false`) | [MacChatPaneView.swift](../BYOKmac/App/MacChatPaneView.swift) around `MacTranscriptView(...)` (~line 302) inside `ForEach(retainedConversations)`. In `#if DEBUG`, branch on `useExperimentalNativeRenderer` to render `MacExperimentalTranscriptView` passing `conversation`, `bottomSpace`, `isActive`, `onInitialLayoutReady`, and scroll-to-bottom state while keeping `MacTranscriptFindBar`, `MacTranscriptSkeletonView`, and floating `↓` button intact. | [MacDeveloperToolsView.swift](../BYOKmac/App/MacDeveloperToolsView.swift) inside `MacDeveloperTools.configuration` (`sections` → `"byok-chat-tools"`, ~line 28). Add `.destination(id: "native-renderer", title: "Native Chat Renderer", systemImage: "bolt.horizontal.fill")` hosting `MacNativeRendererDevTab` with: (1) toggle `Use Experimental Native Renderer` (default `false`), (2) `Seed 200-Message Stress Chat` button, (3) live `TranscriptLayoutEngine` cache/timing stats. |
+| **iOS (`BYOKchat`)** | `@AppStorage("byokchat.dev.experimentalNativeRenderer.v1")` (default `false`) | [ChatView+Content.swift](../BYOKchat/Features/Chats/ChatView+Content.swift) around `ScrollViewReader { List { ... } }` (~line 382). In `#if DEBUG`, branch on `useExperimentalNativeRenderer` to render `ExperimentalNativeTranscriptView` while keeping composer, top-right toolbar, and centered floating `↓` button completely untouched. | [DeveloperSettingsSection.swift](../BYOKchat/Features/Settings/DeveloperSettingsSection.swift) inside `BYOKDeveloperToolsView` (`additionalSections` → `"byokchat"`, ~line 85). Add `.destination(id: "native-renderer", title: "Native Chat Renderer", systemImage: "bolt.horizontal.fill")` hosting `NativeRendererDeveloperView` with the same toggle (default `false`), 200-message stress-chat seeder, and cache stats. |
+
+### 14.5 Mandatory Phase 0 Unit Tests & Manual Profiling Checklist
+
+#### Automated Tests (`Packages/BYOKChatRenderer/Tests/BYOKChatRendererCoreTests/`)
+Every Phase 0 PR must include deterministic headless tests covering:
+- **`FenwickHeightIndexTests`:** `O(log N)` prefix-sum offsets, single-index delta updates, visible-range binary search across 10,000 blocks, zero-height and empty-index edge cases.
+- **`TranscriptFlattenerTests`:** Stable `TranscriptBlock.ID`s across streaming updates, prose chunking on very long paragraphs, extraction of `userBubble` / `prose` / `codeBlock` / `table` / `displayMath`, deterministic `contentHash` stability.
+- **`CoreTextLayouterTests`:** Non-zero measured height for headings/lists/paragraphs/code/tables, width-change re-wrapping (narrower width increases height), `LayoutKey` cache hit behavior, anchor-preservation delta math when off-screen blocks above the viewport refine height.
+- **`MathRendererProviderTests`:** `SwaTex` smoke tests on inline `$E = mc^2$`, `\frac{a}{b}`, `\begin{align}...\end{align}`, `\begin{cases}...\end{cases}`, `\begin{pmatrix}...\end{pmatrix}`, and graceful fallback on malformed TeX (never crashes).
+- **`StressFixtureTests`:** Generates the deterministic 200-message stress fixture (1,000+ flattened blocks) and verifies flattening + Tier 1 viewport layout completes cleanly under Swift 6 concurrency.
+
+#### User Manual Verification (Phase 0 Go/No-Go Gate)
+1. Trigger `Fast CI` (`workflow_dispatch`, platform: `macOS` or `Both`) and confirm `swift test --package-path Packages/BYOKChatRenderer` + app build pass.
+2. In a `DEBUG` build on macOS, open **Developer Tools → Native Chat Renderer**, tap **Seed 200-Message Stress Chat**.
+3. Profile **Current Renderer** (toggle `false`) vs. **Experimental Native Renderer** (toggle `true`) in **Instruments → Time Profiler & Core Animation FPS** on the exact same 200-message chat:
+   - Rapid fling top-to-bottom and bottom-to-top (target: ≥60% lower main-thread CPU, sustained 120 FPS).
+   - Cold switch into the 200-message chat (target: <50 ms to bottom-anchored first frame).
+   - Live window resize drag (target: zero visible anchor jump).
+   - Math stress check with `SwaTex` (verify rendering fidelity and speed vs. `LaTeXSwiftUI`).
+4. Only after confirming Phase 0 numbers meet the gate, proceed to wiring the iOS host (`BYOKChatRendererUIKit`) and starting Phase 1.
