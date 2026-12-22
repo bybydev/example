@@ -4,13 +4,13 @@
 > Sources: `~/Developer/BYOKchat`, `~/Developer/byok.pro`
 
 ## 1. Identity & Links
-- **Official Display Name**: `BYOK Chat` *(use two words in user-facing headlines/UI; repo/workspace slug is `byokchat`)*
+- **Official Display Name**: `BYOK Chat` (App Store title: `BYOK Chat: AI Assistant`; repo/workspace slug: `byokchat`)
 - **Tagline**: *Your AI. Your Keys.* / *Bring your own API keys. Chat with any AI provider.*
 - **Category**: Native AI Workspace / Productivity
 - **Website**: `https://byok.pro` (Web app: `https://chat.byok.pro`, Support: `hi@byok.pro`)
 - **App Store**: `https://apps.apple.com/app/id6799335915`
-  - iPhone: `https://apps.apple.com/app/id6799335915?platform=iphone`
-  - Mac: `https://apps.apple.com/app/id6799335915?platform=mac`
+  - iPhone: `https://apps.apple.com/app/id6799335915?platform=iphone` (live snapshot: [app-store/ios.md](app-store/ios.md))
+  - Mac: `https://apps.apple.com/app/id6799335915?platform=mac` (live snapshot: [app-store/macos.md](app-store/macos.md))
 - **Bundle ID**: `com.hoangbkit.byokchat`
 
 ## 2. Supported Platforms & OS Requirements
@@ -19,8 +19,9 @@
 - **iPadOS**: **Not supported** (`platforms.iPadOS: false`) — do not generate iPad shots or claim iPad support.
 
 ## 3. Verified Core Features
-- **17+ Built-In Providers + Local + Custom**: OpenAI, Anthropic (Claude), Gemini, xAI (Grok), DeepSeek, OpenRouter (500+ models), Groq, Mistral, NVIDIA, Meta, Alibaba Qwen, Together AI, Fireworks AI, Moonshot (Kimi), MiniMax, z.ai, plus local **Ollama** / **LM Studio** and custom OpenAI-compatible endpoints.
+- **18+ Built-In Providers + Local + Custom**: OpenAI, Anthropic (Claude), Gemini, xAI (Grok), DeepSeek, OpenRouter (500+ models), Groq, Mistral, NVIDIA, Meta, Alibaba Qwen, Together AI, Fireworks AI, Moonshot (Kimi), MiniMax, z.ai, **Vercel AI Gateway**, plus local **Ollama** / **LM Studio** and custom OpenAI-compatible endpoints.
 - **Native Provider Adapters**: OpenAI Responses, Anthropic Messages, Gemini, and xAI — unified streaming, collapsible reasoning, and tool calls.
+- **Built-In Tools (v1.8+)**: Web fetch, web search, saved memory, and search past chats.
 - **Rich Native Rendering**: Streaming markdown, syntax-highlighted code blocks, LaTeX math, Mermaid diagrams, tables, and GFM footnotes.
 - **Remote MCP Servers**: Streamable HTTP / SSE servers (e.g. GitHub, Linear, Notion, Context7, Exa) with per-chat tool toggles and per-tool approval controls (`Always` / `Ask` / `Off`).
 - **Projects**: Organize chats with shared system instructions, context files, prompt presets, model defaults, and tool presets.

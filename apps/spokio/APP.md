@@ -4,11 +4,13 @@
 > Sources: `~/Developer/Spokio`, `~/Developer/spokio.pro`
 
 ## 1. Identity & Links
-- **Official Display Name**: `Spokio`
+- **Official Display Name**: `Spokio` (App Store title: `Spokio: Offline Text to Speech`)
 - **Tagline**: *Offline Text-to-Speech for Mac.* *(Universal Purchase also covers Spokio on iPhone)*
 - **Category**: Productivity / Audio & Offline Text-to-Speech
 - **Website**: `https://spokio.pro` (Support: `hi@spokio.pro`)
-- **App Store**: `https://apps.apple.com/app/id6761289149` (Mac link: `https://apps.apple.com/app/id6761289149?platform=mac`)
+- **App Store**: `https://apps.apple.com/app/id6761289149`
+  - iPhone: `https://apps.apple.com/app/id6761289149?platform=iphone` (live snapshot: [app-store/ios.md](app-store/ios.md))
+  - Mac: `https://apps.apple.com/app/id6761289149?platform=mac` (live snapshot: [app-store/macos.md](app-store/macos.md))
 - **Bundle ID**: `com.hoangbkit.spokio` (Single Universal Purchase record across Mac & iPhone)
 
 ## 2. Supported Platforms & OS Requirements
@@ -42,6 +44,7 @@
   - Free to try with all 185 built-in English voices and up to 3 items in Projects.
 - **Never say**:
   - Never present the `20,000`-character per-job synthesis limit as unlockable to unlimited via Pro (it is a per-job engine cap).
+  - Never market Spokio as realtime/live conversational voice chat (it is generation-first offline narration/voiceover).
   - Never claim multilingual voice support beyond English unless confirmed in `~/Developer/Spokio`.
   - Never claim iPad, Windows, or Android support, or cloud sync across devices.
 

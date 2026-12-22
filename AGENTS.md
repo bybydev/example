@@ -36,6 +36,7 @@ This machine has limited hardware. Compilation/typechecking can run locally when
 - `packages/cli` (`@promo-kit/cli`): Workspace validation, workflow sync, scaffolding, rendering, verification, and release packaging scripts.
 - `apps/<slug>/`: Self-contained Remotion workspace per app:
   - `APP.md` — **canonical product facts, pricing, URLs, brand tokens, and "Do Say / Never Say" guardrails. ALWAYS read `APP.md` + `app.config.json` first before exploring or writing any copy/stills/videos — never invent claims not listed in `APP.md`.**
+  - `app-store/ios.md` & `app-store/macos.md` — live official App Store listing snapshots (title, description, What's New, live screenshot order) per platform.
   - `app.config.json` — single source of truth for platforms, versions, variants, stills, and videos.
   - `public/` — ONLY this app's captures, recordings, fonts, voiceovers, and shared icons.
   - `src/Root.tsx` — registers screenshots, standalone stills, and videos via `<AppPromoRoot>`.
