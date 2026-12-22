@@ -15,6 +15,8 @@ import { byokchatIOS14 } from "./screenshots/iOS/1.4";
 import { byokchatIOS18Targets } from "./screenshots/iOS/1.8";
 import { byokchatMacOS10Targets } from "./screenshots/macOS/1.0";
 import { BYOKCHAT_FONTS, BYOKCHAT_THEME } from "./theme";
+import { ByokIos18PromoVideo } from "./videos/ios18/Video";
+import { PROMO_FPS, PROMO_TOTAL_FRAMES } from "./videos/ios18/theme";
 import { Video as ByokPromoVideo } from "./videos/promo/Video";
 import { timeline as promoTimeline } from "./videos/promo/timeline";
 
@@ -121,6 +123,13 @@ const STANDALONE_STILLS = [
 ];
 
 const VIDEOS = [
+  createVideoTarget({
+    id: "ios-1-8-promo",
+    component: ByokIos18PromoVideo,
+    durationInFrames: PROMO_TOTAL_FRAMES,
+    fps: PROMO_FPS,
+    formats: ["portrait", "landscape", "square"],
+  }),
   createVideoTarget({
     id: "promo",
     component: ByokPromoVideo,

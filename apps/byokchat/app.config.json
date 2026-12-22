@@ -27,6 +27,10 @@
     "youtube": ["yt-thumbnail"]
   },
   "videos": {
+    "ios-1-8-promo": {
+      "enabled": true,
+      "formats": ["portrait", "landscape", "square"]
+    },
     "promo": {
       "enabled": true,
       "formats": ["portrait", "landscape", "square"],

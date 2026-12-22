@@ -21,6 +21,7 @@ on:
           - promo
           - ios-preview
           - mac-preview
+          - ios-1-8-promo
       format:
         description: Standard video format (portrait 1080x1920, landscape 1920x1080, square 1080x1080)
         required: true
