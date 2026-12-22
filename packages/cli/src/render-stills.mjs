@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -5,12 +6,54 @@ import {
   createWebpackOverride,
   loadApp,
   parseCliArgs,
+  REPO_ROOT,
   stagePublicDir,
   STANDALONE_STILL_IDS,
   STILL_CATEGORIES,
 } from "./lib/workspace.mjs";
 
 const VALID_FORMATS = new Set(["png", "jpeg"]);
+
+function resolveFfmpegBin() {
+  try {
+    execFileSync("which", ["ffmpeg"], { stdio: "ignore" });
+    return "ffmpeg";
+  } catch {
+    // Fall back to Remotion's bundled compositor binary if present
+  }
+  const remotionScope = path.join(REPO_ROOT, "node_modules/@remotion");
+  if (fs.existsSync(remotionScope)) {
+    const binName = process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg";
+    for (const entry of fs.readdirSync(remotionScope)) {
+      if (!entry.startsWith("compositor-")) continue;
+      const candidate = path.join(remotionScope, entry, binName);
+      if (fs.existsSync(candidate)) return candidate;
+    }
+  }
+  return null;
+}
+
+function downscaleLanczos(ffmpegBin, inputPath, outputPath, width, height, format) {
+  const vf = `scale=${width}:${height}:flags=lanczos+accurate_rnd+full_chroma_int`;
+  const args =
+    format === "jpeg"
+      ? ["-y", "-v", "error", "-i", inputPath, "-vf", vf, "-frames:v", "1", "-q:v", "2", outputPath]
+      : [
+          "-y",
+          "-v",
+          "error",
+          "-i",
+          inputPath,
+          "-vf",
+          vf,
+          "-frames:v",
+          "1",
+          "-compression_level",
+          "9",
+          outputPath,
+        ];
+  execFileSync(ffmpegBin, args, { stdio: "inherit" });
+}
 
 async function main() {
   const args = parseCliArgs(process.argv.slice(2));
@@ -128,6 +171,7 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
 
   const ext = format === "jpeg" ? "jpg" : "png";
+  const ffmpegBin = resolveFfmpegBin();
   const rendered = [];
 
   console.log(`Rendering ${selected.length} still(s) for ${app.slug} into ${outDir}...`);
@@ -146,15 +190,38 @@ async function main() {
 
     fs.mkdirSync(path.dirname(absPath), { recursive: true });
 
-    await renderStill({
-      composition: comp,
-      serveUrl,
-      output: absPath,
-      imageFormat: format,
-      ...(format === "jpeg" ? { jpegQuality: 92 } : {}),
-    });
+    // Supersample smaller marketing stills (<=1600px) at 2x Retina in Chromium,
+    // then downscale with Lanczos so downscaled UI screenshots stay razor-sharp.
+    const useSupersample =
+      Boolean(ffmpegBin) && Math.max(comp.width, comp.height) <= 1600;
 
-    console.log(`  ✓ ${relPath} (${comp.width}x${comp.height}) [${comp.id}]`);
+    if (useSupersample) {
+      const hiResPath = `${absPath}.2x.png`;
+      try {
+        await renderStill({
+          composition: comp,
+          serveUrl,
+          output: hiResPath,
+          imageFormat: "png",
+          scale: 2,
+        });
+        downscaleLanczos(ffmpegBin, hiResPath, absPath, comp.width, comp.height, format);
+      } finally {
+        fs.rmSync(hiResPath, { force: true });
+      }
+    } else {
+      await renderStill({
+        composition: comp,
+        serveUrl,
+        output: absPath,
+        imageFormat: format,
+        ...(format === "jpeg" ? { jpegQuality: 95 } : {}),
+      });
+    }
+
+    console.log(
+      `  ✓ ${relPath} (${comp.width}x${comp.height}${useSupersample ? " @2x->1x Lanczos" : ""}) [${comp.id}]`
+    );
     rendered.push({
       app: app.slug,
       assetId: meta.assetId,

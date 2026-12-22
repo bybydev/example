@@ -231,7 +231,7 @@ export const ByokSocialWideStill: React.FC = () => {
           image="iOS/1.8/01-chat-hero.png"
           width={318}
           finish="burgundy"
-          rotate={-2.2}
+          rotate={0}
           glowColor="rgba(183, 131, 242, 0.45)"
         />
       </div>
@@ -323,10 +323,11 @@ export const ByokSocialSquareStill: React.FC = () => {
         <h1
           style={{
             margin: 0,
-            fontSize: 68,
-            lineHeight: 1.03,
+            fontSize: 60,
+            lineHeight: 1.04,
             fontWeight: 900,
-            letterSpacing: -2.8,
+            letterSpacing: -2.4,
+            whiteSpace: "nowrap",
           }}
         >
           <span>One app. </span>
@@ -340,7 +341,7 @@ export const ByokSocialSquareStill: React.FC = () => {
               color: "transparent",
             }}
           >
-            18+ AI models.
+            18+ AI providers.
           </span>
         </h1>
       </div>
@@ -358,7 +359,7 @@ export const ByokSocialSquareStill: React.FC = () => {
           image="iOS/1.8/01-chat-hero.png"
           width={392}
           finish="burgundy"
-          rotate={-2}
+          rotate={0}
           glowColor="rgba(183, 131, 242, 0.44)"
         />
       </div>
@@ -538,7 +539,7 @@ export const ByokSocialPortraitStill: React.FC = () => {
           image="iOS/1.8/09-analytics.png"
           width={484}
           finish="burgundy"
-          rotate={1.2}
+          rotate={0}
           glowColor="rgba(52, 211, 153, 0.36)"
         />
       </div>
@@ -789,7 +790,7 @@ export const ByokOgImageStill: React.FC = () => {
           image="iOS/1.8/01-chat-hero.png"
           width={216}
           finish="burgundy"
-          rotate={-2.2}
+          rotate={0}
           glowColor="rgba(183, 131, 242, 0.44)"
         />
       </div>
@@ -902,7 +903,7 @@ export const ByokYtThumbnailStill: React.FC = () => {
           image="iOS/1.8/01-chat-hero.png"
           width={388}
           finish="burgundy"
-          rotate={-4}
+          rotate={0}
           glowColor="rgba(183, 131, 242, 0.56)"
         />
       </div>

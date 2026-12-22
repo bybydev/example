@@ -75,6 +75,22 @@ function stripPngAlpha(filePath) {
 function optimizePng(filePath, maxBytes) {
   if (fs.statSync(filePath).size < maxBytes) return;
 
+  // 1. Lossless max-compression PNG first so quality never degrades unnecessarily
+  const losslessTmp = `${filePath}.lossless.png`;
+  try {
+    execFileSync(
+      FFMPEG_BIN,
+      ["-y", "-v", "error", "-i", filePath, "-frames:v", "1", "-compression_level", "9", losslessTmp],
+      { stdio: "inherit" }
+    );
+    if (fs.statSync(losslessTmp).size < fs.statSync(filePath).size) {
+      fs.renameSync(losslessTmp, filePath);
+    }
+  } finally {
+    fs.rmSync(losslessTmp, { force: true });
+  }
+  if (fs.statSync(filePath).size < maxBytes) return;
+
   if (hasBin("oxipng")) {
     execFileSync("oxipng", ["-o", "4", "--strip", "safe", filePath], {
       stdio: "inherit",
@@ -86,7 +102,7 @@ function optimizePng(filePath, maxBytes) {
     const tmpPath = `${filePath}.opt.png`;
     execFileSync(
       "pngquant",
-      ["--force", "--quality=80-95", "--output", tmpPath, filePath],
+      ["--force", "--quality=85-98", "--output", tmpPath, filePath],
       { stdio: "inherit" }
     );
     fs.renameSync(tmpPath, filePath);
