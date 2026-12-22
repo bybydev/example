@@ -7,7 +7,7 @@ description: >-
 
 # Onboard New App or Refresh `APP.md` Runbook
 
-Use this runbook to add a new app (up to ~3 active apps) or keep an existing app's canonical `APP.md` accurate.
+Use this runbook to add a new app or keep an existing app's canonical `APP.md` accurate.
 
 ## 1. Bootstrap a New App Workspace
 Run the zero-dependency scaffolder (creates `apps/<slug>/`, seeds `APP.md`, and auto-syncs workflow `choice` dropdowns and root `package.json`):

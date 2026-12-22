@@ -46,7 +46,7 @@ It builds on the current `app-promo-kit` screenshot pipeline and incorporates vi
 
 5. **Standardize toolchain versions & keep binary assets lean in standard Git**
    - Align the monorepo on pinned **Remotion `4.0.545`**, **React `19`**, **TypeScript `5.6`**, and **Node `22`** (matching `remotion-byokchat-promo` and `remotion-youtube-template`; currently `app-promo-kit` is on React 18 / `remotion ^4.0.0`).
-   - With **≤ 3 actively maintained apps** and relatively few short recordings, **skip Git LFS** (avoids GitHub's 1 GB/month LFS CI bandwidth cap and pointer-file friction). Instead, pre-encode recordings to clean H.264 working clips (`~3–15 MB` via a helper `prep-recording.sh` script) and enforce a size guardrail in `validate.mjs` (warn `> 20 MB`, fail `> 50 MB`).
+   - **Skip Git LFS** (avoids GitHub's 1 GB/month LFS CI bandwidth cap and pointer-file friction). Instead, pre-encode recordings to clean H.264 working clips (`~3–15 MB` via a helper `prep-recording.sh` script) and enforce a size guardrail in `validate.mjs` (warn `> 20 MB`, fail `> 50 MB`).
 
 ---
 
@@ -465,7 +465,7 @@ This migration preserves every existing `BYOKchat` and `Spokio` screenshot targe
 
 ## 9. Implemented Decisions
 
-- **No Git LFS** (≤ 3 active apps): Pre-encoded H.264 working clips (`prep-recording.sh`) and normalized audio live in standard Git, guarded by `validate.mjs` (warn `> 20 MB`, fail `> 50 MB`).
+- **No Git LFS**: Pre-encoded H.264 working clips (`prep-recording.sh`) and normalized audio live in standard Git, guarded by `validate.mjs` (warn `> 20 MB`, fail `> 50 MB`).
 - **Zero free-text workflow inputs**: Every manual dispatch input across `render-stills.yml`, `render-video.yml`, and `render-launch-kit.yml` uses registered `choice` or `boolean` options, enforced by `validate.mjs` in `ci.yml`.
 - **Legacy `render.yml` replaced**: Replaced directly by the modular workflow suite (`ci.yml`, `_render-stills.yml`, `_render-video.yml`, `render-stills.yml`, `render-video.yml`, `render-launch-kit.yml`).
 - **Reference promo folded into `apps/byokchat`**: `remotion-byokchat-promo` scenes, audio, voiceover, and timeline are integrated into `apps/byokchat/src/videos/promo/` backing `promo-vertical` and `demo-wide`.

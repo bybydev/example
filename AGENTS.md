@@ -1,6 +1,6 @@
 # Agent Rules (`app-promo-kit`)
 
-Follow these rules strictly. This repo is a plain npm-workspaces Remotion monorepo for generating App Store, Mac App Store, iPadOS, social, web, YouTube, and promo video launch kits for up to ~3 active apps.
+Follow these rules strictly. This repo is a plain npm-workspaces Remotion monorepo for generating App Store, Mac App Store, iPadOS, social, web, YouTube, and promo video launch kits across multiple apps.
 
 ---
 
@@ -37,6 +37,7 @@ This machine has limited hardware. Compilation/typechecking can run locally when
 - `apps/<slug>/`: Self-contained Remotion workspace per app:
   - `APP.md` — **canonical product facts, pricing, URLs, brand tokens, and "Do Say / Never Say" guardrails. ALWAYS read `APP.md` + `app.config.json` first before exploring or writing any copy/stills/videos — never invent claims not listed in `APP.md`.**
   - `app-store/ios.md` & `app-store/macos.md` — live official App Store listing snapshots (title, description, What's New, live screenshot order) per platform.
+  - `launch/` — app-bound social & launch metadata (`README.md`, `PROFILE.md`, `x.md`, `reddit.md`, `hacker-news.md`, `product-hunt.md`, `youtube.md`), updated in place before each release.
   - `app.config.json` — single source of truth for platforms, versions, variants, stills, and videos.
   - `public/` — ONLY this app's captures, recordings, fonts, voiceovers, and shared icons.
   - `src/Root.tsx` — registers screenshots, standalone stills, and videos via `<AppPromoRoot>`.
@@ -99,7 +100,8 @@ Detailed, task-specific runbooks live under `.agents/skills/` (loaded on demand 
 - `.agents/skills/onboard-app/SKILL.md` — bootstrap a new app workspace or refresh `apps/<slug>/APP.md`
 - `.agents/skills/app-store-screenshots/SKILL.md` — add/edit iOS, iPadOS, or macOS App Store screenshots, versions, and variants
 - `.agents/skills/marketing-stills/SKILL.md` — add/edit `icon`, `icon-mac`, `social-*`, `og-image`, and `yt-thumbnail`
-- `.agents/skills/promo-video/SKILL.md` — add/edit App Previews (`ios-preview`, `mac-preview`) and promo videos (`promo-vertical`, `demo-wide`)
+- `.agents/skills/promo-video/SKILL.md` — add/edit App Previews (`ios-preview`, `mac-preview`) and promo videos (`promo`, `demo`, `youtube`, `shorts`, etc.)
+- `.agents/skills/launch-copy/SKILL.md` — create or update app-bound social launch metadata in `apps/<slug>/launch/` (X, Reddit, Hacker News, Product Hunt, YouTube, evergreen profile & FAQ)
 
 ### Quick Commands
 - New app: `node packages/cli/src/scaffold-app.mjs --slug <slug> --name "<DisplayName>" --platforms ios,macos --version 1.0`
