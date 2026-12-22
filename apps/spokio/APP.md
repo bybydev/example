@@ -50,9 +50,9 @@
 - **Palette** (`src/theme.ts`):
   - Light variant backdrop: vibrant brand-violet `#1D1042` → `#5C2DD2`, white ink `#FFFFFF`, accent `#6D3CEB`
   - Dark variant backdrop: plum-obsidian `#12101B` → `#1C1929`, ink `#F6F4FC`, accent `#9A63F5` / `#B082FF`
-- **Icon**: `public/shared/app-icon.png`
+- **Icon**: `public/shared/icon.png`
 
 ## 7. Current Asset Inventory (`apps/spokio/public/`)
-- `shared/app-icon.png`
+- `shared/icon.png` (official 1024×1024 full-bleed icon)
 - `macOS/1.14/light/` & `macOS/1.14/dark/`: 7-slide macOS captures + `macOS/1.14/themes/` (5 theme captures)
 - `recordings/`: Pending (`mac-preview` disabled until real Mac recording is added)

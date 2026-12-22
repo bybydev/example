@@ -54,7 +54,7 @@
 - **Icon**: `public/shared/icon.png`
 
 ## 7. Current Asset Inventory (`apps/byokchat/public/`)
-- `shared/icon.png`, `shared/frames/` (iPhone 18 Pro burgundy & black), `shared/icons/` (provider & MCP SVGs)
+- `shared/icon.png` (official 1024×1024 icon), `shared/frames/` (iPhone 18 Pro burgundy & black), `shared/icons/` (provider & MCP SVGs)
 - `iOS/1.8/`: 12 raw iPhone captures (9-slide `default` & `fancy` App Store sets)
 - `macOS/1.0/`: 6 raw macOS captures (5-slide `light`, `dark`, `fancy` sets)
 - `audio/` & `voiceover/`: Promo music, SFX, and 7 voiceover clips backing `promo-vertical` & `demo-wide`

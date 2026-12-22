@@ -27,7 +27,7 @@ Follow these exact steps whenever creating or updating icons, social cards, OG i
 
 ## 3. Implementation Rules
 1. Edit the matching `createStandaloneStill({ id: "...", ... })` entry in `apps/<slug>/src/Root.tsx`, or build a dedicated component under `apps/<slug>/src/components/` when going beyond the starter template.
-2. **Icons**: The shipping icon lives in Xcode; treat `icon` and `icon-mac` as synced marketing copies derived from the same `public/shared/icon.png` (or `app-icon.png`) artwork.
+2. **Icons**: The shipping icon lives in Xcode; treat `icon` and `icon-mac` as synced marketing copies derived from the same `public/shared/icon.png` (1024×1024 full-bleed RGB) artwork.
 3. **YouTube thumbnail `< 2 MB` budget**: Avoid heavy photographic noise or dense film-grain overlays on `yt-thumbnail` so PNG compression stays well under 2,097,152 bytes (enforced by `verify-assets.mjs` in CI).
 4. **Remotion rules**: Use `<Img src={staticFile("...")} />`, bundled fonts via `useAppFonts(...)`, and paths relative to `apps/<slug>/public/`.
 5. Ensure every still ID is listed under `stills` in `apps/<slug>/app.config.json`. If you add a new still ID, run:

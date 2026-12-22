@@ -40,7 +40,7 @@ export const SPOKIO_THEME = {
   displayFontFamily:
     '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif',
   bodyFontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
-  appIconFile: "shared/app-icon.png",
+  appIconFile: "shared/icon.png",
   colors: {
     // Vibrant Spokio Brand-Violet studio backdrop for Light UI captures (inspired by Spokio app icon)
     lightAccent: "#6D3CEB",
