@@ -29,8 +29,14 @@ Apple App Store Connect enforces strict rules (checked in CI by `verify-assets.m
 ## 3. Type B — Narrative Promo / Demo / YouTube / Shorts Videos (`promo`, `demo`, `youtube`, `shorts`, ...)
 - Use a descriptive lowercase hyphenated video ID (`promo`, `demo`, `youtube`, `shorts`, etc.) and declare supported standard `formats` in `apps/<slug>/app.config.json` (`portrait` `1080×1920`, `landscape` `1920×1080`, `square` `1080×1080`) — never specify manual pixel dimensions.
 - Decide whether burned-in captions are on or off directly inside the video component / `Root.tsx` props (captions are not a GitHub workflow input).
-- On **`portrait` (9:16)**, keep headlines, UI, and captions clear of the **top ~150 px** and **bottom ~370 px** (TikTok / Reels / Shorts UI overlays).
-- May combine recreated animated React UI (see `apps/byokchat/src/videos/promo/` as reference), real clips (`<OffthreadVideo>`), voiceover, `<SharedSfx>`, ducked `<BackgroundMusic>`, and word-highlighted captions.
+- Keep format handling **opaque from the outside**: register one `Video.tsx` component per video ID in `Root.tsx` and declare its supported `formats` in `app.config.json`. Internally, use either **one responsive composition** or **dedicated per-format compositions** (`formats/landscape.tsx`, `formats/portrait.tsx`, `formats/square.tsx` sharing `data.ts`, `theme.ts`, and `components.tsx`, as in `apps/byokchat/src/videos/ios18/`) based on what the user asks for. On **`portrait` (9:16)**, use balanced margins (~64–96 px) that fill the full `1080×1920` canvas cleanly (only reserve extra top/bottom overlay clearance if explicitly authoring a Shorts/TikTok/Reels-overlay cut).
+- May combine recreated animated React UI (see `apps/byokchat/src/videos/ios18/` as reference), real clips (`<OffthreadVideo>`), real screenshots, voiceover, `<SharedSfx>`, ducked `<BackgroundMusic>`, and word-highlighted captions.
+
+### Film Craft Rules (Not an App Store Slideshow)
+- **Treat App Store screenshots as visual & feature reference, never as a copy/layout template**: Do not stamp repetitive static screenshot chrome (eyebrow pill + headline + 2-line marketing paragraph + 4 feature chips) onto every beat.
+- **Write original, fluid story copy**: Open with a real hook/tension, introduce fresh punchy lines (often 2–6 words) where they add rhythm, and let UI/motion speak when text isn't needed.
+- **Vary visual texture across beats**: Alternate between pure kinetic typography, pure live recreated UI (where live motion matters: typing, toggles, rolling counters), pure real screenshots (to prove shipping authenticity), and full-canvas atmosphere shifts.
+- **Never duplicate the same UI twice in one frame**: Avoid placing a phone showing a list/chart right next to a recreated copy of the exact same list/chart.
 
 ### Voiceover & Timeline Pattern
 1. Keep script & scene timing config under `apps/<slug>/content/<video>/` (`script.txt`, `scenes.json`, `timeline.json`).

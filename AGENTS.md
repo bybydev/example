@@ -87,7 +87,7 @@ This machine has limited hardware. Compilation/typechecking can run locally when
 - **Promo / demo / YouTube / shorts videos** (`promo`, `demo`, `youtube`, `shorts`, or any custom slug):
   - Declare supported standard formats in `app.config.json` (`portrait` `1080×1920`, `landscape` `1920×1080`, `square` `1080×1080`); never ask for manual pixel sizes. Decide burned-in captions per video in code.
   - May combine recreated animated React UI, real clips, voiceover, SFX, and captions.
-  - On `portrait` (9:16), keep key text/UI clear of the top ~150 px and bottom ~370 px (TikTok/Reels/Shorts overlays).
+  - Format layout implementation is an **opaque internal choice per video** behind its single `createVideoTarget` entry: depending on the request, a video may use either a single responsive composition or dedicated per-format compositions (e.g., `formats/landscape.tsx`, `formats/portrait.tsx`, `formats/square.tsx` sharing data/theme/components). On `portrait` (9:16), fill the full `1080×1920` canvas cleanly with balanced margins (~64–96 px) unless explicitly authoring a Shorts/TikTok/Reels-overlay cut.
 - **YouTube thumbnail** (`yt-thumbnail` `1280×720`):
   - Bold high-contrast typography (2–5 words), minimal noisy gradients so PNG stays **under 2 MB** (enforced in CI).
 
