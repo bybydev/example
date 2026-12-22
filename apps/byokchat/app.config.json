@@ -1,0 +1,47 @@
+{
+  "slug": "byokchat",
+  "displayName": "BYOKchat",
+  "tagline": "Your Native AI Workspace. Your Own Keys.",
+  "activeVersion": {
+    "iOS": "1.8",
+    "macOS": "1.0"
+  },
+  "versions": {
+    "iOS": ["1.4", "1.8"],
+    "macOS": ["1.0"]
+  },
+  "platforms": {
+    "iOS": true,
+    "iPadOS": false,
+    "macOS": true
+  },
+  "variants": {
+    "iOS": ["default", "fancy"],
+    "macOS": ["light", "dark", "fancy"],
+    "marketing": ["default"]
+  },
+  "stills": {
+    "icons": ["icon", "icon-mac"],
+    "social": ["social-square", "social-portrait", "social-wide"],
+    "web": ["og-image"],
+    "youtube": ["yt-thumbnail"]
+  },
+  "videos": {
+    "ios-preview": {
+      "enabled": false,
+      "recordingFile": "recordings/ios-preview.mp4"
+    },
+    "mac-preview": {
+      "enabled": false,
+      "recordingFile": "recordings/mac-preview.mp4"
+    },
+    "promo-vertical": {
+      "enabled": true,
+      "timelineDir": "content/promo"
+    },
+    "demo-wide": {
+      "enabled": true,
+      "timelineDir": "content/promo"
+    }
+  }
+}

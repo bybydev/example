@@ -1,0 +1,29 @@
+name: CI Validation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup workspace (no browser)
+        uses: ./.github/actions/setup-remotion
+        with:
+          install-browser: "false"
+          install-media-tools: "false"
+
+      - name: Validate apps, media sizes, and workflow choice parity
+        run: node packages/cli/src/validate.mjs
+
+      - name: Typecheck all workspaces
+        run: npm run typecheck

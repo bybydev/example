@@ -1,0 +1,72 @@
+name: Reusable — Render Stills
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        required: true
+        type: string
+      target:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      variant:
+        required: true
+        type: string
+      format:
+        required: true
+        type: string
+      artifact_name:
+        required: true
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      APP_SLUG: ${{ inputs.app }}
+      STILL_TARGET: ${{ inputs.target }}
+      APP_VERSION: ${{ inputs.version }}
+      VARIANT: ${{ inputs.variant }}
+      IMAGE_FORMAT: ${{ inputs.format }}
+      OUT_DIR: out/stills
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Remotion
+        uses: ./.github/actions/setup-remotion
+        with:
+          install-browser: "true"
+          install-media-tools: "true"
+
+      - name: Validate app configuration
+        run: node packages/cli/src/validate.mjs --app "$APP_SLUG"
+
+      - name: Typecheck core and app
+        run: |
+          npx tsc -p packages/core/tsconfig.json --noEmit
+          npx tsc -p "apps/${APP_SLUG}/tsconfig.json" --noEmit
+
+      - name: Render stills
+        run: |
+          node packages/cli/src/render-stills.mjs \
+            --app "$APP_SLUG" \
+            --target "$STILL_TARGET" \
+            --version "$APP_VERSION" \
+            --variant "$VARIANT" \
+            --format "$IMAGE_FORMAT" \
+            --out-dir "$OUT_DIR"
+
+      - name: Verify and post-process stills (alpha strip, <2MB YouTube, dimensions)
+        run: node packages/cli/src/verify-assets.mjs --dir "$OUT_DIR"
+
+      - name: Upload rendered stills artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: ${{ env.OUT_DIR }}
+          retention-days: 1

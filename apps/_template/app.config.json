@@ -1,0 +1,45 @@
+{
+  "slug": "_template",
+  "displayName": "MyApp",
+  "tagline": "Fast native experience for iPhone and Mac.",
+  "activeVersion": {
+    "iOS": "1.0",
+    "macOS": "1.0"
+  },
+  "versions": {
+    "iOS": ["1.0"],
+    "macOS": ["1.0"]
+  },
+  "platforms": {
+    "iOS": true,
+    "iPadOS": false,
+    "macOS": true
+  },
+  "variants": {
+    "iOS": ["default"],
+    "macOS": ["default"],
+    "marketing": ["default"]
+  },
+  "stills": {
+    "icons": ["icon", "icon-mac"],
+    "social": ["social-square", "social-portrait", "social-wide"],
+    "web": ["og-image"],
+    "youtube": ["yt-thumbnail"]
+  },
+  "videos": {
+    "ios-preview": {
+      "enabled": false,
+      "recordingFile": "recordings/ios-preview.mp4"
+    },
+    "mac-preview": {
+      "enabled": false,
+      "recordingFile": "recordings/mac-preview.mp4"
+    },
+    "promo-vertical": {
+      "enabled": false
+    },
+    "demo-wide": {
+      "enabled": false
+    }
+  }
+}

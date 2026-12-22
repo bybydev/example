@@ -1,0 +1,67 @@
+name: Reusable — Render Video
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        required: true
+        type: string
+      target:
+        required: true
+        type: string
+      quality:
+        required: true
+        type: string
+      captions:
+        required: true
+        type: string
+      artifact_name:
+        required: true
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      APP_SLUG: ${{ inputs.app }}
+      VIDEO_TARGET: ${{ inputs.target }}
+      QUALITY: ${{ inputs.quality }}
+      CAPTIONS: ${{ inputs.captions }}
+      OUT_DIR: out/video
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Remotion
+        uses: ./.github/actions/setup-remotion
+        with:
+          install-browser: "true"
+          install-media-tools: "false"
+
+      - name: Validate app configuration
+        run: node packages/cli/src/validate.mjs --app "$APP_SLUG"
+
+      - name: Typecheck core and app
+        run: |
+          npx tsc -p packages/core/tsconfig.json --noEmit
+          npx tsc -p "apps/${APP_SLUG}/tsconfig.json" --noEmit
+
+      - name: Render video
+        run: |
+          node packages/cli/src/render-video.mjs \
+            --app "$APP_SLUG" \
+            --target "$VIDEO_TARGET" \
+            --quality "$QUALITY" \
+            --captions "$CAPTIONS" \
+            --out-dir "$OUT_DIR"
+
+      - name: Verify video encoding & App Store Preview specs
+        run: node packages/cli/src/verify-assets.mjs --dir "$OUT_DIR"
+
+      - name: Upload rendered video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: ${{ env.OUT_DIR }}
+          retention-days: 1

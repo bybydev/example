@@ -1,0 +1,16 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scriptFile": "script.txt",
+  "voiceoverDir": "voiceover",
+  "scenes": [
+    { "id": "hook", "min": 4.8, "lead": 0.9, "tail": 0.6 },
+    { "id": "chat", "min": 8.2, "lead": 0.5, "tail": 0.7 },
+    { "id": "keys", "min": 9.2, "lead": 0.5, "tail": 0.8 },
+    { "id": "tools", "min": 7.6, "lead": 0.5, "tail": 0.8 },
+    { "id": "projects", "min": 6.6, "lead": 0.5, "tail": 0.8 },
+    { "id": "costs", "min": 7.0, "lead": 0.5, "tail": 0.8 },
+    { "id": "cta", "min": 6.0, "lead": 0.6, "tail": 2.4 }
+  ]
+}

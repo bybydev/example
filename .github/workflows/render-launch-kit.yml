@@ -1,0 +1,164 @@
+name: Render Launch Kit
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Registered app workspace
+        required: true
+        type: choice
+        default: byokchat
+        options:
+          - byokchat
+          - spokio
+      version:
+        description: Registered app screenshot version ("active" uses app.config.json)
+        required: true
+        type: choice
+        default: active
+        options:
+          - active
+          - "1.8"
+          - "1.4"
+          - "1.14"
+          - "1.0"
+      variant:
+        description: Registered visual variant
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - default
+          - light
+          - dark
+          - fancy
+      include_videos:
+        description: Include enabled videos in the launch kit
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-launch-kit-${{ inputs.app }}-${{ inputs.version }}-${{ inputs.variant }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      has_videos: ${{ steps.resolve.outputs.has_videos }}
+      videos: ${{ steps.resolve.outputs.videos }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve enabled videos
+        id: resolve
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.include_videos }}" != "true" ]; then
+            echo "has_videos=false" >> "$GITHUB_OUTPUT"
+            echo "videos=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if matrix="$(node packages/cli/src/list-apps.mjs --video-matrix --app "${{ inputs.app }}" --target all-videos 2>/dev/null)"; then
+            echo "has_videos=true" >> "$GITHUB_OUTPUT"
+            echo "videos=$matrix" >> "$GITHUB_OUTPUT"
+            echo "Enabled videos: $matrix"
+          else
+            echo "has_videos=false" >> "$GITHUB_OUTPUT"
+            echo "videos=[]" >> "$GITHUB_OUTPUT"
+            echo "No enabled videos configured for ${{ inputs.app }}; rendering stills only."
+          fi
+
+  stills:
+    needs: plan
+    uses: ./.github/workflows/_render-stills.yml
+    with:
+      app: ${{ inputs.app }}
+      target: all-stills
+      version: ${{ inputs.version }}
+      variant: ${{ inputs.variant }}
+      format: png
+      artifact_name: render-kit-stills
+
+  videos:
+    needs: plan
+    if: ${{ needs.plan.outputs.has_videos == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        video: ${{ fromJson(needs.plan.outputs.videos) }}
+    uses: ./.github/workflows/_render-video.yml
+    with:
+      app: ${{ inputs.app }}
+      target: ${{ matrix.video }}
+      quality: high
+      captions: auto
+      artifact_name: render-kit-video-${{ matrix.video }}
+
+  publish:
+    needs: [stills, videos]
+    if: ${{ !failure() && !cancelled() && needs.stills.result == 'success' && (needs.videos.result == 'success' || needs.videos.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    env:
+      APP_SLUG: ${{ inputs.app }}
+      APP_VERSION: ${{ inputs.version }}
+      VARIANT: ${{ inputs.variant }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all rendered kit artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: render-kit-*
+          path: rendered
+
+      - name: Package unified Launch Kit
+        run: |
+          set -euo pipefail
+          in_dirs="$(find rendered -name render-meta.json -exec dirname {} \; | sort | paste -sd, -)"
+          release_slug="${APP_SLUG}_launch-kit_${APP_VERSION}_${VARIANT}"
+          release_tag="remotion-build-${release_slug}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          {
+            echo "RELEASE_SLUG=${release_slug}"
+            echo "RELEASE_TAG=${release_tag}"
+          } >> "$GITHUB_ENV"
+
+          node packages/cli/src/package-release.mjs \
+            --app "$APP_SLUG" \
+            --slug "$release_slug" \
+            --in-dirs "$in_dirs" \
+            --out-dir artifacts
+
+      - name: Publish Launch Kit pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Launch Kit Render"
+            echo ""
+            echo "- **App:** ${APP_SLUG}"
+            echo "- **Version:** ${APP_VERSION}"
+            echo "- **Variant:** ${VARIANT}"
+            echo "- **Bundle:** \`${RELEASE_SLUG}.zip\`"
+            echo ""
+            echo "### Download"
+            echo '```bash'
+            echo "mycli remotion download --all"
+            echo '```'
+          } > release-notes.md
+
+          gh release create "$RELEASE_TAG" artifacts/* \
+            --target "$GITHUB_SHA" \
+            --title "${RELEASE_SLUG} (#${GITHUB_RUN_NUMBER})" \
+            --prerelease \
+            --notes-file release-notes.md

@@ -1,100 +1,82 @@
-# Remotion App Screenshots
+# App Promo Kit
 
-Generate App Store and Mac App Store marketing screenshots with Remotion across multiple apps, platforms (`iOS` and `macOS`), versions, and visual variants (`light`, `dark`, `fancy`, etc.). Each app manages its own theme, components, bundled Google Fonts, and raw screen captures.
+Remotion monorepo for generating full App Store, Mac App Store, iPadOS, social, web, YouTube, and promo video launch kits across multiple iOS and macOS apps.
 
-## Project Structure
+See [docs/architecture.md](docs/architecture.md) for the full design rationale, asset compliance rules, and workflow architecture.
+
+## Monorepo Layout
 
 ```text
-public/fonts/                 # Shared bundled fonts reused by any app/component
-public/apps/<App>/
-  fonts/                      # Bundled .woff2/.ttf/.otf fonts (renders identically in Linux CI)
-  shared/                     # App icons and shared graphics
-  <Platform>/<Version>/       # Default raw UI captures
-    <variant>/                # Optional per-variant raw captures (auto-falls back to default)
-
-src/
-  shared/
-    types.ts                  # Shared types & createSlide helper
-    presets.ts                # Default canvas sizes per platform
-    ids.ts                    # Canonical target keys & Remotion-safe Still IDs
-    assets.ts                 # resolveVariantAsset() with automatic fallback via getStaticFiles()
-    fonts.ts                  # useAppFonts() + SHARED_FONTS / SHARED_FONT_FAMILIES
-    Background.tsx            # Reusable glow/grid canvas background (any platform)
-    ThumbnailBackground.tsx   # Thumbnail-style blueprint backdrop for macOS screens
-  apps/
-    registry.ts               # Central registry of all screenshot targets
-    BYOKchat/
-      theme.ts                # Brand colors, typography, and bundled Google Fonts
-      components/             # BYOKchat macOS (light/dark/fancy) & iOS layouts
-      macOS/1.0/index.ts      # BYOKchat_macOS_1.0 (variants: light, dark, fancy)
-      iOS/1.4/index.ts        # BYOKchat_iOS_1.4 (default variant)
-      iOS/1.8/index.ts        # BYOKchat_iOS_1.8 (variants: default, fancy; 9 slides each)
-  Root.tsx                    # Registers all <Still>s grouped into Studio <Folder>s
-
-scripts/
-  render-screenshots.mjs      # Target validation & single/all-variant render script
-
-.github/workflows/
-  render.yml                  # Manual-only GitHub Actions render & prerelease workflow
+packages/
+  core/        # @promo-kit/core — asset catalog, backgrounds, frames, motion, audio, marketing templates
+  media/       # @promo-kit/media — shared variable fonts, 33 SFX, looping ambient music
+  cli/         # @promo-kit/cli — list, validate, build-timeline, render-stills, render-video, verify, package
+apps/
+  byokchat/    # iOS (1.4, 1.8) + macOS (1.0) screenshots, icons, marketing stills, promo videos
+  spokio/      # macOS (1.14) screenshots, icons, marketing stills
+  _template/   # Starter blueprint for adding a new app
+.github/
+  actions/setup-remotion/
+  workflows/
+    ci.yml                  # Fast PR/push validation + typecheck (no Chromium)
+    _render-stills.yml      # Reusable still renderer + alpha strip + <2MB check
+    _render-video.yml       # Reusable video renderer + ffprobe compliance check
+    render-stills.yml       # Manual dispatch (choice inputs only)
+    render-video.yml        # Manual dispatch (parallel matrix, choice inputs only)
+    render-launch-kit.yml   # Full release kit (stills + videos in parallel)
 ```
 
-## Default Canvas Sizes
+## Canonical Asset Matrix
 
-Configured in `src/shared/presets.ts`:
+| Category | File Name | ID | Type | Size (px) | Compliance |
+|---|---|---|---|---|---|
+| Icons | `icon.png` | `icon` | Still | 1024×1024 | Opaque RGB24 PNG |
+| Icons (macOS) | `icon-mac.png` | `icon-mac` | Still | 1024×1024 | 824×824 squircle + shadow |
+| App Store (iOS) | `ios-shot-01.png`..`N` | `ios-shot-01`..`N` | Still | 1320×2868 | PNG, **no alpha** |
+| App Store (iPadOS) | `ipad-shot-01.png`..`N` | `ipad-shot-01`..`N` | Still | 2064×2752 | PNG, **no alpha** (when `platforms.iPadOS: true`) |
+| App Store (macOS) | `mac-shot-01.png`..`N` | `mac-shot-01`..`N` | Still | 2880×1800 | PNG, **no alpha** |
+| App Preview (iOS) | `ios-preview.mp4` | `ios-preview` | Video | 886×1920 | H.264, 30fps, AAC, 15–30 s |
+| App Preview (macOS) | `mac-preview.mp4` | `mac-preview` | Video | 1920×1080 | H.264, 30fps, AAC, 15–30 s |
+| Promo video | `promo-vertical.mp4` | `promo-vertical` | Video | 1080×1920 | H.264, 30fps, AAC |
+| Promo video | `demo-wide.mp4` | `demo-wide` | Video | 1920×1080 | H.264, 30fps, AAC |
+| Social | `social-square.png` | `social-square` | Still | 1080×1080 | PNG |
+| Social | `social-portrait.png` | `social-portrait` | Still | 1080×1350 | PNG |
+| Social | `social-wide.png` | `social-wide` | Still | 1600×900 | PNG |
+| Web | `og-image.png` | `og-image` | Still | 1200×630 | PNG |
+| YouTube | `yt-thumbnail.png` | `yt-thumbnail` | Still | 1280×720 | PNG, **under 2 MB** |
 
-- **iOS**: `1320 × 2868` (6.9" iPhone App Store screenshot)
-- **macOS**: `2880 × 1800` (16:10 Retina Mac App Store screenshot)
+## GitHub Actions Rendering (Manual Dispatch, Choice Inputs Only)
 
-## Current Targets
+All manual workflows use registered `choice` / `boolean` dropdowns (no free-text inputs). CI (`ci.yml`) validates that every app, version, variant, and enabled video in `apps/*/app.config.json` is registered in the workflow dropdowns.
 
-- `BYOKchat_macOS_1.0` (`src/apps/BYOKchat/macOS/1.0/index.ts`) — variants: `light`, `dark`, `fancy` (5 slides each)
-- `BYOKchat_iOS_1.4` (`src/apps/BYOKchat/iOS/1.4/index.ts`) — default variant (3 slides)
-- `BYOKchat_iOS_1.8` (`src/apps/BYOKchat/iOS/1.8/index.ts`) — variants: `default`, `fancy` (9 slides each)
-- `Spokio_macOS_1.14` (`src/apps/Spokio/macOS/1.14/index.ts`) — variants: `light`, `dark` (7 slides each)
+1. **Render Stills** (`.github/workflows/render-stills.yml`): Choose `app`, `target` (category or single ID), `version`, `variant`, and `format`.
+2. **Render Video** (`.github/workflows/render-video.yml`): Choose `app`, `target` (`all-videos` fans out in parallel), `quality`, and `captions`.
+3. **Render Launch Kit** (`.github/workflows/render-launch-kit.yml`): Renders all stills + all enabled videos in parallel and bundles them into one `remotion-build-<app>-launch-kit-...` GitHub prerelease.
 
-## Variant Raw-Image Fallback
+### Downloading Rendered Releases
 
-Components resolve raw images with `resolveVariantAsset(assetDir, imageFile, variant)`:
-
-1. If `public/<assetDir>/<variant>/<imageFile>` exists (e.g. `public/apps/BYOKchat/macOS/1.0/dark/01-chat-main.png`), that capture is used automatically.
-2. Otherwise it falls back cleanly to `public/<assetDir>/<imageFile>`.
-
-## Rendering via GitHub Actions (Manual Only)
-
-The workflow in `.github/workflows/render.yml` runs **only on manual trigger** (`workflow_dispatch`):
-
-1. Open **Actions → Render App Screenshots → Run workflow**.
-2. Choose **App name** (`BYOKchat`), **Platform** (`macOS` or `iOS`), **Version** (`1.0`, `1.4`, or `1.8`), **Variant** (`all`, `light`, `dark`, `fancy`, or `default`), and **Format** (`png` or `jpeg`).
-3. The workflow renders the selected variant(s) and publishes a **new GitHub prerelease** tagged `remotion-build-<OutputSlug>-<run_id>-<attempt>` containing:
-   - All individual screenshot files (`*.png` / `*.jpg`)
-   - A `.zip` bundle (`<OutputSlug>_screenshots.zip`)
-
-### Downloading Rendered Screenshots
-
-Release tags use the `remotion-build-` prefix so they work directly with `mycli`:
+All release tags keep the `remotion-build-` prefix so they work directly with `mycli`:
 
 ```bash
 mycli remotion download --all
 ```
 
-Or download the zip bundle with GitHub CLI:
+## Recording Prep (Standard Git, No Git LFS)
+
+Pre-encode raw QuickTime/iPhone recordings before committing under `apps/<app>/public/recordings/`:
 
 ```bash
-gh release download <tag> --pattern '*.zip'
+sh packages/cli/src/prep-recording.sh ios-preview raw.mov apps/byokchat/public/recordings/ios-preview.mp4 0 24
 ```
 
-## CLI Usage
+`validate.mjs` warns above 20 MiB and fails above 50 MiB to keep standard Git clones fast.
 
-```bash
-# List all discovered targets
-npm run list
+## Adding a New App or Material
 
-# Render all variants for BYOKchat macOS 1.0
-npm run render -- --app BYOKchat --platform macOS --version 1.0 --variant all
-
-# Render only the dark variant
-npm run render -- --app BYOKchat --platform macOS --version 1.0 --variant dark
-
-# Preview all apps/versions/variants in Remotion Studio
-npm run dev
-```
+1. Copy `apps/_template/` to `apps/<new-app>/` and update `app.config.json` + `src/Root.tsx`.
+2. Register the new `app` slug (and any new `version`, `variant`, or asset ID) in the `choice` options of:
+   - `.github/workflows/render-stills.yml`
+   - `.github/workflows/render-video.yml`
+   - `.github/workflows/render-launch-kit.yml`
+3. Add `apps/<new-app>/tsconfig.json` to the `typecheck` script in root `package.json`.
+4. Push / open a PR — `ci.yml` verifies config, media sizes, workflow choice parity, and TypeScript across all workspaces.

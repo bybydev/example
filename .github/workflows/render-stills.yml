@@ -1,0 +1,145 @@
+name: Render Stills
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Registered app workspace
+        required: true
+        type: choice
+        default: byokchat
+        options:
+          - byokchat
+          - spokio
+      target:
+        description: Registered still category or asset ID
+        required: true
+        type: choice
+        default: all-stills
+        options:
+          - all-stills
+          - icons
+          - app-store-ios
+          - app-store-ipad
+          - app-store-macos
+          - social
+          - web
+          - youtube
+          - icon
+          - icon-mac
+          - social-square
+          - social-portrait
+          - social-wide
+          - og-image
+          - yt-thumbnail
+      version:
+        description: Registered app screenshot version ("active" uses app.config.json)
+        required: true
+        type: choice
+        default: active
+        options:
+          - active
+          - "1.8"
+          - "1.4"
+          - "1.14"
+          - "1.0"
+      variant:
+        description: Registered visual variant
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - default
+          - light
+          - dark
+          - fancy
+      format:
+        description: Output image format
+        required: true
+        type: choice
+        default: png
+        options:
+          - png
+          - jpeg
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-stills-${{ inputs.app }}-${{ inputs.target }}-${{ inputs.version }}-${{ inputs.variant }}
+  cancel-in-progress: false
+
+jobs:
+  stills:
+    uses: ./.github/workflows/_render-stills.yml
+    with:
+      app: ${{ inputs.app }}
+      target: ${{ inputs.target }}
+      version: ${{ inputs.version }}
+      variant: ${{ inputs.variant }}
+      format: ${{ inputs.format }}
+      artifact_name: render-stills
+
+  publish:
+    needs: stills
+    runs-on: ubuntu-latest
+    env:
+      APP_SLUG: ${{ inputs.app }}
+      STILL_TARGET: ${{ inputs.target }}
+      APP_VERSION: ${{ inputs.version }}
+      VARIANT: ${{ inputs.variant }}
+      IMAGE_FORMAT: ${{ inputs.format }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download rendered stills
+        uses: actions/download-artifact@v4
+        with:
+          name: render-stills
+          path: rendered/stills
+
+      - name: Package release bundle
+        run: |
+          set -euo pipefail
+          release_slug="${APP_SLUG}_stills_${STILL_TARGET}_${APP_VERSION}_${VARIANT}"
+          release_tag="remotion-build-${release_slug}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          {
+            echo "RELEASE_SLUG=${release_slug}"
+            echo "RELEASE_TAG=${release_tag}"
+          } >> "$GITHUB_ENV"
+
+          node packages/cli/src/package-release.mjs \
+            --app "$APP_SLUG" \
+            --slug "$release_slug" \
+            --in-dirs rendered/stills \
+            --out-dir artifacts
+
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Stills Render"
+            echo ""
+            echo "- **App:** ${APP_SLUG}"
+            echo "- **Target:** ${STILL_TARGET}"
+            echo "- **Version:** ${APP_VERSION}"
+            echo "- **Variant:** ${VARIANT}"
+            echo "- **Format:** ${IMAGE_FORMAT}"
+            echo "- **Bundle:** \`${RELEASE_SLUG}.zip\`"
+            echo ""
+            echo "### Download"
+            echo '```bash'
+            echo "mycli remotion download --all"
+            echo '```'
+          } > release-notes.md
+
+          gh release create "$RELEASE_TAG" artifacts/* \
+            --target "$GITHUB_SHA" \
+            --title "${RELEASE_SLUG} (#${GITHUB_RUN_NUMBER})" \
+            --prerelease \
+            --notes-file release-notes.md

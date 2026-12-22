@@ -1,0 +1,8 @@
+{
+  "name": "@promo-kit/app-spokio",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@promo-kit/core": "*"
+  }
+}

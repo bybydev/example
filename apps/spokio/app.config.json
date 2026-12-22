@@ -1,0 +1,32 @@
+{
+  "slug": "spokio",
+  "displayName": "Spokio",
+  "tagline": "Offline Text-to-Speech for Mac.",
+  "activeVersion": {
+    "macOS": "1.14"
+  },
+  "versions": {
+    "macOS": ["1.14"]
+  },
+  "platforms": {
+    "iOS": false,
+    "iPadOS": false,
+    "macOS": true
+  },
+  "variants": {
+    "macOS": ["light", "dark"],
+    "marketing": ["default"]
+  },
+  "stills": {
+    "icons": ["icon", "icon-mac"],
+    "social": ["social-square", "social-portrait", "social-wide"],
+    "web": ["og-image"],
+    "youtube": ["yt-thumbnail"]
+  },
+  "videos": {
+    "mac-preview": {
+      "enabled": false,
+      "recordingFile": "recordings/mac-preview.mp4"
+    }
+  }
+}
