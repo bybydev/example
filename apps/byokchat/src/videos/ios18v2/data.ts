@@ -3,25 +3,25 @@ export const V2_TOOLS = [
     name: "Web Search",
     desc: "Live web results across supported models",
     color: "#38BDF8",
-    toggleAt: 52,
+    toggleAt: 40,
   },
   {
     name: "Web Fetch",
     desc: "Read public webpages locally — zero search fee",
     color: "#34D399",
-    toggleAt: 74,
+    toggleAt: 58,
   },
   {
     name: "Saved Memories",
     desc: "Remember preferences across every provider",
     color: "#B783F2",
-    toggleAt: 96,
+    toggleAt: 76,
   },
   {
     name: "Reference Past Chats",
     desc: "Recall earlier conversations locally via FTS5",
     color: "#F59E0B",
-    toggleAt: 118,
+    toggleAt: 94,
   },
 ] as const;
 

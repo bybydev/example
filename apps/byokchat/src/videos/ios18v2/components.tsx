@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Img,
   interpolate,
+  random,
   spring,
   staticFile,
   useCurrentFrame,
@@ -21,6 +22,8 @@ import {
   V2_FONT,
   V2_GRADIENT_TEXT,
   V2_MONO,
+  V2_TIMING,
+  V2_TOTAL_FRAMES,
 } from "./theme";
 
 /* -------------------------------------------------------------------------- */
@@ -77,38 +80,158 @@ export const Atmosphere: React.FC = () => {
   );
 };
 
-/** Crossfading scene shell with a barely perceptible camera push. */
+/**
+ * Film-dissolve scene shell. Every dark scene carries its own opaque
+ * {@link Atmosphere} plate, so an incoming scene fading 0 → 1 composites as a
+ * true dissolve over the still-opaque outgoing scene below it. Both scenes
+ * glide in the same horizontal direction while the incoming scene settles
+ * from 0.965 → 1.0 and the outgoing scene pushes toward 1.04, reading as one
+ * continuous camera move across a cut rather than a slide transition.
+ */
 export const Scene: React.FC<{
   duration: number;
   fadeIn?: number;
   fadeOut?: number;
   push?: number;
+  driftX?: number;
+  backdrop?: boolean;
   children: React.ReactNode;
-}> = ({ duration, fadeIn = 12, fadeOut = 10, push = 0.018, children }) => {
+}> = ({
+  duration,
+  fadeIn = 10,
+  fadeOut = 10,
+  push = 0.018,
+  driftX = 0,
+  backdrop = true,
+  children,
+}) => {
   const frame = useCurrentFrame();
-  const inP =
+  const enterP =
     fadeIn > 0
       ? interpolate(frame, [0, fadeIn], [0, 1], { ...clamp, easing: easeOut })
       : 1;
-  const outP =
+  const exitP =
     fadeOut > 0
       ? interpolate(frame, [duration - fadeOut, duration], [0, 1], {
           ...clamp,
           easing: easeOut,
         })
       : 0;
-  const scale = 1 + (frame / Math.max(1, duration)) * push + outP * 0.012;
+  const progress = frame / Math.max(1, duration);
+  const dir = driftX === 0 ? 0 : Math.sign(driftX);
+  const scale = 1 - 0.035 * (1 - enterP) + progress * push + exitP * 0.04;
+  const x =
+    driftX * (progress - 0.5) + dir * ((1 - enterP) * 64 + exitP * 42);
 
   return (
     <AbsoluteFill
       style={{
-        opacity: Math.min(inP, 1 - outP),
-        transform: `scale(${scale})`,
+        opacity: enterP,
+        transform: `translate3d(${x.toFixed(2)}px, 0, 0) scale(${scale.toFixed(4)})`,
         transformOrigin: "50% 50%",
         overflow: "hidden",
       }}
     >
+      {backdrop ? <Atmosphere /> : null}
       {children}
+    </AbsoluteFill>
+  );
+};
+
+/* -------------------------------------------------------------------------- */
+/*  Film finish — cut light leaks, lens vignette, animated grain              */
+/* -------------------------------------------------------------------------- */
+
+const CUT_STARTS: readonly number[] = Object.values(V2_TIMING)
+  .slice(1)
+  .map((scene) => scene.start);
+
+const FILM_GRAIN_URL = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`,
+)}")`;
+
+/**
+ * Topmost cinematic finish: an anamorphic violet/blue light streak crossing
+ * the frame on each overlapping cut, a soft lens vignette, and animated
+ * monochrome grain. Entirely deterministic from the frame number.
+ */
+export const FilmFinish: React.FC = () => {
+  const frame = useCurrentFrame();
+  const grainX = Math.floor(random(`grain-x-${frame}`) * 240);
+  const grainY = Math.floor(random(`grain-y-${frame}`) * 240);
+  const closingFade = interpolate(
+    frame,
+    [V2_TOTAL_FRAMES - 12, V2_TOTAL_FRAMES - 1],
+    [0, 1],
+    clamp,
+  );
+
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+      {CUT_STARTS.map((cut, index) => {
+        const local = frame - cut;
+        if (local < 0 || local > 18) {
+          return null;
+        }
+        const p = local / 18;
+        const envelope = Math.sin(Math.PI * p);
+        const dir = index % 2 === 0 ? 1 : -1;
+        const left = dir > 0 ? -900 + p * 2820 : 1920 - p * 2820;
+
+        return (
+          <React.Fragment key={cut}>
+            <div
+              style={{
+                position: "absolute",
+                top: -160,
+                bottom: -160,
+                left,
+                width: 900,
+                transform: "skewX(-16deg)",
+                opacity: envelope * 0.85,
+                background:
+                  "linear-gradient(90deg, rgba(183,131,242,0) 0%, rgba(183,131,242,0.10) 28%, rgba(247,236,255,0.22) 50%, rgba(110,139,255,0.10) 72%, rgba(110,139,255,0) 100%)",
+                filter: "blur(10px)",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                top: -160,
+                bottom: -160,
+                left: left + 320,
+                width: 260,
+                transform: "skewX(-16deg)",
+                opacity: envelope * 0.7,
+                background:
+                  "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0) 100%)",
+                filter: "blur(14px)",
+              }}
+            />
+          </React.Fragment>
+        );
+      })}
+
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(4,2,8,0.28) 100%)",
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage: FILM_GRAIN_URL,
+          backgroundSize: "240px 240px",
+          backgroundPosition: `${grainX}px ${grainY}px`,
+          opacity: 0.07,
+          mixBlendMode: "overlay",
+        }}
+      />
+      {closingFade > 0 ? (
+        <AbsoluteFill
+          style={{ background: "#07040C", opacity: closingFade }}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };

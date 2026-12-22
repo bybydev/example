@@ -1,25 +1,29 @@
 export const V2_FPS = 30;
 
+/**
+ * 60.0s @ 30fps = 1800 frames. Adjacent scenes overlap by 10 frames
+ * (0.33s) so the Sequence crossfades read as continuous film cuts.
+ */
 export const V2_TIMING = {
-  hook: { start: 0, duration: 105 },
-  chat: { start: 105, duration: 225 },
-  render: { start: 330, duration: 225 },
-  tools: { start: 555, duration: 210 },
-  mcp: { start: 765, duration: 210 },
-  providers: { start: 975, duration: 225 },
-  projects: { start: 1200, duration: 255 },
-  library: { start: 1455, duration: 180 },
-  search: { start: 1635, duration: 195 },
-  analytics: { start: 1830, duration: 255 },
-  themes: { start: 2085, duration: 210 },
-  privacy: { start: 2295, duration: 225 },
-  finale: { start: 2520, duration: 180 },
+  hook: { start: 0, duration: 80 },
+  chat: { start: 70, duration: 175 },
+  render: { start: 235, duration: 170 },
+  tools: { start: 395, duration: 150 },
+  mcp: { start: 535, duration: 155 },
+  providers: { start: 680, duration: 150 },
+  projects: { start: 820, duration: 160 },
+  library: { start: 970, duration: 135 },
+  search: { start: 1095, duration: 135 },
+  analytics: { start: 1220, duration: 160 },
+  themes: { start: 1370, duration: 145 },
+  privacy: { start: 1505, duration: 150 },
+  finale: { start: 1645, duration: 155 },
 } as const;
 
 export const V2_TOTAL_FRAMES = Object.values(V2_TIMING).reduce(
   (end, scene) => Math.max(end, scene.start + scene.duration),
   0,
-); // 2700 = 90.0s @ 30fps
+); // 1800 = 60.0s @ 30fps — fits the 71.6s `audio/music.mp3` bed cleanly
 
 /** Restrained art direction: aubergine base, one violet/blue highlight, mint reserved for privacy. */
 export const V2 = {

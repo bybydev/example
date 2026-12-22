@@ -334,7 +334,7 @@ const McpPanel: React.FC = () => {
           const rowP = enter(frame, 16 + idx * 7, 16);
           const toggleP = srv.active
             ? spring({
-                frame: frame - (44 + idx * 14),
+                frame: frame - (38 + idx * 12),
                 fps,
                 config: { damping: 14, stiffness: 200, mass: 0.72 },
               })
@@ -472,9 +472,14 @@ const ThemeSwatches: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const panelP = spring({
-    frame: frame - 34,
+    frame: frame - 26,
     fps,
     config: { damping: 16, stiffness: 130, mass: 0.85 },
+  });
+  const focusP = spring({
+    frame: frame - 82,
+    fps,
+    config: { damping: 14, stiffness: 190, mass: 0.72 },
   });
 
   return (
@@ -514,8 +519,13 @@ const ThemeSwatches: React.FC = () => {
         }}
       >
         {V2_THEMES.map((theme, idx) => {
-          const p = enter(frame, 42 + idx * 5, 14);
-          const selected = idx === 0;
+          const p = enter(frame, 34 + idx * 4, 14);
+          const selected =
+            idx === 0
+              ? Math.max(0, 1 - focusP)
+              : idx === 1
+                ? Math.max(0, Math.min(1, focusP))
+                : 0;
           return (
             <div
               key={theme.name}
@@ -525,16 +535,14 @@ const ThemeSwatches: React.FC = () => {
                 gap: 11,
                 padding: "9px 10px",
                 borderRadius: 15,
-                background: selected
-                  ? "rgba(183,131,242,0.10)"
-                  : "rgba(255,255,255,0.035)",
-                border: `1px solid ${
-                  selected
-                    ? "rgba(183,131,242,0.5)"
-                    : "rgba(255,255,255,0.08)"
-                }`,
+                background: `rgba(183,131,242,${(0.035 + 0.075 * selected).toFixed(3)})`,
+                border: `1px solid rgba(183,131,242,${(0.08 + 0.42 * selected).toFixed(3)})`,
+                boxShadow:
+                  selected > 0.05
+                    ? `0 8px 26px rgba(183,131,242,${(0.16 * selected).toFixed(3)})`
+                    : undefined,
                 opacity: p,
-                transform: `translateY(${(1 - p) * 10}px)`,
+                transform: `translateY(${(1 - p) * 10}px) scale(${1 + 0.025 * selected})`,
               }}
             >
               <div
@@ -607,14 +615,40 @@ const ThemeSwatches: React.FC = () => {
 /* -------------------------------------------------------------------------- */
 
 const HookScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const pulse = interpolate(
+    frame,
+    [0, 26, 70, V2_TIMING.hook.duration],
+    [0.5, 1, 0.82, 0.68],
+    clamp,
+  );
+
   return (
     <Scene
       duration={V2_TIMING.hook.duration}
       fadeIn={0}
       fadeOut={10}
-      push={0.014}
+      push={0.016}
+      driftX={16}
     >
-      <SfxCue name="thud-low" at={4} volume={0.28} />
+      <SfxCue name="thud-low" at={2} volume={0.36} />
+      <SfxCue name="pop-in" at={12} volume={0.26} />
+      <SfxCue name="swish" at={30} volume={0.24} />
+
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          width: 1180,
+          height: 560,
+          transform: `translate(-50%, -52%) scale(${0.94 + 0.06 * pulse})`,
+          background:
+            "radial-gradient(ellipse, rgba(183,131,242,0.26) 0%, rgba(110,139,255,0.10) 42%, transparent 70%)",
+          filter: "blur(18px)",
+          opacity: pulse,
+        }}
+      />
 
       <AbsoluteFill
         style={{
@@ -624,7 +658,7 @@ const HookScene: React.FC = () => {
           fontFamily: V2_FONT,
         }}
       >
-        <Kicker start={8} align="center" color={V2.violet}>
+        <Kicker start={6} align="center" color={V2.violet}>
           BYOK Chat · iOS 1.8
         </Kicker>
 
@@ -634,15 +668,15 @@ const HookScene: React.FC = () => {
             size={148}
             lines={["Your AI.", "Your keys."]}
             highlightLine={1}
-            start={14}
-            stagger={10}
+            start={12}
+            stagger={8}
             lineHeight={1.0}
             letterSpacing={-5.2}
           />
         </div>
 
         <BodyText
-          start={42}
+          start={30}
           align="center"
           size={28}
           color={V2.sub}
@@ -664,7 +698,7 @@ const ChatScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phoneP = spring({
-    frame: frame - 10,
+    frame: frame - 8,
     fps,
     config: { damping: 16, stiffness: 118, mass: 0.9 },
   });
@@ -676,11 +710,17 @@ const ChatScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.chat.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={-18}
     >
-      <SfxCue name="whoosh-soft" at={0} volume={0.2} />
+      <SfxCue name="whoosh-soft" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.24} />
+      <SfxCue name="click-subtle" at={26} volume={0.2} />
+      <SfxCue name="pop-in" at={56} volume={0.18} />
+      <SfxCue name="pop-in" at={62} volume={0.18} />
+      <SfxCue name="pop-in" at={68} volume={0.22} />
 
       <Halo
         style={{ right: 20, top: 10, width: 1040, height: 1040 }}
@@ -700,14 +740,14 @@ const ChatScene: React.FC = () => {
           fontFamily: V2_FONT,
         }}
       >
-        <Kicker start={8} color={V2.violet}>
+        <Kicker start={6} color={V2.violet}>
           A native AI workspace
         </Kicker>
         <Headline
           lines={["BYOK Chat."]}
           size={128}
           highlightLine={0}
-          start={16}
+          start={12}
           letterSpacing={-4.6}
           lineHeight={1.0}
           style={{ marginTop: 26 }}
@@ -715,12 +755,12 @@ const ChatScene: React.FC = () => {
         <Headline
           lines={["Every provider. One chat."]}
           size={56}
-          start={34}
+          start={26}
           stagger={5}
           letterSpacing={-2.1}
           style={{ marginTop: 24 }}
         />
-        <BodyText start={52} width={690} size={26} style={{ marginTop: 22 }}>
+        <BodyText start={42} width={690} size={26} style={{ marginTop: 22 }}>
           18+ providers, local models &amp; custom endpoints — natively on
           iPhone.
         </BodyText>
@@ -734,7 +774,7 @@ const ChatScene: React.FC = () => {
           }}
         >
           {chips.map((chip, idx) => {
-            const p = enter(frame, 72 + idx * 7, 14);
+            const p = enter(frame, 56 + idx * 6, 14);
             return (
               <span
                 key={chip}
@@ -784,17 +824,17 @@ const RenderScene: React.FC = () => {
     config: { damping: 16, stiffness: 130, mass: 0.85 },
   });
   const crop1 = spring({
-    frame: frame - 52,
+    frame: frame - 42,
     fps,
     config: { damping: 15, stiffness: 160, mass: 0.78 },
   });
   const crop2 = spring({
-    frame: frame - 84,
+    frame: frame - 70,
     fps,
     config: { damping: 15, stiffness: 160, mass: 0.78 },
   });
   const crop3 = spring({
-    frame: frame - 116,
+    frame: frame - 98,
     fps,
     config: { damping: 15, stiffness: 160, mass: 0.78 },
   });
@@ -804,12 +844,16 @@ const RenderScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.render.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={16}
     >
-      <SfxCue name="swish" at={52} volume={0.18} />
-      <SfxCue name="pop-in" at={116} volume={0.15} />
+      <SfxCue name="swish" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.24} />
+      <SfxCue name="slide" at={42} volume={0.26} />
+      <SfxCue name="slide" at={70} volume={0.24} />
+      <SfxCue name="pop-in" at={98} volume={0.26} />
 
       <div
         style={{
@@ -838,7 +882,7 @@ const RenderScene: React.FC = () => {
           style={{ marginTop: 24 }}
         />
         <BodyText
-          start={42}
+          start={36}
           width={570}
           size={23}
           lineHeight={1.55}
@@ -943,12 +987,17 @@ const ToolsScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.tools.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.011}
+      driftX={-14}
     >
-      <SfxCue name="toggle-on" at={52} volume={0.2} />
-      <SfxCue name="toggle-on" at={118} volume={0.2} />
+      <SfxCue name="whoosh-fast" at={0} volume={0.32} />
+      <SfxCue name="pop-in" at={8} volume={0.22} />
+      <SfxCue name="toggle-on" at={40} volume={0.28} />
+      <SfxCue name="toggle-on" at={58} volume={0.28} />
+      <SfxCue name="toggle-on" at={76} volume={0.28} />
+      <SfxCue name="toggle-on" at={94} volume={0.32} />
 
       <div
         style={{
@@ -1016,12 +1065,17 @@ const McpScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.mcp.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={14}
     >
-      <SfxCue name="toggle-on" at={44} volume={0.18} />
-      <SfxCue name="toggle-on" at={86} volume={0.18} />
+      <SfxCue name="swish" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.22} />
+      <SfxCue name="toggle-on" at={38} volume={0.26} />
+      <SfxCue name="toggle-on" at={50} volume={0.26} />
+      <SfxCue name="toggle-on" at={62} volume={0.26} />
+      <SfxCue name="toggle-on" at={74} volume={0.3} />
 
       <Halo
         style={{ left: 520, top: 110, width: 860, height: 860 }}
@@ -1105,35 +1159,42 @@ const ProvidersScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phoneP = spring({
-    frame: frame - 10,
+    frame: frame - 8,
     fps,
     config: { damping: 16, stiffness: 122, mass: 0.88 },
   });
   const intro = 1 - phoneP;
   const floatY = Math.sin((frame / 30) * 1.4) * 5;
-  const calloutP = enter(frame, 76, 16);
+  const calloutP = enter(frame, 62, 16);
 
   return (
     <Scene
       duration={V2_TIMING.providers.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={-16}
     >
+      <SfxCue name="whoosh-fast" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.22} />
+      <SfxCue name="pop-in" at={32} volume={0.16} />
       <SfxCue name="pop-in" at={40} volume={0.16} />
+      <SfxCue name="pop-in" at={48} volume={0.18} />
+      <SfxCue name="pop-in" at={56} volume={0.18} />
+      <SfxCue name="pop-in" at={62} volume={0.26} />
 
       <Halo
-        style={{ right: 20, top: 20, width: 980, height: 980 }}
+        style={{ left: 130, top: 10, width: 1020, height: 1020 }}
         opacity={phoneP}
       />
 
       <div
         style={{
           position: "absolute",
-          left: 130,
+          right: 110,
           top: 0,
           bottom: 0,
-          width: 680,
+          width: 760,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -1152,7 +1213,7 @@ const ProvidersScene: React.FC = () => {
           letterSpacing={-3.7}
           style={{ marginTop: 24 }}
         />
-        <BodyText start={30} width={620} size={25} style={{ marginTop: 22 }}>
+        <BodyText start={26} width={620} size={25} style={{ marginTop: 22 }}>
           Cloud providers, local Ollama &amp; LM Studio, and custom
           OpenAI-compatible endpoints — switch models in a tap.
         </BodyText>
@@ -1167,7 +1228,7 @@ const ProvidersScene: React.FC = () => {
         >
           {V2_PROVIDERS.map((provider, idx) => {
             const appSpring = spring({
-              frame: frame - (42 + idx * 4),
+              frame: frame - (32 + idx * 3),
               fps,
               config: { damping: 15, stiffness: 180, mass: 0.7 },
             });
@@ -1176,7 +1237,7 @@ const ProvidersScene: React.FC = () => {
                 key={provider.name}
                 style={{
                   opacity: interpolate(appSpring, [0, 0.4], [0, 1], clamp),
-                  transform: `translateY(${(1 - appSpring) * 12}px) scale(${0.72 + 0.28 * appSpring})`,
+                  transform: `translateY(${(1 - appSpring) * 12 + Math.sin(((frame - 32) / 30) * 1.8 + idx * 0.8) * 2}px) scale(${0.72 + 0.28 * appSpring})`,
                 }}
               >
                 <IconTile
@@ -1242,16 +1303,16 @@ const ProvidersScene: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          right: 160,
-          top: 50,
+          left: 260,
+          top: 30,
           opacity: interpolate(phoneP, [0, 0.4], [0, 1], clamp),
-          transform: `translate(${intro * 70}px, ${intro * 40 + floatY}px) rotate(${-2 + intro * 4.5}deg) scale(${0.93 + 0.07 * phoneP})`,
+          transform: `translate(${-intro * 70}px, ${intro * 40 + floatY}px) rotate(${2 - intro * 4.5}deg) scale(${0.93 + 0.07 * phoneP})`,
           transformOrigin: "50% 55%",
         }}
       >
         <Phone
           image="iOS/1.8/04-providers.png"
-          width={480}
+          width={500}
           finish="burgundy"
           glowColor="rgba(183, 131, 242, 0.32)"
         />
@@ -1268,12 +1329,12 @@ const ProjectsScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phoneA = spring({
-    frame: frame - 10,
+    frame: frame - 8,
     fps,
     config: { damping: 16, stiffness: 125, mass: 0.88 },
   });
   const phoneB = spring({
-    frame: frame - 38,
+    frame: frame - 32,
     fps,
     config: { damping: 16, stiffness: 125, mass: 0.88 },
   });
@@ -1288,11 +1349,17 @@ const ProjectsScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.projects.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={16}
     >
-      <SfxCue name="pop-in" at={38} volume={0.14} />
+      <SfxCue name="swish" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.22} />
+      <SfxCue name="pop-in" at={32} volume={0.22} />
+      <SfxCue name="click-subtle" at={50} volume={0.2} />
+      <SfxCue name="click-subtle" at={58} volume={0.2} />
+      <SfxCue name="click-subtle" at={66} volume={0.22} />
 
       <Halo
         style={{ right: 90, top: 70, width: 940, height: 940 }}
@@ -1325,7 +1392,7 @@ const ProjectsScene: React.FC = () => {
           style={{ marginTop: 24 }}
         />
         <BodyText
-          start={30}
+          start={26}
           width={590}
           size={24}
           lineHeight={1.5}
@@ -1344,7 +1411,7 @@ const ProjectsScene: React.FC = () => {
           }}
         >
           {details.map((detail, idx) => {
-            const p = enter(frame, 56 + idx * 8, 16);
+            const p = enter(frame, 50 + idx * 8, 16);
             return (
               <div
                 key={detail}
@@ -1429,22 +1496,34 @@ const LibraryScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phoneP = spring({
-    frame: frame - 10,
+    frame: frame - 8,
     fps,
     config: { damping: 16, stiffness: 125, mass: 0.88 },
   });
   const intro = 1 - phoneP;
   const floatY = Math.sin((frame / 30) * 1.4) * 5;
   const chips = ["Images", "Documents", "Screenshots"];
+  const shutterFlash = interpolate(
+    frame - 78,
+    [0, 2, 12],
+    [0, 0.26, 0],
+    clamp,
+  );
 
   return (
     <Scene
       duration={V2_TIMING.library.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={-14}
     >
-      <SfxCue name="pop-in" at={18} volume={0.14} />
+      <SfxCue name="whoosh-fast" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.22} />
+      <SfxCue name="pop-in" at={44} volume={0.18} />
+      <SfxCue name="pop-in" at={50} volume={0.18} />
+      <SfxCue name="pop-in" at={56} volume={0.22} />
+      <SfxCue name="camera-shutter" at={78} volume={0.2} />
 
       <Halo
         style={{ right: 60, top: 40, width: 920, height: 920 }}
@@ -1476,7 +1555,7 @@ const LibraryScene: React.FC = () => {
           letterSpacing={-3.4}
           style={{ marginTop: 24 }}
         />
-        <BodyText start={30} width={600} size={25} style={{ marginTop: 22 }}>
+        <BodyText start={26} width={600} size={25} style={{ marginTop: 22 }}>
           Search, preview, and reuse attachments across every conversation —
           with direct camera capture on iPhone.
         </BodyText>
@@ -1490,7 +1569,7 @@ const LibraryScene: React.FC = () => {
           }}
         >
           {chips.map((chip, idx) => {
-            const p = enter(frame, 54 + idx * 7, 14);
+            const p = enter(frame, 44 + idx * 6, 14);
             return (
               <span
                 key={chip}
@@ -1523,6 +1602,17 @@ const LibraryScene: React.FC = () => {
           glowColor="rgba(183, 131, 242, 0.30)"
         />
       </div>
+
+      {shutterFlash > 0 ? (
+        <AbsoluteFill
+          style={{
+            background:
+              "radial-gradient(circle at 69% 50%, rgba(255,255,255,0.95) 0%, rgba(244,238,255,0.38) 42%, transparent 74%)",
+            opacity: shutterFlash,
+            mixBlendMode: "screen",
+          }}
+        />
+      ) : null}
     </Scene>
   );
 };
@@ -1535,12 +1625,12 @@ const SearchScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sideP = spring({
-    frame: frame - 10,
+    frame: frame - 8,
     fps,
     config: { damping: 16, stiffness: 125, mass: 0.88 },
   });
   const timelineP = spring({
-    frame: frame - 28,
+    frame: frame - 24,
     fps,
     config: { damping: 16, stiffness: 125, mass: 0.88 },
   });
@@ -1550,24 +1640,28 @@ const SearchScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.search.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={14}
     >
-      <SfxCue name="swish" at={28} volume={0.16} />
+      <SfxCue name="swish" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.22} />
+      <SfxCue name="slide" at={24} volume={0.26} />
+      <SfxCue name="click-subtle" at={64} volume={0.18} />
 
       <Halo
-        style={{ right: 90, top: 60, width: 920, height: 920 }}
+        style={{ left: 90, top: 60, width: 920, height: 920 }}
         opacity={Math.max(sideP * 0.8, timelineP * 0.8)}
       />
 
       <div
         style={{
           position: "absolute",
-          left: 130,
+          right: 120,
           top: 0,
           bottom: 0,
-          width: 700,
+          width: 720,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -1587,7 +1681,7 @@ const SearchScene: React.FC = () => {
           style={{ marginTop: 24 }}
         />
         <BodyText
-          start={30}
+          start={26}
           width={630}
           size={24}
           lineHeight={1.55}
@@ -1601,11 +1695,11 @@ const SearchScene: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          right: 70,
+          left: 70,
           top: 165,
           zIndex: 4,
           opacity: interpolate(sideP, [0, 0.4], [0, 1], clamp),
-          transform: `translateY(${(1 - sideP) * 60 + floatA}px) rotate(${2.2 - (1 - sideP) * 3.5}deg) scale(${0.94 + 0.06 * sideP})`,
+          transform: `translateY(${(1 - sideP) * 60 + floatA}px) rotate(${-2.2 + (1 - sideP) * 3.5}deg) scale(${0.94 + 0.06 * sideP})`,
           transformOrigin: "50% 55%",
         }}
       >
@@ -1620,11 +1714,11 @@ const SearchScene: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          right: 265,
+          left: 265,
           top: 95,
           zIndex: 5,
           opacity: interpolate(timelineP, [0, 0.4], [0, 1], clamp),
-          transform: `translateY(${(1 - timelineP) * 60 + floatB}px) rotate(${-2 - (1 - timelineP) * 4}deg) scale(${0.93 + 0.07 * timelineP})`,
+          transform: `translateY(${(1 - timelineP) * 60 + floatB}px) rotate(${2 + (1 - timelineP) * 4}deg) scale(${0.93 + 0.07 * timelineP})`,
           transformOrigin: "50% 55%",
         }}
       >
@@ -1647,12 +1741,12 @@ const AnalyticsScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const analyticsP = spring({
-    frame: frame - 10,
+    frame: frame - 8,
     fps,
     config: { damping: 16, stiffness: 122, mass: 0.88 },
   });
   const messageP = spring({
-    frame: frame - 88,
+    frame: frame - 76,
     fps,
     config: { damping: 16, stiffness: 122, mass: 0.88 },
   });
@@ -1662,11 +1756,15 @@ const AnalyticsScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.analytics.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={-16}
     >
-      <SfxCue name="data-blip" at={88} volume={0.16} />
+      <SfxCue name="whoosh-fast" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={8} volume={0.22} />
+      <SfxCue name="data-blip" at={32} volume={0.2} />
+      <SfxCue name="data-blip" at={76} volume={0.26} />
 
       <Halo
         style={{ right: 70, top: 40, width: 980, height: 980 }}
@@ -1698,7 +1796,7 @@ const AnalyticsScene: React.FC = () => {
           letterSpacing={-2.8}
           style={{ marginTop: 24 }}
         />
-        <BodyText start={30} width={620} size={25} style={{ marginTop: 22 }}>
+        <BodyText start={26} width={620} size={25} style={{ marginTop: 22 }}>
           Track cost, tokens, cache hits, latency, and model share — plus
           per-message breakdowns, computed locally on your iPhone.
         </BodyText>
@@ -1753,7 +1851,7 @@ const ThemesScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phoneP = spring({
-    frame: frame - 12,
+    frame: frame - 10,
     fps,
     config: { damping: 16, stiffness: 125, mass: 0.88 },
   });
@@ -1763,24 +1861,30 @@ const ThemesScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.themes.duration}
-      fadeIn={0}
+      fadeIn={10}
       fadeOut={10}
-      push={0.006}
+      push={0.012}
+      driftX={12}
     >
-      <SfxCue name="pop-in" at={40} volume={0.14} />
+      <SfxCue name="swish" at={0} volume={0.3} />
+      <SfxCue name="pop-in" at={10} volume={0.22} />
+      <SfxCue name="swish" at={26} volume={0.22} />
+      <SfxCue name="click-subtle" at={42} volume={0.18} />
+      <SfxCue name="click-subtle" at={54} volume={0.18} />
+      <SfxCue name="chime-positive" at={82} volume={0.2} />
 
       <Halo
-        style={{ right: 40, top: 70, width: 920, height: 920 }}
+        style={{ left: 40, top: 70, width: 920, height: 920 }}
         opacity={phoneP * 0.9}
       />
 
       <div
         style={{
           position: "absolute",
-          left: 120,
+          right: 120,
           top: 0,
           bottom: 0,
-          width: 640,
+          width: 660,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -1799,7 +1903,7 @@ const ThemesScene: React.FC = () => {
           letterSpacing={-3.4}
           style={{ marginTop: 24 }}
         />
-        <BodyText start={30} width={580} size={25} style={{ marginTop: 22 }}>
+        <BodyText start={26} width={580} size={25} style={{ marginTop: 22 }}>
           Handcrafted light and dark themes, plus a unified AI section for
           prompts, memory, and web access.
         </BodyText>
@@ -1808,7 +1912,7 @@ const ThemesScene: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          right: 530,
+          left: 530,
           top: 0,
           bottom: 0,
           width: 440,
@@ -1822,10 +1926,10 @@ const ThemesScene: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          right: 88,
+          left: 88,
           top: 150,
           opacity: interpolate(phoneP, [0, 0.4], [0, 1], clamp),
-          transform: `translate(${intro * 56}px, ${intro * 34 + floatY}px) rotate(${1.6 - intro * 4}deg) scale(${0.94 + 0.06 * phoneP})`,
+          transform: `translate(${-intro * 56}px, ${intro * 34 + floatY}px) rotate(${-1.6 + intro * 4}deg) scale(${0.94 + 0.06 * phoneP})`,
           transformOrigin: "50% 55%",
         }}
       >
@@ -1853,11 +1957,17 @@ const PrivacyScene: React.FC = () => {
   return (
     <Scene
       duration={V2_TIMING.privacy.duration}
-      fadeIn={12}
+      fadeIn={10}
       fadeOut={10}
-      push={0.01}
+      push={0.014}
+      driftX={-12}
+      backdrop={false}
     >
-      <SfxCue name="chime-positive" at={26} volume={0.22} />
+      <SfxCue name="whoosh-soft" at={0} volume={0.28} />
+      <SfxCue name="chime-positive" at={26} volume={0.3} />
+      <SfxCue name="click-subtle" at={36} volume={0.2} />
+      <SfxCue name="click-subtle" at={48} volume={0.2} />
+      <SfxCue name="click-subtle" at={60} volume={0.2} />
 
       {/* Warm paper canvas for contrast against the dark film */}
       <AbsoluteFill
@@ -2010,9 +2120,22 @@ const FinaleScene: React.FC = () => {
       duration={V2_TIMING.finale.duration}
       fadeIn={10}
       fadeOut={0}
-      push={0.01}
+      push={0.014}
+      driftX={10}
+      backdrop={false}
     >
-      <SfxCue name="success-ding" at={30} volume={0.22} />
+      <SfxCue name="whoosh-fast" at={0} volume={0.28} />
+      <SfxCue name="pop-in" at={2} volume={0.26} />
+      <SfxCue name="pop-in" at={22} volume={0.2} />
+      <SfxCue name="success-ding" at={30} volume={0.3} />
+      <SfxCue name="click-subtle" at={38} volume={0.2} />
+
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 42%, #1D1329 0%, #0E0A15 62%, #09060F 100%)",
+        }}
+      />
 
       <AbsoluteFill
         style={{
