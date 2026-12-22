@@ -163,6 +163,16 @@ function main() {
     `${JSON.stringify(appConfig, null, 2)}\n`
   );
 
+  // Seed APP.md facts sheet from template
+  const templateAppMd = fs.readFileSync(path.join(templateDir, "APP.md"), "utf8");
+  fs.writeFileSync(
+    path.join(targetDir, "APP.md"),
+    templateAppMd
+      .replaceAll("MyApp", displayName)
+      .replaceAll("myapp", slug)
+      .replace("Fast native experience for iPhone and Mac.", tagline)
+  );
+
   // Generate tailored src/Root.tsx
   const platformBadge = [
     platforms.iOS ? "iPhone" : null,

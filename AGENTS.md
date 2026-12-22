@@ -35,6 +35,7 @@ This machine has limited hardware. Compilation/typechecking can run locally when
 - `packages/media` (`@promo-kit/media`): Shared fonts, 33 SFX MP3s, and ambient music mounted at `_shared/` during bundling.
 - `packages/cli` (`@promo-kit/cli`): Workspace validation, workflow sync, scaffolding, rendering, verification, and release packaging scripts.
 - `apps/<slug>/`: Self-contained Remotion workspace per app:
+  - `APP.md` — **canonical product facts, pricing, URLs, brand tokens, and "Do Say / Never Say" guardrails. ALWAYS read `APP.md` + `app.config.json` first before exploring or writing any copy/stills/videos — never invent claims not listed in `APP.md`.**
   - `app.config.json` — single source of truth for platforms, versions, variants, stills, and videos.
   - `public/` — ONLY this app's captures, recordings, fonts, voiceovers, and shared icons.
   - `src/Root.tsx` — registers screenshots, standalone stills, and videos via `<AppPromoRoot>`.
@@ -94,9 +95,10 @@ This machine has limited hardware. Compilation/typechecking can run locally when
    ```bash
    node packages/cli/src/scaffold-app.mjs --slug <slug> --name "<DisplayName>" --platforms ios,macos --version 1.0
    ```
-2. Drop raw captures into `apps/<slug>/public/<Platform>/<version>/` and app icon into `apps/<slug>/public/shared/icon.png`.
-3. Customize `apps/<slug>/src/Root.tsx` and `apps/<slug>/app.config.json`.
-4. Run the **Before Finishing Gate** below.
+2. Fill in `apps/<slug>/APP.md` with verified product facts, URLs, pricing, and claims guardrails.
+3. Drop raw captures into `apps/<slug>/public/<Platform>/<version>/` and app icon into `apps/<slug>/public/shared/icon.png`.
+4. Customize `apps/<slug>/src/Root.tsx` and `apps/<slug>/app.config.json`.
+5. Run the **Before Finishing Gate** below.
 
 ### Recipe B — Add a New App Store Screenshot Version or Variant
 1. Drop raw captures into `apps/<slug>/public/<Platform>/<new-version>/` (optional per-variant overrides go in `<new-version>/<variant>/`).

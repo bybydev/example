@@ -341,6 +341,7 @@ function validateApp(app, errors, warnings) {
   }
 
   for (const reqFile of [
+    "APP.md",
     "package.json",
     "tsconfig.json",
     "remotion.config.ts",
