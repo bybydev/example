@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -165,6 +166,95 @@ function validateRawMediaFile(slug, file, errors, warnings) {
   }
 }
 
+function resolveRelativeTsImport(fromFile, specifier) {
+  const base = path.resolve(path.dirname(fromFile), specifier);
+  const candidates = [
+    base,
+    `${base}.ts`,
+    `${base}.tsx`,
+    `${base}.d.ts`,
+    `${base}.json`,
+    path.join(base, "index.ts"),
+    path.join(base, "index.tsx"),
+  ];
+  return candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+}
+
+const REMOTION_LINT_RULES = [
+  {
+    re: /<img(?:\s|>)/,
+    message: 'Use Remotion `<Img src={staticFile("...")} />` instead of raw `<img>`.',
+  },
+  {
+    re: /<video(?:\s|>)/,
+    message: 'Use Remotion `<OffthreadVideo src={staticFile("...")} />` instead of raw `<video>`.',
+  },
+  {
+    re: /fonts\.googleapis\.com|fonts\.gstatic\.com/,
+    message: "External Google Fonts CDN URLs are forbidden; bundle `.woff2` fonts under `public/fonts/` and use `useAppFonts()`.",
+  },
+  {
+    re: /\bstaticFile\(\s*["']\//,
+    message: 'Remove the leading `/` in `staticFile("...")`.',
+  },
+  {
+    re: /\bstaticFile\(\s*["']public\//,
+    message: 'Remove the `public/` prefix in `staticFile("...")` (paths are relative to `public/`).',
+  },
+  {
+    re: /\bstaticFile\(\s*["']apps\//,
+    message: 'Remove legacy `apps/<App>/` prefix in `staticFile("...")` (paths are relative to this app\'s `public/`).',
+  },
+  {
+    re: /\bMath\.random\s*\(/,
+    message: 'Avoid `Math.random()` in Remotion compositions; use deterministic `random("seed")` from `"remotion"`.',
+  },
+  {
+    re: /\brequestAnimationFrame\b/,
+    message: "Avoid `requestAnimationFrame` in Remotion compositions; drive animations from `useCurrentFrame()`.",
+  },
+  {
+    re: /\brawConfig\s+as\s+AppPromoConfig\b/,
+    message: "Cast JSON config imports as `rawConfig as unknown as AppPromoConfig` for strict TypeScript.",
+  },
+];
+
+function lintTypeScriptDirectory(label, dirPath, errors) {
+  const tsFiles = walkFiles(dirPath).filter((f) => /\.(ts|tsx)$/.test(f));
+  const IMPORT_RE = /(?:from|import)\s+["'](\.\.?\/[^"']+)["']/g;
+
+  for (const file of tsFiles) {
+    const rel = path.relative(REPO_ROOT, file);
+    const code = stripComments(fs.readFileSync(file, "utf8"));
+
+    for (const rule of REMOTION_LINT_RULES) {
+      if (rule.re.test(code)) {
+        errors.push(`[${label}] ${rel}: ${rule.message}`);
+      }
+    }
+
+    for (const match of code.matchAll(IMPORT_RE)) {
+      const specifier = match[1];
+      if (!resolveRelativeTsImport(file, specifier)) {
+        errors.push(`[${label}] ${rel}: Unresolved relative import "${specifier}".`);
+      }
+    }
+  }
+}
+
+function validateCliScriptsSyntax(errors) {
+  const cliDir = path.join(REPO_ROOT, "packages/cli/src");
+  const scripts = walkFiles(cliDir).filter((f) => f.endsWith(".mjs"));
+  for (const script of scripts) {
+    try {
+      execFileSync(process.execPath, ["--check", script], { stdio: "pipe" });
+    } catch (err) {
+      const rel = path.relative(REPO_ROOT, script);
+      errors.push(`[cli] Syntax error in ${rel}: ${err.stderr?.toString().trim() || err.message}`);
+    }
+  }
+}
+
 function validateSourceAssetReferences(app, errors) {
   const { slug, dir, config } = app;
   const srcFiles = walkFiles(path.join(dir, "src")).filter((f) =>
@@ -324,8 +414,9 @@ function validateApp(app, errors, warnings) {
     validateRawMediaFile(slug, file, errors, warnings);
   }
 
-  // Validate static asset references inside src/
+  // Validate static asset references & Remotion/import lint inside src/
   validateSourceAssetReferences(app, errors);
+  lintTypeScriptDirectory(slug, path.join(dir, "src"), errors);
 }
 
 function validateWorkflowAndRootParity(apps, errors) {
@@ -575,6 +666,8 @@ function main() {
   }
 
   if (!args["skip-workflow-check"] && !args["check-still"] && !args["check-video"]) {
+    lintTypeScriptDirectory("core", path.join(REPO_ROOT, "packages/core/src"), errors);
+    validateCliScriptsSyntax(errors);
     validateWorkflowAndRootParity(targetApps, errors);
   }
 
