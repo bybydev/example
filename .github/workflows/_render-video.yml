@@ -45,7 +45,7 @@ jobs:
         uses: ./.github/actions/setup-remotion
         with:
           install-browser: "true"
-          install-media-tools: "false"
+          install-media-tools: "true"
 
       - name: Typecheck core and app
         run: |

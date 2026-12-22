@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { getRuleForAssetId, parseCliArgs } from "./lib/workspace.mjs";
+import { getRuleForAssetId, parseCliArgs, REPO_ROOT } from "./lib/workspace.mjs";
 
 function hasBin(bin) {
   try {
@@ -13,9 +13,30 @@ function hasBin(bin) {
   }
 }
 
+/**
+ * Resolves `ffmpeg` / `ffprobe` from system PATH, falling back to Remotion's bundled
+ * `@remotion/compositor-*` binary if system ffmpeg is not installed.
+ */
+function resolveMediaBin(name) {
+  if (hasBin(name)) return name;
+  const remotionScope = path.join(REPO_ROOT, "node_modules/@remotion");
+  if (fs.existsSync(remotionScope)) {
+    const binName = process.platform === "win32" ? `${name}.exe` : name;
+    for (const entry of fs.readdirSync(remotionScope)) {
+      if (!entry.startsWith("compositor-")) continue;
+      const candidate = path.join(remotionScope, entry, binName);
+      if (fs.existsSync(candidate)) return candidate;
+    }
+  }
+  return name;
+}
+
+const FFMPEG_BIN = resolveMediaBin("ffmpeg");
+const FFPROBE_BIN = resolveMediaBin("ffprobe");
+
 function ffprobeJson(filePath) {
   const out = execFileSync(
-    "ffprobe",
+    FFPROBE_BIN,
     [
       "-v",
       "error",
@@ -44,7 +65,7 @@ function parseFrameRate(rateStr) {
 function stripPngAlpha(filePath) {
   const tmpPath = `${filePath}.rgb24.png`;
   execFileSync(
-    "ffmpeg",
+    FFMPEG_BIN,
     ["-y", "-v", "error", "-i", filePath, "-vf", "format=rgb24", "-frames:v", "1", tmpPath],
     { stdio: "inherit" }
   );
@@ -77,12 +98,12 @@ function optimizePng(filePath, maxBytes) {
   const tmpPath = `${filePath}.pal.png`;
   try {
     execFileSync(
-      "ffmpeg",
+      FFMPEG_BIN,
       ["-y", "-v", "error", "-i", filePath, "-vf", "palettegen=max_colors=256", palettePath],
       { stdio: "inherit" }
     );
     execFileSync(
-      "ffmpeg",
+      FFMPEG_BIN,
       [
         "-y",
         "-v",
