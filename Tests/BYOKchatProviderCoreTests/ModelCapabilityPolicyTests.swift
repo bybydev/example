@@ -164,7 +164,7 @@ struct ModelCapabilityPolicyTests {
     #expect(museEmber.normalize(.init(enabled: false)) == nil)
 
     let vercelSonnet = ModelCapabilityResolver.reasoningControl(
-      kind: .vercelAI, modelID: "anthropic/claude-sonnet-5.5"
+      kind: .vercelAI, modelID: "anthropic/claude-sonnet-5.6"
     )
     #expect(vercelSonnet.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
     #expect(vercelSonnet.normalize(.init(enabled: false)) == nil)
@@ -305,6 +305,10 @@ struct ModelCapabilityPolicyTests {
     let magistral = ModelCapabilityResolver.reasoningControl(kind: .mistral, modelID: "magistral-medium-2509")
     #expect(magistral.choices == [.providerDefault, .on])
 
+    let codestral = ModelCapabilityResolver.reasoningControl(kind: .mistral, modelID: "codestral-2508")
+    #expect(codestral.kind == .unsupported)
+    #expect(codestral.choices.isEmpty)
+
     let groqGPTOSS = ModelCapabilityResolver.reasoningControl(kind: .groq, modelID: "openai/gpt-oss-120b")
     #expect(groqGPTOSS.choices == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high)])
     #expect(groqGPTOSS.label(for: nil) == "Default (Medium)")
@@ -385,6 +389,24 @@ struct ModelCapabilityPolicyTests {
     )
     #expect(fireworksLlama.kind == .unsupported)
     #expect(fireworksLlama.choices.isEmpty)
+
+    let sonnet56 = ModelCapabilityResolver.reasoningControl(kind: .anthropic, modelID: "claude-sonnet-5-6")
+    #expect(
+      sonnet56.choices
+        == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh), .effort(.max)]
+    )
+    #expect(sonnet56.label(for: nil) == "Default (Medium)")
+    #expect(sonnet56.normalize(.init(enabled: false)) == nil)
+    #expect(sonnet56.normalize(.init(enabled: true, effort: .xhigh))?.effort == .xhigh)
+
+    let opus56 = ModelCapabilityResolver.reasoningControl(kind: .anthropic, modelID: "claude-opus-5-6")
+    #expect(
+      opus56.choices
+        == [.providerDefault, .effort(.low), .effort(.medium), .effort(.high), .effort(.xhigh), .effort(.max)]
+    )
+    #expect(opus56.label(for: nil) == "Default (Medium)")
+    #expect(opus56.normalize(.init(enabled: false)) == nil)
+    #expect(opus56.normalize(.init(enabled: true, effort: .max))?.effort == .max)
 
     let haiku55 = ModelCapabilityResolver.reasoningControl(kind: .anthropic, modelID: "claude-haiku-5-5")
     #expect(

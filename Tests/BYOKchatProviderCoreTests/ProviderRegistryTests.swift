@@ -333,8 +333,8 @@ import Testing
         "openrouter/free",
         "openrouter/auto",
         "deepseek/deepseek-v4.1-flash",
-        "anthropic/claude-sonnet-5.5",
-        "anthropic/claude-opus-5.5",
+        "anthropic/claude-sonnet-5.6",
+        "anthropic/claude-opus-5.6",
         "openai/gpt-6.2-sol",
         "openai/gpt-6.3-astra",
         "google/gemini-helium",
@@ -356,8 +356,8 @@ import Testing
     vercel.seedModels.map(\.id)
       == [
         "deepseek/deepseek-v4.1-flash",
-        "anthropic/claude-sonnet-5.5",
-        "anthropic/claude-opus-5.5",
+        "anthropic/claude-sonnet-5.6",
+        "anthropic/claude-opus-5.6",
         "google/gemini-helium",
         "openai/gpt-6.2-sol",
         "openai/gpt-6.3-astra",
@@ -459,6 +459,11 @@ import Testing
   #expect(ProviderKind.lmStudio.logo == .brand(assetName: "provider.lmstudio"))
 
   let anthropic = try #require(definitions.first { $0.id == "anthropic" })
+  #expect(anthropic.seedModels.first?.id == "claude-sonnet-5-6")
+  let sonnet56 = try #require(anthropic.seedModels.first { $0.id == "claude-sonnet-5-6" })
+  #expect(sonnet56.contextWindow == 1_000_000)
+  #expect(sonnet56.maxOutputTokens == 128_000)
+  #expect(sonnet56.supportedParameters.contains("temperature") == false)
   let sonnet = try #require(anthropic.seedModels.first { $0.id == "claude-sonnet-5-5" })
   #expect(sonnet.contextWindow == 1_000_000)
   #expect(sonnet.maxOutputTokens == 128_000)
@@ -466,6 +471,7 @@ import Testing
   #expect(
     Set(anthropic.seedModels.map(\.id))
       == [
+        "claude-sonnet-5-6", "claude-opus-5-6",
         "claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5",
         "claude-fable-5-1", "claude-mythos-5-1", "claude-fable-5-2", "claude-mythos-5-2",
       ]

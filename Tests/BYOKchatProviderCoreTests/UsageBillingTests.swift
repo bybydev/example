@@ -553,6 +553,20 @@ private func billedMessage(_ receipts: [ChatRequestBilling]) -> ChatMessage {
 @Test func anthropicCurrentCatalogPricingResolvesIncludingHaikuLongContextTier() throws {
   let account = ProviderAccount(kind: .anthropic, id: "a", providerID: "anthropic", label: "Anthropic")
 
+  let sonnet56 = try #require(ModelPriceResolver.resolve(account: account, modelID: "claude-sonnet-5-6", model: nil))
+  #expect(sonnet56.rates.input == "2")
+  #expect(sonnet56.rates.output == "10")
+  #expect(sonnet56.rates.cachedInput == "0.1")
+  #expect(sonnet56.rates.cacheWrite == "2.5")
+  #expect(sonnet56.rates.longCacheWrite == "4")
+
+  let opus56 = try #require(ModelPriceResolver.resolve(account: account, modelID: "claude-opus-5-6", model: nil))
+  #expect(opus56.rates.input == "4")
+  #expect(opus56.rates.output == "20")
+  #expect(opus56.rates.cachedInput == "0.2")
+  #expect(opus56.rates.cacheWrite == "5")
+  #expect(opus56.rates.longCacheWrite == "8")
+
   let sonnet55 = try #require(ModelPriceResolver.resolve(account: account, modelID: "claude-sonnet-5-5", model: nil))
   #expect(sonnet55.rates.input == "2")
   #expect(sonnet55.rates.output == "10")

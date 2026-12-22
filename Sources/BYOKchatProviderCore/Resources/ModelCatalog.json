@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 2026122102,
-  "version": "2026-12-21",
-  "generatedAt": "2026-12-21T00:00:00Z",
+  "revision": 2026122201,
+  "version": "2026-12-22",
+  "generatedAt": "2026-12-22T00:00:00Z",
   "providers": {
     "openai": {
       "models": [
@@ -1075,6 +1075,15 @@
             "kind": "fixed",
             "allowsOff": false
           }
+        },
+        {
+          "match": {
+            "prefixAny": ["codestral"]
+          },
+          "control": {
+            "kind": "unsupported",
+            "allowsOff": false
+          }
         }
       ]
     },
@@ -1463,26 +1472,26 @@
           "releasedAt": "2026-12-14"
         },
         {
-          "id": "anthropic/claude-sonnet-5.5",
-          "displayName": "Claude Sonnet 5.5",
+          "id": "anthropic/claude-sonnet-5.6",
+          "displayName": "Claude Sonnet 5.6",
           "contextWindow": 1000000,
           "contextWindowKind": "combined",
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
-          "releasedAt": "2026-09-28"
+          "releasedAt": "2026-12-21"
         },
         {
-          "id": "anthropic/claude-opus-5.5",
-          "displayName": "Claude Opus 5.5",
+          "id": "anthropic/claude-opus-5.6",
+          "displayName": "Claude Opus 5.6",
           "contextWindow": 1000000,
           "contextWindowKind": "combined",
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "reasoning", "tools"],
-          "releasedAt": "2026-09-22"
+          "releasedAt": "2026-12-21"
         },
         {
           "id": "openai/gpt-6.2-sol",
@@ -1556,26 +1565,26 @@
           "releasedAt": "2026-12-14"
         },
         {
-          "id": "anthropic/claude-sonnet-5.5",
-          "displayName": "Claude Sonnet 5.5",
+          "id": "anthropic/claude-sonnet-5.6",
+          "displayName": "Claude Sonnet 5.6",
           "contextWindow": 1000000,
           "contextWindowKind": "combined",
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
-          "releasedAt": "2026-09-28"
+          "releasedAt": "2026-12-21"
         },
         {
-          "id": "anthropic/claude-opus-5.5",
-          "displayName": "Claude Opus 5.5",
+          "id": "anthropic/claude-opus-5.6",
+          "displayName": "Claude Opus 5.6",
           "contextWindow": 1000000,
           "contextWindowKind": "combined",
           "maxOutputTokens": 128000,
           "inputModalities": ["text", "image", "file"],
           "outputModalities": ["text"],
           "supportedParameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning"],
-          "releasedAt": "2026-09-22"
+          "releasedAt": "2026-12-21"
         },
         {
           "id": "google/gemini-helium",
@@ -1745,6 +1754,28 @@
     "anthropic": {
       "models": [
         {
+          "id": "claude-sonnet-5-6",
+          "displayName": "Claude Sonnet 5.6",
+          "contextWindow": 1000000,
+          "contextWindowKind": "inputOnly",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-12-21"
+        },
+        {
+          "id": "claude-opus-5-6",
+          "displayName": "Claude Opus 5.6",
+          "contextWindow": 1000000,
+          "contextWindowKind": "inputOnly",
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image", "file"],
+          "outputModalities": ["text"],
+          "supportedParameters": ["max_tokens", "thinking", "effort", "tools"],
+          "releasedAt": "2026-12-21"
+        },
+        {
           "id": "claude-sonnet-5-5",
           "displayName": "Claude Sonnet 5.5",
           "contextWindow": 1000000,
@@ -1833,6 +1864,18 @@
             "defaultEffort": "medium",
             "allowsOff": true,
             "offWireValue": "disabled"
+          }
+        },
+        {
+          "match": {
+            "prefixAny": ["claude-opus-5", "claude-sonnet-5"],
+            "containsAny": ["5.6", "5-6"]
+          },
+          "control": {
+            "kind": "efforts",
+            "efforts": ["low", "medium", "high", "xhigh", "max"],
+            "defaultEffort": "medium",
+            "allowsOff": false
           }
         },
         {
@@ -2365,6 +2408,36 @@
           "cachedInput": "0.5",
           "cacheWrite": "6.25",
           "longCacheWrite": "10"
+        }
+      },
+      {
+        "provider": "anthropic",
+        "modelIDs": [
+          "claude-sonnet-5-6"
+        ],
+        "sourceURL": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verifiedAt": "2026-12-22",
+        "rates": {
+          "input": "2",
+          "output": "10",
+          "cachedInput": "0.1",
+          "cacheWrite": "2.5",
+          "longCacheWrite": "4"
+        }
+      },
+      {
+        "provider": "anthropic",
+        "modelIDs": [
+          "claude-opus-5-6"
+        ],
+        "sourceURL": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verifiedAt": "2026-12-22",
+        "rates": {
+          "input": "4",
+          "output": "20",
+          "cachedInput": "0.2",
+          "cacheWrite": "5",
+          "longCacheWrite": "8"
         }
       },
       {
