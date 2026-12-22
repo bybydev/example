@@ -1,18 +1,25 @@
 export const V2_FPS = 30;
 
 export const V2_TIMING = {
-  hook: { start: 0, duration: 130 },
-  chat: { start: 130, duration: 230 },
-  render: { start: 360, duration: 210 },
-  tools: { start: 570, duration: 190 },
-  privacy: { start: 760, duration: 140 },
-  finale: { start: 900, duration: 150 },
+  hook: { start: 0, duration: 105 },
+  chat: { start: 105, duration: 225 },
+  render: { start: 330, duration: 225 },
+  tools: { start: 555, duration: 210 },
+  mcp: { start: 765, duration: 210 },
+  providers: { start: 975, duration: 225 },
+  projects: { start: 1200, duration: 255 },
+  library: { start: 1455, duration: 180 },
+  search: { start: 1635, duration: 195 },
+  analytics: { start: 1830, duration: 255 },
+  themes: { start: 2085, duration: 210 },
+  privacy: { start: 2295, duration: 225 },
+  finale: { start: 2520, duration: 180 },
 } as const;
 
 export const V2_TOTAL_FRAMES = Object.values(V2_TIMING).reduce(
   (end, scene) => Math.max(end, scene.start + scene.duration),
   0,
-); // 1050 = 35.0s @ 30fps
+); // 2700 = 90.0s @ 30fps
 
 /** Restrained art direction: aubergine base, one violet/blue highlight, mint reserved for privacy. */
 export const V2 = {
