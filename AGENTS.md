@@ -88,36 +88,18 @@ This machine has limited hardware. Compilation/typechecking can run locally when
 
 ---
 
-## 5. Step-by-Step Task Recipes
+## 5. Workspace Skills & Task Recipes
 
-### Recipe A — Add a New App
-1. Run:
-   ```bash
-   node packages/cli/src/scaffold-app.mjs --slug <slug> --name "<DisplayName>" --platforms ios,macos --version 1.0
-   ```
-2. Fill in `apps/<slug>/APP.md` with verified product facts, URLs, pricing, and claims guardrails.
-3. Drop raw captures into `apps/<slug>/public/<Platform>/<version>/` and app icon into `apps/<slug>/public/shared/icon.png`.
-4. Customize `apps/<slug>/src/Root.tsx` and `apps/<slug>/app.config.json`.
-5. Run the **Before Finishing Gate** below.
+Detailed, task-specific runbooks live under `.agents/skills/` (loaded on demand to save context):
+- `.agents/skills/onboard-app/SKILL.md` — bootstrap a new app workspace or refresh `apps/<slug>/APP.md`
+- `.agents/skills/app-store-screenshots/SKILL.md` — add/edit iOS, iPadOS, or macOS App Store screenshots, versions, and variants
+- `.agents/skills/marketing-stills/SKILL.md` — add/edit `icon`, `icon-mac`, `social-*`, `og-image`, and `yt-thumbnail`
+- `.agents/skills/promo-video/SKILL.md` — add/edit App Previews (`ios-preview`, `mac-preview`) and promo videos (`promo-vertical`, `demo-wide`)
 
-### Recipe B — Add a New App Store Screenshot Version or Variant
-1. Drop raw captures into `apps/<slug>/public/<Platform>/<new-version>/` (optional per-variant overrides go in `<new-version>/<variant>/`).
-2. Create `apps/<slug>/src/screenshots/<Platform>/<new-version>/index.ts` exporting `ScreenshotTarget` / `ScreenshotTarget[]` (copy the latest existing version folder as a template).
-3. Import and include it in `apps/<slug>/src/Root.tsx`.
-4. Update `versions.<Platform>`, `activeVersion.<Platform>` (if making it active), and `variants.<Platform>` in `apps/<slug>/app.config.json`.
-5. Run `node packages/cli/src/sync-workflows.mjs` so the new version/variant is registered in GitHub workflow `choice` dropdowns.
-6. Run the **Before Finishing Gate** below.
-
-### Recipe C — Add or Edit Marketing Stills (`icon`, `icon-mac`, `social-*`, `og-image`, `yt-thumbnail`)
-1. Edit the corresponding `createStandaloneStill({ id: "...", ... })` entry in `apps/<slug>/src/Root.tsx` (or replace the template with a custom component under `apps/<slug>/src/components/`).
-2. Ensure its ID is listed under `stills` in `apps/<slug>/app.config.json`.
-3. Run the **Before Finishing Gate** below.
-
-### Recipe D — Enable an App Preview (`ios-preview` / `mac-preview`)
-1. Pre-encode the real recording (on a machine with `ffmpeg`, not heavy-encoded by agents):
-   `sh packages/cli/src/prep-recording.sh ios-preview raw.mov apps/<slug>/public/recordings/ios-preview.mp4 0 24`
-2. Set `videos["ios-preview"].enabled = true` in `apps/<slug>/app.config.json` and ensure `durationInFrames` in `apps/<slug>/src/Root.tsx` is between `15 * 30` (450) and `30 * 30` (900).
-3. Run `node packages/cli/src/sync-workflows.mjs` and the **Before Finishing Gate** below.
+### Quick Commands
+- New app: `node packages/cli/src/scaffold-app.mjs --slug <slug> --name "<DisplayName>" --platforms ios,macos --version 1.0`
+- Sync GitHub workflow dropdowns after adding an app/version/variant/video: `node packages/cli/src/sync-workflows.mjs`
+- Pre-encode real recording for App Preview (on a machine with `ffmpeg`): `sh packages/cli/src/prep-recording.sh ios-preview raw.mov apps/<slug>/public/recordings/ios-preview.mp4 0 24`
 
 ---
 
