@@ -28,6 +28,8 @@ async function main() {
   }
   if (
     target !== "all-stills" &&
+    target !== "all-screenshots" &&
+    target !== "all-marketing" &&
     !STILL_CATEGORIES.has(target) &&
     !STANDALONE_STILL_IDS.has(target)
   ) {
@@ -56,7 +58,11 @@ async function main() {
     const meta = comp.defaultProps._promoMeta;
 
     // 1. Target filter
-    if (target !== "all-stills") {
+    if (target === "all-screenshots") {
+      if (!meta.platform) return false;
+    } else if (target === "all-marketing") {
+      if (meta.platform) return false;
+    } else if (target !== "all-stills") {
       if (STILL_CATEGORIES.has(target)) {
         if (meta.category !== target) return false;
       } else if (meta.assetId !== target) {

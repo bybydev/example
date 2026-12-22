@@ -5,12 +5,9 @@ import { fileURLToPath } from "node:url";
 import { discoverApps, parseCliArgs, REPO_ROOT } from "./lib/workspace.mjs";
 
 const PREFERRED_VARIANT_ORDER = ["default", "light", "dark", "fancy"];
-const BASE_STILL_TARGETS = [
-  "all-stills",
+const BASE_MARKETING_TARGETS = [
+  "all-marketing",
   "icons",
-  "app-store-ios",
-  "app-store-ipad",
-  "app-store-macos",
   "social",
   "web",
   "youtube",
@@ -146,8 +143,8 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
       .sort(),
   ];
   const variants = ["all", ...orderedVariants];
-  const stillTargets = [
-    ...BASE_STILL_TARGETS,
+  const marketingTargets = [
+    ...BASE_MARKETING_TARGETS,
     ...CANONICAL_STILL_IDS.filter((id) => stillIdSet.has(id)),
     ...Array.from(stillIdSet)
       .filter((id) => !CANONICAL_STILL_IDS.includes(id))
@@ -163,27 +160,25 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
   const wfDir = path.join(REPO_ROOT, ".github/workflows");
   const workflowSpecs = [
     {
+      file: path.join(wfDir, "render-screenshots.yml"),
+      updates: {
+        app: { values: appSlugs, alwaysQuote: false },
+        version: { values: versions, alwaysQuote: false },
+        variant: { values: variants, alwaysQuote: false },
+      },
+    },
+    {
       file: path.join(wfDir, "render-stills.yml"),
       updates: {
         app: { values: appSlugs, alwaysQuote: false },
-        target: { values: stillTargets, alwaysQuote: false },
-        version: { values: versions, alwaysQuote: false },
-        variant: { values: variants, alwaysQuote: false },
+        target: { values: marketingTargets, alwaysQuote: false },
       },
     },
     {
-      file: path.join(wfDir, "render-video.yml"),
+      file: path.join(wfDir, "render-videos.yml"),
       updates: {
         app: { values: appSlugs, alwaysQuote: false },
         target: { values: videoTargets, alwaysQuote: false },
-      },
-    },
-    {
-      file: path.join(wfDir, "render-launch-kit.yml"),
-      updates: {
-        app: { values: appSlugs, alwaysQuote: false },
-        version: { values: versions, alwaysQuote: false },
-        variant: { values: variants, alwaysQuote: false },
       },
     },
   ];
@@ -230,7 +225,7 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
     }
   }
 
-  return { changed, appSlugs, versions, variants, stillTargets, videoTargets };
+  return { changed, appSlugs, versions, variants, marketingTargets, videoTargets };
 }
 
 function main() {

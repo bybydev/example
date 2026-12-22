@@ -12,16 +12,13 @@ on:
           - byokchat
           - spokio
       target:
-        description: Registered still category or asset ID
+        description: Registered marketing still group or asset ID
         required: true
         type: choice
-        default: all-stills
+        default: all-marketing
         options:
-          - all-stills
+          - all-marketing
           - icons
-          - app-store-ios
-          - app-store-ipad
-          - app-store-macos
           - social
           - web
           - youtube
@@ -32,28 +29,6 @@ on:
           - social-wide
           - og-image
           - yt-thumbnail
-      version:
-        description: Registered app screenshot version ("active" uses app.config.json)
-        required: true
-        type: choice
-        default: active
-        options:
-          - active
-          - "1.14"
-          - "1.8"
-          - "1.4"
-          - "1.0"
-      variant:
-        description: Registered visual variant
-        required: true
-        type: choice
-        default: all
-        options:
-          - all
-          - default
-          - light
-          - dark
-          - fancy
       format:
         description: Output image format
         required: true
@@ -67,7 +42,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: render-stills-${{ inputs.app }}-${{ inputs.target }}-${{ inputs.version }}-${{ inputs.variant }}
+  group: render-stills-${{ inputs.app }}-${{ inputs.target }}
   cancel-in-progress: false
 
 jobs:
@@ -76,8 +51,8 @@ jobs:
     with:
       app: ${{ inputs.app }}
       target: ${{ inputs.target }}
-      version: ${{ inputs.version }}
-      variant: ${{ inputs.variant }}
+      version: active
+      variant: all
       format: ${{ inputs.format }}
       artifact_name: render-stills
 
@@ -87,8 +62,6 @@ jobs:
     env:
       APP_SLUG: ${{ inputs.app }}
       STILL_TARGET: ${{ inputs.target }}
-      APP_VERSION: ${{ inputs.version }}
-      VARIANT: ${{ inputs.variant }}
       IMAGE_FORMAT: ${{ inputs.format }}
 
     steps:
@@ -104,7 +77,7 @@ jobs:
       - name: Package release bundle
         run: |
           set -euo pipefail
-          release_slug="${APP_SLUG}_stills_${STILL_TARGET}_${APP_VERSION}_${VARIANT}"
+          release_slug="${APP_SLUG}_stills_${STILL_TARGET}"
           release_tag="remotion-build-${release_slug}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           {
             echo "RELEASE_SLUG=${release_slug}"
@@ -123,12 +96,10 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "## Stills Render"
+            echo "## Marketing Stills Render"
             echo ""
             echo "- **App:** ${APP_SLUG}"
             echo "- **Target:** ${STILL_TARGET}"
-            echo "- **Version:** ${APP_VERSION}"
-            echo "- **Variant:** ${VARIANT}"
             echo "- **Format:** ${IMAGE_FORMAT}"
             echo "- **Bundle:** \`${RELEASE_SLUG}.zip\`"
             echo ""

@@ -1,4 +1,4 @@
-name: Render Video
+name: Render Videos
 
 on:
   workflow_dispatch:
@@ -45,7 +45,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: render-video-${{ inputs.app }}-${{ inputs.target }}
+  group: render-videos-${{ inputs.app }}-${{ inputs.target }}
   cancel-in-progress: false
 
 jobs:
@@ -102,7 +102,7 @@ jobs:
         run: |
           set -euo pipefail
           in_dirs="$(find rendered -name render-meta.json -exec dirname {} \; | sort | paste -sd, -)"
-          release_slug="${APP_SLUG}_video_${VIDEO_TARGET}"
+          release_slug="${APP_SLUG}_videos_${VIDEO_TARGET}"
           release_tag="remotion-build-${release_slug}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           {
             echo "RELEASE_SLUG=${release_slug}"
@@ -121,7 +121,7 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "## Video Render"
+            echo "## Videos Render"
             echo ""
             echo "- **App:** ${APP_SLUG}"
             echo "- **Target:** ${VIDEO_TARGET}"

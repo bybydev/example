@@ -42,7 +42,10 @@ This machine has limited hardware. Compilation/typechecking can run locally when
   - `src/Root.tsx` — registers screenshots, standalone stills, and videos via `<AppPromoRoot>`.
 - `.github/workflows/`:
   - `ci.yml` — fast PR/push validation + `sync-workflows --check` + `npm run typecheck` (no Chromium).
-  - `render-stills.yml`, `render-video.yml`, `render-launch-kit.yml` — manual dispatch workflows (**`choice` / `boolean` inputs only; zero free-text `type: string` inputs**).
+  - `render-screenshots.yml` (**Render Screenshots**) — dedicated App Store screenshots only (`ios-shot-*`, `ipad-shot-*`, `mac-shot-*`).
+  - `render-stills.yml` (**Render Stills**) — dedicated marketing stills only (`icon`, `icon-mac`, `social-*`, `og-image`, `yt-thumbnail`).
+  - `render-videos.yml` (**Render Videos**) — dedicated video renders only (`ios-preview`, `mac-preview`, `promo-vertical`, `demo-wide`).
+  - All manual dispatch workflows use **`choice` / `boolean` inputs only; zero free-text `type: string` inputs**.
 
 ---
 

@@ -39,7 +39,7 @@ Apple App Store Connect enforces strict rules (checked in CI by `verify-assets.m
    node packages/cli/src/build-timeline.mjs --app <slug> --content-dir content/<video>
    ```
 4. Sync visual beats to spoken words with `wordFrame()` from `@promo-kit/core`.
-5. Support an optional `showCaptions?: boolean` prop so `render-video.yml --captions on|off|auto` works seamlessly.
+5. Support an optional `showCaptions?: boolean` prop so `render-videos.yml --captions on|off|auto` works seamlessly.
 
 ### Hard Determinism Rules
 - Drive all animation from `useCurrentFrame()`, `spring()`, and `interpolate()`.

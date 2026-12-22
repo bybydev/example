@@ -1,4 +1,4 @@
-name: Render Launch Kit
+name: Render Screenshots
 
 on:
   workflow_dispatch:
@@ -11,8 +11,18 @@ on:
         options:
           - byokchat
           - spokio
+      platform:
+        description: Target App Store platform
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - iOS
+          - iPadOS
+          - macOS
       version:
-        description: Registered app screenshot version ("active" uses app.config.json)
+        description: Registered screenshot version ("active" uses app.config.json)
         required: true
         type: choice
         default: active
@@ -33,99 +43,76 @@ on:
           - light
           - dark
           - fancy
-      include_videos:
-        description: Include enabled videos in the launch kit
+      format:
+        description: Output image format
         required: true
-        type: boolean
-        default: true
+        type: choice
+        default: png
+        options:
+          - png
+          - jpeg
 
 permissions:
   contents: write
 
 concurrency:
-  group: render-launch-kit-${{ inputs.app }}-${{ inputs.version }}-${{ inputs.variant }}
+  group: render-screenshots-${{ inputs.app }}-${{ inputs.platform }}-${{ inputs.version }}-${{ inputs.variant }}
   cancel-in-progress: false
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      has_videos: ${{ steps.resolve.outputs.has_videos }}
-      videos: ${{ steps.resolve.outputs.videos }}
+      target: ${{ steps.resolve.outputs.target }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Resolve enabled videos
+      - name: Map platform to screenshot target
         id: resolve
         run: |
           set -euo pipefail
-          if [ "${{ inputs.include_videos }}" != "true" ]; then
-            echo "has_videos=false" >> "$GITHUB_OUTPUT"
-            echo "videos=[]" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          case "${{ inputs.platform }}" in
+            all)    target="all-screenshots" ;;
+            iOS)    target="app-store-ios" ;;
+            iPadOS) target="app-store-ipad" ;;
+            macOS)  target="app-store-macos" ;;
+            *) echo "error: unknown platform: ${{ inputs.platform }}" >&2; exit 1 ;;
+          esac
+          echo "target=${target}" >> "$GITHUB_OUTPUT"
 
-          if matrix="$(node packages/cli/src/list-apps.mjs --video-matrix --app "${{ inputs.app }}" --target all-videos 2>/dev/null)"; then
-            echo "has_videos=true" >> "$GITHUB_OUTPUT"
-            echo "videos=$matrix" >> "$GITHUB_OUTPUT"
-            echo "Enabled videos: $matrix"
-          else
-            echo "has_videos=false" >> "$GITHUB_OUTPUT"
-            echo "videos=[]" >> "$GITHUB_OUTPUT"
-            echo "No enabled videos configured for ${{ inputs.app }}; rendering stills only."
-          fi
-
-  stills:
+  screenshots:
     needs: plan
     uses: ./.github/workflows/_render-stills.yml
     with:
       app: ${{ inputs.app }}
-      target: all-stills
+      target: ${{ needs.plan.outputs.target }}
       version: ${{ inputs.version }}
       variant: ${{ inputs.variant }}
-      format: png
-      artifact_name: render-kit-stills
-
-  videos:
-    needs: plan
-    if: ${{ needs.plan.outputs.has_videos == 'true' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        video: ${{ fromJson(needs.plan.outputs.videos) }}
-    uses: ./.github/workflows/_render-video.yml
-    with:
-      app: ${{ inputs.app }}
-      target: ${{ matrix.video }}
-      quality: high
-      captions: auto
-      artifact_name: render-kit-video-${{ matrix.video }}
+      format: ${{ inputs.format }}
+      artifact_name: render-screenshots
 
   publish:
-    needs: [stills, videos]
-    if: ${{ !failure() && !cancelled() && needs.stills.result == 'success' && (needs.videos.result == 'success' || needs.videos.result == 'skipped') }}
+    needs: screenshots
     runs-on: ubuntu-latest
     env:
       APP_SLUG: ${{ inputs.app }}
+      PLATFORM: ${{ inputs.platform }}
       APP_VERSION: ${{ inputs.version }}
       VARIANT: ${{ inputs.variant }}
+      IMAGE_FORMAT: ${{ inputs.format }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download all rendered kit artifacts
+      - name: Download rendered screenshots
         uses: actions/download-artifact@v4
         with:
-          pattern: render-kit-*
-          path: rendered
+          name: render-screenshots
+          path: rendered/screenshots
 
-      - name: Package unified Launch Kit
+      - name: Package release bundle
         run: |
           set -euo pipefail
-          in_dirs="$(find rendered -name render-meta.json -exec dirname {} \; | sort | paste -sd, -)"
-          release_slug="${APP_SLUG}_launch-kit_${APP_VERSION}_${VARIANT}"
+          release_slug="${APP_SLUG}_screenshots_${PLATFORM}_${APP_VERSION}_${VARIANT}"
           release_tag="remotion-build-${release_slug}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           {
             echo "RELEASE_SLUG=${release_slug}"
@@ -135,20 +122,22 @@ jobs:
           node packages/cli/src/package-release.mjs \
             --app "$APP_SLUG" \
             --slug "$release_slug" \
-            --in-dirs "$in_dirs" \
+            --in-dirs rendered/screenshots \
             --out-dir artifacts
 
-      - name: Publish Launch Kit pre-release
+      - name: Publish pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           {
-            echo "## Launch Kit Render"
+            echo "## App Store Screenshots Render"
             echo ""
             echo "- **App:** ${APP_SLUG}"
+            echo "- **Platform:** ${PLATFORM}"
             echo "- **Version:** ${APP_VERSION}"
             echo "- **Variant:** ${VARIANT}"
+            echo "- **Format:** ${IMAGE_FORMAT}"
             echo "- **Bundle:** \`${RELEASE_SLUG}.zip\`"
             echo ""
             echo "### Download"

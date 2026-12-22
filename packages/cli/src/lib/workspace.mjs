@@ -8,14 +8,22 @@ export const APPS_DIR = path.join(REPO_ROOT, "apps");
 export const MEDIA_ASSETS_DIR = path.join(REPO_ROOT, "packages/media/assets");
 export const CORE_ENTRY = path.join(REPO_ROOT, "packages/core/src/index.ts");
 
-export const STILL_CATEGORIES = new Set([
-  "icons",
+export const SCREENSHOT_CATEGORIES = new Set([
   "app-store-ios",
   "app-store-ipad",
   "app-store-macos",
+]);
+
+export const MARKETING_CATEGORIES = new Set([
+  "icons",
   "social",
   "web",
   "youtube",
+]);
+
+export const STILL_CATEGORIES = new Set([
+  ...SCREENSHOT_CATEGORIES,
+  ...MARKETING_CATEGORIES,
 ]);
 
 export const STANDALONE_STILL_IDS = new Set([

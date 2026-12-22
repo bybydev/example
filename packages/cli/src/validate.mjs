@@ -422,15 +422,21 @@ function validateApp(app, errors, warnings) {
 
 function validateWorkflowAndRootParity(apps, errors) {
   const wfDir = path.join(REPO_ROOT, ".github/workflows");
-  const stillsWf = parseWorkflowChoiceOptions(path.join(wfDir, "render-stills.yml"));
-  const videoWf = parseWorkflowChoiceOptions(path.join(wfDir, "render-video.yml"));
-  const kitWf = parseWorkflowChoiceOptions(path.join(wfDir, "render-launch-kit.yml"));
+  const screenshotsWf = parseWorkflowChoiceOptions(
+    path.join(wfDir, "render-screenshots.yml")
+  );
+  const stillsWf = parseWorkflowChoiceOptions(
+    path.join(wfDir, "render-stills.yml")
+  );
+  const videosWf = parseWorkflowChoiceOptions(
+    path.join(wfDir, "render-videos.yml")
+  );
 
   // Check zero free-text string inputs in manual render workflows
   for (const wfName of [
+    "render-screenshots.yml",
     "render-stills.yml",
-    "render-video.yml",
-    "render-launch-kit.yml",
+    "render-videos.yml",
   ]) {
     const wfPath = path.join(wfDir, wfName);
     if (!fs.existsSync(wfPath)) {
@@ -460,9 +466,9 @@ function validateWorkflowAndRootParity(apps, errors) {
     }
 
     for (const [name, opts] of [
+      ["render-screenshots.yml", screenshotsWf.app],
       ["render-stills.yml", stillsWf.app],
-      ["render-video.yml", videoWf.app],
-      ["render-launch-kit.yml", kitWf.app],
+      ["render-videos.yml", videosWf.app],
     ]) {
       if (opts && !opts.includes(slug)) {
         errors.push(
@@ -471,36 +477,26 @@ function validateWorkflowAndRootParity(apps, errors) {
       }
     }
 
-    // All declared versions must be registered
+    // All declared versions must be registered in render-screenshots.yml
     const allVersions = new Set(
       Object.values(config.versions ?? {}).flatMap((list) => list ?? [])
     );
     for (const version of allVersions) {
-      if (stillsWf.version && !stillsWf.version.includes(version)) {
+      if (screenshotsWf.version && !screenshotsWf.version.includes(version)) {
         errors.push(
-          `[${slug}] Version "${version}" is not registered in render-stills.yml -> inputs.version.options.`
-        );
-      }
-      if (kitWf.version && !kitWf.version.includes(version)) {
-        errors.push(
-          `[${slug}] Version "${version}" is not registered in render-launch-kit.yml -> inputs.version.options.`
+          `[${slug}] Version "${version}" is not registered in render-screenshots.yml -> inputs.version.options.`
         );
       }
     }
 
-    // All declared variants must be registered
+    // All declared variants must be registered in render-screenshots.yml
     const allVariants = new Set(
       Object.values(config.variants ?? {}).flatMap((list) => list ?? [])
     );
     for (const variant of allVariants) {
-      if (stillsWf.variant && !stillsWf.variant.includes(variant)) {
+      if (screenshotsWf.variant && !screenshotsWf.variant.includes(variant)) {
         errors.push(
-          `[${slug}] Variant "${variant}" is not registered in render-stills.yml -> inputs.variant.options.`
-        );
-      }
-      if (kitWf.variant && !kitWf.variant.includes(variant)) {
-        errors.push(
-          `[${slug}] Variant "${variant}" is not registered in render-launch-kit.yml -> inputs.variant.options.`
+          `[${slug}] Variant "${variant}" is not registered in render-screenshots.yml -> inputs.variant.options.`
         );
       }
     }
@@ -517,11 +513,11 @@ function validateWorkflowAndRootParity(apps, errors) {
       }
     }
 
-    // All enabled video IDs must be registered in render-video.yml
+    // All enabled video IDs must be registered in render-videos.yml
     for (const [videoId, vCfg] of Object.entries(config.videos ?? {})) {
-      if (vCfg?.enabled && videoWf.target && !videoWf.target.includes(videoId)) {
+      if (vCfg?.enabled && videosWf.target && !videosWf.target.includes(videoId)) {
         errors.push(
-          `[${slug}] Video "${videoId}" is not registered in render-video.yml -> inputs.target.options.`
+          `[${slug}] Video "${videoId}" is not registered in render-videos.yml -> inputs.target.options.`
         );
       }
     }
@@ -544,6 +540,8 @@ function checkStillDispatch(app, args, errors) {
 
   if (
     target !== "all-stills" &&
+    target !== "all-screenshots" &&
+    target !== "all-marketing" &&
     !STILL_CATEGORIES.has(target) &&
     !STANDALONE_STILL_IDS.has(target)
   ) {
@@ -579,7 +577,7 @@ function checkStillDispatch(app, args, errors) {
       ? new Set(config.versions?.[targetPlatform] ?? [])
       : new Set(Object.values(config.versions ?? {}).flatMap((list) => list ?? []));
 
-    if (targetPlatform || target === "all-stills") {
+    if (targetPlatform || target === "all-stills" || target === "all-screenshots") {
       if (!validVersions.has(version)) {
         errors.push(
           `[${slug}] Version "${version}" is not available for ${targetPlatform ?? "this app"}. Available: ${Array.from(validVersions).join(", ") || "(none)"}`

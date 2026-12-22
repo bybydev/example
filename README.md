@@ -18,12 +18,12 @@ apps/
 .github/
   actions/setup-remotion/
   workflows/
-    ci.yml                  # Fast PR/push validation + typecheck (no Chromium)
-    _render-stills.yml      # Reusable still renderer + alpha strip + <2MB check
-    _render-video.yml       # Reusable video renderer + ffprobe compliance check
-    render-stills.yml       # Manual dispatch (choice inputs only)
-    render-video.yml        # Manual dispatch (parallel matrix, choice inputs only)
-    render-launch-kit.yml   # Full release kit (stills + videos in parallel)
+    ci.yml                    # Fast PR/push validation + typecheck (no Chromium)
+    _render-stills.yml        # Reusable still/screenshot renderer + alpha strip + <2MB check
+    _render-video.yml         # Reusable video renderer + ffprobe compliance check
+    render-screenshots.yml    # Render Screenshots — App Store screenshots only (choice inputs)
+    render-stills.yml         # Render Stills — icons, social, OG, YT thumbnail only (choice inputs)
+    render-videos.yml         # Render Videos — videos only, parallel matrix (choice inputs)
 ```
 
 ## Canonical Asset Matrix
@@ -49,9 +49,9 @@ apps/
 
 All manual workflows use registered `choice` / `boolean` dropdowns (no free-text inputs). CI (`ci.yml`) validates that every app, version, variant, and enabled video in `apps/*/app.config.json` is registered in the workflow dropdowns.
 
-1. **Render Stills** (`.github/workflows/render-stills.yml`): Choose `app`, `target` (category or single ID), `version`, `variant`, and `format`.
-2. **Render Video** (`.github/workflows/render-video.yml`): Choose `app`, `target` (`all-videos` fans out in parallel), `quality`, and `captions`.
-3. **Render Launch Kit** (`.github/workflows/render-launch-kit.yml`): Renders all stills + all enabled videos in parallel and bundles them into one `remotion-build-<app>-launch-kit-...` GitHub prerelease.
+1. **Render Screenshots** (`.github/workflows/render-screenshots.yml`): App Store screenshots only (`app`, `platform`, `version`, `variant`, `format`) — zero icons/OG/thumbnails mixed in.
+2. **Render Stills** (`.github/workflows/render-stills.yml`): Marketing stills only (`app`, `target` across `icons`, `social`, `web`, `youtube`, or a single ID, plus `format`).
+3. **Render Videos** (`.github/workflows/render-videos.yml`): Videos only (`app`, `target` where `all-videos` fans out in parallel, `quality`, `captions`).
 
 ### Downloading Rendered Releases
 
