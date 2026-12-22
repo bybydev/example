@@ -9,6 +9,8 @@
   "scripts": {
     "list": "node packages/cli/src/list-apps.mjs",
     "validate": "node packages/cli/src/validate.mjs",
+    "sync:workflows": "node packages/cli/src/sync-workflows.mjs",
+    "scaffold": "node packages/cli/src/scaffold-app.mjs",
     "render:stills": "node packages/cli/src/render-stills.mjs",
     "render:video": "node packages/cli/src/render-video.mjs",
     "verify": "node packages/cli/src/verify-assets.mjs",

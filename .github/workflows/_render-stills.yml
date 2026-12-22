@@ -37,14 +37,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Pre-flight validate dispatch inputs and assets (fast)
+        run: |
+          node packages/cli/src/validate.mjs --check-still \
+            --app "$APP_SLUG" \
+            --target "$STILL_TARGET" \
+            --version "$APP_VERSION" \
+            --variant "$VARIANT" \
+            --format "$IMAGE_FORMAT"
+
       - name: Setup Remotion
         uses: ./.github/actions/setup-remotion
         with:
           install-browser: "true"
           install-media-tools: "true"
-
-      - name: Validate app configuration
-        run: node packages/cli/src/validate.mjs --app "$APP_SLUG"
 
       - name: Typecheck core and app
         run: |

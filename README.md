@@ -73,10 +73,16 @@ sh packages/cli/src/prep-recording.sh ios-preview raw.mov apps/byokchat/public/r
 
 ## Adding a New App or Material
 
-1. Copy `apps/_template/` to `apps/<new-app>/` and update `app.config.json` + `src/Root.tsx`.
-2. Register the new `app` slug (and any new `version`, `variant`, or asset ID) in the `choice` options of:
-   - `.github/workflows/render-stills.yml`
-   - `.github/workflows/render-video.yml`
-   - `.github/workflows/render-launch-kit.yml`
-3. Add `apps/<new-app>/tsconfig.json` to the `typecheck` script in root `package.json`.
-4. Push / open a PR — `ci.yml` verifies config, media sizes, workflow choice parity, and TypeScript across all workspaces.
+1. Bootstrap a new app workspace (and auto-sync workflow dropdowns + `package.json` `typecheck`):
+   ```bash
+   node packages/cli/src/scaffold-app.mjs --slug myapp --name "MyApp" --platforms ios,macos --version 1.0
+   ```
+2. Whenever you add a new version, variant, or video to any `apps/<app>/app.config.json`, re-sync workflow `choice` dropdowns:
+   ```bash
+   node packages/cli/src/sync-workflows.mjs
+   ```
+3. Run fast local zero-dependency validation (checks configs, referenced static assets, raw PNG/JPEG headers, media size limits, and workflow parity):
+   ```bash
+   node packages/cli/src/validate.mjs
+   ```
+4. Push / open a PR — `ci.yml` verifies config, assets, workflow parity, and TypeScript across all workspaces.

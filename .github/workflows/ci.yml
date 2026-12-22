@@ -16,14 +16,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate apps, assets, media sizes, and workflow choice parity (fast)
+        run: |
+          node packages/cli/src/validate.mjs
+          node packages/cli/src/sync-workflows.mjs --check
+
       - name: Setup workspace (no browser)
         uses: ./.github/actions/setup-remotion
         with:
           install-browser: "false"
           install-media-tools: "false"
-
-      - name: Validate apps, media sizes, and workflow choice parity
-        run: node packages/cli/src/validate.mjs
 
       - name: Typecheck all workspaces
         run: npm run typecheck
