@@ -1,34 +1,58 @@
 import process from "node:process";
-import { discoverApps, loadApp, parseCliArgs } from "./lib/workspace.mjs";
+import {
+  discoverApps,
+  loadApp,
+  parseCliArgs,
+  VIDEO_FORMATS,
+} from "./lib/workspace.mjs";
 
 function main() {
   const args = parseCliArgs(process.argv.slice(2));
 
   if (args["video-matrix"]) {
     const app = loadApp(String(args.app ?? ""));
-    const target = String(args.target ?? "all-videos");
-    const enabled = Object.entries(app.config.videos ?? {})
-      .filter(([, cfg]) => cfg && cfg.enabled)
-      .map(([id]) => id);
+    const videoArg = String(args.video ?? args.target ?? "all");
+    const formatArg = String(args.format ?? "all");
 
-    const selected =
-      target === "all-videos"
-        ? enabled
-        : enabled.includes(target)
-          ? [target]
-          : [];
-
-    if (selected.length === 0) {
+    if (formatArg !== "all" && !VIDEO_FORMATS.has(formatArg)) {
       throw new Error(
-        `No enabled video target matching "${target}" for app "${app.slug}". Enabled videos: ${enabled.join(", ") || "(none)"}`
+        `Invalid --format "${formatArg}". Expected all, portrait, landscape, or square.`
       );
     }
 
-    process.stdout.write(JSON.stringify(selected));
+    const entries = Object.entries(app.config.videos ?? {}).filter(
+      ([, cfg]) => cfg && cfg.enabled
+    );
+
+    const matrix = [];
+    for (const [videoId, cfg] of entries) {
+      if (videoArg !== "all" && videoId !== videoArg) continue;
+      const formats = Array.isArray(cfg.formats) && cfg.formats.length > 0
+        ? cfg.formats
+        : ["landscape"];
+      for (const fmt of formats) {
+        if (formatArg !== "all" && fmt !== formatArg) continue;
+        matrix.push({ video: videoId, format: fmt });
+      }
+    }
+
+    if (matrix.length === 0) {
+      const enabledDesc =
+        entries
+          .map(([id, c]) => `${id}(${(c.formats ?? []).join("/")})`)
+          .join(", ") || "(none)";
+      throw new Error(
+        `No enabled video matching video="${videoArg}" format="${formatArg}" for app "${app.slug}". Enabled: ${enabledDesc}`
+      );
+    }
+
+    process.stdout.write(JSON.stringify(matrix));
     return;
   }
 
-  const apps = discoverApps({ includeTemplate: Boolean(args["include-template"]) });
+  const apps = discoverApps({
+    includeTemplate: Boolean(args["include-template"]),
+  });
   if (args.json) {
     console.log(
       JSON.stringify(
@@ -41,7 +65,7 @@ function main() {
           variants: a.config.variants,
           enabledVideos: Object.entries(a.config.videos ?? {})
             .filter(([, cfg]) => cfg && cfg.enabled)
-            .map(([id]) => id),
+            .map(([id, cfg]) => ({ id, formats: cfg.formats ?? [] })),
         })),
         null,
         2
@@ -62,7 +86,7 @@ function main() {
       .join(", ");
     const videos = Object.entries(app.config.videos ?? {})
       .filter(([, cfg]) => cfg && cfg.enabled)
-      .map(([id]) => id)
+      .map(([id, cfg]) => `${id}(${(cfg.formats ?? []).join("/")})`)
       .join(", ");
     const versions = Object.entries(app.config.versions ?? {})
       .map(([p, list]) => `${p}:[${list.join(",")}]`)

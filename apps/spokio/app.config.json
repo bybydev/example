@@ -26,6 +26,7 @@
   "videos": {
     "mac-preview": {
       "enabled": false,
+      "formats": ["landscape"],
       "recordingFile": "recordings/mac-preview.mp4"
     }
   }

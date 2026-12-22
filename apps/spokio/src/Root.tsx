@@ -121,6 +121,7 @@ const VIDEOS = [
     component: AppPreviewVideo,
     durationInFrames: 24 * 30,
     fps: 30,
+    formats: ["landscape"],
     props: {
       recordingFile: config.videos["mac-preview"]?.recordingFile,
       placeholderTitle: "Spokio macOS App Preview (15–30s real Mac recording)",

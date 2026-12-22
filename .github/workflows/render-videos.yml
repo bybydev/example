@@ -11,82 +11,71 @@ on:
         options:
           - byokchat
           - spokio
-      target:
-        description: Registered video composition ID
+      video:
+        description: Registered video ID (e.g. promo, demo, youtube, shorts, ios-preview, mac-preview)
         required: true
         type: choice
-        default: all-videos
+        default: all
         options:
-          - all-videos
+          - all
+          - promo
           - ios-preview
           - mac-preview
-          - promo-vertical
-          - demo-wide
-      quality:
-        description: Encoding CRF preset
+      format:
+        description: Standard video format (portrait 1080x1920, landscape 1920x1080, square 1080x1080)
         required: true
         type: choice
-        default: high
+        default: all
         options:
-          - high
-          - standard
-          - draft
-      captions:
-        description: Burned-in captions mode
-        required: true
-        type: choice
-        default: auto
-        options:
-          - auto
-          - on
-          - off
+          - all
+          - portrait
+          - landscape
+          - square
 
 permissions:
   contents: write
 
 concurrency:
-  group: render-videos-${{ inputs.app }}-${{ inputs.target }}
+  group: render-videos-${{ inputs.app }}-${{ inputs.video }}-${{ inputs.format }}
   cancel-in-progress: false
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      videos: ${{ steps.resolve.outputs.videos }}
+      items: ${{ steps.resolve.outputs.items }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Resolve enabled video matrix
+      - name: Resolve enabled (video, format) matrix
         id: resolve
         run: |
           set -euo pipefail
-          matrix="$(node packages/cli/src/list-apps.mjs --video-matrix --app "${{ inputs.app }}" --target "${{ inputs.target }}")"
+          matrix="$(node packages/cli/src/list-apps.mjs --video-matrix --app "${{ inputs.app }}" --video "${{ inputs.video }}" --format "${{ inputs.format }}")"
           echo "Resolved video matrix: $matrix"
-          echo "videos=$matrix" >> "$GITHUB_OUTPUT"
+          echo "items=$matrix" >> "$GITHUB_OUTPUT"
 
   render:
     needs: plan
     strategy:
       fail-fast: false
       matrix:
-        video: ${{ fromJson(needs.plan.outputs.videos) }}
+        item: ${{ fromJson(needs.plan.outputs.items) }}
     uses: ./.github/workflows/_render-video.yml
     with:
       app: ${{ inputs.app }}
-      target: ${{ matrix.video }}
-      quality: ${{ inputs.quality }}
-      captions: ${{ inputs.captions }}
-      artifact_name: render-video-${{ matrix.video }}
+      video: ${{ matrix.item.video }}
+      format: ${{ matrix.item.format }}
+      artifact_name: render-video-${{ matrix.item.video }}-${{ matrix.item.format }}
 
   publish:
     needs: render
     runs-on: ubuntu-latest
     env:
       APP_SLUG: ${{ inputs.app }}
-      VIDEO_TARGET: ${{ inputs.target }}
-      QUALITY: ${{ inputs.quality }}
-      CAPTIONS: ${{ inputs.captions }}
+      VIDEO_ID: ${{ inputs.video }}
+      VIDEO_FORMAT: ${{ inputs.format }}
 
     steps:
       - name: Checkout
@@ -102,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           in_dirs="$(find rendered -name render-meta.json -exec dirname {} \; | sort | paste -sd, -)"
-          release_slug="${APP_SLUG}_videos_${VIDEO_TARGET}"
+          release_slug="${APP_SLUG}_videos_${VIDEO_ID}_${VIDEO_FORMAT}"
           release_tag="remotion-build-${release_slug}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           {
             echo "RELEASE_SLUG=${release_slug}"
@@ -124,9 +113,8 @@ jobs:
             echo "## Videos Render"
             echo ""
             echo "- **App:** ${APP_SLUG}"
-            echo "- **Target:** ${VIDEO_TARGET}"
-            echo "- **Quality:** ${QUALITY}"
-            echo "- **Captions:** ${CAPTIONS}"
+            echo "- **Video:** ${VIDEO_ID}"
+            echo "- **Format:** ${VIDEO_FORMAT}"
             echo "- **Bundle:** \`${RELEASE_SLUG}.zip\`"
             echo ""
             echo "### Download"

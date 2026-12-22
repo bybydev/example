@@ -44,7 +44,7 @@ This machine has limited hardware. Compilation/typechecking can run locally when
   - `ci.yml` — fast PR/push validation + `sync-workflows --check` + `npm run typecheck` (no Chromium).
   - `render-screenshots.yml` (**Render Screenshots**) — dedicated App Store screenshots only (`ios-shot-*`, `ipad-shot-*`, `mac-shot-*`).
   - `render-stills.yml` (**Render Stills**) — dedicated marketing stills only (`icon`, `icon-mac`, `social-*`, `og-image`, `yt-thumbnail`).
-  - `render-videos.yml` (**Render Videos**) — dedicated video renders only (`ios-preview`, `mac-preview`, `promo-vertical`, `demo-wide`).
+  - `render-videos.yml` (**Render Videos**) — dedicated video renders only (`app`, `video` ID such as `promo`/`demo`/`youtube`/`shorts`/`ios-preview`/`mac-preview`, and standard `format`: `portrait` / `landscape` / `square`).
   - All manual dispatch workflows use **`choice` / `boolean` inputs only; zero free-text `type: string` inputs**.
 
 ---
@@ -84,9 +84,10 @@ This machine has limited hardware. Compilation/typechecking can run locally when
   - Design mockups / marketing copies (the shipping icon lives in Xcode). Use `<AppIconStill treatment="ios" | "macos" />` from `@promo-kit/core`.
 - **App Store Preview videos** (`ios-preview` `886×1920`, `mac-preview` `1920×1080`):
   - Must use **real app screen recordings** (`<AppPreviewVideo>`), strictly **15–30 seconds**, **30 fps**, H.264 `yuv420p`, with an **AAC audio track** (App Store Connect rejects silent previews).
-- **Promo videos** (`promo-vertical` `1080×1920`, `demo-wide` `1920×1080`):
+- **Promo / demo / YouTube / shorts videos** (`promo`, `demo`, `youtube`, `shorts`, or any custom slug):
+  - Declare supported standard formats in `app.config.json` (`portrait` `1080×1920`, `landscape` `1920×1080`, `square` `1080×1080`); never ask for manual pixel sizes. Decide burned-in captions per video in code.
   - May combine recreated animated React UI, real clips, voiceover, SFX, and captions.
-  - On `promo-vertical` (9:16), keep key text/UI clear of the top ~150 px and bottom ~370 px (TikTok/Reels/Shorts overlays).
+  - On `portrait` (9:16), keep key text/UI clear of the top ~150 px and bottom ~370 px (TikTok/Reels/Shorts overlays).
 - **YouTube thumbnail** (`yt-thumbnail` `1280×720`):
   - Bold high-contrast typography (2–5 words), minimal noisy gradients so PNG stays **under 2 MB** (enforced in CI).
 

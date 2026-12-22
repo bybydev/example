@@ -21,13 +21,8 @@ const CANONICAL_STILL_IDS = [
   "og-image",
   "yt-thumbnail",
 ];
-const CANONICAL_VIDEO_TARGETS = [
-  "all-videos",
-  "ios-preview",
-  "mac-preview",
-  "promo-vertical",
-  "demo-wide",
-];
+const PREFERRED_VIDEO_ORDER = ["promo", "demo", "youtube", "shorts", "ios-preview", "mac-preview"];
+const VIDEO_FORMAT_OPTIONS = ["all", "portrait", "landscape", "square"];
 
 function compareVersionsDesc(a, b) {
   const pa = a.replace(/^v/i, "").split(".").map((n) => Number.parseInt(n, 10));
@@ -118,7 +113,7 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
   const versionSet = new Set();
   const variantSet = new Set();
   const stillIdSet = new Set(CANONICAL_STILL_IDS);
-  const videoTargetSet = new Set(CANONICAL_VIDEO_TARGETS);
+  const videoIdSet = new Set();
 
   for (const app of apps) {
     for (const list of Object.values(app.config.versions ?? {})) {
@@ -130,8 +125,8 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
     for (const list of Object.values(app.config.stills ?? {})) {
       for (const id of list ?? []) stillIdSet.add(String(id));
     }
-    for (const [videoId, vCfg] of Object.entries(app.config.videos ?? {})) {
-      if (vCfg?.enabled) videoTargetSet.add(videoId);
+    for (const videoId of Object.keys(app.config.videos ?? {})) {
+      videoIdSet.add(videoId);
     }
   }
 
@@ -150,10 +145,11 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
       .filter((id) => !CANONICAL_STILL_IDS.includes(id))
       .sort(),
   ];
-  const videoTargets = [
-    ...CANONICAL_VIDEO_TARGETS,
-    ...Array.from(videoTargetSet)
-      .filter((id) => !CANONICAL_VIDEO_TARGETS.includes(id))
+  const videoOptions = [
+    "all",
+    ...PREFERRED_VIDEO_ORDER.filter((id) => videoIdSet.has(id)),
+    ...Array.from(videoIdSet)
+      .filter((id) => !PREFERRED_VIDEO_ORDER.includes(id))
       .sort(),
   ];
 
@@ -178,7 +174,8 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
       file: path.join(wfDir, "render-videos.yml"),
       updates: {
         app: { values: appSlugs, alwaysQuote: false },
-        target: { values: videoTargets, alwaysQuote: false },
+        video: { values: videoOptions, alwaysQuote: false },
+        format: { values: VIDEO_FORMAT_OPTIONS, alwaysQuote: false },
       },
     },
   ];
@@ -225,7 +222,7 @@ export function syncWorkflowsAndRoot({ checkOnly = false } = {}) {
     }
   }
 
-  return { changed, appSlugs, versions, variants, marketingTargets, videoTargets };
+  return { changed, appSlugs, versions, variants, marketingTargets, videoOptions };
 }
 
 function main() {

@@ -122,10 +122,20 @@ const STANDALONE_STILLS = [
 
 const VIDEOS = [
   createVideoTarget({
+    id: "promo",
+    component: ByokPromoVideo,
+    durationInFrames: promoTimeline.totalFrames,
+    fps: promoTimeline.fps,
+    formats: ["portrait", "landscape", "square"],
+    props: { showCaptions: true },
+    srtFile: "content/promo/subtitles.srt",
+  }),
+  createVideoTarget({
     id: "ios-preview",
     component: AppPreviewVideo,
     durationInFrames: 24 * 30,
     fps: 30,
+    formats: ["portrait"],
     props: {
       recordingFile: config.videos["ios-preview"]?.recordingFile,
       placeholderTitle: "BYOKchat iOS App Preview (15–30s real iPhone recording)",
@@ -137,27 +147,12 @@ const VIDEOS = [
     component: AppPreviewVideo,
     durationInFrames: 24 * 30,
     fps: 30,
+    formats: ["landscape"],
     props: {
       recordingFile: config.videos["mac-preview"]?.recordingFile,
       placeholderTitle: "BYOKchat macOS App Preview (15–30s real Mac recording)",
       accentColor: BYOKCHAT_THEME.colors.coral,
     },
-  }),
-  createVideoTarget({
-    id: "promo-vertical",
-    component: ByokPromoVideo,
-    durationInFrames: promoTimeline.totalFrames,
-    fps: promoTimeline.fps,
-    props: { showCaptions: true },
-    srtFile: "content/promo/subtitles.srt",
-  }),
-  createVideoTarget({
-    id: "demo-wide",
-    component: ByokPromoVideo,
-    durationInFrames: promoTimeline.totalFrames,
-    fps: promoTimeline.fps,
-    props: { showCaptions: true },
-    srtFile: "content/promo/subtitles.srt",
   }),
 ];
 

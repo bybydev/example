@@ -1,6 +1,13 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
-import { CANONICAL_ASSETS, SHOT_PRESETS, type VideoAssetId } from "./catalog";
+import {
+  APP_PREVIEW_VIDEO_SPECS,
+  CANONICAL_ASSETS,
+  resolveVideoCanvasSize,
+  SHOT_PRESETS,
+  type VideoAssetId,
+  type VideoFormat,
+} from "./catalog";
 import {
   buildCanonicalShotId,
   buildShotCompositionId,
@@ -22,9 +29,9 @@ export type RegisteredVideoTarget<P extends Record<string, unknown> = Record<str
   id: VideoAssetId;
   component: React.ComponentType<P>;
   durationInFrames: number;
+  /** Optional format list; defaults to app.config.json videos[id].formats */
+  formats?: readonly VideoFormat[];
   fps?: number;
-  width?: number;
-  height?: number;
   props?: P;
   variant?: string;
   srtFile?: string;
@@ -34,9 +41,8 @@ export type AnyRegisteredVideoTarget = {
   id: VideoAssetId;
   component: React.ComponentType<Record<string, unknown>>;
   durationInFrames: number;
+  formats?: readonly VideoFormat[];
   fps?: number;
-  width?: number;
-  height?: number;
   props?: Record<string, unknown>;
   variant?: string;
   srtFile?: string;
@@ -215,41 +221,65 @@ export const AppPromoRoot: React.FC<AppPromoRootProps> = ({
 
       {enabledVideos.length > 0 ? (
         <Folder name="Videos">
-          {enabledVideos.map((video) => {
-            const spec = CANONICAL_ASSETS[video.id];
+          {enabledVideos.flatMap((video) => {
+            const cfg = config.videos[video.id];
+            const formats: readonly VideoFormat[] =
+              video.formats && video.formats.length > 0
+                ? video.formats
+                : cfg?.formats && cfg.formats.length > 0
+                  ? cfg.formats
+                  : ["landscape"];
+            const previewSpec =
+              video.id === "ios-preview"
+                ? APP_PREVIEW_VIDEO_SPECS["ios-preview"]
+                : video.id === "mac-preview"
+                  ? APP_PREVIEW_VIDEO_SPECS["mac-preview"]
+                  : null;
             const resolvedVariant = normalizeVariant(video.variant);
-            const meta: PromoAssetMeta = {
-              app: config.slug,
-              assetId: video.id,
-              canonicalFileName: video.id,
-              category: spec.category,
-              kind: "video",
-              platform:
-                video.id === "ios-preview"
-                  ? "iOS"
-                  : video.id === "mac-preview"
-                    ? "macOS"
-                    : undefined,
-              variant: resolvedVariant,
-              outputDir: spec.outputDir,
-              srtFile: video.srtFile,
-            };
 
-            return (
-              <Composition
-                key={video.id}
-                id={video.id}
-                component={video.component}
-                durationInFrames={Math.max(1, video.durationInFrames)}
-                fps={video.fps ?? spec.fps ?? 30}
-                width={video.width ?? spec.width}
-                height={video.height ?? spec.height}
-                defaultProps={{
-                  ...(video.props ?? {}),
-                  _promoMeta: meta,
-                }}
-              />
-            );
+            return formats.map((videoFormat) => {
+              const size = resolveVideoCanvasSize(video.id, videoFormat);
+              const singleFormat = formats.length === 1;
+              const compId = singleFormat
+                ? toRemotionId(video.id)
+                : toRemotionId(`${video.id}-${videoFormat}`);
+              const canonicalFileName = singleFormat
+                ? video.id
+                : `${video.id}-${videoFormat}`;
+              const meta: PromoAssetMeta = {
+                app: config.slug,
+                assetId: video.id,
+                canonicalFileName,
+                category: previewSpec?.category ?? "promo",
+                kind: "video",
+                platform:
+                  video.id === "ios-preview"
+                    ? "iOS"
+                    : video.id === "mac-preview"
+                      ? "macOS"
+                      : undefined,
+                variant: resolvedVariant,
+                videoFormat,
+                outputDir: previewSpec?.outputDir ?? "videos",
+                srtFile: video.srtFile,
+              };
+
+              return (
+                <Composition
+                  key={compId}
+                  id={compId}
+                  component={video.component}
+                  durationInFrames={Math.max(1, video.durationInFrames)}
+                  fps={video.fps ?? previewSpec?.fps ?? 30}
+                  width={size.width}
+                  height={size.height}
+                  defaultProps={{
+                    ...(video.props ?? {}),
+                    _promoMeta: meta,
+                  }}
+                />
+              );
+            });
           })}
         </Folder>
       ) : null}

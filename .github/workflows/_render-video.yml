@@ -6,13 +6,10 @@ on:
       app:
         required: true
         type: string
-      target:
+      video:
         required: true
         type: string
-      quality:
-        required: true
-        type: string
-      captions:
+      format:
         required: true
         type: string
       artifact_name:
@@ -24,9 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       APP_SLUG: ${{ inputs.app }}
-      VIDEO_TARGET: ${{ inputs.target }}
-      QUALITY: ${{ inputs.quality }}
-      CAPTIONS: ${{ inputs.captions }}
+      VIDEO_ID: ${{ inputs.video }}
+      VIDEO_FORMAT: ${{ inputs.format }}
       OUT_DIR: out/video
 
     steps:
@@ -37,9 +33,8 @@ jobs:
         run: |
           node packages/cli/src/validate.mjs --check-video \
             --app "$APP_SLUG" \
-            --target "$VIDEO_TARGET" \
-            --quality "$QUALITY" \
-            --captions "$CAPTIONS"
+            --video "$VIDEO_ID" \
+            --format "$VIDEO_FORMAT"
 
       - name: Setup Remotion
         uses: ./.github/actions/setup-remotion
@@ -56,9 +51,8 @@ jobs:
         run: |
           node packages/cli/src/render-video.mjs \
             --app "$APP_SLUG" \
-            --target "$VIDEO_TARGET" \
-            --quality "$QUALITY" \
-            --captions "$CAPTIONS" \
+            --video "$VIDEO_ID" \
+            --format "$VIDEO_FORMAT" \
             --out-dir "$OUT_DIR"
 
       - name: Verify video encoding & App Store Preview specs

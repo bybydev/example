@@ -101,17 +101,21 @@ function main() {
   if (platforms.iOS) {
     videos["ios-preview"] = {
       enabled: false,
+      formats: ["portrait"],
       recordingFile: "recordings/ios-preview.mp4",
     };
   }
   if (platforms.macOS) {
     videos["mac-preview"] = {
       enabled: false,
+      formats: ["landscape"],
       recordingFile: "recordings/mac-preview.mp4",
     };
   }
-  videos["promo-vertical"] = { enabled: false };
-  videos["demo-wide"] = { enabled: false };
+  videos.promo = {
+    enabled: false,
+    formats: ["portrait", "landscape", "square"],
+  };
 
   const appConfig = {
     slug,

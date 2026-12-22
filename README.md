@@ -51,7 +51,7 @@ All manual workflows use registered `choice` / `boolean` dropdowns (no free-text
 
 1. **Render Screenshots** (`.github/workflows/render-screenshots.yml`): App Store screenshots only (`app`, `platform`, `version`, `variant`, always RGB24 PNG) — zero icons/OG/thumbnails mixed in.
 2. **Render Stills** (`.github/workflows/render-stills.yml`): Marketing stills only (`app`, `target` across `icons`, `social`, `web`, `youtube`, or a single ID, plus `format`).
-3. **Render Videos** (`.github/workflows/render-videos.yml`): Videos only (`app`, `target` where `all-videos` fans out in parallel, `quality`, `captions`).
+3. **Render Videos** (`.github/workflows/render-videos.yml`): Videos only — pick `app`, `video` (registered video ID such as `promo`, `demo`, `youtube`, `shorts`, `ios-preview`, `mac-preview`, or `all`), and `format` (`all`, `portrait` `1080×1920`, `landscape` `1920×1080`, `square` `1080×1080`; `ios-preview` automatically uses `886×1920`). Captions are decided per video in code.
 
 ### Downloading Rendered Releases
 

@@ -1,5 +1,10 @@
 import type React from "react";
-import type { AssetCategory, StillAssetId, VideoAssetId } from "./catalog";
+import type {
+  AssetCategory,
+  StillAssetId,
+  VideoAssetId,
+  VideoFormat,
+} from "./catalog";
 
 export type Platform = "iOS" | "iPadOS" | "macOS";
 
@@ -30,6 +35,7 @@ export type PromoAssetMeta = {
   platform?: Platform;
   version?: string;
   variant: string;
+  videoFormat?: VideoFormat;
   index?: number;
   slug?: string;
   disallowAlpha?: boolean;
@@ -95,6 +101,8 @@ export function createStandaloneStill<P extends Record<string, unknown>>(
 
 export type VideoAssetConfig = {
   enabled: boolean;
+  /** Supported standard formats for this video ("portrait", "landscape", "square") */
+  formats: readonly VideoFormat[];
   /** Optional timeline content directory relative to app root */
   timelineDir?: string;
   /** Optional recording file relative to app public/ */
@@ -120,7 +128,7 @@ export type AppPromoConfig = {
     web?: readonly ("og-image")[];
     youtube?: readonly ("yt-thumbnail")[];
   };
-  videos: Partial<Record<VideoAssetId, VideoAssetConfig>>;
+  videos: Record<VideoAssetId, VideoAssetConfig>;
 };
 
 export function createSlide<P extends Record<string, unknown>>(

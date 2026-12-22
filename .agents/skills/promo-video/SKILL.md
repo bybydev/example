@@ -2,7 +2,8 @@
 name: promo-video
 description: >-
   Use this skill when creating, editing, or configuring App Store Preview videos (`ios-preview`,
-  `mac-preview`) or narrative promo/demo videos (`promo-vertical`, `demo-wide`) in `apps/<slug>/`.
+  `mac-preview`) or narrative promo/demo/YouTube/shorts videos (`promo`, `demo`, `youtube`,
+  `shorts`, etc.) with standard formats (`portrait`, `landscape`, `square`) in `apps/<slug>/`.
 ---
 
 # App Preview & Promo Video Runbook
@@ -25,21 +26,21 @@ Apple App Store Connect enforces strict rules (checked in CI by `verify-assets.m
 3. Set `videos["<id>"].enabled = true` in `apps/<slug>/app.config.json`.
 4. Run `node packages/cli/src/sync-workflows.mjs`.
 
-## 3. Type B — Narrative Promo & Demo Videos (`promo-vertical`, `demo-wide`)
-- **`promo-vertical`**: `1080 × 1920`, target 15–30 s (or up to 60 s), hook in first 2 s, iPhone/UI focus.
-  - **Safe area**: Keep headlines, UI, and captions clear of the **top ~150 px** and **bottom ~370 px** (TikTok / Reels / Shorts UI overlays).
-- **`demo-wide`**: `1920 × 1080`, target 30–90 s, Mac + iPhone workflow story.
+## 3. Type B — Narrative Promo / Demo / YouTube / Shorts Videos (`promo`, `demo`, `youtube`, `shorts`, ...)
+- Use a descriptive lowercase hyphenated video ID (`promo`, `demo`, `youtube`, `shorts`, etc.) and declare supported standard `formats` in `apps/<slug>/app.config.json` (`portrait` `1080×1920`, `landscape` `1920×1080`, `square` `1080×1080`) — never specify manual pixel dimensions.
+- Decide whether burned-in captions are on or off directly inside the video component / `Root.tsx` props (captions are not a GitHub workflow input).
+- On **`portrait` (9:16)**, keep headlines, UI, and captions clear of the **top ~150 px** and **bottom ~370 px** (TikTok / Reels / Shorts UI overlays).
 - May combine recreated animated React UI (see `apps/byokchat/src/videos/promo/` as reference), real clips (`<OffthreadVideo>`), voiceover, `<SharedSfx>`, ducked `<BackgroundMusic>`, and word-highlighted captions.
 
 ### Voiceover & Timeline Pattern
 1. Keep script & scene timing config under `apps/<slug>/content/<video>/` (`script.txt`, `scenes.json`, `timeline.json`).
-2. Store normalized voiceover clips under `apps/<slug>/public/voiceover/`.
+2. Store normalized voiceover clips under `apps/<slug>/public/voiceover/` (optionally generated via `mycli` TTS/Whisper — drop `.wav`/`.mp3` + Whisper `.json` sidecars there).
 3. Rebuild `timeline.json` and `subtitles.srt` after voiceover/script edits:
    ```bash
    node packages/cli/src/build-timeline.mjs --app <slug> --content-dir content/<video>
    ```
 4. Sync visual beats to spoken words with `wordFrame()` from `@promo-kit/core`.
-5. Support an optional `showCaptions?: boolean` prop so `render-videos.yml --captions on|off|auto` works seamlessly.
+5. Run `node packages/cli/src/sync-workflows.mjs` whenever adding a new video ID so it appears in `render-videos.yml`.
 
 ### Hard Determinism Rules
 - Drive all animation from `useCurrentFrame()`, `spring()`, and `interpolate()`.
@@ -51,6 +52,6 @@ Never run `remotion render` locally. Run these lightweight checks and fix every 
 ```bash
 node packages/cli/src/sync-workflows.mjs --check
 node packages/cli/src/validate.mjs --app <slug>
-node packages/cli/src/validate.mjs --check-video --app <slug> --target <video-id> --quality high --captions auto
+node packages/cli/src/validate.mjs --check-video --app <slug> --video <video-id> --format <portrait|landscape|square|all>
 ./node_modules/.bin/tsc -p apps/<slug>/tsconfig.json --noEmit
 ```

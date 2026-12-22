@@ -11,7 +11,8 @@ import {
   REPO_ROOT,
   STANDALONE_STILL_IDS,
   STILL_CATEGORIES,
-  VIDEO_IDS,
+  VIDEO_FORMATS,
+  VIDEO_ID_RE,
 } from "./lib/workspace.mjs";
 
 const WARN_FILE_BYTES = 20 * 1024 * 1024; // 20 MiB
@@ -364,12 +365,36 @@ function validateApp(app, errors, warnings) {
     }
   }
 
-  // Check enabled video prerequisites & timeline voiceover references
+  // Check video definitions, formats, & enabled video prerequisites
   for (const [videoId, vCfg] of Object.entries(config.videos ?? {})) {
-    if (!VIDEO_IDS.has(videoId)) {
-      errors.push(`[${slug}] Unknown video ID "${videoId}" in app.config.json.`);
+    if (!VIDEO_ID_RE.test(videoId)) {
+      errors.push(
+        `[${slug}] Invalid video ID "${videoId}" in app.config.json (must match lowercase hyphenated slug ${VIDEO_ID_RE}).`
+      );
       continue;
     }
+
+    const formats = Array.isArray(vCfg?.formats) ? vCfg.formats : [];
+    if (formats.length === 0) {
+      errors.push(
+        `[${slug}] Video "${videoId}" must declare non-empty "formats" (portrait, landscape, square) in app.config.json.`
+      );
+    } else {
+      for (const fmt of formats) {
+        if (!VIDEO_FORMATS.has(fmt)) {
+          errors.push(
+            `[${slug}] Video "${videoId}" has invalid format "${fmt}" (expected portrait, landscape, or square).`
+          );
+        }
+      }
+      if (videoId === "ios-preview" && formats.some((f) => f !== "portrait")) {
+        errors.push(`[${slug}] "ios-preview" must only use format "portrait".`);
+      }
+      if (videoId === "mac-preview" && formats.some((f) => f !== "landscape")) {
+        errors.push(`[${slug}] "mac-preview" must only use format "landscape".`);
+      }
+    }
+
     if (!vCfg?.enabled) continue;
 
     if (vCfg.recordingFile) {
@@ -513,11 +538,11 @@ function validateWorkflowAndRootParity(apps, errors) {
       }
     }
 
-    // All enabled video IDs must be registered in render-videos.yml
-    for (const [videoId, vCfg] of Object.entries(config.videos ?? {})) {
-      if (vCfg?.enabled && videosWf.target && !videosWf.target.includes(videoId)) {
+    // All declared video IDs must be registered in render-videos.yml
+    for (const videoId of Object.keys(config.videos ?? {})) {
+      if (videosWf.video && !videosWf.video.includes(videoId)) {
         errors.push(
-          `[${slug}] Video "${videoId}" is not registered in render-videos.yml -> inputs.target.options.`
+          `[${slug}] Video "${videoId}" is not registered in render-videos.yml -> inputs.video.options. Run: node packages/cli/src/sync-workflows.mjs`
         );
       }
     }
@@ -601,36 +626,48 @@ function checkStillDispatch(app, args, errors) {
 }
 
 /**
- * Fail-fast pre-flight validation for CI render-video dispatch inputs.
+ * Fail-fast pre-flight validation for CI render-videos dispatch inputs.
  */
 function checkVideoDispatch(app, args, errors) {
   const { slug, config } = app;
-  const target = String(args.target ?? "all-videos");
-  const quality = String(args.quality ?? "high");
-  const captions = String(args.captions ?? "auto");
+  const video = String(args.video ?? args.target ?? "all");
+  const format = String(args.format ?? "all");
 
-  if (!["high", "standard", "draft"].includes(quality)) {
-    errors.push(`[${slug}] Invalid quality "${quality}".`);
-  }
-  if (!["auto", "on", "off"].includes(captions)) {
-    errors.push(`[${slug}] Invalid captions "${captions}".`);
-  }
-  if (target !== "all-videos" && !VIDEO_IDS.has(target)) {
-    errors.push(`[${slug}] Unknown video target "${target}".`);
+  if (format !== "all" && !VIDEO_FORMATS.has(format)) {
+    errors.push(
+      `[${slug}] Invalid video format "${format}" (expected all, portrait, landscape, or square).`
+    );
     return;
   }
 
-  const enabled = Object.entries(config.videos ?? {})
-    .filter(([, cfg]) => cfg?.enabled)
-    .map(([id]) => id);
+  const enabledEntries = Object.entries(config.videos ?? {}).filter(
+    ([, cfg]) => cfg?.enabled
+  );
 
-  if (target === "all-videos") {
-    if (enabled.length === 0) {
-      errors.push(`[${slug}] No videos are enabled in apps/${slug}/app.config.json.`);
+  if (video === "all") {
+    const matching = enabledEntries.filter(([, cfg]) =>
+      format === "all" ? true : (cfg.formats ?? []).includes(format)
+    );
+    if (matching.length === 0) {
+      errors.push(
+        `[${slug}] No enabled videos match format "${format}" in apps/${slug}/app.config.json.`
+      );
     }
-  } else if (!enabled.includes(target)) {
+    return;
+  }
+
+  const cfg = config.videos?.[video];
+  if (!cfg || !cfg.enabled) {
+    const enabledIds = enabledEntries.map(([id]) => id).join(", ") || "(none)";
     errors.push(
-      `[${slug}] Video "${target}" is not enabled in apps/${slug}/app.config.json. Enabled: ${enabled.join(", ") || "(none)"}`
+      `[${slug}] Video "${video}" is not enabled in apps/${slug}/app.config.json. Enabled: ${enabledIds}`
+    );
+    return;
+  }
+
+  if (format !== "all" && !(cfg.formats ?? []).includes(format)) {
+    errors.push(
+      `[${slug}] Video "${video}" does not support format "${format}". Supported formats: ${(cfg.formats ?? []).join(", ")}`
     );
   }
 }

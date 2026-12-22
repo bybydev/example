@@ -36,12 +36,15 @@ export const STANDALONE_STILL_IDS = new Set([
   "yt-thumbnail",
 ]);
 
-export const VIDEO_IDS = new Set([
-  "ios-preview",
-  "mac-preview",
-  "promo-vertical",
-  "demo-wide",
-]);
+export const VIDEO_FORMATS = new Set(["portrait", "landscape", "square"]);
+
+export const VIDEO_FORMAT_SIZES = {
+  portrait: { width: 1080, height: 1920 },
+  landscape: { width: 1920, height: 1080 },
+  square: { width: 1080, height: 1080 },
+};
+
+export const VIDEO_ID_RE = /^[a-z][a-z0-9-]{1,40}$/;
 
 export const ASSET_RULES = {
   icon: { width: 1024, height: 1024, disallowAlpha: true },
@@ -64,22 +67,6 @@ export const ASSET_RULES = {
     minSeconds: 15,
     maxSeconds: 30,
     requireAudio: true,
-  },
-  "promo-vertical": {
-    width: 1080,
-    height: 1920,
-    fps: 30,
-    minSeconds: 10,
-    maxSeconds: 90,
-    requireAudio: false,
-  },
-  "demo-wide": {
-    width: 1920,
-    height: 1080,
-    fps: 30,
-    minSeconds: 15,
-    maxSeconds: 120,
-    requireAudio: false,
   },
   "social-square": { width: 1080, height: 1080, disallowAlpha: false },
   "social-portrait": { width: 1080, height: 1350, disallowAlpha: false },
@@ -208,10 +195,17 @@ export function parseCliArgs(argv) {
   return flags;
 }
 
-export function getRuleForAssetId(assetId) {
+export function getRuleForAssetId(assetId, videoFormat = null) {
   if (ASSET_RULES[assetId]) return ASSET_RULES[assetId];
   if (assetId.startsWith("ios-shot-")) return ASSET_RULES["ios-shot"];
   if (assetId.startsWith("ipad-shot-")) return ASSET_RULES["ipad-shot"];
   if (assetId.startsWith("mac-shot-")) return ASSET_RULES["mac-shot"];
+  if (videoFormat && VIDEO_FORMAT_SIZES[videoFormat]) {
+    return {
+      ...VIDEO_FORMAT_SIZES[videoFormat],
+      fps: 30,
+      requireAudio: false,
+    };
+  }
   return null;
 }

@@ -182,7 +182,7 @@ function verifyStill(asset, filePath, errors) {
 }
 
 function verifyVideo(asset, filePath, errors) {
-  const rule = getRuleForAssetId(asset.assetId);
+  const rule = getRuleForAssetId(asset.assetId, asset.videoFormat);
   const bytes = fs.statSync(filePath).size;
   if (bytes === 0) {
     errors.push(`Empty video: ${asset.relativePath}`);

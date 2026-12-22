@@ -27,19 +27,19 @@
     "youtube": ["yt-thumbnail"]
   },
   "videos": {
+    "promo": {
+      "enabled": false,
+      "formats": ["portrait", "landscape", "square"]
+    },
     "ios-preview": {
       "enabled": false,
+      "formats": ["portrait"],
       "recordingFile": "recordings/ios-preview.mp4"
     },
     "mac-preview": {
       "enabled": false,
+      "formats": ["landscape"],
       "recordingFile": "recordings/mac-preview.mp4"
-    },
-    "promo-vertical": {
-      "enabled": false
-    },
-    "demo-wide": {
-      "enabled": false
     }
   }
 }
