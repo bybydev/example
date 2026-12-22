@@ -43,14 +43,6 @@ on:
           - light
           - dark
           - fancy
-      format:
-        description: Output image format
-        required: true
-        type: choice
-        default: png
-        options:
-          - png
-          - jpeg
 
 permissions:
   contents: write
@@ -86,7 +78,7 @@ jobs:
       target: ${{ needs.plan.outputs.target }}
       version: ${{ inputs.version }}
       variant: ${{ inputs.variant }}
-      format: ${{ inputs.format }}
+      format: png
       artifact_name: render-screenshots
 
   publish:
@@ -97,7 +89,6 @@ jobs:
       PLATFORM: ${{ inputs.platform }}
       APP_VERSION: ${{ inputs.version }}
       VARIANT: ${{ inputs.variant }}
-      IMAGE_FORMAT: ${{ inputs.format }}
 
     steps:
       - name: Checkout
@@ -137,7 +128,7 @@ jobs:
             echo "- **Platform:** ${PLATFORM}"
             echo "- **Version:** ${APP_VERSION}"
             echo "- **Variant:** ${VARIANT}"
-            echo "- **Format:** ${IMAGE_FORMAT}"
+            echo "- **Format:** png (RGB24)"
             echo "- **Bundle:** \`${RELEASE_SLUG}.zip\`"
             echo ""
             echo "### Download"

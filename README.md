@@ -49,7 +49,7 @@ apps/
 
 All manual workflows use registered `choice` / `boolean` dropdowns (no free-text inputs). CI (`ci.yml`) validates that every app, version, variant, and enabled video in `apps/*/app.config.json` is registered in the workflow dropdowns.
 
-1. **Render Screenshots** (`.github/workflows/render-screenshots.yml`): App Store screenshots only (`app`, `platform`, `version`, `variant`, `format`) — zero icons/OG/thumbnails mixed in.
+1. **Render Screenshots** (`.github/workflows/render-screenshots.yml`): App Store screenshots only (`app`, `platform`, `version`, `variant`, always RGB24 PNG) — zero icons/OG/thumbnails mixed in.
 2. **Render Stills** (`.github/workflows/render-stills.yml`): Marketing stills only (`app`, `target` across `icons`, `social`, `web`, `youtube`, or a single ID, plus `format`).
 3. **Render Videos** (`.github/workflows/render-videos.yml`): Videos only (`app`, `target` where `all-videos` fans out in parallel, `quality`, `captions`).
 
