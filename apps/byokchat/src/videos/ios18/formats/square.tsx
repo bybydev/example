@@ -18,31 +18,28 @@ import {
   FilmTitle,
   FramedPhone,
   LiveChatCard,
-  LockGlyph,
   McpApprovalRow,
   PrivacyPillarList,
   RawCropCard,
   SfxCue,
-  SparkGlyph,
   SpotlightProviderBadge,
   ThemeSwatchPills,
-  VaultCore,
 } from "../components";
 import {
   HOOK_FLASH_SCREENS,
   HOOK_TENSION_LINES,
-  MCP_SERVERS,
   MONTAGE_BEATS,
   PROVIDER_RHYTHM_LINES,
   SPOTLIGHT_PROVIDERS,
+  SQUARE_MCP_SERVERS,
   WORKSPACE_SLIDES,
 } from "../data";
 import {
   AUBERGINE,
   IOS18_FONT,
   IOS18_MONO,
+  MORPH_THEMES,
   SCENE_TIMING,
-  morphThemeAt,
 } from "../theme";
 
 /* -------------------------------------------------------------------------- */
@@ -52,36 +49,36 @@ const SquareHook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const introFadeOut = interpolate(frame, [60, 69], [1, 0], clamp);
-  const inFlash = frame >= 68 && frame < 96;
+  const introFadeOut = interpolate(frame, [56, 65], [1, 0], clamp);
+  const inFlash = frame >= 64 && frame < 92;
   const flashIdx = Math.min(
     HOOK_FLASH_SCREENS.length - 1,
-    Math.max(0, Math.floor((frame - 68) / 7))
+    Math.max(0, Math.floor((frame - 64) / 7))
   );
-  const flashLocal = (frame - 68) % 7;
+  const flashLocal = (frame - 64) % 7;
   const flashScale = interpolate(flashLocal, [0, 6], [1.08, 1.0], clamp);
 
   const heroP = spring({
-    frame: frame - 96,
+    frame: frame - 92,
     fps,
     config: { damping: 14, stiffness: 150, mass: 0.85 },
   });
-  const heroFloat = Math.sin(((frame - 96) / 30) * 1.8) * 7;
-  const heroOpacity = interpolate(frame, [94, 100], [0, 1], clamp);
+  const heroFloat = Math.sin(((frame - 92) / 30) * 1.8) * 7;
+  const heroOpacity = interpolate(frame, [90, 96], [0, 1], clamp);
 
   return (
     <BeatTransition duration={180} enter="none" exit="whip-left">
       <SfxCue name="bass-drop" at={4} volume={0.34} />
-      <SfxCue name="pop-in" at={20} volume={0.28} />
-      <SfxCue name="chime-positive" at={34} volume={0.32} />
-      <SfxCue name="camera-shutter" at={68} volume={0.26} />
-      <SfxCue name="tick-digital" at={75} volume={0.24} />
-      <SfxCue name="tick-digital" at={82} volume={0.24} />
-      <SfxCue name="tick-digital" at={89} volume={0.24} />
-      <SfxCue name="whoosh-fast" at={94} volume={0.38} />
-      <SfxCue name="magnetic-snap" at={100} volume={0.32} />
+      <SfxCue name="pop-in" at={22} volume={0.28} />
+      <SfxCue name="chime-positive" at={38} volume={0.32} />
+      <SfxCue name="camera-shutter" at={64} volume={0.26} />
+      <SfxCue name="tick-digital" at={71} volume={0.24} />
+      <SfxCue name="tick-digital" at={78} volume={0.24} />
+      <SfxCue name="tick-digital" at={85} volume={0.24} />
+      <SfxCue name="whoosh-fast" at={90} volume={0.38} />
+      <SfxCue name="magnetic-snap" at={96} volume={0.32} />
 
-      {frame < 72 ? (
+      {frame < 68 ? (
         <AbsoluteFill
           style={{
             alignItems: "center",
@@ -107,7 +104,7 @@ const SquareHook: React.FC = () => {
                   style={{
                     fontSize: item.accent ? 86 : 96,
                     lineHeight: 1.02,
-                    fontWeight: 800,
+                    fontWeight: 900,
                     letterSpacing: -3.4,
                     opacity: interpolate(frame - item.start, [0, 6], [0, 1], clamp),
                     transform: `translateY(${(1 - p) * 34}px) scale(${0.9 + 0.1 * p})`,
@@ -155,7 +152,7 @@ const SquareHook: React.FC = () => {
         </AbsoluteFill>
       ) : null}
 
-      {frame >= 94 ? (
+      {frame >= 90 ? (
         <AbsoluteFill
           style={{
             flexDirection: "row",
@@ -200,7 +197,7 @@ const SquareHook: React.FC = () => {
                 margin: 0,
                 fontSize: 82,
                 lineHeight: 0.99,
-                fontWeight: 800,
+                fontWeight: 900,
                 letterSpacing: -3.2,
                 color: AUBERGINE.ink,
               }}
@@ -259,23 +256,23 @@ const SquareLiveChat: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const swapP = interpolate(frame, [116, 130], [0, 1], { ...clamp, easing: easeOut });
-  const phoneB = spring({ frame: frame - 124, fps, config: { damping: 15, stiffness: 150, mass: 0.8 } });
-  const crop1 = spring({ frame: frame - 138, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
-  const crop2 = spring({ frame: frame - 154, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
-  const crop3 = spring({ frame: frame - 170, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const swapP = interpolate(frame, [110, 124], [0, 1], { ...clamp, easing: easeOut });
+  const phoneB = spring({ frame: frame - 118, fps, config: { damping: 15, stiffness: 150, mass: 0.8 } });
+  const crop1 = spring({ frame: frame - 132, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const crop2 = spring({ frame: frame - 148, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const crop3 = spring({ frame: frame - 164, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
   const floatY = Math.sin((frame / 30) * 2.1) * 5;
 
   return (
     <BeatTransition duration={225} enter="whip-left" exit="whip-left">
       <SfxCue name="whoosh-soft" at={2} volume={0.28} />
-      <SfxCue name="click-subtle" at={34} volume={0.34} />
-      <SfxCue name="pop-in" at={42} volume={0.28} />
-      <SfxCue name="data-blip" at={50} volume={0.26} />
-      <SfxCue name="whoosh-fast" at={116} volume={0.36} />
-      <SfxCue name="pop-in" at={138} volume={0.28} />
-      <SfxCue name="pop-in" at={154} volume={0.28} />
-      <SfxCue name="chime-positive" at={170} volume={0.32} />
+      <SfxCue name="click-subtle" at={36} volume={0.34} />
+      <SfxCue name="pop-in" at={48} volume={0.28} />
+      <SfxCue name="data-blip" at={62} volume={0.26} />
+      <SfxCue name="whoosh-fast" at={112} volume={0.36} />
+      <SfxCue name="pop-in" at={132} volume={0.28} />
+      <SfxCue name="pop-in" at={148} volume={0.28} />
+      <SfxCue name="chime-positive" at={164} volume={0.32} />
 
       {swapP < 0.98 ? (
         <AbsoluteFill
@@ -437,13 +434,11 @@ const SquareProviders: React.FC = () => {
         style={{
           position: "absolute",
           left: 56,
-          top: 0,
-          bottom: 0,
+          top: 120,
           width: 530,
           fontFamily: IOS18_FONT,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
           gap: 36,
         }}
       >
@@ -462,7 +457,7 @@ const SquareProviders: React.FC = () => {
                 style={{
                   fontSize: 60,
                   lineHeight: 1.06,
-                  fontWeight: 800,
+                  fontWeight: 900,
                   letterSpacing: -2.4,
                   opacity: interpolate(p, [0, 0.4], [0, 1], clamp),
                   transform: `translateY(${(1 - p) * 24}px)`,
@@ -479,7 +474,7 @@ const SquareProviders: React.FC = () => {
           {SPOTLIGHT_PROVIDERS.map((prov) => (
             <SpotlightProviderBadge key={prov.name} provider={prov} />
           ))}
-          <ExtraProvidersBar label="18+ Providers" iconSize={34} />
+          <ExtraProvidersBar label="+ 16 More" iconSize={34} />
         </div>
       </div>
 
@@ -504,7 +499,7 @@ const SquareProviders: React.FC = () => {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  04. Tools & MCP — Pure Toggles -> Real 07-chat-tools + 5 Approvals        */
+/*  04. Tools & MCP — Pure Toggles -> Real 07-chat-tools + 4 Approvals        */
 /* -------------------------------------------------------------------------- */
 const SquareTools: React.FC = () => {
   const frame = useCurrentFrame();
@@ -522,9 +517,7 @@ const SquareTools: React.FC = () => {
       <SfxCue name="pop-in" at={138} volume={0.24} />
       <SfxCue name="pop-in" at={150} volume={0.24} />
       <SfxCue name="pop-in" at={162} volume={0.24} />
-      <SfxCue name="pop-in" at={174} volume={0.24} />
-      <SfxCue name="pop-in" at={186} volume={0.24} />
-      <SfxCue name="chime-positive" at={194} volume={0.28} />
+      <SfxCue name="chime-positive" at={178} volume={0.3} />
 
       {swapP < 0.98 ? (
         <AbsoluteFill
@@ -556,11 +549,9 @@ const SquareTools: React.FC = () => {
               right: 72,
               top: 184,
               bottom: 52,
-              display: "flex",
-              alignItems: "center",
             }}
           >
-            <BuiltInToolsSheet density="standard" style={{ width: "100%" }} />
+            <BuiltInToolsSheet density="standard" style={{ width: "100%", height: "100%" }} />
           </div>
         </AbsoluteFill>
       ) : null}
@@ -606,15 +597,13 @@ const SquareTools: React.FC = () => {
               position: "absolute",
               left: 478,
               right: 52,
-              top: 190,
-              bottom: 60,
+              top: 296,
               display: "flex",
               flexDirection: "column",
-              justifyContent: "center",
               gap: 20,
             }}
           >
-            {MCP_SERVERS.map((srv, idx) => (
+            {SQUARE_MCP_SERVERS.map((srv, idx) => (
               <McpApprovalRow key={srv.name} server={srv} index={idx} density="large" />
             ))}
           </div>
@@ -632,11 +621,11 @@ const SquareWorkspaces: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const stepDuration = 54;
+  const activeIdx = Math.min(3, Math.floor(frame / stepDuration));
   const s1 = spring({ frame: frame - stepDuration, fps, config: { damping: 16, stiffness: 145, mass: 0.85 } });
   const s2 = spring({ frame: frame - stepDuration * 2, fps, config: { damping: 16, stiffness: 145, mass: 0.85 } });
   const s3 = spring({ frame: frame - stepDuration * 3, fps, config: { damping: 16, stiffness: 145, mass: 0.85 } });
   const focusPos = s1 + s2 + s3;
-  const activeIdx = Math.min(3, Math.round(focusPos));
   const current = WORKSPACE_SLIDES[activeIdx];
   const floatY = Math.sin((frame / 30) * 2.0) * 5;
 
@@ -767,7 +756,7 @@ const SquareAnalytics: React.FC = () => {
 
       <FilmTitle
         align="center"
-        size={54}
+        size={58}
         lines={["Pay for tokens. Not subscriptions."]}
         highlightLine={0}
         accent="#34D399"
@@ -802,19 +791,12 @@ const SquareThemesPrivacy: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const swapP = interpolate(frame, [118, 132], [0, 1], { ...clamp, easing: easeOut });
-  const {
-    palette: activeTheme,
-    themeIndex: themeIdx,
-    isLightCanvas: isLight,
-  } = morphThemeAt(frame);
-  const titleSpring = spring({
-    frame: frame - (6 + themeIdx * 19),
-    fps,
-    config: { damping: 14, stiffness: 190, mass: 0.7 },
-  });
+  const themeIdx = Math.min(MORPH_THEMES.length - 1, Math.floor(Math.max(0, frame - 6) / 19));
+  const activeTheme = MORPH_THEMES[themeIdx];
+  const isLight = !activeTheme.isDark;
   const floatY = Math.sin((frame / 30) * 1.9) * 5;
   const beamP = interpolate((frame - 134) % 45, [0, 44], [0, 1], clamp);
-  const vaultSpring = spring({ frame: frame - 138, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const vaultSpring = spring({ frame: frame - 132, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
 
   return (
     <BeatTransition duration={240} enter="whip-left" exit="zoom-out">
@@ -862,12 +844,10 @@ const SquareThemesPrivacy: React.FC = () => {
             <div
               style={{
                 fontSize: 96,
-                fontWeight: 800,
+                fontWeight: 900,
                 lineHeight: 0.95,
                 letterSpacing: -4.0,
                 color: activeTheme.ink,
-                opacity: interpolate(titleSpring, [0, 0.45], [0, 1], clamp),
-                transform: `translateY(${(1 - titleSpring) * 18}px) scale(${0.9 + 0.1 * titleSpring})`,
               }}
             >
               {activeTheme.title}.
@@ -918,26 +898,20 @@ const SquareThemesPrivacy: React.FC = () => {
               position: "absolute",
               left: 64,
               right: 64,
-              top: 170,
-              bottom: 130,
+              top: 186,
+              bottom: 48,
+              borderRadius: 38,
+              background: "linear-gradient(160deg, #1E1728 0%, #14101D 60%, #0D1524 100%)",
+              border: "2px solid rgba(52, 211, 153, 0.36)",
+              boxShadow: "0 36px 96px rgba(0,0,0,0.66), 0 0 60px rgba(52,211,153,0.14)",
+              padding: 36,
+              boxSizing: "border-box",
               display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              transform: `scale(${0.92 + 0.08 * vaultSpring})`,
             }}
           >
-            <div
-              style={{
-                width: "100%",
-                borderRadius: 38,
-                background: "linear-gradient(160deg, #1E1728 0%, #14101D 60%, #0D1524 100%)",
-                border: "2px solid rgba(52, 211, 153, 0.36)",
-                boxShadow: "0 36px 96px rgba(0,0,0,0.66), 0 0 60px rgba(52,211,153,0.14)",
-                padding: 36,
-                boxSizing: "border-box",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                transform: `scale(${0.92 + 0.08 * vaultSpring})`,
-              }}
-            >
             <div
               style={{
                 display: "flex",
@@ -962,11 +936,12 @@ const SquareThemesPrivacy: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    fontSize: 32,
                     color: "#EAD8FF",
                     fontWeight: 800,
                   }}
                 >
-                  <LockGlyph size={34} color="#EAD8FF" />
+                  ⌘
                 </div>
                 <div style={{ fontSize: 19, fontWeight: 800, color: AUBERGINE.ink }}>
                   Your iPhone
@@ -1027,11 +1002,12 @@ const SquareThemesPrivacy: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    fontSize: 30,
                     color: "#6EE7B7",
                     fontWeight: 800,
                   }}
                 >
-                  <SparkGlyph size={30} color="#6EE7B7" />
+                  ✦
                 </div>
                 <div style={{ fontSize: 19, fontWeight: 800, color: AUBERGINE.ink }}>
                   Your Provider
@@ -1042,10 +1018,7 @@ const SquareThemesPrivacy: React.FC = () => {
               </div>
             </div>
 
-            <VaultCore size={130} />
-
             <PrivacyPillarList />
-            </div>
           </div>
         </AbsoluteFill>
       ) : null}
@@ -1092,7 +1065,7 @@ const SquareFinale: React.FC = () => {
           <div
             style={{
               fontSize: 98,
-              fontWeight: 800,
+              fontWeight: 900,
               letterSpacing: -3.4,
               lineHeight: 0.95,
               color: beat.accent,
@@ -1184,7 +1157,7 @@ const SquareFinale: React.FC = () => {
             <div
               style={{
                 fontSize: 90,
-                fontWeight: 800,
+                fontWeight: 900,
                 letterSpacing: -3.2,
                 lineHeight: 1.0,
                 color: AUBERGINE.ink,
@@ -1230,7 +1203,7 @@ const SquareFinale: React.FC = () => {
               background: "linear-gradient(135deg, #FFFFFF 0%, #EAD8FF 100%)",
               color: "#130E1B",
               fontSize: 26,
-              fontWeight: 800,
+              fontWeight: 900,
               letterSpacing: -0.5,
               boxShadow:
                 "0 20px 56px rgba(183, 131, 242, 0.45), 0 0 0 1.5px rgba(255,255,255,0.6)",
@@ -1238,7 +1211,7 @@ const SquareFinale: React.FC = () => {
               transform: `translateY(${(1 - ctaBtnP) * 24}px) scale(${frame > 120 ? ctaPulse : 0.9 + 0.1 * ctaBtnP})`,
             }}
           >
-            Available on the App Store
+            Download on the App Store
           </div>
 
           <div

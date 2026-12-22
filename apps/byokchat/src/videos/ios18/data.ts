@@ -1,7 +1,7 @@
 export const HOOK_TENSION_LINES = [
   { text: "Four AI apps.", start: 6, accent: false },
-  { text: "Four $20 bills.", start: 20, accent: false },
-  { text: "There's a better way.", start: 34, accent: true },
+  { text: "Four $20 bills.", start: 22, accent: false },
+  { text: "There's a better way.", start: 38, accent: true },
 ] as const;
 
 export const HOOK_FLASH_SCREENS = [
@@ -95,6 +95,13 @@ export const MCP_SERVERS = [
 
 export type McpServerItem = (typeof MCP_SERVERS)[number];
 
+export const SQUARE_MCP_SERVERS: readonly McpServerItem[] = [
+  MCP_SERVERS[0],
+  MCP_SERVERS[1],
+  MCP_SERVERS[2],
+  MCP_SERVERS[4],
+];
+
 export const WORKSPACE_SLIDES = [
   {
     image: "iOS/1.8/13-projects-list.png",
@@ -127,8 +134,8 @@ export const ANALYTICS_DAILY_BARS = [
 ] as const;
 
 export const ANALYTICS_MODEL_SHARES = [
-  { name: "Claude Opus 5.5", share: 25.2, color: "#B783F2", cost: "$4.18" },
-  { name: "Claude Sonnet 5.5", share: 22.8, color: "#34D399", cost: "$3.78" },
+  { name: "Claude Opus", share: 25.2, color: "#B783F2", cost: "$4.18" },
+  { name: "Claude Sonnet", share: 22.8, color: "#34D399", cost: "$3.78" },
   { name: "Gemini Pro", share: 19.4, color: "#6E8BFF", cost: "$3.21" },
   { name: "GPT-6.3", share: 18.0, color: "#F59E0B", cost: "$2.98" },
   { name: "DeepSeek V4", share: 14.6, color: "#FB7185", cost: "$2.41" },

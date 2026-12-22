@@ -59,10 +59,10 @@ export const ByokIos18PromoVideo: React.FC = () => {
         )}
       </ThumbnailBackground>
 
-      {/* Upbeat promo music bed with smooth fade in/out over the 60s cut */}
+      {/* Upbeat promo music bed looping cleanly across the full 60s with smooth fade in/out */}
       <BackgroundMusic
         src="audio/music.mp3"
-        volume={0.36}
+        volume={0.44}
         fadeInFrames={18}
         fadeOutFrames={48}
         loop

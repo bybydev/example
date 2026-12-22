@@ -55,8 +55,8 @@ export const MORPH_THEMES: readonly ByokIosTheme[] = [
     border: "#263753",
   },
   {
-    id: "fjord",
-    title: "Fjord",
+    id: "evergreen",
+    title: "Evergreen",
     isDark: true,
     bg: "#081412",
     gradientStart: "#122D27",
@@ -70,8 +70,8 @@ export const MORPH_THEMES: readonly ByokIosTheme[] = [
     border: "#24443D",
   },
   {
-    id: "blossom",
-    title: "Blossom",
+    id: "velvet",
+    title: "Velvet",
     isDark: true,
     bg: "#170E14",
     gradientStart: "#331B29",
@@ -115,76 +115,6 @@ export const MORPH_THEMES: readonly ByokIosTheme[] = [
     border: "#D8E1EE",
   },
 ];
-
-const parseHex = (hex: string): [number, number, number] => {
-  const clean = hex.replace("#", "");
-  return [
-    parseInt(clean.slice(0, 2), 16),
-    parseInt(clean.slice(2, 4), 16),
-    parseInt(clean.slice(4, 6), 16),
-  ];
-};
-
-const toHex = (r: number, g: number, b: number): string =>
-  `#${[r, g, b]
-    .map((v) =>
-      Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")
-    )
-    .join("")}`;
-
-const mixHex = (from: string, to: string, t: number): string => {
-  const [r1, g1, b1] = parseHex(from);
-  const [r2, g2, b2] = parseHex(to);
-  return toHex(r1 + (r2 - r1) * t, g1 + (g2 - g1) * t, b1 + (b2 - b1) * t);
-};
-
-const luminance = (hex: string): number => {
-  const [r, g, b] = parseHex(hex);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-};
-
-export type MorphThemeState = {
-  palette: ByokIosTheme;
-  themeIndex: number;
-  isLightCanvas: boolean;
-};
-
-/**
- * Blends palette colors smoothly toward the active theme while the title pops
- * on each 19-frame beat (themeIndex changes at frames 6, 25, 44, 63, 82, 101).
- */
-export const morphThemeAt = (frame: number): MorphThemeState => {
-  const startFrame = 6;
-  const stepFrames = 19;
-  const pos = Math.max(0, (frame - startFrame) / stepFrames);
-  const themeIndex = Math.min(MORPH_THEMES.length - 1, Math.floor(pos));
-  const current = MORPH_THEMES[themeIndex];
-  const previous = MORPH_THEMES[Math.max(0, themeIndex - 1)];
-  const local =
-    themeIndex === 0 ? 1 : Math.max(0, Math.min(1, pos - themeIndex));
-  const eased = 1 - Math.pow(1 - local, 3);
-  const bg = mixHex(previous.bg, current.bg, eased);
-  const isLightCanvas = luminance(bg) > 0.56;
-
-  return {
-    palette: {
-      ...current,
-      bg,
-      gradientStart: mixHex(previous.gradientStart, current.gradientStart, eased),
-      gradientEnd: mixHex(previous.gradientEnd, current.gradientEnd, eased),
-      accent: mixHex(previous.accent, current.accent, eased),
-      secondaryAccent: mixHex(
-        previous.secondaryAccent,
-        current.secondaryAccent,
-        eased
-      ),
-      ink: isLightCanvas ? "#111827" : "#F5EFFA",
-      sub: isLightCanvas ? "#4B5563" : "#C1B2CF",
-    },
-    themeIndex,
-    isLightCanvas,
-  };
-};
 
 export const IOS18_FONT =
   '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
