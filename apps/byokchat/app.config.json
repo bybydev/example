@@ -31,6 +31,10 @@
       "enabled": true,
       "formats": ["portrait", "landscape", "square"]
     },
+    "ios-1-8-promo-v2": {
+      "enabled": true,
+      "formats": ["landscape"]
+    },
     "promo": {
       "enabled": true,
       "formats": ["portrait", "landscape", "square"],

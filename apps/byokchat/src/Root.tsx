@@ -21,6 +21,8 @@ import {
 import { BYOKCHAT_THEME } from "./theme";
 import { ByokIos18PromoVideo } from "./videos/ios18/Video";
 import { PROMO_FPS, PROMO_TOTAL_FRAMES } from "./videos/ios18/theme";
+import { ByokIos18PromoV2Video } from "./videos/ios18v2/Video";
+import { V2_FPS, V2_TOTAL_FRAMES } from "./videos/ios18v2/theme";
 import { Video as ByokPromoVideo } from "./videos/promo/Video";
 import { timeline as promoTimeline } from "./videos/promo/timeline";
 
@@ -78,6 +80,13 @@ const VIDEOS = [
     durationInFrames: PROMO_TOTAL_FRAMES,
     fps: PROMO_FPS,
     formats: ["portrait", "landscape", "square"],
+  }),
+  createVideoTarget({
+    id: "ios-1-8-promo-v2",
+    component: ByokIos18PromoV2Video,
+    durationInFrames: V2_TOTAL_FRAMES,
+    fps: V2_FPS,
+    formats: ["landscape"],
   }),
   createVideoTarget({
     id: "promo",

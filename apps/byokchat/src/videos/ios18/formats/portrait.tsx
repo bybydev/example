@@ -18,12 +18,15 @@ import {
   FilmTitle,
   FramedPhone,
   LiveChatCard,
+  LockGlyph,
   McpApprovalRow,
   PrivacyPillarList,
   RawCropCard,
   SfxCue,
+  SparkGlyph,
   SpotlightProviderBadge,
   ThemeSwatchPills,
+  VaultCore,
 } from "../components";
 import {
   HOOK_FLASH_SCREENS,
@@ -38,8 +41,8 @@ import {
   AUBERGINE,
   IOS18_FONT,
   IOS18_MONO,
-  MORPH_THEMES,
   SCENE_TIMING,
+  morphThemeAt,
 } from "../theme";
 
 /* -------------------------------------------------------------------------- */
@@ -49,37 +52,37 @@ const PortraitHook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const introFadeOut = interpolate(frame, [56, 65], [1, 0], clamp);
-  const inFlash = frame >= 64 && frame < 92;
+  const introFadeOut = interpolate(frame, [60, 69], [1, 0], clamp);
+  const inFlash = frame >= 68 && frame < 96;
   const flashIdx = Math.min(
     HOOK_FLASH_SCREENS.length - 1,
-    Math.max(0, Math.floor((frame - 64) / 7))
+    Math.max(0, Math.floor((frame - 68) / 7))
   );
-  const flashLocal = (frame - 64) % 7;
+  const flashLocal = (frame - 68) % 7;
   const flashScale = interpolate(flashLocal, [0, 6], [1.08, 1.0], clamp);
 
   const heroP = spring({
-    frame: frame - 92,
+    frame: frame - 96,
     fps,
     config: { damping: 14, stiffness: 150, mass: 0.85 },
   });
-  const heroFloat = Math.sin(((frame - 92) / 30) * 1.8) * 8;
-  const heroOpacity = interpolate(frame, [90, 96], [0, 1], clamp);
+  const heroFloat = Math.sin(((frame - 96) / 30) * 1.8) * 8;
+  const heroOpacity = interpolate(frame, [94, 100], [0, 1], clamp);
 
   return (
     <BeatTransition duration={180} enter="none" exit="whip-left">
       <SfxCue name="bass-drop" at={4} volume={0.34} />
-      <SfxCue name="pop-in" at={22} volume={0.28} />
-      <SfxCue name="chime-positive" at={38} volume={0.32} />
-      <SfxCue name="camera-shutter" at={64} volume={0.26} />
-      <SfxCue name="tick-digital" at={71} volume={0.24} />
-      <SfxCue name="tick-digital" at={78} volume={0.24} />
-      <SfxCue name="tick-digital" at={85} volume={0.24} />
-      <SfxCue name="whoosh-fast" at={90} volume={0.38} />
-      <SfxCue name="magnetic-snap" at={96} volume={0.32} />
+      <SfxCue name="pop-in" at={20} volume={0.28} />
+      <SfxCue name="chime-positive" at={34} volume={0.32} />
+      <SfxCue name="camera-shutter" at={68} volume={0.26} />
+      <SfxCue name="tick-digital" at={75} volume={0.24} />
+      <SfxCue name="tick-digital" at={82} volume={0.24} />
+      <SfxCue name="tick-digital" at={89} volume={0.24} />
+      <SfxCue name="whoosh-fast" at={94} volume={0.38} />
+      <SfxCue name="magnetic-snap" at={100} volume={0.32} />
 
       {/* Phase 1: Pure Vertical Typographic Tension */}
-      {frame < 68 ? (
+      {frame < 72 ? (
         <AbsoluteFill
           style={{
             alignItems: "center",
@@ -104,9 +107,9 @@ const PortraitHook: React.FC = () => {
                 <div
                   key={item.text}
                   style={{
-                    fontSize: item.accent ? 96 : 108,
+                    fontSize: item.accent ? 86 : 108,
                     lineHeight: 1.02,
-                    fontWeight: 900,
+                    fontWeight: 800,
                     letterSpacing: -3.8,
                     opacity: op,
                     transform: `translateY(${(1 - p) * 38}px) scale(${0.9 + 0.1 * p})`,
@@ -156,7 +159,7 @@ const PortraitHook: React.FC = () => {
       ) : null}
 
       {/* Phase 3: Clean Vertical Hero Reveal — zero tag clutter */}
-      {frame >= 90 ? (
+      {frame >= 94 ? (
         <AbsoluteFill
           style={{
             flexDirection: "column",
@@ -207,7 +210,7 @@ const PortraitHook: React.FC = () => {
                 margin: 0,
                 fontSize: 102,
                 lineHeight: 0.99,
-                fontWeight: 900,
+                fontWeight: 800,
                 letterSpacing: -3.8,
                 color: AUBERGINE.ink,
               }}
@@ -265,23 +268,23 @@ const PortraitLiveChat: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const swapP = interpolate(frame, [110, 124], [0, 1], { ...clamp, easing: easeOut });
-  const phoneB = spring({ frame: frame - 118, fps, config: { damping: 15, stiffness: 150, mass: 0.8 } });
-  const crop1 = spring({ frame: frame - 132, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
-  const crop2 = spring({ frame: frame - 148, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
-  const crop3 = spring({ frame: frame - 164, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const swapP = interpolate(frame, [116, 130], [0, 1], { ...clamp, easing: easeOut });
+  const phoneB = spring({ frame: frame - 124, fps, config: { damping: 15, stiffness: 150, mass: 0.8 } });
+  const crop1 = spring({ frame: frame - 138, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const crop2 = spring({ frame: frame - 154, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const crop3 = spring({ frame: frame - 170, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
   const floatY = Math.sin((frame / 30) * 2.1) * 6;
 
   return (
     <BeatTransition duration={225} enter="whip-left" exit="whip-left">
       <SfxCue name="whoosh-soft" at={2} volume={0.28} />
-      <SfxCue name="click-subtle" at={36} volume={0.34} />
-      <SfxCue name="pop-in" at={48} volume={0.28} />
-      <SfxCue name="data-blip" at={62} volume={0.26} />
-      <SfxCue name="whoosh-fast" at={112} volume={0.36} />
-      <SfxCue name="pop-in" at={132} volume={0.28} />
-      <SfxCue name="pop-in" at={148} volume={0.28} />
-      <SfxCue name="chime-positive" at={164} volume={0.32} />
+      <SfxCue name="click-subtle" at={34} volume={0.34} />
+      <SfxCue name="pop-in" at={42} volume={0.28} />
+      <SfxCue name="data-blip" at={50} volume={0.26} />
+      <SfxCue name="whoosh-fast" at={116} volume={0.36} />
+      <SfxCue name="pop-in" at={138} volume={0.28} />
+      <SfxCue name="pop-in" at={154} volume={0.28} />
+      <SfxCue name="chime-positive" at={170} volume={0.32} />
 
       {/* Part A: Minimal whisper title + giant full-height live SwiftUI chat */}
       {swapP < 0.98 ? (
@@ -327,7 +330,7 @@ const PortraitLiveChat: React.FC = () => {
         >
           <FilmTitle
             align="center"
-            size={78}
+            size={70}
             lines={["Not just text.", "Diagrams, tables & math."]}
             delay={116}
             style={{
@@ -468,7 +471,7 @@ const PortraitProviders: React.FC = () => {
               style={{
                 fontSize: 78,
                 lineHeight: 1.04,
-                fontWeight: 900,
+                fontWeight: 800,
                 letterSpacing: -3.0,
                 opacity: interpolate(p, [0, 0.4], [0, 1], clamp),
                 transform: `translateY(${(1 - p) * 26}px)`,
@@ -543,7 +546,9 @@ const PortraitTools: React.FC = () => {
       <SfxCue name="pop-in" at={138} volume={0.24} />
       <SfxCue name="pop-in" at={150} volume={0.24} />
       <SfxCue name="pop-in" at={162} volume={0.24} />
-      <SfxCue name="chime-positive" at={178} volume={0.3} />
+      <SfxCue name="pop-in" at={174} volume={0.24} />
+      <SfxCue name="pop-in" at={186} volume={0.24} />
+      <SfxCue name="chime-positive" at={194} volume={0.28} />
 
       {/* Part A: Pure Oversized v1.8 Toggles (No phone!) */}
       {swapP < 0.98 ? (
@@ -575,11 +580,13 @@ const PortraitTools: React.FC = () => {
               position: "absolute",
               left: 56,
               right: 56,
-              top: 410,
-              bottom: 66,
+              top: 380,
+              bottom: 56,
+              display: "flex",
+              alignItems: "center",
             }}
           >
-            <BuiltInToolsSheet density="large" style={{ width: "100%", height: "100%" }} />
+            <BuiltInToolsSheet density="large" style={{ width: "100%" }} />
           </div>
         </AbsoluteFill>
       ) : null}
@@ -612,13 +619,13 @@ const PortraitTools: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              left: 256,
-              top: 330 + floatY,
+              left: 290,
+              top: 318 + floatY,
               zIndex: 2,
               transform: "rotate(-1.5deg)",
             }}
           >
-            <FramedPhone image="iOS/1.8/07-chat-tools.png" width={568} finish="burgundy" />
+            <FramedPhone image="iOS/1.8/07-chat-tools.png" width={500} finish="burgundy" />
           </div>
 
           <div
@@ -651,11 +658,11 @@ const PortraitWorkspaces: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const stepDuration = 54;
-  const activeIdx = Math.min(3, Math.floor(frame / stepDuration));
   const s1 = spring({ frame: frame - stepDuration, fps, config: { damping: 16, stiffness: 145, mass: 0.85 } });
   const s2 = spring({ frame: frame - stepDuration * 2, fps, config: { damping: 16, stiffness: 145, mass: 0.85 } });
   const s3 = spring({ frame: frame - stepDuration * 3, fps, config: { damping: 16, stiffness: 145, mass: 0.85 } });
   const focusPos = s1 + s2 + s3;
+  const activeIdx = Math.min(3, Math.round(focusPos));
   const current = WORKSPACE_SLIDES[activeIdx];
   const floatY = Math.sin((frame / 30) * 2.0) * 6;
 
@@ -823,12 +830,19 @@ const PortraitThemesPrivacy: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const swapP = interpolate(frame, [118, 132], [0, 1], { ...clamp, easing: easeOut });
-  const themeIdx = Math.min(MORPH_THEMES.length - 1, Math.floor(Math.max(0, frame - 6) / 19));
-  const activeTheme = MORPH_THEMES[themeIdx];
-  const isLight = !activeTheme.isDark;
+  const {
+    palette: activeTheme,
+    themeIndex: themeIdx,
+    isLightCanvas: isLight,
+  } = morphThemeAt(frame);
+  const titleSpring = spring({
+    frame: frame - (6 + themeIdx * 19),
+    fps,
+    config: { damping: 14, stiffness: 190, mass: 0.7 },
+  });
   const floatY = Math.sin((frame / 30) * 1.9) * 6;
   const beamP = interpolate((frame - 134) % 45, [0, 44], [0, 1], clamp);
-  const vaultSpring = spring({ frame: frame - 132, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
+  const vaultSpring = spring({ frame: frame - 138, fps, config: { damping: 14, stiffness: 170, mass: 0.75 } });
 
   return (
     <BeatTransition duration={240} enter="whip-left" exit="zoom-out">
@@ -878,10 +892,12 @@ const PortraitThemesPrivacy: React.FC = () => {
             <div
               style={{
                 fontSize: 124,
-                fontWeight: 900,
+                fontWeight: 800,
                 lineHeight: 0.95,
                 letterSpacing: -4.8,
                 color: activeTheme.ink,
+                opacity: interpolate(titleSpring, [0, 0.45], [0, 1], clamp),
+                transform: `translateY(${(1 - titleSpring) * 20}px) scale(${0.9 + 0.1 * titleSpring})`,
               }}
             >
               {activeTheme.title}.
@@ -943,20 +959,26 @@ const PortraitThemesPrivacy: React.FC = () => {
               position: "absolute",
               left: 56,
               right: 56,
-              top: 374,
-              bottom: 62,
-              borderRadius: 42,
-              background: "linear-gradient(160deg, #1E1728 0%, #14101D 60%, #0D1524 100%)",
-              border: "2px solid rgba(52, 211, 153, 0.36)",
-              boxShadow: "0 36px 96px rgba(0,0,0,0.66), 0 0 60px rgba(52,211,153,0.14)",
-              padding: 46,
-              boxSizing: "border-box",
+              top: 372,
+              bottom: 300,
               display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              transform: `scale(${0.92 + 0.08 * vaultSpring})`,
             }}
           >
+            <div
+              style={{
+                width: "100%",
+                borderRadius: 42,
+                background: "linear-gradient(160deg, #1E1728 0%, #14101D 60%, #0D1524 100%)",
+                border: "2px solid rgba(52, 211, 153, 0.36)",
+                boxShadow: "0 36px 96px rgba(0,0,0,0.66), 0 0 60px rgba(52,211,153,0.14)",
+                padding: 46,
+                boxSizing: "border-box",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                transform: `scale(${0.92 + 0.08 * vaultSpring})`,
+              }}
+            >
             <div
               style={{
                 display: "flex",
@@ -980,12 +1002,11 @@ const PortraitThemesPrivacy: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 40,
                     color: "#EAD8FF",
                     fontWeight: 800,
                   }}
                 >
-                  ⌘
+                  <LockGlyph size={42} color="#EAD8FF" />
                 </div>
                 <div>
                   <div style={{ fontSize: 30, fontWeight: 800, color: AUBERGINE.ink }}>
@@ -1059,12 +1080,11 @@ const PortraitThemesPrivacy: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 38,
                     color: "#6EE7B7",
                     fontWeight: 800,
                   }}
                 >
-                  ✦
+                  <SparkGlyph size={38} color="#6EE7B7" />
                 </div>
                 <div>
                   <div style={{ fontSize: 30, fontWeight: 800, color: AUBERGINE.ink }}>
@@ -1077,7 +1097,10 @@ const PortraitThemesPrivacy: React.FC = () => {
               </div>
             </div>
 
+            <VaultCore size={190} />
+
             <PrivacyPillarList density="large" />
+            </div>
           </div>
         </AbsoluteFill>
       ) : null}
@@ -1124,7 +1147,7 @@ const PortraitFinale: React.FC = () => {
           <div
             style={{
               fontSize: 130,
-              fontWeight: 900,
+              fontWeight: 800,
               letterSpacing: -4.4,
               lineHeight: 0.95,
               color: beat.accent,
@@ -1216,7 +1239,7 @@ const PortraitFinale: React.FC = () => {
             <div
               style={{
                 fontSize: 116,
-                fontWeight: 900,
+                fontWeight: 800,
                 letterSpacing: -3.8,
                 lineHeight: 1.0,
                 color: AUBERGINE.ink,
@@ -1262,7 +1285,7 @@ const PortraitFinale: React.FC = () => {
               background: "linear-gradient(135deg, #FFFFFF 0%, #EAD8FF 100%)",
               color: "#130E1B",
               fontSize: 34,
-              fontWeight: 900,
+              fontWeight: 800,
               letterSpacing: -0.5,
               boxShadow:
                 "0 24px 64px rgba(183, 131, 242, 0.45), 0 0 0 1.5px rgba(255,255,255,0.6)",
@@ -1270,7 +1293,7 @@ const PortraitFinale: React.FC = () => {
               transform: `translateY(${(1 - ctaBtnP) * 26}px) scale(${frame > 120 ? ctaPulse : 0.9 + 0.1 * ctaBtnP})`,
             }}
           >
-            Download on the App Store
+            Available on the App Store
           </div>
 
           <div

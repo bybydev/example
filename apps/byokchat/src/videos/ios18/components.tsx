@@ -288,7 +288,7 @@ export const FilmTitle: React.FC<{
           margin: 0,
           fontSize: size,
           lineHeight: 1.02,
-          fontWeight: 850,
+          fontWeight: 800,
           letterSpacing: size >= 70 ? -3.0 : -2.0,
           color: ink,
         }}
@@ -455,6 +455,146 @@ export const SfxCue: React.FC<{
   <SharedSfx name={name} from={at} volume={volume} />
 );
 
+/** Inline shield + lock glyph (Apple Keychain / on-device vault). */
+export const KeychainGlyph: React.FC<{
+  size?: number;
+  color?: string;
+}> = ({ size = 40, color = "#6EE7B7" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+    <path
+      d="M12 2.4 4.4 5.4v5.9c0 4.6 3.1 8.8 7.6 10.3 4.5-1.5 7.6-5.7 7.6-10.3V5.4L12 2.4Z"
+      stroke={color}
+      strokeWidth="1.7"
+      strokeLinejoin="round"
+    />
+    <rect
+      x="8.1"
+      y="11.1"
+      width="7.8"
+      height="6.4"
+      rx="1.6"
+      stroke={color}
+      strokeWidth="1.6"
+    />
+    <path
+      d="M9.6 11.1V9.5a2.4 2.4 0 0 1 4.8 0v1.6"
+      stroke={color}
+      strokeWidth="1.6"
+      strokeLinecap="round"
+    />
+    <circle cx="12" cy="14.2" r="1.05" fill={color} />
+  </svg>
+);
+
+/** Animated vault core emblem that fills the privacy panel between pipeline and pillars. */
+export const VaultCore: React.FC<{
+  size?: number;
+  style?: React.CSSProperties;
+}> = ({ size = 180, style }) => {
+  const frame = useCurrentFrame();
+  const pulse = 0.5 + 0.5 * Math.sin((frame / 30) * 2.4);
+  const rot = (frame * 0.85) % 360;
+  const dotAngle = (frame * 1.9) % 360;
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: 0,
+        ...style,
+      }}
+    >
+      <div style={{ position: "relative", width: size, height: size }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: -size * 0.2,
+            borderRadius: "50%",
+            background: `radial-gradient(circle, rgba(52,211,153,${0.15 + 0.1 * pulse}) 0%, rgba(110,139,255,${0.09 + 0.06 * pulse}) 44%, transparent 72%)`,
+            filter: "blur(10px)",
+          }}
+        />
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 200 200"
+          style={{ position: "absolute", inset: 0, transform: `rotate(${rot}deg)` }}
+        >
+          <circle
+            cx="100"
+            cy="100"
+            r="94"
+            fill="none"
+            stroke="rgba(52,211,153,0.34)"
+            strokeWidth="1.4"
+            strokeDasharray="3 9"
+            strokeLinecap="round"
+          />
+        </svg>
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 200 200"
+          style={{ position: "absolute", inset: 0, transform: `rotate(${-rot * 0.6}deg)` }}
+        >
+          <circle
+            cx="100"
+            cy="100"
+            r="77"
+            fill="none"
+            stroke="rgba(110,139,255,0.28)"
+            strokeWidth="1.4"
+            strokeDasharray="24 16"
+            strokeLinecap="round"
+          />
+        </svg>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            transform: `rotate(${dotAngle}deg)`,
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: size * 0.03,
+              width: Math.max(5, size * 0.032),
+              height: Math.max(5, size * 0.032),
+              marginLeft: -Math.max(5, size * 0.032) / 2,
+              borderRadius: 999,
+              background: "#6EE7B7",
+              boxShadow: "0 0 12px rgba(110,231,183,0.9)",
+            }}
+          />
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: size * 0.46,
+            height: size * 0.46,
+            transform: "translate(-50%, -50%)",
+            borderRadius: size * 0.14,
+            background: "linear-gradient(160deg, #1A2C2A 0%, #141E30 100%)",
+            border: "1.5px solid rgba(52,211,153,0.55)",
+            boxShadow: `0 16px 40px rgba(0,0,0,0.5), 0 0 28px rgba(52,211,153,${0.16 + 0.14 * pulse})`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <KeychainGlyph size={size * 0.24} color="#6EE7B7" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 /* -------------------------------------------------------------------------- */
 /*  Reusable High-Craft SwiftUI / Motion Modules                              */
 /* -------------------------------------------------------------------------- */
@@ -466,25 +606,25 @@ export const LiveChatCard: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const typedPrompt = typed(CHAT_PROMPT_TEXT, frame, 6, 42);
-  const sent = frame >= 36;
+  const typedPrompt = typed(CHAT_PROMPT_TEXT, frame, 4, 66);
+  const sent = frame >= 34;
   const msgSpring = spring({
-    frame: frame - 36,
+    frame: frame - 34,
     fps,
     config: { damping: 15, stiffness: 180, mass: 0.7 },
   });
   const reasonSpring = spring({
-    frame: frame - 48,
+    frame: frame - 42,
     fps,
     config: { damping: 16, stiffness: 165, mass: 0.7 },
   });
   const answerSpring = spring({
-    frame: frame - 62,
+    frame: frame - 50,
     fps,
     config: { damping: 16, stiffness: 160, mass: 0.75 },
   });
   const codeSpring = spring({
-    frame: frame - 82,
+    frame: frame - 84,
     fps,
     config: { damping: 16, stiffness: 150, mass: 0.8 },
   });
@@ -565,10 +705,11 @@ export const LiveChatCard: React.FC<{
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 15,
               }}
             >
-              ▲
+              <svg width={isLarge ? 14 : 12} height={isLarge ? 14 : 12} viewBox="0 0 14 12" fill="none">
+                <path d="M7 1L13 11H1L7 1Z" fill="#60A5FA" />
+              </svg>
             </span>
             <span>Product Launch</span>
           </div>
@@ -585,7 +726,7 @@ export const LiveChatCard: React.FC<{
               color: "#EAD8FF",
             }}
           >
-            Claude 5.5
+            Claude Sonnet 5.5
           </div>
         </div>
 
@@ -612,7 +753,7 @@ export const LiveChatCard: React.FC<{
           </div>
         ) : null}
 
-        {frame >= 48 ? (
+        {frame >= 42 ? (
           <div
             style={{
               opacity: interpolate(reasonSpring, [0, 0.5], [0, 1], clamp),
@@ -631,7 +772,16 @@ export const LiveChatCard: React.FC<{
                 marginBottom: 10,
               }}
             >
-              <span style={{ color: AUBERGINE.accent }}>✦</span>
+              <span
+                style={{
+                  display: "inline-block",
+                  width: isLarge ? 13 : 10,
+                  height: isLarge ? 13 : 10,
+                  background: AUBERGINE.accent,
+                  transform: "rotate(45deg)",
+                  borderRadius: 2,
+                }}
+              />
               <span>Thought for 3s · 2 tools ›</span>
             </div>
             <div style={{ display: "flex", gap: 12 }}>
@@ -652,14 +802,19 @@ export const LiveChatCard: React.FC<{
                     fontWeight: 700,
                   }}
                 >
-                  ✓ {tool.label}
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 6.5L5 9.5L10 3" stroke={tool.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {tool.label}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
         ) : null}
 
-        {frame >= 62 ? (
+        {frame >= 50 ? (
           <div
             style={{
               opacity: interpolate(answerSpring, [0, 0.5], [0, 1], clamp),
@@ -687,15 +842,15 @@ export const LiveChatCard: React.FC<{
             >
               <StreamText
                 text={CHAT_ANSWER_TEXT}
-                start={64}
-                wps={15}
+                start={52}
+                wps={21}
                 cursorColor={AUBERGINE.accent}
               />
             </div>
           </div>
         ) : null}
 
-        {frame >= 82 ? (
+        {frame >= 84 ? (
           <div
             style={{
               borderRadius: 22,
@@ -717,7 +872,7 @@ export const LiveChatCard: React.FC<{
                 color: AUBERGINE.sub,
               }}
             >
-              <span>● SWIFT</span>
+              <span>• SWIFT</span>
               <span>Copy</span>
             </div>
             <div
@@ -784,7 +939,7 @@ export const LiveChatCard: React.FC<{
             alignItems: "center",
             justifyContent: "center",
             fontSize: isLarge ? 18 : 16,
-            fontWeight: 900,
+            fontWeight: 800,
           }}
         >
           ↑
@@ -1194,7 +1349,7 @@ export const AnalyticsHeroDeck: React.FC<{
   const spend = countUp(frame, 14, 48, 16.56);
   const tokens = countUp(frame, 18, 48, 1.22);
   const requests = Math.round(countUp(frame, 22, 42, 47));
-  const ttft = Math.round(countUp(frame, 26, 40, 760));
+  const reliability = Math.round(countUp(frame, 26, 40, 100));
   const shareBarP = interpolate(frame, [64, 98], [0, 1], {
     ...clamp,
     easing: easeOut,
@@ -1263,27 +1418,27 @@ export const AnalyticsHeroDeck: React.FC<{
       >
         {[
           {
-            label: "30-DAY SPEND",
+            label: "SPEND",
             value: `$${spend.toFixed(2)}`,
-            sub: "vs. $80+ in fixed subscriptions",
+            sub: "55.2% of $30.00 mo budget",
             color: "#B783F2",
           },
           {
             label: "TOKENS",
             value: `${tokens.toFixed(2)}M`,
-            sub: "1.06M in · 153K out",
+            sub: "1.06M in · 153.5K out",
             color: "#6E8BFF",
           },
           {
             label: "REQUESTS",
             value: String(requests),
-            sub: "15 chats · 9 tool calls",
+            sub: "15 chats · 9 tools",
             color: "#38BDF8",
           },
           {
-            label: "MEDIAN TTFT",
-            value: `${ttft} ms`,
-            sub: "89 tok/s · 100% success",
+            label: "RELIABILITY",
+            value: `${reliability}%`,
+            sub: "760 ms TTFT · 89.4 tok/s",
             color: "#34D399",
           },
         ].map((kpi) => (
@@ -1311,7 +1466,7 @@ export const AnalyticsHeroDeck: React.FC<{
               style={{
                 marginTop: 6,
                 fontSize: isLarge ? 56 : isCompact ? 36 : 44,
-                fontWeight: 900,
+                fontWeight: 800,
                 color: AUBERGINE.ink,
                 letterSpacing: -1.8,
               }}
@@ -1475,6 +1630,26 @@ export const AnalyticsHeroDeck: React.FC<{
     </div>
   );
 };
+
+export const LockGlyph: React.FC<{ size?: number; color?: string }> = ({
+  size = 40,
+  color = "currentColor",
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="5" y="10" width="14" height="10" rx="3" stroke={color} strokeWidth="2" />
+    <path d="M8 10V7a4 4 0 018 0v3" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    <circle cx="12" cy="15" r="1.6" fill={color} />
+  </svg>
+);
+
+export const SparkGlyph: React.FC<{ size?: number; color?: string }> = ({
+  size = 34,
+  color = "currentColor",
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill={color} />
+  </svg>
+);
 
 export const ThemeSwatchPills: React.FC<{
   activeIndex: number;
