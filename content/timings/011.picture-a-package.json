@@ -1,0 +1,747 @@
+{
+  "audio": "011.picture-a-package.mp3",
+  "paragraph": 11,
+  "text": "Picture a package registry, the service your tools contact to download dependencies. You allow a connection to that site. Now imagine the same site also accepts uploads. A rule that checks only the destination sees the same address in both cases. To make a decision about the contents of a request or which operation it performs, you need a check that understands more than the address.",
+  "transcript": "Picture a package registry, the service your tools contact to download dependencies. You allow a connection to that site. Now imagine the same site also accepts uploads. A rule that checks only the destination sees the same address in both cases. To make a decision about the contents of a request or which operation it performs, you need a check that understands more than the address.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 18.4,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Picture",
+      "start": 0.0,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.4,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "package",
+      "start": 0.56,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "registry,",
+      "start": 0.84,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "service",
+      "start": 1.68,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.98,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 2.14,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "contact",
+      "start": 2.38,
+      "end": 2.76,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.76,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "download",
+      "start": 3.02,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "dependencies.",
+      "start": 3.24,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 4.02,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "allow",
+      "start": 4.3,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.44,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "connection",
+      "start": 4.64,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.82,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 5.08,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "site.",
+      "start": 5.2,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "Now",
+      "start": 5.74,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "imagine",
+      "start": 6.22,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.56,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 6.68,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "site",
+      "start": 6.86,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 7.12,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "accepts",
+      "start": 7.32,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "uploads.",
+      "start": 7.62,
+      "end": 7.96,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 8.2,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 8.6,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.82,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 8.98,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 9.18,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.4,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "destination",
+      "start": 9.58,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "sees",
+      "start": 9.88,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.3,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 10.46,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "address",
+      "start": 10.68,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 10.98,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 11.18,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "cases.",
+      "start": 11.36,
+      "end": 11.74,
+      "match": "exact"
+    },
+    {
+      "word": "To",
+      "start": 11.98,
+      "end": 12.46,
+      "match": "exact"
+    },
+    {
+      "word": "make",
+      "start": 12.46,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.58,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "decision",
+      "start": 12.66,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 12.92,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.18,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "contents",
+      "start": 13.34,
+      "end": 13.7,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.7,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.92,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "request",
+      "start": 13.98,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 14.26,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 14.56,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "operation",
+      "start": 14.72,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 15.12,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "performs,",
+      "start": 15.34,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 15.9,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 16.14,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.3,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 16.38,
+      "end": 16.58,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 16.58,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "understands",
+      "start": 16.72,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 17.02,
+      "end": 17.4,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 17.4,
+      "end": 17.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.54,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "address.",
+      "start": 17.66,
+      "end": 17.92,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Picture",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "a",
+      "start": 0.4,
+      "end": 0.56
+    },
+    {
+      "word": "package",
+      "start": 0.56,
+      "end": 0.84
+    },
+    {
+      "word": "registry,",
+      "start": 0.84,
+      "end": 1.14
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.68
+    },
+    {
+      "word": "service",
+      "start": 1.68,
+      "end": 1.98
+    },
+    {
+      "word": "your",
+      "start": 1.98,
+      "end": 2.14
+    },
+    {
+      "word": "tools",
+      "start": 2.14,
+      "end": 2.38
+    },
+    {
+      "word": "contact",
+      "start": 2.38,
+      "end": 2.76
+    },
+    {
+      "word": "to",
+      "start": 2.76,
+      "end": 3.02
+    },
+    {
+      "word": "download",
+      "start": 3.02,
+      "end": 3.24
+    },
+    {
+      "word": "dependencies.",
+      "start": 3.24,
+      "end": 3.7
+    },
+    {
+      "word": "You",
+      "start": 4.02,
+      "end": 4.3
+    },
+    {
+      "word": "allow",
+      "start": 4.3,
+      "end": 4.44
+    },
+    {
+      "word": "a",
+      "start": 4.44,
+      "end": 4.64
+    },
+    {
+      "word": "connection",
+      "start": 4.64,
+      "end": 4.82
+    },
+    {
+      "word": "to",
+      "start": 4.82,
+      "end": 5.08
+    },
+    {
+      "word": "that",
+      "start": 5.08,
+      "end": 5.2
+    },
+    {
+      "word": "site.",
+      "start": 5.2,
+      "end": 5.46
+    },
+    {
+      "word": "Now",
+      "start": 5.74,
+      "end": 6.22
+    },
+    {
+      "word": "imagine",
+      "start": 6.22,
+      "end": 6.56
+    },
+    {
+      "word": "the",
+      "start": 6.56,
+      "end": 6.68
+    },
+    {
+      "word": "same",
+      "start": 6.68,
+      "end": 6.86
+    },
+    {
+      "word": "site",
+      "start": 6.86,
+      "end": 7.12
+    },
+    {
+      "word": "also",
+      "start": 7.12,
+      "end": 7.32
+    },
+    {
+      "word": "accepts",
+      "start": 7.32,
+      "end": 7.62
+    },
+    {
+      "word": "uploads.",
+      "start": 7.62,
+      "end": 7.96
+    },
+    {
+      "word": "A",
+      "start": 8.2,
+      "end": 8.6
+    },
+    {
+      "word": "rule",
+      "start": 8.6,
+      "end": 8.82
+    },
+    {
+      "word": "that",
+      "start": 8.82,
+      "end": 8.98
+    },
+    {
+      "word": "checks",
+      "start": 8.98,
+      "end": 9.18
+    },
+    {
+      "word": "only",
+      "start": 9.18,
+      "end": 9.4
+    },
+    {
+      "word": "the",
+      "start": 9.4,
+      "end": 9.58
+    },
+    {
+      "word": "destination",
+      "start": 9.58,
+      "end": 9.88
+    },
+    {
+      "word": "sees",
+      "start": 9.88,
+      "end": 10.3
+    },
+    {
+      "word": "the",
+      "start": 10.3,
+      "end": 10.46
+    },
+    {
+      "word": "same",
+      "start": 10.46,
+      "end": 10.68
+    },
+    {
+      "word": "address",
+      "start": 10.68,
+      "end": 10.98
+    },
+    {
+      "word": "in",
+      "start": 10.98,
+      "end": 11.18
+    },
+    {
+      "word": "both",
+      "start": 11.18,
+      "end": 11.36
+    },
+    {
+      "word": "cases.",
+      "start": 11.36,
+      "end": 11.74
+    },
+    {
+      "word": "To",
+      "start": 11.98,
+      "end": 12.46
+    },
+    {
+      "word": "make",
+      "start": 12.46,
+      "end": 12.58
+    },
+    {
+      "word": "a",
+      "start": 12.58,
+      "end": 12.66
+    },
+    {
+      "word": "decision",
+      "start": 12.66,
+      "end": 12.92
+    },
+    {
+      "word": "about",
+      "start": 12.92,
+      "end": 13.18
+    },
+    {
+      "word": "the",
+      "start": 13.18,
+      "end": 13.34
+    },
+    {
+      "word": "contents",
+      "start": 13.34,
+      "end": 13.7
+    },
+    {
+      "word": "of",
+      "start": 13.7,
+      "end": 13.92
+    },
+    {
+      "word": "a",
+      "start": 13.92,
+      "end": 13.98
+    },
+    {
+      "word": "request",
+      "start": 13.98,
+      "end": 14.26
+    },
+    {
+      "word": "or",
+      "start": 14.26,
+      "end": 14.56
+    },
+    {
+      "word": "which",
+      "start": 14.56,
+      "end": 14.72
+    },
+    {
+      "word": "operation",
+      "start": 14.72,
+      "end": 15.12
+    },
+    {
+      "word": "it",
+      "start": 15.12,
+      "end": 15.34
+    },
+    {
+      "word": "performs,",
+      "start": 15.34,
+      "end": 15.6
+    },
+    {
+      "word": "you",
+      "start": 15.9,
+      "end": 16.14
+    },
+    {
+      "word": "need",
+      "start": 16.14,
+      "end": 16.3
+    },
+    {
+      "word": "a",
+      "start": 16.3,
+      "end": 16.38
+    },
+    {
+      "word": "check",
+      "start": 16.38,
+      "end": 16.58
+    },
+    {
+      "word": "that",
+      "start": 16.58,
+      "end": 16.72
+    },
+    {
+      "word": "understands",
+      "start": 16.72,
+      "end": 17.02
+    },
+    {
+      "word": "more",
+      "start": 17.02,
+      "end": 17.4
+    },
+    {
+      "word": "than",
+      "start": 17.4,
+      "end": 17.54
+    },
+    {
+      "word": "the",
+      "start": 17.54,
+      "end": 17.66
+    },
+    {
+      "word": "address.",
+      "start": 17.66,
+      "end": 17.92
+    }
+  ]
+}

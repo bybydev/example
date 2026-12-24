@@ -1,0 +1,808 @@
+{
+  "audio": "016.sometimes-you-can.mp3",
+  "paragraph": 16,
+  "text": "Sometimes you can put a decision right next to the service that understands it. Take the hosted version of Claude Code that Anthropic described in its engineering post. When the agent pushes code, a proxy checks the repository and branch. It can reject a push to the wrong place before attaching the real Git Hub credential. The program inside gets a limited way to publish changes while the broader authority stays outside.",
+  "transcript": "Sometimes you can put a decision right next to the service that understands it. Take the hosted version of Claude code that Anthropic described in its engineering post. When the agent pushes code, a proxy checks the repository and branch. It can reject a push to the wrong place before attaching the real GitHub credential. The program inside gets a limited way to publish changes while the broader authority stays outside.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 20.16,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Sometimes",
+      "start": 0.0,
+      "end": 0.44,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.44,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 0.68,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "put",
+      "start": 0.76,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.9,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "decision",
+      "start": 0.98,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 1.22,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 1.46,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.62,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.78,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "service",
+      "start": 1.82,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.1,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "understands",
+      "start": 2.26,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 2.58,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "Take",
+      "start": 3.04,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.6,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "hosted",
+      "start": 3.78,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 4.06,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 4.38,
+      "end": 4.62,
+      "match": "exact"
+    },
+    {
+      "word": "Claude",
+      "start": 4.62,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "Code",
+      "start": 4.94,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 5.1,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 5.44,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "described",
+      "start": 5.82,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 6.22,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 6.52,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 6.64,
+      "end": 6.94,
+      "match": "exact"
+    },
+    {
+      "word": "post.",
+      "start": 6.94,
+      "end": 7.26,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 7.56,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.08,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.22,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "pushes",
+      "start": 8.42,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "code,",
+      "start": 8.64,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.2,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "proxy",
+      "start": 9.44,
+      "end": 9.76,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 9.76,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.08,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "repository",
+      "start": 10.24,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.58,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "branch.",
+      "start": 11.0,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 11.56,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 11.9,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "reject",
+      "start": 11.98,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.28,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "push",
+      "start": 12.44,
+      "end": 12.58,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.58,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.72,
+      "end": 12.78,
+      "match": "exact"
+    },
+    {
+      "word": "wrong",
+      "start": 12.78,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "place",
+      "start": 13.02,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 13.34,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "attaching",
+      "start": 13.6,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.98,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 14.18,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "Git",
+      "start": 14.4,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "Hub",
+      "start": 14.54,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "credential.",
+      "start": 14.68,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 15.38,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 15.84,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 16.12,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 16.4,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.82,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "limited",
+      "start": 16.94,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "way",
+      "start": 17.12,
+      "end": 17.32,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.32,
+      "end": 17.48,
+      "match": "exact"
+    },
+    {
+      "word": "publish",
+      "start": 17.48,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "changes",
+      "start": 17.66,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 18.06,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.34,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "broader",
+      "start": 18.46,
+      "end": 18.68,
+      "match": "exact"
+    },
+    {
+      "word": "authority",
+      "start": 18.68,
+      "end": 19.0,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 19.0,
+      "end": 19.32,
+      "match": "exact"
+    },
+    {
+      "word": "outside.",
+      "start": 19.32,
+      "end": 19.66,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Sometimes",
+      "start": 0.0,
+      "end": 0.44
+    },
+    {
+      "word": "you",
+      "start": 0.44,
+      "end": 0.68
+    },
+    {
+      "word": "can",
+      "start": 0.68,
+      "end": 0.76
+    },
+    {
+      "word": "put",
+      "start": 0.76,
+      "end": 0.9
+    },
+    {
+      "word": "a",
+      "start": 0.9,
+      "end": 0.98
+    },
+    {
+      "word": "decision",
+      "start": 0.98,
+      "end": 1.22
+    },
+    {
+      "word": "right",
+      "start": 1.22,
+      "end": 1.46
+    },
+    {
+      "word": "next",
+      "start": 1.46,
+      "end": 1.62
+    },
+    {
+      "word": "to",
+      "start": 1.62,
+      "end": 1.78
+    },
+    {
+      "word": "the",
+      "start": 1.78,
+      "end": 1.82
+    },
+    {
+      "word": "service",
+      "start": 1.82,
+      "end": 2.1
+    },
+    {
+      "word": "that",
+      "start": 2.1,
+      "end": 2.26
+    },
+    {
+      "word": "understands",
+      "start": 2.26,
+      "end": 2.58
+    },
+    {
+      "word": "it.",
+      "start": 2.58,
+      "end": 2.9
+    },
+    {
+      "word": "Take",
+      "start": 3.04,
+      "end": 3.6
+    },
+    {
+      "word": "the",
+      "start": 3.6,
+      "end": 3.78
+    },
+    {
+      "word": "hosted",
+      "start": 3.78,
+      "end": 4.06
+    },
+    {
+      "word": "version",
+      "start": 4.06,
+      "end": 4.38
+    },
+    {
+      "word": "of",
+      "start": 4.38,
+      "end": 4.62
+    },
+    {
+      "word": "Claude",
+      "start": 4.62,
+      "end": 4.94
+    },
+    {
+      "word": "code",
+      "start": 4.94,
+      "end": 5.1
+    },
+    {
+      "word": "that",
+      "start": 5.1,
+      "end": 5.44
+    },
+    {
+      "word": "Anthropic",
+      "start": 5.44,
+      "end": 5.82
+    },
+    {
+      "word": "described",
+      "start": 5.82,
+      "end": 6.22
+    },
+    {
+      "word": "in",
+      "start": 6.22,
+      "end": 6.52
+    },
+    {
+      "word": "its",
+      "start": 6.52,
+      "end": 6.64
+    },
+    {
+      "word": "engineering",
+      "start": 6.64,
+      "end": 6.94
+    },
+    {
+      "word": "post.",
+      "start": 6.94,
+      "end": 7.26
+    },
+    {
+      "word": "When",
+      "start": 7.56,
+      "end": 8.08
+    },
+    {
+      "word": "the",
+      "start": 8.08,
+      "end": 8.22
+    },
+    {
+      "word": "agent",
+      "start": 8.22,
+      "end": 8.42
+    },
+    {
+      "word": "pushes",
+      "start": 8.42,
+      "end": 8.64
+    },
+    {
+      "word": "code,",
+      "start": 8.64,
+      "end": 8.98
+    },
+    {
+      "word": "a",
+      "start": 9.2,
+      "end": 9.44
+    },
+    {
+      "word": "proxy",
+      "start": 9.44,
+      "end": 9.76
+    },
+    {
+      "word": "checks",
+      "start": 9.76,
+      "end": 10.08
+    },
+    {
+      "word": "the",
+      "start": 10.08,
+      "end": 10.24
+    },
+    {
+      "word": "repository",
+      "start": 10.24,
+      "end": 10.58
+    },
+    {
+      "word": "and",
+      "start": 10.58,
+      "end": 11.0
+    },
+    {
+      "word": "branch.",
+      "start": 11.0,
+      "end": 11.32
+    },
+    {
+      "word": "It",
+      "start": 11.56,
+      "end": 11.9
+    },
+    {
+      "word": "can",
+      "start": 11.9,
+      "end": 11.98
+    },
+    {
+      "word": "reject",
+      "start": 11.98,
+      "end": 12.28
+    },
+    {
+      "word": "a",
+      "start": 12.28,
+      "end": 12.44
+    },
+    {
+      "word": "push",
+      "start": 12.44,
+      "end": 12.58
+    },
+    {
+      "word": "to",
+      "start": 12.58,
+      "end": 12.72
+    },
+    {
+      "word": "the",
+      "start": 12.72,
+      "end": 12.78
+    },
+    {
+      "word": "wrong",
+      "start": 12.78,
+      "end": 13.02
+    },
+    {
+      "word": "place",
+      "start": 13.02,
+      "end": 13.34
+    },
+    {
+      "word": "before",
+      "start": 13.34,
+      "end": 13.6
+    },
+    {
+      "word": "attaching",
+      "start": 13.6,
+      "end": 13.98
+    },
+    {
+      "word": "the",
+      "start": 13.98,
+      "end": 14.18
+    },
+    {
+      "word": "real",
+      "start": 14.18,
+      "end": 14.4
+    },
+    {
+      "word": "GitHub",
+      "start": 14.4,
+      "end": 14.68
+    },
+    {
+      "word": "credential.",
+      "start": 14.68,
+      "end": 15.04
+    },
+    {
+      "word": "The",
+      "start": 15.38,
+      "end": 15.84
+    },
+    {
+      "word": "program",
+      "start": 15.84,
+      "end": 16.12
+    },
+    {
+      "word": "inside",
+      "start": 16.12,
+      "end": 16.4
+    },
+    {
+      "word": "gets",
+      "start": 16.4,
+      "end": 16.82
+    },
+    {
+      "word": "a",
+      "start": 16.82,
+      "end": 16.94
+    },
+    {
+      "word": "limited",
+      "start": 16.94,
+      "end": 17.12
+    },
+    {
+      "word": "way",
+      "start": 17.12,
+      "end": 17.32
+    },
+    {
+      "word": "to",
+      "start": 17.32,
+      "end": 17.48
+    },
+    {
+      "word": "publish",
+      "start": 17.48,
+      "end": 17.66
+    },
+    {
+      "word": "changes",
+      "start": 17.66,
+      "end": 18.06
+    },
+    {
+      "word": "while",
+      "start": 18.06,
+      "end": 18.34
+    },
+    {
+      "word": "the",
+      "start": 18.34,
+      "end": 18.46
+    },
+    {
+      "word": "broader",
+      "start": 18.46,
+      "end": 18.68
+    },
+    {
+      "word": "authority",
+      "start": 18.68,
+      "end": 19.0
+    },
+    {
+      "word": "stays",
+      "start": 19.0,
+      "end": 19.32
+    },
+    {
+      "word": "outside.",
+      "start": 19.32,
+      "end": 19.66
+    }
+  ]
+}

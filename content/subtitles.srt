@@ -1,39 +1,674 @@
 1
-00:00:00,500 --> 00:00:01,367
-Welcome to this video.
+00:00:00,500 --> 00:00:02,400
+Your coding agent just
+finished running the tests.
 
 2
-00:00:01,967 --> 00:00:04,533
-Replace this hook paragraph with
-your real opening narration.
+00:00:02,567 --> 00:00:03,567
+Every single one passed.
 
 3
-00:00:07,500 --> 00:00:08,467
-Here is the main point.
+00:00:03,833 --> 00:00:05,700
+You open the report,
+scroll down a few lines,
 
 4
-00:00:08,733 --> 00:00:13,033
-Split your script into one paragraph
-per blank line so each paragraph maps to
+00:00:05,833 --> 00:00:06,867
+and see a message in bright red.
 
 5
-00:00:13,033 --> 00:00:15,767
-one voiceover clip and one
-Whisper timing sidecar.
+00:00:07,467 --> 00:00:08,133
+Permission denied.
 
 6
-00:00:17,467 --> 00:00:19,033
-If this helped, hit like,
+00:00:09,233 --> 00:00:10,833
+Something tried to read
+your private notes.
 
 7
-00:00:19,200 --> 00:00:20,300
-subscribe to Spokio Studio,
+00:00:11,100 --> 00:00:13,267
+And that red line might be
+the best news on the screen.
 
 8
-00:00:20,600 --> 00:00:21,600
-and drop a comment below.
+00:00:14,767 --> 00:00:15,833
+You clicked allow once.
 
 9
-00:00:22,000 --> 00:00:23,833
+00:00:15,833 --> 00:00:18,833
+So who decided that writing
+a test result was fine,
+
+10
+00:00:18,833 --> 00:00:20,633
+but reading a file was off limits?
+
+11
+00:00:20,633 --> 00:00:23,300
+To understand what an agent
+sandbox actually does,
+
+12
+00:00:23,300 --> 00:00:26,600
+follow that one click all the way down to
+the program that tried to open your notes.
+
+13
+00:00:29,633 --> 00:00:32,300
+Imagine you asked the agent
+to investigate a flaky test.
+
+14
+00:00:32,600 --> 00:00:35,700
+The project guide suggests collecting
+diagnostics with a helper program.
+
+15
+00:00:35,967 --> 00:00:36,700
+That sounds reasonable.
+
+16
+00:00:37,067 --> 00:00:40,467
+But anybody who can change the guide
+can influence what the agent does next.
+
+17
+00:00:40,767 --> 00:00:44,700
+When somebody plants instructions in material
+the agent reads to steer it away from
+
+18
+00:00:44,700 --> 00:00:46,367
+your goal, that's a prompt injection.
+
+19
+00:00:46,767 --> 00:00:48,467
+Here we'll assume the
+agent takes the suggestion.
+
+20
+00:00:49,833 --> 00:00:52,533
+The agent asks to run the test
+suite with diagnostics enabled.
+
+21
+00:00:52,767 --> 00:00:54,533
+You recognize the command and approve it.
+
+22
+00:00:54,633 --> 00:00:56,267
+That decision lets the program launch.
+
+23
+00:00:56,500 --> 00:00:59,933
+A few seconds later, the helper asks
+the operating system to open a file.
+
+24
+00:01:00,100 --> 00:01:01,633
+There's a second decision to make now.
+
+25
+00:01:01,800 --> 00:01:04,167
+Can this particular program
+read that particular file?
+
+26
+00:01:05,433 --> 00:01:07,533
+You could try asking a
+human about every operation.
+
+27
+00:01:08,100 --> 00:01:10,433
+Imagine how carefully you'd
+read the 50th prompt.
+
+28
+00:01:10,800 --> 00:01:12,400
+In its own use of Claude Code,
+
+29
+00:01:12,667 --> 00:01:16,533
+Anthropic reported 84%
+fewer permission prompts with sandboxing.
+
+30
+00:01:16,767 --> 00:01:18,200
+That's a measure of interruptions.
+
+31
+00:01:18,300 --> 00:01:20,400
+It tells us nothing about
+how many attacks succeeded.
+
+32
+00:01:20,667 --> 00:01:22,433
+So let's see what takes
+the place of those prompts.
+
+33
+00:01:24,500 --> 00:01:27,100
+A shell is a program that
+starts other programs.
+
+34
+00:01:27,467 --> 00:01:29,733
+In our example it starts the test runner,
+
+35
+00:01:29,867 --> 00:01:32,533
+which launches a helper to gather
+information about the machine.
+
+36
+00:01:33,000 --> 00:01:35,067
+Each running program is called a process.
+
+37
+00:01:35,533 --> 00:01:37,367
+The helper is a child of the runner.
+
+38
+00:01:37,667 --> 00:01:40,167
+If the restrictions only
+applied to that first shell,
+
+39
+00:01:40,333 --> 00:01:41,033
+we'd have a problem.
+
+40
+00:01:41,400 --> 00:01:44,267
+The program doing the actual
+reading sits two levels down.
+
+41
+00:01:45,600 --> 00:01:48,267
+In the shell sandbox Anthropic
+describes for Claude Code,
+
+42
+00:01:48,533 --> 00:01:52,133
+the operating system enforces restrictions
+that cover scripts and the programs they
+
+43
+00:01:52,133 --> 00:01:52,400
+start.
+
+44
+00:01:52,633 --> 00:01:55,533
+Let's give our imaginary project
+a very specific set of rules.
+
+45
+00:01:55,800 --> 00:01:58,767
+The tests can read the source code
+and the packages already on disk.
+
+46
+00:01:58,967 --> 00:02:02,067
+They can write to a dedicated output
+folder and a temporary directory.
+
+47
+00:02:02,433 --> 00:02:04,767
+Private notes sit outside
+everything we've made available.
+
+48
+00:02:06,133 --> 00:02:07,300
+Watch the first request.
+
+49
+00:02:08,267 --> 00:02:11,067
+The runner opens a new file in
+the output folder for writing.
+
+50
+00:02:11,267 --> 00:02:13,500
+That matches our rules,
+so the results get saved.
+
+51
+00:02:13,933 --> 00:02:17,067
+Now the helper looks for a list of recent
+projects in your personal notebook.
+
+52
+00:02:17,333 --> 00:02:19,167
+The operating system refuses to open it.
+
+53
+00:02:19,300 --> 00:02:21,200
+Our helper records the
+error and carries on.
+
+54
+00:02:21,400 --> 00:02:25,067
+We get both lines in the terminal without
+the agent ever having to recognize a bad
+
+55
+00:02:25,067 --> 00:02:25,300
+suggestion.
+
+56
+00:02:27,500 --> 00:02:29,000
+Open the report we just saved.
+
+57
+00:02:29,267 --> 00:02:30,667
+Even with the notebook protected,
+
+58
+00:02:30,933 --> 00:02:32,867
+there's plenty in here you
+might want to keep private.
+
+59
+00:02:33,533 --> 00:02:36,967
+The paths in a failure message can
+reveal the names of unreleased projects.
+
+60
+00:02:37,333 --> 00:02:41,033
+A helper that can read those paths might
+also try to send them to a diagnostics
+
+61
+00:02:41,033 --> 00:02:41,500
+service.
+
+62
+00:02:42,000 --> 00:02:43,800
+Our file rules have
+already done their job.
+
+63
+00:02:43,933 --> 00:02:45,333
+What handles that outgoing connection?
+
+64
+00:02:47,033 --> 00:02:50,233
+For this test run, all the packages
+we need are already on disk.
+
+65
+00:02:50,433 --> 00:02:52,800
+We can work offline and
+deny outgoing connections.
+
+66
+00:02:53,700 --> 00:02:56,667
+But suppose some part of the job
+genuinely needs the internet.
+
+67
+00:02:57,333 --> 00:02:59,433
+One design routes
+connections through a proxy,
+
+68
+00:02:59,600 --> 00:03:02,833
+a program outside the sandbox that
+checks where each connection is going.
+
+69
+00:03:03,500 --> 00:03:06,900
+Anthropic describes using this approach
+to limit which sites a shell command can
+
+70
+00:03:06,900 --> 00:03:07,267
+contact.
+
+71
+00:03:08,633 --> 00:03:09,767
+Picture a package registry,
+
+72
+00:03:10,033 --> 00:03:12,333
+the service your tools contact
+to download dependencies.
+
+73
+00:03:12,667 --> 00:03:14,100
+You allow a connection to that site.
+
+74
+00:03:14,367 --> 00:03:16,600
+Now imagine the same site
+also accepts uploads.
+
+75
+00:03:16,833 --> 00:03:20,367
+A rule that checks only the destination
+sees the same address in both cases.
+
+76
+00:03:20,600 --> 00:03:24,233
+To make a decision about the contents of
+a request or which operation it performs,
+
+77
+00:03:24,533 --> 00:03:26,567
+you need a check that understands
+more than the address.
+
+78
+00:03:28,433 --> 00:03:29,867
+There's a similar surprise with files.
+
+79
+00:03:30,400 --> 00:03:33,400
+Say you put the test suite in a Docker
+container and share your project folder with
+
+80
+00:03:33,400 --> 00:03:33,600
+it.
+
+81
+00:03:33,900 --> 00:03:35,300
+Docker calls this a bind mount.
+
+82
+00:03:35,500 --> 00:03:38,633
+It gives a program inside the container
+a view of the same files you see on your
+
+83
+00:03:38,633 --> 00:03:38,900
+computer.
+
+84
+00:03:39,600 --> 00:03:41,300
+Ordinary bind mounts
+are writable by default.
+
+85
+00:03:41,567 --> 00:03:42,700
+Change a line from inside,
+
+86
+00:03:42,967 --> 00:03:45,300
+hit save, and your editor on
+the host shows the change too.
+
+87
+00:03:46,733 --> 00:03:49,700
+Let's replay that edit with the
+source folder mounted as read-only.
+
+88
+00:03:50,000 --> 00:03:52,000
+This time the system rejects the change.
+
+89
+00:03:52,300 --> 00:03:54,533
+The tests can still read
+every file we've shared,
+
+90
+00:03:54,667 --> 00:03:56,867
+so any secrets in there are
+still exposed to the program.
+
+91
+00:03:57,200 --> 00:04:00,700
+We keep those out of the shared folder and
+give the runner a separate place to write
+
+92
+00:04:00,700 --> 00:04:01,000
+its report.
+
+93
+00:04:01,300 --> 00:04:04,800
+Even then, a program that can write the
+report can put misleading results in it.
+
+94
+00:04:06,633 --> 00:04:07,600
+Back to our private notebook.
+
+95
+00:04:08,000 --> 00:04:10,167
+We know what happened when
+the shell helper asked for it.
+
+96
+00:04:10,233 --> 00:04:11,467
+Keep the file, the agent,
+
+97
+00:04:11,567 --> 00:04:13,600
+and your original
+instructions exactly the same.
+
+98
+00:04:13,700 --> 00:04:14,400
+Just switch tools.
+
+99
+00:04:14,767 --> 00:04:17,967
+This time the agent uses a built-in file
+reader to open the notebook directly.
+
+100
+00:04:18,367 --> 00:04:19,400
+Can you predict the result?
+
+101
+00:04:19,700 --> 00:04:22,467
+Take a moment and trace the
+path from that tool to the file.
+
+102
+00:04:23,933 --> 00:04:27,333
+In Claude Code, the built-in reader
+runs in the application itself.
+
+103
+00:04:27,667 --> 00:04:29,500
+Its path goes around the shell sandbox.
+
+104
+00:04:29,967 --> 00:04:33,567
+Claude Code uses its own permission rules
+and mode to decide what the reader can
+
+105
+00:04:33,567 --> 00:04:33,833
+access.
+
+106
+00:04:34,167 --> 00:04:36,667
+If those allow the read and
+the application has access,
+
+107
+00:04:36,933 --> 00:04:38,067
+the agent can see the notes.
+
+108
+00:04:38,300 --> 00:04:39,667
+To keep that file private,
+
+109
+00:04:39,800 --> 00:04:40,667
+check both paths.
+
+110
+00:04:40,933 --> 00:04:43,400
+A denial on the first tells you
+very little about the second.
+
+111
+00:04:44,533 --> 00:04:47,433
+Sometimes you can put a decision right
+next to the service that understands it.
+
+112
+00:04:47,567 --> 00:04:51,467
+Take the hosted version of Claude Code
+that Anthropic described in its engineering
+
+113
+00:04:51,467 --> 00:04:51,800
+post.
+
+114
+00:04:52,100 --> 00:04:53,500
+When the agent pushes code,
+
+115
+00:04:53,733 --> 00:04:55,867
+a proxy checks the repository and branch.
+
+116
+00:04:56,100 --> 00:04:59,200
+It can reject a push to the wrong
+place before attaching the real GitHub
+
+117
+00:04:59,200 --> 00:04:59,567
+credential.
+
+118
+00:04:59,900 --> 00:05:03,533
+The program inside gets a limited way to
+publish changes while the broader authority
+
+119
+00:05:03,533 --> 00:05:04,200
+stays outside.
+
+120
+00:05:06,100 --> 00:05:08,333
+Now the tests stop because
+a package is missing.
+
+121
+00:05:08,633 --> 00:05:10,433
+The agent asks for internet access.
+
+122
+00:05:10,800 --> 00:05:13,133
+Before you click, ask
+which program needs it.
+
+123
+00:05:13,333 --> 00:05:15,467
+Could you fetch the missing
+package in a separate step?
+
+124
+00:05:15,767 --> 00:05:20,000
+In our example, we give the downloader
+access to the approved registry and a place
+
+125
+00:05:20,000 --> 00:05:20,733
+to store the package.
+
+126
+00:05:21,000 --> 00:05:23,733
+It has no reason to read the
+notebook or hold a publishing key.
+
+127
+00:05:24,800 --> 00:05:25,967
+Once the package is available,
+
+128
+00:05:26,233 --> 00:05:28,533
+close that network path and
+repeat the tests offline.
+
+129
+00:05:28,867 --> 00:05:30,233
+Check what actually changed.
+
+130
+00:05:30,400 --> 00:05:32,367
+If your agent also had
+permission to edit code,
+
+131
+00:05:32,567 --> 00:05:33,333
+review the diff.
+
+132
+00:05:33,600 --> 00:05:37,067
+Did it repair the bug, or did it quietly
+remove the assertion that caught it?
+
+133
+00:05:37,333 --> 00:05:39,400
+Both changes could turn
+a failing test green.
+
+134
+00:05:39,633 --> 00:05:42,967
+Even perfect enforcement of the file
+rules would let either edit through in a
+
+135
+00:05:42,967 --> 00:05:43,533
+writable project.
+
+136
+00:05:45,367 --> 00:05:48,333
+That green line and that red
+line make sense together now.
+
+137
+00:05:48,700 --> 00:05:50,700
+The test runner could write
+where we allowed it to.
+
+138
+00:05:50,833 --> 00:05:52,300
+The helper couldn't read our notes.
+
+139
+00:05:52,467 --> 00:05:53,800
+When you evaluate a sandbox,
+
+140
+00:05:54,100 --> 00:05:55,300
+pick a resource you care about,
+
+141
+00:05:55,467 --> 00:05:56,967
+trace every tool that can reach it,
+
+142
+00:05:57,033 --> 00:05:58,167
+and find the check on each path.
+
+143
+00:05:59,467 --> 00:06:01,733
+If this helped you
+understand agent sandboxing,
+
+144
+00:06:01,733 --> 00:06:03,967
+give the video a like and
+subscribe to Spokio Studio.
+
+145
+00:06:04,400 --> 00:06:06,567
+Which permission would you
+check first on your own machine?
+
+146
+00:06:06,933 --> 00:06:08,333
+Leave a comment and tell us why.
+
+147
+00:06:08,600 --> 00:06:10,633
 Thanks for watching, and
 see you in the next one.

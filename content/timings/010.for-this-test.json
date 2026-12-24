@@ -1,0 +1,736 @@
+{
+  "audio": "010.for-this-test.mp3",
+  "paragraph": 10,
+  "text": "For this test run, all the packages we need are already on disk. We can work offline and deny outgoing connections. But suppose some part of the job genuinely needs the internet. One design routes connections through a proxy, a program outside the sandbox that checks where each connection is going. Anthropic describes using this approach to limit which sites a shell command can contact.",
+  "transcript": "For this test run, all the packages we need are already on disk. We can work offline and deny outgoing connections. But suppose some part of the job genuinely needs the internet. One design routes connections through a proxy, a program outside the sandbox that checks where each connection is going. Anthropic describes using this approach to limit which sites a shell command can contact.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 20.8,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "For",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 0.42,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "run,",
+      "start": 0.64,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 1.04,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "packages",
+      "start": 1.58,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 1.88,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 2.12,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 2.32,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 2.46,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 2.72,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "disk.",
+      "start": 2.94,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "We",
+      "start": 3.4,
+      "end": 3.8,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 3.8,
+      "end": 3.92,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 3.92,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "offline",
+      "start": 4.06,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.38,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "deny",
+      "start": 4.82,
+      "end": 5.06,
+      "match": "exact"
+    },
+    {
+      "word": "outgoing",
+      "start": 5.06,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "connections.",
+      "start": 5.36,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "But",
+      "start": 6.66,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "suppose",
+      "start": 7.18,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "some",
+      "start": 7.44,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "part",
+      "start": 7.78,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.04,
+      "end": 8.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.2,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "job",
+      "start": 8.22,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "genuinely",
+      "start": 8.48,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "needs",
+      "start": 8.82,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.24,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "internet.",
+      "start": 9.42,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 10.3,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "design",
+      "start": 10.7,
+      "end": 10.96,
+      "match": "exact"
+    },
+    {
+      "word": "routes",
+      "start": 10.96,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "connections",
+      "start": 11.2,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 11.52,
+      "end": 11.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.96,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "proxy,",
+      "start": 12.06,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.58,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 12.88,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "outside",
+      "start": 13.18,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.54,
+      "end": 13.84,
+      "match": "exact"
+    },
+    {
+      "word": "sandbox",
+      "start": 13.84,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.14,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 14.44,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 14.7,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 14.88,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "connection",
+      "start": 15.06,
+      "end": 15.32,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 15.32,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "going.",
+      "start": 15.58,
+      "end": 15.8,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 16.46,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "describes",
+      "start": 16.98,
+      "end": 17.28,
+      "match": "exact"
+    },
+    {
+      "word": "using",
+      "start": 17.28,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 17.66,
+      "end": 17.86,
+      "match": "exact"
+    },
+    {
+      "word": "approach",
+      "start": 17.86,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 18.14,
+      "end": 18.4,
+      "match": "exact"
+    },
+    {
+      "word": "limit",
+      "start": 18.4,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 18.58,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "sites",
+      "start": 18.78,
+      "end": 19.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 19.02,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 19.2,
+      "end": 19.36,
+      "match": "exact"
+    },
+    {
+      "word": "command",
+      "start": 19.36,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 19.6,
+      "end": 19.86,
+      "match": "exact"
+    },
+    {
+      "word": "contact.",
+      "start": 19.86,
+      "end": 20.22,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "For",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.42
+    },
+    {
+      "word": "test",
+      "start": 0.42,
+      "end": 0.64
+    },
+    {
+      "word": "run,",
+      "start": 0.64,
+      "end": 0.88
+    },
+    {
+      "word": "all",
+      "start": 1.04,
+      "end": 1.4
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.58
+    },
+    {
+      "word": "packages",
+      "start": 1.58,
+      "end": 1.88
+    },
+    {
+      "word": "we",
+      "start": 1.88,
+      "end": 2.12
+    },
+    {
+      "word": "need",
+      "start": 2.12,
+      "end": 2.32
+    },
+    {
+      "word": "are",
+      "start": 2.32,
+      "end": 2.46
+    },
+    {
+      "word": "already",
+      "start": 2.46,
+      "end": 2.72
+    },
+    {
+      "word": "on",
+      "start": 2.72,
+      "end": 2.94
+    },
+    {
+      "word": "disk.",
+      "start": 2.94,
+      "end": 3.2
+    },
+    {
+      "word": "We",
+      "start": 3.4,
+      "end": 3.8
+    },
+    {
+      "word": "can",
+      "start": 3.8,
+      "end": 3.92
+    },
+    {
+      "word": "work",
+      "start": 3.92,
+      "end": 4.06
+    },
+    {
+      "word": "offline",
+      "start": 4.06,
+      "end": 4.38
+    },
+    {
+      "word": "and",
+      "start": 4.38,
+      "end": 4.82
+    },
+    {
+      "word": "deny",
+      "start": 4.82,
+      "end": 5.06
+    },
+    {
+      "word": "outgoing",
+      "start": 5.06,
+      "end": 5.36
+    },
+    {
+      "word": "connections.",
+      "start": 5.36,
+      "end": 5.76
+    },
+    {
+      "word": "But",
+      "start": 6.66,
+      "end": 7.18
+    },
+    {
+      "word": "suppose",
+      "start": 7.18,
+      "end": 7.44
+    },
+    {
+      "word": "some",
+      "start": 7.44,
+      "end": 7.78
+    },
+    {
+      "word": "part",
+      "start": 7.78,
+      "end": 8.04
+    },
+    {
+      "word": "of",
+      "start": 8.04,
+      "end": 8.2
+    },
+    {
+      "word": "the",
+      "start": 8.2,
+      "end": 8.22
+    },
+    {
+      "word": "job",
+      "start": 8.22,
+      "end": 8.48
+    },
+    {
+      "word": "genuinely",
+      "start": 8.48,
+      "end": 8.82
+    },
+    {
+      "word": "needs",
+      "start": 8.82,
+      "end": 9.24
+    },
+    {
+      "word": "the",
+      "start": 9.24,
+      "end": 9.42
+    },
+    {
+      "word": "internet.",
+      "start": 9.42,
+      "end": 9.64
+    },
+    {
+      "word": "One",
+      "start": 10.3,
+      "end": 10.7
+    },
+    {
+      "word": "design",
+      "start": 10.7,
+      "end": 10.96
+    },
+    {
+      "word": "routes",
+      "start": 10.96,
+      "end": 11.2
+    },
+    {
+      "word": "connections",
+      "start": 11.2,
+      "end": 11.52
+    },
+    {
+      "word": "through",
+      "start": 11.52,
+      "end": 11.96
+    },
+    {
+      "word": "a",
+      "start": 11.96,
+      "end": 12.06
+    },
+    {
+      "word": "proxy,",
+      "start": 12.06,
+      "end": 12.4
+    },
+    {
+      "word": "a",
+      "start": 12.58,
+      "end": 12.88
+    },
+    {
+      "word": "program",
+      "start": 12.88,
+      "end": 13.18
+    },
+    {
+      "word": "outside",
+      "start": 13.18,
+      "end": 13.54
+    },
+    {
+      "word": "the",
+      "start": 13.54,
+      "end": 13.84
+    },
+    {
+      "word": "sandbox",
+      "start": 13.84,
+      "end": 14.14
+    },
+    {
+      "word": "that",
+      "start": 14.14,
+      "end": 14.44
+    },
+    {
+      "word": "checks",
+      "start": 14.44,
+      "end": 14.7
+    },
+    {
+      "word": "where",
+      "start": 14.7,
+      "end": 14.88
+    },
+    {
+      "word": "each",
+      "start": 14.88,
+      "end": 15.06
+    },
+    {
+      "word": "connection",
+      "start": 15.06,
+      "end": 15.32
+    },
+    {
+      "word": "is",
+      "start": 15.32,
+      "end": 15.58
+    },
+    {
+      "word": "going.",
+      "start": 15.58,
+      "end": 15.8
+    },
+    {
+      "word": "Anthropic",
+      "start": 16.46,
+      "end": 16.98
+    },
+    {
+      "word": "describes",
+      "start": 16.98,
+      "end": 17.28
+    },
+    {
+      "word": "using",
+      "start": 17.28,
+      "end": 17.66
+    },
+    {
+      "word": "this",
+      "start": 17.66,
+      "end": 17.86
+    },
+    {
+      "word": "approach",
+      "start": 17.86,
+      "end": 18.14
+    },
+    {
+      "word": "to",
+      "start": 18.14,
+      "end": 18.4
+    },
+    {
+      "word": "limit",
+      "start": 18.4,
+      "end": 18.58
+    },
+    {
+      "word": "which",
+      "start": 18.58,
+      "end": 18.78
+    },
+    {
+      "word": "sites",
+      "start": 18.78,
+      "end": 19.02
+    },
+    {
+      "word": "a",
+      "start": 19.02,
+      "end": 19.2
+    },
+    {
+      "word": "shell",
+      "start": 19.2,
+      "end": 19.36
+    },
+    {
+      "word": "command",
+      "start": 19.36,
+      "end": 19.6
+    },
+    {
+      "word": "can",
+      "start": 19.6,
+      "end": 19.86
+    },
+    {
+      "word": "contact.",
+      "start": 19.86,
+      "end": 20.22
+    }
+  ]
+}

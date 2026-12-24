@@ -1,0 +1,527 @@
+{
+  "audio": "002.you-clicked-allow.mp3",
+  "paragraph": 2,
+  "text": "You clicked allow once. So who decided that writing a test result was fine, but reading a file was off limits? To understand what an agent sandbox actually does, follow that one click all the way down to the program that tried to open your notes.",
+  "transcript": "you clicked allow once so who decided that writing a test result was fine but reading a file was off limits to understand what an agent sandbox actually does follow that one click all the way down to the program that tried to open your notes",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 12.44,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "clicked",
+      "start": 0.24,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "allow",
+      "start": 0.42,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "once.",
+      "start": 0.68,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "So",
+      "start": 1.06,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "who",
+      "start": 1.96,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "decided",
+      "start": 2.36,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.74,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "writing",
+      "start": 2.94,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.14,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 3.28,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "result",
+      "start": 3.42,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 3.66,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "fine,",
+      "start": 3.82,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 4.08,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "reading",
+      "start": 4.56,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.9,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 5.04,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 5.26,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "off",
+      "start": 5.42,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "limits?",
+      "start": 5.56,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "To",
+      "start": 5.86,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "understand",
+      "start": 6.6,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 6.88,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 7.16,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 7.28,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "sandbox",
+      "start": 7.5,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "actually",
+      "start": 7.8,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "does,",
+      "start": 8.24,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "follow",
+      "start": 8.52,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 9.1,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 9.32,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "click",
+      "start": 9.46,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 9.7,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.9,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "way",
+      "start": 10.0,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 10.1,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.3,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.48,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 10.58,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 10.84,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "tried",
+      "start": 11.04,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.2,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 11.32,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 11.52,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "notes.",
+      "start": 11.64,
+      "end": 11.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "you",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "clicked",
+      "start": 0.24,
+      "end": 0.42
+    },
+    {
+      "word": "allow",
+      "start": 0.42,
+      "end": 0.68
+    },
+    {
+      "word": "once",
+      "start": 0.68,
+      "end": 1.06
+    },
+    {
+      "word": "so",
+      "start": 1.06,
+      "end": 1.96
+    },
+    {
+      "word": "who",
+      "start": 1.96,
+      "end": 2.36
+    },
+    {
+      "word": "decided",
+      "start": 2.36,
+      "end": 2.74
+    },
+    {
+      "word": "that",
+      "start": 2.74,
+      "end": 2.94
+    },
+    {
+      "word": "writing",
+      "start": 2.94,
+      "end": 3.14
+    },
+    {
+      "word": "a",
+      "start": 3.14,
+      "end": 3.28
+    },
+    {
+      "word": "test",
+      "start": 3.28,
+      "end": 3.42
+    },
+    {
+      "word": "result",
+      "start": 3.42,
+      "end": 3.66
+    },
+    {
+      "word": "was",
+      "start": 3.66,
+      "end": 3.82
+    },
+    {
+      "word": "fine",
+      "start": 3.82,
+      "end": 4.08
+    },
+    {
+      "word": "but",
+      "start": 4.08,
+      "end": 4.56
+    },
+    {
+      "word": "reading",
+      "start": 4.56,
+      "end": 4.9
+    },
+    {
+      "word": "a",
+      "start": 4.9,
+      "end": 5.04
+    },
+    {
+      "word": "file",
+      "start": 5.04,
+      "end": 5.26
+    },
+    {
+      "word": "was",
+      "start": 5.26,
+      "end": 5.42
+    },
+    {
+      "word": "off",
+      "start": 5.42,
+      "end": 5.56
+    },
+    {
+      "word": "limits",
+      "start": 5.56,
+      "end": 5.86
+    },
+    {
+      "word": "to",
+      "start": 5.86,
+      "end": 6.6
+    },
+    {
+      "word": "understand",
+      "start": 6.6,
+      "end": 6.88
+    },
+    {
+      "word": "what",
+      "start": 6.88,
+      "end": 7.16
+    },
+    {
+      "word": "an",
+      "start": 7.16,
+      "end": 7.28
+    },
+    {
+      "word": "agent",
+      "start": 7.28,
+      "end": 7.5
+    },
+    {
+      "word": "sandbox",
+      "start": 7.5,
+      "end": 7.8
+    },
+    {
+      "word": "actually",
+      "start": 7.8,
+      "end": 8.24
+    },
+    {
+      "word": "does",
+      "start": 8.24,
+      "end": 8.52
+    },
+    {
+      "word": "follow",
+      "start": 8.52,
+      "end": 9.1
+    },
+    {
+      "word": "that",
+      "start": 9.1,
+      "end": 9.32
+    },
+    {
+      "word": "one",
+      "start": 9.32,
+      "end": 9.46
+    },
+    {
+      "word": "click",
+      "start": 9.46,
+      "end": 9.7
+    },
+    {
+      "word": "all",
+      "start": 9.7,
+      "end": 9.9
+    },
+    {
+      "word": "the",
+      "start": 9.9,
+      "end": 10.0
+    },
+    {
+      "word": "way",
+      "start": 10.0,
+      "end": 10.1
+    },
+    {
+      "word": "down",
+      "start": 10.1,
+      "end": 10.3
+    },
+    {
+      "word": "to",
+      "start": 10.3,
+      "end": 10.48
+    },
+    {
+      "word": "the",
+      "start": 10.48,
+      "end": 10.58
+    },
+    {
+      "word": "program",
+      "start": 10.58,
+      "end": 10.84
+    },
+    {
+      "word": "that",
+      "start": 10.84,
+      "end": 11.04
+    },
+    {
+      "word": "tried",
+      "start": 11.04,
+      "end": 11.2
+    },
+    {
+      "word": "to",
+      "start": 11.2,
+      "end": 11.32
+    },
+    {
+      "word": "open",
+      "start": 11.32,
+      "end": 11.52
+    },
+    {
+      "word": "your",
+      "start": 11.52,
+      "end": 11.64
+    },
+    {
+      "word": "notes",
+      "start": 11.64,
+      "end": 11.84
+    }
+  ]
+}

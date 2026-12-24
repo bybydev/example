@@ -1,0 +1,772 @@
+{
+  "audio": "007.in-the-shell.mp3",
+  "paragraph": 7,
+  "text": "In the shell sandbox Anthropic describes for Claude Code, the operating system enforces restrictions that cover scripts and the programs they start. Let's give our imaginary project a very specific set of rules. The tests can read the source code and the packages already on disk. They can write to a dedicated output folder and a temporary directory. Private notes sit outside everything we've made available.",
+  "transcript": "In the shell sandbox Antropic describes for Clawed code, the operating system enforces restrictions that cover scripts and the programs they start. Let's give our imaginary project a very specific set of rules. The tests can read the source code and the packages already on disk. They can write to a dedicated output folder and a temporary directory. Private notes set outside everything we've made available.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 3
+    }
+  ],
+  "duration": 19.72,
+  "failed_words": 3,
+  "failures": [
+    {
+      "index": 4,
+      "word": "Anthropic",
+      "match": "approx",
+      "heard": "Antropic",
+      "start": 0.9
+    },
+    {
+      "index": 7,
+      "word": "Claude",
+      "match": "approx",
+      "heard": "Clawed",
+      "start": 2.22
+    },
+    {
+      "index": 60,
+      "word": "sit",
+      "match": "approx",
+      "heard": "set",
+      "start": 17.62
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.28,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 0.34,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "sandbox",
+      "start": 0.54,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 0.9,
+      "end": 1.6,
+      "match": "approx",
+      "heard": "Antropic"
+    },
+    {
+      "word": "describes",
+      "start": 1.6,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 1.88,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "Claude",
+      "start": 2.22,
+      "end": 2.5,
+      "match": "approx",
+      "heard": "Clawed"
+    },
+    {
+      "word": "Code,",
+      "start": 2.5,
+      "end": 2.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.92,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "operating",
+      "start": 3.3,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 3.62,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "enforces",
+      "start": 3.96,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "restrictions",
+      "start": 4.44,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 4.82,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "cover",
+      "start": 5.14,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "scripts",
+      "start": 5.36,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.64,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.9,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "programs",
+      "start": 6.0,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 6.3,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "start.",
+      "start": 6.54,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "Let's",
+      "start": 7.02,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 7.54,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "our",
+      "start": 7.64,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "imaginary",
+      "start": 7.78,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "project",
+      "start": 8.1,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.5,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "very",
+      "start": 8.86,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "specific",
+      "start": 9.04,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "set",
+      "start": 9.32,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 9.62,
+      "end": 9.76,
+      "match": "exact"
+    },
+    {
+      "word": "rules.",
+      "start": 9.76,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 10.2,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 10.66,
+      "end": 10.9,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 10.9,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 11.04,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.22,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 11.34,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "code",
+      "start": 11.5,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.76,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.02,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "packages",
+      "start": 12.1,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 12.44,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 12.72,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "disk.",
+      "start": 12.92,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "They",
+      "start": 13.38,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 13.82,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 13.94,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.16,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 14.28,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "dedicated",
+      "start": 14.4,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 14.66,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 15.0,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.4,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.68,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "temporary",
+      "start": 15.76,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "directory.",
+      "start": 16.04,
+      "end": 16.48,
+      "match": "exact"
+    },
+    {
+      "word": "Private",
+      "start": 16.82,
+      "end": 17.34,
+      "match": "exact"
+    },
+    {
+      "word": "notes",
+      "start": 17.34,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "sit",
+      "start": 17.62,
+      "end": 17.82,
+      "match": "approx",
+      "heard": "set"
+    },
+    {
+      "word": "outside",
+      "start": 17.82,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "everything",
+      "start": 17.98,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "we've",
+      "start": 18.42,
+      "end": 18.72,
+      "match": "exact"
+    },
+    {
+      "word": "made",
+      "start": 18.72,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "available.",
+      "start": 18.84,
+      "end": 19.16,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "the",
+      "start": 0.28,
+      "end": 0.34
+    },
+    {
+      "word": "shell",
+      "start": 0.34,
+      "end": 0.54
+    },
+    {
+      "word": "sandbox",
+      "start": 0.54,
+      "end": 0.9
+    },
+    {
+      "word": "Antropic",
+      "start": 0.9,
+      "end": 1.6
+    },
+    {
+      "word": "describes",
+      "start": 1.6,
+      "end": 1.88
+    },
+    {
+      "word": "for",
+      "start": 1.88,
+      "end": 2.22
+    },
+    {
+      "word": "Clawed",
+      "start": 2.22,
+      "end": 2.5
+    },
+    {
+      "word": "code,",
+      "start": 2.5,
+      "end": 2.68
+    },
+    {
+      "word": "the",
+      "start": 2.92,
+      "end": 3.3
+    },
+    {
+      "word": "operating",
+      "start": 3.3,
+      "end": 3.62
+    },
+    {
+      "word": "system",
+      "start": 3.62,
+      "end": 3.96
+    },
+    {
+      "word": "enforces",
+      "start": 3.96,
+      "end": 4.44
+    },
+    {
+      "word": "restrictions",
+      "start": 4.44,
+      "end": 4.82
+    },
+    {
+      "word": "that",
+      "start": 4.82,
+      "end": 5.14
+    },
+    {
+      "word": "cover",
+      "start": 5.14,
+      "end": 5.36
+    },
+    {
+      "word": "scripts",
+      "start": 5.36,
+      "end": 5.64
+    },
+    {
+      "word": "and",
+      "start": 5.64,
+      "end": 5.9
+    },
+    {
+      "word": "the",
+      "start": 5.9,
+      "end": 6.0
+    },
+    {
+      "word": "programs",
+      "start": 6.0,
+      "end": 6.3
+    },
+    {
+      "word": "they",
+      "start": 6.3,
+      "end": 6.54
+    },
+    {
+      "word": "start.",
+      "start": 6.54,
+      "end": 6.8
+    },
+    {
+      "word": "Let's",
+      "start": 7.02,
+      "end": 7.54
+    },
+    {
+      "word": "give",
+      "start": 7.54,
+      "end": 7.64
+    },
+    {
+      "word": "our",
+      "start": 7.64,
+      "end": 7.78
+    },
+    {
+      "word": "imaginary",
+      "start": 7.78,
+      "end": 8.1
+    },
+    {
+      "word": "project",
+      "start": 8.1,
+      "end": 8.5
+    },
+    {
+      "word": "a",
+      "start": 8.5,
+      "end": 8.86
+    },
+    {
+      "word": "very",
+      "start": 8.86,
+      "end": 9.04
+    },
+    {
+      "word": "specific",
+      "start": 9.04,
+      "end": 9.32
+    },
+    {
+      "word": "set",
+      "start": 9.32,
+      "end": 9.62
+    },
+    {
+      "word": "of",
+      "start": 9.62,
+      "end": 9.76
+    },
+    {
+      "word": "rules.",
+      "start": 9.76,
+      "end": 9.94
+    },
+    {
+      "word": "The",
+      "start": 10.2,
+      "end": 10.66
+    },
+    {
+      "word": "tests",
+      "start": 10.66,
+      "end": 10.9
+    },
+    {
+      "word": "can",
+      "start": 10.9,
+      "end": 11.04
+    },
+    {
+      "word": "read",
+      "start": 11.04,
+      "end": 11.22
+    },
+    {
+      "word": "the",
+      "start": 11.22,
+      "end": 11.34
+    },
+    {
+      "word": "source",
+      "start": 11.34,
+      "end": 11.5
+    },
+    {
+      "word": "code",
+      "start": 11.5,
+      "end": 11.76
+    },
+    {
+      "word": "and",
+      "start": 11.76,
+      "end": 12.02
+    },
+    {
+      "word": "the",
+      "start": 12.02,
+      "end": 12.1
+    },
+    {
+      "word": "packages",
+      "start": 12.1,
+      "end": 12.44
+    },
+    {
+      "word": "already",
+      "start": 12.44,
+      "end": 12.72
+    },
+    {
+      "word": "on",
+      "start": 12.72,
+      "end": 12.92
+    },
+    {
+      "word": "disk.",
+      "start": 12.92,
+      "end": 13.18
+    },
+    {
+      "word": "They",
+      "start": 13.38,
+      "end": 13.82
+    },
+    {
+      "word": "can",
+      "start": 13.82,
+      "end": 13.94
+    },
+    {
+      "word": "write",
+      "start": 13.94,
+      "end": 14.16
+    },
+    {
+      "word": "to",
+      "start": 14.16,
+      "end": 14.28
+    },
+    {
+      "word": "a",
+      "start": 14.28,
+      "end": 14.4
+    },
+    {
+      "word": "dedicated",
+      "start": 14.4,
+      "end": 14.66
+    },
+    {
+      "word": "output",
+      "start": 14.66,
+      "end": 15.0
+    },
+    {
+      "word": "folder",
+      "start": 15.0,
+      "end": 15.4
+    },
+    {
+      "word": "and",
+      "start": 15.4,
+      "end": 15.68
+    },
+    {
+      "word": "a",
+      "start": 15.68,
+      "end": 15.76
+    },
+    {
+      "word": "temporary",
+      "start": 15.76,
+      "end": 16.04
+    },
+    {
+      "word": "directory.",
+      "start": 16.04,
+      "end": 16.48
+    },
+    {
+      "word": "Private",
+      "start": 16.82,
+      "end": 17.34
+    },
+    {
+      "word": "notes",
+      "start": 17.34,
+      "end": 17.62
+    },
+    {
+      "word": "set",
+      "start": 17.62,
+      "end": 17.82
+    },
+    {
+      "word": "outside",
+      "start": 17.82,
+      "end": 17.98
+    },
+    {
+      "word": "everything",
+      "start": 17.98,
+      "end": 18.42
+    },
+    {
+      "word": "we've",
+      "start": 18.42,
+      "end": 18.72
+    },
+    {
+      "word": "made",
+      "start": 18.72,
+      "end": 18.84
+    },
+    {
+      "word": "available.",
+      "start": 18.84,
+      "end": 19.16
+    }
+  ]
+}

@@ -1,0 +1,802 @@
+{
+  "audio": "012.there-s-a-similar.mp3",
+  "paragraph": 12,
+  "text": "There's a similar surprise with files. Say you put the test suite in a Docker container and share your project folder with it. Docker calls this a bind mount. It gives a program inside the container a view of the same files you see on your computer. Ordinary bind mounts are writable by default. Change a line from inside, hit save, and your editor on the host shows the change too.",
+  "transcript": "There's a similar surprise with files. Say you put the test suite in a Docker container and share your project folder with it. Docker calls this a bind mount. It gives a program inside the container a view of the same files you see on your computer. Ordinary bind mounts are writable by default. Change a line from inside, hit save, and your editor on the host shows the change too.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 17.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "There's",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.36,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "similar",
+      "start": 0.42,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "surprise",
+      "start": 0.66,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 1.02,
+      "end": 1.2,
+      "match": "exact"
+    },
+    {
+      "word": "files.",
+      "start": 1.2,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "Say",
+      "start": 1.96,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 2.36,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "put",
+      "start": 2.46,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.58,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 2.7,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "suite",
+      "start": 2.86,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 3.02,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.16,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "Docker",
+      "start": 3.2,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 3.38,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.7,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "share",
+      "start": 3.98,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 4.14,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "project",
+      "start": 4.3,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 4.56,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 4.78,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 4.98,
+      "end": 5.16,
+      "match": "exact"
+    },
+    {
+      "word": "Docker",
+      "start": 5.48,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 5.88,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 6.1,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.3,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "bind",
+      "start": 6.42,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "mount.",
+      "start": 6.66,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 7.08,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "gives",
+      "start": 7.34,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.48,
+      "end": 7.56,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 7.56,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 7.78,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.12,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "container",
+      "start": 8.4,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.7,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "view",
+      "start": 8.92,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 9.04,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.16,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 9.22,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "files",
+      "start": 9.42,
+      "end": 9.74,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 9.74,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 9.88,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 10.0,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 10.08,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "computer.",
+      "start": 10.2,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "Ordinary",
+      "start": 11.16,
+      "end": 11.56,
+      "match": "exact"
+    },
+    {
+      "word": "bind",
+      "start": 11.56,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "mounts",
+      "start": 11.72,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 12.0,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "writable",
+      "start": 12.14,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 12.42,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "default.",
+      "start": 12.56,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "Change",
+      "start": 13.12,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.52,
+      "end": 13.66,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 13.66,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 13.78,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "inside,",
+      "start": 13.94,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 14.52,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "save,",
+      "start": 14.7,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.2,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 15.38,
+      "end": 15.48,
+      "match": "exact"
+    },
+    {
+      "word": "editor",
+      "start": 15.48,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 15.72,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.88,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "host",
+      "start": 15.96,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "shows",
+      "start": 16.12,
+      "end": 16.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.32,
+      "end": 16.44,
+      "match": "exact"
+    },
+    {
+      "word": "change",
+      "start": 16.44,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "too.",
+      "start": 16.68,
+      "end": 16.88,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "There's",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "a",
+      "start": 0.36,
+      "end": 0.42
+    },
+    {
+      "word": "similar",
+      "start": 0.42,
+      "end": 0.66
+    },
+    {
+      "word": "surprise",
+      "start": 0.66,
+      "end": 1.02
+    },
+    {
+      "word": "with",
+      "start": 1.02,
+      "end": 1.2
+    },
+    {
+      "word": "files.",
+      "start": 1.2,
+      "end": 1.44
+    },
+    {
+      "word": "Say",
+      "start": 1.96,
+      "end": 2.36
+    },
+    {
+      "word": "you",
+      "start": 2.36,
+      "end": 2.46
+    },
+    {
+      "word": "put",
+      "start": 2.46,
+      "end": 2.58
+    },
+    {
+      "word": "the",
+      "start": 2.58,
+      "end": 2.7
+    },
+    {
+      "word": "test",
+      "start": 2.7,
+      "end": 2.86
+    },
+    {
+      "word": "suite",
+      "start": 2.86,
+      "end": 3.02
+    },
+    {
+      "word": "in",
+      "start": 3.02,
+      "end": 3.16
+    },
+    {
+      "word": "a",
+      "start": 3.16,
+      "end": 3.2
+    },
+    {
+      "word": "Docker",
+      "start": 3.2,
+      "end": 3.38
+    },
+    {
+      "word": "container",
+      "start": 3.38,
+      "end": 3.7
+    },
+    {
+      "word": "and",
+      "start": 3.7,
+      "end": 3.98
+    },
+    {
+      "word": "share",
+      "start": 3.98,
+      "end": 4.14
+    },
+    {
+      "word": "your",
+      "start": 4.14,
+      "end": 4.3
+    },
+    {
+      "word": "project",
+      "start": 4.3,
+      "end": 4.56
+    },
+    {
+      "word": "folder",
+      "start": 4.56,
+      "end": 4.78
+    },
+    {
+      "word": "with",
+      "start": 4.78,
+      "end": 4.98
+    },
+    {
+      "word": "it.",
+      "start": 4.98,
+      "end": 5.16
+    },
+    {
+      "word": "Docker",
+      "start": 5.48,
+      "end": 5.88
+    },
+    {
+      "word": "calls",
+      "start": 5.88,
+      "end": 6.1
+    },
+    {
+      "word": "this",
+      "start": 6.1,
+      "end": 6.3
+    },
+    {
+      "word": "a",
+      "start": 6.3,
+      "end": 6.42
+    },
+    {
+      "word": "bind",
+      "start": 6.42,
+      "end": 6.66
+    },
+    {
+      "word": "mount.",
+      "start": 6.66,
+      "end": 6.86
+    },
+    {
+      "word": "It",
+      "start": 7.08,
+      "end": 7.34
+    },
+    {
+      "word": "gives",
+      "start": 7.34,
+      "end": 7.48
+    },
+    {
+      "word": "a",
+      "start": 7.48,
+      "end": 7.56
+    },
+    {
+      "word": "program",
+      "start": 7.56,
+      "end": 7.78
+    },
+    {
+      "word": "inside",
+      "start": 7.78,
+      "end": 8.12
+    },
+    {
+      "word": "the",
+      "start": 8.12,
+      "end": 8.4
+    },
+    {
+      "word": "container",
+      "start": 8.4,
+      "end": 8.7
+    },
+    {
+      "word": "a",
+      "start": 8.7,
+      "end": 8.92
+    },
+    {
+      "word": "view",
+      "start": 8.92,
+      "end": 9.04
+    },
+    {
+      "word": "of",
+      "start": 9.04,
+      "end": 9.16
+    },
+    {
+      "word": "the",
+      "start": 9.16,
+      "end": 9.22
+    },
+    {
+      "word": "same",
+      "start": 9.22,
+      "end": 9.42
+    },
+    {
+      "word": "files",
+      "start": 9.42,
+      "end": 9.74
+    },
+    {
+      "word": "you",
+      "start": 9.74,
+      "end": 9.88
+    },
+    {
+      "word": "see",
+      "start": 9.88,
+      "end": 10.0
+    },
+    {
+      "word": "on",
+      "start": 10.0,
+      "end": 10.08
+    },
+    {
+      "word": "your",
+      "start": 10.08,
+      "end": 10.2
+    },
+    {
+      "word": "computer.",
+      "start": 10.2,
+      "end": 10.48
+    },
+    {
+      "word": "Ordinary",
+      "start": 11.16,
+      "end": 11.56
+    },
+    {
+      "word": "bind",
+      "start": 11.56,
+      "end": 11.72
+    },
+    {
+      "word": "mounts",
+      "start": 11.72,
+      "end": 12.0
+    },
+    {
+      "word": "are",
+      "start": 12.0,
+      "end": 12.14
+    },
+    {
+      "word": "writable",
+      "start": 12.14,
+      "end": 12.42
+    },
+    {
+      "word": "by",
+      "start": 12.42,
+      "end": 12.56
+    },
+    {
+      "word": "default.",
+      "start": 12.56,
+      "end": 12.88
+    },
+    {
+      "word": "Change",
+      "start": 13.12,
+      "end": 13.52
+    },
+    {
+      "word": "a",
+      "start": 13.52,
+      "end": 13.66
+    },
+    {
+      "word": "line",
+      "start": 13.66,
+      "end": 13.78
+    },
+    {
+      "word": "from",
+      "start": 13.78,
+      "end": 13.94
+    },
+    {
+      "word": "inside,",
+      "start": 13.94,
+      "end": 14.26
+    },
+    {
+      "word": "hit",
+      "start": 14.52,
+      "end": 14.7
+    },
+    {
+      "word": "save,",
+      "start": 14.7,
+      "end": 15.0
+    },
+    {
+      "word": "and",
+      "start": 15.2,
+      "end": 15.38
+    },
+    {
+      "word": "your",
+      "start": 15.38,
+      "end": 15.48
+    },
+    {
+      "word": "editor",
+      "start": 15.48,
+      "end": 15.72
+    },
+    {
+      "word": "on",
+      "start": 15.72,
+      "end": 15.88
+    },
+    {
+      "word": "the",
+      "start": 15.88,
+      "end": 15.96
+    },
+    {
+      "word": "host",
+      "start": 15.96,
+      "end": 16.12
+    },
+    {
+      "word": "shows",
+      "start": 16.12,
+      "end": 16.32
+    },
+    {
+      "word": "the",
+      "start": 16.32,
+      "end": 16.44
+    },
+    {
+      "word": "change",
+      "start": 16.44,
+      "end": 16.68
+    },
+    {
+      "word": "too.",
+      "start": 16.68,
+      "end": 16.88
+    }
+  ]
+}

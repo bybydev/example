@@ -1,0 +1,824 @@
+{
+  "audio": "013.let-s-replay-that.mp3",
+  "paragraph": 13,
+  "text": "Let's replay that edit with the source folder mounted as read only. This time the system rejects the change. The tests can still read every file we've shared, so any secrets in there are still exposed to the program. We keep those out of the shared folder and give the runner a separate place to write its report. Even then, a program that can write the report can put misleading results in it.",
+  "transcript": "Let's replay that edit with the source folder mounted as read only. This time, the system rejects the change. The tests can still read every file we've shared, so any secrets in there are still exposed to the program. We keep those out of the shared folder and give the runner a separate place to write its report. Even then, a program that can write the report can put misleading results in it.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 18.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Let's",
+      "start": 0.0,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "replay",
+      "start": 0.4,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 0.58,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "edit",
+      "start": 0.84,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 1.1,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.36,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 1.46,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 1.68,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "mounted",
+      "start": 1.96,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 2.36,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 2.52,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "only.",
+      "start": 2.7,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "This",
+      "start": 3.28,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 3.72,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.1,
+      "end": 4.24,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 4.24,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "rejects",
+      "start": 4.5,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.98,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "change.",
+      "start": 5.02,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 5.58,
+      "end": 5.92,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 5.92,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 6.18,
+      "end": 6.32,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 6.32,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 6.54,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 6.8,
+      "end": 7.08,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 7.08,
+      "end": 7.34,
+      "match": "exact"
+    },
+    {
+      "word": "we've",
+      "start": 7.34,
+      "end": 7.52,
+      "match": "exact"
+    },
+    {
+      "word": "shared,",
+      "start": 7.52,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 7.92,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 8.12,
+      "end": 8.3,
+      "match": "exact"
+    },
+    {
+      "word": "secrets",
+      "start": 8.3,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 8.64,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "there",
+      "start": 8.78,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 8.94,
+      "end": 9.14,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 9.14,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "exposed",
+      "start": 9.28,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.64,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.82,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "program.",
+      "start": 9.88,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "We",
+      "start": 10.46,
+      "end": 10.9,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 10.9,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 11.1,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 11.32,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 11.54,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.7,
+      "match": "exact"
+    },
+    {
+      "word": "shared",
+      "start": 11.7,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 11.9,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.22,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 12.52,
+      "end": 12.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.7,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "runner",
+      "start": 12.82,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.96,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 13.16,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "place",
+      "start": 13.38,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.64,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 13.8,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 13.96,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "report.",
+      "start": 14.08,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 14.56,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "then,",
+      "start": 14.98,
+      "end": 15.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.34,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 15.6,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.88,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 16.06,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 16.14,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.36,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "report",
+      "start": 16.46,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 16.72,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "put",
+      "start": 17.0,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "misleading",
+      "start": 17.14,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "results",
+      "start": 17.38,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 17.72,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 17.98,
+      "end": 18.08,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Let's",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "replay",
+      "start": 0.4,
+      "end": 0.58
+    },
+    {
+      "word": "that",
+      "start": 0.58,
+      "end": 0.84
+    },
+    {
+      "word": "edit",
+      "start": 0.84,
+      "end": 1.1
+    },
+    {
+      "word": "with",
+      "start": 1.1,
+      "end": 1.36
+    },
+    {
+      "word": "the",
+      "start": 1.36,
+      "end": 1.46
+    },
+    {
+      "word": "source",
+      "start": 1.46,
+      "end": 1.68
+    },
+    {
+      "word": "folder",
+      "start": 1.68,
+      "end": 1.96
+    },
+    {
+      "word": "mounted",
+      "start": 1.96,
+      "end": 2.36
+    },
+    {
+      "word": "as",
+      "start": 2.36,
+      "end": 2.52
+    },
+    {
+      "word": "read",
+      "start": 2.52,
+      "end": 2.7
+    },
+    {
+      "word": "only.",
+      "start": 2.7,
+      "end": 2.98
+    },
+    {
+      "word": "This",
+      "start": 3.28,
+      "end": 3.72
+    },
+    {
+      "word": "time,",
+      "start": 3.72,
+      "end": 4.06
+    },
+    {
+      "word": "the",
+      "start": 4.1,
+      "end": 4.24
+    },
+    {
+      "word": "system",
+      "start": 4.24,
+      "end": 4.5
+    },
+    {
+      "word": "rejects",
+      "start": 4.5,
+      "end": 4.98
+    },
+    {
+      "word": "the",
+      "start": 4.98,
+      "end": 5.02
+    },
+    {
+      "word": "change.",
+      "start": 5.02,
+      "end": 5.28
+    },
+    {
+      "word": "The",
+      "start": 5.58,
+      "end": 5.92
+    },
+    {
+      "word": "tests",
+      "start": 5.92,
+      "end": 6.18
+    },
+    {
+      "word": "can",
+      "start": 6.18,
+      "end": 6.32
+    },
+    {
+      "word": "still",
+      "start": 6.32,
+      "end": 6.54
+    },
+    {
+      "word": "read",
+      "start": 6.54,
+      "end": 6.8
+    },
+    {
+      "word": "every",
+      "start": 6.8,
+      "end": 7.08
+    },
+    {
+      "word": "file",
+      "start": 7.08,
+      "end": 7.34
+    },
+    {
+      "word": "we've",
+      "start": 7.34,
+      "end": 7.52
+    },
+    {
+      "word": "shared,",
+      "start": 7.52,
+      "end": 7.8
+    },
+    {
+      "word": "so",
+      "start": 7.92,
+      "end": 8.12
+    },
+    {
+      "word": "any",
+      "start": 8.12,
+      "end": 8.3
+    },
+    {
+      "word": "secrets",
+      "start": 8.3,
+      "end": 8.64
+    },
+    {
+      "word": "in",
+      "start": 8.64,
+      "end": 8.78
+    },
+    {
+      "word": "there",
+      "start": 8.78,
+      "end": 8.94
+    },
+    {
+      "word": "are",
+      "start": 8.94,
+      "end": 9.14
+    },
+    {
+      "word": "still",
+      "start": 9.14,
+      "end": 9.28
+    },
+    {
+      "word": "exposed",
+      "start": 9.28,
+      "end": 9.64
+    },
+    {
+      "word": "to",
+      "start": 9.64,
+      "end": 9.82
+    },
+    {
+      "word": "the",
+      "start": 9.82,
+      "end": 9.88
+    },
+    {
+      "word": "program.",
+      "start": 9.88,
+      "end": 10.12
+    },
+    {
+      "word": "We",
+      "start": 10.46,
+      "end": 10.9
+    },
+    {
+      "word": "keep",
+      "start": 10.9,
+      "end": 11.1
+    },
+    {
+      "word": "those",
+      "start": 11.1,
+      "end": 11.32
+    },
+    {
+      "word": "out",
+      "start": 11.32,
+      "end": 11.54
+    },
+    {
+      "word": "of",
+      "start": 11.54,
+      "end": 11.66
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.7
+    },
+    {
+      "word": "shared",
+      "start": 11.7,
+      "end": 11.9
+    },
+    {
+      "word": "folder",
+      "start": 11.9,
+      "end": 12.22
+    },
+    {
+      "word": "and",
+      "start": 12.22,
+      "end": 12.52
+    },
+    {
+      "word": "give",
+      "start": 12.52,
+      "end": 12.7
+    },
+    {
+      "word": "the",
+      "start": 12.7,
+      "end": 12.82
+    },
+    {
+      "word": "runner",
+      "start": 12.82,
+      "end": 12.96
+    },
+    {
+      "word": "a",
+      "start": 12.96,
+      "end": 13.16
+    },
+    {
+      "word": "separate",
+      "start": 13.16,
+      "end": 13.38
+    },
+    {
+      "word": "place",
+      "start": 13.38,
+      "end": 13.64
+    },
+    {
+      "word": "to",
+      "start": 13.64,
+      "end": 13.8
+    },
+    {
+      "word": "write",
+      "start": 13.8,
+      "end": 13.96
+    },
+    {
+      "word": "its",
+      "start": 13.96,
+      "end": 14.08
+    },
+    {
+      "word": "report.",
+      "start": 14.08,
+      "end": 14.28
+    },
+    {
+      "word": "Even",
+      "start": 14.56,
+      "end": 14.98
+    },
+    {
+      "word": "then,",
+      "start": 14.98,
+      "end": 15.28
+    },
+    {
+      "word": "a",
+      "start": 15.34,
+      "end": 15.6
+    },
+    {
+      "word": "program",
+      "start": 15.6,
+      "end": 15.88
+    },
+    {
+      "word": "that",
+      "start": 15.88,
+      "end": 16.06
+    },
+    {
+      "word": "can",
+      "start": 16.06,
+      "end": 16.14
+    },
+    {
+      "word": "write",
+      "start": 16.14,
+      "end": 16.36
+    },
+    {
+      "word": "the",
+      "start": 16.36,
+      "end": 16.46
+    },
+    {
+      "word": "report",
+      "start": 16.46,
+      "end": 16.72
+    },
+    {
+      "word": "can",
+      "start": 16.72,
+      "end": 17.0
+    },
+    {
+      "word": "put",
+      "start": 17.0,
+      "end": 17.14
+    },
+    {
+      "word": "misleading",
+      "start": 17.14,
+      "end": 17.38
+    },
+    {
+      "word": "results",
+      "start": 17.38,
+      "end": 17.72
+    },
+    {
+      "word": "in",
+      "start": 17.72,
+      "end": 17.98
+    },
+    {
+      "word": "it.",
+      "start": 17.98,
+      "end": 18.08
+    }
+  ]
+}

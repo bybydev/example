@@ -30,23 +30,70 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "Two good results",
       "paragraphs": [
-        1
-      ]
-    },
-    {
-      "id": "02-main-point",
-      "title": "Main Point",
-      "paragraphs": [
+        1,
         2
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "02-one-click",
+      "title": "What you approved",
       "paragraphs": [
-        3
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "03-follow-the-process",
+      "title": "Follow the process",
+      "paragraphs": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "04-what-can-leave",
+      "title": "What can leave",
+      "paragraphs": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "05-the-shared-folder",
+      "title": "The shared folder",
+      "paragraphs": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "06-another-route",
+      "title": "Another route to the same file",
+      "paragraphs": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "07-before-you-approve",
+      "title": "Before you approve",
+      "paragraphs": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "08-outro",
+      "title": "The takeaway",
+      "paragraphs": [
+        19,
+        20
       ]
     }
   ]

@@ -1,0 +1,736 @@
+{
+  "audio": "017.now-the-tests.mp3",
+  "paragraph": 17,
+  "text": "Now the tests stop because a package is missing. The agent asks for internet access. Before you click, ask which program needs it. Could you fetch the missing package in a separate step? In our example, we give the downloader access to the approved registry and a place to store the package. It has no reason to read the notebook or hold a publishing key.",
+  "transcript": "Now the tests stop because a package is missing. The agent asks for internet access. Before you click, ask which program needs it. Could you fetch the missing package in a separate step? In our example, we give the downloader access to the approved registry and a place to store the package. It has no reason to read the notebook or hold a publishing key.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 17.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.34,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 0.5,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "stop",
+      "start": 0.78,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 1.12,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.46,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "package",
+      "start": 1.6,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 1.9,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "missing.",
+      "start": 2.06,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 2.52,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 2.96,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "asks",
+      "start": 3.24,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 3.5,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "internet",
+      "start": 3.74,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "access.",
+      "start": 3.96,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "Before",
+      "start": 4.7,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 5.14,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "click,",
+      "start": 5.34,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "ask",
+      "start": 5.76,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 6.08,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 6.3,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "needs",
+      "start": 6.58,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 6.86,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "Could",
+      "start": 7.24,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 7.62,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "fetch",
+      "start": 7.7,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.88,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 8.04,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "package",
+      "start": 8.18,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 8.6,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.8,
+      "end": 8.88,
+      "match": "exact"
+    },
+    {
+      "word": "separate",
+      "start": 8.88,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "step?",
+      "start": 9.1,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 9.68,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "our",
+      "start": 10.12,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "example,",
+      "start": 10.26,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 10.8,
+      "end": 11.06,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 11.06,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.26,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "downloader",
+      "start": 11.4,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "access",
+      "start": 11.84,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.02,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.44,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "approved",
+      "start": 12.54,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "registry",
+      "start": 12.82,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.24,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.54,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "place",
+      "start": 13.68,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.9,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "store",
+      "start": 14.04,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.26,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "package.",
+      "start": 14.34,
+      "end": 14.64,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 14.9,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 15.34,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 15.44,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "reason",
+      "start": 15.58,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.88,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 16.06,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.26,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "notebook",
+      "start": 16.38,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 16.6,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "hold",
+      "start": 16.9,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 17.04,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "publishing",
+      "start": 17.14,
+      "end": 17.36,
+      "match": "exact"
+    },
+    {
+      "word": "key.",
+      "start": 17.36,
+      "end": 17.64,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "the",
+      "start": 0.34,
+      "end": 0.5
+    },
+    {
+      "word": "tests",
+      "start": 0.5,
+      "end": 0.78
+    },
+    {
+      "word": "stop",
+      "start": 0.78,
+      "end": 1.12
+    },
+    {
+      "word": "because",
+      "start": 1.12,
+      "end": 1.46
+    },
+    {
+      "word": "a",
+      "start": 1.46,
+      "end": 1.6
+    },
+    {
+      "word": "package",
+      "start": 1.6,
+      "end": 1.9
+    },
+    {
+      "word": "is",
+      "start": 1.9,
+      "end": 2.06
+    },
+    {
+      "word": "missing.",
+      "start": 2.06,
+      "end": 2.22
+    },
+    {
+      "word": "The",
+      "start": 2.52,
+      "end": 2.96
+    },
+    {
+      "word": "agent",
+      "start": 2.96,
+      "end": 3.24
+    },
+    {
+      "word": "asks",
+      "start": 3.24,
+      "end": 3.5
+    },
+    {
+      "word": "for",
+      "start": 3.5,
+      "end": 3.74
+    },
+    {
+      "word": "internet",
+      "start": 3.74,
+      "end": 3.96
+    },
+    {
+      "word": "access.",
+      "start": 3.96,
+      "end": 4.34
+    },
+    {
+      "word": "Before",
+      "start": 4.7,
+      "end": 5.14
+    },
+    {
+      "word": "you",
+      "start": 5.14,
+      "end": 5.34
+    },
+    {
+      "word": "click,",
+      "start": 5.34,
+      "end": 5.58
+    },
+    {
+      "word": "ask",
+      "start": 5.76,
+      "end": 6.08
+    },
+    {
+      "word": "which",
+      "start": 6.08,
+      "end": 6.3
+    },
+    {
+      "word": "program",
+      "start": 6.3,
+      "end": 6.58
+    },
+    {
+      "word": "needs",
+      "start": 6.58,
+      "end": 6.86
+    },
+    {
+      "word": "it.",
+      "start": 6.86,
+      "end": 7.04
+    },
+    {
+      "word": "Could",
+      "start": 7.24,
+      "end": 7.62
+    },
+    {
+      "word": "you",
+      "start": 7.62,
+      "end": 7.7
+    },
+    {
+      "word": "fetch",
+      "start": 7.7,
+      "end": 7.88
+    },
+    {
+      "word": "the",
+      "start": 7.88,
+      "end": 8.04
+    },
+    {
+      "word": "missing",
+      "start": 8.04,
+      "end": 8.18
+    },
+    {
+      "word": "package",
+      "start": 8.18,
+      "end": 8.6
+    },
+    {
+      "word": "in",
+      "start": 8.6,
+      "end": 8.8
+    },
+    {
+      "word": "a",
+      "start": 8.8,
+      "end": 8.88
+    },
+    {
+      "word": "separate",
+      "start": 8.88,
+      "end": 9.1
+    },
+    {
+      "word": "step?",
+      "start": 9.1,
+      "end": 9.38
+    },
+    {
+      "word": "In",
+      "start": 9.68,
+      "end": 10.12
+    },
+    {
+      "word": "our",
+      "start": 10.12,
+      "end": 10.26
+    },
+    {
+      "word": "example,",
+      "start": 10.26,
+      "end": 10.7
+    },
+    {
+      "word": "we",
+      "start": 10.8,
+      "end": 11.06
+    },
+    {
+      "word": "give",
+      "start": 11.06,
+      "end": 11.26
+    },
+    {
+      "word": "the",
+      "start": 11.26,
+      "end": 11.4
+    },
+    {
+      "word": "downloader",
+      "start": 11.4,
+      "end": 11.84
+    },
+    {
+      "word": "access",
+      "start": 11.84,
+      "end": 12.02
+    },
+    {
+      "word": "to",
+      "start": 12.02,
+      "end": 12.44
+    },
+    {
+      "word": "the",
+      "start": 12.44,
+      "end": 12.54
+    },
+    {
+      "word": "approved",
+      "start": 12.54,
+      "end": 12.82
+    },
+    {
+      "word": "registry",
+      "start": 12.82,
+      "end": 13.24
+    },
+    {
+      "word": "and",
+      "start": 13.24,
+      "end": 13.54
+    },
+    {
+      "word": "a",
+      "start": 13.54,
+      "end": 13.68
+    },
+    {
+      "word": "place",
+      "start": 13.68,
+      "end": 13.9
+    },
+    {
+      "word": "to",
+      "start": 13.9,
+      "end": 14.04
+    },
+    {
+      "word": "store",
+      "start": 14.04,
+      "end": 14.26
+    },
+    {
+      "word": "the",
+      "start": 14.26,
+      "end": 14.34
+    },
+    {
+      "word": "package.",
+      "start": 14.34,
+      "end": 14.64
+    },
+    {
+      "word": "It",
+      "start": 14.9,
+      "end": 15.34
+    },
+    {
+      "word": "has",
+      "start": 15.34,
+      "end": 15.44
+    },
+    {
+      "word": "no",
+      "start": 15.44,
+      "end": 15.58
+    },
+    {
+      "word": "reason",
+      "start": 15.58,
+      "end": 15.88
+    },
+    {
+      "word": "to",
+      "start": 15.88,
+      "end": 16.06
+    },
+    {
+      "word": "read",
+      "start": 16.06,
+      "end": 16.26
+    },
+    {
+      "word": "the",
+      "start": 16.26,
+      "end": 16.38
+    },
+    {
+      "word": "notebook",
+      "start": 16.38,
+      "end": 16.6
+    },
+    {
+      "word": "or",
+      "start": 16.6,
+      "end": 16.9
+    },
+    {
+      "word": "hold",
+      "start": 16.9,
+      "end": 17.04
+    },
+    {
+      "word": "a",
+      "start": 17.04,
+      "end": 17.14
+    },
+    {
+      "word": "publishing",
+      "start": 17.14,
+      "end": 17.36
+    },
+    {
+      "word": "key.",
+      "start": 17.36,
+      "end": 17.64
+    }
+  ]
+}

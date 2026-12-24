@@ -1,0 +1,560 @@
+{
+  "audio": "001.your-coding-agent.mp3",
+  "paragraph": 1,
+  "text": "Your coding agent just finished running the tests. Every single one passed. You open the report, scroll down a few lines, and see a message in bright red. Permission denied. Something tried to read your private notes. And that red line might be the best news on the screen.",
+  "transcript": "Your coding agent just finished running the tests. Every single one passed. You open the report, scroll down a few lines, and see a message in bright red. Permission denied. Something tried to read your private notes. And that red line might be the best news on the screen.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 13.44,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Your",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 0.28,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 0.5,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 0.8,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "finished",
+      "start": 1.0,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 1.18,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "tests.",
+      "start": 1.6,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 2.06,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 2.42,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 2.64,
+      "end": 2.8,
+      "match": "exact"
+    },
+    {
+      "word": "passed.",
+      "start": 2.8,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 3.32,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 3.56,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.76,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "report,",
+      "start": 3.88,
+      "end": 4.1,
+      "match": "exact"
+    },
+    {
+      "word": "scroll",
+      "start": 4.32,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 4.52,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.7,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "few",
+      "start": 4.82,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "lines,",
+      "start": 4.9,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.32,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 5.44,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.56,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "message",
+      "start": 5.66,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 5.88,
+      "end": 6.02,
+      "match": "exact"
+    },
+    {
+      "word": "bright",
+      "start": 6.02,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "red.",
+      "start": 6.16,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "Permission",
+      "start": 6.98,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "denied.",
+      "start": 7.38,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "Something",
+      "start": 8.74,
+      "end": 9.14,
+      "match": "exact"
+    },
+    {
+      "word": "tried",
+      "start": 9.14,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.36,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 9.5,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 9.66,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 9.8,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "notes.",
+      "start": 10.02,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "And",
+      "start": 10.6,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.0,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "red",
+      "start": 11.16,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 11.34,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "might",
+      "start": 11.54,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "be",
+      "start": 11.76,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.9,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "best",
+      "start": 12.02,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "news",
+      "start": 12.16,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 12.36,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.5,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "screen.",
+      "start": 12.56,
+      "end": 12.76,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Your",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "coding",
+      "start": 0.28,
+      "end": 0.5
+    },
+    {
+      "word": "agent",
+      "start": 0.5,
+      "end": 0.8
+    },
+    {
+      "word": "just",
+      "start": 0.8,
+      "end": 1.0
+    },
+    {
+      "word": "finished",
+      "start": 1.0,
+      "end": 1.18
+    },
+    {
+      "word": "running",
+      "start": 1.18,
+      "end": 1.4
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.6
+    },
+    {
+      "word": "tests.",
+      "start": 1.6,
+      "end": 1.9
+    },
+    {
+      "word": "Every",
+      "start": 2.06,
+      "end": 2.42
+    },
+    {
+      "word": "single",
+      "start": 2.42,
+      "end": 2.64
+    },
+    {
+      "word": "one",
+      "start": 2.64,
+      "end": 2.8
+    },
+    {
+      "word": "passed.",
+      "start": 2.8,
+      "end": 3.08
+    },
+    {
+      "word": "You",
+      "start": 3.32,
+      "end": 3.56
+    },
+    {
+      "word": "open",
+      "start": 3.56,
+      "end": 3.76
+    },
+    {
+      "word": "the",
+      "start": 3.76,
+      "end": 3.88
+    },
+    {
+      "word": "report,",
+      "start": 3.88,
+      "end": 4.1
+    },
+    {
+      "word": "scroll",
+      "start": 4.32,
+      "end": 4.52
+    },
+    {
+      "word": "down",
+      "start": 4.52,
+      "end": 4.7
+    },
+    {
+      "word": "a",
+      "start": 4.7,
+      "end": 4.82
+    },
+    {
+      "word": "few",
+      "start": 4.82,
+      "end": 4.9
+    },
+    {
+      "word": "lines,",
+      "start": 4.9,
+      "end": 5.2
+    },
+    {
+      "word": "and",
+      "start": 5.32,
+      "end": 5.44
+    },
+    {
+      "word": "see",
+      "start": 5.44,
+      "end": 5.56
+    },
+    {
+      "word": "a",
+      "start": 5.56,
+      "end": 5.66
+    },
+    {
+      "word": "message",
+      "start": 5.66,
+      "end": 5.88
+    },
+    {
+      "word": "in",
+      "start": 5.88,
+      "end": 6.02
+    },
+    {
+      "word": "bright",
+      "start": 6.02,
+      "end": 6.16
+    },
+    {
+      "word": "red.",
+      "start": 6.16,
+      "end": 6.38
+    },
+    {
+      "word": "Permission",
+      "start": 6.98,
+      "end": 7.38
+    },
+    {
+      "word": "denied.",
+      "start": 7.38,
+      "end": 7.64
+    },
+    {
+      "word": "Something",
+      "start": 8.74,
+      "end": 9.14
+    },
+    {
+      "word": "tried",
+      "start": 9.14,
+      "end": 9.36
+    },
+    {
+      "word": "to",
+      "start": 9.36,
+      "end": 9.5
+    },
+    {
+      "word": "read",
+      "start": 9.5,
+      "end": 9.66
+    },
+    {
+      "word": "your",
+      "start": 9.66,
+      "end": 9.8
+    },
+    {
+      "word": "private",
+      "start": 9.8,
+      "end": 10.02
+    },
+    {
+      "word": "notes.",
+      "start": 10.02,
+      "end": 10.34
+    },
+    {
+      "word": "And",
+      "start": 10.6,
+      "end": 11.0
+    },
+    {
+      "word": "that",
+      "start": 11.0,
+      "end": 11.16
+    },
+    {
+      "word": "red",
+      "start": 11.16,
+      "end": 11.34
+    },
+    {
+      "word": "line",
+      "start": 11.34,
+      "end": 11.54
+    },
+    {
+      "word": "might",
+      "start": 11.54,
+      "end": 11.76
+    },
+    {
+      "word": "be",
+      "start": 11.76,
+      "end": 11.9
+    },
+    {
+      "word": "the",
+      "start": 11.9,
+      "end": 12.02
+    },
+    {
+      "word": "best",
+      "start": 12.02,
+      "end": 12.16
+    },
+    {
+      "word": "news",
+      "start": 12.16,
+      "end": 12.36
+    },
+    {
+      "word": "on",
+      "start": 12.36,
+      "end": 12.5
+    },
+    {
+      "word": "the",
+      "start": 12.5,
+      "end": 12.56
+    },
+    {
+      "word": "screen.",
+      "start": 12.56,
+      "end": 12.76
+    }
+  ]
+}

@@ -1,0 +1,736 @@
+{
+  "audio": "006.a-shell-is.mp3",
+  "paragraph": 6,
+  "text": "A shell is a program that starts other programs. In our example it starts the test runner, which launches a helper to gather information about the machine. Each running program is called a process. The helper is a child of the runner. If the restrictions only applied to that first shell, we'd have a problem. The program doing the actual reading sits two levels down.",
+  "transcript": "A shell is a program that starts other programs. In our example, it starts the test runner, which launches a helper to gather information about the machine. Each running program is called a process. The helper is a child of the runner. If the restrictions only applied to that first shell, we'd have a problem. The program doing the actual reading sits two levels down.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 20.28,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 0.5,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.68,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.86,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 0.96,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 1.26,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "starts",
+      "start": 1.56,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "other",
+      "start": 1.88,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "programs.",
+      "start": 2.16,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 2.98,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "our",
+      "start": 3.5,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "example",
+      "start": 3.64,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 4.18,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "starts",
+      "start": 4.36,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.68,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 4.82,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "runner,",
+      "start": 5.0,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 5.38,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "launches",
+      "start": 5.78,
+      "end": 6.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.06,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 6.18,
+      "end": 6.4,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 6.4,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "gather",
+      "start": 6.64,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "information",
+      "start": 6.86,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 7.28,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.62,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "machine.",
+      "start": 7.78,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 8.5,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 9.02,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 9.28,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 9.52,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 9.9,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.08,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "process.",
+      "start": 10.28,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 11.02,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 11.54,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 11.8,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.04,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "child",
+      "start": 12.14,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 12.4,
+      "end": 12.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.62,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "runner.",
+      "start": 12.66,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 13.16,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.68,
+      "end": 13.78,
+      "match": "exact"
+    },
+    {
+      "word": "restrictions",
+      "start": 13.78,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 14.14,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "applied",
+      "start": 14.48,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.84,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.06,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 15.18,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "shell,",
+      "start": 15.4,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "we'd",
+      "start": 15.82,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "have",
+      "start": 16.04,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.14,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "problem.",
+      "start": 16.26,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 16.9,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 17.38,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "doing",
+      "start": 17.66,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.94,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "actual",
+      "start": 18.1,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "reading",
+      "start": 18.36,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "sits",
+      "start": 18.7,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 18.96,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "levels",
+      "start": 19.26,
+      "end": 19.48,
+      "match": "exact"
+    },
+    {
+      "word": "down.",
+      "start": 19.48,
+      "end": 19.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.5
+    },
+    {
+      "word": "shell",
+      "start": 0.5,
+      "end": 0.68
+    },
+    {
+      "word": "is",
+      "start": 0.68,
+      "end": 0.86
+    },
+    {
+      "word": "a",
+      "start": 0.86,
+      "end": 0.96
+    },
+    {
+      "word": "program",
+      "start": 0.96,
+      "end": 1.26
+    },
+    {
+      "word": "that",
+      "start": 1.26,
+      "end": 1.56
+    },
+    {
+      "word": "starts",
+      "start": 1.56,
+      "end": 1.88
+    },
+    {
+      "word": "other",
+      "start": 1.88,
+      "end": 2.16
+    },
+    {
+      "word": "programs.",
+      "start": 2.16,
+      "end": 2.6
+    },
+    {
+      "word": "In",
+      "start": 2.98,
+      "end": 3.5
+    },
+    {
+      "word": "our",
+      "start": 3.5,
+      "end": 3.64
+    },
+    {
+      "word": "example,",
+      "start": 3.64,
+      "end": 4.08
+    },
+    {
+      "word": "it",
+      "start": 4.18,
+      "end": 4.36
+    },
+    {
+      "word": "starts",
+      "start": 4.36,
+      "end": 4.68
+    },
+    {
+      "word": "the",
+      "start": 4.68,
+      "end": 4.82
+    },
+    {
+      "word": "test",
+      "start": 4.82,
+      "end": 5.0
+    },
+    {
+      "word": "runner,",
+      "start": 5.0,
+      "end": 5.22
+    },
+    {
+      "word": "which",
+      "start": 5.38,
+      "end": 5.78
+    },
+    {
+      "word": "launches",
+      "start": 5.78,
+      "end": 6.06
+    },
+    {
+      "word": "a",
+      "start": 6.06,
+      "end": 6.18
+    },
+    {
+      "word": "helper",
+      "start": 6.18,
+      "end": 6.4
+    },
+    {
+      "word": "to",
+      "start": 6.4,
+      "end": 6.64
+    },
+    {
+      "word": "gather",
+      "start": 6.64,
+      "end": 6.86
+    },
+    {
+      "word": "information",
+      "start": 6.86,
+      "end": 7.28
+    },
+    {
+      "word": "about",
+      "start": 7.28,
+      "end": 7.62
+    },
+    {
+      "word": "the",
+      "start": 7.62,
+      "end": 7.78
+    },
+    {
+      "word": "machine.",
+      "start": 7.78,
+      "end": 8.02
+    },
+    {
+      "word": "Each",
+      "start": 8.5,
+      "end": 9.02
+    },
+    {
+      "word": "running",
+      "start": 9.02,
+      "end": 9.28
+    },
+    {
+      "word": "program",
+      "start": 9.28,
+      "end": 9.52
+    },
+    {
+      "word": "is",
+      "start": 9.52,
+      "end": 9.9
+    },
+    {
+      "word": "called",
+      "start": 9.9,
+      "end": 10.08
+    },
+    {
+      "word": "a",
+      "start": 10.08,
+      "end": 10.28
+    },
+    {
+      "word": "process.",
+      "start": 10.28,
+      "end": 10.58
+    },
+    {
+      "word": "The",
+      "start": 11.02,
+      "end": 11.54
+    },
+    {
+      "word": "helper",
+      "start": 11.54,
+      "end": 11.8
+    },
+    {
+      "word": "is",
+      "start": 11.8,
+      "end": 12.04
+    },
+    {
+      "word": "a",
+      "start": 12.04,
+      "end": 12.14
+    },
+    {
+      "word": "child",
+      "start": 12.14,
+      "end": 12.4
+    },
+    {
+      "word": "of",
+      "start": 12.4,
+      "end": 12.62
+    },
+    {
+      "word": "the",
+      "start": 12.62,
+      "end": 12.66
+    },
+    {
+      "word": "runner.",
+      "start": 12.66,
+      "end": 12.88
+    },
+    {
+      "word": "If",
+      "start": 13.16,
+      "end": 13.68
+    },
+    {
+      "word": "the",
+      "start": 13.68,
+      "end": 13.78
+    },
+    {
+      "word": "restrictions",
+      "start": 13.78,
+      "end": 14.14
+    },
+    {
+      "word": "only",
+      "start": 14.14,
+      "end": 14.48
+    },
+    {
+      "word": "applied",
+      "start": 14.48,
+      "end": 14.84
+    },
+    {
+      "word": "to",
+      "start": 14.84,
+      "end": 15.06
+    },
+    {
+      "word": "that",
+      "start": 15.06,
+      "end": 15.18
+    },
+    {
+      "word": "first",
+      "start": 15.18,
+      "end": 15.4
+    },
+    {
+      "word": "shell,",
+      "start": 15.4,
+      "end": 15.68
+    },
+    {
+      "word": "we'd",
+      "start": 15.82,
+      "end": 16.04
+    },
+    {
+      "word": "have",
+      "start": 16.04,
+      "end": 16.14
+    },
+    {
+      "word": "a",
+      "start": 16.14,
+      "end": 16.26
+    },
+    {
+      "word": "problem.",
+      "start": 16.26,
+      "end": 16.54
+    },
+    {
+      "word": "The",
+      "start": 16.9,
+      "end": 17.38
+    },
+    {
+      "word": "program",
+      "start": 17.38,
+      "end": 17.66
+    },
+    {
+      "word": "doing",
+      "start": 17.66,
+      "end": 17.94
+    },
+    {
+      "word": "the",
+      "start": 17.94,
+      "end": 18.1
+    },
+    {
+      "word": "actual",
+      "start": 18.1,
+      "end": 18.36
+    },
+    {
+      "word": "reading",
+      "start": 18.36,
+      "end": 18.7
+    },
+    {
+      "word": "sits",
+      "start": 18.7,
+      "end": 18.96
+    },
+    {
+      "word": "two",
+      "start": 18.96,
+      "end": 19.26
+    },
+    {
+      "word": "levels",
+      "start": 19.26,
+      "end": 19.48
+    },
+    {
+      "word": "down.",
+      "start": 19.48,
+      "end": 19.78
+    }
+  ]
+}

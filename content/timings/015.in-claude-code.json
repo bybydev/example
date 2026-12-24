@@ -1,0 +1,802 @@
+{
+  "audio": "015.in-claude-code.mp3",
+  "paragraph": 15,
+  "text": "In Claude Code, the built in reader runs in the application itself. Its path goes around the shell sandbox. Claude Code uses its own permission rules and mode to decide what the reader can access. If those allow the read and the application has access, the agent can see the notes. To keep that file private, check both paths. A denial on the first tells you very little about the second.",
+  "transcript": "In Claude Code, the built-in reader runs in the application itself. Its path goes around the shell sandbox. Claude Code uses its own permission rules and mode to decide what the reader can access. If those allow the read and the application has access, the agent can see the notes. To keep that file private, check both paths. A denial on the first tells you very little about the second.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 19.8,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "Claude",
+      "start": 0.52,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "Code,",
+      "start": 0.86,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.3,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 1.46,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 1.7,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "reader",
+      "start": 1.84,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "runs",
+      "start": 2.1,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.42,
+      "end": 2.6,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.6,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "application",
+      "start": 2.64,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "itself.",
+      "start": 2.96,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "Its",
+      "start": 3.74,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 4.14,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "goes",
+      "start": 4.34,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "around",
+      "start": 4.54,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.84,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 5.02,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "sandbox.",
+      "start": 5.2,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "Claude",
+      "start": 6.04,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "Code",
+      "start": 6.48,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "uses",
+      "start": 6.64,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 6.88,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 7.12,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "permission",
+      "start": 7.28,
+      "end": 7.56,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 7.56,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.86,
+      "end": 8.14,
+      "match": "exact"
+    },
+    {
+      "word": "mode",
+      "start": 8.14,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.48,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "decide",
+      "start": 8.74,
+      "end": 9.04,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 9.04,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.2,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "reader",
+      "start": 9.3,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 9.5,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "access.",
+      "start": 9.62,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 10.24,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 10.68,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "allow",
+      "start": 10.84,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.04,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 11.26,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.48,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "application",
+      "start": 11.72,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 12.1,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "access,",
+      "start": 12.38,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.0,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 13.18,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 13.46,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 13.6,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.82,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "notes.",
+      "start": 13.92,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "To",
+      "start": 14.36,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 14.8,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.0,
+      "end": 15.14,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 15.14,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "private,",
+      "start": 15.34,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 15.88,
+      "end": 16.08,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 16.08,
+      "end": 16.38,
+      "match": "exact"
+    },
+    {
+      "word": "paths.",
+      "start": 16.38,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 17.0,
+      "end": 17.24,
+      "match": "exact"
+    },
+    {
+      "word": "denial",
+      "start": 17.24,
+      "end": 17.6,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 17.6,
+      "end": 17.76,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.76,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 17.84,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "tells",
+      "start": 18.04,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 18.26,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "very",
+      "start": 18.46,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "little",
+      "start": 18.62,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 18.88,
+      "end": 19.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.06,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "second.",
+      "start": 19.2,
+      "end": 19.46,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "word": "Claude",
+      "start": 0.52,
+      "end": 0.86
+    },
+    {
+      "word": "Code,",
+      "start": 0.86,
+      "end": 1.06
+    },
+    {
+      "word": "the",
+      "start": 1.3,
+      "end": 1.46
+    },
+    {
+      "word": "built",
+      "start": 1.46,
+      "end": 1.7
+    },
+    {
+      "word": "-in",
+      "start": 1.7,
+      "end": 1.84
+    },
+    {
+      "word": "reader",
+      "start": 1.84,
+      "end": 2.1
+    },
+    {
+      "word": "runs",
+      "start": 2.1,
+      "end": 2.42
+    },
+    {
+      "word": "in",
+      "start": 2.42,
+      "end": 2.6
+    },
+    {
+      "word": "the",
+      "start": 2.6,
+      "end": 2.64
+    },
+    {
+      "word": "application",
+      "start": 2.64,
+      "end": 2.96
+    },
+    {
+      "word": "itself.",
+      "start": 2.96,
+      "end": 3.4
+    },
+    {
+      "word": "Its",
+      "start": 3.74,
+      "end": 4.14
+    },
+    {
+      "word": "path",
+      "start": 4.14,
+      "end": 4.34
+    },
+    {
+      "word": "goes",
+      "start": 4.34,
+      "end": 4.54
+    },
+    {
+      "word": "around",
+      "start": 4.54,
+      "end": 4.84
+    },
+    {
+      "word": "the",
+      "start": 4.84,
+      "end": 5.02
+    },
+    {
+      "word": "shell",
+      "start": 5.02,
+      "end": 5.2
+    },
+    {
+      "word": "sandbox.",
+      "start": 5.2,
+      "end": 5.56
+    },
+    {
+      "word": "Claude",
+      "start": 6.04,
+      "end": 6.48
+    },
+    {
+      "word": "Code",
+      "start": 6.48,
+      "end": 6.64
+    },
+    {
+      "word": "uses",
+      "start": 6.64,
+      "end": 6.88
+    },
+    {
+      "word": "its",
+      "start": 6.88,
+      "end": 7.12
+    },
+    {
+      "word": "own",
+      "start": 7.12,
+      "end": 7.28
+    },
+    {
+      "word": "permission",
+      "start": 7.28,
+      "end": 7.56
+    },
+    {
+      "word": "rules",
+      "start": 7.56,
+      "end": 7.86
+    },
+    {
+      "word": "and",
+      "start": 7.86,
+      "end": 8.14
+    },
+    {
+      "word": "mode",
+      "start": 8.14,
+      "end": 8.48
+    },
+    {
+      "word": "to",
+      "start": 8.48,
+      "end": 8.74
+    },
+    {
+      "word": "decide",
+      "start": 8.74,
+      "end": 9.04
+    },
+    {
+      "word": "what",
+      "start": 9.04,
+      "end": 9.2
+    },
+    {
+      "word": "the",
+      "start": 9.2,
+      "end": 9.3
+    },
+    {
+      "word": "reader",
+      "start": 9.3,
+      "end": 9.5
+    },
+    {
+      "word": "can",
+      "start": 9.5,
+      "end": 9.62
+    },
+    {
+      "word": "access.",
+      "start": 9.62,
+      "end": 9.9
+    },
+    {
+      "word": "If",
+      "start": 10.24,
+      "end": 10.68
+    },
+    {
+      "word": "those",
+      "start": 10.68,
+      "end": 10.84
+    },
+    {
+      "word": "allow",
+      "start": 10.84,
+      "end": 11.04
+    },
+    {
+      "word": "the",
+      "start": 11.04,
+      "end": 11.26
+    },
+    {
+      "word": "read",
+      "start": 11.26,
+      "end": 11.48
+    },
+    {
+      "word": "and",
+      "start": 11.48,
+      "end": 11.66
+    },
+    {
+      "word": "the",
+      "start": 11.66,
+      "end": 11.72
+    },
+    {
+      "word": "application",
+      "start": 11.72,
+      "end": 12.1
+    },
+    {
+      "word": "has",
+      "start": 12.1,
+      "end": 12.38
+    },
+    {
+      "word": "access,",
+      "start": 12.38,
+      "end": 12.72
+    },
+    {
+      "word": "the",
+      "start": 13.0,
+      "end": 13.18
+    },
+    {
+      "word": "agent",
+      "start": 13.18,
+      "end": 13.46
+    },
+    {
+      "word": "can",
+      "start": 13.46,
+      "end": 13.6
+    },
+    {
+      "word": "see",
+      "start": 13.6,
+      "end": 13.82
+    },
+    {
+      "word": "the",
+      "start": 13.82,
+      "end": 13.92
+    },
+    {
+      "word": "notes.",
+      "start": 13.92,
+      "end": 14.14
+    },
+    {
+      "word": "To",
+      "start": 14.36,
+      "end": 14.8
+    },
+    {
+      "word": "keep",
+      "start": 14.8,
+      "end": 15.0
+    },
+    {
+      "word": "that",
+      "start": 15.0,
+      "end": 15.14
+    },
+    {
+      "word": "file",
+      "start": 15.14,
+      "end": 15.34
+    },
+    {
+      "word": "private,",
+      "start": 15.34,
+      "end": 15.74
+    },
+    {
+      "word": "check",
+      "start": 15.88,
+      "end": 16.08
+    },
+    {
+      "word": "both",
+      "start": 16.08,
+      "end": 16.38
+    },
+    {
+      "word": "paths.",
+      "start": 16.38,
+      "end": 16.72
+    },
+    {
+      "word": "A",
+      "start": 17.0,
+      "end": 17.24
+    },
+    {
+      "word": "denial",
+      "start": 17.24,
+      "end": 17.6
+    },
+    {
+      "word": "on",
+      "start": 17.6,
+      "end": 17.76
+    },
+    {
+      "word": "the",
+      "start": 17.76,
+      "end": 17.84
+    },
+    {
+      "word": "first",
+      "start": 17.84,
+      "end": 18.04
+    },
+    {
+      "word": "tells",
+      "start": 18.04,
+      "end": 18.26
+    },
+    {
+      "word": "you",
+      "start": 18.26,
+      "end": 18.46
+    },
+    {
+      "word": "very",
+      "start": 18.46,
+      "end": 18.62
+    },
+    {
+      "word": "little",
+      "start": 18.62,
+      "end": 18.88
+    },
+    {
+      "word": "about",
+      "start": 18.88,
+      "end": 19.06
+    },
+    {
+      "word": "the",
+      "start": 19.06,
+      "end": 19.2
+    },
+    {
+      "word": "second.",
+      "start": 19.2,
+      "end": 19.46
+    }
+  ]
+}

@@ -1,7 +1,31 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 1249   Failed: 8 (0.64%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.your-coding-agent.mp3: 0/49 failed   [large-v3 (0 failed)]
+002.you-clicked-allow.mp3: 0/46 failed   [large-v3 (0 failed)]
+003.imagine-you-asked.mp3: 2/65 failed   [large-v3 (2 failed)]
+    word #2 "asked" @ 0.72s: heard "ask"
+    word #41 "in" @ 12.60s: heard "and"
+004.the-agent-asks.mp3: 0/53 failed   [large-v3 (0 failed)]
+005.you-could-try.mp3: 2/58 failed   [large-v3 (2 failed)]
+    word #15 "fiftieth" @ 4.32s: heard "50th"
+    word #22 "Claude" @ 6.54s: heard "Clawed"
+006.a-shell-is.mp3: 0/65 failed   [large-v3 (0 failed)]
+007.in-the-shell.mp3: 3/66 failed   [large-v3 (3 failed)]
+    word #4 "Anthropic" @ 0.90s: heard "Antropic"
+    word #7 "Claude" @ 2.22s: heard "Clawed"
+    word #60 "sit" @ 17.62s: heard "set"
+008.watch-the-first.mp3: 0/71 failed   [large-v3 (0 failed)]
+009.open-the-report.mp3: 1/64 failed   [large-v3 (1 failed)]
+    word #49 "diagnostics" @ 13.22s: heard "diagnostic"
+010.for-this-test.mp3: 0/65 failed   [large-v3 (0 failed)]
+011.picture-a-package.mp3: 0/66 failed   [large-v3 (0 failed)]
+012.there-s-a-similar.mp3: 0/71 failed   [large-v3 (0 failed)]
+013.let-s-replay-that.mp3: 0/73 failed   [large-v3 (0 failed)]
+014.back-to-our.mp3: 0/64 failed   [large-v3 (0 failed)]
+015.in-claude-code.mp3: 0/71 failed   [large-v3 (0 failed)]
+016.sometimes-you-can.mp3: 0/72 failed   [large-v3 (0 failed)]
+017.now-the-tests.mp3: 0/65 failed   [large-v3 (0 failed)]
+018.once-the-package.mp3: 0/69 failed   [large-v3 (0 failed)]
+019.that-green-line.mp3: 0/52 failed   [large-v3 (0 failed)]
+020.if-this-helped.mp3: 0/44 failed   [large-v3 (0 failed)]

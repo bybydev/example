@@ -1,0 +1,604 @@
+{
+  "audio": "004.the-agent-asks.mp3",
+  "paragraph": 4,
+  "text": "The agent asks to run the test suite with diagnostics enabled. You recognize the command and approve it. That decision lets the program launch. A few seconds later, the helper asks the operating system to open a file. There's a second decision to make now. Can this particular program read that particular file?",
+  "transcript": "The agent asks to run the test suite with diagnostics enabled. You recognize the command and approve it. That decision lets the program launch. A few seconds later, the helper asks the operating system to open a file. There's a second decision to make now. Can this particular program read that particular file?",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 14.8,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 0.26,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "asks",
+      "start": 0.48,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 0.76,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "run",
+      "start": 0.96,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.16,
+      "end": 1.28,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 1.28,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "suite",
+      "start": 1.48,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 1.68,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "diagnostics",
+      "start": 1.84,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "enabled.",
+      "start": 2.46,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "You",
+      "start": 2.92,
+      "end": 3.22,
+      "match": "exact"
+    },
+    {
+      "word": "recognize",
+      "start": 3.22,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.6,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "command",
+      "start": 3.86,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.06,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "approve",
+      "start": 4.3,
+      "end": 4.46,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 4.46,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 4.8,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "decision",
+      "start": 5.04,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "lets",
+      "start": 5.34,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.62,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 5.76,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "launch.",
+      "start": 5.98,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 6.66,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "few",
+      "start": 7.04,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "seconds",
+      "start": 7.18,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "later,",
+      "start": 7.4,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.86,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 8.1,
+      "end": 8.3,
+      "match": "exact"
+    },
+    {
+      "word": "asks",
+      "start": 8.3,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.56,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "operating",
+      "start": 8.74,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 9.02,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.36,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 9.56,
+      "end": 9.74,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.74,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "file.",
+      "start": 9.86,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "There's",
+      "start": 10.28,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.72,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "second",
+      "start": 10.74,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "decision",
+      "start": 10.98,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 11.22,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "make",
+      "start": 11.46,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "now.",
+      "start": 11.6,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "Can",
+      "start": 11.98,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 12.28,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "particular",
+      "start": 12.42,
+      "end": 12.7,
+      "match": "exact"
+    },
+    {
+      "word": "program",
+      "start": 12.7,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 13.22,
+      "end": 13.5,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 13.5,
+      "end": 13.68,
+      "match": "exact"
+    },
+    {
+      "word": "particular",
+      "start": 13.68,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "file?",
+      "start": 13.96,
+      "end": 14.32,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "agent",
+      "start": 0.26,
+      "end": 0.48
+    },
+    {
+      "word": "asks",
+      "start": 0.48,
+      "end": 0.76
+    },
+    {
+      "word": "to",
+      "start": 0.76,
+      "end": 0.96
+    },
+    {
+      "word": "run",
+      "start": 0.96,
+      "end": 1.16
+    },
+    {
+      "word": "the",
+      "start": 1.16,
+      "end": 1.28
+    },
+    {
+      "word": "test",
+      "start": 1.28,
+      "end": 1.48
+    },
+    {
+      "word": "suite",
+      "start": 1.48,
+      "end": 1.68
+    },
+    {
+      "word": "with",
+      "start": 1.68,
+      "end": 1.84
+    },
+    {
+      "word": "diagnostics",
+      "start": 1.84,
+      "end": 2.46
+    },
+    {
+      "word": "enabled.",
+      "start": 2.46,
+      "end": 2.7
+    },
+    {
+      "word": "You",
+      "start": 2.92,
+      "end": 3.22
+    },
+    {
+      "word": "recognize",
+      "start": 3.22,
+      "end": 3.6
+    },
+    {
+      "word": "the",
+      "start": 3.6,
+      "end": 3.86
+    },
+    {
+      "word": "command",
+      "start": 3.86,
+      "end": 4.06
+    },
+    {
+      "word": "and",
+      "start": 4.06,
+      "end": 4.3
+    },
+    {
+      "word": "approve",
+      "start": 4.3,
+      "end": 4.46
+    },
+    {
+      "word": "it.",
+      "start": 4.46,
+      "end": 4.7
+    },
+    {
+      "word": "That",
+      "start": 4.8,
+      "end": 5.04
+    },
+    {
+      "word": "decision",
+      "start": 5.04,
+      "end": 5.34
+    },
+    {
+      "word": "lets",
+      "start": 5.34,
+      "end": 5.62
+    },
+    {
+      "word": "the",
+      "start": 5.62,
+      "end": 5.76
+    },
+    {
+      "word": "program",
+      "start": 5.76,
+      "end": 5.98
+    },
+    {
+      "word": "launch.",
+      "start": 5.98,
+      "end": 6.44
+    },
+    {
+      "word": "A",
+      "start": 6.66,
+      "end": 7.04
+    },
+    {
+      "word": "few",
+      "start": 7.04,
+      "end": 7.18
+    },
+    {
+      "word": "seconds",
+      "start": 7.18,
+      "end": 7.4
+    },
+    {
+      "word": "later,",
+      "start": 7.4,
+      "end": 7.72
+    },
+    {
+      "word": "the",
+      "start": 7.86,
+      "end": 8.1
+    },
+    {
+      "word": "helper",
+      "start": 8.1,
+      "end": 8.3
+    },
+    {
+      "word": "asks",
+      "start": 8.3,
+      "end": 8.56
+    },
+    {
+      "word": "the",
+      "start": 8.56,
+      "end": 8.74
+    },
+    {
+      "word": "operating",
+      "start": 8.74,
+      "end": 9.02
+    },
+    {
+      "word": "system",
+      "start": 9.02,
+      "end": 9.36
+    },
+    {
+      "word": "to",
+      "start": 9.36,
+      "end": 9.56
+    },
+    {
+      "word": "open",
+      "start": 9.56,
+      "end": 9.74
+    },
+    {
+      "word": "a",
+      "start": 9.74,
+      "end": 9.86
+    },
+    {
+      "word": "file.",
+      "start": 9.86,
+      "end": 10.1
+    },
+    {
+      "word": "There's",
+      "start": 10.28,
+      "end": 10.72
+    },
+    {
+      "word": "a",
+      "start": 10.72,
+      "end": 10.74
+    },
+    {
+      "word": "second",
+      "start": 10.74,
+      "end": 10.98
+    },
+    {
+      "word": "decision",
+      "start": 10.98,
+      "end": 11.22
+    },
+    {
+      "word": "to",
+      "start": 11.22,
+      "end": 11.46
+    },
+    {
+      "word": "make",
+      "start": 11.46,
+      "end": 11.6
+    },
+    {
+      "word": "now.",
+      "start": 11.6,
+      "end": 11.8
+    },
+    {
+      "word": "Can",
+      "start": 11.98,
+      "end": 12.28
+    },
+    {
+      "word": "this",
+      "start": 12.28,
+      "end": 12.42
+    },
+    {
+      "word": "particular",
+      "start": 12.42,
+      "end": 12.7
+    },
+    {
+      "word": "program",
+      "start": 12.7,
+      "end": 13.22
+    },
+    {
+      "word": "read",
+      "start": 13.22,
+      "end": 13.5
+    },
+    {
+      "word": "that",
+      "start": 13.5,
+      "end": 13.68
+    },
+    {
+      "word": "particular",
+      "start": 13.68,
+      "end": 13.96
+    },
+    {
+      "word": "file?",
+      "start": 13.96,
+      "end": 14.32
+    }
+  ]
+}

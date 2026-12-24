@@ -1,0 +1,725 @@
+{
+  "audio": "014.back-to-our.mp3",
+  "paragraph": 14,
+  "text": "Back to our private notebook. We know what happened when the shell helper asked for it. Keep the file, the agent, and your original instructions exactly the same. Just switch tools. This time the agent uses a built in file reader to open the notebook directly. Can you predict the result? Take a moment and trace the path from that tool to the file.",
+  "transcript": "Back to our private notebook. We know what happened when the shell helper asked for it. Keep the file, the agent, and your original instructions exactly the same. Just switch tools. This time the agent uses a built-in file reader to open the notebook directly. Can you predict the result? Take a moment and trace the path from that tool to the file.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 16.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Back",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 0.26,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "our",
+      "start": 0.4,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "private",
+      "start": 0.52,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "notebook.",
+      "start": 0.74,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "We",
+      "start": 1.36,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "know",
+      "start": 1.76,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 1.9,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "happened",
+      "start": 2.0,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 2.28,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.44,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "shell",
+      "start": 2.52,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 2.66,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "asked",
+      "start": 2.92,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 3.16,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 3.34,
+      "end": 3.54,
+      "match": "exact"
+    },
+    {
+      "word": "Keep",
+      "start": 3.6,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.78,
+      "end": 3.92,
+      "match": "exact"
+    },
+    {
+      "word": "file,",
+      "start": 3.92,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.34,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "agent,",
+      "start": 4.5,
+      "end": 4.82,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.94,
+      "end": 5.2,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 5.2,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "original",
+      "start": 5.32,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 5.58,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "exactly",
+      "start": 6.04,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.44,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "same.",
+      "start": 6.72,
+      "end": 6.98,
+      "match": "exact"
+    },
+    {
+      "word": "Just",
+      "start": 7.08,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "switch",
+      "start": 7.32,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "tools.",
+      "start": 7.46,
+      "end": 7.76,
+      "match": "exact"
+    },
+    {
+      "word": "This",
+      "start": 8.12,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 8.52,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.7,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 8.86,
+      "end": 9.08,
+      "match": "exact"
+    },
+    {
+      "word": "uses",
+      "start": 9.08,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.28,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "built",
+      "start": 9.5,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 9.66,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 9.78,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "reader",
+      "start": 10.02,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.26,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 10.48,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.68,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "notebook",
+      "start": 10.8,
+      "end": 10.98,
+      "match": "exact"
+    },
+    {
+      "word": "directly.",
+      "start": 10.98,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "Can",
+      "start": 11.72,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 12.12,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "predict",
+      "start": 12.22,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.44,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "result?",
+      "start": 12.56,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "Take",
+      "start": 13.08,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.48,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "moment",
+      "start": 13.58,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.8,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "trace",
+      "start": 14.04,
+      "end": 14.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.22,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 14.36,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 14.56,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.76,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 14.92,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.16,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.54,
+      "end": 15.66,
+      "match": "exact"
+    },
+    {
+      "word": "file.",
+      "start": 15.66,
+      "end": 15.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Back",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "to",
+      "start": 0.26,
+      "end": 0.4
+    },
+    {
+      "word": "our",
+      "start": 0.4,
+      "end": 0.52
+    },
+    {
+      "word": "private",
+      "start": 0.52,
+      "end": 0.74
+    },
+    {
+      "word": "notebook.",
+      "start": 0.74,
+      "end": 0.98
+    },
+    {
+      "word": "We",
+      "start": 1.36,
+      "end": 1.76
+    },
+    {
+      "word": "know",
+      "start": 1.76,
+      "end": 1.9
+    },
+    {
+      "word": "what",
+      "start": 1.9,
+      "end": 2.0
+    },
+    {
+      "word": "happened",
+      "start": 2.0,
+      "end": 2.28
+    },
+    {
+      "word": "when",
+      "start": 2.28,
+      "end": 2.44
+    },
+    {
+      "word": "the",
+      "start": 2.44,
+      "end": 2.52
+    },
+    {
+      "word": "shell",
+      "start": 2.52,
+      "end": 2.66
+    },
+    {
+      "word": "helper",
+      "start": 2.66,
+      "end": 2.92
+    },
+    {
+      "word": "asked",
+      "start": 2.92,
+      "end": 3.16
+    },
+    {
+      "word": "for",
+      "start": 3.16,
+      "end": 3.34
+    },
+    {
+      "word": "it.",
+      "start": 3.34,
+      "end": 3.54
+    },
+    {
+      "word": "Keep",
+      "start": 3.6,
+      "end": 3.78
+    },
+    {
+      "word": "the",
+      "start": 3.78,
+      "end": 3.92
+    },
+    {
+      "word": "file,",
+      "start": 3.92,
+      "end": 4.16
+    },
+    {
+      "word": "the",
+      "start": 4.34,
+      "end": 4.5
+    },
+    {
+      "word": "agent,",
+      "start": 4.5,
+      "end": 4.82
+    },
+    {
+      "word": "and",
+      "start": 4.94,
+      "end": 5.2
+    },
+    {
+      "word": "your",
+      "start": 5.2,
+      "end": 5.32
+    },
+    {
+      "word": "original",
+      "start": 5.32,
+      "end": 5.58
+    },
+    {
+      "word": "instructions",
+      "start": 5.58,
+      "end": 6.04
+    },
+    {
+      "word": "exactly",
+      "start": 6.04,
+      "end": 6.44
+    },
+    {
+      "word": "the",
+      "start": 6.44,
+      "end": 6.72
+    },
+    {
+      "word": "same.",
+      "start": 6.72,
+      "end": 6.98
+    },
+    {
+      "word": "Just",
+      "start": 7.08,
+      "end": 7.32
+    },
+    {
+      "word": "switch",
+      "start": 7.32,
+      "end": 7.46
+    },
+    {
+      "word": "tools.",
+      "start": 7.46,
+      "end": 7.76
+    },
+    {
+      "word": "This",
+      "start": 8.12,
+      "end": 8.52
+    },
+    {
+      "word": "time",
+      "start": 8.52,
+      "end": 8.7
+    },
+    {
+      "word": "the",
+      "start": 8.7,
+      "end": 8.86
+    },
+    {
+      "word": "agent",
+      "start": 8.86,
+      "end": 9.08
+    },
+    {
+      "word": "uses",
+      "start": 9.08,
+      "end": 9.28
+    },
+    {
+      "word": "a",
+      "start": 9.28,
+      "end": 9.5
+    },
+    {
+      "word": "built",
+      "start": 9.5,
+      "end": 9.66
+    },
+    {
+      "word": "-in",
+      "start": 9.66,
+      "end": 9.78
+    },
+    {
+      "word": "file",
+      "start": 9.78,
+      "end": 10.02
+    },
+    {
+      "word": "reader",
+      "start": 10.02,
+      "end": 10.26
+    },
+    {
+      "word": "to",
+      "start": 10.26,
+      "end": 10.48
+    },
+    {
+      "word": "open",
+      "start": 10.48,
+      "end": 10.68
+    },
+    {
+      "word": "the",
+      "start": 10.68,
+      "end": 10.8
+    },
+    {
+      "word": "notebook",
+      "start": 10.8,
+      "end": 10.98
+    },
+    {
+      "word": "directly.",
+      "start": 10.98,
+      "end": 11.34
+    },
+    {
+      "word": "Can",
+      "start": 11.72,
+      "end": 12.12
+    },
+    {
+      "word": "you",
+      "start": 12.12,
+      "end": 12.22
+    },
+    {
+      "word": "predict",
+      "start": 12.22,
+      "end": 12.44
+    },
+    {
+      "word": "the",
+      "start": 12.44,
+      "end": 12.56
+    },
+    {
+      "word": "result?",
+      "start": 12.56,
+      "end": 12.76
+    },
+    {
+      "word": "Take",
+      "start": 13.08,
+      "end": 13.48
+    },
+    {
+      "word": "a",
+      "start": 13.48,
+      "end": 13.58
+    },
+    {
+      "word": "moment",
+      "start": 13.58,
+      "end": 13.8
+    },
+    {
+      "word": "and",
+      "start": 13.8,
+      "end": 14.04
+    },
+    {
+      "word": "trace",
+      "start": 14.04,
+      "end": 14.22
+    },
+    {
+      "word": "the",
+      "start": 14.22,
+      "end": 14.36
+    },
+    {
+      "word": "path",
+      "start": 14.36,
+      "end": 14.56
+    },
+    {
+      "word": "from",
+      "start": 14.56,
+      "end": 14.76
+    },
+    {
+      "word": "that",
+      "start": 14.76,
+      "end": 14.92
+    },
+    {
+      "word": "tool",
+      "start": 14.92,
+      "end": 15.16
+    },
+    {
+      "word": "to",
+      "start": 15.16,
+      "end": 15.54
+    },
+    {
+      "word": "the",
+      "start": 15.54,
+      "end": 15.66
+    },
+    {
+      "word": "file.",
+      "start": 15.66,
+      "end": 15.84
+    }
+  ]
+}

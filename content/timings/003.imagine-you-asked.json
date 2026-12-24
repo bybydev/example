@@ -1,0 +1,753 @@
+{
+  "audio": "003.imagine-you-asked.mp3",
+  "paragraph": 3,
+  "text": "Imagine you asked the agent to investigate a flaky test. The project guide suggests collecting diagnostics with a helper program. That sounds reasonable. But anybody who can change the guide can influence what the agent does next. When somebody plants instructions in material the agent reads to steer it away from your goal, that's a prompt injection. Here we'll assume the agent takes the suggestion.",
+  "transcript": "Imagine you ask the agent to investigate a flaky test. The project guide suggests collecting diagnostics with a helper program. That sounds reasonable. But anybody who can change the guide can influence what the agent does next. When somebody plants instructions and material the agent reads to steer it away from your goal, that's a prompt injection. Here we'll assume the agent takes the suggestion.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 19.4,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 2,
+      "word": "asked",
+      "match": "approx",
+      "heard": "ask",
+      "start": 0.72
+    },
+    {
+      "index": 41,
+      "word": "in",
+      "match": "approx",
+      "heard": "and",
+      "start": 12.6
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Imagine",
+      "start": 0.0,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.56,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "asked",
+      "start": 0.72,
+      "end": 0.92,
+      "match": "approx",
+      "heard": "ask"
+    },
+    {
+      "word": "the",
+      "start": 0.92,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 1.04,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.32,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "investigate",
+      "start": 1.48,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.9,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "flaky",
+      "start": 2.1,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "test.",
+      "start": 2.44,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 2.96,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "project",
+      "start": 3.3,
+      "end": 3.64,
+      "match": "exact"
+    },
+    {
+      "word": "guide",
+      "start": 3.64,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "suggests",
+      "start": 3.86,
+      "end": 4.1,
+      "match": "exact"
+    },
+    {
+      "word": "collecting",
+      "start": 4.1,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "diagnostics",
+      "start": 4.54,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 5.34,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.44,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 5.52,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "program.",
+      "start": 5.72,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 6.32,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "sounds",
+      "start": 6.56,
+      "end": 6.74,
+      "match": "exact"
+    },
+    {
+      "word": "reasonable.",
+      "start": 6.74,
+      "end": 7.08,
+      "match": "exact"
+    },
+    {
+      "word": "But",
+      "start": 7.42,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "anybody",
+      "start": 7.9,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "who",
+      "start": 8.16,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 8.36,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "change",
+      "start": 8.48,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.74,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "guide",
+      "start": 8.9,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 9.12,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "influence",
+      "start": 9.26,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 9.64,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.92,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 10.04,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 10.3,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "next.",
+      "start": 10.5,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 11.12,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "somebody",
+      "start": 11.6,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "plants",
+      "start": 11.86,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 12.16,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 12.6,
+      "end": 12.94,
+      "match": "approx",
+      "heard": "and"
+    },
+    {
+      "word": "material",
+      "start": 12.94,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.2,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 13.54,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 13.8,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.04,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "steer",
+      "start": 14.26,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 14.56,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "away",
+      "start": 14.66,
+      "end": 14.82,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 14.82,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 15.06,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "goal,",
+      "start": 15.16,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "that's",
+      "start": 15.62,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.22,
+      "end": 16.28,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 16.28,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "injection.",
+      "start": 16.5,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "Here",
+      "start": 17.14,
+      "end": 17.48,
+      "match": "exact"
+    },
+    {
+      "word": "we'll",
+      "start": 17.48,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "assume",
+      "start": 17.64,
+      "end": 17.86,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.86,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 18.02,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "takes",
+      "start": 18.26,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.5,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "suggestion.",
+      "start": 18.6,
+      "end": 18.82,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Imagine",
+      "start": 0.0,
+      "end": 0.56
+    },
+    {
+      "word": "you",
+      "start": 0.56,
+      "end": 0.72
+    },
+    {
+      "word": "ask",
+      "start": 0.72,
+      "end": 0.92
+    },
+    {
+      "word": "the",
+      "start": 0.92,
+      "end": 1.04
+    },
+    {
+      "word": "agent",
+      "start": 1.04,
+      "end": 1.32
+    },
+    {
+      "word": "to",
+      "start": 1.32,
+      "end": 1.48
+    },
+    {
+      "word": "investigate",
+      "start": 1.48,
+      "end": 1.9
+    },
+    {
+      "word": "a",
+      "start": 1.9,
+      "end": 2.1
+    },
+    {
+      "word": "flaky",
+      "start": 2.1,
+      "end": 2.44
+    },
+    {
+      "word": "test.",
+      "start": 2.44,
+      "end": 2.66
+    },
+    {
+      "word": "The",
+      "start": 2.96,
+      "end": 3.3
+    },
+    {
+      "word": "project",
+      "start": 3.3,
+      "end": 3.64
+    },
+    {
+      "word": "guide",
+      "start": 3.64,
+      "end": 3.86
+    },
+    {
+      "word": "suggests",
+      "start": 3.86,
+      "end": 4.1
+    },
+    {
+      "word": "collecting",
+      "start": 4.1,
+      "end": 4.54
+    },
+    {
+      "word": "diagnostics",
+      "start": 4.54,
+      "end": 5.34
+    },
+    {
+      "word": "with",
+      "start": 5.34,
+      "end": 5.44
+    },
+    {
+      "word": "a",
+      "start": 5.44,
+      "end": 5.52
+    },
+    {
+      "word": "helper",
+      "start": 5.52,
+      "end": 5.72
+    },
+    {
+      "word": "program.",
+      "start": 5.72,
+      "end": 6.08
+    },
+    {
+      "word": "That",
+      "start": 6.32,
+      "end": 6.56
+    },
+    {
+      "word": "sounds",
+      "start": 6.56,
+      "end": 6.74
+    },
+    {
+      "word": "reasonable.",
+      "start": 6.74,
+      "end": 7.08
+    },
+    {
+      "word": "But",
+      "start": 7.42,
+      "end": 7.9
+    },
+    {
+      "word": "anybody",
+      "start": 7.9,
+      "end": 8.16
+    },
+    {
+      "word": "who",
+      "start": 8.16,
+      "end": 8.36
+    },
+    {
+      "word": "can",
+      "start": 8.36,
+      "end": 8.48
+    },
+    {
+      "word": "change",
+      "start": 8.48,
+      "end": 8.74
+    },
+    {
+      "word": "the",
+      "start": 8.74,
+      "end": 8.9
+    },
+    {
+      "word": "guide",
+      "start": 8.9,
+      "end": 9.12
+    },
+    {
+      "word": "can",
+      "start": 9.12,
+      "end": 9.26
+    },
+    {
+      "word": "influence",
+      "start": 9.26,
+      "end": 9.64
+    },
+    {
+      "word": "what",
+      "start": 9.64,
+      "end": 9.92
+    },
+    {
+      "word": "the",
+      "start": 9.92,
+      "end": 10.04
+    },
+    {
+      "word": "agent",
+      "start": 10.04,
+      "end": 10.3
+    },
+    {
+      "word": "does",
+      "start": 10.3,
+      "end": 10.5
+    },
+    {
+      "word": "next.",
+      "start": 10.5,
+      "end": 10.82
+    },
+    {
+      "word": "When",
+      "start": 11.12,
+      "end": 11.6
+    },
+    {
+      "word": "somebody",
+      "start": 11.6,
+      "end": 11.86
+    },
+    {
+      "word": "plants",
+      "start": 11.86,
+      "end": 12.16
+    },
+    {
+      "word": "instructions",
+      "start": 12.16,
+      "end": 12.6
+    },
+    {
+      "word": "and",
+      "start": 12.6,
+      "end": 12.94
+    },
+    {
+      "word": "material",
+      "start": 12.94,
+      "end": 13.2
+    },
+    {
+      "word": "the",
+      "start": 13.2,
+      "end": 13.54
+    },
+    {
+      "word": "agent",
+      "start": 13.54,
+      "end": 13.8
+    },
+    {
+      "word": "reads",
+      "start": 13.8,
+      "end": 14.04
+    },
+    {
+      "word": "to",
+      "start": 14.04,
+      "end": 14.26
+    },
+    {
+      "word": "steer",
+      "start": 14.26,
+      "end": 14.56
+    },
+    {
+      "word": "it",
+      "start": 14.56,
+      "end": 14.66
+    },
+    {
+      "word": "away",
+      "start": 14.66,
+      "end": 14.82
+    },
+    {
+      "word": "from",
+      "start": 14.82,
+      "end": 15.06
+    },
+    {
+      "word": "your",
+      "start": 15.06,
+      "end": 15.16
+    },
+    {
+      "word": "goal,",
+      "start": 15.16,
+      "end": 15.44
+    },
+    {
+      "word": "that's",
+      "start": 15.62,
+      "end": 16.22
+    },
+    {
+      "word": "a",
+      "start": 16.22,
+      "end": 16.28
+    },
+    {
+      "word": "prompt",
+      "start": 16.28,
+      "end": 16.5
+    },
+    {
+      "word": "injection.",
+      "start": 16.5,
+      "end": 16.74
+    },
+    {
+      "word": "Here",
+      "start": 17.14,
+      "end": 17.48
+    },
+    {
+      "word": "we'll",
+      "start": 17.48,
+      "end": 17.64
+    },
+    {
+      "word": "assume",
+      "start": 17.64,
+      "end": 17.86
+    },
+    {
+      "word": "the",
+      "start": 17.86,
+      "end": 18.02
+    },
+    {
+      "word": "agent",
+      "start": 18.02,
+      "end": 18.26
+    },
+    {
+      "word": "takes",
+      "start": 18.26,
+      "end": 18.5
+    },
+    {
+      "word": "the",
+      "start": 18.5,
+      "end": 18.6
+    },
+    {
+      "word": "suggestion.",
+      "start": 18.6,
+      "end": 18.82
+    }
+  ]
+}

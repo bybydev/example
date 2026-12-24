@@ -1,0 +1,671 @@
+{
+  "audio": "005.you-could-try.mp3",
+  "paragraph": 5,
+  "text": "You could try asking a human about every operation. Imagine how carefully you'd read the fiftieth prompt. In its own use of Claude Code, Anthropic reported eighty four percent fewer permission prompts with sandboxing. That's a measure of interruptions. It tells us nothing about how many attacks succeeded. So let's see what takes the place of those prompts.",
+  "transcript": "You could try asking a human about every operation. Imagine how carefully you'd read the 50th prompt. In its own use of Clawed code, Anthropic reported 84% fewer permission prompts with sandboxing. That's a measure of interruptions. It tells us nothing about how many attacks succeeded. So let's see what takes the place of those prompts.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 2
+    }
+  ],
+  "duration": 17.64,
+  "failed_words": 2,
+  "failures": [
+    {
+      "index": 15,
+      "word": "fiftieth",
+      "match": "approx",
+      "heard": "50th",
+      "start": 4.32
+    },
+    {
+      "index": 22,
+      "word": "Claude",
+      "match": "approx",
+      "heard": "Clawed",
+      "start": 6.54
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "could",
+      "start": 0.28,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "try",
+      "start": 0.36,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "asking",
+      "start": 0.52,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.86,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "human",
+      "start": 1.02,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 1.22,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.4,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "operation.",
+      "start": 1.66,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "Imagine",
+      "start": 2.68,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 3.14,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "carefully",
+      "start": 3.38,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "you'd",
+      "start": 3.72,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 3.98,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.2,
+      "end": 4.32,
+      "match": "exact"
+    },
+    {
+      "word": "fiftieth",
+      "start": 4.32,
+      "end": 4.72,
+      "match": "approx",
+      "heard": "50th"
+    },
+    {
+      "word": "prompt.",
+      "start": 4.72,
+      "end": 5.0,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 5.36,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 5.82,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 5.96,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 6.14,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 6.36,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "Claude",
+      "start": 6.54,
+      "end": 6.76,
+      "match": "approx",
+      "heard": "Clawed"
+    },
+    {
+      "word": "Code,",
+      "start": 6.76,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 7.22,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "reported",
+      "start": 7.78,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 8.16,
+      "end": 8.453,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 8.453,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 8.6,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "fewer",
+      "start": 9.02,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "permission",
+      "start": 9.44,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "prompts",
+      "start": 9.78,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 10.12,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "sandboxing.",
+      "start": 10.4,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "That's",
+      "start": 11.32,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.78,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "measure",
+      "start": 11.8,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 12.02,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "interruptions.",
+      "start": 12.14,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 12.86,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "tells",
+      "start": 13.2,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 13.36,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "nothing",
+      "start": 13.52,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 13.72,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 13.96,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "many",
+      "start": 14.12,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "attacks",
+      "start": 14.26,
+      "end": 14.5,
+      "match": "exact"
+    },
+    {
+      "word": "succeeded.",
+      "start": 14.5,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "So",
+      "start": 15.22,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "let's",
+      "start": 15.6,
+      "end": 15.8,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 15.8,
+      "end": 15.86,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 15.86,
+      "end": 15.96,
+      "match": "exact"
+    },
+    {
+      "word": "takes",
+      "start": 15.96,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.14,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "place",
+      "start": 16.3,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 16.5,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 16.64,
+      "end": 16.78,
+      "match": "exact"
+    },
+    {
+      "word": "prompts.",
+      "start": 16.78,
+      "end": 17.0,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "could",
+      "start": 0.28,
+      "end": 0.36
+    },
+    {
+      "word": "try",
+      "start": 0.36,
+      "end": 0.52
+    },
+    {
+      "word": "asking",
+      "start": 0.52,
+      "end": 0.86
+    },
+    {
+      "word": "a",
+      "start": 0.86,
+      "end": 1.02
+    },
+    {
+      "word": "human",
+      "start": 1.02,
+      "end": 1.22
+    },
+    {
+      "word": "about",
+      "start": 1.22,
+      "end": 1.4
+    },
+    {
+      "word": "every",
+      "start": 1.4,
+      "end": 1.66
+    },
+    {
+      "word": "operation.",
+      "start": 1.66,
+      "end": 2.1
+    },
+    {
+      "word": "Imagine",
+      "start": 2.68,
+      "end": 3.14
+    },
+    {
+      "word": "how",
+      "start": 3.14,
+      "end": 3.38
+    },
+    {
+      "word": "carefully",
+      "start": 3.38,
+      "end": 3.72
+    },
+    {
+      "word": "you'd",
+      "start": 3.72,
+      "end": 3.98
+    },
+    {
+      "word": "read",
+      "start": 3.98,
+      "end": 4.2
+    },
+    {
+      "word": "the",
+      "start": 4.2,
+      "end": 4.32
+    },
+    {
+      "word": "50th",
+      "start": 4.32,
+      "end": 4.72
+    },
+    {
+      "word": "prompt.",
+      "start": 4.72,
+      "end": 5.0
+    },
+    {
+      "word": "In",
+      "start": 5.36,
+      "end": 5.82
+    },
+    {
+      "word": "its",
+      "start": 5.82,
+      "end": 5.96
+    },
+    {
+      "word": "own",
+      "start": 5.96,
+      "end": 6.14
+    },
+    {
+      "word": "use",
+      "start": 6.14,
+      "end": 6.36
+    },
+    {
+      "word": "of",
+      "start": 6.36,
+      "end": 6.54
+    },
+    {
+      "word": "Clawed",
+      "start": 6.54,
+      "end": 6.76
+    },
+    {
+      "word": "code,",
+      "start": 6.76,
+      "end": 6.96
+    },
+    {
+      "word": "Anthropic",
+      "start": 7.22,
+      "end": 7.78
+    },
+    {
+      "word": "reported",
+      "start": 7.78,
+      "end": 8.16
+    },
+    {
+      "word": "84",
+      "start": 8.16,
+      "end": 8.6
+    },
+    {
+      "word": "%",
+      "start": 8.6,
+      "end": 9.02
+    },
+    {
+      "word": "fewer",
+      "start": 9.02,
+      "end": 9.44
+    },
+    {
+      "word": "permission",
+      "start": 9.44,
+      "end": 9.78
+    },
+    {
+      "word": "prompts",
+      "start": 9.78,
+      "end": 10.12
+    },
+    {
+      "word": "with",
+      "start": 10.12,
+      "end": 10.4
+    },
+    {
+      "word": "sandboxing.",
+      "start": 10.4,
+      "end": 11.1
+    },
+    {
+      "word": "That's",
+      "start": 11.32,
+      "end": 11.78
+    },
+    {
+      "word": "a",
+      "start": 11.78,
+      "end": 11.8
+    },
+    {
+      "word": "measure",
+      "start": 11.8,
+      "end": 12.02
+    },
+    {
+      "word": "of",
+      "start": 12.02,
+      "end": 12.14
+    },
+    {
+      "word": "interruptions.",
+      "start": 12.14,
+      "end": 12.76
+    },
+    {
+      "word": "It",
+      "start": 12.86,
+      "end": 13.2
+    },
+    {
+      "word": "tells",
+      "start": 13.2,
+      "end": 13.36
+    },
+    {
+      "word": "us",
+      "start": 13.36,
+      "end": 13.52
+    },
+    {
+      "word": "nothing",
+      "start": 13.52,
+      "end": 13.72
+    },
+    {
+      "word": "about",
+      "start": 13.72,
+      "end": 13.96
+    },
+    {
+      "word": "how",
+      "start": 13.96,
+      "end": 14.12
+    },
+    {
+      "word": "many",
+      "start": 14.12,
+      "end": 14.26
+    },
+    {
+      "word": "attacks",
+      "start": 14.26,
+      "end": 14.5
+    },
+    {
+      "word": "succeeded.",
+      "start": 14.5,
+      "end": 14.98
+    },
+    {
+      "word": "So",
+      "start": 15.22,
+      "end": 15.6
+    },
+    {
+      "word": "let's",
+      "start": 15.6,
+      "end": 15.8
+    },
+    {
+      "word": "see",
+      "start": 15.8,
+      "end": 15.86
+    },
+    {
+      "word": "what",
+      "start": 15.86,
+      "end": 15.96
+    },
+    {
+      "word": "takes",
+      "start": 15.96,
+      "end": 16.14
+    },
+    {
+      "word": "the",
+      "start": 16.14,
+      "end": 16.3
+    },
+    {
+      "word": "place",
+      "start": 16.3,
+      "end": 16.5
+    },
+    {
+      "word": "of",
+      "start": 16.5,
+      "end": 16.64
+    },
+    {
+      "word": "those",
+      "start": 16.64,
+      "end": 16.78
+    },
+    {
+      "word": "prompts.",
+      "start": 16.78,
+      "end": 17.0
+    }
+  ]
+}

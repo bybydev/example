@@ -1,0 +1,734 @@
+{
+  "audio": "009.open-the-report.mp3",
+  "paragraph": 9,
+  "text": "Open the report we just saved. Even with the notebook protected, there's plenty in here you might want to keep private. The paths in a failure message can reveal the names of unreleased projects. A helper that can read those paths might also try to send them to a diagnostics service. Our file rules have already done their job. What handles that outgoing connection?",
+  "transcript": "Open the report we just saved. Even with the notebook protected, there's plenty in here you might want to keep private. The paths in a failure message can reveal the names of unreleased projects. A helper that can read those paths might also try to send them to a diagnostic service. Our file rules have already done their job. What handles that outgoing connection?",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 18.72,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 49,
+      "word": "diagnostics",
+      "match": "approx",
+      "heard": "diagnostic",
+      "start": 13.22
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Open",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.32,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "report",
+      "start": 0.48,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 0.74,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 1.0,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "saved.",
+      "start": 1.14,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 1.78,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 2.26,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.44,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "notebook",
+      "start": 2.52,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "protected,",
+      "start": 2.72,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "there's",
+      "start": 3.44,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "plenty",
+      "start": 3.74,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 3.98,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "here",
+      "start": 4.16,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 4.34,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "might",
+      "start": 4.5,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "want",
+      "start": 4.66,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.78,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 4.9,
+      "end": 5.02,
+      "match": "exact"
+    },
+    {
+      "word": "private.",
+      "start": 5.02,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 6.02,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "paths",
+      "start": 6.5,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 6.84,
+      "end": 7.0,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.0,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "failure",
+      "start": 7.04,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "message",
+      "start": 7.32,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 7.58,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "reveal",
+      "start": 7.9,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.1,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "names",
+      "start": 8.32,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.56,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "unreleased",
+      "start": 8.7,
+      "end": 9.14,
+      "match": "exact"
+    },
+    {
+      "word": "projects.",
+      "start": 9.14,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 9.84,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "helper",
+      "start": 10.2,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 10.5,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 10.64,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 10.74,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 11.0,
+      "end": 11.18,
+      "match": "exact"
+    },
+    {
+      "word": "paths",
+      "start": 11.18,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "might",
+      "start": 11.54,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 12.06,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "try",
+      "start": 12.32,
+      "end": 12.54,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.54,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "send",
+      "start": 12.66,
+      "end": 12.86,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 12.86,
+      "end": 13.0,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.0,
+      "end": 13.1,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.1,
+      "end": 13.22,
+      "match": "exact"
+    },
+    {
+      "word": "diagnostics",
+      "start": 13.22,
+      "end": 13.52,
+      "match": "approx",
+      "heard": "diagnostic"
+    },
+    {
+      "word": "service.",
+      "start": 13.52,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "Our",
+      "start": 14.5,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 14.8,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 15.04,
+      "end": 15.24,
+      "match": "exact"
+    },
+    {
+      "word": "have",
+      "start": 15.24,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 15.44,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "done",
+      "start": 15.64,
+      "end": 15.86,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 15.86,
+      "end": 16.0,
+      "match": "exact"
+    },
+    {
+      "word": "job.",
+      "start": 16.0,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "What",
+      "start": 16.44,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "handles",
+      "start": 16.82,
+      "end": 17.1,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 17.1,
+      "end": 17.24,
+      "match": "exact"
+    },
+    {
+      "word": "outgoing",
+      "start": 17.24,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "connection?",
+      "start": 17.52,
+      "end": 17.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Open",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "the",
+      "start": 0.32,
+      "end": 0.48
+    },
+    {
+      "word": "report",
+      "start": 0.48,
+      "end": 0.74
+    },
+    {
+      "word": "we",
+      "start": 0.74,
+      "end": 1.0
+    },
+    {
+      "word": "just",
+      "start": 1.0,
+      "end": 1.14
+    },
+    {
+      "word": "saved.",
+      "start": 1.14,
+      "end": 1.5
+    },
+    {
+      "word": "Even",
+      "start": 1.78,
+      "end": 2.26
+    },
+    {
+      "word": "with",
+      "start": 2.26,
+      "end": 2.44
+    },
+    {
+      "word": "the",
+      "start": 2.44,
+      "end": 2.52
+    },
+    {
+      "word": "notebook",
+      "start": 2.52,
+      "end": 2.72
+    },
+    {
+      "word": "protected,",
+      "start": 2.72,
+      "end": 3.16
+    },
+    {
+      "word": "there's",
+      "start": 3.44,
+      "end": 3.74
+    },
+    {
+      "word": "plenty",
+      "start": 3.74,
+      "end": 3.98
+    },
+    {
+      "word": "in",
+      "start": 3.98,
+      "end": 4.16
+    },
+    {
+      "word": "here",
+      "start": 4.16,
+      "end": 4.34
+    },
+    {
+      "word": "you",
+      "start": 4.34,
+      "end": 4.5
+    },
+    {
+      "word": "might",
+      "start": 4.5,
+      "end": 4.66
+    },
+    {
+      "word": "want",
+      "start": 4.66,
+      "end": 4.78
+    },
+    {
+      "word": "to",
+      "start": 4.78,
+      "end": 4.9
+    },
+    {
+      "word": "keep",
+      "start": 4.9,
+      "end": 5.02
+    },
+    {
+      "word": "private.",
+      "start": 5.02,
+      "end": 5.38
+    },
+    {
+      "word": "The",
+      "start": 6.02,
+      "end": 6.5
+    },
+    {
+      "word": "paths",
+      "start": 6.5,
+      "end": 6.84
+    },
+    {
+      "word": "in",
+      "start": 6.84,
+      "end": 7.0
+    },
+    {
+      "word": "a",
+      "start": 7.0,
+      "end": 7.04
+    },
+    {
+      "word": "failure",
+      "start": 7.04,
+      "end": 7.32
+    },
+    {
+      "word": "message",
+      "start": 7.32,
+      "end": 7.58
+    },
+    {
+      "word": "can",
+      "start": 7.58,
+      "end": 7.9
+    },
+    {
+      "word": "reveal",
+      "start": 7.9,
+      "end": 8.1
+    },
+    {
+      "word": "the",
+      "start": 8.1,
+      "end": 8.32
+    },
+    {
+      "word": "names",
+      "start": 8.32,
+      "end": 8.56
+    },
+    {
+      "word": "of",
+      "start": 8.56,
+      "end": 8.7
+    },
+    {
+      "word": "unreleased",
+      "start": 8.7,
+      "end": 9.14
+    },
+    {
+      "word": "projects.",
+      "start": 9.14,
+      "end": 9.48
+    },
+    {
+      "word": "A",
+      "start": 9.84,
+      "end": 10.2
+    },
+    {
+      "word": "helper",
+      "start": 10.2,
+      "end": 10.5
+    },
+    {
+      "word": "that",
+      "start": 10.5,
+      "end": 10.64
+    },
+    {
+      "word": "can",
+      "start": 10.64,
+      "end": 10.74
+    },
+    {
+      "word": "read",
+      "start": 10.74,
+      "end": 11.0
+    },
+    {
+      "word": "those",
+      "start": 11.0,
+      "end": 11.18
+    },
+    {
+      "word": "paths",
+      "start": 11.18,
+      "end": 11.54
+    },
+    {
+      "word": "might",
+      "start": 11.54,
+      "end": 12.06
+    },
+    {
+      "word": "also",
+      "start": 12.06,
+      "end": 12.32
+    },
+    {
+      "word": "try",
+      "start": 12.32,
+      "end": 12.54
+    },
+    {
+      "word": "to",
+      "start": 12.54,
+      "end": 12.66
+    },
+    {
+      "word": "send",
+      "start": 12.66,
+      "end": 12.86
+    },
+    {
+      "word": "them",
+      "start": 12.86,
+      "end": 13.0
+    },
+    {
+      "word": "to",
+      "start": 13.0,
+      "end": 13.1
+    },
+    {
+      "word": "a",
+      "start": 13.1,
+      "end": 13.22
+    },
+    {
+      "word": "diagnostic",
+      "start": 13.22,
+      "end": 13.52
+    },
+    {
+      "word": "service.",
+      "start": 13.52,
+      "end": 14.0
+    },
+    {
+      "word": "Our",
+      "start": 14.5,
+      "end": 14.8
+    },
+    {
+      "word": "file",
+      "start": 14.8,
+      "end": 15.04
+    },
+    {
+      "word": "rules",
+      "start": 15.04,
+      "end": 15.24
+    },
+    {
+      "word": "have",
+      "start": 15.24,
+      "end": 15.44
+    },
+    {
+      "word": "already",
+      "start": 15.44,
+      "end": 15.64
+    },
+    {
+      "word": "done",
+      "start": 15.64,
+      "end": 15.86
+    },
+    {
+      "word": "their",
+      "start": 15.86,
+      "end": 16.0
+    },
+    {
+      "word": "job.",
+      "start": 16.0,
+      "end": 16.3
+    },
+    {
+      "word": "What",
+      "start": 16.44,
+      "end": 16.82
+    },
+    {
+      "word": "handles",
+      "start": 16.82,
+      "end": 17.1
+    },
+    {
+      "word": "that",
+      "start": 17.1,
+      "end": 17.24
+    },
+    {
+      "word": "outgoing",
+      "start": 17.24,
+      "end": 17.52
+    },
+    {
+      "word": "connection?",
+      "start": 17.52,
+      "end": 17.84
+    }
+  ]
+}

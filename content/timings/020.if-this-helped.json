@@ -1,0 +1,505 @@
+{
+  "audio": "020.if-this-helped.mp3",
+  "paragraph": 20,
+  "text": "If this helped you understand agent sandboxing, give the video a like and subscribe to Spokio Studio. Which permission would you check first on your own machine? Leave a comment and tell us why. Thanks for watching, and see you in the next one.",
+  "transcript": "If this helped you understand agent sandboxing, give the video a like and subscribe to Spokio Studio. Which permission would you check first on your own machine? Leave a comment and tell us why. Thanks for watching and see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 11.68,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 0.42,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.66,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "understand",
+      "start": 0.78,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 1.14,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "sandboxing,",
+      "start": 1.5,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 2.28,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.62,
+      "end": 2.78,
+      "match": "exact"
+    },
+    {
+      "word": "video",
+      "start": 2.78,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.98,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 3.12,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.34,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 3.48,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.76,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "Spokio",
+      "start": 4.02,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "Studio.",
+      "start": 4.34,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "Which",
+      "start": 4.92,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "permission",
+      "start": 5.32,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "would",
+      "start": 5.62,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 5.82,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 5.9,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 6.1,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 6.38,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 6.58,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "own",
+      "start": 6.7,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "machine?",
+      "start": 6.86,
+      "end": 7.1,
+      "match": "exact"
+    },
+    {
+      "word": "Leave",
+      "start": 7.46,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.86,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 7.98,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.24,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "tell",
+      "start": 8.4,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 8.54,
+      "end": 8.68,
+      "match": "exact"
+    },
+    {
+      "word": "why.",
+      "start": 8.68,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 9.14,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.54,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 9.68,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.02,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 10.36,
+      "end": 10.54,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 10.54,
+      "end": 10.66,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 10.66,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.78,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 10.82,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 11.0,
+      "end": 11.16,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.42
+    },
+    {
+      "word": "helped",
+      "start": 0.42,
+      "end": 0.66
+    },
+    {
+      "word": "you",
+      "start": 0.66,
+      "end": 0.78
+    },
+    {
+      "word": "understand",
+      "start": 0.78,
+      "end": 1.14
+    },
+    {
+      "word": "agent",
+      "start": 1.14,
+      "end": 1.5
+    },
+    {
+      "word": "sandboxing,",
+      "start": 1.5,
+      "end": 2.26
+    },
+    {
+      "word": "give",
+      "start": 2.28,
+      "end": 2.62
+    },
+    {
+      "word": "the",
+      "start": 2.62,
+      "end": 2.78
+    },
+    {
+      "word": "video",
+      "start": 2.78,
+      "end": 2.98
+    },
+    {
+      "word": "a",
+      "start": 2.98,
+      "end": 3.12
+    },
+    {
+      "word": "like",
+      "start": 3.12,
+      "end": 3.34
+    },
+    {
+      "word": "and",
+      "start": 3.34,
+      "end": 3.48
+    },
+    {
+      "word": "subscribe",
+      "start": 3.48,
+      "end": 3.76
+    },
+    {
+      "word": "to",
+      "start": 3.76,
+      "end": 4.02
+    },
+    {
+      "word": "Spokio",
+      "start": 4.02,
+      "end": 4.34
+    },
+    {
+      "word": "Studio.",
+      "start": 4.34,
+      "end": 4.5
+    },
+    {
+      "word": "Which",
+      "start": 4.92,
+      "end": 5.32
+    },
+    {
+      "word": "permission",
+      "start": 5.32,
+      "end": 5.62
+    },
+    {
+      "word": "would",
+      "start": 5.62,
+      "end": 5.82
+    },
+    {
+      "word": "you",
+      "start": 5.82,
+      "end": 5.9
+    },
+    {
+      "word": "check",
+      "start": 5.9,
+      "end": 6.1
+    },
+    {
+      "word": "first",
+      "start": 6.1,
+      "end": 6.38
+    },
+    {
+      "word": "on",
+      "start": 6.38,
+      "end": 6.58
+    },
+    {
+      "word": "your",
+      "start": 6.58,
+      "end": 6.7
+    },
+    {
+      "word": "own",
+      "start": 6.7,
+      "end": 6.86
+    },
+    {
+      "word": "machine?",
+      "start": 6.86,
+      "end": 7.1
+    },
+    {
+      "word": "Leave",
+      "start": 7.46,
+      "end": 7.86
+    },
+    {
+      "word": "a",
+      "start": 7.86,
+      "end": 7.98
+    },
+    {
+      "word": "comment",
+      "start": 7.98,
+      "end": 8.24
+    },
+    {
+      "word": "and",
+      "start": 8.24,
+      "end": 8.4
+    },
+    {
+      "word": "tell",
+      "start": 8.4,
+      "end": 8.54
+    },
+    {
+      "word": "us",
+      "start": 8.54,
+      "end": 8.68
+    },
+    {
+      "word": "why.",
+      "start": 8.68,
+      "end": 8.86
+    },
+    {
+      "word": "Thanks",
+      "start": 9.14,
+      "end": 9.54
+    },
+    {
+      "word": "for",
+      "start": 9.54,
+      "end": 9.68
+    },
+    {
+      "word": "watching",
+      "start": 9.68,
+      "end": 10.02
+    },
+    {
+      "word": "and",
+      "start": 10.02,
+      "end": 10.36
+    },
+    {
+      "word": "see",
+      "start": 10.36,
+      "end": 10.54
+    },
+    {
+      "word": "you",
+      "start": 10.54,
+      "end": 10.66
+    },
+    {
+      "word": "in",
+      "start": 10.66,
+      "end": 10.78
+    },
+    {
+      "word": "the",
+      "start": 10.78,
+      "end": 10.82
+    },
+    {
+      "word": "next",
+      "start": 10.82,
+      "end": 11.0
+    },
+    {
+      "word": "one.",
+      "start": 11.0,
+      "end": 11.16
+    }
+  ]
+}
