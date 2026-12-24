@@ -1,0 +1,549 @@
+{
+  "audio": "002.both-ran-on.mp3",
+  "paragraph": 2,
+  "text": "Both ran on the same graphics processor. The difference was how much data they moved through memory. Flash Attention avoids storing a giant square of numbers. So how does it use every number in that grid to compute a weighted average, even after throwing most of them away?",
+  "transcript": "Both ran on the same graphics processor. The difference was how much data they moved through memory. Flash attention avoids storing a giant square of numbers. So how does it use every number in that grid to compute a weighted average, even after throwing most of them away?",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 13.76,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Both",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "ran",
+      "start": 0.34,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 0.58,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.78,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 0.84,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "graphics",
+      "start": 1.08,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "processor.",
+      "start": 1.4,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 2.26,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "difference",
+      "start": 2.74,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 3.04,
+      "end": 3.26,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 3.26,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 3.4,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 3.56,
+      "end": 3.86,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 3.86,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "moved",
+      "start": 4.06,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 4.3,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "memory.",
+      "start": 4.52,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "Flash",
+      "start": 5.32,
+      "end": 5.74,
+      "match": "exact"
+    },
+    {
+      "word": "Attention",
+      "start": 5.74,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "avoids",
+      "start": 6.0,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "storing",
+      "start": 6.66,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.86,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 7.14,
+      "end": 7.38,
+      "match": "exact"
+    },
+    {
+      "word": "square",
+      "start": 7.38,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 7.6,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "numbers.",
+      "start": 7.8,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "So",
+      "start": 8.32,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 8.8,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 8.92,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 9.06,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 9.16,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 9.32,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "number",
+      "start": 9.58,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 9.86,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 10.02,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "grid",
+      "start": 10.1,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.38,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "compute",
+      "start": 10.62,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.92,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "weighted",
+      "start": 11.08,
+      "end": 11.3,
+      "match": "exact"
+    },
+    {
+      "word": "average,",
+      "start": 11.3,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 11.9,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 12.3,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "throwing",
+      "start": 12.5,
+      "end": 12.8,
+      "match": "exact"
+    },
+    {
+      "word": "most",
+      "start": 12.8,
+      "end": 13.02,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.02,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 13.12,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "away?",
+      "start": 13.24,
+      "end": 13.42,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Both",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "ran",
+      "start": 0.34,
+      "end": 0.58
+    },
+    {
+      "word": "on",
+      "start": 0.58,
+      "end": 0.78
+    },
+    {
+      "word": "the",
+      "start": 0.78,
+      "end": 0.84
+    },
+    {
+      "word": "same",
+      "start": 0.84,
+      "end": 1.08
+    },
+    {
+      "word": "graphics",
+      "start": 1.08,
+      "end": 1.4
+    },
+    {
+      "word": "processor.",
+      "start": 1.4,
+      "end": 1.88
+    },
+    {
+      "word": "The",
+      "start": 2.26,
+      "end": 2.74
+    },
+    {
+      "word": "difference",
+      "start": 2.74,
+      "end": 3.04
+    },
+    {
+      "word": "was",
+      "start": 3.04,
+      "end": 3.26
+    },
+    {
+      "word": "how",
+      "start": 3.26,
+      "end": 3.4
+    },
+    {
+      "word": "much",
+      "start": 3.4,
+      "end": 3.56
+    },
+    {
+      "word": "data",
+      "start": 3.56,
+      "end": 3.86
+    },
+    {
+      "word": "they",
+      "start": 3.86,
+      "end": 4.06
+    },
+    {
+      "word": "moved",
+      "start": 4.06,
+      "end": 4.3
+    },
+    {
+      "word": "through",
+      "start": 4.3,
+      "end": 4.52
+    },
+    {
+      "word": "memory.",
+      "start": 4.52,
+      "end": 4.78
+    },
+    {
+      "word": "Flash",
+      "start": 5.32,
+      "end": 5.74
+    },
+    {
+      "word": "attention",
+      "start": 5.74,
+      "end": 6.0
+    },
+    {
+      "word": "avoids",
+      "start": 6.0,
+      "end": 6.66
+    },
+    {
+      "word": "storing",
+      "start": 6.66,
+      "end": 6.86
+    },
+    {
+      "word": "a",
+      "start": 6.86,
+      "end": 7.14
+    },
+    {
+      "word": "giant",
+      "start": 7.14,
+      "end": 7.38
+    },
+    {
+      "word": "square",
+      "start": 7.38,
+      "end": 7.6
+    },
+    {
+      "word": "of",
+      "start": 7.6,
+      "end": 7.8
+    },
+    {
+      "word": "numbers.",
+      "start": 7.8,
+      "end": 8.04
+    },
+    {
+      "word": "So",
+      "start": 8.32,
+      "end": 8.8
+    },
+    {
+      "word": "how",
+      "start": 8.8,
+      "end": 8.92
+    },
+    {
+      "word": "does",
+      "start": 8.92,
+      "end": 9.06
+    },
+    {
+      "word": "it",
+      "start": 9.06,
+      "end": 9.16
+    },
+    {
+      "word": "use",
+      "start": 9.16,
+      "end": 9.32
+    },
+    {
+      "word": "every",
+      "start": 9.32,
+      "end": 9.58
+    },
+    {
+      "word": "number",
+      "start": 9.58,
+      "end": 9.86
+    },
+    {
+      "word": "in",
+      "start": 9.86,
+      "end": 10.02
+    },
+    {
+      "word": "that",
+      "start": 10.02,
+      "end": 10.1
+    },
+    {
+      "word": "grid",
+      "start": 10.1,
+      "end": 10.38
+    },
+    {
+      "word": "to",
+      "start": 10.38,
+      "end": 10.62
+    },
+    {
+      "word": "compute",
+      "start": 10.62,
+      "end": 10.92
+    },
+    {
+      "word": "a",
+      "start": 10.92,
+      "end": 11.08
+    },
+    {
+      "word": "weighted",
+      "start": 11.08,
+      "end": 11.3
+    },
+    {
+      "word": "average,",
+      "start": 11.3,
+      "end": 11.66
+    },
+    {
+      "word": "even",
+      "start": 11.9,
+      "end": 12.3
+    },
+    {
+      "word": "after",
+      "start": 12.3,
+      "end": 12.5
+    },
+    {
+      "word": "throwing",
+      "start": 12.5,
+      "end": 12.8
+    },
+    {
+      "word": "most",
+      "start": 12.8,
+      "end": 13.02
+    },
+    {
+      "word": "of",
+      "start": 13.02,
+      "end": 13.12
+    },
+    {
+      "word": "them",
+      "start": 13.12,
+      "end": 13.24
+    },
+    {
+      "word": "away?",
+      "start": 13.24,
+      "end": 13.42
+    }
+  ]
+}

@@ -1,0 +1,800 @@
+{
+  "audio": "011.our-third-score.mp3",
+  "paragraph": 11,
+  "text": "Our third score is the natural logarithm of two. That's a convenient choice because its exponential is two. This is our new maximum. Measuring from this higher starting point means we need to halve every old weight. And here's the useful part. We can do that in one move by scaling both totals. The weight sum falls from two to one, and the weighted sum drops from eight to four.",
+  "transcript": "Our third score is the natural logarithm of 2. That's a convenient choice because its exponential is 2. This is our new maximum. Measuring from this higher starting point means we need to have every old weight. And here's the useful part. We can do that in one move by scaling both totals. The weight sum falls from 2 to 1 and the weighted sum drops from 8 to 4.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 20.8,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 33,
+      "word": "halve",
+      "match": "approx",
+      "heard": "have",
+      "start": 9.46
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Our",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "third",
+      "start": 0.32,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "score",
+      "start": 0.48,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.72,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.98,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "natural",
+      "start": 1.1,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "logarithm",
+      "start": 1.34,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.94,
+      "end": 2.12,
+      "match": "exact"
+    },
+    {
+      "word": "two.",
+      "start": 2.12,
+      "end": 2.3,
+      "match": "exact"
+    },
+    {
+      "word": "That's",
+      "start": 2.8,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.2,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "convenient",
+      "start": 3.2,
+      "end": 3.44,
+      "match": "exact"
+    },
+    {
+      "word": "choice",
+      "start": 3.44,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 3.82,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 4.18,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "exponential",
+      "start": 4.36,
+      "end": 4.72,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 4.72,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "two.",
+      "start": 5.08,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "This",
+      "start": 5.64,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 6.04,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "our",
+      "start": 6.14,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 6.24,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "maximum.",
+      "start": 6.36,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "Measuring",
+      "start": 7.32,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 7.72,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 7.88,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "higher",
+      "start": 8.04,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "starting",
+      "start": 8.22,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "point",
+      "start": 8.5,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "means",
+      "start": 8.8,
+      "end": 9.08,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 9.08,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 9.24,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.34,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "halve",
+      "start": 9.46,
+      "end": 9.56,
+      "match": "approx",
+      "heard": "have"
+    },
+    {
+      "word": "every",
+      "start": 9.56,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "old",
+      "start": 9.88,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "weight.",
+      "start": 10.06,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "And",
+      "start": 10.86,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "here's",
+      "start": 11.26,
+      "end": 11.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.46,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "useful",
+      "start": 11.52,
+      "end": 11.76,
+      "match": "exact"
+    },
+    {
+      "word": "part.",
+      "start": 11.76,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "We",
+      "start": 12.32,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 12.66,
+      "end": 12.78,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 12.78,
+      "end": 12.9,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 12.9,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 13.06,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 13.18,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "move",
+      "start": 13.36,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 13.62,
+      "end": 13.84,
+      "match": "exact"
+    },
+    {
+      "word": "scaling",
+      "start": 13.84,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 14.14,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "totals.",
+      "start": 14.38,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 16.32,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 16.72,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "sum",
+      "start": 16.9,
+      "end": 17.06,
+      "match": "exact"
+    },
+    {
+      "word": "falls",
+      "start": 17.06,
+      "end": 17.44,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 17.44,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 17.64,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.84,
+      "end": 17.92,
+      "match": "exact"
+    },
+    {
+      "word": "one,",
+      "start": 17.92,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.12,
+      "end": 18.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.5,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "weighted",
+      "start": 18.62,
+      "end": 18.82,
+      "match": "exact"
+    },
+    {
+      "word": "sum",
+      "start": 18.82,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "drops",
+      "start": 19.04,
+      "end": 19.42,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 19.42,
+      "end": 19.6,
+      "match": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 19.6,
+      "end": 19.78,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 19.78,
+      "end": 19.94,
+      "match": "exact"
+    },
+    {
+      "word": "four.",
+      "start": 19.94,
+      "end": 20.14,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Our",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "third",
+      "start": 0.32,
+      "end": 0.48
+    },
+    {
+      "word": "score",
+      "start": 0.48,
+      "end": 0.72
+    },
+    {
+      "word": "is",
+      "start": 0.72,
+      "end": 0.98
+    },
+    {
+      "word": "the",
+      "start": 0.98,
+      "end": 1.1
+    },
+    {
+      "word": "natural",
+      "start": 1.1,
+      "end": 1.34
+    },
+    {
+      "word": "logarithm",
+      "start": 1.34,
+      "end": 1.94
+    },
+    {
+      "word": "of",
+      "start": 1.94,
+      "end": 2.12
+    },
+    {
+      "word": "2.",
+      "start": 2.12,
+      "end": 2.3
+    },
+    {
+      "word": "That's",
+      "start": 2.8,
+      "end": 3.2
+    },
+    {
+      "word": "a",
+      "start": 3.2,
+      "end": 3.2
+    },
+    {
+      "word": "convenient",
+      "start": 3.2,
+      "end": 3.44
+    },
+    {
+      "word": "choice",
+      "start": 3.44,
+      "end": 3.82
+    },
+    {
+      "word": "because",
+      "start": 3.82,
+      "end": 4.18
+    },
+    {
+      "word": "its",
+      "start": 4.18,
+      "end": 4.36
+    },
+    {
+      "word": "exponential",
+      "start": 4.36,
+      "end": 4.72
+    },
+    {
+      "word": "is",
+      "start": 4.72,
+      "end": 5.08
+    },
+    {
+      "word": "2.",
+      "start": 5.08,
+      "end": 5.28
+    },
+    {
+      "word": "This",
+      "start": 5.64,
+      "end": 6.04
+    },
+    {
+      "word": "is",
+      "start": 6.04,
+      "end": 6.14
+    },
+    {
+      "word": "our",
+      "start": 6.14,
+      "end": 6.24
+    },
+    {
+      "word": "new",
+      "start": 6.24,
+      "end": 6.36
+    },
+    {
+      "word": "maximum.",
+      "start": 6.36,
+      "end": 6.7
+    },
+    {
+      "word": "Measuring",
+      "start": 7.32,
+      "end": 7.72
+    },
+    {
+      "word": "from",
+      "start": 7.72,
+      "end": 7.88
+    },
+    {
+      "word": "this",
+      "start": 7.88,
+      "end": 8.04
+    },
+    {
+      "word": "higher",
+      "start": 8.04,
+      "end": 8.22
+    },
+    {
+      "word": "starting",
+      "start": 8.22,
+      "end": 8.5
+    },
+    {
+      "word": "point",
+      "start": 8.5,
+      "end": 8.8
+    },
+    {
+      "word": "means",
+      "start": 8.8,
+      "end": 9.08
+    },
+    {
+      "word": "we",
+      "start": 9.08,
+      "end": 9.24
+    },
+    {
+      "word": "need",
+      "start": 9.24,
+      "end": 9.34
+    },
+    {
+      "word": "to",
+      "start": 9.34,
+      "end": 9.46
+    },
+    {
+      "word": "have",
+      "start": 9.46,
+      "end": 9.56
+    },
+    {
+      "word": "every",
+      "start": 9.56,
+      "end": 9.88
+    },
+    {
+      "word": "old",
+      "start": 9.88,
+      "end": 10.06
+    },
+    {
+      "word": "weight.",
+      "start": 10.06,
+      "end": 10.38
+    },
+    {
+      "word": "And",
+      "start": 10.86,
+      "end": 11.26
+    },
+    {
+      "word": "here's",
+      "start": 11.26,
+      "end": 11.46
+    },
+    {
+      "word": "the",
+      "start": 11.46,
+      "end": 11.52
+    },
+    {
+      "word": "useful",
+      "start": 11.52,
+      "end": 11.76
+    },
+    {
+      "word": "part.",
+      "start": 11.76,
+      "end": 12.02
+    },
+    {
+      "word": "We",
+      "start": 12.32,
+      "end": 12.66
+    },
+    {
+      "word": "can",
+      "start": 12.66,
+      "end": 12.78
+    },
+    {
+      "word": "do",
+      "start": 12.78,
+      "end": 12.9
+    },
+    {
+      "word": "that",
+      "start": 12.9,
+      "end": 13.06
+    },
+    {
+      "word": "in",
+      "start": 13.06,
+      "end": 13.18
+    },
+    {
+      "word": "one",
+      "start": 13.18,
+      "end": 13.36
+    },
+    {
+      "word": "move",
+      "start": 13.36,
+      "end": 13.62
+    },
+    {
+      "word": "by",
+      "start": 13.62,
+      "end": 13.84
+    },
+    {
+      "word": "scaling",
+      "start": 13.84,
+      "end": 14.14
+    },
+    {
+      "word": "both",
+      "start": 14.14,
+      "end": 14.38
+    },
+    {
+      "word": "totals.",
+      "start": 14.38,
+      "end": 14.84
+    },
+    {
+      "word": "The",
+      "start": 16.32,
+      "end": 16.72
+    },
+    {
+      "word": "weight",
+      "start": 16.72,
+      "end": 16.9
+    },
+    {
+      "word": "sum",
+      "start": 16.9,
+      "end": 17.06
+    },
+    {
+      "word": "falls",
+      "start": 17.06,
+      "end": 17.44
+    },
+    {
+      "word": "from",
+      "start": 17.44,
+      "end": 17.64
+    },
+    {
+      "word": "2",
+      "start": 17.64,
+      "end": 17.84
+    },
+    {
+      "word": "to",
+      "start": 17.84,
+      "end": 17.92
+    },
+    {
+      "word": "1",
+      "start": 17.92,
+      "end": 18.12
+    },
+    {
+      "word": "and",
+      "start": 18.12,
+      "end": 18.5
+    },
+    {
+      "word": "the",
+      "start": 18.5,
+      "end": 18.62
+    },
+    {
+      "word": "weighted",
+      "start": 18.62,
+      "end": 18.82
+    },
+    {
+      "word": "sum",
+      "start": 18.82,
+      "end": 19.04
+    },
+    {
+      "word": "drops",
+      "start": 19.04,
+      "end": 19.42
+    },
+    {
+      "word": "from",
+      "start": 19.42,
+      "end": 19.6
+    },
+    {
+      "word": "8",
+      "start": 19.6,
+      "end": 19.78
+    },
+    {
+      "word": "to",
+      "start": 19.78,
+      "end": 19.94
+    },
+    {
+      "word": "4.",
+      "start": 19.94,
+      "end": 20.14
+    }
+  ]
+}

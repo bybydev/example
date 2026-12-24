@@ -1,0 +1,648 @@
+{
+  "audio": "016.double-the-sequence.mp3",
+  "paragraph": 16,
+  "text": "Double the sequence length and dense attention still has four times as many pairs to consider. That work stays quadratic. What disappears is the need to store the full square. Keep a maximum and two running sums, adjust them together as the scale changes, and you get the same mathematical answer, down to the usual rounding differences.",
+  "transcript": "Double the sequence length and dense attention still has four times as many pairs to consider. That work stays quadratic. What disappears is the need to store the full square. Keep a maximum and two running sums, adjust them together as the scale changes, and you get the same mathematical answer, down to the usual rounding differences.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 16.6,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Double",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.28,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "sequence",
+      "start": 0.4,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "length",
+      "start": 0.68,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.04,
+      "end": 1.32,
+      "match": "exact"
+    },
+    {
+      "word": "dense",
+      "start": 1.32,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "attention",
+      "start": 1.56,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 1.78,
+      "end": 2.2,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 2.2,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 2.4,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "times",
+      "start": 2.62,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 2.9,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "many",
+      "start": 3.12,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "pairs",
+      "start": 3.24,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.5,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "consider.",
+      "start": 3.68,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 4.2,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "work",
+      "start": 4.64,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 4.84,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "quadratic.",
+      "start": 5.08,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "What",
+      "start": 5.92,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "disappears",
+      "start": 6.42,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 6.8,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.18,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "need",
+      "start": 7.3,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 7.46,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "store",
+      "start": 7.58,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.78,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 7.9,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "square.",
+      "start": 8.02,
+      "end": 8.3,
+      "match": "exact"
+    },
+    {
+      "word": "Keep",
+      "start": 8.62,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.12,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "maximum",
+      "start": 9.26,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.58,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 9.92,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "running",
+      "start": 10.08,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "sums,",
+      "start": 10.36,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "adjust",
+      "start": 10.94,
+      "end": 11.14,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 11.14,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "together",
+      "start": 11.36,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 11.66,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.88,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "scale",
+      "start": 11.98,
+      "end": 12.18,
+      "match": "exact"
+    },
+    {
+      "word": "changes,",
+      "start": 12.18,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.78,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 13.06,
+      "end": 13.16,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 13.16,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.26,
+      "end": 13.34,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 13.34,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "mathematical",
+      "start": 13.62,
+      "end": 13.98,
+      "match": "exact"
+    },
+    {
+      "word": "answer,",
+      "start": 13.98,
+      "end": 14.46,
+      "match": "exact"
+    },
+    {
+      "word": "down",
+      "start": 14.66,
+      "end": 14.94,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 14.94,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.12,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "usual",
+      "start": 15.16,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "rounding",
+      "start": 15.4,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "differences.",
+      "start": 15.7,
+      "end": 16.02,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Double",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "the",
+      "start": 0.28,
+      "end": 0.4
+    },
+    {
+      "word": "sequence",
+      "start": 0.4,
+      "end": 0.68
+    },
+    {
+      "word": "length",
+      "start": 0.68,
+      "end": 1.04
+    },
+    {
+      "word": "and",
+      "start": 1.04,
+      "end": 1.32
+    },
+    {
+      "word": "dense",
+      "start": 1.32,
+      "end": 1.56
+    },
+    {
+      "word": "attention",
+      "start": 1.56,
+      "end": 1.78
+    },
+    {
+      "word": "still",
+      "start": 1.78,
+      "end": 2.2
+    },
+    {
+      "word": "has",
+      "start": 2.2,
+      "end": 2.4
+    },
+    {
+      "word": "four",
+      "start": 2.4,
+      "end": 2.62
+    },
+    {
+      "word": "times",
+      "start": 2.62,
+      "end": 2.9
+    },
+    {
+      "word": "as",
+      "start": 2.9,
+      "end": 3.12
+    },
+    {
+      "word": "many",
+      "start": 3.12,
+      "end": 3.24
+    },
+    {
+      "word": "pairs",
+      "start": 3.24,
+      "end": 3.5
+    },
+    {
+      "word": "to",
+      "start": 3.5,
+      "end": 3.68
+    },
+    {
+      "word": "consider.",
+      "start": 3.68,
+      "end": 4.02
+    },
+    {
+      "word": "That",
+      "start": 4.2,
+      "end": 4.64
+    },
+    {
+      "word": "work",
+      "start": 4.64,
+      "end": 4.84
+    },
+    {
+      "word": "stays",
+      "start": 4.84,
+      "end": 5.08
+    },
+    {
+      "word": "quadratic.",
+      "start": 5.08,
+      "end": 5.46
+    },
+    {
+      "word": "What",
+      "start": 5.92,
+      "end": 6.42
+    },
+    {
+      "word": "disappears",
+      "start": 6.42,
+      "end": 6.8
+    },
+    {
+      "word": "is",
+      "start": 6.8,
+      "end": 7.18
+    },
+    {
+      "word": "the",
+      "start": 7.18,
+      "end": 7.3
+    },
+    {
+      "word": "need",
+      "start": 7.3,
+      "end": 7.46
+    },
+    {
+      "word": "to",
+      "start": 7.46,
+      "end": 7.58
+    },
+    {
+      "word": "store",
+      "start": 7.58,
+      "end": 7.78
+    },
+    {
+      "word": "the",
+      "start": 7.78,
+      "end": 7.9
+    },
+    {
+      "word": "full",
+      "start": 7.9,
+      "end": 8.02
+    },
+    {
+      "word": "square.",
+      "start": 8.02,
+      "end": 8.3
+    },
+    {
+      "word": "Keep",
+      "start": 8.62,
+      "end": 9.12
+    },
+    {
+      "word": "a",
+      "start": 9.12,
+      "end": 9.26
+    },
+    {
+      "word": "maximum",
+      "start": 9.26,
+      "end": 9.58
+    },
+    {
+      "word": "and",
+      "start": 9.58,
+      "end": 9.92
+    },
+    {
+      "word": "two",
+      "start": 9.92,
+      "end": 10.08
+    },
+    {
+      "word": "running",
+      "start": 10.08,
+      "end": 10.36
+    },
+    {
+      "word": "sums,",
+      "start": 10.36,
+      "end": 10.64
+    },
+    {
+      "word": "adjust",
+      "start": 10.94,
+      "end": 11.14
+    },
+    {
+      "word": "them",
+      "start": 11.14,
+      "end": 11.36
+    },
+    {
+      "word": "together",
+      "start": 11.36,
+      "end": 11.66
+    },
+    {
+      "word": "as",
+      "start": 11.66,
+      "end": 11.88
+    },
+    {
+      "word": "the",
+      "start": 11.88,
+      "end": 11.98
+    },
+    {
+      "word": "scale",
+      "start": 11.98,
+      "end": 12.18
+    },
+    {
+      "word": "changes,",
+      "start": 12.18,
+      "end": 12.56
+    },
+    {
+      "word": "and",
+      "start": 12.78,
+      "end": 13.06
+    },
+    {
+      "word": "you",
+      "start": 13.06,
+      "end": 13.16
+    },
+    {
+      "word": "get",
+      "start": 13.16,
+      "end": 13.26
+    },
+    {
+      "word": "the",
+      "start": 13.26,
+      "end": 13.34
+    },
+    {
+      "word": "same",
+      "start": 13.34,
+      "end": 13.62
+    },
+    {
+      "word": "mathematical",
+      "start": 13.62,
+      "end": 13.98
+    },
+    {
+      "word": "answer,",
+      "start": 13.98,
+      "end": 14.46
+    },
+    {
+      "word": "down",
+      "start": 14.66,
+      "end": 14.94
+    },
+    {
+      "word": "to",
+      "start": 14.94,
+      "end": 15.12
+    },
+    {
+      "word": "the",
+      "start": 15.12,
+      "end": 15.16
+    },
+    {
+      "word": "usual",
+      "start": 15.16,
+      "end": 15.4
+    },
+    {
+      "word": "rounding",
+      "start": 15.4,
+      "end": 15.7
+    },
+    {
+      "word": "differences.",
+      "start": 15.7,
+      "end": 16.02
+    }
+  ]
+}

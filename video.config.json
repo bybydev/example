@@ -30,23 +30,55 @@
   "chapters": [
     {
       "id": "01-hook",
-      "title": "Hook",
+      "title": "The faster calculation",
       "paragraphs": [
-        1
-      ]
-    },
-    {
-      "id": "02-main-point",
-      "title": "Main Point",
-      "paragraphs": [
+        1,
         2
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "02-row",
+      "title": "What one row costs",
       "paragraphs": [
-        3
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "03-tiles",
+      "title": "Where the data travels",
+      "paragraphs": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "04-merge",
+      "title": "Online softmax by hand",
+      "paragraphs": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "05-payoff",
+      "title": "Why extra work can win",
+      "paragraphs": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "06-outro",
+      "title": "What stays quadratic",
+      "paragraphs": [
+        16,
+        17
       ]
     }
   ]

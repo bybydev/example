@@ -1,0 +1,478 @@
+{
+  "audio": "001.which-would-you.mp3",
+  "paragraph": 1,
+  "text": "Which would you expect to finish first, a calculation or a version that does extra work? In one experiment from the original Flash Attention paper, the version with more arithmetic finished in just over seven milliseconds. The other took almost forty two.",
+  "transcript": "Which would you expect to finish first? A calculation or a version that does extra work? In one experiment from the original Flash Attention Paper, the version with more arithmetic finished in just over 7 milliseconds. The other took almost 42.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 13.04,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Which",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "would",
+      "start": 0.34,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.46,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "expect",
+      "start": 0.6,
+      "end": 0.88,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 0.88,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "finish",
+      "start": 1.06,
+      "end": 1.28,
+      "match": "exact"
+    },
+    {
+      "word": "first,",
+      "start": 1.28,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.78,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "calculation",
+      "start": 1.98,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 2.34,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.92,
+      "end": 3.06,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 3.06,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 3.38,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "does",
+      "start": 3.56,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "extra",
+      "start": 3.74,
+      "end": 4.04,
+      "match": "exact"
+    },
+    {
+      "word": "work?",
+      "start": 4.04,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 4.6,
+      "end": 5.12,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 5.12,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "experiment",
+      "start": 5.26,
+      "end": 5.64,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 5.64,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.96,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "original",
+      "start": 6.1,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "Flash",
+      "start": 6.36,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "Attention",
+      "start": 6.68,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "paper,",
+      "start": 6.88,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.48,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "version",
+      "start": 7.84,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 8.12,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "more",
+      "start": 8.24,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "arithmetic",
+      "start": 8.42,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "finished",
+      "start": 8.7,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 9.18,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 9.44,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 9.56,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "seven",
+      "start": 9.8,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "milliseconds.",
+      "start": 10.1,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 10.94,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "other",
+      "start": 11.32,
+      "end": 11.5,
+      "match": "exact"
+    },
+    {
+      "word": "took",
+      "start": 11.5,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 11.72,
+      "end": 11.96,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 11.96,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "two.",
+      "start": 12.2,
+      "end": 12.32,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Which",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "would",
+      "start": 0.34,
+      "end": 0.46
+    },
+    {
+      "word": "you",
+      "start": 0.46,
+      "end": 0.6
+    },
+    {
+      "word": "expect",
+      "start": 0.6,
+      "end": 0.88
+    },
+    {
+      "word": "to",
+      "start": 0.88,
+      "end": 1.06
+    },
+    {
+      "word": "finish",
+      "start": 1.06,
+      "end": 1.28
+    },
+    {
+      "word": "first?",
+      "start": 1.28,
+      "end": 1.54
+    },
+    {
+      "word": "A",
+      "start": 1.78,
+      "end": 1.98
+    },
+    {
+      "word": "calculation",
+      "start": 1.98,
+      "end": 2.34
+    },
+    {
+      "word": "or",
+      "start": 2.34,
+      "end": 2.92
+    },
+    {
+      "word": "a",
+      "start": 2.92,
+      "end": 3.06
+    },
+    {
+      "word": "version",
+      "start": 3.06,
+      "end": 3.38
+    },
+    {
+      "word": "that",
+      "start": 3.38,
+      "end": 3.56
+    },
+    {
+      "word": "does",
+      "start": 3.56,
+      "end": 3.74
+    },
+    {
+      "word": "extra",
+      "start": 3.74,
+      "end": 4.04
+    },
+    {
+      "word": "work?",
+      "start": 4.04,
+      "end": 4.3
+    },
+    {
+      "word": "In",
+      "start": 4.6,
+      "end": 5.12
+    },
+    {
+      "word": "one",
+      "start": 5.12,
+      "end": 5.26
+    },
+    {
+      "word": "experiment",
+      "start": 5.26,
+      "end": 5.64
+    },
+    {
+      "word": "from",
+      "start": 5.64,
+      "end": 5.96
+    },
+    {
+      "word": "the",
+      "start": 5.96,
+      "end": 6.1
+    },
+    {
+      "word": "original",
+      "start": 6.1,
+      "end": 6.36
+    },
+    {
+      "word": "Flash",
+      "start": 6.36,
+      "end": 6.68
+    },
+    {
+      "word": "Attention",
+      "start": 6.68,
+      "end": 6.88
+    },
+    {
+      "word": "Paper,",
+      "start": 6.88,
+      "end": 7.22
+    },
+    {
+      "word": "the",
+      "start": 7.48,
+      "end": 7.84
+    },
+    {
+      "word": "version",
+      "start": 7.84,
+      "end": 8.12
+    },
+    {
+      "word": "with",
+      "start": 8.12,
+      "end": 8.24
+    },
+    {
+      "word": "more",
+      "start": 8.24,
+      "end": 8.42
+    },
+    {
+      "word": "arithmetic",
+      "start": 8.42,
+      "end": 8.7
+    },
+    {
+      "word": "finished",
+      "start": 8.7,
+      "end": 9.18
+    },
+    {
+      "word": "in",
+      "start": 9.18,
+      "end": 9.44
+    },
+    {
+      "word": "just",
+      "start": 9.44,
+      "end": 9.56
+    },
+    {
+      "word": "over",
+      "start": 9.56,
+      "end": 9.8
+    },
+    {
+      "word": "7",
+      "start": 9.8,
+      "end": 10.1
+    },
+    {
+      "word": "milliseconds.",
+      "start": 10.1,
+      "end": 10.5
+    },
+    {
+      "word": "The",
+      "start": 10.94,
+      "end": 11.32
+    },
+    {
+      "word": "other",
+      "start": 11.32,
+      "end": 11.5
+    },
+    {
+      "word": "took",
+      "start": 11.5,
+      "end": 11.72
+    },
+    {
+      "word": "almost",
+      "start": 11.72,
+      "end": 11.96
+    },
+    {
+      "word": "42.",
+      "start": 11.96,
+      "end": 12.32
+    }
+  ]
+}

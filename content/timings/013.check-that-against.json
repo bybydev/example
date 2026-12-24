@@ -1,0 +1,725 @@
+{
+  "audio": "013.check-that-against.mp3",
+  "paragraph": 13,
+  "text": "Check that against the full row. The original exponentials were one, one, and two. So the first two values each get a quarter of the weight, and the last gets half. That's half a unit from the first, another one and a half from the second, and six from the last. Eight again. With a real vector, the same weights apply to every component.",
+  "transcript": "Check that against the full row. The original exponentials were 1, 1, and 2. So the first two values each get a quarter of the weight, and the last gets half. That's half a unit from the first, another one and a half from the second, and six from the last. Eight again. With a real vector, the same weights apply to every component.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 16.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Check",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 0.32,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 0.46,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.72,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 0.94,
+      "end": 1.08,
+      "match": "exact"
+    },
+    {
+      "word": "row.",
+      "start": 1.08,
+      "end": 1.28,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 1.44,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "original",
+      "start": 1.78,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "exponentials",
+      "start": 2.06,
+      "end": 2.78,
+      "match": "exact"
+    },
+    {
+      "word": "were",
+      "start": 2.78,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "one,",
+      "start": 2.84,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "one,",
+      "start": 3.26,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.72,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "two.",
+      "start": 3.84,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "So",
+      "start": 4.44,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.84,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 4.94,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 5.1,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "values",
+      "start": 5.26,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 5.62,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 5.9,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.08,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "quarter",
+      "start": 6.16,
+      "end": 6.34,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 6.34,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.52,
+      "end": 6.6,
+      "match": "exact"
+    },
+    {
+      "word": "weight,",
+      "start": 6.6,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.96,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.18,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "last",
+      "start": 7.28,
+      "end": 7.42,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 7.42,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "half.",
+      "start": 7.64,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "That's",
+      "start": 8.1,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 8.48,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.62,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "unit",
+      "start": 8.76,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 8.96,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.12,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "first,",
+      "start": 9.24,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "another",
+      "start": 9.68,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 10.04,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.24,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.38,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 10.46,
+      "end": 10.56,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 10.56,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.72,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "second,",
+      "start": 10.84,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.2,
+      "end": 11.36,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 11.36,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 11.52,
+      "end": 11.74,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.74,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "last.",
+      "start": 11.86,
+      "end": 12.12,
+      "match": "exact"
+    },
+    {
+      "word": "Eight",
+      "start": 12.32,
+      "end": 12.68,
+      "match": "exact"
+    },
+    {
+      "word": "again.",
+      "start": 12.68,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "With",
+      "start": 12.98,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 13.36,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 13.46,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "vector,",
+      "start": 13.6,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.08,
+      "end": 14.36,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 14.36,
+      "end": 14.6,
+      "match": "exact"
+    },
+    {
+      "word": "weights",
+      "start": 14.6,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "apply",
+      "start": 14.86,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 15.06,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 15.34,
+      "end": 15.56,
+      "match": "exact"
+    },
+    {
+      "word": "component.",
+      "start": 15.56,
+      "end": 15.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Check",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "that",
+      "start": 0.32,
+      "end": 0.46
+    },
+    {
+      "word": "against",
+      "start": 0.46,
+      "end": 0.72
+    },
+    {
+      "word": "the",
+      "start": 0.72,
+      "end": 0.94
+    },
+    {
+      "word": "full",
+      "start": 0.94,
+      "end": 1.08
+    },
+    {
+      "word": "row.",
+      "start": 1.08,
+      "end": 1.28
+    },
+    {
+      "word": "The",
+      "start": 1.44,
+      "end": 1.78
+    },
+    {
+      "word": "original",
+      "start": 1.78,
+      "end": 2.06
+    },
+    {
+      "word": "exponentials",
+      "start": 2.06,
+      "end": 2.78
+    },
+    {
+      "word": "were",
+      "start": 2.78,
+      "end": 2.84
+    },
+    {
+      "word": "1,",
+      "start": 2.84,
+      "end": 3.1
+    },
+    {
+      "word": "1,",
+      "start": 3.26,
+      "end": 3.5
+    },
+    {
+      "word": "and",
+      "start": 3.72,
+      "end": 3.84
+    },
+    {
+      "word": "2.",
+      "start": 3.84,
+      "end": 4.06
+    },
+    {
+      "word": "So",
+      "start": 4.44,
+      "end": 4.84
+    },
+    {
+      "word": "the",
+      "start": 4.84,
+      "end": 4.94
+    },
+    {
+      "word": "first",
+      "start": 4.94,
+      "end": 5.1
+    },
+    {
+      "word": "two",
+      "start": 5.1,
+      "end": 5.26
+    },
+    {
+      "word": "values",
+      "start": 5.26,
+      "end": 5.62
+    },
+    {
+      "word": "each",
+      "start": 5.62,
+      "end": 5.9
+    },
+    {
+      "word": "get",
+      "start": 5.9,
+      "end": 6.08
+    },
+    {
+      "word": "a",
+      "start": 6.08,
+      "end": 6.16
+    },
+    {
+      "word": "quarter",
+      "start": 6.16,
+      "end": 6.34
+    },
+    {
+      "word": "of",
+      "start": 6.34,
+      "end": 6.52
+    },
+    {
+      "word": "the",
+      "start": 6.52,
+      "end": 6.6
+    },
+    {
+      "word": "weight,",
+      "start": 6.6,
+      "end": 6.84
+    },
+    {
+      "word": "and",
+      "start": 6.96,
+      "end": 7.18
+    },
+    {
+      "word": "the",
+      "start": 7.18,
+      "end": 7.28
+    },
+    {
+      "word": "last",
+      "start": 7.28,
+      "end": 7.42
+    },
+    {
+      "word": "gets",
+      "start": 7.42,
+      "end": 7.64
+    },
+    {
+      "word": "half.",
+      "start": 7.64,
+      "end": 7.88
+    },
+    {
+      "word": "That's",
+      "start": 8.1,
+      "end": 8.48
+    },
+    {
+      "word": "half",
+      "start": 8.48,
+      "end": 8.62
+    },
+    {
+      "word": "a",
+      "start": 8.62,
+      "end": 8.76
+    },
+    {
+      "word": "unit",
+      "start": 8.76,
+      "end": 8.96
+    },
+    {
+      "word": "from",
+      "start": 8.96,
+      "end": 9.12
+    },
+    {
+      "word": "the",
+      "start": 9.12,
+      "end": 9.24
+    },
+    {
+      "word": "first,",
+      "start": 9.24,
+      "end": 9.48
+    },
+    {
+      "word": "another",
+      "start": 9.68,
+      "end": 10.04
+    },
+    {
+      "word": "one",
+      "start": 10.04,
+      "end": 10.24
+    },
+    {
+      "word": "and",
+      "start": 10.24,
+      "end": 10.38
+    },
+    {
+      "word": "a",
+      "start": 10.38,
+      "end": 10.46
+    },
+    {
+      "word": "half",
+      "start": 10.46,
+      "end": 10.56
+    },
+    {
+      "word": "from",
+      "start": 10.56,
+      "end": 10.72
+    },
+    {
+      "word": "the",
+      "start": 10.72,
+      "end": 10.84
+    },
+    {
+      "word": "second,",
+      "start": 10.84,
+      "end": 11.1
+    },
+    {
+      "word": "and",
+      "start": 11.2,
+      "end": 11.36
+    },
+    {
+      "word": "six",
+      "start": 11.36,
+      "end": 11.52
+    },
+    {
+      "word": "from",
+      "start": 11.52,
+      "end": 11.74
+    },
+    {
+      "word": "the",
+      "start": 11.74,
+      "end": 11.86
+    },
+    {
+      "word": "last.",
+      "start": 11.86,
+      "end": 12.12
+    },
+    {
+      "word": "Eight",
+      "start": 12.32,
+      "end": 12.68
+    },
+    {
+      "word": "again.",
+      "start": 12.68,
+      "end": 12.92
+    },
+    {
+      "word": "With",
+      "start": 12.98,
+      "end": 13.36
+    },
+    {
+      "word": "a",
+      "start": 13.36,
+      "end": 13.46
+    },
+    {
+      "word": "real",
+      "start": 13.46,
+      "end": 13.6
+    },
+    {
+      "word": "vector,",
+      "start": 13.6,
+      "end": 13.9
+    },
+    {
+      "word": "the",
+      "start": 14.08,
+      "end": 14.36
+    },
+    {
+      "word": "same",
+      "start": 14.36,
+      "end": 14.6
+    },
+    {
+      "word": "weights",
+      "start": 14.6,
+      "end": 14.86
+    },
+    {
+      "word": "apply",
+      "start": 14.86,
+      "end": 15.06
+    },
+    {
+      "word": "to",
+      "start": 15.06,
+      "end": 15.34
+    },
+    {
+      "word": "every",
+      "start": 15.34,
+      "end": 15.56
+    },
+    {
+      "word": "component.",
+      "start": 15.56,
+      "end": 15.84
+    }
+  ]
+}

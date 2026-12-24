@@ -1,57 +1,65 @@
-import React from "react";
-import { AbsoluteFill } from "remotion";
-import { timeline } from "./lib/timeline";
+import type React from "react";
 import { TOKENS } from "./theme/tokens";
 
-export type ThumbnailVariant = {
-  /** Unique Remotion <Still id="..." /> (must not be "Thumbnail"). */
-  id: string;
-  /** Optional output slug (e.g. "b" or "thumbnail-b" -> out/thumbnail-b.png). Defaults to kebab-case of id. */
-  slug?: string;
-  /** 1280x720 thumbnail component. */
-  component: React.FC;
-};
+export type ThumbnailVariant = {id: string; slug?: string; component: React.FC};
+const {accent,accentRose,accentWarm,accentEmerald,textPrimary} = TOKENS.colors;
 
-/**
- * Starter placeholder only — replace completely in Step 5 for every new video.
- * Follow `docs/visual-and-motion.md` Section 5 (do not inherit placeholder layout or colors):
- * - Primary `Thumbnail`: 2-column split (left giant 2–3 line title keywords with high-contrast
- *   color pop such as white + `TOKENS.colors.accentRose` `#FB7185`, right bespoke visual/SVG).
- * - `EXTRA_THUMBNAILS`: creative contrasting B/C variants for YouTube Test & Compare.
- * - Keep `YOUTUBE_SAFE_ZONES.thumbnailDurationBadge` (bottom-right) unobstructed on all variants.
- */
-export const Thumbnail: React.FC = () => {
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: TOKENS.colors.background,
-        backgroundImage: TOKENS.colors.backgroundGradient,
-        color: TOKENS.colors.textPrimary,
-        fontFamily: TOKENS.fonts.display,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 72,
-        textAlign: "center",
-      }}
-    >
-      <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: "-0.03em" }}>
-        {timeline.title}
-      </div>
-    </AbsoluteFill>
-  );
-};
+const Blueprint: React.FC<React.PropsWithChildren> = ({children}) =>
+  <svg width={1280} height={720} style={{background:TOKENS.colors.backgroundGradient}}
+    fontFamily={TOKENS.fonts.display} fontWeight={700} fill={textPrimary}>
+    <defs>
+      <pattern id="ticks" width="48" height="48" patternUnits="userSpaceOnUse">
+        <path d="M48 0H0V48" fill="none" stroke="#30415e" strokeWidth="2"/>
+      </pattern>
+    </defs>
+    <rect width="1280" height="720" fill="url(#ticks)" opacity=".46"/>
+    {children}
+  </svg>;
 
-/**
- * Optional A/B/C thumbnail variants for YouTube Test & Compare (up to 3 total with `Thumbnail`).
- * Entries added here are auto-registered as 1280x720 `<Still>`s in `src/Root.tsx` and rendered
- * to `out/thumbnail-*.png` by `scripts/render-thumbnails.mjs`.
- *
- * Use string literals for `id` (and optional `slug`) so CI discovers every variant automatically:
- *
- * export const EXTRA_THUMBNAILS: ThumbnailVariant[] = [
- *   { id: "ThumbnailB", slug: "thumbnail-b", component: ThumbnailB },
- *   { id: "ThumbnailC", slug: "thumbnail-c", component: ThumbnailC },
- * ];
- */
-export const EXTRA_THUMBNAILS: ThumbnailVariant[] = [];
+export const Thumbnail: React.FC = () =>
+  <Blueprint>
+    <g letterSpacing="-5">
+      <text x="60" y="265" fontSize="152" fill={accentRose}>Flash</text>
+      <text x="60" y="394" fontSize="125">Attention</text>
+      <text x="64" y="505" fontSize="97" fill={accent}>Explained</text>
+    </g>
+    <g transform="translate(733 118) rotate(-6 223 223)">
+      {Array.from({length:81},(_,i)=>{
+        const x=i%9, y=Math.floor(i/9);
+        const hot=x>=3 && x<6 && y>=3 && y<6;
+        return <rect key={i} x={x*49} y={y*49} width="42" height="42" rx="7"
+          fill={hot?accentWarm:accent} opacity={hot?1:0.28+((13*i)%17)/24}/>;
+      })}
+      <path d="M270 84L125 244H206L164 361L322 194H240Z"
+        fill="white" stroke="#111B30" strokeWidth="12" strokeLinejoin="round"/>
+    </g>
+  </Blueprint>;
+
+const ThumbnailB: React.FC = () =>
+  <Blueprint>
+    <g textAnchor="middle">
+      <text x="640" y="180" fontSize="112">More math. <tspan fill={accentEmerald}>Faster?</tspan></text>
+      <text x="310" y="421" fontSize="144" fill={accentRose}>41.7</text>
+      <text x="965" y="421" fontSize="144" fill={accentEmerald}>7.3</text>
+      <path d="M528 370H740M680 310L740 370L680 430" stroke="white" strokeWidth="26" fill="none"/>
+      <text x="640" y="563" fontSize="54">A100   /   milliseconds</text>
+    </g>
+  </Blueprint>;
+
+const ThumbnailC: React.FC = () =>
+  <Blueprint>
+    <g textAnchor="middle">
+      <text x="640" y="159" fontSize="103">Where’s the <tspan fill={accentWarm}>matrix?</tspan></text>
+      {Array.from({length:12},(_,i)=>
+        <g key={i} transform={`translate(${158+i*82} 0)`}>
+          {[0,1,2,3].map(j=><rect key={j} y={225+j*67} width="60" height="55" rx="8"
+            fill="none" stroke={accent} strokeWidth="4" strokeDasharray="7 6" opacity={0.22+j*.16}/>)}
+          <rect y="502" width="60" height="68" rx="9" fill={i%4===1?accentWarm:accent}/>
+        </g>)}
+    </g>
+  </Blueprint>;
+
+export const EXTRA_THUMBNAILS: ThumbnailVariant[] = [
+  { id: "ThumbnailB", slug: "thumbnail-b", component: ThumbnailB },
+  { id: "ThumbnailC", slug: "thumbnail-c", component: ThumbnailC },
+];

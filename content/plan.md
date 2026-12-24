@@ -1,49 +1,27 @@
-# Video Plan — <Video Title>
+# FlashAttention Explained
 
-> **Step 0 Output (Persisted Handoff):** Created in Step 0 and approved/locked before Step 1. Feeds **Step 1** (`content/storyboard.md`), **Step 5** (`src/Thumbnail.tsx`), and **Step 6** (`content/youtube-metadata.md` references/links).
+Auto mode • locked plan
 
----
+Open on an apparent contradiction. Figure 2 of the original paper reports more arithmetic and a shorter runtime. Follow a single attention row to explain how tiling and online softmax eliminate full intermediate matrices in GPU main memory. Dense pairwise work still grows quadratically.
 
-## 1. Topic Angle & Core Thesis
-- **Topic:** <Core subject>
-- **Core Thesis:** <1–2 sentences stating the concrete claim, insight, or mental model the video proves>
-- **Why Now / Misconception:** <What viewers commonly get wrong or why this matters today>
+For programmers who know vectors and weighted averages. Introduce queries, keys, values and stable softmax visually. Use a calm lab-demo voice. Budget about 1,000 words or 5:43 at 175 wpm, plus pauses and the configured sting.
 
-## 2. Target Audience & Technical Depth
-- **Target Viewer:** <Who this is for>
-- **Assumed Baseline:** <What viewers already know>
-- **Unpacked From Scratch:** <Concepts explained visually from first principles>
+| Chapter | Words | Time | Purpose |
+| --- | ---: | ---: | --- |
+| 01-hook | 95 | 0:33 | Race two implementations on one A100 |
+| 02-row | 200 | 1:09 | Build a row and price a full grid |
+| 03-tiles | 190 | 1:05 | Follow memory transfers and expose the denominator problem |
+| 04-merge | 300 | 1:43 | Hand trace a larger maximum and divide once |
+| 05-payoff | 145 | 0:50 | Recompute during training and revisit the benchmark |
+| 06-outro | 70 | 0:24 | Recap and separate Spokio Studio invitation |
 
-## 3. Recommended Length, Pacing & Chapter Arc
-- **Target Runtime:** <e.g., ~8–10 min — driven by topic depth, ~175 spoken words/min>
-- **Total Word Budget:** <~X words>
+Use a cyan grid with an amber active tile. Turn a row into a running ledger, then compare paired bars. For a single unmasked head, 8192² × 2 bytes = 128 MiB per dense array. Draw scalar values 2, 6, 12 with scores 0, 0, ln 2 so the final weights are ¼, ¼, ½. Use the query-outer schedule from FlashAttention-2. Skip warp scheduling, sparse variants, decoding caches and cross-generation speed claims.
 
-| # | Chapter ID | Focus | Target Words | Est. Time |
-| --- | --- | --- | ---: | ---: |
-| 1 | `01-hook` | Opening hook & thesis (25–45s, `<60s` before brand sting) | ~100 | ~0:34 |
-| 2 | `02-main-point` | <Replace with real chapter arc> | ~250 | ~1:25 |
-| 3 | `03-outro` | Separate Recap + Spokio Studio CTA | ~100 | ~0:34 |
+## Evidence
 
-## 4. Opening Hook Angle (`01-hook`)
-- **Hook Type:** <Paradox / Benchmark / Pain Point / Before-vs-After>
-- **First 30s Payoff:** <Concrete question, contrast, or number that lands before the Brand Sting>
+- [FlashAttention, theorem 1 and figure 2](https://arxiv.org/pdf/2205.14135) — standard vs FlashAttention on A100, batch 64, 16 heads, width 64, sequence 1024. 66.6 vs 75.2 GFLOPs, 40.3 vs 4.4 GB read/written, 41.7 vs 7.3 ms. Historical experiment only.
+- [Online normalizer calculation for softmax](https://arxiv.org/abs/1805.02867) — running maximum and denominator.
+- [FlashAttention-2, algorithm 1](https://arxiv.org/pdf/2307.08691) — keep an unnormalized output until the last tile.
+- [Authors’ implementation](https://github.com/Dao-AILab/flash-attention) — numerical tolerance checks.
 
-## 5. Scope Boundaries
-- **Must-Cover Pillars:**
-  - <Pillar 1>
-  - <Pillar 2>
-  - <Pillar 3>
-- **Intentional Skips (Keep Narrative Focused):**
-  - <Skip 1 — why it stays out of scope>
-  - <Skip 2>
-
-## 6. Tone, Visual Motif, Benchmarks & Pronunciation Notes
-- **Tone & Visual Motif:** <e.g., engineering blueprint, side-by-side latency breakdown, live state machine>
-- **Verified Benchmarks / Key Numbers:**
-  - <Metric / figure — source #>
-- **Key Visual Assets:** <Diagrams, equations/LaTeX, code snippets, brand logos from `public/assets/logos/`>
-- **TTS Pronunciation & Caption Pairs *(optional)*:** <Any tricky acronyms/proper nouns, TTS → Caption spelling pairs (e.g., `G G U F` → `GGUF`, `Paged Attention` → `PagedAttention`), or non-default `--voice` choice>
-
-## 7. Primary Sources & References (Feeds Step 1 & Step 6)
-- **[Source 1 Title](https://example.com)** — <What fact, benchmark, or specification this verifies>
-- **[Source 2 Title](https://example.com)** — <What fact, benchmark, or specification this verifies>
+Default voice. Restore Flash Attention → FlashAttention, soft max → softmax, G P U → GPU, A one hundred → A100, spoken measurements → digits with units.

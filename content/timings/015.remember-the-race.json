@@ -1,0 +1,787 @@
+{
+  "audio": "015.remember-the-race.mp3",
+  "paragraph": 15,
+  "text": "Remember the race at the start? In that particular benchmark on an A one hundred, the standard implementation read and wrote just over forty gigabytes in main memory. Flash Attention moved about four and a half. The time fell from roughly forty two milliseconds to seven. Those numbers measure traffic and runtime for one workload. Your speedup depends on the hardware, the shapes of your inputs, and what you're comparing against.",
+  "transcript": "Remember the race at the start? In that particular benchmark on an A100, the standard implementation read and wrote just over 40 gigabytes in main memory. Flash attention moved about four and a half. The time fell from roughly 42 milliseconds to seven. Those numbers measure traffic and runtime for one workload. Your speedup depends on the hardware, the shapes of your inputs, and what you're comparing against.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 21.48,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Remember",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.54,
+      "match": "exact"
+    },
+    {
+      "word": "race",
+      "start": 0.54,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 0.68,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.8,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "start?",
+      "start": 0.86,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 1.66,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 2.18,
+      "end": 2.3,
+      "match": "exact"
+    },
+    {
+      "word": "particular",
+      "start": 2.3,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "benchmark",
+      "start": 2.56,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 3.02,
+      "end": 3.32,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 3.32,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 3.42,
+      "end": 3.451,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 3.451,
+      "end": 3.482,
+      "match": "exact"
+    },
+    {
+      "word": "hundred,",
+      "start": 3.482,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.06,
+      "end": 4.4,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 4.4,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "implementation",
+      "start": 4.66,
+      "end": 5.06,
+      "match": "exact"
+    },
+    {
+      "word": "read",
+      "start": 5.06,
+      "end": 5.6,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.6,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "wrote",
+      "start": 5.76,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 5.98,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 6.18,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 6.46,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "gigabytes",
+      "start": 6.78,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 7.06,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "main",
+      "start": 7.48,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "memory.",
+      "start": 7.64,
+      "end": 7.9,
+      "match": "exact"
+    },
+    {
+      "word": "Flash",
+      "start": 8.78,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "Attention",
+      "start": 9.3,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "moved",
+      "start": 9.52,
+      "end": 9.92,
+      "match": "exact"
+    },
+    {
+      "word": "about",
+      "start": 9.92,
+      "end": 10.18,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 10.18,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.4,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.52,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "half.",
+      "start": 10.6,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 10.96,
+      "end": 11.44,
+      "match": "exact"
+    },
+    {
+      "word": "time",
+      "start": 11.44,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "fell",
+      "start": 11.62,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 11.9,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 12.16,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "forty",
+      "start": 12.42,
+      "end": 12.673,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 12.673,
+      "end": 12.8,
+      "match": "exact"
+    },
+    {
+      "word": "milliseconds",
+      "start": 12.8,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.14,
+      "end": 13.56,
+      "match": "exact"
+    },
+    {
+      "word": "seven.",
+      "start": 13.56,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "Those",
+      "start": 14.18,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "numbers",
+      "start": 14.7,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "measure",
+      "start": 15.02,
+      "end": 15.28,
+      "match": "exact"
+    },
+    {
+      "word": "traffic",
+      "start": 15.28,
+      "end": 15.66,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.66,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "runtime",
+      "start": 15.88,
+      "end": 16.08,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 16.08,
+      "end": 16.48,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 16.48,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "workload.",
+      "start": 16.62,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "Your",
+      "start": 17.22,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "speedup",
+      "start": 17.74,
+      "end": 18.08,
+      "match": "exact"
+    },
+    {
+      "word": "depends",
+      "start": 18.08,
+      "end": 18.26,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 18.26,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.46,
+      "end": 18.56,
+      "match": "exact"
+    },
+    {
+      "word": "hardware,",
+      "start": 18.56,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.06,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "shapes",
+      "start": 19.2,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 19.46,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 19.56,
+      "end": 19.64,
+      "match": "exact"
+    },
+    {
+      "word": "inputs,",
+      "start": 19.64,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.1,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "what",
+      "start": 20.26,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "you're",
+      "start": 20.36,
+      "end": 20.46,
+      "match": "exact"
+    },
+    {
+      "word": "comparing",
+      "start": 20.46,
+      "end": 20.66,
+      "match": "exact"
+    },
+    {
+      "word": "against.",
+      "start": 20.66,
+      "end": 20.96,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Remember",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.54
+    },
+    {
+      "word": "race",
+      "start": 0.54,
+      "end": 0.68
+    },
+    {
+      "word": "at",
+      "start": 0.68,
+      "end": 0.8
+    },
+    {
+      "word": "the",
+      "start": 0.8,
+      "end": 0.86
+    },
+    {
+      "word": "start?",
+      "start": 0.86,
+      "end": 1.1
+    },
+    {
+      "word": "In",
+      "start": 1.66,
+      "end": 2.18
+    },
+    {
+      "word": "that",
+      "start": 2.18,
+      "end": 2.3
+    },
+    {
+      "word": "particular",
+      "start": 2.3,
+      "end": 2.56
+    },
+    {
+      "word": "benchmark",
+      "start": 2.56,
+      "end": 3.02
+    },
+    {
+      "word": "on",
+      "start": 3.02,
+      "end": 3.32
+    },
+    {
+      "word": "an",
+      "start": 3.32,
+      "end": 3.42
+    },
+    {
+      "word": "A100,",
+      "start": 3.42,
+      "end": 3.7
+    },
+    {
+      "word": "the",
+      "start": 4.06,
+      "end": 4.4
+    },
+    {
+      "word": "standard",
+      "start": 4.4,
+      "end": 4.66
+    },
+    {
+      "word": "implementation",
+      "start": 4.66,
+      "end": 5.06
+    },
+    {
+      "word": "read",
+      "start": 5.06,
+      "end": 5.6
+    },
+    {
+      "word": "and",
+      "start": 5.6,
+      "end": 5.76
+    },
+    {
+      "word": "wrote",
+      "start": 5.76,
+      "end": 5.98
+    },
+    {
+      "word": "just",
+      "start": 5.98,
+      "end": 6.18
+    },
+    {
+      "word": "over",
+      "start": 6.18,
+      "end": 6.46
+    },
+    {
+      "word": "40",
+      "start": 6.46,
+      "end": 6.78
+    },
+    {
+      "word": "gigabytes",
+      "start": 6.78,
+      "end": 7.06
+    },
+    {
+      "word": "in",
+      "start": 7.06,
+      "end": 7.48
+    },
+    {
+      "word": "main",
+      "start": 7.48,
+      "end": 7.64
+    },
+    {
+      "word": "memory.",
+      "start": 7.64,
+      "end": 7.9
+    },
+    {
+      "word": "Flash",
+      "start": 8.78,
+      "end": 9.3
+    },
+    {
+      "word": "attention",
+      "start": 9.3,
+      "end": 9.52
+    },
+    {
+      "word": "moved",
+      "start": 9.52,
+      "end": 9.92
+    },
+    {
+      "word": "about",
+      "start": 9.92,
+      "end": 10.18
+    },
+    {
+      "word": "four",
+      "start": 10.18,
+      "end": 10.4
+    },
+    {
+      "word": "and",
+      "start": 10.4,
+      "end": 10.52
+    },
+    {
+      "word": "a",
+      "start": 10.52,
+      "end": 10.6
+    },
+    {
+      "word": "half.",
+      "start": 10.6,
+      "end": 10.72
+    },
+    {
+      "word": "The",
+      "start": 10.96,
+      "end": 11.44
+    },
+    {
+      "word": "time",
+      "start": 11.44,
+      "end": 11.62
+    },
+    {
+      "word": "fell",
+      "start": 11.62,
+      "end": 11.9
+    },
+    {
+      "word": "from",
+      "start": 11.9,
+      "end": 12.16
+    },
+    {
+      "word": "roughly",
+      "start": 12.16,
+      "end": 12.42
+    },
+    {
+      "word": "42",
+      "start": 12.42,
+      "end": 12.8
+    },
+    {
+      "word": "milliseconds",
+      "start": 12.8,
+      "end": 13.14
+    },
+    {
+      "word": "to",
+      "start": 13.14,
+      "end": 13.56
+    },
+    {
+      "word": "seven.",
+      "start": 13.56,
+      "end": 13.82
+    },
+    {
+      "word": "Those",
+      "start": 14.18,
+      "end": 14.7
+    },
+    {
+      "word": "numbers",
+      "start": 14.7,
+      "end": 15.02
+    },
+    {
+      "word": "measure",
+      "start": 15.02,
+      "end": 15.28
+    },
+    {
+      "word": "traffic",
+      "start": 15.28,
+      "end": 15.66
+    },
+    {
+      "word": "and",
+      "start": 15.66,
+      "end": 15.88
+    },
+    {
+      "word": "runtime",
+      "start": 15.88,
+      "end": 16.08
+    },
+    {
+      "word": "for",
+      "start": 16.08,
+      "end": 16.48
+    },
+    {
+      "word": "one",
+      "start": 16.48,
+      "end": 16.62
+    },
+    {
+      "word": "workload.",
+      "start": 16.62,
+      "end": 16.92
+    },
+    {
+      "word": "Your",
+      "start": 17.22,
+      "end": 17.74
+    },
+    {
+      "word": "speedup",
+      "start": 17.74,
+      "end": 18.08
+    },
+    {
+      "word": "depends",
+      "start": 18.08,
+      "end": 18.26
+    },
+    {
+      "word": "on",
+      "start": 18.26,
+      "end": 18.46
+    },
+    {
+      "word": "the",
+      "start": 18.46,
+      "end": 18.56
+    },
+    {
+      "word": "hardware,",
+      "start": 18.56,
+      "end": 18.86
+    },
+    {
+      "word": "the",
+      "start": 19.06,
+      "end": 19.2
+    },
+    {
+      "word": "shapes",
+      "start": 19.2,
+      "end": 19.46
+    },
+    {
+      "word": "of",
+      "start": 19.46,
+      "end": 19.56
+    },
+    {
+      "word": "your",
+      "start": 19.56,
+      "end": 19.64
+    },
+    {
+      "word": "inputs,",
+      "start": 19.64,
+      "end": 19.96
+    },
+    {
+      "word": "and",
+      "start": 20.1,
+      "end": 20.26
+    },
+    {
+      "word": "what",
+      "start": 20.26,
+      "end": 20.36
+    },
+    {
+      "word": "you're",
+      "start": 20.36,
+      "end": 20.46
+    },
+    {
+      "word": "comparing",
+      "start": 20.46,
+      "end": 20.66
+    },
+    {
+      "word": "against.",
+      "start": 20.66,
+      "end": 20.96
+    }
+  ]
+}

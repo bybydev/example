@@ -1,0 +1,637 @@
+{
+  "audio": "012.the-new-position.mp3",
+  "paragraph": 12,
+  "text": "The new position sits right at the maximum, so its shifted exponential is one. Give it a value of twelve. Add one to the weight sum, bringing it to two. The weighted sum gains twelve and reaches sixteen. Now that we've seen the entire row, divide once. Sixteen over two gives us an output of eight.",
+  "transcript": "The new position sits right at the maximum, so its shifted exponential is 1. Give it a value of 12. Add 1 to the weight sum, bringing it to 2. The weighted sum gains 12 and reaches 16. Now that we've seen the entire row, divide once. 16 over 2 gives us an output of 8.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 16.0,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 0.28,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "position",
+      "start": 0.38,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "sits",
+      "start": 0.68,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "right",
+      "start": 0.96,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 1.26,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "maximum,",
+      "start": 1.46,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 1.98,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 2.26,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "shifted",
+      "start": 2.42,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "exponential",
+      "start": 2.74,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 3.1,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 3.68,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "Give",
+      "start": 4.4,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 4.8,
+      "end": 4.92,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 4.92,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "value",
+      "start": 4.98,
+      "end": 5.16,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 5.16,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "twelve.",
+      "start": 5.32,
+      "end": 5.54,
+      "match": "exact"
+    },
+    {
+      "word": "Add",
+      "start": 5.86,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 6.26,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 6.42,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.58,
+      "end": 6.68,
+      "match": "exact"
+    },
+    {
+      "word": "weight",
+      "start": 6.68,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "sum,",
+      "start": 6.8,
+      "end": 6.96,
+      "match": "exact"
+    },
+    {
+      "word": "bringing",
+      "start": 7.1,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 7.32,
+      "end": 7.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 7.48,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "two.",
+      "start": 7.64,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 8.14,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "weighted",
+      "start": 8.54,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "sum",
+      "start": 8.74,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "gains",
+      "start": 8.92,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "twelve",
+      "start": 9.18,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.42,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "reaches",
+      "start": 9.64,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "sixteen.",
+      "start": 9.84,
+      "end": 10.18,
+      "match": "exact"
+    },
+    {
+      "word": "Now",
+      "start": 10.38,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 10.78,
+      "end": 10.9,
+      "match": "exact"
+    },
+    {
+      "word": "we've",
+      "start": 10.9,
+      "end": 11.02,
+      "match": "exact"
+    },
+    {
+      "word": "seen",
+      "start": 11.02,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.2,
+      "end": 11.32,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 11.32,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "row,",
+      "start": 11.48,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "divide",
+      "start": 11.94,
+      "end": 12.18,
+      "match": "exact"
+    },
+    {
+      "word": "once.",
+      "start": 12.18,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "Sixteen",
+      "start": 13.6,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 14.0,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 14.18,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "gives",
+      "start": 14.4,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "us",
+      "start": 14.66,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 14.8,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 14.9,
+      "end": 15.1,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 15.1,
+      "end": 15.28,
+      "match": "exact"
+    },
+    {
+      "word": "eight.",
+      "start": 15.28,
+      "end": 15.4,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "new",
+      "start": 0.28,
+      "end": 0.38
+    },
+    {
+      "word": "position",
+      "start": 0.38,
+      "end": 0.68
+    },
+    {
+      "word": "sits",
+      "start": 0.68,
+      "end": 0.96
+    },
+    {
+      "word": "right",
+      "start": 0.96,
+      "end": 1.26
+    },
+    {
+      "word": "at",
+      "start": 1.26,
+      "end": 1.4
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.46
+    },
+    {
+      "word": "maximum,",
+      "start": 1.46,
+      "end": 1.82
+    },
+    {
+      "word": "so",
+      "start": 1.98,
+      "end": 2.26
+    },
+    {
+      "word": "its",
+      "start": 2.26,
+      "end": 2.42
+    },
+    {
+      "word": "shifted",
+      "start": 2.42,
+      "end": 2.74
+    },
+    {
+      "word": "exponential",
+      "start": 2.74,
+      "end": 3.1
+    },
+    {
+      "word": "is",
+      "start": 3.1,
+      "end": 3.68
+    },
+    {
+      "word": "1.",
+      "start": 3.68,
+      "end": 3.9
+    },
+    {
+      "word": "Give",
+      "start": 4.4,
+      "end": 4.8
+    },
+    {
+      "word": "it",
+      "start": 4.8,
+      "end": 4.92
+    },
+    {
+      "word": "a",
+      "start": 4.92,
+      "end": 4.98
+    },
+    {
+      "word": "value",
+      "start": 4.98,
+      "end": 5.16
+    },
+    {
+      "word": "of",
+      "start": 5.16,
+      "end": 5.32
+    },
+    {
+      "word": "12.",
+      "start": 5.32,
+      "end": 5.54
+    },
+    {
+      "word": "Add",
+      "start": 5.86,
+      "end": 6.26
+    },
+    {
+      "word": "1",
+      "start": 6.26,
+      "end": 6.42
+    },
+    {
+      "word": "to",
+      "start": 6.42,
+      "end": 6.58
+    },
+    {
+      "word": "the",
+      "start": 6.58,
+      "end": 6.68
+    },
+    {
+      "word": "weight",
+      "start": 6.68,
+      "end": 6.8
+    },
+    {
+      "word": "sum,",
+      "start": 6.8,
+      "end": 6.96
+    },
+    {
+      "word": "bringing",
+      "start": 7.1,
+      "end": 7.32
+    },
+    {
+      "word": "it",
+      "start": 7.32,
+      "end": 7.48
+    },
+    {
+      "word": "to",
+      "start": 7.48,
+      "end": 7.64
+    },
+    {
+      "word": "2.",
+      "start": 7.64,
+      "end": 7.8
+    },
+    {
+      "word": "The",
+      "start": 8.14,
+      "end": 8.54
+    },
+    {
+      "word": "weighted",
+      "start": 8.54,
+      "end": 8.74
+    },
+    {
+      "word": "sum",
+      "start": 8.74,
+      "end": 8.92
+    },
+    {
+      "word": "gains",
+      "start": 8.92,
+      "end": 9.18
+    },
+    {
+      "word": "12",
+      "start": 9.18,
+      "end": 9.42
+    },
+    {
+      "word": "and",
+      "start": 9.42,
+      "end": 9.64
+    },
+    {
+      "word": "reaches",
+      "start": 9.64,
+      "end": 9.84
+    },
+    {
+      "word": "16.",
+      "start": 9.84,
+      "end": 10.18
+    },
+    {
+      "word": "Now",
+      "start": 10.38,
+      "end": 10.78
+    },
+    {
+      "word": "that",
+      "start": 10.78,
+      "end": 10.9
+    },
+    {
+      "word": "we've",
+      "start": 10.9,
+      "end": 11.02
+    },
+    {
+      "word": "seen",
+      "start": 11.02,
+      "end": 11.2
+    },
+    {
+      "word": "the",
+      "start": 11.2,
+      "end": 11.32
+    },
+    {
+      "word": "entire",
+      "start": 11.32,
+      "end": 11.48
+    },
+    {
+      "word": "row,",
+      "start": 11.48,
+      "end": 11.8
+    },
+    {
+      "word": "divide",
+      "start": 11.94,
+      "end": 12.18
+    },
+    {
+      "word": "once.",
+      "start": 12.18,
+      "end": 12.48
+    },
+    {
+      "word": "16",
+      "start": 13.6,
+      "end": 14.0
+    },
+    {
+      "word": "over",
+      "start": 14.0,
+      "end": 14.18
+    },
+    {
+      "word": "2",
+      "start": 14.18,
+      "end": 14.4
+    },
+    {
+      "word": "gives",
+      "start": 14.4,
+      "end": 14.66
+    },
+    {
+      "word": "us",
+      "start": 14.66,
+      "end": 14.8
+    },
+    {
+      "word": "an",
+      "start": 14.8,
+      "end": 14.9
+    },
+    {
+      "word": "output",
+      "start": 14.9,
+      "end": 15.1
+    },
+    {
+      "word": "of",
+      "start": 15.1,
+      "end": 15.28
+    },
+    {
+      "word": "8.",
+      "start": 15.28,
+      "end": 15.4
+    }
+  ]
+}

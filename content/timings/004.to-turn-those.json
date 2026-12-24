@@ -1,0 +1,731 @@
+{
+  "audio": "004.to-turn-those.mp3",
+  "paragraph": 4,
+  "text": "To turn those scores into weights, we use soft max. Take the exponential of each score, then divide each result by the sum of all those exponentials. That gives every position a share of a total that adds up to one. Each position also carries a vector called its value. The output for our query is a blend of those vectors in exactly those proportions.",
+  "transcript": "To turn those scores into weights, we use softmax. Take the exponential of each score, then divide each result by the sum of all those exponentials. That gives every position a share of a total that adds up to one. Each position also carries a vector called its value. The output for our query is a blend of those vectors in exactly those proportions.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 18.52,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 0.26,
+      "end": 0.44,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 0.44,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "scores",
+      "start": 0.6,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 0.84,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "weights,",
+      "start": 1.06,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 1.56,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "use",
+      "start": 1.72,
+      "end": 1.88,
+      "match": "exact"
+    },
+    {
+      "word": "soft",
+      "start": 1.88,
+      "end": 2.177,
+      "match": "exact"
+    },
+    {
+      "word": "max.",
+      "start": 2.177,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "Take",
+      "start": 2.72,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.18,
+      "end": 3.32,
+      "match": "exact"
+    },
+    {
+      "word": "exponential",
+      "start": 3.32,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 3.72,
+      "end": 4.06,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 4.06,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "score,",
+      "start": 4.2,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 4.66,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "divide",
+      "start": 4.9,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 5.14,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "result",
+      "start": 5.46,
+      "end": 5.78,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 5.78,
+      "end": 5.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.98,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "sum",
+      "start": 6.1,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 6.28,
+      "end": 6.42,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 6.42,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 6.58,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "exponentials.",
+      "start": 6.78,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 7.76,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "gives",
+      "start": 8.22,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 8.4,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "position",
+      "start": 8.72,
+      "end": 9.1,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.1,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "share",
+      "start": 9.34,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 9.54,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.68,
+      "end": 9.74,
+      "match": "exact"
+    },
+    {
+      "word": "total",
+      "start": 9.74,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 10.04,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "adds",
+      "start": 10.26,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 10.46,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.64,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 10.74,
+      "end": 10.94,
+      "match": "exact"
+    },
+    {
+      "word": "Each",
+      "start": 11.36,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "position",
+      "start": 11.82,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "also",
+      "start": 12.08,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "carries",
+      "start": 12.38,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.72,
+      "end": 12.88,
+      "match": "exact"
+    },
+    {
+      "word": "vector",
+      "start": 12.88,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 13.14,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 13.38,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "value.",
+      "start": 13.54,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 14.34,
+      "end": 14.8,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 14.8,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 15.06,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "our",
+      "start": 15.26,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "query",
+      "start": 15.36,
+      "end": 15.62,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 15.62,
+      "end": 15.84,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.84,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "blend",
+      "start": 15.92,
+      "end": 16.14,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 16.14,
+      "end": 16.28,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 16.28,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "vectors",
+      "start": 16.4,
+      "end": 16.78,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 16.78,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "exactly",
+      "start": 16.94,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 17.18,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "proportions.",
+      "start": 17.52,
+      "end": 17.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "To",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "turn",
+      "start": 0.26,
+      "end": 0.44
+    },
+    {
+      "word": "those",
+      "start": 0.44,
+      "end": 0.6
+    },
+    {
+      "word": "scores",
+      "start": 0.6,
+      "end": 0.84
+    },
+    {
+      "word": "into",
+      "start": 0.84,
+      "end": 1.06
+    },
+    {
+      "word": "weights,",
+      "start": 1.06,
+      "end": 1.42
+    },
+    {
+      "word": "we",
+      "start": 1.56,
+      "end": 1.72
+    },
+    {
+      "word": "use",
+      "start": 1.72,
+      "end": 1.88
+    },
+    {
+      "word": "softmax.",
+      "start": 1.88,
+      "end": 2.4
+    },
+    {
+      "word": "Take",
+      "start": 2.72,
+      "end": 3.18
+    },
+    {
+      "word": "the",
+      "start": 3.18,
+      "end": 3.32
+    },
+    {
+      "word": "exponential",
+      "start": 3.32,
+      "end": 3.72
+    },
+    {
+      "word": "of",
+      "start": 3.72,
+      "end": 4.06
+    },
+    {
+      "word": "each",
+      "start": 4.06,
+      "end": 4.2
+    },
+    {
+      "word": "score,",
+      "start": 4.2,
+      "end": 4.52
+    },
+    {
+      "word": "then",
+      "start": 4.66,
+      "end": 4.9
+    },
+    {
+      "word": "divide",
+      "start": 4.9,
+      "end": 5.14
+    },
+    {
+      "word": "each",
+      "start": 5.14,
+      "end": 5.46
+    },
+    {
+      "word": "result",
+      "start": 5.46,
+      "end": 5.78
+    },
+    {
+      "word": "by",
+      "start": 5.78,
+      "end": 5.98
+    },
+    {
+      "word": "the",
+      "start": 5.98,
+      "end": 6.1
+    },
+    {
+      "word": "sum",
+      "start": 6.1,
+      "end": 6.28
+    },
+    {
+      "word": "of",
+      "start": 6.28,
+      "end": 6.42
+    },
+    {
+      "word": "all",
+      "start": 6.42,
+      "end": 6.58
+    },
+    {
+      "word": "those",
+      "start": 6.58,
+      "end": 6.78
+    },
+    {
+      "word": "exponentials.",
+      "start": 6.78,
+      "end": 7.6
+    },
+    {
+      "word": "That",
+      "start": 7.76,
+      "end": 8.22
+    },
+    {
+      "word": "gives",
+      "start": 8.22,
+      "end": 8.4
+    },
+    {
+      "word": "every",
+      "start": 8.4,
+      "end": 8.72
+    },
+    {
+      "word": "position",
+      "start": 8.72,
+      "end": 9.1
+    },
+    {
+      "word": "a",
+      "start": 9.1,
+      "end": 9.34
+    },
+    {
+      "word": "share",
+      "start": 9.34,
+      "end": 9.54
+    },
+    {
+      "word": "of",
+      "start": 9.54,
+      "end": 9.68
+    },
+    {
+      "word": "a",
+      "start": 9.68,
+      "end": 9.74
+    },
+    {
+      "word": "total",
+      "start": 9.74,
+      "end": 10.04
+    },
+    {
+      "word": "that",
+      "start": 10.04,
+      "end": 10.26
+    },
+    {
+      "word": "adds",
+      "start": 10.26,
+      "end": 10.46
+    },
+    {
+      "word": "up",
+      "start": 10.46,
+      "end": 10.64
+    },
+    {
+      "word": "to",
+      "start": 10.64,
+      "end": 10.74
+    },
+    {
+      "word": "one.",
+      "start": 10.74,
+      "end": 10.94
+    },
+    {
+      "word": "Each",
+      "start": 11.36,
+      "end": 11.82
+    },
+    {
+      "word": "position",
+      "start": 11.82,
+      "end": 12.08
+    },
+    {
+      "word": "also",
+      "start": 12.08,
+      "end": 12.38
+    },
+    {
+      "word": "carries",
+      "start": 12.38,
+      "end": 12.72
+    },
+    {
+      "word": "a",
+      "start": 12.72,
+      "end": 12.88
+    },
+    {
+      "word": "vector",
+      "start": 12.88,
+      "end": 13.14
+    },
+    {
+      "word": "called",
+      "start": 13.14,
+      "end": 13.38
+    },
+    {
+      "word": "its",
+      "start": 13.38,
+      "end": 13.54
+    },
+    {
+      "word": "value.",
+      "start": 13.54,
+      "end": 13.8
+    },
+    {
+      "word": "The",
+      "start": 14.34,
+      "end": 14.8
+    },
+    {
+      "word": "output",
+      "start": 14.8,
+      "end": 15.06
+    },
+    {
+      "word": "for",
+      "start": 15.06,
+      "end": 15.26
+    },
+    {
+      "word": "our",
+      "start": 15.26,
+      "end": 15.36
+    },
+    {
+      "word": "query",
+      "start": 15.36,
+      "end": 15.62
+    },
+    {
+      "word": "is",
+      "start": 15.62,
+      "end": 15.84
+    },
+    {
+      "word": "a",
+      "start": 15.84,
+      "end": 15.92
+    },
+    {
+      "word": "blend",
+      "start": 15.92,
+      "end": 16.14
+    },
+    {
+      "word": "of",
+      "start": 16.14,
+      "end": 16.28
+    },
+    {
+      "word": "those",
+      "start": 16.28,
+      "end": 16.4
+    },
+    {
+      "word": "vectors",
+      "start": 16.4,
+      "end": 16.78
+    },
+    {
+      "word": "in",
+      "start": 16.78,
+      "end": 16.94
+    },
+    {
+      "word": "exactly",
+      "start": 16.94,
+      "end": 17.18
+    },
+    {
+      "word": "those",
+      "start": 17.18,
+      "end": 17.52
+    },
+    {
+      "word": "proportions.",
+      "start": 17.52,
+      "end": 17.78
+    }
+  ]
+}

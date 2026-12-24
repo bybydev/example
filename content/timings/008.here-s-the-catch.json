@@ -1,0 +1,701 @@
+{
+  "audio": "008.here-s-the-catch.mp3",
+  "paragraph": 8,
+  "text": "Here's the catch. Suppose the first two positions score equally. If we stop here, each gets half the weight. Now a third position arrives with a stronger match. Its exponential is double either of the others. It deserves half the entire total all by itself. How can we shrink those earlier shares when the scores that produced them are already gone?",
+  "transcript": "Here's the catch. Suppose the first two positions score equally. If we stop here, each gets half the weight. Now a third position arrives with a stronger match. Its exponential is double either of the others. It deserves half the entire total all by itself. How can we shrink those earlier shares when the scores that produce them are already gone?",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 17.64,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 56,
+      "word": "produced",
+      "match": "approx",
+      "heard": "produce",
+      "start": 16.18
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Here's",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "catch.",
+      "start": 0.4,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "Suppose",
+      "start": 1.14,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.58,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 1.84,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 2.0,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "positions",
+      "start": 2.16,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "score",
+      "start": 2.54,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "equally.",
+      "start": 2.82,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 3.38,
+      "end": 3.8,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 3.8,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "stop",
+      "start": 3.9,
+      "end": 4.1,
+      "match": "exact"
+    },
+    {
+      "word": "here,",
+      "start": 4.1,
+      "end": 4.32,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 4.5,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 4.86,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 5.1,
+      "end": 5.3,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.3,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "weight.",
+      "start": 5.46,
+      "end": 5.68,
+      "match": "exact"
+    },
+    {
+      "word": "Now",
+      "start": 6.06,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.5,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "third",
+      "start": 6.64,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "position",
+      "start": 6.8,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "arrives",
+      "start": 7.12,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 7.44,
+      "end": 7.76,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.76,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "stronger",
+      "start": 7.84,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "match.",
+      "start": 8.06,
+      "end": 8.36,
+      "match": "exact"
+    },
+    {
+      "word": "Its",
+      "start": 8.66,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "exponential",
+      "start": 9.02,
+      "end": 9.42,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 9.42,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "double",
+      "start": 9.8,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "either",
+      "start": 10.0,
+      "end": 10.22,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 10.22,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.44,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "others.",
+      "start": 10.5,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 10.88,
+      "end": 11.26,
+      "match": "exact"
+    },
+    {
+      "word": "deserves",
+      "start": 11.26,
+      "end": 11.48,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 11.48,
+      "end": 11.86,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.86,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 12.0,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "total",
+      "start": 12.2,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 12.6,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 12.82,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "itself.",
+      "start": 12.96,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "How",
+      "start": 13.6,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 14.04,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 14.18,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "shrink",
+      "start": 14.32,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 14.54,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "earlier",
+      "start": 14.72,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "shares",
+      "start": 15.04,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 15.34,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.64,
+      "end": 15.72,
+      "match": "exact"
+    },
+    {
+      "word": "scores",
+      "start": 15.72,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 16.06,
+      "end": 16.18,
+      "match": "exact"
+    },
+    {
+      "word": "produced",
+      "start": 16.18,
+      "end": 16.42,
+      "match": "approx",
+      "heard": "produce"
+    },
+    {
+      "word": "them",
+      "start": 16.42,
+      "end": 16.64,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 16.64,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 16.76,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "gone?",
+      "start": 17.02,
+      "end": 17.26,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Here's",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "the",
+      "start": 0.36,
+      "end": 0.4
+    },
+    {
+      "word": "catch.",
+      "start": 0.4,
+      "end": 0.58
+    },
+    {
+      "word": "Suppose",
+      "start": 1.14,
+      "end": 1.58
+    },
+    {
+      "word": "the",
+      "start": 1.58,
+      "end": 1.84
+    },
+    {
+      "word": "first",
+      "start": 1.84,
+      "end": 2.0
+    },
+    {
+      "word": "two",
+      "start": 2.0,
+      "end": 2.16
+    },
+    {
+      "word": "positions",
+      "start": 2.16,
+      "end": 2.54
+    },
+    {
+      "word": "score",
+      "start": 2.54,
+      "end": 2.82
+    },
+    {
+      "word": "equally.",
+      "start": 2.82,
+      "end": 3.14
+    },
+    {
+      "word": "If",
+      "start": 3.38,
+      "end": 3.8
+    },
+    {
+      "word": "we",
+      "start": 3.8,
+      "end": 3.9
+    },
+    {
+      "word": "stop",
+      "start": 3.9,
+      "end": 4.1
+    },
+    {
+      "word": "here,",
+      "start": 4.1,
+      "end": 4.32
+    },
+    {
+      "word": "each",
+      "start": 4.5,
+      "end": 4.86
+    },
+    {
+      "word": "gets",
+      "start": 4.86,
+      "end": 5.1
+    },
+    {
+      "word": "half",
+      "start": 5.1,
+      "end": 5.3
+    },
+    {
+      "word": "the",
+      "start": 5.3,
+      "end": 5.46
+    },
+    {
+      "word": "weight.",
+      "start": 5.46,
+      "end": 5.68
+    },
+    {
+      "word": "Now",
+      "start": 6.06,
+      "end": 6.5
+    },
+    {
+      "word": "a",
+      "start": 6.5,
+      "end": 6.64
+    },
+    {
+      "word": "third",
+      "start": 6.64,
+      "end": 6.8
+    },
+    {
+      "word": "position",
+      "start": 6.8,
+      "end": 7.12
+    },
+    {
+      "word": "arrives",
+      "start": 7.12,
+      "end": 7.44
+    },
+    {
+      "word": "with",
+      "start": 7.44,
+      "end": 7.76
+    },
+    {
+      "word": "a",
+      "start": 7.76,
+      "end": 7.84
+    },
+    {
+      "word": "stronger",
+      "start": 7.84,
+      "end": 8.06
+    },
+    {
+      "word": "match.",
+      "start": 8.06,
+      "end": 8.36
+    },
+    {
+      "word": "Its",
+      "start": 8.66,
+      "end": 9.02
+    },
+    {
+      "word": "exponential",
+      "start": 9.02,
+      "end": 9.42
+    },
+    {
+      "word": "is",
+      "start": 9.42,
+      "end": 9.8
+    },
+    {
+      "word": "double",
+      "start": 9.8,
+      "end": 10.0
+    },
+    {
+      "word": "either",
+      "start": 10.0,
+      "end": 10.22
+    },
+    {
+      "word": "of",
+      "start": 10.22,
+      "end": 10.44
+    },
+    {
+      "word": "the",
+      "start": 10.44,
+      "end": 10.5
+    },
+    {
+      "word": "others.",
+      "start": 10.5,
+      "end": 10.74
+    },
+    {
+      "word": "It",
+      "start": 10.88,
+      "end": 11.26
+    },
+    {
+      "word": "deserves",
+      "start": 11.26,
+      "end": 11.48
+    },
+    {
+      "word": "half",
+      "start": 11.48,
+      "end": 11.86
+    },
+    {
+      "word": "the",
+      "start": 11.86,
+      "end": 12.0
+    },
+    {
+      "word": "entire",
+      "start": 12.0,
+      "end": 12.2
+    },
+    {
+      "word": "total",
+      "start": 12.2,
+      "end": 12.6
+    },
+    {
+      "word": "all",
+      "start": 12.6,
+      "end": 12.82
+    },
+    {
+      "word": "by",
+      "start": 12.82,
+      "end": 12.96
+    },
+    {
+      "word": "itself.",
+      "start": 12.96,
+      "end": 13.24
+    },
+    {
+      "word": "How",
+      "start": 13.6,
+      "end": 14.04
+    },
+    {
+      "word": "can",
+      "start": 14.04,
+      "end": 14.18
+    },
+    {
+      "word": "we",
+      "start": 14.18,
+      "end": 14.32
+    },
+    {
+      "word": "shrink",
+      "start": 14.32,
+      "end": 14.54
+    },
+    {
+      "word": "those",
+      "start": 14.54,
+      "end": 14.72
+    },
+    {
+      "word": "earlier",
+      "start": 14.72,
+      "end": 15.04
+    },
+    {
+      "word": "shares",
+      "start": 15.04,
+      "end": 15.34
+    },
+    {
+      "word": "when",
+      "start": 15.34,
+      "end": 15.64
+    },
+    {
+      "word": "the",
+      "start": 15.64,
+      "end": 15.72
+    },
+    {
+      "word": "scores",
+      "start": 15.72,
+      "end": 16.06
+    },
+    {
+      "word": "that",
+      "start": 16.06,
+      "end": 16.18
+    },
+    {
+      "word": "produce",
+      "start": 16.18,
+      "end": 16.42
+    },
+    {
+      "word": "them",
+      "start": 16.42,
+      "end": 16.64
+    },
+    {
+      "word": "are",
+      "start": 16.64,
+      "end": 16.76
+    },
+    {
+      "word": "already",
+      "start": 16.76,
+      "end": 17.02
+    },
+    {
+      "word": "gone?",
+      "start": 17.02,
+      "end": 17.26
+    }
+  ]
+}

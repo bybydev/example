@@ -1,0 +1,743 @@
+{
+  "audio": "005.now-let-every.mp3",
+  "paragraph": 5,
+  "text": "Now let every position look at every other position. Stack the rows and you get a square. For eight thousand one hundred and ninety two tokens, that's over sixty seven million scores in a single head. At two bytes per entry, that array alone takes a hundred and twenty eight mebibytes. Storing the probabilities separately can cost just as much again.",
+  "transcript": "Now let every position look at every other position. Stack the rows, and you get a square. For 8,192 tokens, that's over 67 million scores in a single head. At 2 bytes per entry, that array alone takes 128 MB. Storing the probabilities separately can cost just as much again.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 12
+    },
+    {
+      "model": "medium.en",
+      "failed": 13
+    }
+  ],
+  "duration": 17.56,
+  "failed_words": 12,
+  "failures": [
+    {
+      "index": 19,
+      "word": "thousand",
+      "match": "approx",
+      "heard": ",192",
+      "start": 5.14
+    },
+    {
+      "index": 20,
+      "word": "one",
+      "match": "approx",
+      "heard": ",192",
+      "start": 5.518
+    },
+    {
+      "index": 21,
+      "word": "hundred",
+      "match": "approx",
+      "heard": ",192",
+      "start": 5.565
+    },
+    {
+      "index": 22,
+      "word": "and",
+      "match": "approx",
+      "heard": ",192",
+      "start": 5.896
+    },
+    {
+      "index": 23,
+      "word": "ninety",
+      "match": "approx",
+      "heard": ",192",
+      "start": 6.038
+    },
+    {
+      "index": 24,
+      "word": "two",
+      "match": "approx",
+      "heard": ",192",
+      "start": 6.133
+    },
+    {
+      "index": 45,
+      "word": "a",
+      "match": "approx",
+      "heard": "128 MB.",
+      "start": 12.62
+    },
+    {
+      "index": 46,
+      "word": "hundred",
+      "match": "approx",
+      "heard": "128 MB.",
+      "start": 12.66
+    },
+    {
+      "index": 47,
+      "word": "and",
+      "match": "approx",
+      "heard": "128 MB.",
+      "start": 12.94
+    },
+    {
+      "index": 48,
+      "word": "twenty",
+      "match": "approx",
+      "heard": "128 MB.",
+      "start": 13.06
+    },
+    {
+      "index": 49,
+      "word": "eight",
+      "match": "approx",
+      "heard": "128 MB.",
+      "start": 13.14
+    },
+    {
+      "index": 50,
+      "word": "mebibytes.",
+      "match": "approx",
+      "heard": "128 MB.",
+      "start": 13.18
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "let",
+      "start": 0.36,
+      "end": 0.5,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 0.5,
+      "end": 0.68,
+      "match": "exact"
+    },
+    {
+      "word": "position",
+      "start": 0.68,
+      "end": 1.0,
+      "match": "exact"
+    },
+    {
+      "word": "look",
+      "start": 1.0,
+      "end": 1.3,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 1.3,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.48,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "other",
+      "start": 1.66,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "position.",
+      "start": 1.84,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "Stack",
+      "start": 2.36,
+      "end": 2.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.78,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "rows",
+      "start": 2.98,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.4,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 3.72,
+      "end": 3.82,
+      "match": "exact"
+    },
+    {
+      "word": "get",
+      "start": 3.82,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.94,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "square.",
+      "start": 4.02,
+      "end": 4.22,
+      "match": "exact"
+    },
+    {
+      "word": "For",
+      "start": 4.58,
+      "end": 5.06,
+      "match": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 5.06,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "thousand",
+      "start": 5.14,
+      "end": 5.518,
+      "match": "approx",
+      "heard": ",192"
+    },
+    {
+      "word": "one",
+      "start": 5.518,
+      "end": 5.565,
+      "match": "approx",
+      "heard": ",192"
+    },
+    {
+      "word": "hundred",
+      "start": 5.565,
+      "end": 5.896,
+      "match": "approx",
+      "heard": ",192"
+    },
+    {
+      "word": "and",
+      "start": 5.896,
+      "end": 6.038,
+      "match": "approx",
+      "heard": ",192"
+    },
+    {
+      "word": "ninety",
+      "start": 6.038,
+      "end": 6.133,
+      "match": "approx",
+      "heard": ",192"
+    },
+    {
+      "word": "two",
+      "start": 6.133,
+      "end": 6.18,
+      "match": "approx",
+      "heard": ",192"
+    },
+    {
+      "word": "tokens,",
+      "start": 6.18,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "that's",
+      "start": 6.74,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 7.16,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "sixty",
+      "start": 7.3,
+      "end": 7.593,
+      "match": "exact"
+    },
+    {
+      "word": "seven",
+      "start": 7.593,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "million",
+      "start": 7.74,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "scores",
+      "start": 8.28,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 8.78,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.16,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 9.26,
+      "end": 9.5,
+      "match": "exact"
+    },
+    {
+      "word": "head.",
+      "start": 9.5,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "At",
+      "start": 10.0,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 10.48,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "bytes",
+      "start": 10.7,
+      "end": 10.88,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "start": 10.88,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "entry,",
+      "start": 11.08,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.56,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "array",
+      "start": 11.88,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "alone",
+      "start": 12.06,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "takes",
+      "start": 12.3,
+      "end": 12.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.62,
+      "end": 12.66,
+      "match": "approx",
+      "heard": "128 MB."
+    },
+    {
+      "word": "hundred",
+      "start": 12.66,
+      "end": 12.94,
+      "match": "approx",
+      "heard": "128 MB."
+    },
+    {
+      "word": "and",
+      "start": 12.94,
+      "end": 13.06,
+      "match": "approx",
+      "heard": "128 MB."
+    },
+    {
+      "word": "twenty",
+      "start": 13.06,
+      "end": 13.14,
+      "match": "approx",
+      "heard": "128 MB."
+    },
+    {
+      "word": "eight",
+      "start": 13.14,
+      "end": 13.18,
+      "match": "approx",
+      "heard": "128 MB."
+    },
+    {
+      "word": "mebibytes.",
+      "start": 13.18,
+      "end": 13.54,
+      "match": "approx",
+      "heard": "128 MB."
+    },
+    {
+      "word": "Storing",
+      "start": 14.18,
+      "end": 14.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.66,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "probabilities",
+      "start": 14.74,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "separately",
+      "start": 15.22,
+      "end": 15.56,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 15.56,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 15.94,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "just",
+      "start": 16.2,
+      "end": 16.46,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 16.46,
+      "end": 16.62,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 16.62,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "again.",
+      "start": 16.8,
+      "end": 17.0,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "let",
+      "start": 0.36,
+      "end": 0.5
+    },
+    {
+      "word": "every",
+      "start": 0.5,
+      "end": 0.68
+    },
+    {
+      "word": "position",
+      "start": 0.68,
+      "end": 1.0
+    },
+    {
+      "word": "look",
+      "start": 1.0,
+      "end": 1.3
+    },
+    {
+      "word": "at",
+      "start": 1.3,
+      "end": 1.48
+    },
+    {
+      "word": "every",
+      "start": 1.48,
+      "end": 1.66
+    },
+    {
+      "word": "other",
+      "start": 1.66,
+      "end": 1.84
+    },
+    {
+      "word": "position.",
+      "start": 1.84,
+      "end": 2.14
+    },
+    {
+      "word": "Stack",
+      "start": 2.36,
+      "end": 2.78
+    },
+    {
+      "word": "the",
+      "start": 2.78,
+      "end": 2.98
+    },
+    {
+      "word": "rows,",
+      "start": 2.98,
+      "end": 3.18
+    },
+    {
+      "word": "and",
+      "start": 3.4,
+      "end": 3.72
+    },
+    {
+      "word": "you",
+      "start": 3.72,
+      "end": 3.82
+    },
+    {
+      "word": "get",
+      "start": 3.82,
+      "end": 3.94
+    },
+    {
+      "word": "a",
+      "start": 3.94,
+      "end": 4.02
+    },
+    {
+      "word": "square.",
+      "start": 4.02,
+      "end": 4.22
+    },
+    {
+      "word": "For",
+      "start": 4.58,
+      "end": 5.06
+    },
+    {
+      "word": "8",
+      "start": 5.06,
+      "end": 5.14
+    },
+    {
+      "word": ",192",
+      "start": 5.14,
+      "end": 6.18
+    },
+    {
+      "word": "tokens,",
+      "start": 6.18,
+      "end": 6.5
+    },
+    {
+      "word": "that's",
+      "start": 6.74,
+      "end": 7.16
+    },
+    {
+      "word": "over",
+      "start": 7.16,
+      "end": 7.3
+    },
+    {
+      "word": "67",
+      "start": 7.3,
+      "end": 7.74
+    },
+    {
+      "word": "million",
+      "start": 7.74,
+      "end": 8.28
+    },
+    {
+      "word": "scores",
+      "start": 8.28,
+      "end": 8.78
+    },
+    {
+      "word": "in",
+      "start": 8.78,
+      "end": 9.16
+    },
+    {
+      "word": "a",
+      "start": 9.16,
+      "end": 9.26
+    },
+    {
+      "word": "single",
+      "start": 9.26,
+      "end": 9.5
+    },
+    {
+      "word": "head.",
+      "start": 9.5,
+      "end": 9.7
+    },
+    {
+      "word": "At",
+      "start": 10.0,
+      "end": 10.48
+    },
+    {
+      "word": "2",
+      "start": 10.48,
+      "end": 10.7
+    },
+    {
+      "word": "bytes",
+      "start": 10.7,
+      "end": 10.88
+    },
+    {
+      "word": "per",
+      "start": 10.88,
+      "end": 11.08
+    },
+    {
+      "word": "entry,",
+      "start": 11.08,
+      "end": 11.38
+    },
+    {
+      "word": "that",
+      "start": 11.56,
+      "end": 11.88
+    },
+    {
+      "word": "array",
+      "start": 11.88,
+      "end": 12.06
+    },
+    {
+      "word": "alone",
+      "start": 12.06,
+      "end": 12.3
+    },
+    {
+      "word": "takes",
+      "start": 12.3,
+      "end": 12.62
+    },
+    {
+      "word": "128",
+      "start": 12.62,
+      "end": 13.2
+    },
+    {
+      "word": "MB.",
+      "start": 13.2,
+      "end": 13.54
+    },
+    {
+      "word": "Storing",
+      "start": 14.18,
+      "end": 14.66
+    },
+    {
+      "word": "the",
+      "start": 14.66,
+      "end": 14.74
+    },
+    {
+      "word": "probabilities",
+      "start": 14.74,
+      "end": 15.22
+    },
+    {
+      "word": "separately",
+      "start": 15.22,
+      "end": 15.56
+    },
+    {
+      "word": "can",
+      "start": 15.56,
+      "end": 15.94
+    },
+    {
+      "word": "cost",
+      "start": 15.94,
+      "end": 16.2
+    },
+    {
+      "word": "just",
+      "start": 16.2,
+      "end": 16.46
+    },
+    {
+      "word": "as",
+      "start": 16.46,
+      "end": 16.62
+    },
+    {
+      "word": "much",
+      "start": 16.62,
+      "end": 16.8
+    },
+    {
+      "word": "again.",
+      "start": 16.8,
+      "end": 17.0
+    }
+  ]
+}

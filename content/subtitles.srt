@@ -1,39 +1,548 @@
 1
-00:00:00,500 --> 00:00:01,367
-Welcome to this video.
+00:00:00,500 --> 00:00:02,033
+Which would you expect to finish first,
 
 2
-00:00:01,967 --> 00:00:04,533
-Replace this hook paragraph with
-your real opening narration.
+00:00:02,267 --> 00:00:04,800
+a calculation or a version
+that does extra work?
 
 3
-00:00:07,500 --> 00:00:08,467
-Here is the main point.
+00:00:05,100 --> 00:00:07,733
+In one experiment from the
+original FlashAttention paper,
 
 4
-00:00:08,733 --> 00:00:13,033
-Split your script into one paragraph
-per blank line so each paragraph maps to
+00:00:07,967 --> 00:00:11,000
+the version with more arithmetic
+finished in just over 7 milliseconds.
 
 5
-00:00:13,033 --> 00:00:15,767
-one voiceover clip and one
-Whisper timing sidecar.
+00:00:11,433 --> 00:00:12,833
+The other took almost 42.
 
 6
-00:00:17,467 --> 00:00:19,033
-If this helped, hit like,
+00:00:14,367 --> 00:00:16,233
+Both ran on the same graphics processor.
 
 7
-00:00:19,200 --> 00:00:20,300
-subscribe to Spokio Studio,
+00:00:16,633 --> 00:00:19,133
+The difference was how much
+data they moved through memory.
 
 8
-00:00:20,600 --> 00:00:21,600
-and drop a comment below.
+00:00:19,700 --> 00:00:22,400
+FlashAttention avoids storing
+a giant square of numbers.
 
 9
-00:00:22,000 --> 00:00:23,833
+00:00:22,700 --> 00:00:26,033
+So how does it use every number in that
+grid to compute a weighted average,
+
+10
+00:00:26,267 --> 00:00:27,800
+even after throwing most of them away?
+
+11
+00:00:30,533 --> 00:00:31,733
+Imagine reading the sentence,
+
+12
+00:00:31,967 --> 00:00:33,700
+“The cat curled up because it was tired.”
+
+13
+00:00:34,167 --> 00:00:35,767
+When the model reaches the word “it,”
+
+14
+00:00:35,933 --> 00:00:38,033
+which earlier words might
+help explain what it means?
+
+15
+00:00:38,367 --> 00:00:42,100
+One attention head takes a vector called
+a query for that position and compares it
+
+16
+00:00:42,100 --> 00:00:43,433
+with keys from the available positions.
+
+17
+00:00:43,867 --> 00:00:45,700
+A dot product measures each match.
+
+18
+00:00:46,033 --> 00:00:48,300
+After scaling, those scores form one row.
+
+19
+00:00:49,500 --> 00:00:50,933
+To turn those scores into weights,
+
+20
+00:00:51,067 --> 00:00:51,900
+we use softmax.
+
+21
+00:00:52,233 --> 00:00:54,033
+Take the exponential of each score,
+
+22
+00:00:54,167 --> 00:00:57,100
+then divide each result by the
+sum of all those exponentials.
+
+23
+00:00:57,267 --> 00:01:00,433
+That gives every position a share
+of a total that adds up to one.
+
+24
+00:01:00,867 --> 00:01:03,300
+Each position also carries
+a vector called its value.
+
+25
+00:01:03,833 --> 00:01:07,267
+The output for our query is a blend of
+those vectors in exactly those proportions.
+
+26
+00:01:08,833 --> 00:01:10,967
+Now let every position look
+at every other position.
+
+27
+00:01:11,200 --> 00:01:13,067
+Stack the rows and you get a square.
+
+28
+00:01:13,400 --> 00:01:15,333
+For 8,192 tokens,
+
+29
+00:01:15,567 --> 00:01:18,533
+that's over 67 million
+scores in a single head.
+
+30
+00:01:18,833 --> 00:01:22,367
+At 2 bytes per entry, that
+array alone takes 128 MiB.
+
+31
+00:01:23,000 --> 00:01:25,833
+Storing the probabilities separately
+can cost just as much again.
+
+32
+00:01:27,800 --> 00:01:29,867
+Follow that square through a
+straightforward implementation.
+
+33
+00:01:30,467 --> 00:01:34,267
+One operation computes scores and writes
+them out to the graphics processor’s main
+
+34
+00:01:34,267 --> 00:01:34,567
+memory.
+
+35
+00:01:34,767 --> 00:01:37,867
+Another reads them back to calculate
+softmax and stores the weights.
+
+36
+00:01:38,167 --> 00:01:40,633
+A third brings those weights
+back in to mix the values.
+
+37
+00:01:40,933 --> 00:01:42,100
+Even with fast arithmetic,
+
+38
+00:01:42,367 --> 00:01:44,833
+all that traffic can leave the
+computing units waiting for data.
+
+39
+00:01:46,000 --> 00:01:48,567
+There's a much smaller pool of
+fast storage right on the chip.
+
+40
+00:01:48,867 --> 00:01:50,967
+In the approach used by FlashAttention-2,
+
+41
+00:01:51,167 --> 00:01:54,733
+we keep a block of queries there and
+bring in a few keys and values at a time.
+
+42
+00:01:54,800 --> 00:01:57,033
+That creates a little
+rectangular tile of scores.
+
+43
+00:01:57,367 --> 00:01:58,567
+We want to use it immediately,
+
+44
+00:01:58,833 --> 00:02:01,233
+discard it, and reuse the
+space for the next group.
+
+45
+00:02:02,600 --> 00:02:03,167
+Here's the catch.
+
+46
+00:02:03,733 --> 00:02:05,733
+Suppose the first two
+positions score equally.
+
+47
+00:02:05,967 --> 00:02:08,267
+If we stop here, each
+gets half the weight.
+
+48
+00:02:08,667 --> 00:02:10,967
+Now a third position arrives
+with a stronger match.
+
+49
+00:02:11,267 --> 00:02:13,333
+Its exponential is double
+either of the others.
+
+50
+00:02:13,467 --> 00:02:15,833
+It deserves half the
+entire total all by itself.
+
+51
+00:02:16,200 --> 00:02:19,367
+How can we shrink those earlier shares
+when the scores that produced them are
+
+52
+00:02:19,367 --> 00:02:19,867
+already gone?
+
+53
+00:02:21,667 --> 00:02:24,367
+Start with a trick that makes
+softmax safe to compute.
+
+54
+00:02:24,900 --> 00:02:28,233
+Subtract the largest score from every
+score before taking exponentials.
+
+55
+00:02:28,233 --> 00:02:31,300
+That scales the top and bottom of
+each fraction by the same factor,
+
+56
+00:02:31,400 --> 00:02:32,167
+so the changes cancel.
+
+57
+00:02:32,533 --> 00:02:34,267
+Now the biggest exponential is one,
+
+58
+00:02:34,500 --> 00:02:37,233
+and even a huge positive score
+won't make the exponential overflow.
+
+59
+00:02:37,800 --> 00:02:40,600
+We'll use that same freedom to
+change scales halfway through a row.
+
+60
+00:02:41,767 --> 00:02:45,267
+Let's use ordinary numbers in place
+of value vectors for this calculation.
+
+61
+00:02:45,533 --> 00:02:47,433
+Give both positions a score of 0.
+
+62
+00:02:47,867 --> 00:02:51,300
+Each exponential is 1, so our
+total weight before division is 2.
+
+63
+00:02:51,467 --> 00:02:52,867
+The values are 2 and 6.
+
+64
+00:02:53,500 --> 00:02:55,333
+Multiply each by its
+weight and add them up.
+
+65
+00:02:55,500 --> 00:02:56,900
+That gives us 8 in the numerator.
+
+66
+00:02:57,200 --> 00:02:59,167
+Keep those 2 totals and the maximum score.
+
+67
+00:03:00,233 --> 00:03:01,233
+Everything else can go.
+
+68
+00:03:02,633 --> 00:03:04,933
+Our third score is the
+natural logarithm of 2.
+
+69
+00:03:05,433 --> 00:03:07,900
+That's a convenient choice
+because its exponential is 2.
+
+70
+00:03:08,267 --> 00:03:09,333
+This is our new maximum.
+
+71
+00:03:09,967 --> 00:03:13,000
+Measuring from this higher starting point
+means we need to halve every old weight.
+
+72
+00:03:13,500 --> 00:03:14,667
+And here's the useful part.
+
+73
+00:03:14,967 --> 00:03:17,467
+We can do that in one move
+by scaling both totals.
+
+74
+00:03:18,967 --> 00:03:20,767
+The weight sum falls from 2 to 1,
+
+75
+00:03:20,767 --> 00:03:22,767
+and the weighted sum drops from 8 to 4.
+
+76
+00:03:24,233 --> 00:03:26,067
+The new position sits
+right at the maximum,
+
+77
+00:03:26,200 --> 00:03:28,133
+so its shifted exponential is 1.
+
+78
+00:03:28,633 --> 00:03:29,767
+Give it a value of 12.
+
+79
+00:03:30,100 --> 00:03:31,200
+Add 1 to the weight sum,
+
+80
+00:03:31,333 --> 00:03:32,033
+bringing it to 2.
+
+81
+00:03:32,367 --> 00:03:34,400
+The weighted sum gains 12 and reaches 16.
+
+82
+00:03:34,600 --> 00:03:36,033
+Now that we've seen the entire row,
+
+83
+00:03:36,167 --> 00:03:36,700
+divide once.
+
+84
+00:03:37,833 --> 00:03:39,633
+16 over 2 gives us an output of 8.
+
+85
+00:03:41,033 --> 00:03:42,300
+Check that against the full row.
+
+86
+00:03:42,467 --> 00:03:44,133
+The original exponentials were 1,
+
+87
+00:03:44,300 --> 00:03:45,100
+1, and 2.
+
+88
+00:03:45,467 --> 00:03:47,867
+So the first 2 values each
+get a quarter of the weight,
+
+89
+00:03:48,000 --> 00:03:48,900
+and the last gets half.
+
+90
+00:03:49,133 --> 00:03:50,500
+That's half a unit from the first,
+
+91
+00:03:50,700 --> 00:03:52,133
+another 1.5 from the second,
+
+92
+00:03:52,233 --> 00:03:53,167
+and 6 from the last.
+
+93
+00:03:53,367 --> 00:03:53,967
+8 again.
+
+94
+00:03:54,000 --> 00:03:56,867
+With a real vector, the same
+weights apply to every component.
+
+95
+00:03:58,933 --> 00:04:02,967
+During training, the model needs those
+attention probabilities again to work out
+
+96
+00:04:02,967 --> 00:04:03,400
+gradients.
+
+97
+00:04:03,867 --> 00:04:06,767
+FlashAttention saves a small
+amount of information per row,
+
+98
+00:04:06,900 --> 00:04:08,500
+including a normalization statistic.
+
+99
+00:04:08,900 --> 00:04:13,000
+On the backward pass it can use that
+statistic and the original inputs to rebuild
+
+100
+00:04:13,000 --> 00:04:14,867
+probabilities one tile at a time.
+
+101
+00:04:15,167 --> 00:04:16,967
+That's where extra arithmetic comes in.
+
+102
+00:04:17,533 --> 00:04:20,567
+Repeating a calculation can be cheaper
+than fetching its stored result.
+
+103
+00:04:21,900 --> 00:04:23,000
+Remember the race at the start?
+
+104
+00:04:23,567 --> 00:04:25,600
+In that particular benchmark on an A100,
+
+105
+00:04:25,967 --> 00:04:29,800
+the standard implementation read and
+wrote just over 40 GB in main memory.
+
+106
+00:04:30,667 --> 00:04:32,633
+FlashAttention moved about 4.5 GB.
+
+107
+00:04:32,867 --> 00:04:35,733
+The time fell from roughly 42 ms to 7.
+
+108
+00:04:36,067 --> 00:04:38,833
+Those numbers measure traffic
+and runtime for one workload.
+
+109
+00:04:39,133 --> 00:04:40,767
+Your speedup depends on the hardware,
+
+110
+00:04:40,967 --> 00:04:41,867
+the shapes of your inputs,
+
+111
+00:04:42,000 --> 00:04:42,867
+and what you're comparing against.
+
+112
+00:04:44,800 --> 00:04:48,467
+Double the sequence length and dense
+attention still has 4× as many pairs to
+
+113
+00:04:48,467 --> 00:04:48,833
+consider.
+
+114
+00:04:49,000 --> 00:04:50,267
+That work stays quadratic.
+
+115
+00:04:50,733 --> 00:04:53,100
+What disappears is the need
+to store the full square.
+
+116
+00:04:53,433 --> 00:04:55,433
+Keep a maximum and two running sums,
+
+117
+00:04:55,733 --> 00:04:57,367
+adjust them together as the scale changes,
+
+118
+00:04:57,567 --> 00:04:59,267
+and you get the same mathematical answer,
+
+119
+00:04:59,467 --> 00:05:00,833
+down to the usual rounding differences.
+
+120
+00:05:02,233 --> 00:05:03,200
+If this walkthrough helped,
+
+121
+00:05:03,400 --> 00:05:05,167
+give it a like and
+subscribe to Spokio Studio.
+
+122
+00:05:05,800 --> 00:05:08,567
+Leave a comment with another calculation
+you want to see worked out by hand.
+
+123
+00:05:09,100 --> 00:05:10,933
 Thanks for watching, and
 see you in the next one.

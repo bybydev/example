@@ -1,3 +1,6 @@
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:00 The faster calculation
+00:30 What one row costs
+01:27 Where the data travels
+02:21 Online softmax by hand
+03:58 Why extra work can win
+04:44 What stays quadratic

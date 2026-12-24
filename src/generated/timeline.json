@@ -5,43 +5,90 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 734,
-  "totalSeconds": 24.467,
+  "totalFrames": 9352,
+  "totalSeconds": 311.733,
   "chapters": [
     {
       "id": "01-hook",
       "compositionId": "Chapter01Hook",
-      "title": "Hook",
+      "title": "The faster calculation",
       "startFrame": 0,
-      "durationInFrames": 210,
+      "durationInFrames": 901,
       "startSeconds": 0.0,
-      "durationSeconds": 7.0,
+      "durationSeconds": 30.033,
       "paragraphs": [
-        1
-      ]
-    },
-    {
-      "id": "02-main-point",
-      "compositionId": "Chapter02MainPoint",
-      "title": "Main Point",
-      "startFrame": 210,
-      "durationInFrames": 299,
-      "startSeconds": 7.0,
-      "durationSeconds": 9.967,
-      "paragraphs": [
+        1,
         2
       ]
     },
     {
-      "id": "03-outro",
-      "compositionId": "Chapter03Outro",
-      "title": "Outro",
-      "startFrame": 509,
-      "durationInFrames": 225,
-      "startSeconds": 16.967,
-      "durationSeconds": 7.5,
+      "id": "02-row",
+      "compositionId": "Chapter02Row",
+      "title": "What one row costs",
+      "startFrame": 901,
+      "durationInFrames": 1718,
+      "startSeconds": 30.033,
+      "durationSeconds": 57.267,
       "paragraphs": [
-        3
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "03-tiles",
+      "compositionId": "Chapter03Tiles",
+      "title": "Where the data travels",
+      "startFrame": 2619,
+      "durationInFrames": 1616,
+      "startSeconds": 87.3,
+      "durationSeconds": 53.867,
+      "paragraphs": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "04-merge",
+      "compositionId": "Chapter04Merge",
+      "title": "Online softmax by hand",
+      "startFrame": 4235,
+      "durationInFrames": 2918,
+      "startSeconds": 141.167,
+      "durationSeconds": 97.267,
+      "paragraphs": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "05-payoff",
+      "compositionId": "Chapter05Payoff",
+      "title": "Why extra work can win",
+      "startFrame": 7153,
+      "durationInFrames": 1376,
+      "startSeconds": 238.433,
+      "durationSeconds": 45.867,
+      "paragraphs": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "06-outro",
+      "compositionId": "Chapter06Outro",
+      "title": "What stays quadratic",
+      "startFrame": 8529,
+      "durationInFrames": 823,
+      "startSeconds": 284.3,
+      "durationSeconds": 27.433,
+      "paragraphs": [
+        16,
+        17
       ]
     }
   ],
@@ -50,99 +97,2773 @@
       "paragraph": 1,
       "chapterId": "01-hook",
       "startFrame": 0,
-      "durationInFrames": 162,
+      "durationInFrames": 416,
       "leadFrames": 15,
-      "voiceFrames": 138,
-      "audioFile": "voiceover/001.welcome-to-this.mp3",
+      "voiceFrames": 392,
+      "audioFile": "voiceover/001.which-would-you.mp3",
       "timingSource": "whisper",
-      "text": "Welcome to this video. Replace this hook paragraph with your real opening narration.",
+      "text": "Which would you expect to finish first, a calculation or a version that does extra work? In one experiment from the original Flash Attention paper, the version with more arithmetic finished in just over seven milliseconds. The other took almost forty two.",
       "words": [
         {
-          "w": "Welcome",
+          "w": "Which",
           "s": 15,
-          "e": 26
+          "e": 25
         },
         {
-          "w": "to",
-          "s": 26,
-          "e": 31
+          "w": "would",
+          "s": 25,
+          "e": 29
         },
         {
-          "w": "this",
-          "s": 31,
-          "e": 34
+          "w": "you",
+          "s": 29,
+          "e": 33
         },
         {
-          "w": "video.",
-          "s": 34,
+          "w": "expect",
+          "s": 33,
           "e": 41
         },
         {
-          "w": "Replace",
-          "s": 59,
-          "e": 73
+          "w": "to",
+          "s": 41,
+          "e": 47
         },
         {
-          "w": "this",
-          "s": 73,
-          "e": 77
+          "w": "finish",
+          "s": 47,
+          "e": 53
         },
         {
-          "w": "hook",
-          "s": 77,
-          "e": 82
+          "w": "first,",
+          "s": 53,
+          "e": 61
         },
         {
-          "w": "paragraph",
-          "s": 82,
-          "e": 92
+          "w": "a",
+          "s": 68,
+          "e": 74
         },
         {
-          "w": "with",
-          "s": 92,
-          "e": 104
+          "w": "calculation",
+          "s": 74,
+          "e": 85
         },
         {
-          "w": "your",
-          "s": 104,
-          "e": 109
+          "w": "or",
+          "s": 85,
+          "e": 103
         },
         {
-          "w": "real",
-          "s": 109,
+          "w": "a",
+          "s": 103,
+          "e": 107
+        },
+        {
+          "w": "version",
+          "s": 107,
           "e": 116
         },
         {
-          "w": "opening",
+          "w": "that",
           "s": 116,
-          "e": 126
+          "e": 122
         },
         {
-          "w": "narration.",
-          "s": 126,
+          "w": "does",
+          "s": 122,
+          "e": 127
+        },
+        {
+          "w": "extra",
+          "s": 127,
           "e": 136
+        },
+        {
+          "w": "work?",
+          "s": 136,
+          "e": 144
+        },
+        {
+          "w": "In",
+          "s": 153,
+          "e": 169
+        },
+        {
+          "w": "one",
+          "s": 169,
+          "e": 173
+        },
+        {
+          "w": "experiment",
+          "s": 173,
+          "e": 184
+        },
+        {
+          "w": "from",
+          "s": 184,
+          "e": 194
+        },
+        {
+          "w": "the",
+          "s": 194,
+          "e": 198
+        },
+        {
+          "w": "original",
+          "s": 198,
+          "e": 206
+        },
+        {
+          "w": "Flash",
+          "s": 206,
+          "e": 215
+        },
+        {
+          "w": "Attention",
+          "s": 215,
+          "e": 221
+        },
+        {
+          "w": "paper,",
+          "s": 221,
+          "e": 232
+        },
+        {
+          "w": "the",
+          "s": 239,
+          "e": 250
+        },
+        {
+          "w": "version",
+          "s": 250,
+          "e": 259
+        },
+        {
+          "w": "with",
+          "s": 259,
+          "e": 262
+        },
+        {
+          "w": "more",
+          "s": 262,
+          "e": 268
+        },
+        {
+          "w": "arithmetic",
+          "s": 268,
+          "e": 276
+        },
+        {
+          "w": "finished",
+          "s": 276,
+          "e": 290
+        },
+        {
+          "w": "in",
+          "s": 290,
+          "e": 298
+        },
+        {
+          "w": "just",
+          "s": 298,
+          "e": 302
+        },
+        {
+          "w": "over",
+          "s": 302,
+          "e": 309
+        },
+        {
+          "w": "seven",
+          "s": 309,
+          "e": 318
+        },
+        {
+          "w": "milliseconds.",
+          "s": 318,
+          "e": 330
+        },
+        {
+          "w": "The",
+          "s": 343,
+          "e": 355
+        },
+        {
+          "w": "other",
+          "s": 355,
+          "e": 360
+        },
+        {
+          "w": "took",
+          "s": 360,
+          "e": 367
+        },
+        {
+          "w": "almost",
+          "s": 367,
+          "e": 374
+        },
+        {
+          "w": "forty",
+          "s": 374,
+          "e": 381
+        },
+        {
+          "w": "two.",
+          "s": 381,
+          "e": 385
         }
       ]
     },
     {
       "paragraph": 2,
-      "chapterId": "02-main-point",
-      "startFrame": 210,
-      "durationInFrames": 281,
+      "chapterId": "01-hook",
+      "startFrame": 416,
+      "durationInFrames": 437,
       "leadFrames": 15,
-      "voiceFrames": 257,
-      "audioFile": "voiceover/002.here-is-the.mp3",
+      "voiceFrames": 413,
+      "audioFile": "voiceover/002.both-ran-on.mp3",
       "timingSource": "whisper",
-      "text": "Here is the main point. Split your script into one paragraph per blank line so each paragraph maps to one voiceover clip and one Whisper timing sidecar.",
+      "text": "Both ran on the same graphics processor. The difference was how much data they moved through memory. Flash Attention avoids storing a giant square of numbers. So how does it use every number in that grid to compute a weighted average, even after throwing most of them away?",
       "words": [
         {
-          "w": "Here",
+          "w": "Both",
           "s": 15,
           "e": 25
         },
         {
-          "w": "is",
+          "w": "ran",
           "s": 25,
+          "e": 32
+        },
+        {
+          "w": "on",
+          "s": 32,
+          "e": 38
+        },
+        {
+          "w": "the",
+          "s": 38,
+          "e": 40
+        },
+        {
+          "w": "same",
+          "s": 40,
+          "e": 47
+        },
+        {
+          "w": "graphics",
+          "s": 47,
+          "e": 57
+        },
+        {
+          "w": "processor.",
+          "s": 57,
+          "e": 71
+        },
+        {
+          "w": "The",
+          "s": 83,
+          "e": 97
+        },
+        {
+          "w": "difference",
+          "s": 97,
+          "e": 106
+        },
+        {
+          "w": "was",
+          "s": 106,
+          "e": 113
+        },
+        {
+          "w": "how",
+          "s": 113,
+          "e": 117
+        },
+        {
+          "w": "much",
+          "s": 117,
+          "e": 122
+        },
+        {
+          "w": "data",
+          "s": 122,
+          "e": 131
+        },
+        {
+          "w": "they",
+          "s": 131,
+          "e": 137
+        },
+        {
+          "w": "moved",
+          "s": 137,
+          "e": 144
+        },
+        {
+          "w": "through",
+          "s": 144,
+          "e": 151
+        },
+        {
+          "w": "memory.",
+          "s": 151,
+          "e": 158
+        },
+        {
+          "w": "Flash",
+          "s": 175,
+          "e": 187
+        },
+        {
+          "w": "Attention",
+          "s": 187,
+          "e": 195
+        },
+        {
+          "w": "avoids",
+          "s": 195,
+          "e": 215
+        },
+        {
+          "w": "storing",
+          "s": 215,
+          "e": 221
+        },
+        {
+          "w": "a",
+          "s": 221,
+          "e": 229
+        },
+        {
+          "w": "giant",
+          "s": 229,
+          "e": 236
+        },
+        {
+          "w": "square",
+          "s": 236,
+          "e": 243
+        },
+        {
+          "w": "of",
+          "s": 243,
+          "e": 249
+        },
+        {
+          "w": "numbers.",
+          "s": 249,
+          "e": 256
+        },
+        {
+          "w": "So",
+          "s": 265,
+          "e": 279
+        },
+        {
+          "w": "how",
+          "s": 279,
+          "e": 283
+        },
+        {
+          "w": "does",
+          "s": 283,
+          "e": 287
+        },
+        {
+          "w": "it",
+          "s": 287,
+          "e": 290
+        },
+        {
+          "w": "use",
+          "s": 290,
+          "e": 295
+        },
+        {
+          "w": "every",
+          "s": 295,
+          "e": 302
+        },
+        {
+          "w": "number",
+          "s": 302,
+          "e": 311
+        },
+        {
+          "w": "in",
+          "s": 311,
+          "e": 316
+        },
+        {
+          "w": "that",
+          "s": 316,
+          "e": 318
+        },
+        {
+          "w": "grid",
+          "s": 318,
+          "e": 326
+        },
+        {
+          "w": "to",
+          "s": 326,
+          "e": 334
+        },
+        {
+          "w": "compute",
+          "s": 334,
+          "e": 343
+        },
+        {
+          "w": "a",
+          "s": 343,
+          "e": 347
+        },
+        {
+          "w": "weighted",
+          "s": 347,
+          "e": 354
+        },
+        {
+          "w": "average,",
+          "s": 354,
+          "e": 365
+        },
+        {
+          "w": "even",
+          "s": 372,
+          "e": 384
+        },
+        {
+          "w": "after",
+          "s": 384,
+          "e": 390
+        },
+        {
+          "w": "throwing",
+          "s": 390,
+          "e": 399
+        },
+        {
+          "w": "most",
+          "s": 399,
+          "e": 406
+        },
+        {
+          "w": "of",
+          "s": 406,
+          "e": 409
+        },
+        {
+          "w": "them",
+          "s": 409,
+          "e": 412
+        },
+        {
+          "w": "away?",
+          "s": 412,
+          "e": 418
+        }
+      ]
+    },
+    {
+      "paragraph": 3,
+      "chapterId": "02-row",
+      "startFrame": 901,
+      "durationInFrames": 569,
+      "leadFrames": 15,
+      "voiceFrames": 545,
+      "audioFile": "voiceover/003.imagine-reading-the.mp3",
+      "timingSource": "whisper",
+      "text": "Imagine reading the sentence, the cat curled up because it was tired. When the model reaches the word it, which earlier words might help explain what it means? One attention head takes a vector called a query for that position and compares it with keys from the available positions. A dot product measures each match. After scaling, those scores form one row.",
+      "words": [
+        {
+          "w": "Imagine",
+          "s": 15,
+          "e": 31
+        },
+        {
+          "w": "reading",
+          "s": 31,
+          "e": 37
+        },
+        {
+          "w": "the",
+          "s": 37,
+          "e": 43
+        },
+        {
+          "w": "sentence,",
+          "s": 43,
+          "e": 51
+        },
+        {
+          "w": "the",
+          "s": 58,
+          "e": 67
+        },
+        {
+          "w": "cat",
+          "s": 67,
+          "e": 73
+        },
+        {
+          "w": "curled",
+          "s": 73,
+          "e": 84
+        },
+        {
+          "w": "up",
+          "s": 84,
+          "e": 88
+        },
+        {
+          "w": "because",
+          "s": 88,
+          "e": 94
+        },
+        {
+          "w": "it",
+          "s": 94,
+          "e": 98
+        },
+        {
+          "w": "was",
+          "s": 98,
+          "e": 101
+        },
+        {
+          "w": "tired.",
+          "s": 101,
+          "e": 110
+        },
+        {
+          "w": "When",
+          "s": 124,
+          "e": 139
+        },
+        {
+          "w": "the",
+          "s": 139,
+          "e": 142
+        },
+        {
+          "w": "model",
+          "s": 142,
+          "e": 149
+        },
+        {
+          "w": "reaches",
+          "s": 149,
+          "e": 154
+        },
+        {
+          "w": "the",
+          "s": 154,
+          "e": 161
+        },
+        {
+          "w": "word",
+          "s": 161,
+          "e": 165
+        },
+        {
+          "w": "it,",
+          "s": 165,
+          "e": 172
+        },
+        {
+          "w": "which",
+          "s": 177,
+          "e": 188
+        },
+        {
+          "w": "earlier",
+          "s": 188,
+          "e": 197
+        },
+        {
+          "w": "words",
+          "s": 197,
+          "e": 206
+        },
+        {
+          "w": "might",
+          "s": 206,
+          "e": 212
+        },
+        {
+          "w": "help",
+          "s": 212,
+          "e": 215
+        },
+        {
+          "w": "explain",
+          "s": 215,
+          "e": 224
+        },
+        {
+          "w": "what",
+          "s": 224,
+          "e": 229
+        },
+        {
+          "w": "it",
+          "s": 229,
+          "e": 233
+        },
+        {
+          "w": "means?",
+          "s": 233,
+          "e": 240
+        },
+        {
+          "w": "One",
+          "s": 250,
+          "e": 265
+        },
+        {
+          "w": "attention",
+          "s": 265,
+          "e": 271
+        },
+        {
+          "w": "head",
+          "s": 271,
+          "e": 281
+        },
+        {
+          "w": "takes",
+          "s": 281,
+          "e": 289
+        },
+        {
+          "w": "a",
+          "s": 289,
+          "e": 293
+        },
+        {
+          "w": "vector",
+          "s": 293,
+          "e": 302
+        },
+        {
+          "w": "called",
+          "s": 302,
+          "e": 309
+        },
+        {
+          "w": "a",
+          "s": 309,
+          "e": 313
+        },
+        {
+          "w": "query",
+          "s": 313,
+          "e": 317
+        },
+        {
+          "w": "for",
+          "s": 317,
+          "e": 325
+        },
+        {
+          "w": "that",
+          "s": 325,
+          "e": 328
+        },
+        {
+          "w": "position",
+          "s": 328,
+          "e": 337
+        },
+        {
+          "w": "and",
+          "s": 337,
+          "e": 348
+        },
+        {
+          "w": "compares",
+          "s": 348,
+          "e": 356
+        },
+        {
+          "w": "it",
+          "s": 356,
+          "e": 362
+        },
+        {
+          "w": "with",
+          "s": 362,
+          "e": 366
+        },
+        {
+          "w": "keys",
+          "s": 366,
+          "e": 371
+        },
+        {
+          "w": "from",
+          "s": 371,
+          "e": 379
+        },
+        {
+          "w": "the",
+          "s": 379,
+          "e": 382
+        },
+        {
+          "w": "available",
+          "s": 382,
+          "e": 389
+        },
+        {
+          "w": "positions.",
+          "s": 389,
+          "e": 402
+        },
+        {
+          "w": "A",
+          "s": 415,
+          "e": 427
+        },
+        {
+          "w": "dot",
+          "s": 427,
+          "e": 433
+        },
+        {
+          "w": "product",
+          "s": 433,
+          "e": 442
+        },
+        {
+          "w": "measures",
+          "s": 442,
+          "e": 450
+        },
+        {
+          "w": "each",
+          "s": 450,
+          "e": 462
+        },
+        {
+          "w": "match.",
+          "s": 462,
+          "e": 470
+        },
+        {
+          "w": "After",
+          "s": 480,
+          "e": 494
+        },
+        {
+          "w": "scaling,",
+          "s": 494,
+          "e": 506
+        },
+        {
+          "w": "those",
+          "s": 512,
+          "e": 520
+        },
+        {
+          "w": "scores",
+          "s": 520,
+          "e": 527
+        },
+        {
+          "w": "form",
+          "s": 527,
+          "e": 536
+        },
+        {
+          "w": "one",
+          "s": 536,
+          "e": 542
+        },
+        {
+          "w": "row.",
+          "s": 542,
+          "e": 548
+        }
+      ]
+    },
+    {
+      "paragraph": 4,
+      "chapterId": "02-row",
+      "startFrame": 1470,
+      "durationInFrames": 580,
+      "leadFrames": 15,
+      "voiceFrames": 556,
+      "audioFile": "voiceover/004.to-turn-those.mp3",
+      "timingSource": "whisper",
+      "text": "To turn those scores into weights, we use soft max. Take the exponential of each score, then divide each result by the sum of all those exponentials. That gives every position a share of a total that adds up to one. Each position also carries a vector called its value. The output for our query is a blend of those vectors in exactly those proportions.",
+      "words": [
+        {
+          "w": "To",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "turn",
+          "s": 23,
+          "e": 28
+        },
+        {
+          "w": "those",
+          "s": 28,
+          "e": 33
+        },
+        {
+          "w": "scores",
+          "s": 33,
+          "e": 40
+        },
+        {
+          "w": "into",
+          "s": 40,
+          "e": 47
+        },
+        {
+          "w": "weights,",
+          "s": 47,
+          "e": 58
+        },
+        {
+          "w": "we",
+          "s": 62,
+          "e": 67
+        },
+        {
+          "w": "use",
+          "s": 67,
+          "e": 71
+        },
+        {
+          "w": "soft",
+          "s": 71,
+          "e": 80
+        },
+        {
+          "w": "max.",
+          "s": 80,
+          "e": 87
+        },
+        {
+          "w": "Take",
+          "s": 97,
+          "e": 110
+        },
+        {
+          "w": "the",
+          "s": 110,
+          "e": 115
+        },
+        {
+          "w": "exponential",
+          "s": 115,
+          "e": 127
+        },
+        {
+          "w": "of",
+          "s": 127,
+          "e": 137
+        },
+        {
+          "w": "each",
+          "s": 137,
+          "e": 141
+        },
+        {
+          "w": "score,",
+          "s": 141,
+          "e": 151
+        },
+        {
+          "w": "then",
+          "s": 155,
+          "e": 162
+        },
+        {
+          "w": "divide",
+          "s": 162,
+          "e": 169
+        },
+        {
+          "w": "each",
+          "s": 169,
+          "e": 179
+        },
+        {
+          "w": "result",
+          "s": 179,
+          "e": 188
+        },
+        {
+          "w": "by",
+          "s": 188,
+          "e": 194
+        },
+        {
+          "w": "the",
+          "s": 194,
+          "e": 198
+        },
+        {
+          "w": "sum",
+          "s": 198,
+          "e": 203
+        },
+        {
+          "w": "of",
+          "s": 203,
+          "e": 208
+        },
+        {
+          "w": "all",
+          "s": 208,
+          "e": 212
+        },
+        {
+          "w": "those",
+          "s": 212,
+          "e": 218
+        },
+        {
+          "w": "exponentials.",
+          "s": 218,
+          "e": 243
+        },
+        {
+          "w": "That",
+          "s": 248,
+          "e": 262
+        },
+        {
+          "w": "gives",
+          "s": 262,
+          "e": 267
+        },
+        {
+          "w": "every",
+          "s": 267,
+          "e": 277
+        },
+        {
+          "w": "position",
+          "s": 277,
+          "e": 288
+        },
+        {
+          "w": "a",
+          "s": 288,
+          "e": 295
+        },
+        {
+          "w": "share",
+          "s": 295,
+          "e": 301
+        },
+        {
+          "w": "of",
+          "s": 301,
+          "e": 305
+        },
+        {
+          "w": "a",
+          "s": 305,
+          "e": 307
+        },
+        {
+          "w": "total",
+          "s": 307,
+          "e": 316
+        },
+        {
+          "w": "that",
+          "s": 316,
+          "e": 323
+        },
+        {
+          "w": "adds",
+          "s": 323,
+          "e": 329
+        },
+        {
+          "w": "up",
+          "s": 329,
+          "e": 334
+        },
+        {
+          "w": "to",
+          "s": 334,
+          "e": 337
+        },
+        {
+          "w": "one.",
+          "s": 337,
+          "e": 343
+        },
+        {
+          "w": "Each",
+          "s": 356,
+          "e": 370
+        },
+        {
+          "w": "position",
+          "s": 370,
+          "e": 377
+        },
+        {
+          "w": "also",
+          "s": 377,
+          "e": 386
+        },
+        {
+          "w": "carries",
+          "s": 386,
+          "e": 397
+        },
+        {
+          "w": "a",
+          "s": 397,
+          "e": 401
+        },
+        {
+          "w": "vector",
+          "s": 401,
+          "e": 409
+        },
+        {
+          "w": "called",
+          "s": 409,
+          "e": 416
+        },
+        {
+          "w": "its",
+          "s": 416,
+          "e": 421
+        },
+        {
+          "w": "value.",
+          "s": 421,
+          "e": 429
+        },
+        {
+          "w": "The",
+          "s": 445,
+          "e": 459
+        },
+        {
+          "w": "output",
+          "s": 459,
+          "e": 467
+        },
+        {
+          "w": "for",
+          "s": 467,
+          "e": 473
+        },
+        {
+          "w": "our",
+          "s": 473,
+          "e": 476
+        },
+        {
+          "w": "query",
+          "s": 476,
+          "e": 484
+        },
+        {
+          "w": "is",
+          "s": 484,
+          "e": 490
+        },
+        {
+          "w": "a",
+          "s": 490,
+          "e": 493
+        },
+        {
+          "w": "blend",
+          "s": 493,
+          "e": 499
+        },
+        {
+          "w": "of",
+          "s": 499,
+          "e": 503
+        },
+        {
+          "w": "those",
+          "s": 503,
+          "e": 507
+        },
+        {
+          "w": "vectors",
+          "s": 507,
+          "e": 518
+        },
+        {
+          "w": "in",
+          "s": 518,
+          "e": 523
+        },
+        {
+          "w": "exactly",
+          "s": 523,
+          "e": 530
+        },
+        {
+          "w": "those",
+          "s": 530,
+          "e": 541
+        },
+        {
+          "w": "proportions.",
+          "s": 541,
+          "e": 548
+        }
+      ]
+    },
+    {
+      "paragraph": 5,
+      "chapterId": "02-row",
+      "startFrame": 2050,
+      "durationInFrames": 551,
+      "leadFrames": 15,
+      "voiceFrames": 527,
+      "audioFile": "voiceover/005.now-let-every.mp3",
+      "timingSource": "whisper",
+      "text": "Now let every position look at every other position. Stack the rows and you get a square. For eight thousand one hundred and ninety two tokens, that's over sixty seven million scores in a single head. At two bytes per entry, that array alone takes a hundred and twenty eight mebibytes. Storing the probabilities separately can cost just as much again.",
+      "words": [
+        {
+          "w": "Now",
+          "s": 15,
+          "e": 26
+        },
+        {
+          "w": "let",
+          "s": 26,
+          "e": 30
+        },
+        {
+          "w": "every",
+          "s": 30,
+          "e": 35
+        },
+        {
+          "w": "position",
+          "s": 35,
+          "e": 45
+        },
+        {
+          "w": "look",
+          "s": 45,
+          "e": 54
+        },
+        {
+          "w": "at",
+          "s": 54,
+          "e": 59
+        },
+        {
+          "w": "every",
+          "s": 59,
+          "e": 65
+        },
+        {
+          "w": "other",
+          "s": 65,
+          "e": 70
+        },
+        {
+          "w": "position.",
+          "s": 70,
+          "e": 79
+        },
+        {
+          "w": "Stack",
+          "s": 86,
+          "e": 98
+        },
+        {
+          "w": "the",
+          "s": 98,
+          "e": 104
+        },
+        {
+          "w": "rows",
+          "s": 104,
+          "e": 110
+        },
+        {
+          "w": "and",
+          "s": 117,
+          "e": 127
+        },
+        {
+          "w": "you",
+          "s": 127,
+          "e": 130
+        },
+        {
+          "w": "get",
+          "s": 130,
+          "e": 133
+        },
+        {
+          "w": "a",
+          "s": 133,
+          "e": 136
+        },
+        {
+          "w": "square.",
+          "s": 136,
+          "e": 142
+        },
+        {
+          "w": "For",
+          "s": 152,
+          "e": 167
+        },
+        {
+          "w": "eight",
+          "s": 167,
+          "e": 169
+        },
+        {
+          "w": "thousand",
+          "s": 169,
+          "e": 181
+        },
+        {
+          "w": "one",
+          "s": 181,
+          "e": 183
+        },
+        {
+          "w": "hundred",
+          "s": 182,
+          "e": 192
+        },
+        {
+          "w": "and",
+          "s": 192,
+          "e": 196
+        },
+        {
+          "w": "ninety",
+          "s": 196,
+          "e": 199
+        },
+        {
+          "w": "two",
+          "s": 199,
+          "e": 201
+        },
+        {
+          "w": "tokens,",
+          "s": 200,
+          "e": 210
+        },
+        {
+          "w": "that's",
+          "s": 217,
+          "e": 230
+        },
+        {
+          "w": "over",
+          "s": 230,
+          "e": 234
+        },
+        {
+          "w": "sixty",
+          "s": 234,
+          "e": 243
+        },
+        {
+          "w": "seven",
+          "s": 243,
+          "e": 247
+        },
+        {
+          "w": "million",
+          "s": 247,
+          "e": 263
+        },
+        {
+          "w": "scores",
+          "s": 263,
+          "e": 278
+        },
+        {
+          "w": "in",
+          "s": 278,
+          "e": 290
+        },
+        {
+          "w": "a",
+          "s": 290,
+          "e": 293
+        },
+        {
+          "w": "single",
+          "s": 293,
+          "e": 300
+        },
+        {
+          "w": "head.",
+          "s": 300,
+          "e": 306
+        },
+        {
+          "w": "At",
+          "s": 315,
+          "e": 329
+        },
+        {
+          "w": "two",
+          "s": 329,
+          "e": 336
+        },
+        {
+          "w": "bytes",
+          "s": 336,
+          "e": 341
+        },
+        {
+          "w": "per",
+          "s": 341,
+          "e": 347
+        },
+        {
+          "w": "entry,",
+          "s": 347,
+          "e": 356
+        },
+        {
+          "w": "that",
+          "s": 362,
+          "e": 371
+        },
+        {
+          "w": "array",
+          "s": 371,
+          "e": 377
+        },
+        {
+          "w": "alone",
+          "s": 377,
+          "e": 384
+        },
+        {
+          "w": "takes",
+          "s": 384,
+          "e": 394
+        },
+        {
+          "w": "a",
+          "s": 394,
+          "e": 396
+        },
+        {
+          "w": "hundred",
+          "s": 395,
+          "e": 403
+        },
+        {
+          "w": "and",
+          "s": 403,
+          "e": 407
+        },
+        {
+          "w": "twenty",
+          "s": 407,
+          "e": 409
+        },
+        {
+          "w": "eight",
+          "s": 409,
+          "e": 411
+        },
+        {
+          "w": "mebibytes.",
+          "s": 410,
+          "e": 421
+        },
+        {
+          "w": "Storing",
+          "s": 440,
+          "e": 455
+        },
+        {
+          "w": "the",
+          "s": 455,
+          "e": 457
+        },
+        {
+          "w": "probabilities",
+          "s": 457,
+          "e": 472
+        },
+        {
+          "w": "separately",
+          "s": 472,
+          "e": 482
+        },
+        {
+          "w": "can",
+          "s": 482,
+          "e": 493
+        },
+        {
+          "w": "cost",
+          "s": 493,
+          "e": 501
+        },
+        {
+          "w": "just",
+          "s": 501,
+          "e": 509
+        },
+        {
+          "w": "as",
+          "s": 509,
+          "e": 514
+        },
+        {
+          "w": "much",
+          "s": 514,
+          "e": 519
+        },
+        {
+          "w": "again.",
+          "s": 519,
+          "e": 525
+        }
+      ]
+    },
+    {
+      "paragraph": 6,
+      "chapterId": "03-tiles",
+      "startFrame": 2619,
+      "durationInFrames": 546,
+      "leadFrames": 15,
+      "voiceFrames": 522,
+      "audioFile": "voiceover/006.follow-that-square.mp3",
+      "timingSource": "whisper",
+      "text": "Follow that square through a straightforward implementation. One operation computes scores and writes them out to the graphics processor's main memory. Another reads them back to calculate soft max and stores the weights. A third brings those weights back in to mix the values. Even with fast arithmetic, all that traffic can leave the computing units waiting for data.",
+      "words": [
+        {
+          "w": "Follow",
+          "s": 15,
+          "e": 26
+        },
+        {
+          "w": "that",
+          "s": 26,
+          "e": 32
+        },
+        {
+          "w": "square",
+          "s": 32,
+          "e": 39
+        },
+        {
+          "w": "through",
+          "s": 39,
+          "e": 47
+        },
+        {
+          "w": "a",
+          "s": 47,
+          "e": 50
+        },
+        {
+          "w": "straightforward",
+          "s": 50,
+          "e": 59
+        },
+        {
+          "w": "implementation.",
+          "s": 59,
+          "e": 77
+        },
+        {
+          "w": "One",
+          "s": 95,
+          "e": 109
+        },
+        {
+          "w": "operation",
+          "s": 109,
+          "e": 119
+        },
+        {
+          "w": "computes",
+          "s": 119,
+          "e": 139
+        },
+        {
+          "w": "scores",
+          "s": 139,
+          "e": 145
+        },
+        {
+          "w": "and",
+          "s": 145,
+          "e": 155
+        },
+        {
+          "w": "writes",
+          "s": 155,
+          "e": 161
+        },
+        {
+          "w": "them",
+          "s": 161,
+          "e": 166
+        },
+        {
+          "w": "out",
+          "s": 166,
+          "e": 172
+        },
+        {
+          "w": "to",
+          "s": 172,
+          "e": 176
+        },
+        {
+          "w": "the",
+          "s": 176,
+          "e": 178
+        },
+        {
+          "w": "graphics",
+          "s": 178,
+          "e": 187
+        },
+        {
+          "w": "processor's",
+          "s": 187,
+          "e": 205
+        },
+        {
+          "w": "main",
+          "s": 205,
+          "e": 209
+        },
+        {
+          "w": "memory.",
+          "s": 209,
+          "e": 218
+        },
+        {
+          "w": "Another",
+          "s": 224,
+          "e": 237
+        },
+        {
+          "w": "reads",
+          "s": 237,
+          "e": 246
+        },
+        {
+          "w": "them",
+          "s": 246,
+          "e": 251
+        },
+        {
+          "w": "back",
+          "s": 251,
+          "e": 259
+        },
+        {
+          "w": "to",
+          "s": 259,
+          "e": 264
+        },
+        {
+          "w": "calculate",
+          "s": 264,
+          "e": 274
+        },
+        {
+          "w": "soft",
+          "s": 274,
+          "e": 284
+        },
+        {
+          "w": "max",
+          "s": 284,
+          "e": 292
+        },
+        {
+          "w": "and",
+          "s": 292,
+          "e": 298
+        },
+        {
+          "w": "stores",
+          "s": 298,
+          "e": 306
+        },
+        {
+          "w": "the",
+          "s": 306,
+          "e": 310
+        },
+        {
+          "w": "weights.",
+          "s": 310,
+          "e": 317
+        },
+        {
+          "w": "A",
+          "s": 326,
+          "e": 337
+        },
+        {
+          "w": "third",
+          "s": 337,
+          "e": 343
+        },
+        {
+          "w": "brings",
+          "s": 343,
+          "e": 350
+        },
+        {
+          "w": "those",
+          "s": 350,
+          "e": 356
+        },
+        {
+          "w": "weights",
+          "s": 356,
+          "e": 365
+        },
+        {
+          "w": "back",
+          "s": 365,
+          "e": 370
+        },
+        {
+          "w": "in",
+          "s": 370,
+          "e": 377
+        },
+        {
+          "w": "to",
+          "s": 377,
+          "e": 382
+        },
+        {
+          "w": "mix",
+          "s": 382,
+          "e": 387
+        },
+        {
+          "w": "the",
+          "s": 387,
+          "e": 391
+        },
+        {
+          "w": "values.",
+          "s": 391,
+          "e": 400
+        },
+        {
+          "w": "Even",
+          "s": 409,
+          "e": 422
+        },
+        {
+          "w": "with",
+          "s": 422,
+          "e": 427
+        },
+        {
+          "w": "fast",
+          "s": 427,
+          "e": 433
+        },
+        {
+          "w": "arithmetic,",
+          "s": 433,
+          "e": 444
+        },
+        {
+          "w": "all",
+          "s": 452,
+          "e": 457
+        },
+        {
+          "w": "that",
+          "s": 457,
+          "e": 461
+        },
+        {
+          "w": "traffic",
+          "s": 461,
+          "e": 472
+        },
+        {
+          "w": "can",
+          "s": 472,
+          "e": 478
+        },
+        {
+          "w": "leave",
+          "s": 478,
+          "e": 484
+        },
+        {
+          "w": "the",
+          "s": 484,
+          "e": 488
+        },
+        {
+          "w": "computing",
+          "s": 488,
+          "e": 495
+        },
+        {
+          "w": "units",
+          "s": 495,
+          "e": 506
+        },
+        {
+          "w": "waiting",
+          "s": 506,
+          "e": 513
+        },
+        {
+          "w": "for",
+          "s": 513,
+          "e": 520
+        },
+        {
+          "w": "data.",
+          "s": 520,
+          "e": 526
+        }
+      ]
+    },
+    {
+      "paragraph": 7,
+      "chapterId": "03-tiles",
+      "startFrame": 3165,
+      "durationInFrames": 498,
+      "leadFrames": 15,
+      "voiceFrames": 474,
+      "audioFile": "voiceover/007.there-s-a-much.mp3",
+      "timingSource": "whisper",
+      "text": "There's a much smaller pool of fast storage right on the chip. In the approach used by Flash Attention two, we keep a block of queries there and bring in a few keys and values at a time. That creates a little rectangular tile of scores. We want to use it immediately, discard it, and reuse the space for the next group.",
+      "words": [
+        {
+          "w": "There's",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "a",
+          "s": 25,
+          "e": 27
+        },
+        {
+          "w": "much",
+          "s": 25,
+          "e": 29
+        },
+        {
+          "w": "smaller",
+          "s": 29,
+          "e": 37
+        },
+        {
+          "w": "pool",
+          "s": 37,
+          "e": 44
+        },
+        {
+          "w": "of",
+          "s": 44,
+          "e": 50
+        },
+        {
+          "w": "fast",
+          "s": 50,
+          "e": 55
+        },
+        {
+          "w": "storage",
+          "s": 55,
+          "e": 67
+        },
+        {
+          "w": "right",
+          "s": 67,
+          "e": 77
+        },
+        {
+          "w": "on",
+          "s": 77,
+          "e": 82
+        },
+        {
+          "w": "the",
+          "s": 82,
+          "e": 86
+        },
+        {
+          "w": "chip.",
+          "s": 86,
+          "e": 92
+        },
+        {
+          "w": "In",
+          "s": 101,
+          "e": 114
+        },
+        {
+          "w": "the",
+          "s": 114,
+          "e": 117
+        },
+        {
+          "w": "approach",
+          "s": 117,
+          "e": 125
+        },
+        {
+          "w": "used",
+          "s": 125,
+          "e": 133
+        },
+        {
+          "w": "by",
+          "s": 133,
+          "e": 139
+        },
+        {
+          "w": "Flash",
+          "s": 139,
+          "e": 147
+        },
+        {
+          "w": "Attention",
+          "s": 147,
+          "e": 155
+        },
+        {
+          "w": "two,",
+          "s": 155,
+          "e": 164
+        },
+        {
+          "w": "we",
+          "s": 170,
+          "e": 179
+        },
+        {
+          "w": "keep",
+          "s": 179,
+          "e": 184
+        },
+        {
+          "w": "a",
+          "s": 184,
+          "e": 186
+        },
+        {
+          "w": "block",
+          "s": 186,
+          "e": 191
+        },
+        {
+          "w": "of",
+          "s": 191,
+          "e": 196
+        },
+        {
+          "w": "queries",
+          "s": 196,
+          "e": 204
+        },
+        {
+          "w": "there",
+          "s": 204,
+          "e": 213
+        },
+        {
+          "w": "and",
+          "s": 213,
+          "e": 221
+        },
+        {
+          "w": "bring",
+          "s": 221,
+          "e": 226
+        },
+        {
+          "w": "in",
+          "s": 226,
+          "e": 230
+        },
+        {
+          "w": "a",
+          "s": 230,
+          "e": 233
+        },
+        {
+          "w": "few",
+          "s": 233,
+          "e": 236
+        },
+        {
+          "w": "keys",
+          "s": 236,
+          "e": 246
+        },
+        {
+          "w": "and",
+          "s": 246,
+          "e": 250
+        },
+        {
+          "w": "values",
+          "s": 250,
+          "e": 260
+        },
+        {
+          "w": "at",
+          "s": 260,
+          "e": 265
+        },
+        {
+          "w": "a",
+          "s": 265,
+          "e": 268
+        },
+        {
+          "w": "time.",
+          "s": 268,
+          "e": 277
+        },
+        {
+          "w": "That",
+          "s": 279,
+          "e": 290
+        },
+        {
+          "w": "creates",
+          "s": 290,
+          "e": 298
+        },
+        {
+          "w": "a",
+          "s": 298,
+          "e": 302
+        },
+        {
+          "w": "little",
+          "s": 302,
+          "e": 306
+        },
+        {
+          "w": "rectangular",
+          "s": 306,
+          "e": 317
+        },
+        {
+          "w": "tile",
+          "s": 317,
+          "e": 331
+        },
+        {
+          "w": "of",
+          "s": 331,
+          "e": 338
+        },
+        {
+          "w": "scores.",
+          "s": 338,
+          "e": 346
+        },
+        {
+          "w": "We",
+          "s": 356,
+          "e": 368
+        },
+        {
+          "w": "want",
+          "s": 368,
+          "e": 373
+        },
+        {
+          "w": "to",
+          "s": 373,
+          "e": 375
+        },
+        {
+          "w": "use",
+          "s": 375,
+          "e": 379
+        },
+        {
+          "w": "it",
+          "s": 379,
+          "e": 382
+        },
+        {
+          "w": "immediately,",
+          "s": 382,
+          "e": 392
+        },
+        {
+          "w": "discard",
+          "s": 400,
+          "e": 411
+        },
+        {
+          "w": "it,",
+          "s": 411,
+          "e": 419
+        },
+        {
+          "w": "and",
+          "s": 421,
+          "e": 429
+        },
+        {
+          "w": "reuse",
+          "s": 429,
+          "e": 436
+        },
+        {
+          "w": "the",
+          "s": 436,
+          "e": 442
+        },
+        {
+          "w": "space",
+          "s": 442,
+          "e": 451
+        },
+        {
+          "w": "for",
+          "s": 451,
+          "e": 456
+        },
+        {
+          "w": "the",
+          "s": 456,
+          "e": 459
+        },
+        {
+          "w": "next",
+          "s": 459,
+          "e": 464
+        },
+        {
+          "w": "group.",
+          "s": 464,
+          "e": 472
+        }
+      ]
+    },
+    {
+      "paragraph": 8,
+      "chapterId": "03-tiles",
+      "startFrame": 3663,
+      "durationInFrames": 554,
+      "leadFrames": 15,
+      "voiceFrames": 530,
+      "audioFile": "voiceover/008.here-s-the-catch.mp3",
+      "timingSource": "whisper",
+      "text": "Here's the catch. Suppose the first two positions score equally. If we stop here, each gets half the weight. Now a third position arrives with a stronger match. Its exponential is double either of the others. It deserves half the entire total all by itself. How can we shrink those earlier shares when the scores that produced them are already gone?",
+      "words": [
+        {
+          "w": "Here's",
+          "s": 15,
+          "e": 26
+        },
+        {
+          "w": "the",
+          "s": 26,
+          "e": 28
+        },
+        {
+          "w": "catch.",
+          "s": 27,
+          "e": 32
+        },
+        {
+          "w": "Suppose",
+          "s": 49,
+          "e": 62
+        },
+        {
+          "w": "the",
+          "s": 62,
+          "e": 70
+        },
+        {
+          "w": "first",
+          "s": 70,
+          "e": 75
+        },
+        {
+          "w": "two",
+          "s": 75,
+          "e": 80
+        },
+        {
+          "w": "positions",
+          "s": 80,
+          "e": 91
+        },
+        {
+          "w": "score",
+          "s": 91,
+          "e": 100
+        },
+        {
+          "w": "equally.",
+          "s": 100,
+          "e": 109
+        },
+        {
+          "w": "If",
+          "s": 116,
+          "e": 129
+        },
+        {
+          "w": "we",
+          "s": 129,
+          "e": 132
+        },
+        {
+          "w": "stop",
+          "s": 132,
+          "e": 138
+        },
+        {
+          "w": "here,",
+          "s": 138,
+          "e": 145
+        },
+        {
+          "w": "each",
+          "s": 150,
+          "e": 161
+        },
+        {
+          "w": "gets",
+          "s": 161,
+          "e": 168
+        },
+        {
+          "w": "half",
+          "s": 168,
+          "e": 174
+        },
+        {
+          "w": "the",
+          "s": 174,
+          "e": 179
+        },
+        {
+          "w": "weight.",
+          "s": 179,
+          "e": 185
+        },
+        {
+          "w": "Now",
+          "s": 197,
+          "e": 210
+        },
+        {
+          "w": "a",
+          "s": 210,
+          "e": 214
+        },
+        {
+          "w": "third",
+          "s": 214,
+          "e": 219
+        },
+        {
+          "w": "position",
+          "s": 219,
+          "e": 229
+        },
+        {
+          "w": "arrives",
+          "s": 229,
+          "e": 238
+        },
+        {
+          "w": "with",
+          "s": 238,
+          "e": 248
+        },
+        {
+          "w": "a",
+          "s": 248,
+          "e": 250
+        },
+        {
+          "w": "stronger",
+          "s": 250,
+          "e": 257
+        },
+        {
+          "w": "match.",
+          "s": 257,
+          "e": 266
+        },
+        {
+          "w": "Its",
+          "s": 275,
+          "e": 286
+        },
+        {
+          "w": "exponential",
+          "s": 286,
+          "e": 298
+        },
+        {
+          "w": "is",
+          "s": 298,
+          "e": 309
+        },
+        {
+          "w": "double",
+          "s": 309,
+          "e": 315
+        },
+        {
+          "w": "either",
+          "s": 315,
+          "e": 322
+        },
+        {
+          "w": "of",
+          "s": 322,
+          "e": 328
+        },
+        {
+          "w": "the",
+          "s": 328,
+          "e": 330
+        },
+        {
+          "w": "others.",
+          "s": 330,
+          "e": 337
+        },
+        {
+          "w": "It",
+          "s": 341,
+          "e": 353
+        },
+        {
+          "w": "deserves",
+          "s": 353,
+          "e": 359
+        },
+        {
+          "w": "half",
+          "s": 359,
+          "e": 371
+        },
+        {
+          "w": "the",
+          "s": 371,
+          "e": 375
+        },
+        {
+          "w": "entire",
+          "s": 375,
+          "e": 381
+        },
+        {
+          "w": "total",
+          "s": 381,
+          "e": 393
+        },
+        {
+          "w": "all",
+          "s": 393,
+          "e": 400
+        },
+        {
+          "w": "by",
+          "s": 400,
+          "e": 404
+        },
+        {
+          "w": "itself.",
+          "s": 404,
+          "e": 412
+        },
+        {
+          "w": "How",
+          "s": 423,
+          "e": 436
+        },
+        {
+          "w": "can",
+          "s": 436,
+          "e": 440
+        },
+        {
+          "w": "we",
+          "s": 440,
+          "e": 445
+        },
+        {
+          "w": "shrink",
+          "s": 445,
+          "e": 451
+        },
+        {
+          "w": "those",
+          "s": 451,
+          "e": 457
+        },
+        {
+          "w": "earlier",
+          "s": 457,
+          "e": 466
+        },
+        {
+          "w": "shares",
+          "s": 466,
+          "e": 475
+        },
+        {
+          "w": "when",
+          "s": 475,
+          "e": 484
+        },
+        {
+          "w": "the",
+          "s": 484,
+          "e": 487
+        },
+        {
+          "w": "scores",
+          "s": 487,
+          "e": 497
+        },
+        {
+          "w": "that",
+          "s": 497,
+          "e": 500
+        },
+        {
+          "w": "produced",
+          "s": 500,
+          "e": 508
+        },
+        {
+          "w": "them",
+          "s": 508,
+          "e": 514
+        },
+        {
+          "w": "are",
+          "s": 514,
+          "e": 518
+        },
+        {
+          "w": "already",
+          "s": 518,
+          "e": 526
+        },
+        {
+          "w": "gone?",
+          "s": 526,
+          "e": 533
+        }
+      ]
+    },
+    {
+      "paragraph": 9,
+      "chapterId": "04-merge",
+      "startFrame": 4235,
+      "durationInFrames": 603,
+      "leadFrames": 15,
+      "voiceFrames": 579,
+      "audioFile": "voiceover/009.start-with-a.mp3",
+      "timingSource": "whisper",
+      "text": "Start with a trick that makes soft max safe to compute. Subtract the largest score from every score before taking exponentials. That scales the top and bottom of each fraction by the same factor, so the changes cancel. Now the biggest exponential is one, and even a huge positive score won't make the exponential overflow. We'll use that same freedom to change scales halfway through a row.",
+      "words": [
+        {
+          "w": "Start",
+          "s": 15,
+          "e": 31
+        },
+        {
+          "w": "with",
+          "s": 31,
+          "e": 36
+        },
+        {
+          "w": "a",
+          "s": 36,
+          "e": 38
+        },
+        {
+          "w": "trick",
+          "s": 38,
+          "e": 46
+        },
+        {
+          "w": "that",
+          "s": 46,
+          "e": 49
+        },
+        {
+          "w": "makes",
+          "s": 49,
+          "e": 55
+        },
+        {
+          "w": "soft",
+          "s": 55,
+          "e": 64
+        },
+        {
+          "w": "max",
+          "s": 64,
+          "e": 71
+        },
+        {
+          "w": "safe",
+          "s": 71,
+          "e": 82
+        },
+        {
+          "w": "to",
+          "s": 82,
+          "e": 88
+        },
+        {
+          "w": "compute.",
+          "s": 88,
+          "e": 96
+        },
+        {
+          "w": "Subtract",
+          "s": 112,
+          "e": 127
+        },
+        {
+          "w": "the",
+          "s": 127,
+          "e": 130
+        },
+        {
+          "w": "largest",
+          "s": 130,
+          "e": 137
+        },
+        {
+          "w": "score",
+          "s": 137,
+          "e": 146
+        },
+        {
+          "w": "from",
+          "s": 146,
+          "e": 152
+        },
+        {
+          "w": "every",
+          "s": 152,
+          "e": 160
+        },
+        {
+          "w": "score",
+          "s": 160,
+          "e": 168
+        },
+        {
+          "w": "before",
+          "s": 168,
+          "e": 176
+        },
+        {
+          "w": "taking",
+          "s": 176,
+          "e": 185
+        },
+        {
+          "w": "exponentials.",
+          "s": 185,
+          "e": 212
+        },
+        {
+          "w": "That",
+          "s": 212,
+          "e": 227
+        },
+        {
+          "w": "scales",
+          "s": 227,
+          "e": 233
+        },
+        {
+          "w": "the",
+          "s": 233,
+          "e": 242
+        },
+        {
+          "w": "top",
+          "s": 242,
+          "e": 248
+        },
+        {
+          "w": "and",
+          "s": 248,
+          "e": 253
+        },
+        {
+          "w": "bottom",
+          "s": 253,
+          "e": 260
+        },
+        {
+          "w": "of",
+          "s": 260,
+          "e": 264
+        },
+        {
+          "w": "each",
+          "s": 264,
+          "e": 268
+        },
+        {
+          "w": "fraction",
+          "s": 268,
+          "e": 278
+        },
+        {
+          "w": "by",
+          "s": 278,
+          "e": 283
+        },
+        {
+          "w": "the",
+          "s": 283,
+          "e": 286
+        },
+        {
+          "w": "same",
+          "s": 286,
+          "e": 292
+        },
+        {
+          "w": "factor,",
+          "s": 292,
+          "e": 304
+        },
+        {
+          "w": "so",
+          "s": 307,
+          "e": 311
+        },
+        {
+          "w": "the",
+          "s": 311,
+          "e": 314
+        },
+        {
+          "w": "changes",
+          "s": 314,
+          "e": 322
+        },
+        {
+          "w": "cancel.",
+          "s": 322,
+          "e": 330
+        },
+        {
+          "w": "Now",
+          "s": 341,
+          "e": 356
+        },
+        {
+          "w": "the",
+          "s": 356,
+          "e": 359
+        },
+        {
+          "w": "biggest",
+          "s": 359,
+          "e": 367
+        },
+        {
+          "w": "exponential",
+          "s": 367,
+          "e": 380
+        },
+        {
+          "w": "is",
+          "s": 380,
+          "e": 389
+        },
+        {
+          "w": "one,",
+          "s": 389,
+          "e": 393
+        },
+        {
+          "w": "and",
+          "s": 400,
+          "e": 407
+        },
+        {
+          "w": "even",
+          "s": 407,
+          "e": 412
+        },
+        {
+          "w": "a",
+          "s": 412,
+          "e": 415
+        },
+        {
+          "w": "huge",
+          "s": 415,
+          "e": 422
+        },
+        {
+          "w": "positive",
+          "s": 422,
+          "e": 430
+        },
+        {
+          "w": "score",
+          "s": 430,
+          "e": 440
+        },
+        {
+          "w": "won't",
+          "s": 440,
+          "e": 453
+        },
+        {
+          "w": "make",
+          "s": 453,
+          "e": 457
+        },
+        {
+          "w": "the",
+          "s": 457,
+          "e": 460
+        },
+        {
+          "w": "exponential",
+          "s": 460,
+          "e": 469
+        },
+        {
+          "w": "overflow.",
+          "s": 469,
+          "e": 482
+        },
+        {
+          "w": "We'll",
+          "s": 499,
+          "e": 513
+        },
+        {
+          "w": "use",
+          "s": 513,
+          "e": 518
+        },
+        {
+          "w": "that",
+          "s": 518,
+          "e": 523
+        },
+        {
+          "w": "same",
+          "s": 523,
+          "e": 528
+        },
+        {
+          "w": "freedom",
+          "s": 528,
+          "e": 538
+        },
+        {
+          "w": "to",
+          "s": 538,
+          "e": 543
+        },
+        {
+          "w": "change",
+          "s": 543,
+          "e": 548
+        },
+        {
+          "w": "scales",
+          "s": 548,
+          "e": 557
+        },
+        {
+          "w": "halfway",
+          "s": 557,
+          "e": 567
+        },
+        {
+          "w": "through",
+          "s": 567,
+          "e": 574
+        },
+        {
+          "w": "a",
+          "s": 574,
+          "e": 578
+        },
+        {
+          "w": "row.",
+          "s": 578,
+          "e": 583
+        }
+      ]
+    },
+    {
+      "paragraph": 10,
+      "chapterId": "04-merge",
+      "startFrame": 4838,
+      "durationInFrames": 626,
+      "leadFrames": 15,
+      "voiceFrames": 602,
+      "audioFile": "voiceover/010.let-s-do-the.mp3",
+      "timingSource": "whisper",
+      "text": "Let's do the whole calculation with ordinary numbers in place of value vectors. Give both positions a score of zero. Each exponential is one, so our total weight before division is two. The values are two and six. Multiply each by its weight and add them up. That gives us eight in the numerator. Keep those two totals and the maximum score. Everything else can go.",
+      "words": [
+        {
+          "w": "Let's",
+          "s": 15,
+          "e": 27
+        },
+        {
+          "w": "do",
+          "s": 27,
           "e": 29
         },
         {
@@ -151,137 +2872,2325 @@
           "e": 32
         },
         {
-          "w": "main",
+          "w": "whole",
           "s": 32,
           "e": 37
         },
         {
-          "w": "point.",
+          "w": "calculation",
           "s": 37,
-          "e": 44
+          "e": 49
         },
         {
-          "w": "Split",
-          "s": 52,
-          "e": 66
+          "w": "with",
+          "s": 49,
+          "e": 59
         },
         {
-          "w": "your",
-          "s": 66,
-          "e": 72
+          "w": "ordinary",
+          "s": 59,
+          "e": 68
         },
         {
-          "w": "script",
-          "s": 72,
+          "w": "numbers",
+          "s": 68,
           "e": 82
         },
         {
-          "w": "into",
+          "w": "in",
           "s": 82,
-          "e": 88
+          "e": 89
         },
         {
-          "w": "one",
-          "s": 88,
-          "e": 95
+          "w": "place",
+          "s": 89,
+          "e": 96
         },
         {
-          "w": "paragraph",
-          "s": 95,
+          "w": "of",
+          "s": 96,
+          "e": 102
+        },
+        {
+          "w": "value",
+          "s": 102,
           "e": 109
         },
         {
-          "w": "per",
+          "w": "vectors.",
           "s": 109,
-          "e": 118
+          "e": 120
         },
         {
-          "w": "blank",
-          "s": 118,
-          "e": 125
+          "w": "Give",
+          "s": 128,
+          "e": 139
         },
         {
-          "w": "line",
-          "s": 125,
-          "e": 134
+          "w": "both",
+          "s": 139,
+          "e": 146
         },
         {
-          "w": "so",
-          "s": 138,
-          "e": 143
+          "w": "positions",
+          "s": 146,
+          "e": 158
         },
         {
-          "w": "each",
-          "s": 143,
-          "e": 149
+          "w": "a",
+          "s": 158,
+          "e": 166
         },
         {
-          "w": "paragraph",
-          "s": 149,
-          "e": 162
-        },
-        {
-          "w": "maps",
-          "s": 162,
+          "w": "score",
+          "s": 166,
           "e": 173
         },
         {
-          "w": "to",
+          "w": "of",
           "s": 173,
-          "e": 181
+          "e": 179
         },
         {
-          "w": "one",
-          "s": 181,
-          "e": 188
+          "w": "zero.",
+          "s": 179,
+          "e": 185
         },
         {
-          "w": "voiceover",
-          "s": 188,
-          "e": 202
+          "w": "Each",
+          "s": 198,
+          "e": 211
         },
         {
-          "w": "clip",
-          "s": 202,
-          "e": 209
+          "w": "exponential",
+          "s": 211,
+          "e": 221
         },
         {
-          "w": "and",
-          "s": 209,
-          "e": 222
+          "w": "is",
+          "s": 221,
+          "e": 232
         },
         {
-          "w": "one",
-          "s": 222,
-          "e": 229
-        },
-        {
-          "w": "Whisper",
-          "s": 229,
+          "w": "one,",
+          "s": 232,
           "e": 238
         },
         {
-          "w": "timing",
-          "s": 238,
-          "e": 248
+          "w": "so",
+          "s": 243,
+          "e": 250
         },
         {
-          "w": "sidecar.",
-          "s": 248,
-          "e": 263
+          "w": "our",
+          "s": 250,
+          "e": 253
+        },
+        {
+          "w": "total",
+          "s": 253,
+          "e": 259
+        },
+        {
+          "w": "weight",
+          "s": 259,
+          "e": 266
+        },
+        {
+          "w": "before",
+          "s": 266,
+          "e": 273
+        },
+        {
+          "w": "division",
+          "s": 273,
+          "e": 284
+        },
+        {
+          "w": "is",
+          "s": 284,
+          "e": 293
+        },
+        {
+          "w": "two.",
+          "s": 293,
+          "e": 301
+        },
+        {
+          "w": "The",
+          "s": 306,
+          "e": 318
+        },
+        {
+          "w": "values",
+          "s": 318,
+          "e": 327
+        },
+        {
+          "w": "are",
+          "s": 327,
+          "e": 332
+        },
+        {
+          "w": "two",
+          "s": 332,
+          "e": 338
+        },
+        {
+          "w": "and",
+          "s": 338,
+          "e": 342
+        },
+        {
+          "w": "six.",
+          "s": 342,
+          "e": 348
+        },
+        {
+          "w": "Multiply",
+          "s": 367,
+          "e": 380
+        },
+        {
+          "w": "each",
+          "s": 380,
+          "e": 385
+        },
+        {
+          "w": "by",
+          "s": 385,
+          "e": 391
+        },
+        {
+          "w": "its",
+          "s": 391,
+          "e": 397
+        },
+        {
+          "w": "weight",
+          "s": 397,
+          "e": 404
+        },
+        {
+          "w": "and",
+          "s": 404,
+          "e": 408
+        },
+        {
+          "w": "add",
+          "s": 408,
+          "e": 413
+        },
+        {
+          "w": "them",
+          "s": 413,
+          "e": 417
+        },
+        {
+          "w": "up.",
+          "s": 417,
+          "e": 422
+        },
+        {
+          "w": "That",
+          "s": 427,
+          "e": 440
+        },
+        {
+          "w": "gives",
+          "s": 440,
+          "e": 445
+        },
+        {
+          "w": "us",
+          "s": 445,
+          "e": 450
+        },
+        {
+          "w": "eight",
+          "s": 450,
+          "e": 456
+        },
+        {
+          "w": "in",
+          "s": 456,
+          "e": 460
+        },
+        {
+          "w": "the",
+          "s": 460,
+          "e": 463
+        },
+        {
+          "w": "numerator.",
+          "s": 463,
+          "e": 469
+        },
+        {
+          "w": "Keep",
+          "s": 478,
+          "e": 490
+        },
+        {
+          "w": "those",
+          "s": 490,
+          "e": 494
+        },
+        {
+          "w": "two",
+          "s": 494,
+          "e": 499
+        },
+        {
+          "w": "totals",
+          "s": 499,
+          "e": 512
+        },
+        {
+          "w": "and",
+          "s": 512,
+          "e": 516
+        },
+        {
+          "w": "the",
+          "s": 516,
+          "e": 520
+        },
+        {
+          "w": "maximum",
+          "s": 520,
+          "e": 528
+        },
+        {
+          "w": "score.",
+          "s": 528,
+          "e": 537
+        },
+        {
+          "w": "Everything",
+          "s": 569,
+          "e": 582
+        },
+        {
+          "w": "else",
+          "s": 582,
+          "e": 590
+        },
+        {
+          "w": "can",
+          "s": 590,
+          "e": 595
+        },
+        {
+          "w": "go.",
+          "s": 595,
+          "e": 599
         }
       ]
     },
     {
-      "paragraph": 3,
-      "chapterId": "03-outro",
-      "startFrame": 509,
-      "durationInFrames": 225,
+      "paragraph": 11,
+      "chapterId": "04-merge",
+      "startFrame": 5464,
+      "durationInFrames": 648,
       "leadFrames": 15,
-      "voiceFrames": 201,
-      "audioFile": "voiceover/003.if-this-helped.mp3",
+      "voiceFrames": 624,
+      "audioFile": "voiceover/011.our-third-score.mp3",
       "timingSource": "whisper",
-      "text": "If this helped, hit like, subscribe to Spokio Studio, and drop a comment below. Thanks for watching, and see you in the next one.",
+      "text": "Our third score is the natural logarithm of two. That's a convenient choice because its exponential is two. This is our new maximum. Measuring from this higher starting point means we need to halve every old weight. And here's the useful part. We can do that in one move by scaling both totals. The weight sum falls from two to one, and the weighted sum drops from eight to four.",
+      "words": [
+        {
+          "w": "Our",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "third",
+          "s": 25,
+          "e": 29
+        },
+        {
+          "w": "score",
+          "s": 29,
+          "e": 37
+        },
+        {
+          "w": "is",
+          "s": 37,
+          "e": 44
+        },
+        {
+          "w": "the",
+          "s": 44,
+          "e": 48
+        },
+        {
+          "w": "natural",
+          "s": 48,
+          "e": 55
+        },
+        {
+          "w": "logarithm",
+          "s": 55,
+          "e": 73
+        },
+        {
+          "w": "of",
+          "s": 73,
+          "e": 79
+        },
+        {
+          "w": "two.",
+          "s": 79,
+          "e": 84
+        },
+        {
+          "w": "That's",
+          "s": 99,
+          "e": 111
+        },
+        {
+          "w": "a",
+          "s": 111,
+          "e": 113
+        },
+        {
+          "w": "convenient",
+          "s": 111,
+          "e": 118
+        },
+        {
+          "w": "choice",
+          "s": 118,
+          "e": 130
+        },
+        {
+          "w": "because",
+          "s": 130,
+          "e": 140
+        },
+        {
+          "w": "its",
+          "s": 140,
+          "e": 146
+        },
+        {
+          "w": "exponential",
+          "s": 146,
+          "e": 157
+        },
+        {
+          "w": "is",
+          "s": 157,
+          "e": 167
+        },
+        {
+          "w": "two.",
+          "s": 167,
+          "e": 173
+        },
+        {
+          "w": "This",
+          "s": 184,
+          "e": 196
+        },
+        {
+          "w": "is",
+          "s": 196,
+          "e": 199
+        },
+        {
+          "w": "our",
+          "s": 199,
+          "e": 202
+        },
+        {
+          "w": "new",
+          "s": 202,
+          "e": 206
+        },
+        {
+          "w": "maximum.",
+          "s": 206,
+          "e": 216
+        },
+        {
+          "w": "Measuring",
+          "s": 235,
+          "e": 247
+        },
+        {
+          "w": "from",
+          "s": 247,
+          "e": 251
+        },
+        {
+          "w": "this",
+          "s": 251,
+          "e": 256
+        },
+        {
+          "w": "higher",
+          "s": 256,
+          "e": 262
+        },
+        {
+          "w": "starting",
+          "s": 262,
+          "e": 270
+        },
+        {
+          "w": "point",
+          "s": 270,
+          "e": 279
+        },
+        {
+          "w": "means",
+          "s": 279,
+          "e": 287
+        },
+        {
+          "w": "we",
+          "s": 287,
+          "e": 292
+        },
+        {
+          "w": "need",
+          "s": 292,
+          "e": 295
+        },
+        {
+          "w": "to",
+          "s": 295,
+          "e": 299
+        },
+        {
+          "w": "halve",
+          "s": 299,
+          "e": 302
+        },
+        {
+          "w": "every",
+          "s": 302,
+          "e": 311
+        },
+        {
+          "w": "old",
+          "s": 311,
+          "e": 317
+        },
+        {
+          "w": "weight.",
+          "s": 317,
+          "e": 326
+        },
+        {
+          "w": "And",
+          "s": 341,
+          "e": 353
+        },
+        {
+          "w": "here's",
+          "s": 353,
+          "e": 359
+        },
+        {
+          "w": "the",
+          "s": 359,
+          "e": 361
+        },
+        {
+          "w": "useful",
+          "s": 361,
+          "e": 368
+        },
+        {
+          "w": "part.",
+          "s": 368,
+          "e": 376
+        },
+        {
+          "w": "We",
+          "s": 385,
+          "e": 395
+        },
+        {
+          "w": "can",
+          "s": 395,
+          "e": 398
+        },
+        {
+          "w": "do",
+          "s": 398,
+          "e": 402
+        },
+        {
+          "w": "that",
+          "s": 402,
+          "e": 407
+        },
+        {
+          "w": "in",
+          "s": 407,
+          "e": 410
+        },
+        {
+          "w": "one",
+          "s": 410,
+          "e": 416
+        },
+        {
+          "w": "move",
+          "s": 416,
+          "e": 424
+        },
+        {
+          "w": "by",
+          "s": 424,
+          "e": 430
+        },
+        {
+          "w": "scaling",
+          "s": 430,
+          "e": 439
+        },
+        {
+          "w": "both",
+          "s": 439,
+          "e": 446
+        },
+        {
+          "w": "totals.",
+          "s": 446,
+          "e": 460
+        },
+        {
+          "w": "The",
+          "s": 505,
+          "e": 517
+        },
+        {
+          "w": "weight",
+          "s": 517,
+          "e": 522
+        },
+        {
+          "w": "sum",
+          "s": 522,
+          "e": 527
+        },
+        {
+          "w": "falls",
+          "s": 527,
+          "e": 538
+        },
+        {
+          "w": "from",
+          "s": 538,
+          "e": 544
+        },
+        {
+          "w": "two",
+          "s": 544,
+          "e": 550
+        },
+        {
+          "w": "to",
+          "s": 550,
+          "e": 553
+        },
+        {
+          "w": "one,",
+          "s": 553,
+          "e": 559
+        },
+        {
+          "w": "and",
+          "s": 559,
+          "e": 570
+        },
+        {
+          "w": "the",
+          "s": 570,
+          "e": 574
+        },
+        {
+          "w": "weighted",
+          "s": 574,
+          "e": 580
+        },
+        {
+          "w": "sum",
+          "s": 580,
+          "e": 586
+        },
+        {
+          "w": "drops",
+          "s": 586,
+          "e": 598
+        },
+        {
+          "w": "from",
+          "s": 598,
+          "e": 603
+        },
+        {
+          "w": "eight",
+          "s": 603,
+          "e": 608
+        },
+        {
+          "w": "to",
+          "s": 608,
+          "e": 613
+        },
+        {
+          "w": "four.",
+          "s": 613,
+          "e": 619
+        }
+      ]
+    },
+    {
+      "paragraph": 12,
+      "chapterId": "04-merge",
+      "startFrame": 6112,
+      "durationInFrames": 504,
+      "leadFrames": 15,
+      "voiceFrames": 480,
+      "audioFile": "voiceover/012.the-new-position.mp3",
+      "timingSource": "whisper",
+      "text": "The new position sits right at the maximum, so its shifted exponential is one. Give it a value of twelve. Add one to the weight sum, bringing it to two. The weighted sum gains twelve and reaches sixteen. Now that we've seen the entire row, divide once. Sixteen over two gives us an output of eight.",
+      "words": [
+        {
+          "w": "The",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "new",
+          "s": 23,
+          "e": 26
+        },
+        {
+          "w": "position",
+          "s": 26,
+          "e": 35
+        },
+        {
+          "w": "sits",
+          "s": 35,
+          "e": 44
+        },
+        {
+          "w": "right",
+          "s": 44,
+          "e": 53
+        },
+        {
+          "w": "at",
+          "s": 53,
+          "e": 57
+        },
+        {
+          "w": "the",
+          "s": 57,
+          "e": 59
+        },
+        {
+          "w": "maximum,",
+          "s": 59,
+          "e": 70
+        },
+        {
+          "w": "so",
+          "s": 74,
+          "e": 83
+        },
+        {
+          "w": "its",
+          "s": 83,
+          "e": 88
+        },
+        {
+          "w": "shifted",
+          "s": 88,
+          "e": 97
+        },
+        {
+          "w": "exponential",
+          "s": 97,
+          "e": 108
+        },
+        {
+          "w": "is",
+          "s": 108,
+          "e": 125
+        },
+        {
+          "w": "one.",
+          "s": 125,
+          "e": 132
+        },
+        {
+          "w": "Give",
+          "s": 147,
+          "e": 159
+        },
+        {
+          "w": "it",
+          "s": 159,
+          "e": 163
+        },
+        {
+          "w": "a",
+          "s": 163,
+          "e": 165
+        },
+        {
+          "w": "value",
+          "s": 164,
+          "e": 170
+        },
+        {
+          "w": "of",
+          "s": 170,
+          "e": 175
+        },
+        {
+          "w": "twelve.",
+          "s": 175,
+          "e": 181
+        },
+        {
+          "w": "Add",
+          "s": 191,
+          "e": 203
+        },
+        {
+          "w": "one",
+          "s": 203,
+          "e": 208
+        },
+        {
+          "w": "to",
+          "s": 208,
+          "e": 212
+        },
+        {
+          "w": "the",
+          "s": 212,
+          "e": 215
+        },
+        {
+          "w": "weight",
+          "s": 215,
+          "e": 219
+        },
+        {
+          "w": "sum,",
+          "s": 219,
+          "e": 224
+        },
+        {
+          "w": "bringing",
+          "s": 228,
+          "e": 235
+        },
+        {
+          "w": "it",
+          "s": 235,
+          "e": 239
+        },
+        {
+          "w": "to",
+          "s": 239,
+          "e": 244
+        },
+        {
+          "w": "two.",
+          "s": 244,
+          "e": 249
+        },
+        {
+          "w": "The",
+          "s": 259,
+          "e": 271
+        },
+        {
+          "w": "weighted",
+          "s": 271,
+          "e": 277
+        },
+        {
+          "w": "sum",
+          "s": 277,
+          "e": 283
+        },
+        {
+          "w": "gains",
+          "s": 283,
+          "e": 290
+        },
+        {
+          "w": "twelve",
+          "s": 290,
+          "e": 298
+        },
+        {
+          "w": "and",
+          "s": 298,
+          "e": 304
+        },
+        {
+          "w": "reaches",
+          "s": 304,
+          "e": 310
+        },
+        {
+          "w": "sixteen.",
+          "s": 310,
+          "e": 320
+        },
+        {
+          "w": "Now",
+          "s": 326,
+          "e": 338
+        },
+        {
+          "w": "that",
+          "s": 338,
+          "e": 342
+        },
+        {
+          "w": "we've",
+          "s": 342,
+          "e": 346
+        },
+        {
+          "w": "seen",
+          "s": 346,
+          "e": 351
+        },
+        {
+          "w": "the",
+          "s": 351,
+          "e": 355
+        },
+        {
+          "w": "entire",
+          "s": 355,
+          "e": 359
+        },
+        {
+          "w": "row,",
+          "s": 359,
+          "e": 369
+        },
+        {
+          "w": "divide",
+          "s": 373,
+          "e": 380
+        },
+        {
+          "w": "once.",
+          "s": 380,
+          "e": 389
+        },
+        {
+          "w": "Sixteen",
+          "s": 423,
+          "e": 435
+        },
+        {
+          "w": "over",
+          "s": 435,
+          "e": 440
+        },
+        {
+          "w": "two",
+          "s": 440,
+          "e": 447
+        },
+        {
+          "w": "gives",
+          "s": 447,
+          "e": 455
+        },
+        {
+          "w": "us",
+          "s": 455,
+          "e": 459
+        },
+        {
+          "w": "an",
+          "s": 459,
+          "e": 462
+        },
+        {
+          "w": "output",
+          "s": 462,
+          "e": 468
+        },
+        {
+          "w": "of",
+          "s": 468,
+          "e": 473
+        },
+        {
+          "w": "eight.",
+          "s": 473,
+          "e": 477
+        }
+      ]
+    },
+    {
+      "paragraph": 13,
+      "chapterId": "04-merge",
+      "startFrame": 6616,
+      "durationInFrames": 519,
+      "leadFrames": 15,
+      "voiceFrames": 495,
+      "audioFile": "voiceover/013.check-that-against.mp3",
+      "timingSource": "whisper",
+      "text": "Check that against the full row. The original exponentials were one, one, and two. So the first two values each get a quarter of the weight, and the last gets half. That's half a unit from the first, another one and a half from the second, and six from the last. Eight again. With a real vector, the same weights apply to every component.",
+      "words": [
+        {
+          "w": "Check",
+          "s": 15,
+          "e": 25
+        },
+        {
+          "w": "that",
+          "s": 25,
+          "e": 29
+        },
+        {
+          "w": "against",
+          "s": 29,
+          "e": 37
+        },
+        {
+          "w": "the",
+          "s": 37,
+          "e": 43
+        },
+        {
+          "w": "full",
+          "s": 43,
+          "e": 47
+        },
+        {
+          "w": "row.",
+          "s": 47,
+          "e": 53
+        },
+        {
+          "w": "The",
+          "s": 58,
+          "e": 68
+        },
+        {
+          "w": "original",
+          "s": 68,
+          "e": 77
+        },
+        {
+          "w": "exponentials",
+          "s": 77,
+          "e": 98
+        },
+        {
+          "w": "were",
+          "s": 98,
+          "e": 100
+        },
+        {
+          "w": "one,",
+          "s": 100,
+          "e": 108
+        },
+        {
+          "w": "one,",
+          "s": 113,
+          "e": 120
+        },
+        {
+          "w": "and",
+          "s": 127,
+          "e": 130
+        },
+        {
+          "w": "two.",
+          "s": 130,
+          "e": 137
+        },
+        {
+          "w": "So",
+          "s": 148,
+          "e": 160
+        },
+        {
+          "w": "the",
+          "s": 160,
+          "e": 163
+        },
+        {
+          "w": "first",
+          "s": 163,
+          "e": 168
+        },
+        {
+          "w": "two",
+          "s": 168,
+          "e": 173
+        },
+        {
+          "w": "values",
+          "s": 173,
+          "e": 184
+        },
+        {
+          "w": "each",
+          "s": 184,
+          "e": 192
+        },
+        {
+          "w": "get",
+          "s": 192,
+          "e": 197
+        },
+        {
+          "w": "a",
+          "s": 197,
+          "e": 200
+        },
+        {
+          "w": "quarter",
+          "s": 200,
+          "e": 205
+        },
+        {
+          "w": "of",
+          "s": 205,
+          "e": 211
+        },
+        {
+          "w": "the",
+          "s": 211,
+          "e": 213
+        },
+        {
+          "w": "weight,",
+          "s": 213,
+          "e": 220
+        },
+        {
+          "w": "and",
+          "s": 224,
+          "e": 230
+        },
+        {
+          "w": "the",
+          "s": 230,
+          "e": 233
+        },
+        {
+          "w": "last",
+          "s": 233,
+          "e": 238
+        },
+        {
+          "w": "gets",
+          "s": 238,
+          "e": 244
+        },
+        {
+          "w": "half.",
+          "s": 244,
+          "e": 251
+        },
+        {
+          "w": "That's",
+          "s": 258,
+          "e": 269
+        },
+        {
+          "w": "half",
+          "s": 269,
+          "e": 274
+        },
+        {
+          "w": "a",
+          "s": 274,
+          "e": 278
+        },
+        {
+          "w": "unit",
+          "s": 278,
+          "e": 284
+        },
+        {
+          "w": "from",
+          "s": 284,
+          "e": 289
+        },
+        {
+          "w": "the",
+          "s": 289,
+          "e": 292
+        },
+        {
+          "w": "first,",
+          "s": 292,
+          "e": 299
+        },
+        {
+          "w": "another",
+          "s": 305,
+          "e": 316
+        },
+        {
+          "w": "one",
+          "s": 316,
+          "e": 322
+        },
+        {
+          "w": "and",
+          "s": 322,
+          "e": 326
+        },
+        {
+          "w": "a",
+          "s": 326,
+          "e": 329
+        },
+        {
+          "w": "half",
+          "s": 329,
+          "e": 332
+        },
+        {
+          "w": "from",
+          "s": 332,
+          "e": 337
+        },
+        {
+          "w": "the",
+          "s": 337,
+          "e": 340
+        },
+        {
+          "w": "second,",
+          "s": 340,
+          "e": 348
+        },
+        {
+          "w": "and",
+          "s": 351,
+          "e": 356
+        },
+        {
+          "w": "six",
+          "s": 356,
+          "e": 361
+        },
+        {
+          "w": "from",
+          "s": 361,
+          "e": 367
+        },
+        {
+          "w": "the",
+          "s": 367,
+          "e": 371
+        },
+        {
+          "w": "last.",
+          "s": 371,
+          "e": 379
+        },
+        {
+          "w": "Eight",
+          "s": 385,
+          "e": 395
+        },
+        {
+          "w": "again.",
+          "s": 395,
+          "e": 403
+        },
+        {
+          "w": "With",
+          "s": 404,
+          "e": 416
+        },
+        {
+          "w": "a",
+          "s": 416,
+          "e": 419
+        },
+        {
+          "w": "real",
+          "s": 419,
+          "e": 423
+        },
+        {
+          "w": "vector,",
+          "s": 423,
+          "e": 432
+        },
+        {
+          "w": "the",
+          "s": 437,
+          "e": 446
+        },
+        {
+          "w": "same",
+          "s": 446,
+          "e": 453
+        },
+        {
+          "w": "weights",
+          "s": 453,
+          "e": 461
+        },
+        {
+          "w": "apply",
+          "s": 461,
+          "e": 467
+        },
+        {
+          "w": "to",
+          "s": 467,
+          "e": 475
+        },
+        {
+          "w": "every",
+          "s": 475,
+          "e": 482
+        },
+        {
+          "w": "component.",
+          "s": 482,
+          "e": 490
+        }
+      ]
+    },
+    {
+      "paragraph": 14,
+      "chapterId": "05-payoff",
+      "startFrame": 7153,
+      "durationInFrames": 689,
+      "leadFrames": 15,
+      "voiceFrames": 665,
+      "audioFile": "voiceover/014.during-training-the.mp3",
+      "timingSource": "whisper",
+      "text": "During training, the model needs those attention probabilities again to work out gradients. Flash Attention saves a small amount of information per row, including a normalization statistic. On the backward pass it can use that statistic and the original inputs to rebuild probabilities one tile at a time. That's where extra arithmetic comes in. Repeating a calculation can be cheaper than fetching its stored result.",
+      "words": [
+        {
+          "w": "During",
+          "s": 15,
+          "e": 26
+        },
+        {
+          "w": "training,",
+          "s": 26,
+          "e": 37
+        },
+        {
+          "w": "the",
+          "s": 41,
+          "e": 47
+        },
+        {
+          "w": "model",
+          "s": 47,
+          "e": 55
+        },
+        {
+          "w": "needs",
+          "s": 55,
+          "e": 64
+        },
+        {
+          "w": "those",
+          "s": 64,
+          "e": 70
+        },
+        {
+          "w": "attention",
+          "s": 70,
+          "e": 79
+        },
+        {
+          "w": "probabilities",
+          "s": 79,
+          "e": 92
+        },
+        {
+          "w": "again",
+          "s": 92,
+          "e": 109
+        },
+        {
+          "w": "to",
+          "s": 109,
+          "e": 123
+        },
+        {
+          "w": "work",
+          "s": 123,
+          "e": 130
+        },
+        {
+          "w": "out",
+          "s": 130,
+          "e": 136
+        },
+        {
+          "w": "gradients.",
+          "s": 136,
+          "e": 149
+        },
+        {
+          "w": "Flash",
+          "s": 163,
+          "e": 178
+        },
+        {
+          "w": "Attention",
+          "s": 178,
+          "e": 186
+        },
+        {
+          "w": "saves",
+          "s": 186,
+          "e": 196
+        },
+        {
+          "w": "a",
+          "s": 196,
+          "e": 205
+        },
+        {
+          "w": "small",
+          "s": 205,
+          "e": 211
+        },
+        {
+          "w": "amount",
+          "s": 211,
+          "e": 218
+        },
+        {
+          "w": "of",
+          "s": 218,
+          "e": 223
+        },
+        {
+          "w": "information",
+          "s": 223,
+          "e": 232
+        },
+        {
+          "w": "per",
+          "s": 232,
+          "e": 242
+        },
+        {
+          "w": "row,",
+          "s": 242,
+          "e": 250
+        },
+        {
+          "w": "including",
+          "s": 254,
+          "e": 269
+        },
+        {
+          "w": "a",
+          "s": 269,
+          "e": 276
+        },
+        {
+          "w": "normalization",
+          "s": 276,
+          "e": 291
+        },
+        {
+          "w": "statistic.",
+          "s": 291,
+          "e": 302
+        },
+        {
+          "w": "On",
+          "s": 314,
+          "e": 330
+        },
+        {
+          "w": "the",
+          "s": 330,
+          "e": 334
+        },
+        {
+          "w": "backward",
+          "s": 334,
+          "e": 341
+        },
+        {
+          "w": "pass",
+          "s": 341,
+          "e": 349
+        },
+        {
+          "w": "it",
+          "s": 356,
+          "e": 359
+        },
+        {
+          "w": "can",
+          "s": 359,
+          "e": 362
+        },
+        {
+          "w": "use",
+          "s": 362,
+          "e": 368
+        },
+        {
+          "w": "that",
+          "s": 368,
+          "e": 373
+        },
+        {
+          "w": "statistic",
+          "s": 373,
+          "e": 387
+        },
+        {
+          "w": "and",
+          "s": 387,
+          "e": 398
+        },
+        {
+          "w": "the",
+          "s": 398,
+          "e": 402
+        },
+        {
+          "w": "original",
+          "s": 402,
+          "e": 410
+        },
+        {
+          "w": "inputs",
+          "s": 410,
+          "e": 421
+        },
+        {
+          "w": "to",
+          "s": 421,
+          "e": 430
+        },
+        {
+          "w": "rebuild",
+          "s": 430,
+          "e": 437
+        },
+        {
+          "w": "probabilities",
+          "s": 437,
+          "e": 454
+        },
+        {
+          "w": "one",
+          "s": 454,
+          "e": 467
+        },
+        {
+          "w": "tile",
+          "s": 467,
+          "e": 476
+        },
+        {
+          "w": "at",
+          "s": 476,
+          "e": 482
+        },
+        {
+          "w": "a",
+          "s": 482,
+          "e": 484
+        },
+        {
+          "w": "time.",
+          "s": 484,
+          "e": 493
+        },
+        {
+          "w": "That's",
+          "s": 502,
+          "e": 517
+        },
+        {
+          "w": "where",
+          "s": 517,
+          "e": 521
+        },
+        {
+          "w": "extra",
+          "s": 521,
+          "e": 529
+        },
+        {
+          "w": "arithmetic",
+          "s": 529,
+          "e": 538
+        },
+        {
+          "w": "comes",
+          "s": 538,
+          "e": 549
+        },
+        {
+          "w": "in.",
+          "s": 549,
+          "e": 556
+        },
+        {
+          "w": "Repeating",
+          "s": 573,
+          "e": 589
+        },
+        {
+          "w": "a",
+          "s": 589,
+          "e": 591
+        },
+        {
+          "w": "calculation",
+          "s": 590,
+          "e": 599
+        },
+        {
+          "w": "can",
+          "s": 599,
+          "e": 614
+        },
+        {
+          "w": "be",
+          "s": 614,
+          "e": 617
+        },
+        {
+          "w": "cheaper",
+          "s": 617,
+          "e": 628
+        },
+        {
+          "w": "than",
+          "s": 628,
+          "e": 635
+        },
+        {
+          "w": "fetching",
+          "s": 635,
+          "e": 647
+        },
+        {
+          "w": "its",
+          "s": 647,
+          "e": 650
+        },
+        {
+          "w": "stored",
+          "s": 650,
+          "e": 656
+        },
+        {
+          "w": "result.",
+          "s": 656,
+          "e": 664
+        }
+      ]
+    },
+    {
+      "paragraph": 15,
+      "chapterId": "05-payoff",
+      "startFrame": 7842,
+      "durationInFrames": 669,
+      "leadFrames": 15,
+      "voiceFrames": 645,
+      "audioFile": "voiceover/015.remember-the-race.mp3",
+      "timingSource": "whisper",
+      "text": "Remember the race at the start? In that particular benchmark on an A one hundred, the standard implementation read and wrote just over forty gigabytes in main memory. Flash Attention moved about four and a half. The time fell from roughly forty two milliseconds to seven. Those numbers measure traffic and runtime for one workload. Your speedup depends on the hardware, the shapes of your inputs, and what you're comparing against.",
+      "words": [
+        {
+          "w": "Remember",
+          "s": 15,
+          "e": 26
+        },
+        {
+          "w": "the",
+          "s": 26,
+          "e": 31
+        },
+        {
+          "w": "race",
+          "s": 31,
+          "e": 35
+        },
+        {
+          "w": "at",
+          "s": 35,
+          "e": 39
+        },
+        {
+          "w": "the",
+          "s": 39,
+          "e": 41
+        },
+        {
+          "w": "start?",
+          "s": 41,
+          "e": 48
+        },
+        {
+          "w": "In",
+          "s": 65,
+          "e": 80
+        },
+        {
+          "w": "that",
+          "s": 80,
+          "e": 84
+        },
+        {
+          "w": "particular",
+          "s": 84,
+          "e": 92
+        },
+        {
+          "w": "benchmark",
+          "s": 92,
+          "e": 106
+        },
+        {
+          "w": "on",
+          "s": 106,
+          "e": 115
+        },
+        {
+          "w": "an",
+          "s": 115,
+          "e": 118
+        },
+        {
+          "w": "A",
+          "s": 118,
+          "e": 120
+        },
+        {
+          "w": "one",
+          "s": 119,
+          "e": 121
+        },
+        {
+          "w": "hundred,",
+          "s": 119,
+          "e": 126
+        },
+        {
+          "w": "the",
+          "s": 137,
+          "e": 147
+        },
+        {
+          "w": "standard",
+          "s": 147,
+          "e": 155
+        },
+        {
+          "w": "implementation",
+          "s": 155,
+          "e": 167
+        },
+        {
+          "w": "read",
+          "s": 167,
+          "e": 183
+        },
+        {
+          "w": "and",
+          "s": 183,
+          "e": 188
+        },
+        {
+          "w": "wrote",
+          "s": 188,
+          "e": 194
+        },
+        {
+          "w": "just",
+          "s": 194,
+          "e": 200
+        },
+        {
+          "w": "over",
+          "s": 200,
+          "e": 209
+        },
+        {
+          "w": "forty",
+          "s": 209,
+          "e": 218
+        },
+        {
+          "w": "gigabytes",
+          "s": 218,
+          "e": 227
+        },
+        {
+          "w": "in",
+          "s": 227,
+          "e": 239
+        },
+        {
+          "w": "main",
+          "s": 239,
+          "e": 244
+        },
+        {
+          "w": "memory.",
+          "s": 244,
+          "e": 252
+        },
+        {
+          "w": "Flash",
+          "s": 278,
+          "e": 294
+        },
+        {
+          "w": "Attention",
+          "s": 294,
+          "e": 301
+        },
+        {
+          "w": "moved",
+          "s": 301,
+          "e": 313
+        },
+        {
+          "w": "about",
+          "s": 313,
+          "e": 320
+        },
+        {
+          "w": "four",
+          "s": 320,
+          "e": 327
+        },
+        {
+          "w": "and",
+          "s": 327,
+          "e": 331
+        },
+        {
+          "w": "a",
+          "s": 331,
+          "e": 333
+        },
+        {
+          "w": "half.",
+          "s": 333,
+          "e": 337
+        },
+        {
+          "w": "The",
+          "s": 344,
+          "e": 358
+        },
+        {
+          "w": "time",
+          "s": 358,
+          "e": 364
+        },
+        {
+          "w": "fell",
+          "s": 364,
+          "e": 372
+        },
+        {
+          "w": "from",
+          "s": 372,
+          "e": 380
+        },
+        {
+          "w": "roughly",
+          "s": 380,
+          "e": 388
+        },
+        {
+          "w": "forty",
+          "s": 388,
+          "e": 395
+        },
+        {
+          "w": "two",
+          "s": 395,
+          "e": 399
+        },
+        {
+          "w": "milliseconds",
+          "s": 399,
+          "e": 409
+        },
+        {
+          "w": "to",
+          "s": 409,
+          "e": 422
+        },
+        {
+          "w": "seven.",
+          "s": 422,
+          "e": 430
+        },
+        {
+          "w": "Those",
+          "s": 440,
+          "e": 456
+        },
+        {
+          "w": "numbers",
+          "s": 456,
+          "e": 466
+        },
+        {
+          "w": "measure",
+          "s": 466,
+          "e": 473
+        },
+        {
+          "w": "traffic",
+          "s": 473,
+          "e": 485
+        },
+        {
+          "w": "and",
+          "s": 485,
+          "e": 491
+        },
+        {
+          "w": "runtime",
+          "s": 491,
+          "e": 497
+        },
+        {
+          "w": "for",
+          "s": 497,
+          "e": 509
+        },
+        {
+          "w": "one",
+          "s": 509,
+          "e": 514
+        },
+        {
+          "w": "workload.",
+          "s": 514,
+          "e": 523
+        },
+        {
+          "w": "Your",
+          "s": 532,
+          "e": 547
+        },
+        {
+          "w": "speedup",
+          "s": 547,
+          "e": 557
+        },
+        {
+          "w": "depends",
+          "s": 557,
+          "e": 563
+        },
+        {
+          "w": "on",
+          "s": 563,
+          "e": 569
+        },
+        {
+          "w": "the",
+          "s": 569,
+          "e": 572
+        },
+        {
+          "w": "hardware,",
+          "s": 572,
+          "e": 581
+        },
+        {
+          "w": "the",
+          "s": 587,
+          "e": 591
+        },
+        {
+          "w": "shapes",
+          "s": 591,
+          "e": 599
+        },
+        {
+          "w": "of",
+          "s": 599,
+          "e": 602
+        },
+        {
+          "w": "your",
+          "s": 602,
+          "e": 604
+        },
+        {
+          "w": "inputs,",
+          "s": 604,
+          "e": 614
+        },
+        {
+          "w": "and",
+          "s": 618,
+          "e": 623
+        },
+        {
+          "w": "what",
+          "s": 623,
+          "e": 626
+        },
+        {
+          "w": "you're",
+          "s": 626,
+          "e": 629
+        },
+        {
+          "w": "comparing",
+          "s": 629,
+          "e": 635
+        },
+        {
+          "w": "against.",
+          "s": 635,
+          "e": 644
+        }
+      ]
+    },
+    {
+      "paragraph": 16,
+      "chapterId": "06-outro",
+      "startFrame": 8529,
+      "durationInFrames": 523,
+      "leadFrames": 15,
+      "voiceFrames": 499,
+      "audioFile": "voiceover/016.double-the-sequence.mp3",
+      "timingSource": "whisper",
+      "text": "Double the sequence length and dense attention still has four times as many pairs to consider. That work stays quadratic. What disappears is the need to store the full square. Keep a maximum and two running sums, adjust them together as the scale changes, and you get the same mathematical answer, down to the usual rounding differences.",
+      "words": [
+        {
+          "w": "Double",
+          "s": 15,
+          "e": 23
+        },
+        {
+          "w": "the",
+          "s": 23,
+          "e": 27
+        },
+        {
+          "w": "sequence",
+          "s": 27,
+          "e": 35
+        },
+        {
+          "w": "length",
+          "s": 35,
+          "e": 46
+        },
+        {
+          "w": "and",
+          "s": 46,
+          "e": 55
+        },
+        {
+          "w": "dense",
+          "s": 55,
+          "e": 62
+        },
+        {
+          "w": "attention",
+          "s": 62,
+          "e": 68
+        },
+        {
+          "w": "still",
+          "s": 68,
+          "e": 81
+        },
+        {
+          "w": "has",
+          "s": 81,
+          "e": 87
+        },
+        {
+          "w": "four",
+          "s": 87,
+          "e": 94
+        },
+        {
+          "w": "times",
+          "s": 94,
+          "e": 102
+        },
+        {
+          "w": "as",
+          "s": 102,
+          "e": 109
+        },
+        {
+          "w": "many",
+          "s": 109,
+          "e": 112
+        },
+        {
+          "w": "pairs",
+          "s": 112,
+          "e": 120
+        },
+        {
+          "w": "to",
+          "s": 120,
+          "e": 125
+        },
+        {
+          "w": "consider.",
+          "s": 125,
+          "e": 136
+        },
+        {
+          "w": "That",
+          "s": 141,
+          "e": 154
+        },
+        {
+          "w": "work",
+          "s": 154,
+          "e": 160
+        },
+        {
+          "w": "stays",
+          "s": 160,
+          "e": 167
+        },
+        {
+          "w": "quadratic.",
+          "s": 167,
+          "e": 179
+        },
+        {
+          "w": "What",
+          "s": 193,
+          "e": 208
+        },
+        {
+          "w": "disappears",
+          "s": 208,
+          "e": 219
+        },
+        {
+          "w": "is",
+          "s": 219,
+          "e": 230
+        },
+        {
+          "w": "the",
+          "s": 230,
+          "e": 234
+        },
+        {
+          "w": "need",
+          "s": 234,
+          "e": 239
+        },
+        {
+          "w": "to",
+          "s": 239,
+          "e": 242
+        },
+        {
+          "w": "store",
+          "s": 242,
+          "e": 248
+        },
+        {
+          "w": "the",
+          "s": 248,
+          "e": 252
+        },
+        {
+          "w": "full",
+          "s": 252,
+          "e": 256
+        },
+        {
+          "w": "square.",
+          "s": 256,
+          "e": 264
+        },
+        {
+          "w": "Keep",
+          "s": 274,
+          "e": 289
+        },
+        {
+          "w": "a",
+          "s": 289,
+          "e": 293
+        },
+        {
+          "w": "maximum",
+          "s": 293,
+          "e": 302
+        },
+        {
+          "w": "and",
+          "s": 302,
+          "e": 313
+        },
+        {
+          "w": "two",
+          "s": 313,
+          "e": 317
+        },
+        {
+          "w": "running",
+          "s": 317,
+          "e": 326
+        },
+        {
+          "w": "sums,",
+          "s": 326,
+          "e": 334
+        },
+        {
+          "w": "adjust",
+          "s": 343,
+          "e": 349
+        },
+        {
+          "w": "them",
+          "s": 349,
+          "e": 356
+        },
+        {
+          "w": "together",
+          "s": 356,
+          "e": 365
+        },
+        {
+          "w": "as",
+          "s": 365,
+          "e": 371
+        },
+        {
+          "w": "the",
+          "s": 371,
+          "e": 374
+        },
+        {
+          "w": "scale",
+          "s": 374,
+          "e": 380
+        },
+        {
+          "w": "changes,",
+          "s": 380,
+          "e": 392
+        },
+        {
+          "w": "and",
+          "s": 398,
+          "e": 407
+        },
+        {
+          "w": "you",
+          "s": 407,
+          "e": 410
+        },
+        {
+          "w": "get",
+          "s": 410,
+          "e": 413
+        },
+        {
+          "w": "the",
+          "s": 413,
+          "e": 415
+        },
+        {
+          "w": "same",
+          "s": 415,
+          "e": 424
+        },
+        {
+          "w": "mathematical",
+          "s": 424,
+          "e": 434
+        },
+        {
+          "w": "answer,",
+          "s": 434,
+          "e": 449
+        },
+        {
+          "w": "down",
+          "s": 455,
+          "e": 463
+        },
+        {
+          "w": "to",
+          "s": 463,
+          "e": 469
+        },
+        {
+          "w": "the",
+          "s": 469,
+          "e": 471
+        },
+        {
+          "w": "usual",
+          "s": 470,
+          "e": 477
+        },
+        {
+          "w": "rounding",
+          "s": 477,
+          "e": 486
+        },
+        {
+          "w": "differences.",
+          "s": 486,
+          "e": 496
+        }
+      ]
+    },
+    {
+      "paragraph": 17,
+      "chapterId": "06-outro",
+      "startFrame": 9052,
+      "durationInFrames": 300,
+      "leadFrames": 15,
+      "voiceFrames": 276,
+      "audioFile": "voiceover/017.if-this-walkthrough.mp3",
+      "timingSource": "whisper",
+      "text": "If this walkthrough helped, give it a like and subscribe to Spokio Studio. Leave a comment with another calculation you want to see worked out by hand. Thanks for watching, and see you in the next one.",
       "words": [
         {
           "w": "If",
@@ -291,128 +5200,193 @@
         {
           "w": "this",
           "s": 23,
-          "e": 28
+          "e": 27
         },
         {
-          "w": "helped,",
-          "s": 28,
+          "w": "walkthrough",
+          "s": 27,
           "e": 37
         },
         {
-          "w": "hit",
-          "s": 41,
-          "e": 55
+          "w": "helped,",
+          "s": 37,
+          "e": 44
         },
         {
-          "w": "like,",
-          "s": 55,
+          "w": "give",
+          "s": 50,
+          "e": 58
+        },
+        {
+          "w": "it",
+          "s": 58,
           "e": 62
         },
         {
+          "w": "a",
+          "s": 62,
+          "e": 64
+        },
+        {
+          "w": "like",
+          "s": 64,
+          "e": 69
+        },
+        {
+          "w": "and",
+          "s": 69,
+          "e": 74
+        },
+        {
           "w": "subscribe",
-          "s": 67,
-          "e": 78
+          "s": 74,
+          "e": 82
         },
         {
           "w": "to",
-          "s": 78,
-          "e": 85
+          "s": 82,
+          "e": 88
         },
         {
           "w": "Spokio",
-          "s": 85,
-          "e": 95
+          "s": 88,
+          "e": 99
         },
         {
-          "w": "Studio,",
-          "s": 95,
-          "e": 100
+          "w": "Studio.",
+          "s": 99,
+          "e": 103
         },
         {
-          "w": "and",
-          "s": 109,
-          "e": 118
-        },
-        {
-          "w": "drop",
-          "s": 118,
-          "e": 123
+          "w": "Leave",
+          "s": 122,
+          "e": 131
         },
         {
           "w": "a",
-          "s": 123,
-          "e": 126
+          "s": 131,
+          "e": 133
         },
         {
           "w": "comment",
-          "s": 126,
-          "e": 132
+          "s": 133,
+          "e": 141
         },
         {
-          "w": "below.",
-          "s": 132,
-          "e": 139
+          "w": "with",
+          "s": 141,
+          "e": 146
         },
         {
-          "w": "Thanks",
-          "s": 151,
-          "e": 161
+          "w": "another",
+          "s": 146,
+          "e": 150
         },
         {
-          "w": "for",
-          "s": 161,
-          "e": 164
-        },
-        {
-          "w": "watching,",
-          "s": 164,
-          "e": 173
-        },
-        {
-          "w": "and",
-          "s": 177,
-          "e": 186
-        },
-        {
-          "w": "see",
-          "s": 186,
-          "e": 189
+          "w": "calculation",
+          "s": 150,
+          "e": 162
         },
         {
           "w": "you",
+          "s": 162,
+          "e": 174
+        },
+        {
+          "w": "want",
+          "s": 174,
+          "e": 178
+        },
+        {
+          "w": "to",
+          "s": 178,
+          "e": 180
+        },
+        {
+          "w": "see",
+          "s": 180,
+          "e": 184
+        },
+        {
+          "w": "worked",
+          "s": 184,
+          "e": 189
+        },
+        {
+          "w": "out",
           "s": 189,
-          "e": 193
+          "e": 194
+        },
+        {
+          "w": "by",
+          "s": 194,
+          "e": 197
+        },
+        {
+          "w": "hand.",
+          "s": 197,
+          "e": 205
+        },
+        {
+          "w": "Thanks",
+          "s": 221,
+          "e": 230
+        },
+        {
+          "w": "for",
+          "s": 230,
+          "e": 233
+        },
+        {
+          "w": "watching,",
+          "s": 233,
+          "e": 243
+        },
+        {
+          "w": "and",
+          "s": 246,
+          "e": 256
+        },
+        {
+          "w": "see",
+          "s": 256,
+          "e": 259
+        },
+        {
+          "w": "you",
+          "s": 259,
+          "e": 262
         },
         {
           "w": "in",
-          "s": 193,
-          "e": 196
+          "s": 262,
+          "e": 265
         },
         {
           "w": "the",
-          "s": 196,
-          "e": 198
+          "s": 265,
+          "e": 267
         },
         {
           "w": "next",
-          "s": 197,
-          "e": 201
+          "s": 267,
+          "e": 271
         },
         {
           "w": "one.",
-          "s": 201,
-          "e": 206
+          "s": 271,
+          "e": 276
         }
       ]
     }
   ],
   "brandSting": {
     "afterChapterId": "01-hook",
-    "beforeChapterId": "02-main-point",
-    "startFrame": 162,
+    "beforeChapterId": "02-row",
+    "startFrame": 853,
     "durationInFrames": 60,
     "exitOverlapFrames": 12,
-    "startSeconds": 5.4,
+    "startSeconds": 28.433,
     "durationSeconds": 2.0,
     "sound": "bass",
     "volume": 0.32

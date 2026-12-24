@@ -1,63 +1,50 @@
 # YouTube Publish Metadata
 
-## Recommended Title *(Persisted in Step 5, finalized in Step 6)*
-**<Primary Video Title>**
+## Recommended Title
+
+FlashAttention Explained — How to Compute Attention Without Storing the Matrix
 
 ### Alternative A/B Title Ideas
-- <Alternative angle 1 — curiosity / paradox>
-- <Alternative angle 2 — concrete metric or comparison>
-- <Alternative angle 3 — outcome / developer takeaway>
 
----
+- B — How FlashAttention Did More Math and Finished Faster
+- C — Where Did the Attention Matrix Go? Online Softmax by Hand
 
-## Thumbnails *(Persisted in Step 5 — `src/Thumbnail.tsx` → `out/thumbnail*.png`, 1280×720)*
-- **Primary (`Thumbnail` → `out/thumbnail.png`):** `<3–5 bold words>` paired with a high-contrast focal visual on the right.
-- **Optional A/B/C variants (`EXTRA_THUMBNAILS` → `out/thumbnail-b.png`, `out/thumbnail-c.png`):**
-  - **Variant B:** `<Optional contrasting hook angle — delete if using a single thumbnail>`
-  - **Variant C:** `<Optional third hook angle — delete if using a single thumbnail>`
-- **Safe zone:** Keep the bottom-right corner clear for YouTube's video duration badge on every variant.
+## Thumbnails
 
----
+- A · thumbnail.png · Flash Attention Explained beside a highlighted grid tile and lightning bolt.
+- B · thumbnail-b.png · “More math. Faster?” above the A100 runtime comparison in milliseconds.
+- C · thumbnail-c.png · “Where’s the matrix?” above one bright row and disappearing grid outlines.
 
-## Description (Copy-Paste Ready)
+## Description
 
 ```text
-<Opening 1–2 hook sentences that reinforce the title and click promise.>
+How did FlashAttention do more arithmetic and still finish in 7.3 milliseconds instead of 41.7? In one A100 experiment, the key was how often the GPU had to move data.
 
-<Brief 2–3 sentence summary of what the video breaks down and why it matters.>
+Follow one attention row through a GPU, then work through online softmax with just three values. Watch what happens when the biggest score arrives last, why two running sums have to change together, and how training can save time by recomputing probabilities.
 
-Chapters:
-00:00 Hook
-00:07 Main Point
-00:17 Outro
+The timings come from Figure 2 of the original FlashAttention paper, with batch size 64, 16 heads, head dimension 64 and sequence length 1,024. Other workloads can see different speedups.
 
-Key Takeaways:
-• <Takeaway 1>
-• <Takeaway 2>
-• <Takeaway 3>
+Chapters
+00:00 The faster calculation
+00:30 What one row costs
+01:27 Where the data travels
+02:21 Online softmax by hand
+03:58 Why extra work can win
+04:44 What stays quadratic
 
-References & Links:
-• <Source 1 Title>: https://example.com
-• <Source 2 Title>: https://example.com
+Further reading
+FlashAttention — https://arxiv.org/pdf/2205.14135
+Online normalizer calculation for softmax — https://arxiv.org/abs/1805.02867
+FlashAttention-2 — https://arxiv.org/pdf/2307.08691
+Authors’ code — https://github.com/Dao-AILab/flash-attention
 
-#TagOne #TagTwo #TagThree
+#FlashAttention #Transformers #DeepLearning
 ```
 
----
+## Tags
 
-## Tags (Copy-Paste Comma-Separated — keep under 500 chars)
+FlashAttention, FlashAttention 2, attention mechanism, transformers, softmax, online softmax, GPU memory, GPU programming, deep learning, machine learning, self attention, transformer architecture, GPU optimization, tiling, HBM, PyTorch, Spokio Studio
 
-```text
-keyword one,keyword two,keyword three
-```
+## Pinned Comment
 
----
-
-## Publishing Settings & Checklist
-- **Category:** Science & Technology
-- **Language:** English
-- **Captions:** Upload `content/subtitles.srt` (generated via `mycli`, text-polished in Step 3/6 with timestamps preserved; in-video `CaptionsOverlay` is disabled by default)
-- **Chapters:** Copy timestamps from `content/youtube-chapters.txt` into the Description above
-- **Pinned Comment Idea:**
-  > <Engaging question tied to the video's topic to spark discussion in the comments.>
-- **End Screen:** Reserve clean visual space in the closing chapter for YouTube end-screen elements.
+Try changing the last value from 12 to 20 while keeping all three scores the same. What output do you get, and which running total changes? Show your calculation below.

@@ -1,0 +1,437 @@
+{
+  "audio": "017.if-this-walkthrough.mp3",
+  "paragraph": 17,
+  "text": "If this walkthrough helped, give it a like and subscribe to Spokio Studio. Leave a comment with another calculation you want to see worked out by hand. Thanks for watching, and see you in the next one.",
+  "transcript": "If this walkthrough helped, give it a like and subscribe to Spokeo Studio. Leave a comment with another calculation you want to see worked out by hand. Thanks for watching, and see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 9.2,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 11,
+      "word": "Spokio",
+      "match": "approx",
+      "heard": "Spokeo",
+      "start": 2.44
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "walkthrough",
+      "start": 0.4,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "helped,",
+      "start": 0.74,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "give",
+      "start": 1.16,
+      "end": 1.44,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 1.44,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.56,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "like",
+      "start": 1.64,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.8,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 1.96,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.22,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "Spokio",
+      "start": 2.44,
+      "end": 2.8,
+      "match": "approx",
+      "heard": "Spokeo"
+    },
+    {
+      "word": "Studio.",
+      "start": 2.8,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "Leave",
+      "start": 3.56,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.88,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 3.94,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 4.2,
+      "end": 4.36,
+      "match": "exact"
+    },
+    {
+      "word": "another",
+      "start": 4.36,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "calculation",
+      "start": 4.5,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 4.9,
+      "end": 5.3,
+      "match": "exact"
+    },
+    {
+      "word": "want",
+      "start": 5.3,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.42,
+      "end": 5.5,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 5.5,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "worked",
+      "start": 5.62,
+      "end": 5.8,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 5.8,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 5.96,
+      "end": 6.08,
+      "match": "exact"
+    },
+    {
+      "word": "hand.",
+      "start": 6.08,
+      "end": 6.34,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 6.86,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 7.18,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 7.28,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.7,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 8.02,
+      "end": 8.14,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 8.14,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 8.24,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.32,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 8.4,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 8.54,
+      "end": 8.7,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "this",
+      "start": 0.28,
+      "end": 0.4
+    },
+    {
+      "word": "walkthrough",
+      "start": 0.4,
+      "end": 0.74
+    },
+    {
+      "word": "helped,",
+      "start": 0.74,
+      "end": 0.96
+    },
+    {
+      "word": "give",
+      "start": 1.16,
+      "end": 1.44
+    },
+    {
+      "word": "it",
+      "start": 1.44,
+      "end": 1.56
+    },
+    {
+      "word": "a",
+      "start": 1.56,
+      "end": 1.64
+    },
+    {
+      "word": "like",
+      "start": 1.64,
+      "end": 1.8
+    },
+    {
+      "word": "and",
+      "start": 1.8,
+      "end": 1.96
+    },
+    {
+      "word": "subscribe",
+      "start": 1.96,
+      "end": 2.22
+    },
+    {
+      "word": "to",
+      "start": 2.22,
+      "end": 2.44
+    },
+    {
+      "word": "Spokeo",
+      "start": 2.44,
+      "end": 2.8
+    },
+    {
+      "word": "Studio.",
+      "start": 2.8,
+      "end": 2.92
+    },
+    {
+      "word": "Leave",
+      "start": 3.56,
+      "end": 3.88
+    },
+    {
+      "word": "a",
+      "start": 3.88,
+      "end": 3.94
+    },
+    {
+      "word": "comment",
+      "start": 3.94,
+      "end": 4.2
+    },
+    {
+      "word": "with",
+      "start": 4.2,
+      "end": 4.36
+    },
+    {
+      "word": "another",
+      "start": 4.36,
+      "end": 4.5
+    },
+    {
+      "word": "calculation",
+      "start": 4.5,
+      "end": 4.9
+    },
+    {
+      "word": "you",
+      "start": 4.9,
+      "end": 5.3
+    },
+    {
+      "word": "want",
+      "start": 5.3,
+      "end": 5.42
+    },
+    {
+      "word": "to",
+      "start": 5.42,
+      "end": 5.5
+    },
+    {
+      "word": "see",
+      "start": 5.5,
+      "end": 5.62
+    },
+    {
+      "word": "worked",
+      "start": 5.62,
+      "end": 5.8
+    },
+    {
+      "word": "out",
+      "start": 5.8,
+      "end": 5.96
+    },
+    {
+      "word": "by",
+      "start": 5.96,
+      "end": 6.08
+    },
+    {
+      "word": "hand.",
+      "start": 6.08,
+      "end": 6.34
+    },
+    {
+      "word": "Thanks",
+      "start": 6.86,
+      "end": 7.18
+    },
+    {
+      "word": "for",
+      "start": 7.18,
+      "end": 7.28
+    },
+    {
+      "word": "watching,",
+      "start": 7.28,
+      "end": 7.6
+    },
+    {
+      "word": "and",
+      "start": 7.7,
+      "end": 8.02
+    },
+    {
+      "word": "see",
+      "start": 8.02,
+      "end": 8.14
+    },
+    {
+      "word": "you",
+      "start": 8.14,
+      "end": 8.24
+    },
+    {
+      "word": "in",
+      "start": 8.24,
+      "end": 8.32
+    },
+    {
+      "word": "the",
+      "start": 8.32,
+      "end": 8.4
+    },
+    {
+      "word": "next",
+      "start": 8.4,
+      "end": 8.54
+    },
+    {
+      "word": "one.",
+      "start": 8.54,
+      "end": 8.7
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "audio": "006.follow-that-square.mp3",
+  "paragraph": 6,
+  "text": "Follow that square through a straightforward implementation. One operation computes scores and writes them out to the graphics processor's main memory. Another reads them back to calculate soft max and stores the weights. A third brings those weights back in to mix the values. Even with fast arithmetic, all that traffic can leave the computing units waiting for data.",
+  "transcript": "Follow that square through a straightforward implementation. One operation computes scores and writes them out to the graphics processor's main memory. Another reads them back to calculate softmax and stores the weights. A third brings those weights back in to mix the values. Even with fast arithmetic, all that traffic can leave the computing units waiting for data.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 17.4,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Follow",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 0.38,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "square",
+      "start": 0.56,
+      "end": 0.8,
+      "match": "exact"
+    },
+    {
+      "word": "through",
+      "start": 0.8,
+      "end": 1.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.06,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "straightforward",
+      "start": 1.18,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "implementation.",
+      "start": 1.48,
+      "end": 2.06,
+      "match": "exact"
+    },
+    {
+      "word": "One",
+      "start": 2.68,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "operation",
+      "start": 3.14,
+      "end": 3.46,
+      "match": "exact"
+    },
+    {
+      "word": "computes",
+      "start": 3.46,
+      "end": 4.14,
+      "match": "exact"
+    },
+    {
+      "word": "scores",
+      "start": 4.14,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.34,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "writes",
+      "start": 4.66,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 4.86,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "out",
+      "start": 5.04,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.24,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.36,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "graphics",
+      "start": 5.42,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "processor's",
+      "start": 5.72,
+      "end": 6.34,
+      "match": "exact"
+    },
+    {
+      "word": "main",
+      "start": 6.34,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "memory.",
+      "start": 6.48,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "Another",
+      "start": 6.96,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 7.4,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "them",
+      "start": 7.7,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 7.88,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 8.12,
+      "end": 8.3,
+      "match": "exact"
+    },
+    {
+      "word": "calculate",
+      "start": 8.3,
+      "end": 8.64,
+      "match": "exact"
+    },
+    {
+      "word": "soft",
+      "start": 8.64,
+      "end": 8.971,
+      "match": "exact"
+    },
+    {
+      "word": "max",
+      "start": 8.971,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.22,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "stores",
+      "start": 9.44,
+      "end": 9.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.7,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "weights.",
+      "start": 9.84,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 10.38,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "third",
+      "start": 10.74,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "brings",
+      "start": 10.92,
+      "end": 11.16,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 11.16,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "weights",
+      "start": 11.38,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 11.66,
+      "end": 11.82,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 11.82,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 12.08,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "mix",
+      "start": 12.22,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.4,
+      "end": 12.52,
+      "match": "exact"
+    },
+    {
+      "word": "values.",
+      "start": 12.52,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 13.12,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 13.58,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "fast",
+      "start": 13.72,
+      "end": 13.94,
+      "match": "exact"
+    },
+    {
+      "word": "arithmetic,",
+      "start": 13.94,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "all",
+      "start": 14.58,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.72,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "traffic",
+      "start": 14.88,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 15.22,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "leave",
+      "start": 15.42,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.64,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "computing",
+      "start": 15.78,
+      "end": 16.0,
+      "match": "exact"
+    },
+    {
+      "word": "units",
+      "start": 16.0,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "waiting",
+      "start": 16.36,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 16.6,
+      "end": 16.82,
+      "match": "exact"
+    },
+    {
+      "word": "data.",
+      "start": 16.82,
+      "end": 17.04,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Follow",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "that",
+      "start": 0.38,
+      "end": 0.56
+    },
+    {
+      "word": "square",
+      "start": 0.56,
+      "end": 0.8
+    },
+    {
+      "word": "through",
+      "start": 0.8,
+      "end": 1.06
+    },
+    {
+      "word": "a",
+      "start": 1.06,
+      "end": 1.18
+    },
+    {
+      "word": "straightforward",
+      "start": 1.18,
+      "end": 1.48
+    },
+    {
+      "word": "implementation.",
+      "start": 1.48,
+      "end": 2.06
+    },
+    {
+      "word": "One",
+      "start": 2.68,
+      "end": 3.14
+    },
+    {
+      "word": "operation",
+      "start": 3.14,
+      "end": 3.46
+    },
+    {
+      "word": "computes",
+      "start": 3.46,
+      "end": 4.14
+    },
+    {
+      "word": "scores",
+      "start": 4.14,
+      "end": 4.34
+    },
+    {
+      "word": "and",
+      "start": 4.34,
+      "end": 4.66
+    },
+    {
+      "word": "writes",
+      "start": 4.66,
+      "end": 4.86
+    },
+    {
+      "word": "them",
+      "start": 4.86,
+      "end": 5.04
+    },
+    {
+      "word": "out",
+      "start": 5.04,
+      "end": 5.24
+    },
+    {
+      "word": "to",
+      "start": 5.24,
+      "end": 5.36
+    },
+    {
+      "word": "the",
+      "start": 5.36,
+      "end": 5.42
+    },
+    {
+      "word": "graphics",
+      "start": 5.42,
+      "end": 5.72
+    },
+    {
+      "word": "processor's",
+      "start": 5.72,
+      "end": 6.34
+    },
+    {
+      "word": "main",
+      "start": 6.34,
+      "end": 6.48
+    },
+    {
+      "word": "memory.",
+      "start": 6.48,
+      "end": 6.78
+    },
+    {
+      "word": "Another",
+      "start": 6.96,
+      "end": 7.4
+    },
+    {
+      "word": "reads",
+      "start": 7.4,
+      "end": 7.7
+    },
+    {
+      "word": "them",
+      "start": 7.7,
+      "end": 7.88
+    },
+    {
+      "word": "back",
+      "start": 7.88,
+      "end": 8.12
+    },
+    {
+      "word": "to",
+      "start": 8.12,
+      "end": 8.3
+    },
+    {
+      "word": "calculate",
+      "start": 8.3,
+      "end": 8.64
+    },
+    {
+      "word": "softmax",
+      "start": 8.64,
+      "end": 9.22
+    },
+    {
+      "word": "and",
+      "start": 9.22,
+      "end": 9.44
+    },
+    {
+      "word": "stores",
+      "start": 9.44,
+      "end": 9.7
+    },
+    {
+      "word": "the",
+      "start": 9.7,
+      "end": 9.84
+    },
+    {
+      "word": "weights.",
+      "start": 9.84,
+      "end": 10.06
+    },
+    {
+      "word": "A",
+      "start": 10.38,
+      "end": 10.74
+    },
+    {
+      "word": "third",
+      "start": 10.74,
+      "end": 10.92
+    },
+    {
+      "word": "brings",
+      "start": 10.92,
+      "end": 11.16
+    },
+    {
+      "word": "those",
+      "start": 11.16,
+      "end": 11.38
+    },
+    {
+      "word": "weights",
+      "start": 11.38,
+      "end": 11.66
+    },
+    {
+      "word": "back",
+      "start": 11.66,
+      "end": 11.82
+    },
+    {
+      "word": "in",
+      "start": 11.82,
+      "end": 12.08
+    },
+    {
+      "word": "to",
+      "start": 12.08,
+      "end": 12.22
+    },
+    {
+      "word": "mix",
+      "start": 12.22,
+      "end": 12.4
+    },
+    {
+      "word": "the",
+      "start": 12.4,
+      "end": 12.52
+    },
+    {
+      "word": "values.",
+      "start": 12.52,
+      "end": 12.84
+    },
+    {
+      "word": "Even",
+      "start": 13.12,
+      "end": 13.58
+    },
+    {
+      "word": "with",
+      "start": 13.58,
+      "end": 13.72
+    },
+    {
+      "word": "fast",
+      "start": 13.72,
+      "end": 13.94
+    },
+    {
+      "word": "arithmetic,",
+      "start": 13.94,
+      "end": 14.3
+    },
+    {
+      "word": "all",
+      "start": 14.58,
+      "end": 14.72
+    },
+    {
+      "word": "that",
+      "start": 14.72,
+      "end": 14.88
+    },
+    {
+      "word": "traffic",
+      "start": 14.88,
+      "end": 15.22
+    },
+    {
+      "word": "can",
+      "start": 15.22,
+      "end": 15.42
+    },
+    {
+      "word": "leave",
+      "start": 15.42,
+      "end": 15.64
+    },
+    {
+      "word": "the",
+      "start": 15.64,
+      "end": 15.78
+    },
+    {
+      "word": "computing",
+      "start": 15.78,
+      "end": 16.0
+    },
+    {
+      "word": "units",
+      "start": 16.0,
+      "end": 16.36
+    },
+    {
+      "word": "waiting",
+      "start": 16.36,
+      "end": 16.6
+    },
+    {
+      "word": "for",
+      "start": 16.6,
+      "end": 16.82
+    },
+    {
+      "word": "data.",
+      "start": 16.82,
+      "end": 17.04
+    }
+  ]
+}
