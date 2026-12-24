@@ -801,20 +801,6 @@ struct SidebarHelperTests {
     #expect(ChatMessageWindowPolicy.visibleRange(totalCount: 120, visibleCount: 30, targetMessageIndex: 5) == 0..<120)
   }
 
-  @Test("Markdown parse cache reuses prepared content and respects LRU bounds")
-  func markdownParseCacheCachesAndEvicts() {
-    let cache = MarkdownParseCache(limit: 2, byteLimit: 1024)
-    let first = cache.prepare(for: "# First\n\n| A | B |\n| :--- | ---: |\n| 1 | 2 |")
-    let firstAgain = cache.cached(for: first.source)
-    #expect(firstAgain === first)
-
-    _ = cache.prepare(for: "Second message")
-    _ = cache.prepare(for: "Third message")
-    #expect(cache.cached(for: first.source) == nil)
-    #expect(cache.cached(for: "Second message") != nil)
-    #expect(cache.cached(for: "Third message") != nil)
-  }
-
   @Test("Response image presence check detects URLs and data URIs without decoding payloads")
   func responseImagePresenceCheck() {
     #expect(!ResponseImageScanner.hasImageCandidates(in: "Plain markdown with [link](https://example.com)"))

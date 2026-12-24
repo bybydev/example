@@ -1,5 +1,5 @@
 {
-  "originHash" : "314c3c17b198920cdbbdc505fea8c24eadcd0784218cd39e890c5f08a357dba2",
+  "originHash" : "005d8d573e1e8e6a3441516b0057cd21cbe38deb02a80833935f0d8abfbad0d6",
   "pins" : [
     {
       "identity" : "appfoundation",
@@ -38,15 +38,6 @@
       }
     },
     {
-      "identity" : "latexswiftui",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hoangbkit/LaTeXSwiftUI",
-      "state" : {
-        "revision" : "a626808a293ecbc13382673f616700dde7af9b34",
-        "version" : "2.0.3"
-      }
-    },
-    {
       "identity" : "macappfoundation",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hoangbkit/MacAppFoundation",
@@ -56,21 +47,12 @@
       }
     },
     {
-      "identity" : "mathjaxswift",
+      "identity" : "swatex",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/colinc86/MathJaxSwift",
+      "location" : "https://github.com/PhraseHQ/SwaTex.git",
       "state" : {
-        "revision" : "00e9c3df6b1c82031c7fe3785028f3d21c0d73ba",
-        "version" : "3.5.0"
-      }
-    },
-    {
-      "identity" : "networkimage",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/gonzalezreal/NetworkImage",
-      "state" : {
-        "revision" : "2849f5323265386e200484b0d0f896e73c3411b9",
-        "version" : "6.0.1"
+        "revision" : "153738a2bcdcb62450ead9ab292989e3de0a449f",
+        "version" : "0.6.0"
       }
     },
     {
@@ -78,17 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-cmark",
       "state" : {
-        "revision" : "924936d0427cb25a61169739a7660230bffa6ea6",
-        "version" : "0.8.0"
-      }
-    },
-    {
-      "identity" : "swift-html-entities",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Kitura/swift-html-entities",
-      "state" : {
-        "revision" : "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
-        "version" : "4.0.1"
+        "revision" : "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "version" : "0.9.0"
       }
     },
     {
@@ -101,21 +74,12 @@
       }
     },
     {
-      "identity" : "swift-markdown-ui",
+      "identity" : "swift-markdown",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/gonzalezreal/swift-markdown-ui",
+      "location" : "https://github.com/swiftlang/swift-markdown.git",
       "state" : {
-        "revision" : "5f613358148239d0292c0cef674a3c2314737f9e",
-        "version" : "2.4.1"
-      }
-    },
-    {
-      "identity" : "swiftdraw",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swhitty/SwiftDraw",
-      "state" : {
-        "revision" : "184372f0b9ca3f2b416e51e869ca93cfaed5c8a9",
-        "version" : "0.30.0"
+        "revision" : "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43",
+        "version" : "0.9.0"
       }
     },
     {

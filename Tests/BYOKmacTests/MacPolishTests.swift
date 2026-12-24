@@ -9,69 +9,6 @@ import Testing
 
 @Suite("macOS minor polish guards and helpers")
 struct MacPolishTests {
-  // MARK: - Code Block Collapse Policy
-
-  @Test("Code block collapse thresholds match macOS polish contract")
-  func codeBlockThresholds() {
-    #expect(MacHighlightedCodeBlock.collapseLineThreshold == 18)
-    #expect(MacHighlightedCodeBlock.collapseCharacterThreshold == 1_800)
-  }
-
-  @Test("Short code blocks stay uncollapsed")
-  func codeBlockShortContentUncollapsed() {
-    let shortCode = (1...18).map { "let line\($0) = \($0)" }.joined(separator: "\n")
-    let preview = MacHighlightedCodeBlock.preview(for: shortCode, isExpanded: false)
-    #expect(!preview.isLong)
-    #expect(preview.displayedContent == shortCode)
-    #expect(preview.lineCount == 18)
-  }
-
-  @Test("Code blocks exceeding 1,800 characters collapse even on a single line")
-  func codeBlockCharacterCapCollapse() {
-    let atLimit = String(repeating: "a", count: 1_800)
-    let atLimitPreview = MacHighlightedCodeBlock.preview(for: atLimit, isExpanded: false)
-    #expect(!atLimitPreview.isLong)
-    #expect(atLimitPreview.displayedContent == atLimit)
-
-    let overLimit = String(repeating: "x", count: 1_801)
-    let collapsed = MacHighlightedCodeBlock.preview(for: overLimit, isExpanded: false)
-    #expect(collapsed.isLong)
-    #expect(collapsed.displayedContent == String(repeating: "x", count: 1_800))
-    #expect(collapsed.toggleLabel == "Show all")
-
-    let expanded = MacHighlightedCodeBlock.preview(for: overLimit, isExpanded: true)
-    #expect(expanded.isLong)
-    #expect(expanded.displayedContent == overLimit)
-    #expect(expanded.toggleLabel == "Show less")
-  }
-
-  @Test("Code blocks exceeding 18 lines collapse with line-count toggle and character cap")
-  func codeBlockLineCapCollapse() {
-    let lines = (1...25).map { "line \($0)" }.joined(separator: "\n")
-    let collapsed = MacHighlightedCodeBlock.preview(for: lines, isExpanded: false)
-    #expect(collapsed.isLong)
-    #expect(collapsed.lineCount == 25)
-    #expect(collapsed.toggleLabel == "Show all 25 lines")
-    let expectedPrefix = (1...18).map { "line \($0)" }.joined(separator: "\n")
-    #expect(collapsed.displayedContent == expectedPrefix)
-
-    let expanded = MacHighlightedCodeBlock.preview(for: lines, isExpanded: true)
-    #expect(expanded.displayedContent == lines)
-    #expect(expanded.toggleLabel == "Show less")
-
-    let streaming = MacHighlightedCodeBlock.preview(for: lines, isExpanded: false, isStreaming: true)
-    #expect(streaming.displayedContent == lines)
-  }
-
-  @Test("Code blocks exceeding both line and character limits enforce both caps")
-  func codeBlockCombinedLineAndCharacterCap() {
-    let longLines = (1...20).map { _ in String(repeating: "b", count: 200) }.joined(separator: "\n")
-    let collapsed = MacHighlightedCodeBlock.preview(for: longLines, isExpanded: false)
-    #expect(collapsed.isLong)
-    #expect(!collapsed.displayedContent.hasSuffix("\n…"))
-    #expect(collapsed.displayedContent.count == 1_800)
-  }
-
   // MARK: - Connection URL Validation
 
   @Test("Empty URL is not flagged as an inline error and resolves built-in defaults")

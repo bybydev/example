@@ -3314,7 +3314,7 @@ struct MacMCPInteractionStack: View {
   }
 }
 
-private struct MacMCPApprovalCard: View {
+struct MacMCPApprovalCard: View {
   let request: MCPToolApprovalRequest
   let resolve: (MCPToolApprovalDecision) -> Void
 
@@ -3580,7 +3580,7 @@ enum MacMCPElicitationFormSupport {
   }
 }
 
-private struct MacMCPElicitationCard: View {
+struct MacMCPElicitationCard: View {
   let request: MCPElicitationRequest
   let resolve: (MCPElicitationDecision) -> Void
 
@@ -4032,8 +4032,11 @@ struct MacMCPToolRunningCard: View {
           Button {
             showingInspector = true
           } label: {
-            Image(systemName: "arrow.up.left.and.arrow.down.right")
-              .font(.system(size: 10.5, weight: .medium))
+            Image("timeline.expand")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 12, height: 12)
               .foregroundStyle(isInspectHovered ? theme.textPrimary : theme.textMuted)
               .frame(width: 22, height: 22)
               .background(
@@ -4093,8 +4096,11 @@ struct MacMCPToolRunningCard: View {
     HStack(spacing: 6) {
       Group {
         if waitingForApproval {
-          Image(systemName: "hand.raised")
-            .font(.system(size: 11, weight: .semibold))
+          Image("timeline.approval")
+            .renderingMode(.template)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 13, height: 13)
             .foregroundStyle(Color.orange)
         } else {
           ProgressView()
@@ -4115,8 +4121,11 @@ struct MacMCPToolRunningCard: View {
         .lineLimit(1)
         .layoutPriority(1)
 
-      Image(systemName: "chevron.right")
-        .font(.system(size: 10, weight: .semibold))
+      Image("timeline.chevron.right")
+        .renderingMode(.template)
+        .resizable()
+        .aspectRatio(contentMode: .fit)
+        .frame(width: 10.5, height: 10.5)
         .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
         .rotationEffect(.degrees(expanded ? 90 : 0))
     }
@@ -4196,8 +4205,11 @@ struct MacToolResultCard: View {
           Button {
             showingInspector = true
           } label: {
-            Image(systemName: "arrow.up.left.and.arrow.down.right")
-              .font(.system(size: 10.5, weight: .medium))
+            Image("timeline.expand")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 12, height: 12)
               .foregroundStyle(isInspectHovered ? theme.textPrimary : theme.textMuted)
               .frame(width: 22, height: 22)
               .background(
@@ -4233,8 +4245,11 @@ struct MacToolResultCard: View {
 
   private var headerLabel: some View {
     HStack(spacing: 6) {
-      Image(systemName: "wrench.and.screwdriver")
-        .font(.system(size: 11, weight: .semibold))
+      Image("timeline.tool")
+        .renderingMode(.template)
+        .resizable()
+        .aspectRatio(contentMode: .fit)
+        .frame(width: 13, height: 13)
         .foregroundStyle(
           failed
             ? Color.orange
@@ -4249,9 +4264,12 @@ struct MacToolResultCard: View {
         .truncationMode(.tail)
 
       if failed {
-        HStack(spacing: 3) {
-          Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 10.5, weight: .semibold))
+        HStack(spacing: 3.5) {
+          Image("timeline.warning")
+            .renderingMode(.template)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 11.5, height: 11.5)
             .accessibilityHidden(true)
           Text("Failed")
             .font(.caption.weight(.medium))
@@ -4261,8 +4279,11 @@ struct MacToolResultCard: View {
         .layoutPriority(1)
       }
 
-      Image(systemName: "chevron.right")
-        .font(.system(size: 10, weight: .semibold))
+      Image("timeline.chevron.right")
+        .renderingMode(.template)
+        .resizable()
+        .aspectRatio(contentMode: .fit)
+        .frame(width: 10.5, height: 10.5)
         .foregroundStyle(isHeaderHovered || expanded ? theme.textPrimary : theme.textMuted)
         .rotationEffect(.degrees(expanded ? 90 : 0))
     }

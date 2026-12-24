@@ -202,43 +202,6 @@ final class MacScrollWheelRoutingTests: XCTestCase {
     XCTAssertEqual(host.frame.height, 110, accuracy: 0.5)
   }
 
-  func testDisplayMathInputCollapsesMultiLineAlignedBlocksAndPreservesComments() {
-    let aligned = """
-      \\begin{aligned}
-      \\text{Attention}(Q, K, V) &= \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right) V \\\\
-      \\mathcal{L}_{\\text{CE}} &= -\\frac{1}{N} \\sum_{i=1}^{N} \\log p_\\theta(y_i \\mid x_i)
-      \\end{aligned}
-      """
-    let rendered = MacMathAnswerView.renderedDisplayInput(for: aligned)
-    XCTAssertTrue(rendered.hasPrefix("$$\\begin{aligned} "))
-    XCTAssertTrue(rendered.hasSuffix(" \\end{aligned}$$"))
-    XCTAssertFalse(rendered.contains("\n"))
-
-    let escapedPercent = "50\\% \\\\\n100\\%"
-    XCTAssertEqual(
-      MacMathAnswerView.renderedDisplayInput(for: escapedPercent),
-      "$$50\\% \\\\ 100\\%$$"
-    )
-
-    let withComment = "x = 1 % comment\ny = 2"
-    XCTAssertEqual(
-      MacMathAnswerView.renderedDisplayInput(for: withComment),
-      "$$x = 1 % comment\ny = 2$$"
-    )
-
-    let topLevelAlign = "\\begin{align}\nx &= 1 \\\\\ny &= 2\n\\end{align}"
-    XCTAssertEqual(
-      MacMathAnswerView.renderedDisplayInput(for: topLevelAlign),
-      "\\begin{align} x &= 1 \\\\ y &= 2 \\end{align}"
-    )
-
-    let topLevelEquation = "\\begin{equation*}\nE = mc^2\n\\end{equation*}"
-    XCTAssertEqual(
-      MacMathAnswerView.renderedDisplayInput(for: topLevelEquation),
-      "\\begin{equation*} E = mc^2 \\end{equation*}"
-    )
-  }
-
   func testHorizontalTableScrollRequiresShift() {
     XCTAssertFalse(MacScrollWheelRouting.usesHorizontalTableScroll(modifierFlags: []))
     XCTAssertTrue(MacScrollWheelRouting.usesHorizontalTableScroll(modifierFlags: [.shift]))

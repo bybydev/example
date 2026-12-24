@@ -69,8 +69,10 @@ jobs:
       - name: Cache SwiftPM build artifacts
         uses: actions/cache@v4
         with:
-          path: .build
-          key: byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          path: |
+            .build
+            Packages/BYOKChatRenderer/.build
+          key: byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Package.swift', 'Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved') }}
           restore-keys: |
             byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-
 
@@ -79,6 +81,12 @@ jobs:
         run: |
           set -euo pipefail
           swift test
+
+      - name: Run chat renderer package tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          swift test --package-path Packages/BYOKChatRenderer
 
       - name: Ensure XcodeGen is installed
         shell: bash
@@ -99,7 +107,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/BYOKchat-SourcePackages
-          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Package.swift', 'Package.resolved') }}
+          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Package.swift', 'Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved') }}
           restore-keys: |
             byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-
 

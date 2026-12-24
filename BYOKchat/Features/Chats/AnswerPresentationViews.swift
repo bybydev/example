@@ -1,8 +1,8 @@
 import AppFoundation
 import BeautifulMermaid
+import CryptoKit
 import Foundation
 import Highlighter
-import LaTeXSwiftUI
 import SafariServices
 import SwiftUI
 import UIKit
@@ -56,121 +56,7 @@ enum HighlightedCodeBlockSupport {
   }
 }
 
-struct HighlightedCodeBlock: View {
-  let language: String?
-  let content: String
-  var isComplete: Bool = true
-  var findQuery: String = ""
-  var activeFindOccurrence: Int? = nil
-
-  @Environment(\.appFoundationTheme) private var theme
-  @Environment(\.colorScheme) private var colorScheme
-  @ScaledMetric(relativeTo: .callout) private var codeFontSize: CGFloat = 14
-  @State private var isExpanded = false
-  @State private var showFullScreen = false
-
-  private var languageLabel: String {
-    let value = language?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-    return value.isEmpty ? "CODE" : value.uppercased()
-  }
-
-  var body: some View {
-    let autoExpandedForFind = !isExpanded
-      && !findQuery.isEmpty
-      && ChatInChatFindSupport.containsMatch(in: content, query: findQuery)
-    let preview = HighlightedCodeBlockSupport.preview(
-      for: content,
-      isExpanded: isExpanded || autoExpandedForFind
-    )
-
-    VStack(spacing: 0) {
-      header
-
-      Rectangle()
-        .fill(theme.borderColor)
-        .frame(height: 0.5)
-
-      ScrollView(.horizontal) {
-        HighlightedCodeText(
-          code: preview.displayedContent,
-          language: language,
-          colorScheme: colorScheme,
-          fontSize: codeFontSize,
-          isComplete: isComplete,
-          findQuery: findQuery,
-          activeFindOccurrence: activeFindOccurrence
-        )
-        .padding(14)
-      }
-      .scrollIndicators(.visible)
-
-      if preview.isLong && !autoExpandedForFind {
-        Rectangle()
-          .fill(theme.borderColor)
-          .frame(height: 0.5)
-
-        Button {
-          withAnimation(.snappy(duration: 0.2)) { isExpanded.toggle() }
-        } label: {
-          Label(
-            preview.toggleLabel,
-            systemImage: isExpanded ? "chevron.up" : "chevron.down"
-          )
-          .font(.system(size: 12, weight: .semibold))
-          .frame(maxWidth: .infinity)
-          .frame(height: 40)
-          .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(theme.secondaryForegroundColor)
-      }
-    }
-    .background(theme.surfaceColor)
-    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-    .overlay(
-      RoundedRectangle(cornerRadius: 16, style: .continuous)
-        .stroke(theme.borderColor, lineWidth: 0.75)
-    )
-    .shadow(color: theme.appearance.shadow.color.opacity(0.3), radius: 8, y: 3)
-    .sheet(isPresented: $showFullScreen) {
-      FullScreenCodeView(language: language, content: content)
-    }
-  }
-
-  private var header: some View {
-    HStack(spacing: 4) {
-      Circle()
-        .fill(theme.accentColor)
-        .frame(width: 6, height: 6)
-
-      Text(languageLabel)
-        .font(.system(size: 11, weight: .semibold, design: .monospaced))
-        .foregroundStyle(theme.secondaryForegroundColor)
-        .lineLimit(1)
-        .padding(.leading, 4)
-
-      Spacer(minLength: 8)
-
-      Button("Open Full Screen", systemImage: "arrow.up.left.and.arrow.down.right") {
-        showFullScreen = true
-      }
-      .labelStyle(.iconOnly)
-      .frame(width: 40, height: 38)
-      .contentShape(Rectangle())
-
-      CopyButton(text: content, accessibilityTitle: "Copy Code", size: .compact)
-    }
-    .font(.system(size: 13, weight: .semibold))
-    .foregroundStyle(theme.secondaryForegroundColor)
-    .buttonStyle(.plain)
-    .padding(.leading, 13)
-    .padding(.trailing, 4)
-    .frame(minHeight: 42)
-    .background(theme.elevatedSurfaceColor)
-  }
-}
-
-private struct HighlightedCodeText: View {
+struct HighlightedCodeText: View {
   private struct RenderKey: Equatable {
     let code: String
     let language: String?
@@ -355,7 +241,7 @@ private actor SyntaxHighlighting {
   }
 }
 
-private struct FullScreenCodeView: View {
+struct FullScreenCodeView: View {
   let language: String?
   let content: String
 
@@ -387,114 +273,6 @@ private struct FullScreenCodeView: View {
           Button("Done") { dismiss() }
         }
       }
-    }
-  }
-}
-
-struct MathAnswerView: View {
-  let expression: String
-  var isComplete = true
-
-  @Environment(\.appFoundationTheme) private var theme
-  @ScaledMetric(relativeTo: .body) private var mathFontSize: CGFloat = 16
-
-  private nonisolated static let topLevelDisplayEnvironments: Set<String> = [
-    "equation", "equation*",
-    "align", "align*",
-    "gather", "gather*",
-    "multline", "multline*",
-    "flalign", "flalign*",
-    "alignat", "alignat*",
-  ]
-
-  /// Normalizes display math for `LaTeXSwiftUI`:
-  /// - Collapses newlines in multi-line blocks when there are no unescaped `%`
-  ///   TeX comments.
-  /// - Avoids wrapping standalone top-level display environments (`align`,
-  ///   `equation`, `gather`, `multline`, etc.) in `$$...$$`, which MathJax
-  ///   rejects with "Erroneous nesting of equation structures".
-  nonisolated static func renderedDisplayInput(for expression: String) -> String {
-    let trimmed = expression.trimmingCharacters(in: .whitespacesAndNewlines)
-    let normalized: String
-    if (trimmed.contains("\n") || trimmed.contains("\r")), !hasUnescapedTeXComment(in: trimmed) {
-      normalized = trimmed
-        .split(whereSeparator: \.isNewline)
-        .map { $0.trimmingCharacters(in: .whitespaces) }
-        .filter { !$0.isEmpty }
-        .joined(separator: " ")
-    } else {
-      normalized = trimmed
-    }
-
-    if isStandaloneTopLevelDisplayEnvironment(normalized) {
-      return normalized
-    }
-    return "$$\(normalized)$$"
-  }
-
-  private nonisolated static func isStandaloneTopLevelDisplayEnvironment(_ text: String) -> Bool {
-    guard text.hasPrefix("\\begin{") else { return false }
-    let nameStart = text.index(text.startIndex, offsetBy: 7)
-    guard let closeBrace = text[nameStart...].firstIndex(of: "}") else { return false }
-    let envName = String(text[nameStart..<closeBrace])
-    guard topLevelDisplayEnvironments.contains(envName) else { return false }
-    return text.hasSuffix("\\end{\(envName)}")
-  }
-
-  private nonisolated static func hasUnescapedTeXComment(in text: String) -> Bool {
-    var backslashCount = 0
-    for character in text {
-      if character == "\\" {
-        backslashCount += 1
-        continue
-      }
-      if character == "%", backslashCount % 2 == 0 {
-        return true
-      }
-      backslashCount = 0
-    }
-    return false
-  }
-
-  var body: some View {
-    if isComplete {
-      let renderedInput = Self.renderedDisplayInput(for: expression)
-      LaTeX(renderedInput)
-        .blockMode(.blockViews)
-        .renderingStyle(.redactedOriginal)
-        .renderingAnimation(.easeOut(duration: 0.18))
-        .errorMode(.original)
-        .imageRenderingMode(.template)
-        .imageAccessibility(.sre)
-        .font(.system(size: mathFontSize))
-        .foregroundStyle(theme.primaryForegroundColor)
-        .frame(maxWidth: .infinity, alignment: .center)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 14)
-        .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-          RoundedRectangle(cornerRadius: 14, style: .continuous)
-            .stroke(theme.borderColor, lineWidth: 0.75)
-        )
-        .id(LaTeXRenderIdentity(text: renderedInput, fontSize: mathFontSize))
-    } else {
-      VStack(alignment: .leading, spacing: 6) {
-        Text("MATH")
-          .font(.system(size: 10, weight: .semibold, design: .monospaced))
-          .foregroundStyle(theme.secondaryForegroundColor)
-        Text(expression)
-          .font(.system(size: max(13, mathFontSize * 0.84), design: .monospaced))
-          .foregroundStyle(theme.primaryForegroundColor)
-          .fixedSize(horizontal: false, vertical: true)
-      }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(.horizontal, 12)
-      .padding(.vertical, 12)
-      .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-      .overlay(
-        RoundedRectangle(cornerRadius: 14, style: .continuous)
-          .stroke(theme.borderColor, lineWidth: 0.75)
-      )
     }
   }
 }
@@ -830,295 +608,7 @@ enum MermaidDiagramSupport {
   }
 }
 
-struct MermaidAnswerView: View {
-  let source: String
-  var isComplete: Bool = true
-
-  @Environment(\.appFoundationTheme) private var theme
-  @Environment(\.colorScheme) private var colorScheme
-  @ScaledMetric(relativeTo: .callout) private var sourceFontSize: CGFloat = 13
-  @State private var parseError: Error?
-  @State private var diagramBounds = CGRect.zero
-  @State private var cardWidth: CGFloat = 340
-  @State private var showFullScreen = false
-  @State private var showSource = false
-  @State private var isSourceExpanded = false
-
-  var body: some View {
-    let analysis = MermaidDiagramSupport.analyze(source)
-    let canRenderDiagram = isComplete && !analysis.isEmpty && analysis.unsupportedKindName == nil && parseError == nil
-    let inlineTheme = MermaidDiagramSupport.diagramTheme(
-      from: theme,
-      colorScheme: colorScheme,
-      canvas: .inlineCard
-    )
-    let availableDiagramWidth = max(160, cardWidth - 16)
-    let diagramHeight = MermaidDiagramSupport.inlineHeight(
-      for: diagramBounds,
-      availableWidth: availableDiagramWidth
-    )
-    let isScaledDown = diagramBounds.width > availableDiagramWidth * 1.15
-
-    VStack(spacing: 0) {
-      header(analysis: analysis, canRenderDiagram: canRenderDiagram)
-
-      Rectangle().fill(theme.borderColor).frame(height: 0.5)
-
-      if !isComplete {
-        streamingBody
-      } else if analysis.isEmpty {
-        Text("Empty diagram block.")
-          .font(.footnote)
-          .foregroundStyle(theme.secondaryForegroundColor)
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(14)
-      } else if let unsupportedKindName = analysis.unsupportedKindName {
-        unsupportedBody(kindName: unsupportedKindName)
-      } else if let parseError {
-        errorBody(error: parseError)
-      } else if showSource {
-        collapsibleSourceBody(content: source)
-      } else {
-        // BeautifulMermaid exposes the diagram's natural pixel size through
-        // intrinsicContentSize. Under the transcript's ideal-size passes that
-        // value escapes as this block's reported width, widening the message
-        // column and pushing sibling code blocks past the screen edge — pin
-        // the representable to an explicit slot so only the offered proposal
-        // reaches layout.
-        ZStack(alignment: .bottomTrailing) {
-          GeometryReader { proxy in
-            MermaidDiagramView(
-              source: analysis.renderSource,
-              theme: inlineTheme,
-              parseError: $parseError,
-              diagramBounds: $diagramBounds
-            )
-            .frame(width: proxy.size.width, height: proxy.size.height)
-          }
-          .frame(height: diagramHeight)
-          .padding(8)
-
-          if isScaledDown {
-            Label("Tap to zoom", systemImage: "plus.magnifyingglass")
-              .font(.system(size: 11, weight: .semibold))
-              .foregroundStyle(theme.secondaryForegroundColor)
-              .padding(.horizontal, 9)
-              .padding(.vertical, 5)
-              .background(
-                theme.elevatedSurfaceColor.opacity(0.92),
-                in: Capsule()
-              )
-              .overlay(
-                Capsule()
-                  .stroke(theme.borderColor, lineWidth: 0.6)
-              )
-              .padding(10)
-              .allowsHitTesting(false)
-          }
-        }
-        .contentShape(Rectangle())
-        .onTapGesture {
-          showFullScreen = true
-        }
-        .accessibilityAddTraits(.isButton)
-        .accessibilityLabel("\(analysis.displayTitle). Double tap to open full screen and zoom.")
-      }
-    }
-    .background(theme.surfaceColor)
-    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-    .overlay(
-      RoundedRectangle(cornerRadius: 16, style: .continuous)
-        .stroke(parseError != nil ? Color.red.opacity(0.38) : theme.borderColor, lineWidth: 0.75)
-    )
-    .shadow(color: theme.appearance.shadow.color.opacity(0.28), radius: 8, y: 3)
-    .onGeometryChange(for: CGFloat.self) { proxy in
-      proxy.size.width
-    } action: { newWidth in
-      if newWidth > 1, abs(newWidth - cardWidth) > 1 {
-        cardWidth = newWidth
-      }
-    }
-    .onChange(of: source) { _, _ in
-      parseError = nil
-      diagramBounds = .zero
-      showSource = false
-      isSourceExpanded = false
-    }
-    .onChange(of: isComplete) { _, complete in
-      if complete {
-        parseError = nil
-        diagramBounds = .zero
-      }
-    }
-    .sheet(isPresented: $showFullScreen) {
-      FullScreenMermaidView(source: source, analysis: analysis)
-    }
-  }
-
-  private func header(
-    analysis: MermaidDiagramSupport.Analysis,
-    canRenderDiagram: Bool
-  ) -> some View {
-    HStack(spacing: 4) {
-      Image(systemName: "point.3.connected.trianglepath.dotted")
-        .font(.system(size: 11, weight: .semibold))
-        .foregroundStyle(theme.accentColor)
-        .accessibilityHidden(true)
-
-      Text(analysis.headerLabel)
-        .font(.system(size: 11, weight: .semibold, design: .monospaced))
-        .foregroundStyle(theme.secondaryForegroundColor)
-        .lineLimit(1)
-        .padding(.leading, 3)
-
-      Spacer(minLength: 8)
-
-      if canRenderDiagram {
-        Button(
-          showSource ? "Show Diagram" : "Show Source",
-          systemImage: showSource ? "eye" : "chevron.left.forwardslash.chevron.right"
-        ) {
-          withAnimation(.snappy(duration: 0.2)) {
-            showSource.toggle()
-          }
-        }
-        .labelStyle(.iconOnly)
-        .frame(width: 36, height: 38)
-        .contentShape(Rectangle())
-      }
-
-      Button("Open Full Screen", systemImage: "arrow.up.left.and.arrow.down.right") {
-        showFullScreen = true
-      }
-      .labelStyle(.iconOnly)
-      .frame(width: 36, height: 38)
-      .contentShape(Rectangle())
-      .disabled(!canRenderDiagram)
-      .opacity(canRenderDiagram ? 1 : 0.35)
-
-      CopyButton(text: source, accessibilityTitle: "Copy Mermaid Source", size: .compact)
-    }
-    .font(.system(size: 13, weight: .semibold))
-    .foregroundStyle(theme.secondaryForegroundColor)
-    .buttonStyle(.plain)
-    .padding(.leading, 13)
-    .padding(.trailing, 4)
-    .frame(minHeight: 42)
-    .background(theme.elevatedSurfaceColor)
-  }
-
-  private var streamingBody: some View {
-    VStack(alignment: .leading, spacing: 10) {
-      HStack(spacing: 8) {
-        ProgressView().controlSize(.small)
-        Text("Rendering diagram…")
-          .font(.caption.weight(.medium))
-          .foregroundStyle(theme.secondaryForegroundColor)
-      }
-      if !source.isEmpty {
-        ScrollView([.horizontal, .vertical]) {
-          Text(source)
-            .font(.system(size: sourceFontSize, design: .monospaced))
-            .foregroundStyle(theme.secondaryForegroundColor)
-            .fixedSize(horizontal: true, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .frame(maxHeight: 160)
-      }
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .padding(14)
-  }
-
-  private func unsupportedBody(kindName: String) -> some View {
-    VStack(alignment: .leading, spacing: 0) {
-      HStack(alignment: .top, spacing: 8) {
-        Image(systemName: "info.circle.fill")
-          .font(.subheadline)
-          .foregroundStyle(theme.accentColor)
-        VStack(alignment: .leading, spacing: 2) {
-          Text("\(kindName) aren’t supported for preview yet")
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(theme.primaryForegroundColor)
-          Text("You can still copy or inspect the Mermaid source below.")
-            .font(.caption)
-            .foregroundStyle(theme.secondaryForegroundColor)
-        }
-      }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(14)
-
-      Rectangle().fill(theme.borderColor).frame(height: 0.5)
-
-      collapsibleSourceBody(content: source)
-    }
-  }
-
-  private func errorBody(error: Error) -> some View {
-    VStack(alignment: .leading, spacing: 0) {
-      VStack(alignment: .leading, spacing: 6) {
-        HStack(spacing: 8) {
-          Image(systemName: "exclamationmark.triangle.fill")
-            .font(.subheadline)
-            .foregroundStyle(Color.red)
-          Text("Could not render this diagram")
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(theme.primaryForegroundColor)
-        }
-        Text(error.localizedDescription)
-          .font(.caption)
-          .foregroundStyle(theme.secondaryForegroundColor)
-          .textSelection(.enabled)
-      }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(14)
-
-      Rectangle().fill(theme.borderColor).frame(height: 0.5)
-
-      collapsibleSourceBody(content: source)
-    }
-  }
-
-  @ViewBuilder
-  private func collapsibleSourceBody(content: String) -> some View {
-    let preview = HighlightedCodeBlockSupport.preview(for: content, isExpanded: isSourceExpanded)
-
-    VStack(spacing: 0) {
-      ScrollView(.horizontal) {
-        Text(preview.displayedContent)
-          .font(.system(size: sourceFontSize, design: .monospaced))
-          .foregroundStyle(theme.primaryForegroundColor)
-          .textSelection(.enabled)
-          .fixedSize(horizontal: true, vertical: true)
-          .padding(14)
-      }
-      .scrollIndicators(.visible)
-
-      if preview.isLong {
-        Rectangle()
-          .fill(theme.borderColor)
-          .frame(height: 0.5)
-
-        Button {
-          withAnimation(.snappy(duration: 0.2)) { isSourceExpanded.toggle() }
-        } label: {
-          Label(
-            preview.toggleLabel,
-            systemImage: isSourceExpanded ? "chevron.up" : "chevron.down"
-          )
-          .font(.system(size: 12, weight: .semibold))
-          .frame(maxWidth: .infinity)
-          .frame(height: 40)
-          .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(theme.secondaryForegroundColor)
-      }
-    }
-  }
-}
-
-private struct FullScreenMermaidView: View {
+struct FullScreenMermaidView: View {
   private enum ViewMode {
     case diagram
     case source
@@ -1389,6 +879,228 @@ private struct FullScreenMermaidView: View {
   }
 }
 
+// MARK: - Source Favicons & Editorial Sources Sheet
+
+private actor IOSSourceFaviconLoadCoordinator {
+  static let shared = IOSSourceFaviconLoadCoordinator()
+
+  private var inFlight: [String: Task<Data?, Never>] = [:]
+
+  func load(
+    key: String,
+    operation: @escaping @Sendable () async -> Data?
+  ) async -> Data? {
+    if let existing = inFlight[key] {
+      return await existing.value
+    }
+    let task = Task(priority: .utility) {
+      await operation()
+    }
+    inFlight[key] = task
+    let result = await task.value
+    inFlight.removeValue(forKey: key)
+    return result
+  }
+}
+
+@MainActor
+private enum IOSSourceFaviconMemoryCache {
+  private static let storage: NSCache<NSString, UIImage> = {
+    let cache = NSCache<NSString, UIImage>()
+    cache.countLimit = 256
+    return cache
+  }()
+
+  static func image(forHost rawHost: String) -> UIImage? {
+    let host = IOSSourceFaviconStore.normalizedHost(rawHost)
+    guard !host.isEmpty else { return nil }
+    return storage.object(forKey: host as NSString)
+  }
+
+  static func store(_ image: UIImage, forHost rawHost: String) {
+    let host = IOSSourceFaviconStore.normalizedHost(rawHost)
+    guard !host.isEmpty else { return }
+    storage.setObject(image, forKey: host as NSString)
+  }
+}
+
+private nonisolated enum IOSSourceFaviconStore {
+  private static let maxDiskFiles = 400
+
+  static func normalizedHost(_ rawHost: String) -> String {
+    var host = rawHost.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    if host.hasPrefix("www.") {
+      host = String(host.dropFirst(4))
+    }
+    return host
+  }
+
+  private static func diskKey(for host: String) -> String {
+    SHA256.hash(data: Data(host.utf8))
+      .prefix(16)
+      .map { String(format: "%02x", $0) }
+      .joined()
+  }
+
+  private static var cacheDirectory: URL? {
+    FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)
+      .first?
+      .appendingPathComponent("BYOKchat-Favicons", isDirectory: true)
+  }
+
+  private static func fileURL(for host: String) -> URL? {
+    cacheDirectory?.appendingPathComponent("\(diskKey(for: host)).png", isDirectory: false)
+  }
+
+  static func loadImageData(forHost rawHost: String) async -> Data? {
+    let host = normalizedHost(rawHost)
+    guard !host.isEmpty, host.contains(".") else { return nil }
+
+    return await IOSSourceFaviconLoadCoordinator.shared.load(key: host) {
+      if let fileURL = fileURL(for: host),
+        let diskData = try? Data(contentsOf: fileURL),
+        !diskData.isEmpty
+      {
+        return diskData
+      }
+
+      var components = URLComponents()
+      components.scheme = "https"
+      components.host = "www.google.com"
+      components.path = "/s2/favicons"
+      components.queryItems = [
+        URLQueryItem(name: "domain", value: host),
+        URLQueryItem(name: "sz", value: "64"),
+      ]
+      guard let url = components.url else { return nil }
+
+      var request = URLRequest(url: url)
+      request.timeoutInterval = 8
+      guard let (bytes, response) = try? await URLSession.shared.data(for: request),
+        let http = response as? HTTPURLResponse,
+        (200..<300).contains(http.statusCode),
+        !bytes.isEmpty,
+        bytes.count <= 512 * 1_024
+      else { return nil }
+
+      if let contentType = http.value(forHTTPHeaderField: "Content-Type")?.lowercased(),
+        contentType.hasPrefix("text/html")
+      {
+        return nil
+      }
+
+      if let directory = cacheDirectory, let targetURL = fileURL(for: host) {
+        Task.detached(priority: .background) {
+          let fm = FileManager.default
+          try? fm.createDirectory(at: directory, withIntermediateDirectories: true)
+          try? bytes.write(to: targetURL, options: .atomic)
+          pruneDiskCacheIfNeeded(in: directory)
+        }
+      }
+      return bytes
+    }
+  }
+
+  private static func pruneDiskCacheIfNeeded(in directory: URL) {
+    let fm = FileManager.default
+    let keys: [URLResourceKey] = [.contentModificationDateKey, .isRegularFileKey]
+    guard let urls = try? fm.contentsOfDirectory(
+      at: directory,
+      includingPropertiesForKeys: keys,
+      options: [.skipsHiddenFiles]
+    ), urls.count > maxDiskFiles else {
+      return
+    }
+    let sorted = urls.compactMap { url -> (URL, Date)? in
+      guard let values = try? url.resourceValues(forKeys: Set(keys)),
+        values.isRegularFile == true
+      else { return nil }
+      return (url, values.contentModificationDate ?? .distantPast)
+    }.sorted { $0.1 < $1.1 }
+
+    let excess = sorted.count - maxDiskFiles
+    guard excess > 0 else { return }
+    for (url, _) in sorted.prefix(excess) {
+      try? fm.removeItem(at: url)
+    }
+  }
+}
+
+private struct SourceFaviconView: View {
+  let host: String
+  let siteName: String
+  var size: CGFloat = 20
+
+  @Environment(\.appFoundationTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+  @State private var image: UIImage?
+
+  init(host: String, siteName: String, size: CGFloat = 20) {
+    self.host = host
+    self.siteName = siteName
+    self.size = size
+    _image = State(initialValue: IOSSourceFaviconMemoryCache.image(forHost: host))
+  }
+
+  private var monogramLetter: String {
+    if let first = siteName.first(where: { $0.isLetter || $0.isNumber }) {
+      return String(first).uppercased()
+    }
+    return "•"
+  }
+
+  private var monogramTint: Color {
+    let palette: [Color] = [
+      .blue, .indigo, .teal, .orange, .pink, .purple,
+    ]
+    let hash = host.lowercased().utf8.reduce(0) { ($0 &* 31) &+ Int($1) }
+    return palette[abs(hash) % palette.count]
+  }
+
+  var body: some View {
+    Group {
+      if let image {
+        Image(uiImage: image)
+          .resizable()
+          .interpolation(.high)
+          .scaledToFill()
+          .frame(width: size, height: size)
+          .background(colorScheme == .dark ? Color.white.opacity(0.92) : Color.white)
+          .clipShape(Circle())
+          .overlay(
+            Circle()
+              .stroke(theme.borderColor.opacity(0.65), lineWidth: 0.5)
+          )
+      } else {
+        Text(monogramLetter)
+          .font(.system(size: max(9.5, size * 0.52), weight: .semibold, design: .rounded))
+          .foregroundStyle(monogramTint)
+          .frame(width: size, height: size)
+          .background(monogramTint.opacity(colorScheme == .dark ? 0.2 : 0.12), in: Circle())
+          .overlay(
+            Circle()
+              .stroke(monogramTint.opacity(0.22), lineWidth: 0.5)
+          )
+      }
+    }
+    .accessibilityHidden(true)
+    .task(id: host) {
+      if let cached = IOSSourceFaviconMemoryCache.image(forHost: host) {
+        image = cached
+        return
+      }
+      guard let data = await IOSSourceFaviconStore.loadImageData(forHost: host),
+        !Task.isCancelled,
+        let decoded = UIImage(data: data),
+        decoded.size.width > 0,
+        decoded.size.height > 0
+      else { return }
+      IOSSourceFaviconMemoryCache.store(decoded, forHost: host)
+      image = decoded
+    }
+  }
+}
+
 struct AnswerSourcesSheet: View {
   let sources: [AnswerSource]
   var title: String = "Sources"
@@ -1396,70 +1108,176 @@ struct AnswerSourcesSheet: View {
   @Environment(\.appFoundationTheme) private var theme
   @Environment(\.dismiss) private var dismiss
   @State private var browserDestination: BrowserDestination?
+  @State private var copiedAll = false
+  @State private var copyFeedbackRevision = 0
 
   var body: some View {
-    NavigationStack {
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(alignment: .center, spacing: 12) {
+        Text(title)
+          .font(.system(size: 15.5, weight: .semibold))
+          .foregroundStyle(theme.secondaryForegroundColor)
+
+        Spacer(minLength: 8)
+
+        if !sources.isEmpty {
+          Button {
+            copyAllURLs()
+          } label: {
+            Image(systemName: copiedAll ? "checkmark" : "doc.on.doc")
+              .font(.system(size: 13.5, weight: .medium))
+              .foregroundStyle(copiedAll ? theme.accentColor : theme.secondaryForegroundColor)
+              .frame(width: 30, height: 30)
+              .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel("Copy all source links")
+        }
+
+        Button {
+          dismiss()
+        } label: {
+          Image(systemName: "xmark")
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .frame(width: 30, height: 30)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Close")
+      }
+      .padding(.horizontal, 20)
+      .padding(.top, 18)
+      .padding(.bottom, 10)
+
+      Rectangle()
+        .fill(theme.borderColor.opacity(0.55))
+        .frame(height: 0.5)
+
       ScrollView {
-        VStack(alignment: .leading, spacing: 9) {
+        LazyVStack(alignment: .leading, spacing: 0) {
           ForEach(Array(sources.enumerated()), id: \.element.id) { index, source in
-            Button {
-              guard AnswerContentParser.isValidBrowsableURL(source.url) else { return }
-              browserDestination = BrowserDestination(url: source.url)
-            } label: {
-              HStack(spacing: 11) {
-                Text("\(index + 1)")
-                  .font(.system(size: 11, weight: .bold, design: .rounded))
-                  .foregroundStyle(theme.accentColor)
-                  .frame(width: 26, height: 26)
-                  .background(theme.accentColor.opacity(0.12), in: Circle())
+            sourceRow(source, index: index)
 
-                VStack(alignment: .leading, spacing: 2) {
-                  Text(source.displayTitle)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(theme.primaryForegroundColor)
-                    .lineLimit(1)
-                  Text(source.host)
-                    .font(.system(size: 12))
-                    .foregroundStyle(theme.secondaryForegroundColor)
-                    .lineLimit(1)
-                }
-
-                Spacer(minLength: 8)
-
-                Image(systemName: "arrow.up.right")
-                  .font(.system(size: 12, weight: .semibold))
-                  .foregroundStyle(theme.secondaryForegroundColor)
-              }
-              .padding(.horizontal, 11)
-              .frame(minHeight: 48)
-              .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-              .overlay(
-                RoundedRectangle(cornerRadius: 13, style: .continuous)
-                  .stroke(theme.borderColor, lineWidth: 0.6)
-              )
+            if index < sources.count - 1 {
+              Rectangle()
+                .fill(theme.borderColor.opacity(0.5))
+                .frame(height: 0.5)
+                .padding(.horizontal, 20)
             }
-            .buttonStyle(.plain)
           }
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-      }
-      .background(theme.backgroundColor.ignoresSafeArea())
-      .navigationTitle(title)
-      .navigationBarTitleDisplayMode(.inline)
-      .toolbar {
-        ToolbarItem(placement: .cancellationAction) {
-          Button("Close") { dismiss() }
-        }
+        .padding(.bottom, 20)
       }
     }
+    .background(theme.backgroundColor.ignoresSafeArea())
     .presentationDetents([.medium, .large])
     .presentationDragIndicator(.visible)
     .sheet(item: $browserDestination) { destination in
       InAppBrowserView(url: destination.url)
         .ignoresSafeArea()
     }
+    .task(id: copyFeedbackRevision) {
+      guard copyFeedbackRevision > 0 else { return }
+      try? await Task.sleep(for: .seconds(1.4))
+      guard !Task.isCancelled else { return }
+      withAnimation(.easeOut(duration: 0.16)) {
+        copiedAll = false
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func sourceRow(_ source: AnswerSource, index: Int) -> some View {
+    let trimmedSnippet = source.snippet?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let secondaryText: String? = {
+      if let trimmedSnippet, !trimmedSnippet.isEmpty {
+        return trimmedSnippet
+      }
+      if source.hasDistinctTitle {
+        if let path = source.displayPath {
+          return "\(source.host)\(path)"
+        }
+        return source.host
+      }
+      return source.displayPath
+    }()
+
+    Button {
+      guard AnswerContentParser.isValidBrowsableURL(source.url) else { return }
+      browserDestination = BrowserDestination(url: source.url)
+    } label: {
+      VStack(alignment: .leading, spacing: 6) {
+        HStack(alignment: .center, spacing: 8) {
+          SourceFaviconView(
+            host: source.host,
+            siteName: source.displaySiteName,
+            size: 20
+          )
+
+          Text(source.displaySiteName)
+            .font(.system(size: 14, weight: .medium))
+            .foregroundStyle(theme.primaryForegroundColor.opacity(0.88))
+            .lineLimit(1)
+
+          Spacer(minLength: 8)
+
+          if sources.count > 1 {
+            Text("\(index + 1)")
+              .font(.system(size: 11.5, weight: .medium, design: .rounded))
+              .monospacedDigit()
+              .foregroundStyle(theme.secondaryForegroundColor.opacity(0.6))
+          }
+        }
+
+        Text(source.displayTitle)
+          .font(.system(size: 16, weight: .medium))
+          .foregroundStyle(theme.primaryForegroundColor)
+          .lineSpacing(2)
+          .lineLimit(3)
+          .multilineTextAlignment(.leading)
+
+        if let secondaryText, !secondaryText.isEmpty {
+          Text(secondaryText)
+            .font(.system(size: 13.5))
+            .foregroundStyle(theme.secondaryForegroundColor)
+            .lineSpacing(1.5)
+            .lineLimit(trimmedSnippet?.isEmpty == false ? 2 : 1)
+            .truncationMode(trimmedSnippet?.isEmpty == false ? .tail : .middle)
+            .multilineTextAlignment(.leading)
+            .padding(.top, 1)
+        }
+      }
+      .padding(.horizontal, 20)
+      .padding(.vertical, 15)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .contextMenu {
+      Button("Open", systemImage: "safari") {
+        guard AnswerContentParser.isValidBrowsableURL(source.url) else { return }
+        browserDestination = BrowserDestination(url: source.url)
+      }
+      Button("Copy Link", systemImage: "doc.on.doc") {
+        UIPasteboard.general.string = source.url.absoluteString
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+      }
+      ShareLink(item: source.url) {
+        Label("Share", systemImage: "square.and.arrow.up")
+      }
+    }
+  }
+
+  private func copyAllURLs() {
+    let payload = sources.map(\.url.absoluteString).joined(separator: "\n")
+    guard !payload.isEmpty else { return }
+    UIPasteboard.general.string = payload
+    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    withAnimation(.easeOut(duration: 0.16)) {
+      copiedAll = true
+    }
+    copyFeedbackRevision += 1
   }
 }
 

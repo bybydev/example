@@ -273,7 +273,10 @@ enum BYOKSeedDataService {
 
     let conversationSpecs: [BYOKSeedFixtures.SeedConversationSpec] = switch configuration.preset {
     case .rendererTest:
-      [BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now)]
+      [
+        BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now),
+        BYOKSeedFixtures.markdownTortureTestConversation(referenceDate: now),
+      ]
     case .showcase:
       BYOKSeedFixtures.allConversations(referenceDate: now)
     case .uiTest:

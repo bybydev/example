@@ -65,6 +65,17 @@ enum MacDeveloperTools {
           ),
           .destination(
             FoundationDeveloperDestination(
+              id: "native-renderer",
+              title: "Native Chat Renderer",
+              systemImage: "bolt.horizontal.fill"
+            ) {
+              MacNativeRendererDevTab(model: model)
+                .padding(16)
+                .background(MacDesignTokens.Colors.canvas)
+            }
+          ),
+          .destination(
+            FoundationDeveloperDestination(
               id: "provider-console",
               title: "Provider Console",
               systemImage: "terminal"
@@ -854,15 +865,23 @@ private struct MacSeedDataTab: View {
       VStack(alignment: .leading, spacing: 16) {
         GroupBox("Quick Renderer Stress Test") {
           VStack(alignment: .leading, spacing: 10) {
-            Text("One-click non-destructive seed (replaces prior copy by title) for \"\(BYOKSeedFixtures.rendererAllInOneTitle)\" — 10 realistic turns testing every chat renderer subsystem.")
+            Text("One-click non-destructive seed (replaces prior copy by title) for \"\(BYOKSeedFixtures.rendererAllInOneTitle)\" or \"\(BYOKSeedFixtures.markdownTortureTestTitle)\".")
               .font(.caption)
               .foregroundStyle(MacDesignTokens.Colors.textMuted)
 
-            Button("Seed Renderer All-in-One Chat", systemImage: "sparkles.rectangle.stack.fill") {
-              Task { await seedRendererAllInOneChat() }
+            HStack(spacing: 10) {
+              Button("Seed Renderer All-in-One Chat", systemImage: "sparkles.rectangle.stack.fill") {
+                Task { await seedQuickConversation(BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: Date())) }
+              }
+              .buttonStyle(MacActionButtonStyle(.primary))
+              .disabled(isWorking || model.coreServices == nil)
+
+              Button("Seed Markdown Feature Torture Test", systemImage: "doc.richtext.fill") {
+                Task { await seedQuickConversation(BYOKSeedFixtures.markdownTortureTestConversation(referenceDate: Date())) }
+              }
+              .buttonStyle(MacActionButtonStyle(.secondary))
+              .disabled(isWorking || model.coreServices == nil)
             }
-            .buttonStyle(MacActionButtonStyle(.primary))
-            .disabled(isWorking || model.coreServices == nil)
           }
           .padding(8)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -1010,13 +1029,16 @@ private struct MacSeedDataTab: View {
     case .fullWorkspace:
       BYOKSeedFixtures.allConversations(referenceDate: now)
     case .rendererOnly:
-      [BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now)]
+      [
+        BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now),
+        BYOKSeedFixtures.markdownTortureTestConversation(referenceDate: now),
+      ]
     case .minimal:
       BYOKSeedFixtures.minimalConversations(referenceDate: now)
     }
   }
 
-  private func seedRendererAllInOneChat() async {
+  private func seedQuickConversation(_ spec: BYOKSeedFixtures.SeedConversationSpec) async {
     guard let services = model.coreServices else { return }
     isWorking = true
     statusMessage = nil
@@ -1026,7 +1048,6 @@ private struct MacSeedDataTab: View {
     do {
       let now = Date()
       let target = resolvedSeedTarget()
-      let spec = BYOKSeedFixtures.rendererAllInOneConversation(referenceDate: now)
       let conversationID = try await upsertSeedConversation(
         spec,
         offsetIndex: 0,

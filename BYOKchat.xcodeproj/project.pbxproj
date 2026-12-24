@@ -21,11 +21,12 @@
 		0BCD9717E3B376F7FA05B7BA /* BYOKScreenshotScenes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EE68F80290685E2392165FC /* BYOKScreenshotScenes.swift */; };
 		0C25E3E4814D846EB27A1F9D /* WebAccessSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84465D432C2FFE817F3A62E4 /* WebAccessSettingsView.swift */; };
 		0CB9CA3122B4074597B8D969 /* MacAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9280CD914D46581F0E63F31F /* MacAnalyticsView.swift */; };
+		0D75E57FBAB4CFAEFB27DBB0 /* MacExperimentalNativeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA2FE5007B35F818901431C /* MacExperimentalNativeRenderer.swift */; };
+		0E1246DA1F2BA8303EEA1CF1 /* ExperimentalNativeTranscriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73573CB6D55A25157751E5F0 /* ExperimentalNativeTranscriptView.swift */; };
 		0E47A89AFEE6987FDF03185D /* BYOKchatProviderCore in Frameworks */ = {isa = PBXBuildFile; productRef = 564ED9BA70C0558D8AA4D178 /* BYOKchatProviderCore */; };
 		0E6DCE850F3EC2DE25EE9301 /* MacScrollWheelRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB26880DA7569FA9FD82D05 /* MacScrollWheelRoutingTests.swift */; };
 		0EE7845FB862550C61C0382F /* MacProAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758BD5651A5FCFCBCB76143D /* MacProAccessTests.swift */; };
 		105C5A8146CBA5B571B11EBA /* ReasoningSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53BF1A4153B3163E0D752C3B /* ReasoningSheet.swift */; };
-		1124B06BA57F6AC3D8314604 /* MarkdownMessageContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71A69FB1227CF1DFCB65B69 /* MarkdownMessageContent.swift */; };
 		11CBCAB6326CC41E38E7CF55 /* MacMessageDetailsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00DADF0C1D8CB22EA940E538 /* MacMessageDetailsTests.swift */; };
 		1227B8902774110633BEFBC7 /* MacProviderWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 822D6E635E9457C8D0214E23 /* MacProviderWorkspaceView.swift */; };
 		12797523ECA9F8D97CD1FA06 /* LibraryAttachmentPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D10CF9F6562C14374879B7E /* LibraryAttachmentPickerView.swift */; };
@@ -52,13 +53,10 @@
 		23BFAFE8314FB91BE8321D1A /* MacMenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C08B0F499A67433D9F070D /* MacMenuBarController.swift */; };
 		23D45AB124014CCEA82C5B89 /* DataPortabilityModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6917F738425B6EA1106051CB /* DataPortabilityModel.swift */; };
 		245989096BBAB351EFB004F8 /* AnswerPresentationViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08483D21EA533D25BF6FC80B /* AnswerPresentationViews.swift */; };
-		245AE66B22D3D9D40DA98595 /* MacSwiftUITypeAliases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10205360D9BE7C875FF8981B /* MacSwiftUITypeAliases.swift */; };
 		2596ACE7C0BB4455EF811CC8 /* TelemetryLogDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6802AA997CB41BFE9380FCBC /* TelemetryLogDetailView.swift */; };
 		2683903E065DED17C52C345E /* MemoryManagementModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F31A31A526C229DA4AAD7FC /* MemoryManagementModel.swift */; };
-		26BDE7ADBEA3236A2876136A /* MacAnswerContentParseCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55C46F41ABFCF738196BC205 /* MacAnswerContentParseCache.swift */; };
 		26DDF189FAFCE28C8615A67B /* StarterPreviewViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AEFDCABB2157C97B57A8BE /* StarterPreviewViews.swift */; };
 		28AF2925D4F75657D56455F0 /* MCPServerCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FED6AFA95CB3B961D3BED1 /* MCPServerCatalogTests.swift */; };
-		2A3D937610BEDE353F15531A /* MacStreamingAnswerRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6068195DF1CF1A8D5B24091F /* MacStreamingAnswerRendererTests.swift */; };
 		2A41E9740902C9F04ABF8F87 /* MCPChatToolRuntimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D2080AEBB6F5835C09B463 /* MCPChatToolRuntimeTests.swift */; };
 		2C6939A5FCC9023D2E9D09FA /* XAIResponsesAdapterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F2445CCA262B63C97C81C0E /* XAIResponsesAdapterTests.swift */; };
 		2D622995C1CBFFE6FEEEE4E7 /* MacBackupRestoreWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63BD39EF09A02D62A60480AC /* MacBackupRestoreWizardView.swift */; };
@@ -67,13 +65,12 @@
 		316ED389C01A3B217B9FD1EE /* MacRichMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990FE4D2A0FB21035913336F /* MacRichMessageView.swift */; };
 		31F5C3DCA2DE59F1396728C4 /* MacAdditionalHeadersSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 398F21BAC22DB87624032A23 /* MacAdditionalHeadersSection.swift */; };
 		3202822231D0B3FE44FBBD3B /* MacAttachmentWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 611F199EF5895E9B669C9FEC /* MacAttachmentWorkflowTests.swift */; };
-		34532C0714FBD182688ED3EC /* BeautifulMermaid in Frameworks */ = {isa = PBXBuildFile; productRef = 4AD14FAFAB899BD4DB961901 /* BeautifulMermaid */; };
-		371D06CA8793A1A7F693856C /* LaTeXSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = D5FD1CA7F6410853FE45BA37 /* LaTeXSwiftUI */; };
+		34532C0714FBD182688ED3EC /* BYOKChatRendererUIKit in Frameworks */ = {isa = PBXBuildFile; productRef = C8A8FEB81C02EE481D28A601 /* BYOKChatRendererUIKit */; };
+		371D06CA8793A1A7F693856C /* BYOKChatRendererCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1CE33F15FD226117C889FDB3 /* BYOKChatRendererCore */; };
 		37236D49CB027A3B3A415F2A /* TelemetryDiagnosticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58AD8A2FAB771A3CA1D76A1D /* TelemetryDiagnosticsTests.swift */; };
 		3810C748AD9C9754E097E3E1 /* ConversationRuntimeAndCompatibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939D4D1067ABC6D3D8DF8482 /* ConversationRuntimeAndCompatibilityTests.swift */; };
 		382E84B7665CE0E80D809543 /* ResponseImageSaveSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EBAD4B8002432E639B3F56E /* ResponseImageSaveSheet.swift */; };
 		3B8C15E10BD0CD5176D6088B /* XAIResponsesToolContinuationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDEC67F5EBF64C296C978653 /* XAIResponsesToolContinuationTests.swift */; };
-		3B926DFD4F98D76A190D0AAD /* MacStreamingAnswerRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3C8D7B65CF2B8F0627A191F /* MacStreamingAnswerRenderer.swift */; };
 		3C1D35EF9139C6B07DAE7EEF /* MacProviderModel+Attachments.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0959649DCE8BD16C304F1F /* MacProviderModel+Attachments.swift */; };
 		3C28B72B89E9F266063A8EC1 /* XAIReasoningCompatibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D29404442AF8FCB3FD27A83 /* XAIReasoningCompatibilityTests.swift */; };
 		3E925629146A28628BC2A1A5 /* MacStreamAccumulatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E38F028C0D29B115808FEC /* MacStreamAccumulatorTests.swift */; };
@@ -85,21 +82,20 @@
 		456D2880CD147BF76453465A /* MacArtifactPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F4AF13B4E517BF551412066 /* MacArtifactPreviewView.swift */; };
 		4812608BB5868837FAD7D95F /* ChatView+Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = A539DA1482A5E95030F5AD50 /* ChatView+Content.swift */; };
 		48238E9167950D14530C5A7C /* MacProviderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBEA2D700B0ACB27507A6C8 /* MacProviderModel.swift */; };
-		4851A8D326CCCCADA7E4560B /* MacStreamingRenderedContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EBB438751B19E42D805560A /* MacStreamingRenderedContentView.swift */; };
 		489407CDB48CCFD30BFDFEC0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EE73D293A7A14460256C7E90 /* Assets.xcassets */; };
 		497D718325987FAA18B81542 /* MacPendingAttachmentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0337473A79F30B4D8B9EAA8F /* MacPendingAttachmentStore.swift */; };
 		4B59413243CBBA32F1E533FC /* ProviderConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C87D03ADB8D15F396E785F7C /* ProviderConsoleView.swift */; };
 		4BEB1DF5FB29A9E46A46AAE0 /* AttachmentBlobStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A0C412341E13C011AE7C91 /* AttachmentBlobStoreTests.swift */; };
-		4BF7B9BE5005DDE158A658C1 /* Highlighter in Frameworks */ = {isa = PBXBuildFile; productRef = D4B0C9ED2FC878B00A68C9C8 /* Highlighter */; };
+		4BF7B9BE5005DDE158A658C1 /* BeautifulMermaid in Frameworks */ = {isa = PBXBuildFile; productRef = 4AD14FAFAB899BD4DB961901 /* BeautifulMermaid */; };
 		4CC71E057371E9702301F1AA /* TelemetryAnalyticsLoadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51FF83BBA2BFE331E5CD1688 /* TelemetryAnalyticsLoadTests.swift */; };
 		4DCA445AC1AEFD1874A224CF /* MacDeveloperToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D0842EC01CA0EBA1027C97C /* MacDeveloperToolsView.swift */; };
 		4E5C45A02877A25033A9C5EB /* Swift6CorrectnessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54E1E1920241DE164CA6D96F /* Swift6CorrectnessTests.swift */; };
-		4FB16A1C233258FD7EB91017 /* Highlighter in Frameworks */ = {isa = PBXBuildFile; productRef = 8E533A2C7E8710F1144C0F09 /* Highlighter */; };
+		4FB16A1C233258FD7EB91017 /* BeautifulMermaid in Frameworks */ = {isa = PBXBuildFile; productRef = D2F88C38AF412FDA0074CB43 /* BeautifulMermaid */; };
 		500966B63C523B025DD1E68A /* ResponseImageScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A619588F52136172191C90B7 /* ResponseImageScanner.swift */; };
 		5042C7483EC9DD202851488F /* MacDiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48172978D9D3032C4C151C0A /* MacDiagnosticsView.swift */; };
 		50A8CDA2D3CE343DD96490B2 /* UsageBillingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD515A809767BC0A29A1EB70 /* UsageBillingTests.swift */; };
 		51122A70A82D67ECB62D96C7 /* TelemetryDiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699CACE9B87228D9590D5E7D /* TelemetryDiagnosticsView.swift */; };
-		51A0E648F3C68A3F293C5DA8 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 9F7E331B1B0E5072DAA8BCBC /* MarkdownUI */; };
+		51A0E648F3C68A3F293C5DA8 /* Highlighter in Frameworks */ = {isa = PBXBuildFile; productRef = D4B0C9ED2FC878B00A68C9C8 /* Highlighter */; };
 		58B84036986D5B6D7C810D61 /* MacDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2335DF972D258FFDB0830354 /* MacDesignTokens.swift */; };
 		593EE815919AFCBFC0524DA0 /* DataPortabilityTransactionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C23F4C8665EE94303BF5CB1 /* DataPortabilityTransactionTests.swift */; };
 		5B55CDC31C830D48382A911D /* ChatRuntimeTelemetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12B6AD28FE4B072BA1C53E60 /* ChatRuntimeTelemetryTests.swift */; };
@@ -121,6 +117,7 @@
 		6F168B662F2EDF4D85613F02 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 95591C20C763E5B80CF2B26B /* PrivacyInfo.xcprivacy */; };
 		700EA4A5D8A5EE830975111D /* MacTranscriptScrollPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D2C269D303BD36378E7BAE /* MacTranscriptScrollPolicyTests.swift */; };
 		7016082A0F32EF2F4ACC9AE4 /* BYOKPurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 306EAAD3FB0CA304C7C78E97 /* BYOKPurchaseStore.swift */; };
+		723DE20C2713042B705F1040 /* MarkdownTableAndImageSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E1AED4EE585D98AA10CBD8 /* MarkdownTableAndImageSupport.swift */; };
 		73B0E5B0B445ACD757182BD2 /* ProjectWorkspaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03CB5C9E7F5C561AC39CA425 /* ProjectWorkspaceTests.swift */; };
 		73CBA00F863FF540CE771C1B /* BYOKVoiceInput in Frameworks */ = {isa = PBXBuildFile; productRef = FCABFADA4228E4ACF528BF80 /* BYOKVoiceInput */; };
 		741DDA835090C3F8ACFCA85D /* MacChatSessionModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D189E47FBD91336F8D4DDD3 /* MacChatSessionModelTests.swift */; };
@@ -146,7 +143,7 @@
 		86C406A862FEF3954325924F /* HTTPHeaderValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7984B93CF19667C7A46FC788 /* HTTPHeaderValidationTests.swift */; };
 		8744A518745F45A07BD1B3E0 /* LibraryThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89967C536BE6E0636A9B2817 /* LibraryThumbnailView.swift */; };
 		88706BAB90FB49466122859A /* UsageAnalyticsModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DE42342BF36E69D9BD587F5 /* UsageAnalyticsModelTests.swift */; };
-		88E574887F90E7E602A62CC2 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 26C991057A51671DFE93B721 /* MarkdownUI */; };
+		88E574887F90E7E602A62CC2 /* Highlighter in Frameworks */ = {isa = PBXBuildFile; productRef = 8E533A2C7E8710F1144C0F09 /* Highlighter */; };
 		8B9DE192981C82CA4842DD6C /* MacChatSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EDDBA98751163E686A199BF /* MacChatSettingsView.swift */; };
 		8C5C41CCFDBDAE6C8872199D /* MacStartupRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 879070E7F276C85E209DD656 /* MacStartupRecoveryTests.swift */; };
 		8D9CD8150A0DAE41AB87ED2D /* UsageAnalyticsChartCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D1A3DDF5CCCC0A536C33025 /* UsageAnalyticsChartCard.swift */; };
@@ -170,7 +167,7 @@
 		9932C2AF10C56BC79A3DAF0E /* XAIResponsesPricingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D796664718B6749891B407F3 /* XAIResponsesPricingTests.swift */; };
 		99383EEAF264E660331ED0B9 /* MacMemorySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6623A1B016B41EEA2746842E /* MacMemorySettingsView.swift */; };
 		998B4354628126A40416EC00 /* MCPDataPortabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77577B693F36728AE6383FE8 /* MCPDataPortabilityTests.swift */; };
-		999B8F04D02A47A231D25D98 /* BeautifulMermaid in Frameworks */ = {isa = PBXBuildFile; productRef = D2F88C38AF412FDA0074CB43 /* BeautifulMermaid */; };
+		999B8F04D02A47A231D25D98 /* BYOKChatRendererAppKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4AB7C5B9E422E1996FCC4AF8 /* BYOKChatRendererAppKit */; };
 		99C6CBD0062FF654A11214AE /* BYOKchatThemes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C1FCD12634395DF775B663 /* BYOKchatThemes.swift */; };
 		A13F259D086752D1D2711DD2 /* SSEDecoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F12BBE5DF4BC58124A4962 /* SSEDecoderTests.swift */; };
 		A14FB582B25EB7896AA241D4 /* MacDataAndSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B37DC45F7A0902E0CD1E359 /* MacDataAndSettingsTests.swift */; };
@@ -220,11 +217,10 @@
 		CC397D99BAFDD382C30635F0 /* MacQuickChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C8B85BE3C9CF2A2450B2B6 /* MacQuickChatTests.swift */; };
 		CDEDDEA1B20DBBD7EC38698B /* ChatPromptsPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21852995A735F6355040A050 /* ChatPromptsPickerView.swift */; };
 		CE8905E6E2BB0C771EA17364 /* TelemetryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABFB2870CEA9EF52A2EAC59 /* TelemetryStoreTests.swift */; };
-		CEA776CBF55294B519D08EA9 /* MacMarkdownMessageContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AFF68D481D27633C90818A5 /* MacMarkdownMessageContent.swift */; };
 		CF0105419A39C69099A542D3 /* NativeProviderAdapterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D6C68BC16333CDA5B9B8805 /* NativeProviderAdapterTests.swift */; };
 		D007456C851BAE0692602094 /* MacProjectsWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56B08BF9EBBF2F207D901D0 /* MacProjectsWorkspaceView.swift */; };
 		D258FA98508EC13DF2ADE347 /* MacCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD9AFDDC2422CD7E57D2582 /* MacCommands.swift */; };
-		D2B36F39A111DF7FA29B659E /* LaTeXSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = F78B593A19B9845685D057AE /* LaTeXSwiftUI */; };
+		D2B36F39A111DF7FA29B659E /* BYOKChatRendererCore in Frameworks */ = {isa = PBXBuildFile; productRef = 92C204F3EBA04A31606F5D59 /* BYOKChatRendererCore */; };
 		D33ED72F6FEB5BB04731C738 /* StarterPreviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC708F3C13FD2601FF3E3EE /* StarterPreviewTests.swift */; };
 		D37A41FE15A9B3061C13427B /* ConnectionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C910D6C49E3F964675F0D6B8 /* ConnectionEditorView.swift */; };
 		D3D0A11411AF21A8EDE0E1E0 /* MacAppFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 7E2891C80FF3E194EC772AC4 /* MacAppFoundation */; };
@@ -264,6 +260,7 @@
 		F234162144D1B5148FC5CB83 /* ToolCallingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E60BA3294AC623AC13D5163 /* ToolCallingTests.swift */; };
 		F24AF2D535441A6655A10D70 /* CopyButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B386E92FA64B86D87443FE50 /* CopyButton.swift */; };
 		F2A85934F2D25659C6663084 /* MacAnalyticsCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC8E8330A429B918B8A9C6B3 /* MacAnalyticsCharts.swift */; };
+		F2EC30D94B5CB039822593CF /* MacTranscriptModalsAndSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161DA1D2622C7B3118970050 /* MacTranscriptModalsAndSupport.swift */; };
 		F33C56AE07EA124C78863249 /* MacStorageEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B37502188CC0B05F303BD8 /* MacStorageEnvironment.swift */; };
 		F3B3A6DBFAC78AB8E8618185 /* MacTargetLabelFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0D59BDC790C8113084B94F /* MacTargetLabelFormatter.swift */; };
 		F3B9564E142B42989CE10DA0 /* MacAnalyticsGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4BDCD9AFD3A74A4937B1CC0 /* MacAnalyticsGateView.swift */; };
@@ -322,19 +319,20 @@
 		08EAD4629069B95CDA010D08 /* SidebarDestinationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarDestinationViews.swift; sourceTree = "<group>"; };
 		0901EF8FFB7B2CFFE5E4CB4F /* ConnectionComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionComponents.swift; sourceTree = "<group>"; };
 		0AEE6DD8C36C1DBFD8D51B1F /* MacResponseImageScannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacResponseImageScannerTests.swift; sourceTree = "<group>"; };
+		0B05A41EF624D7ACA9185182 /* BYOKChatRenderer */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BYOKChatRenderer; path = Packages/BYOKChatRenderer; sourceTree = SOURCE_ROOT; };
 		0B3F669306A3056D4826DCBF /* ConversationHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationHistoryTests.swift; sourceTree = "<group>"; };
 		0D13C18C6F47D8761BE50EE0 /* MacStreamAccumulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStreamAccumulator.swift; sourceTree = "<group>"; };
 		0D32040F9EEF2D469F9E599D /* MacAnswerSourcesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAnswerSourcesSheet.swift; sourceTree = "<group>"; };
 		0E5397B5FEF8930722DDFAF7 /* MacMCPViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMCPViews.swift; sourceTree = "<group>"; };
 		0F2930DD9C5F447605DCFBEC /* BYOKOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKOnboardingView.swift; sourceTree = "<group>"; };
 		0F7A2EC4E025354E7D7EAC02 /* MacMarkdownTableAlignmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMarkdownTableAlignmentTests.swift; sourceTree = "<group>"; };
-		10205360D9BE7C875FF8981B /* MacSwiftUITypeAliases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSwiftUITypeAliases.swift; sourceTree = "<group>"; };
 		1067E3742B4C2BCFEE6E7B5A /* LibraryImageViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryImageViewerView.swift; sourceTree = "<group>"; };
 		10C8B85BE3C9CF2A2450B2B6 /* MacQuickChatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacQuickChatTests.swift; sourceTree = "<group>"; };
 		12B6AD28FE4B072BA1C53E60 /* ChatRuntimeTelemetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRuntimeTelemetryTests.swift; sourceTree = "<group>"; };
 		1326DD8D58B2F5DF3C57E1AD /* AttachmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentTests.swift; sourceTree = "<group>"; };
 		13DD745B8429A547A06C55D9 /* ProviderTransportSecurityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderTransportSecurityTests.swift; sourceTree = "<group>"; };
 		147FDA57BC9BC0599B9F7FA6 /* DeveloperSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperSettingsSection.swift; sourceTree = "<group>"; };
+		161DA1D2622C7B3118970050 /* MacTranscriptModalsAndSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTranscriptModalsAndSupport.swift; sourceTree = "<group>"; };
 		1986AD144F62CD6570446E41 /* MacLiveMessagePresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacLiveMessagePresentationTests.swift; sourceTree = "<group>"; };
 		199FDED70D63E09181FE7EFA /* ChatSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSidebarView.swift; sourceTree = "<group>"; };
 		1A9F83EF4825EF047C0B36EB /* MacTranscriptRendererSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTranscriptRendererSupport.swift; sourceTree = "<group>"; };
@@ -369,8 +367,8 @@
 		39673452C80B5CBB936B8615 /* StorageEnvironmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageEnvironmentTests.swift; sourceTree = "<group>"; };
 		398F21BAC22DB87624032A23 /* MacAdditionalHeadersSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAdditionalHeadersSection.swift; sourceTree = "<group>"; };
 		39D9E1A556DE05C56A7C407A /* ChatManagementModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatManagementModel.swift; sourceTree = "<group>"; };
+		3DA2FE5007B35F818901431C /* MacExperimentalNativeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacExperimentalNativeRenderer.swift; sourceTree = "<group>"; };
 		3EBAD4B8002432E639B3F56E /* ResponseImageSaveSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResponseImageSaveSheet.swift; sourceTree = "<group>"; };
-		3EBB438751B19E42D805560A /* MacStreamingRenderedContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStreamingRenderedContentView.swift; sourceTree = "<group>"; };
 		42D2080AEBB6F5835C09B463 /* MCPChatToolRuntimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCPChatToolRuntimeTests.swift; sourceTree = "<group>"; };
 		4382B79CD1D452BC6B3BEC3C /* BYOKToastCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKToastCenter.swift; sourceTree = "<group>"; };
 		4385A8F564BE91DE118ED12A /* UsageFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageFormatting.swift; sourceTree = "<group>"; };
@@ -396,7 +394,6 @@
 		53BF1A4153B3163E0D752C3B /* ReasoningSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasoningSheet.swift; sourceTree = "<group>"; };
 		54E1E1920241DE164CA6D96F /* Swift6CorrectnessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Swift6CorrectnessTests.swift; sourceTree = "<group>"; };
 		54FB77061EB125728EBC6F36 /* VoiceInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceInputTests.swift; sourceTree = "<group>"; };
-		55C46F41ABFCF738196BC205 /* MacAnswerContentParseCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAnswerContentParseCache.swift; sourceTree = "<group>"; };
 		5641606BEF4AB0D1BDDD80A9 /* CameraCaptureSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCaptureSupport.swift; sourceTree = "<group>"; };
 		573091EAB7426F41341F5032 /* MacLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacLibraryView.swift; sourceTree = "<group>"; };
 		5779F45BE5492D7D1659DE93 /* ChatContextManagementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatContextManagementTests.swift; sourceTree = "<group>"; };
@@ -409,7 +406,6 @@
 		5EB221613E5E37407DAF6036 /* BYOKProAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKProAccessTests.swift; sourceTree = "<group>"; };
 		5F1AD6232C947D2EDD8E799F /* MacMarkdownTableAlignment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMarkdownTableAlignment.swift; sourceTree = "<group>"; };
 		5F90A0F096ABBC721BD6361E /* ThemedSegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemedSegmentedControl.swift; sourceTree = "<group>"; };
-		6068195DF1CF1A8D5B24091F /* MacStreamingAnswerRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStreamingAnswerRendererTests.swift; sourceTree = "<group>"; };
 		611F199EF5895E9B669C9FEC /* MacAttachmentWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAttachmentWorkflowTests.swift; sourceTree = "<group>"; };
 		6342E1A5B15A996E64D8BC36 /* PromptsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptsSettingsView.swift; sourceTree = "<group>"; };
 		635C7B5E3B1965293EF40973 /* ModelCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelCatalogTests.swift; sourceTree = "<group>"; };
@@ -422,7 +418,6 @@
 		699CACE9B87228D9590D5E7D /* TelemetryDiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryDiagnosticsView.swift; sourceTree = "<group>"; };
 		69C8D8EBFD0D78DB3F70577E /* WebSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSearchTests.swift; sourceTree = "<group>"; };
 		69FC4066F07CA30E394EBFF9 /* ChatContextWindowKindTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatContextWindowKindTests.swift; sourceTree = "<group>"; };
-		6AFF68D481D27633C90818A5 /* MacMarkdownMessageContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMarkdownMessageContent.swift; sourceTree = "<group>"; };
 		6B0B1E6C2F141A8C1C01F883 /* PricingContextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PricingContextTests.swift; sourceTree = "<group>"; };
 		6C11F4A415D246450CAFE7ED /* MacProviderLogos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacProviderLogos.swift; sourceTree = "<group>"; };
 		6D0842EC01CA0EBA1027C97C /* MacDeveloperToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacDeveloperToolsView.swift; sourceTree = "<group>"; };
@@ -430,6 +425,7 @@
 		6F31A31A526C229DA4AAD7FC /* MemoryManagementModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryManagementModel.swift; sourceTree = "<group>"; };
 		728A86DAB307D55AC10B1F30 /* ConversationPortabilityRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationPortabilityRegressionTests.swift; sourceTree = "<group>"; };
 		734A22A22060A2EE5DCF2E55 /* MacAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAppModel.swift; sourceTree = "<group>"; };
+		73573CB6D55A25157751E5F0 /* ExperimentalNativeTranscriptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExperimentalNativeTranscriptView.swift; sourceTree = "<group>"; };
 		758BD5651A5FCFCBCB76143D /* MacProAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacProAccessTests.swift; sourceTree = "<group>"; };
 		75C08B0F499A67433D9F070D /* MacMenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMenuBarController.swift; sourceTree = "<group>"; };
 		76B37502188CC0B05F303BD8 /* MacStorageEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStorageEnvironment.swift; sourceTree = "<group>"; };
@@ -505,10 +501,10 @@
 		BDFD4B26E72E48DB125F24EF /* ChatManagementModel+Portability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatManagementModel+Portability.swift"; sourceTree = "<group>"; };
 		BFD278A599509229392F2A4C /* MacUTType+Markdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MacUTType+Markdown.swift"; sourceTree = "<group>"; };
 		C0F59292A4A8B4A14DE2C6DB /* CameraPhotoProcessorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPhotoProcessorTests.swift; sourceTree = "<group>"; };
+		C3E1AED4EE585D98AA10CBD8 /* MarkdownTableAndImageSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTableAndImageSupport.swift; sourceTree = "<group>"; };
 		C4930E59F858A37EC45DB65A /* ConnectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionsView.swift; sourceTree = "<group>"; };
 		C544EAAC9074A72D3FA46695 /* RunJSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunJSTests.swift; sourceTree = "<group>"; };
 		C6466049C66CBCD21F0A550C /* UsageAnalyticsTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageAnalyticsTypes.swift; sourceTree = "<group>"; };
-		C71A69FB1227CF1DFCB65B69 /* MarkdownMessageContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownMessageContent.swift; sourceTree = "<group>"; };
 		C7B7919BE29A9F9A73B34B85 /* MacQuickChatModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacQuickChatModel.swift; sourceTree = "<group>"; };
 		C7EA10A7D3FF4AFB0085C10B /* MacMemoryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMemoryModel.swift; sourceTree = "<group>"; };
 		C7ECFE7F1AA278269DA0133A /* MemorySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemorySettingsView.swift; sourceTree = "<group>"; };
@@ -534,7 +530,6 @@
 		E18D36891C151E347A30BBD9 /* MacTranscriptRendererSupportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTranscriptRendererSupportTests.swift; sourceTree = "<group>"; };
 		E285AA83EE75D9720CCC4489 /* ChatContextToolLoopTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatContextToolLoopTests.swift; sourceTree = "<group>"; };
 		E29B8BBB93B2F484C6D7C95F /* AnswerContentParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerContentParser.swift; sourceTree = "<group>"; };
-		E3C8D7B65CF2B8F0627A191F /* MacStreamingAnswerRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStreamingAnswerRenderer.swift; sourceTree = "<group>"; };
 		E5AE6A97A9D345C136F9C272 /* AnswerContentParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerContentParserTests.swift; sourceTree = "<group>"; };
 		E6F66F5C50F0E9DCC9B4242A /* MacAppAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAppAnalytics.swift; sourceTree = "<group>"; };
 		E7A0C412341E13C011AE7C91 /* AttachmentBlobStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentBlobStoreTests.swift; sourceTree = "<group>"; };
@@ -573,10 +568,10 @@
 				B3810477211AAB7BD7FA0F01 /* BYOKchatProviderCore in Frameworks */,
 				1FEE417954E91551F13CDFEA /* BYOKVoiceInput in Frameworks */,
 				836A6FB37FEA2F9627F07876 /* AppFoundation in Frameworks */,
-				51A0E648F3C68A3F293C5DA8 /* MarkdownUI in Frameworks */,
-				4BF7B9BE5005DDE158A658C1 /* Highlighter in Frameworks */,
-				D2B36F39A111DF7FA29B659E /* LaTeXSwiftUI in Frameworks */,
-				34532C0714FBD182688ED3EC /* BeautifulMermaid in Frameworks */,
+				51A0E648F3C68A3F293C5DA8 /* Highlighter in Frameworks */,
+				4BF7B9BE5005DDE158A658C1 /* BeautifulMermaid in Frameworks */,
+				D2B36F39A111DF7FA29B659E /* BYOKChatRendererCore in Frameworks */,
+				34532C0714FBD182688ED3EC /* BYOKChatRendererUIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -605,10 +600,10 @@
 				0E47A89AFEE6987FDF03185D /* BYOKchatProviderCore in Frameworks */,
 				C9F464DB0B8F71800E85817A /* BYOKVoiceInput in Frameworks */,
 				D3D0A11411AF21A8EDE0E1E0 /* MacAppFoundation in Frameworks */,
-				88E574887F90E7E602A62CC2 /* MarkdownUI in Frameworks */,
-				4FB16A1C233258FD7EB91017 /* Highlighter in Frameworks */,
-				371D06CA8793A1A7F693856C /* LaTeXSwiftUI in Frameworks */,
-				999B8F04D02A47A231D25D98 /* BeautifulMermaid in Frameworks */,
+				88E574887F90E7E602A62CC2 /* Highlighter in Frameworks */,
+				4FB16A1C233258FD7EB91017 /* BeautifulMermaid in Frameworks */,
+				371D06CA8793A1A7F693856C /* BYOKChatRendererCore in Frameworks */,
+				999B8F04D02A47A231D25D98 /* BYOKChatRendererAppKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -639,8 +634,9 @@
 			isa = PBXGroup;
 			children = (
 				06F22D5F1A2CE0A4110D4FFE /* BYOKchat */,
+				0B05A41EF624D7ACA9185182 /* BYOKChatRenderer */,
 			);
-			name = Packages;
+			path = Packages;
 			sourceTree = "<group>";
 		};
 		17D1F6DB14CE35BA110EA4CB /* Products */ = {
@@ -838,7 +834,6 @@
 				4EB26880DA7569FA9FD82D05 /* MacScrollWheelRoutingTests.swift */,
 				879070E7F276C85E209DD656 /* MacStartupRecoveryTests.swift */,
 				77E38F028C0D29B115808FEC /* MacStreamAccumulatorTests.swift */,
-				6068195DF1CF1A8D5B24091F /* MacStreamingAnswerRendererTests.swift */,
 				1FCEA67F611B153F6F645A15 /* MacTargetLabelFormatterTests.swift */,
 				E18D36891C151E347A30BBD9 /* MacTranscriptRendererSupportTests.swift */,
 				95D2C269D303BD36378E7BAE /* MacTranscriptScrollPolicyTests.swift */,
@@ -902,7 +897,6 @@
 				BC8E8330A429B918B8A9C6B3 /* MacAnalyticsCharts.swift */,
 				F4BDCD9AFD3A74A4937B1CC0 /* MacAnalyticsGateView.swift */,
 				9280CD914D46581F0E63F31F /* MacAnalyticsView.swift */,
-				55C46F41ABFCF738196BC205 /* MacAnswerContentParseCache.swift */,
 				2F72C0209C9057E94280B007 /* MacAnswerContentParser.swift */,
 				0D32040F9EEF2D469F9E599D /* MacAnswerSourcesSheet.swift */,
 				E6F66F5C50F0E9DCC9B4242A /* MacAppAnalytics.swift */,
@@ -920,12 +914,12 @@
 				6D0842EC01CA0EBA1027C97C /* MacDeveloperToolsView.swift */,
 				B31EEE64F7FB3095762066C4 /* MacDiagnosticsModel.swift */,
 				48172978D9D3032C4C151C0A /* MacDiagnosticsView.swift */,
+				3DA2FE5007B35F818901431C /* MacExperimentalNativeRenderer.swift */,
 				07818CA606F0EC8C0C84DDE4 /* MacGlobalHotkeyManager.swift */,
 				FACF6B9B6BD68EA4F59C08DF /* MacHorizontalPassthroughScrollView.swift */,
 				B88A7D7727EC4D736D593095 /* MacLibraryAttachmentPickerView.swift */,
 				573091EAB7426F41341F5032 /* MacLibraryView.swift */,
 				D481909B81FC25F0B26469E8 /* MacLiveMessagePresentation.swift */,
-				6AFF68D481D27633C90818A5 /* MacMarkdownMessageContent.swift */,
 				5F1AD6232C947D2EDD8E799F /* MacMarkdownTableAlignment.swift */,
 				EE8F22F6F08DF2A014989A27 /* MacMCPModel.swift */,
 				0E5397B5FEF8930722DDFAF7 /* MacMCPViews.swift */,
@@ -955,12 +949,10 @@
 				B657AEABEA6B92F93482EB3F /* MacStartupView.swift */,
 				76B37502188CC0B05F303BD8 /* MacStorageEnvironment.swift */,
 				0D13C18C6F47D8761BE50EE0 /* MacStreamAccumulator.swift */,
-				E3C8D7B65CF2B8F0627A191F /* MacStreamingAnswerRenderer.swift */,
-				3EBB438751B19E42D805560A /* MacStreamingRenderedContentView.swift */,
-				10205360D9BE7C875FF8981B /* MacSwiftUITypeAliases.swift */,
 				2B0D59BDC790C8113084B94F /* MacTargetLabelFormatter.swift */,
 				B5A4228231A8A4F12E407CF0 /* MacThemeModel.swift */,
 				4810E60BB040D9530DE2D1C5 /* MacToastCenter.swift */,
+				161DA1D2622C7B3118970050 /* MacTranscriptModalsAndSupport.swift */,
 				1A9F83EF4825EF047C0B36EB /* MacTranscriptRendererSupport.swift */,
 				CC577143AE85C7B39ED0DCDF /* MacTranscriptScrollPolicy.swift */,
 				52803B47EFC83ADB6D1CD504 /* MacUtilitySheets.swift */,
@@ -985,7 +977,8 @@
 				A539DA1482A5E95030F5AD50 /* ChatView+Content.swift */,
 				8BD7A1E32286827C21F9BCC8 /* ConversationAnalyticsView.swift */,
 				B386E92FA64B86D87443FE50 /* CopyButton.swift */,
-				C71A69FB1227CF1DFCB65B69 /* MarkdownMessageContent.swift */,
+				73573CB6D55A25157751E5F0 /* ExperimentalNativeTranscriptView.swift */,
+				C3E1AED4EE585D98AA10CBD8 /* MarkdownTableAndImageSupport.swift */,
 				EA045CE6F666920E98857755 /* MessageInfoView.swift */,
 				A605B953B6A566792627A1E6 /* NewChatInputComposer.swift */,
 				25141287CFF1D5EDB8A85BBE /* ProjectViews.swift */,
@@ -1075,10 +1068,10 @@
 				564ED9BA70C0558D8AA4D178 /* BYOKchatProviderCore */,
 				755012896F89E96CDF7201F5 /* BYOKVoiceInput */,
 				7E2891C80FF3E194EC772AC4 /* MacAppFoundation */,
-				26C991057A51671DFE93B721 /* MarkdownUI */,
 				8E533A2C7E8710F1144C0F09 /* Highlighter */,
-				D5FD1CA7F6410853FE45BA37 /* LaTeXSwiftUI */,
 				D2F88C38AF412FDA0074CB43 /* BeautifulMermaid */,
+				1CE33F15FD226117C889FDB3 /* BYOKChatRendererCore */,
+				4AB7C5B9E422E1996FCC4AF8 /* BYOKChatRendererAppKit */,
 			);
 			productName = BYOKmac;
 			productReference = EEAF155DBFCB79DAA95071D9 /* BYOKmac.app */;
@@ -1140,10 +1133,10 @@
 				D5174044628A27247DF1B189 /* BYOKchatProviderCore */,
 				6312019FEAC9615BFC9B5A6D /* BYOKVoiceInput */,
 				9272B602A06B950B03BDE881 /* AppFoundation */,
-				9F7E331B1B0E5072DAA8BCBC /* MarkdownUI */,
 				D4B0C9ED2FC878B00A68C9C8 /* Highlighter */,
-				F78B593A19B9845685D057AE /* LaTeXSwiftUI */,
 				4AD14FAFAB899BD4DB961901 /* BeautifulMermaid */,
+				92C204F3EBA04A31606F5D59 /* BYOKChatRendererCore */,
+				C8A8FEB81C02EE481D28A601 /* BYOKChatRendererUIKit */,
 			);
 			productName = BYOKchat;
 			productReference = 2626FDA51A13DE2388DF8727 /* BYOKchat.app */;
@@ -1215,9 +1208,8 @@
 				CA23D1AE8CD765AA9577EF17 /* XCRemoteSwiftPackageReference "AppFoundation" */,
 				72B85AF77B9800C767AB5DB1 /* XCRemoteSwiftPackageReference "beautiful-mermaid-swift" */,
 				1113DEDA7233056EA1A50C7F /* XCRemoteSwiftPackageReference "HighlighterSwift" */,
-				25E95D2DEBF4E3A70C7A4437 /* XCRemoteSwiftPackageReference "LaTeXSwiftUI" */,
 				E8BAE302A91D6F687AA3E508 /* XCRemoteSwiftPackageReference "MacAppFoundation" */,
-				2C5EDD21BE4977DEB76AD5DC /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
+				04FF2C07992C04D18C5AEAD4 /* XCLocalSwiftPackageReference "Packages/BYOKChatRenderer" */,
 				930BF2B04DF432630492AC65 /* XCLocalSwiftPackageReference "." */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -1300,6 +1292,7 @@
 				F24AF2D535441A6655A10D70 /* CopyButton.swift in Sources */,
 				23D45AB124014CCEA82C5B89 /* DataPortabilityModel.swift in Sources */,
 				D5BD4EDBF3A289E13671C250 /* DeveloperSettingsSection.swift in Sources */,
+				0E1246DA1F2BA8303EEA1CF1 /* ExperimentalNativeTranscriptView.swift in Sources */,
 				12797523ECA9F8D97CD1FA06 /* LibraryAttachmentPickerView.swift in Sources */,
 				B626DFAA14ED8B728FC3051E /* LibraryImageViewerView.swift in Sources */,
 				CC2E7323503FC112510065B8 /* LibraryManagementModel.swift in Sources */,
@@ -1307,7 +1300,7 @@
 				8744A518745F45A07BD1B3E0 /* LibraryThumbnailView.swift in Sources */,
 				65291B9B99ECA467FF74F7EA /* LibraryView.swift in Sources */,
 				B01A47805E754614C653B626 /* MCPSettingsViews.swift in Sources */,
-				1124B06BA57F6AC3D8314604 /* MarkdownMessageContent.swift in Sources */,
+				723DE20C2713042B705F1040 /* MarkdownTableAndImageSupport.swift in Sources */,
 				2683903E065DED17C52C345E /* MemoryManagementModel.swift in Sources */,
 				DB5A87B77354B03D3ABF29C1 /* MemorySettingsView.swift in Sources */,
 				DDDC782637CE8D20174235F1 /* MessageInfoView.swift in Sources */,
@@ -1455,7 +1448,6 @@
 				0E6DCE850F3EC2DE25EE9301 /* MacScrollWheelRoutingTests.swift in Sources */,
 				8C5C41CCFDBDAE6C8872199D /* MacStartupRecoveryTests.swift in Sources */,
 				3E925629146A28628BC2A1A5 /* MacStreamAccumulatorTests.swift in Sources */,
-				2A3D937610BEDE353F15531A /* MacStreamingAnswerRendererTests.swift in Sources */,
 				63117269093DB40714E0E23C /* MacTargetLabelFormatterTests.swift in Sources */,
 				813064079EB346253B4B7B2C /* MacTranscriptRendererSupportTests.swift in Sources */,
 				700EA4A5D8A5EE830975111D /* MacTranscriptScrollPolicyTests.swift in Sources */,
@@ -1473,7 +1465,6 @@
 				F2A85934F2D25659C6663084 /* MacAnalyticsCharts.swift in Sources */,
 				F3B9564E142B42989CE10DA0 /* MacAnalyticsGateView.swift in Sources */,
 				0CB9CA3122B4074597B8D969 /* MacAnalyticsView.swift in Sources */,
-				26BDE7ADBEA3236A2876136A /* MacAnswerContentParseCache.swift in Sources */,
 				20096CABF0649EB6B5AC3BB8 /* MacAnswerContentParser.swift in Sources */,
 				74D0ACFEC1303EF5A5188AB8 /* MacAnswerSourcesSheet.swift in Sources */,
 				618FE4701A58CB0533E7744C /* MacAppAnalytics.swift in Sources */,
@@ -1491,6 +1482,7 @@
 				4DCA445AC1AEFD1874A224CF /* MacDeveloperToolsView.swift in Sources */,
 				96E84F26C4B9A3ED6510BD51 /* MacDiagnosticsModel.swift in Sources */,
 				5042C7483EC9DD202851488F /* MacDiagnosticsView.swift in Sources */,
+				0D75E57FBAB4CFAEFB27DBB0 /* MacExperimentalNativeRenderer.swift in Sources */,
 				C5184A12D96A2E9023C5D82C /* MacGlobalHotkeyManager.swift in Sources */,
 				7A920090EDF41D7E5A0B2E3C /* MacHorizontalPassthroughScrollView.swift in Sources */,
 				BCFFC7D519B2B80D910BBDE8 /* MacLibraryAttachmentPickerView.swift in Sources */,
@@ -1498,7 +1490,6 @@
 				8268D094E0B416AB6B1FD9D3 /* MacLiveMessagePresentation.swift in Sources */,
 				AFFCF2D068EFECFCFBFC5188 /* MacMCPModel.swift in Sources */,
 				F9A825BD6EFC62213865A05F /* MacMCPViews.swift in Sources */,
-				CEA776CBF55294B519D08EA9 /* MacMarkdownMessageContent.swift in Sources */,
 				A1EE935E3C4767632F7988BF /* MacMarkdownTableAlignment.swift in Sources */,
 				FCE4AB8BD9136F6009C93E24 /* MacMemoryModel.swift in Sources */,
 				99383EEAF264E660331ED0B9 /* MacMemorySettingsView.swift in Sources */,
@@ -1526,12 +1517,10 @@
 				237AF9426271ECF6F25FEA1D /* MacStartupView.swift in Sources */,
 				F33C56AE07EA124C78863249 /* MacStorageEnvironment.swift in Sources */,
 				C15531B8BB53BBC2CD619E4A /* MacStreamAccumulator.swift in Sources */,
-				3B926DFD4F98D76A190D0AAD /* MacStreamingAnswerRenderer.swift in Sources */,
-				4851A8D326CCCCADA7E4560B /* MacStreamingRenderedContentView.swift in Sources */,
-				245AE66B22D3D9D40DA98595 /* MacSwiftUITypeAliases.swift in Sources */,
 				F3B3A6DBFAC78AB8E8618185 /* MacTargetLabelFormatter.swift in Sources */,
 				C576FAC0FF1403079CE0DB08 /* MacThemeModel.swift in Sources */,
 				A41E3CFCAE493AE2AFDCF1A5 /* MacToastCenter.swift in Sources */,
+				F2EC30D94B5CB039822593CF /* MacTranscriptModalsAndSupport.swift in Sources */,
 				98772BD8562A4AE41007DC8D /* MacTranscriptRendererSupport.swift in Sources */,
 				98AA939EED757D10E7E19166 /* MacTranscriptScrollPolicy.swift in Sources */,
 				E4574FB111527253FBC645CA /* MacUTType+Markdown.swift in Sources */,
@@ -2012,6 +2001,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		04FF2C07992C04D18C5AEAD4 /* XCLocalSwiftPackageReference "Packages/BYOKChatRenderer" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BYOKChatRenderer;
+		};
 		930BF2B04DF432630492AC65 /* XCLocalSwiftPackageReference "." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = .;
@@ -2025,22 +2018,6 @@
 			requirement = {
 				kind = exactVersion;
 				version = 4.0.0;
-			};
-		};
-		25E95D2DEBF4E3A70C7A4437 /* XCRemoteSwiftPackageReference "LaTeXSwiftUI" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/hoangbkit/LaTeXSwiftUI";
-			requirement = {
-				kind = exactVersion;
-				version = 2.0.3;
-			};
-		};
-		2C5EDD21BE4977DEB76AD5DC /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/gonzalezreal/swift-markdown-ui";
-			requirement = {
-				kind = exactVersion;
-				version = 2.4.1;
 			};
 		};
 		72B85AF77B9800C767AB5DB1 /* XCRemoteSwiftPackageReference "beautiful-mermaid-swift" */ = {
@@ -2070,10 +2047,13 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		26C991057A51671DFE93B721 /* MarkdownUI */ = {
+		1CE33F15FD226117C889FDB3 /* BYOKChatRendererCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2C5EDD21BE4977DEB76AD5DC /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
-			productName = MarkdownUI;
+			productName = BYOKChatRendererCore;
+		};
+		4AB7C5B9E422E1996FCC4AF8 /* BYOKChatRendererAppKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BYOKChatRendererAppKit;
 		};
 		4AD14FAFAB899BD4DB961901 /* BeautifulMermaid */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -2119,10 +2099,13 @@
 			package = CA23D1AE8CD765AA9577EF17 /* XCRemoteSwiftPackageReference "AppFoundation" */;
 			productName = AppFoundation;
 		};
-		9F7E331B1B0E5072DAA8BCBC /* MarkdownUI */ = {
+		92C204F3EBA04A31606F5D59 /* BYOKChatRendererCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2C5EDD21BE4977DEB76AD5DC /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
-			productName = MarkdownUI;
+			productName = BYOKChatRendererCore;
+		};
+		C8A8FEB81C02EE481D28A601 /* BYOKChatRendererUIKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BYOKChatRendererUIKit;
 		};
 		D2F88C38AF412FDA0074CB43 /* BeautifulMermaid */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -2137,16 +2120,6 @@
 		D5174044628A27247DF1B189 /* BYOKchatProviderCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = BYOKchatProviderCore;
-		};
-		D5FD1CA7F6410853FE45BA37 /* LaTeXSwiftUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 25E95D2DEBF4E3A70C7A4437 /* XCRemoteSwiftPackageReference "LaTeXSwiftUI" */;
-			productName = LaTeXSwiftUI;
-		};
-		F78B593A19B9845685D057AE /* LaTeXSwiftUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 25E95D2DEBF4E3A70C7A4437 /* XCRemoteSwiftPackageReference "LaTeXSwiftUI" */;
-			productName = LaTeXSwiftUI;
 		};
 		FCABFADA4228E4ACF528BF80 /* BYOKVoiceInput */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -282,6 +282,11 @@ struct MacAnswerSource: Identifiable, Hashable, Sendable {
     url.host(percentEncoded: false) ?? url.host ?? url.absoluteString
   }
 
+  /// Clean publisher/site label derived from host (e.g. `academic.oup.com` → `Academic.Oup`).
+  var displaySiteName: String {
+    Self.siteName(fromHost: host)
+  }
+
   /// Path and optional query without scheme/host, or `nil` for root-only URLs.
   var displayPath: String? {
     guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
@@ -301,6 +306,36 @@ struct MacAnswerSource: Identifiable, Hashable, Sendable {
 
   var hasDistinctTitle: Bool {
     displayTitle.caseInsensitiveCompare(host) != .orderedSame
+  }
+
+  static func siteName(fromHost rawHost: String) -> String {
+    var cleaned = rawHost.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    if cleaned.hasPrefix("www.") {
+      cleaned = String(cleaned.dropFirst(4))
+    } else if cleaned.hasPrefix("m.") {
+      cleaned = String(cleaned.dropFirst(2))
+    }
+    let parts = cleaned.split(separator: ".").map(String.init)
+    guard !parts.isEmpty else { return rawHost }
+
+    let multiPartTLDs: Set<String> = [
+      "co.uk", "org.uk", "ac.uk", "gov.uk",
+      "com.au", "org.au", "edu.au",
+      "com.br", "co.jp", "co.kr", "com.cn", "com.sg", "com.vn", "co.in",
+    ]
+    let kept: [String]
+    if parts.count >= 3, multiPartTLDs.contains("\(parts[parts.count - 2]).\(parts[parts.count - 1])") {
+      kept = Array(parts.dropLast(2))
+    } else if parts.count >= 2 {
+      kept = Array(parts.dropLast())
+    } else {
+      kept = parts
+    }
+    let formatted = kept.map { segment -> String in
+      guard let first = segment.first else { return segment }
+      return first.uppercased() + segment.dropFirst()
+    }
+    return formatted.joined(separator: ".")
   }
 }
 

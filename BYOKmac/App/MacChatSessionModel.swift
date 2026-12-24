@@ -545,20 +545,10 @@ final class MacChatSessionModel {
     defer { os_signpost(.end, log: log, name: "Prepare Conversation", signpostID: signpostID) }
     let conversation = try await hydrateConversation(id)
     try Task.checkCancellation()
-    // Prepare every assistant message in the initial visible window concurrently
-    // off the main actor so rows render prepared content on their first frame
-    // without triggering cascading height relayouts after mount.
-    let assistantSources = conversation.messages
-      .suffix(MacChatMessageWindowPolicy.initialVisibleCount)
-      .filter { $0.role == .assistant && !$0.content.isEmpty }
-      .map(\.content)
-    let answers = try await MacAnswerContentParseCache.shared.prepareBatch(assistantSources)
-    try Task.checkCancellation()
     guard summary(id) != nil else { throw ProviderError.conversationNotFound(id) }
     return MacPreparedConversation(
       id: id,
-      conversation: hydratedConversations[id] ?? conversation,
-      answers: answers
+      conversation: hydratedConversations[id] ?? conversation
     )
   }
 
@@ -1924,8 +1914,7 @@ final class MacChatSessionModel {
 struct MacPreparedConversation: Identifiable, Sendable {
   let id: ConversationID?
   let conversation: ChatConversation?
-  let answers: [MacAnswerCacheKey: MacPreparedAnswer]
 
-  static var newChat: Self { Self(id: nil, conversation: nil, answers: [:]) }
+  static var newChat: Self { Self(id: nil, conversation: nil) }
 }
 

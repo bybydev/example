@@ -122,10 +122,12 @@ struct MacChatPane: View {
   @State private var revealedConversationIDs: Set<ConversationID> = []
   @State private var showingInChatFind = false
   @State private var inChatFindQuery = ""
+  @State private var inChatFindIndex: MacTranscriptFindIndex = .empty
+  @State private var inChatFindSearchTask: Task<Void, Never>?
+  @State private var inChatFindSearchGeneration: UInt64 = 0
   @State private var activeFindMatchIndex = 0
   @State private var inChatFindFocusToken = 0
   @State private var findScrollTarget: MacTranscriptFindScrollTarget?
-  @State private var findScrollTracker = MacTranscriptFindScrollTracker()
 
   private var retainedConversationIDs: Set<ConversationID> {
     Set(retainedConversations.compactMap(\.id))
@@ -194,9 +196,69 @@ struct MacChatPane: View {
     )
   }
 
+  private func scheduleInChatFindSearch(
+    for rawQuery: String,
+    autoScrollToFirstMatch: Bool
+  ) {
+    inChatFindSearchTask?.cancel()
+    inChatFindSearchTask = nil
+    inChatFindSearchGeneration &+= 1
+    let generation = inChatFindSearchGeneration
+    let trimmed = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+
+    guard showingInChatFind, !trimmed.isEmpty else {
+      inChatFindIndex = .empty
+      activeFindMatchIndex = 0
+      findScrollTarget = nil
+      return
+    }
+
+    let snapshot = (chats.conversation(conversationID)?.messages ?? []).map {
+      chats.displayMessage($0)
+    }
+    let currentConversationID = conversationID
+
+    inChatFindSearchTask = Task { @MainActor in
+      let updated = await MacTranscriptFindSupport.searchAsync(query: trimmed, in: snapshot)
+      guard !Task.isCancelled,
+        inChatFindSearchGeneration == generation,
+        showingInChatFind,
+        conversationID == currentConversationID
+      else { return }
+      inChatFindSearchTask = nil
+      inChatFindIndex = updated
+      if autoScrollToFirstMatch {
+        activeFindMatchIndex = 0
+        if let first = updated.matches.first {
+          let totalInMessage = updated.countsByMessageID[first.messageID] ?? 1
+          let anchor = MacTranscriptFindSupport.estimatedMessageAnchor(
+            occurrenceInMessage: first.occurrenceInMessage,
+            totalInMessage: totalInMessage
+          )
+          findScrollTarget = MacTranscriptFindScrollTarget(
+            messageID: first.messageID,
+            isSameMessage: false,
+            messageAnchor: anchor
+          )
+        } else {
+          findScrollTarget = nil
+        }
+      } else if updated.matches.isEmpty {
+        activeFindMatchIndex = 0
+        findScrollTarget = nil
+      } else {
+        activeFindMatchIndex = min(max(activeFindMatchIndex, 0), updated.matches.count - 1)
+      }
+    }
+  }
+
   private func closeInChatFind() {
+    inChatFindSearchTask?.cancel()
+    inChatFindSearchTask = nil
+    inChatFindSearchGeneration &+= 1
     showingInChatFind = false
     inChatFindQuery = ""
+    inChatFindIndex = .empty
     activeFindMatchIndex = 0
     findScrollTarget = nil
     focusComposer()
@@ -273,24 +335,17 @@ struct MacChatPane: View {
       .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: headerConversationID)
       .zIndex(1)
 
-      let currentMessages = showingInChatFind
-        ? (chats.conversation(conversationID)?.messages ?? []).map { chats.displayMessage($0) }
-        : []
-      let findIndex = showingInChatFind
-        ? MacTranscriptFindSupport.search(query: inChatFindQuery, in: currentMessages)
-        : .empty
+      let findIndex = showingInChatFind ? inChatFindIndex : .empty
       let clampedFindIndex: Int? = findIndex.matches.isEmpty
         ? nil
         : min(max(activeFindMatchIndex, 0), findIndex.matches.count - 1)
       let activeFindMatch = clampedFindIndex.map { findIndex.matches[$0] }
-      let canSkipCoarseScroll = (findScrollTarget?.isSameMessage == true)
-        && findScrollTracker.activeAnchorView?.window != nil
       let findContext = MacTranscriptFindContext(
         query: findIndex.query,
         activeMessageID: activeFindMatch?.messageID,
         activeOccurrenceInMessage: activeFindMatch?.occurrenceInMessage,
         scrollToken: findScrollTarget?.token,
-        scrollDelayMilliseconds: canSkipCoarseScroll ? 0 : 90,
+        scrollDelayMilliseconds: 90,
         bottomInset: transcriptBottomSpace
       )
 
@@ -299,7 +354,7 @@ struct MacChatPane: View {
           ForEach(retainedConversations) { retained in
             let isCurrent = retained.id == conversationID
             let isVisible = isCurrent && !showLoadingSkeleton
-            MacTranscriptView(
+            MacNativeTranscriptView(
               providers: providers,
               chats: chats,
               mcp: mcp,
@@ -320,10 +375,7 @@ struct MacChatPane: View {
                 }
               }
             )
-            .environment(\.macPreparedAnswers, retained.answers)
-            .environment(\.macTranscriptIsActive, isCurrent)
             .environment(\.macTranscriptFind, isCurrent ? findContext : .empty)
-            .environment(\.macTranscriptFindScrollTracker, isCurrent ? findScrollTracker : nil)
             .opacity(isVisible ? 1 : 0)
             .allowsHitTesting(isVisible)
             .accessibilityHidden(!isVisible)
@@ -334,6 +386,7 @@ struct MacChatPane: View {
           if showingInChatFind {
             MacTranscriptFindBar(
               query: $inChatFindQuery,
+              committedQuery: findIndex.query,
               focusToken: inChatFindFocusToken,
               matchIndex: clampedFindIndex,
               totalMatches: findIndex.totalMatches,
@@ -382,33 +435,19 @@ struct MacChatPane: View {
           guard showingInChatFind else { return }
           advanceInChatFind(delta: -1, index: findIndex)
         }
-        .onChange(of: inChatFindQuery) { _, _ in
-          activeFindMatchIndex = 0
-          let updated = MacTranscriptFindSupport.search(
-            query: inChatFindQuery,
-            in: (chats.conversation(conversationID)?.messages ?? []).map {
-              chats.displayMessage($0)
-            }
-          )
-          if let first = updated.matches.first {
-            let totalInMessage = updated.countsByMessageID[first.messageID] ?? 1
-            let anchor = MacTranscriptFindSupport.estimatedMessageAnchor(
-              occurrenceInMessage: first.occurrenceInMessage,
-              totalInMessage: totalInMessage
-            )
-            findScrollTarget = MacTranscriptFindScrollTarget(
-              messageID: first.messageID,
-              isSameMessage: false,
-              messageAnchor: anchor
-            )
-          } else {
-            findScrollTarget = nil
+        .onChange(of: inChatFindQuery) { _, updatedQuery in
+          scheduleInChatFindSearch(for: updatedQuery, autoScrollToFirstMatch: true)
+        }
+        .onChange(of: activeConversation?.messages.count) { _, _ in
+          if showingInChatFind, !inChatFindQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            scheduleInChatFindSearch(for: inChatFindQuery, autoScrollToFirstMatch: false)
           }
         }
         .onChange(of: conversationID) { _, _ in
           if showingInChatFind {
             activeFindMatchIndex = 0
             findScrollTarget = nil
+            scheduleInChatFindSearch(for: inChatFindQuery, autoScrollToFirstMatch: false)
           }
         }
         .onChange(of: providers.preferredTarget()) { oldTarget, newTarget in
@@ -1452,6 +1491,7 @@ struct MacTranscriptFindScrollTarget: Equatable {
 
 private struct MacTranscriptFindBar: View {
   @Binding var query: String
+  let committedQuery: String
   let focusToken: Int
   let matchIndex: Int?
   let totalMatches: Int
@@ -1461,10 +1501,13 @@ private struct MacTranscriptFindBar: View {
 
   @Environment(\.macAppTheme) private var theme
   @FocusState private var isFocused: Bool
+  @State private var draftQuery = ""
+  @State private var debounceTask: Task<Void, Never>?
 
   private var statusText: String {
-    let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+    let trimmed = draftQuery.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return "" }
+    guard trimmed == committedQuery else { return "" }
     guard totalMatches > 0, let matchIndex else { return "No matches" }
     return "\(matchIndex + 1) of \(totalMatches)"
   }
@@ -1475,14 +1518,18 @@ private struct MacTranscriptFindBar: View {
         .font(.system(size: 11.5, weight: .medium))
         .foregroundStyle(theme.textMuted)
 
-      TextField("Find in conversation", text: $query)
+      TextField("Find in conversation", text: $draftQuery)
         .textFieldStyle(.plain)
         .font(.system(size: 12.5))
         .foregroundStyle(theme.textPrimary)
         .frame(width: 170)
         .focused($isFocused)
         .onSubmit {
-          if NSEvent.modifierFlags.contains(.shift) {
+          if draftQuery != query {
+            debounceTask?.cancel()
+            debounceTask = nil
+            query = draftQuery
+          } else if NSEvent.modifierFlags.contains(.shift) {
             onPrevious()
           } else {
             onNext()
@@ -1534,519 +1581,59 @@ private struct MacTranscriptFindBar: View {
     }
     .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
     .onAppear {
+      draftQuery = query
       isFocused = true
+    }
+    .onDisappear {
+      debounceTask?.cancel()
+      debounceTask = nil
     }
     .onChange(of: focusToken) { _, _ in
       isFocused = true
     }
+    .onChange(of: query) { _, externalQuery in
+      if externalQuery.isEmpty && !draftQuery.isEmpty {
+        debounceTask?.cancel()
+        debounceTask = nil
+        draftQuery = ""
+      }
+    }
+    .onChange(of: draftQuery) { _, newValue in
+      debounceTask?.cancel()
+      let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+      if trimmed.isEmpty {
+        debounceTask = nil
+        if !query.isEmpty {
+          query = ""
+        }
+        return
+      }
+      debounceTask = Task { @MainActor in
+        try? await Task.sleep(for: .milliseconds(120))
+        guard !Task.isCancelled else { return }
+        if query != newValue {
+          query = newValue
+        }
+      }
+    }
   }
 }
 
-struct MacTranscriptView: View {
-  @Bindable var providers: MacProviderModel
-  @Bindable var chats: MacChatSessionModel
-  @Bindable var mcp: MacMCPModel
-  let conversationID: ConversationID?
-  let activeProject: ChatProject?
-  let bottomSpace: CGFloat
-  let isActive: Bool
-  let compactLayout: Bool
-  let targetOverride: MacChatTarget?
-  let navigationTarget: MacTranscriptNavigationTarget?
-  let findScrollTarget: MacTranscriptFindScrollTarget?
-  let chooseTarget: () -> Void
-  let manageProviders: () -> Void
-  let openProjects: () -> Void
-  let openAnalytics: (() -> Void)?
-  let onInitialLayoutReady: () -> Void
-  @State private var retainedConversation: ChatConversation?
-  @State private var retainedBottomSpace: CGFloat
-  @State private var lastNavigationToken: UUID?
-  @State private var scrollConnection = MacTranscriptScrollConnection()
-  @State private var dismissedBottomBannerIDs: Set<String> = []
-
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @Environment(MacWorkspaceModel.self) private var workspace
-  @Environment(\.macToastCenter) private var toastCenter
-  @Environment(\.macTranscriptFindScrollTracker) private var findScrollTracker
-  @State private var scrollState = MacTranscriptScrollState()
-  @State private var transcriptContentWidth: CGFloat = 0
-  @State private var hasCompletedInitialScroll = false
-  @State private var hasRevealedInitialLayout: Bool
-  @State private var pendingSourceMessageID: ChatMessageID?
-  @State private var pendingScrollTarget: PendingScrollTarget?
-  @State private var visibleMessageLimit = MacChatMessageWindowPolicy.initialVisibleCount
-  @State private var isLoadingEarlierMessages = false
-  @State private var pendingEarlierAnchorID: ChatMessageID?
-  @State private var modalState = MacTranscriptModalState()
-
-  private struct PendingScrollTarget: Equatable {
-    let token = UUID()
-    let messageID: ChatMessageID
-    let anchor: UnitPoint
-    let animate: Bool
-
-    init(
-      messageID: ChatMessageID,
-      anchor: UnitPoint = .center,
-      animate: Bool = true
-    ) {
-      self.messageID = messageID
-      self.anchor = anchor
-      self.animate = animate
-    }
-  }
-
-  private struct GenerationState: Equatable {
-    let isActive: Bool
-    let isGenerating: Bool
-  }
-
-  private enum ScrollTarget {
-    static let bottom = "mac-transcript-bottom"
-  }
-
-  init(
+/// Shared builder for subtle, dismissible conversation bottom banners rendered by
+/// `MacNativeTranscriptView`.
+@MainActor
+enum MacConversationBannerBuilder {
+  static func banners(
+    for conversation: ChatConversation,
     providers: MacProviderModel,
     chats: MacChatSessionModel,
-    mcp: MacMCPModel,
-    conversationID: ConversationID?,
-    initialConversation: ChatConversation?,
-    activeProject: ChatProject?,
-    bottomSpace: CGFloat,
-    isActive: Bool,
-    compactLayout: Bool = false,
-    targetOverride: MacChatTarget? = nil,
-    navigationTarget: MacTranscriptNavigationTarget?,
-    findScrollTarget: MacTranscriptFindScrollTarget? = nil,
+    isGenerating: Bool,
+    latestMessage: ChatMessage?,
+    dismissedIDs: Set<String>,
+    onDismiss: @escaping @MainActor (String) -> Void,
     chooseTarget: @escaping () -> Void,
     manageProviders: @escaping () -> Void,
-    openProjects: @escaping () -> Void,
-    openAnalytics: (() -> Void)? = nil,
-    onInitialLayoutReady: @escaping () -> Void
-  ) {
-    _providers = Bindable(wrappedValue: providers)
-    _chats = Bindable(wrappedValue: chats)
-    _mcp = Bindable(wrappedValue: mcp)
-    self.conversationID = conversationID
-    self.activeProject = activeProject
-    self.bottomSpace = bottomSpace
-    self.isActive = isActive
-    self.compactLayout = compactLayout
-    self.targetOverride = targetOverride
-    self.navigationTarget = navigationTarget
-    self.findScrollTarget = findScrollTarget
-    self.chooseTarget = chooseTarget
-    self.manageProviders = manageProviders
-    self.openProjects = openProjects
-    self.openAnalytics = openAnalytics
-    self.onInitialLayoutReady = onInitialLayoutReady
-    _retainedConversation = State(initialValue: initialConversation)
-    _retainedBottomSpace = State(initialValue: bottomSpace)
-    _hasRevealedInitialLayout = State(
-      initialValue: conversationID == nil || (initialConversation?.messages.isEmpty ?? true)
-    )
-  }
-
-  private var effectiveBottomSpace: CGFloat {
-    isActive ? bottomSpace : retainedBottomSpace
-  }
-
-  private var conversation: ChatConversation? {
-    isActive ? chats.conversation(conversationID) : retainedConversation
-  }
-
-  private var messages: [ChatMessage] {
-    conversation?.messages ?? []
-  }
-
-  private func hasActiveMCPInteractions(for conversationID: ConversationID) -> Bool {
-    !mcp.pendingApprovals(for: conversationID).isEmpty
-      || !mcp.pendingElicitations(for: conversationID).isEmpty
-  }
-
-  private var activeTargetMessageID: ChatMessageID? {
-    if let pendingSourceMessageID { return pendingSourceMessageID }
-    if let pendingScrollTarget { return pendingScrollTarget.messageID }
-    if let findScrollTarget { return findScrollTarget.messageID }
-    if let navigationTarget, navigationTarget.request.conversationID == conversationID {
-      return navigationTarget.request.messageID
-    }
-    return nil
-  }
-
-  private var visibleMessageRange: Range<Int> {
-    let allMessages = messages
-    let targetIndex = activeTargetMessageID.flatMap { targetID in
-      allMessages.firstIndex { $0.id == targetID }
-    }
-    return MacChatMessageWindowPolicy.visibleRange(
-      totalCount: allMessages.count,
-      visibleCount: visibleMessageLimit,
-      targetMessageIndex: targetIndex
-    )
-  }
-
-  var body: some View {
-    let allMessages = messages
-    let visibleRange = visibleMessageRange
-    let visibleMessages = allMessages[visibleRange]
-    let hiddenEarlierCount = visibleRange.lowerBound
-    let latestAssistantID = allMessages.last(where: { $0.role == .assistant })?.id
-    let accountsByID = Dictionary(
-      providers.accounts.map { ($0.id, $0) },
-      uniquingKeysWith: { first, _ in first }
-    )
-    let hasActiveInteractions = conversationID.map { hasActiveMCPInteractions(for: $0) } ?? false
-    let bottomBanners = conversation.map {
-      conversationBottomBanners(
-        for: $0,
-        isGenerating: chats.isGenerating(conversationID),
-        latestMessage: allMessages.last
-      )
-    } ?? []
-
-    let isShowingEmptyState: Bool = if let conversationID {
-      conversation != nil && allMessages.isEmpty && !hasActiveInteractions
-    } else {
-      true
-    }
-
-    return ScrollViewReader { proxy in
-      ZStack(alignment: .bottom) {
-        if isShowingEmptyState {
-          emptyStateContainer
-        } else {
-          List {
-            transcriptRow(attachScrollAnchor: true) {
-              Color.clear
-                .frame(height: compactLayout ? 14 : MacDesignTokens.Spacing.transcriptTop)
-            }
-            .accessibilityHidden(true)
-
-            if conversation != nil {
-              if !allMessages.isEmpty {
-                if hiddenEarlierCount > 0 {
-                  transcriptRow(bottomSpacing: 20) {
-                    loadEarlierMessagesButton(
-                      hiddenCount: hiddenEarlierCount,
-                      allMessages: allMessages,
-                      currentStartIndex: visibleRange.lowerBound,
-                      anchorMessageID: visibleMessages.first?.id
-                    )
-                  }
-                }
-
-                let lastVisibleID = visibleMessages.last?.id
-                ForEach(visibleMessages) { message in
-                  let isLatestAssistant = message.id == latestAssistantID
-                  let attachesBottomBanner =
-                    message.id == lastVisibleID && !hasActiveInteractions && !bottomBanners.isEmpty
-                  let rowBottomSpacing: CGFloat =
-                    if attachesBottomBanner {
-                      compactLayout ? 12 : 14
-                    } else if compactLayout {
-                      message.role == .user ? 16 : 30
-                    } else {
-                      message.role == .user ? 22 : 48
-                    }
-                  transcriptRow(bottomSpacing: rowBottomSpacing) {
-                    MacTranscriptMessageRow(
-                      providers: providers,
-                      chats: chats,
-                      mcp: mcp,
-                      conversationID: conversationID,
-                      message: message,
-                      failureContext: failureContextLabel(for: message, accountsByID: accountsByID),
-                      isLatestAssistant: isLatestAssistant,
-                      onShowDetails: { modalState.activeRowSheet = .details($0) },
-                      onEditMessage: { modalState.activeRowSheet = .edit($0) },
-                      onPreviewAttachment: { attachment, owner in
-                        modalState.activeRowSheet = .previewAttachment(attachment, owner)
-                      },
-                      onSaveImages: { modalState.activeRowSheet = .saveImages(message, $0) },
-                      onRequestRegenerate: requestRegeneration
-                    )
-                  }
-                  .id(message.id.rawValue)
-                }
-              }
-
-              if let conversationID, hasActiveInteractions {
-                transcriptRow(bottomSpacing: bottomBanners.isEmpty ? 48 : 14) {
-                  MacMCPInteractionStack(
-                    mcp: mcp,
-                    chats: chats,
-                    conversationID: conversationID
-                  )
-                }
-              }
-
-              if !bottomBanners.isEmpty {
-                transcriptRow(bottomSpacing: compactLayout ? 16 : 24) {
-                  MacBottomBannerView(banners: bottomBanners)
-                }
-              }
-            } else {
-              transcriptRow {
-                loadingState
-              }
-            }
-
-            transcriptRow(attachScrollAnchor: true) {
-              Color.clear
-                .frame(height: effectiveBottomSpace)
-            }
-            .accessibilityHidden(true)
-            .id(ScrollTarget.bottom)
-          }
-          .listStyle(.plain)
-          .scrollContentBackground(.hidden)
-          .scrollIndicators(.automatic)
-          .scrollClipDisabled(false)
-          .clipped()
-          .opacity(hasRevealedInitialLayout ? 1 : 0)
-          .background {
-            MacTranscriptScrollObserver(isEnabled: isActive, connection: scrollConnection) { previous, current in
-              guard isActive else { return }
-              if previous == nil {
-                let log = OSLog(subsystem: "pro.byok.BYOKchat", category: "ChatSwitch")
-                os_signpost(.event, log: log, name: "Transcript Geometry Ready")
-              }
-              scrollState.isNearBottom = current.isNearBottom
-              scrollState.isUserDraggingTimeline = current.isUserScrolling
-              let shouldShow = MacTranscriptScrollPolicy.shouldShowJumpToLatest(
-                isNearBottom: current.isNearBottom,
-                hasCompletedInitialScroll: hasCompletedInitialScroll
-              )
-              if scrollState.showJumpToLatest != shouldShow {
-                scrollState.showJumpToLatest = shouldShow
-              }
-
-              if current.isNearBottom {
-                scrollState.followsLatest = true
-              } else if current.userDidScroll {
-                scrollState.followsLatest = false
-              }
-
-              if let previous,
-                previous.contentHeight != current.contentHeight,
-                !current.userDidScroll,
-                MacTranscriptScrollPolicy.shouldFollowContentGrowth(
-                  hasCompletedInitialScroll: hasCompletedInitialScroll,
-                  followsLatest: scrollState.followsLatest,
-                  isUserDraggingTimeline: current.isUserScrolling,
-                  isGenerating: chats.isGenerating(conversationID)
-                )
-              {
-                scrollToBottom(proxy, animated: false)
-              }
-            }
-            .allowsHitTesting(false)
-          }
-        }
-
-        if isActive, conversationID != nil, !messages.isEmpty {
-          MacTranscriptJumpToLatestButton(
-            scrollState: scrollState,
-            bottomSpace: bottomSpace
-          ) {
-            scrollState.followsLatest = true
-            scrollState.isUserDraggingTimeline = false
-            scrollState.showJumpToLatest = false
-            pendingSourceMessageID = nil
-            pendingScrollTarget = nil
-            scrollToBottom(proxy, animated: true)
-          }
-        }
-      }
-      .onChange(of: effectiveBottomSpace, initial: true) { _, value in
-        guard isActive else { return }
-        retainedBottomSpace = value
-      }
-      .onChange(of: conversation, initial: true) { _, value in
-        guard isActive else { return }
-        retainedConversation = value
-      }
-      .onChange(of: messages.count) { _, _ in
-        guard isActive else { return }
-        if scrollToPendingSourceMessageIfAvailable(proxy) { return }
-        guard scrollState.followsLatest, !scrollState.isUserDraggingTimeline else {
-          scrollState.showJumpToLatest = !scrollState.isNearBottom
-          return
-        }
-        scrollToBottom(proxy, animated: true)
-      }
-      .onChange(of: isActive ? mcp.pendingApprovals.count : 0) { _, _ in
-        guard isActive, scrollState.followsLatest, !scrollState.isUserDraggingTimeline else { return }
-        scrollToBottom(proxy, animated: true)
-      }
-      .onChange(of: isActive ? mcp.pendingElicitations.count : 0) { _, _ in
-        guard isActive, scrollState.followsLatest, !scrollState.isUserDraggingTimeline else { return }
-        scrollToBottom(proxy, animated: true)
-      }
-      .onChange(of: GenerationState(
-        isActive: isActive,
-        isGenerating: isActive && chats.isGenerating(conversationID)
-      )) { previous, current in
-        // Reactivating a streaming chat must preserve its previous reading
-        // position, rather than treating activation as a new generation.
-        guard previous.isActive, current.isActive else { return }
-        if current.isGenerating {
-          scrollState.followsLatest = true
-          scrollState.isUserDraggingTimeline = false
-          scrollState.showJumpToLatest = false
-        } else if scrollState.followsLatest {
-          // The live row can change height when its completed representation
-          // replaces it. Re-anchor explicitly rather than restoring a
-          // persistent scroll position into List's recycled rows.
-          scrollToBottom(proxy, animated: false)
-        } else if !scrollState.isNearBottom {
-          scrollState.showJumpToLatest = true
-        }
-      }
-      .onChange(of: navigationTarget, initial: true) { _, target in
-        guard let target, target.request.conversationID == conversationID,
-          target.token != lastNavigationToken
-        else { return }
-        lastNavigationToken = target.token
-        pendingSourceMessageID = target.request.messageID
-        if isActive, hasCompletedInitialScroll {
-          _ = scrollToPendingSourceMessageIfAvailable(proxy)
-        }
-      }
-      .onChange(of: findScrollTarget) { _, target in
-        guard isActive, let target else { return }
-        scrollState.followsLatest = false
-        if let targetIndex = messages.firstIndex(where: { $0.id == target.messageID }) {
-          let requiredRange = MacChatMessageWindowPolicy.visibleRange(
-            totalCount: messages.count,
-            visibleCount: visibleMessageLimit,
-            targetMessageIndex: targetIndex
-          )
-          let requiredCount = messages.count - requiredRange.lowerBound
-          if requiredCount > visibleMessageLimit {
-            visibleMessageLimit = requiredCount
-          }
-        }
-        let skipCoarseScroll = target.isSameMessage
-          && findScrollTracker?.activeAnchorView?.window != nil
-        if !skipCoarseScroll {
-          pendingScrollTarget = PendingScrollTarget(
-            messageID: target.messageID,
-            anchor: target.messageAnchor,
-            animate: false
-          )
-        }
-      }
-      .task(id: pendingEarlierAnchorID) {
-        guard let anchorID = pendingEarlierAnchorID else { return }
-        await Task.yield()
-        guard !Task.isCancelled else { return }
-        proxy.scrollTo(anchorID.rawValue, anchor: .top)
-        pendingEarlierAnchorID = nil
-      }
-      .task(id: pendingScrollTarget) {
-        guard let target = pendingScrollTarget else { return }
-        await Task.yield()
-        guard !Task.isCancelled, isActive else { return }
-        let shouldAnimate = target.animate && hasRevealedInitialLayout && !reduceMotion
-        let scroll = {
-          proxy.scrollTo(target.messageID.rawValue, anchor: target.anchor)
-        }
-        if shouldAnimate {
-          withAnimation(.easeOut(duration: 0.18), scroll)
-        } else {
-          scroll()
-        }
-        if !hasRevealedInitialLayout {
-          await Task.yield()
-          guard !Task.isCancelled, isActive else { return }
-          hasCompletedInitialScroll = true
-          hasRevealedInitialLayout = true
-          onInitialLayoutReady()
-          scrollState.showJumpToLatest = !scrollState.isNearBottom
-        }
-        pendingScrollTarget = nil
-      }
-      .task(id: isActive) {
-        guard isActive else { return }
-        scrollState.isUserDraggingTimeline = false
-        await Task.yield()
-        guard !Task.isCancelled else { return }
-        if !scrollToPendingSourceMessageIfAvailable(proxy), scrollState.followsLatest {
-          scrollToBottom(proxy, animated: false)
-        }
-        // If navigating to an older message required expanding the visible
-        // window, let `pendingScrollTarget` finish scrolling before revealing.
-        guard pendingScrollTarget == nil else { return }
-        await Task.yield()
-        guard !Task.isCancelled else { return }
-        hasCompletedInitialScroll = true
-        if !hasRevealedInitialLayout {
-          hasRevealedInitialLayout = true
-        }
-        onInitialLayoutReady()
-        scrollState.showJumpToLatest = !scrollState.isNearBottom
-      }
-      .onChange(of: conversationID) { _, _ in
-        dismissedBottomBannerIDs = []
-      }
-      .environment(\.macTranscriptContentWidth, transcriptContentWidth)
-      .onGeometryChange(for: CGFloat.self) { proxy in
-        let horizontalPadding: CGFloat = compactLayout ? 14 : MacDesignTokens.Spacing.large
-        let available = max(proxy.size.width - horizontalPadding * 2, 0)
-        let clamped = min(available, MacDesignTokens.Layout.transcriptMaximumWidth)
-        return (clamped / 2).rounded() * 2
-      } action: { newWidth in
-        if newWidth > 1, abs(newWidth - transcriptContentWidth) > 1 {
-          transcriptContentWidth = newWidth
-        }
-      }
-      .background {
-        MacTranscriptModalHost(
-          modalState: modalState,
-          providers: providers,
-          chats: chats,
-          mcp: mcp,
-          workspace: workspace,
-          toastCenter: toastCenter,
-          conversationID: conversationID,
-          chooseTarget: chooseTarget,
-          manageProviders: manageProviders,
-          onConfirmRegenerate: {
-            regenerate(confirmingUncertainCompletion: true)
-          }
-        )
-      }
-    }
-  }
-
-  private func requestRegeneration() {
-    guard let conversationID else { return }
-    if chats.latestAssistantRequiresRegenerationConfirmation(conversationID) {
-      modalState.showingRegenerateConfirmation = true
-    } else {
-      regenerate(confirmingUncertainCompletion: false)
-    }
-  }
-
-  private func regenerate(confirmingUncertainCompletion: Bool) {
-    guard let conversationID else { return }
-    Task {
-      _ = await chats.regenerate(
-        conversationID: conversationID,
-        confirmingUncertainCompletion: confirmingUncertainCompletion
-      )
-    }
-  }
-
-  /// Prioritized list of subtle, dismissible footer notices attached below the last message.
-  /// Hidden while streaming and re-evaluated once streaming finishes.
-  private func conversationBottomBanners(
-    for conversation: ChatConversation,
-    isGenerating: Bool,
-    latestMessage: ChatMessage?
+    openAnalytics: (() -> Void)?
   ) -> [MacConversationBanner] {
     guard !isGenerating else { return [] }
 
@@ -2058,7 +1645,7 @@ struct MacTranscriptView: View {
       description: String,
       actions: [MacConversationBanner.Action]
     ) {
-      guard !dismissedBottomBannerIDs.contains(id) else { return }
+      guard !dismissedIDs.contains(id) else { return }
       banners.append(
         MacConversationBanner(
           id: id,
@@ -2066,14 +1653,20 @@ struct MacTranscriptView: View {
           description: description,
           actions: actions,
           onDismiss: {
-            dismissedBottomBannerIDs.insert(id)
+            onDismiss(id)
           }
         )
       )
     }
 
     if let issue = chats.configurationIssue(for: conversation) {
-      let spec = configurationIssueBannerSpec(for: issue, conversation: conversation)
+      let spec = configurationIssueBannerSpec(
+        for: issue,
+        conversation: conversation,
+        providers: providers,
+        chooseTarget: chooseTarget,
+        manageProviders: manageProviders
+      )
       appendIfNotDismissed(
         id: spec.id,
         title: spec.title,
@@ -2138,9 +1731,12 @@ struct MacTranscriptView: View {
     return banners
   }
 
-  private func configurationIssueBannerSpec(
+  private static func configurationIssueBannerSpec(
     for issue: MacChatConfigurationIssue,
-    conversation: ChatConversation
+    conversation: ChatConversation,
+    providers: MacProviderModel,
+    chooseTarget: @escaping () -> Void,
+    manageProviders: @escaping () -> Void
   ) -> (id: String, title: String, description: String, actions: [MacConversationBanner.Action]) {
     let hasEnabledAccount = providers.accounts.contains(where: \.isEnabled)
 
@@ -2212,29 +1808,24 @@ struct MacTranscriptView: View {
       )
     }
   }
+}
 
-  private func transcriptRow<Content: View>(
-    bottomSpacing: CGFloat = 0,
-    attachScrollAnchor: Bool = false,
-    @ViewBuilder content: () -> Content
-  ) -> some View {
-    content()
-      .frame(maxWidth: MacDesignTokens.Layout.transcriptMaximumWidth, alignment: .leading)
-      .frame(maxWidth: .infinity, alignment: .center)
-      .padding(.horizontal, compactLayout ? 14 : MacDesignTokens.Spacing.large)
-      .padding(.bottom, bottomSpacing)
-      .background {
-        if attachScrollAnchor {
-          MacTranscriptScrollAnchor(connection: scrollConnection)
-            .allowsHitTesting(false)
-        }
-      }
-      .listRowInsets(EdgeInsets())
-      .listRowSeparator(.hidden)
-      .listRowBackground(Color.clear)
-  }
+/// Empty-conversation hero displayed by `MacNativeTranscriptView` (main window & Quick Chat).
+@MainActor
+struct MacTranscriptEmptyStateView: View {
+  @Bindable var providers: MacProviderModel
+  @Bindable var chats: MacChatSessionModel
+  let conversationID: ConversationID?
+  let conversation: ChatConversation?
+  let activeProject: ChatProject?
+  var targetOverride: MacChatTarget? = nil
+  var compactLayout: Bool = false
+  let bottomSpace: CGFloat
+  let chooseTarget: () -> Void
+  let manageProviders: () -> Void
+  let openProjects: () -> Void
 
-  private var emptyStateContainer: some View {
+  var body: some View {
     GeometryReader { geometry in
       ScrollView {
         VStack(spacing: 0) {
@@ -2251,18 +1842,12 @@ struct MacTranscriptView: View {
           .padding(.horizontal, compactLayout ? 14 : MacDesignTokens.Spacing.large)
           Spacer(minLength: compactLayout ? 14 : 24)
         }
-        .frame(maxWidth: .infinity, minHeight: max(geometry.size.height - effectiveBottomSpace, 0))
-        .padding(.bottom, effectiveBottomSpace)
+        .frame(maxWidth: .infinity, minHeight: max(geometry.size.height - bottomSpace, 0))
+        .padding(.bottom, bottomSpace)
       }
       .scrollIndicators(.automatic)
       .scrollBounceBehavior(.basedOnSize)
     }
-    .opacity(hasRevealedInitialLayout ? 1 : 0)
-  }
-
-  private var loadingState: some View {
-    MacTranscriptSkeletonContent()
-      .padding(.top, 12)
   }
 
   @ViewBuilder
@@ -2469,270 +2054,6 @@ struct MacTranscriptView: View {
     }
     .frame(maxWidth: .infinity)
   }
-
-  private func loadEarlierMessagesButton(
-    hiddenCount: Int,
-    allMessages: [ChatMessage],
-    currentStartIndex: Int,
-    anchorMessageID: ChatMessageID?
-  ) -> some View {
-    let batchCount = min(hiddenCount, MacChatMessageWindowPolicy.loadMoreBatchSize)
-    return HStack {
-      Spacer()
-      Button {
-        guard !isLoadingEarlierMessages else { return }
-        isLoadingEarlierMessages = true
-        let targetConversationID = conversationID
-        let batchStart = max(0, currentStartIndex - batchCount)
-        let textsToPrewarm = allMessages[batchStart..<currentStartIndex]
-          .filter { $0.role == .assistant && !$0.content.isEmpty }
-          .map(\.content)
-        let expandedCount = (allMessages.count - currentStartIndex) + batchCount
-        Task { @MainActor in
-          _ = try? await MacAnswerContentParseCache.shared.prepareBatch(textsToPrewarm)
-          guard !Task.isCancelled, conversationID == targetConversationID else { return }
-          pendingEarlierAnchorID = anchorMessageID
-          visibleMessageLimit = max(visibleMessageLimit, expandedCount)
-          isLoadingEarlierMessages = false
-        }
-      } label: {
-        HStack(spacing: 7) {
-          if isLoadingEarlierMessages {
-            ProgressView()
-              .controlSize(.mini)
-          } else {
-            Image(systemName: "arrow.up.circle")
-              .font(.system(size: 12.5, weight: .semibold))
-          }
-          Text(
-            hiddenCount > batchCount
-              ? "Load \(batchCount) earlier messages (\(hiddenCount) hidden)"
-              : "Load \(hiddenCount) earlier message\(hiddenCount == 1 ? "" : "s")"
-          )
-          .font(.system(size: 12.5, weight: .medium))
-        }
-        .foregroundStyle(MacDesignTokens.Colors.textMuted)
-        .padding(.horizontal, 13)
-        .padding(.vertical, 7)
-        .background(MacDesignTokens.Colors.surface, in: Capsule())
-        .overlay(Capsule().stroke(MacDesignTokens.Colors.separator, lineWidth: 0.75))
-      }
-      .buttonStyle(.plain)
-      .disabled(isLoadingEarlierMessages)
-      Spacer()
-    }
-  }
-
-  private func failureContextLabel(
-    for message: ChatMessage,
-    accountsByID: [ProviderAccountID: ProviderAccount]
-  ) -> String? {
-    guard message.status == .failed, message.failureOrigin == .remote else { return nil }
-
-    var parts: [String] = []
-    if let accountID = message.accountID, let account = accountsByID[accountID] {
-      if providers.accounts.filter({ $0.providerID == account.providerID }).count > 1 {
-        parts.append(account.label)
-      }
-      parts.append(
-        providers.provider(for: account.providerID)?.displayName ?? account.providerID.rawValue
-      )
-      if let modelID = message.modelID {
-        let modelName = providers.modelRecord(for: account.id, modelID: modelID)?.model.displayName
-        parts.append(modelName ?? modelID.rawValue)
-      }
-    } else {
-      if let providerID = message.providerID {
-        parts.append(providers.provider(for: providerID)?.displayName ?? providerID.rawValue)
-      }
-      if let modelID = message.modelID {
-        parts.append(modelID.rawValue)
-      }
-    }
-    return parts.isEmpty ? nil : parts.joined(separator: " · ")
-  }
-
-  @discardableResult
-  private func scrollToPendingSourceMessageIfAvailable(_ proxy: ScrollViewProxy) -> Bool {
-    guard isActive, let messageID = pendingSourceMessageID,
-      let targetIndex = messages.firstIndex(where: { $0.id == messageID })
-    else { return false }
-
-    let currentRange = MacChatMessageWindowPolicy.visibleRange(
-      totalCount: messages.count,
-      visibleCount: visibleMessageLimit,
-      targetMessageIndex: nil
-    )
-    let requiredRange = MacChatMessageWindowPolicy.visibleRange(
-      totalCount: messages.count,
-      visibleCount: visibleMessageLimit,
-      targetMessageIndex: targetIndex
-    )
-    let requiredCount = messages.count - requiredRange.lowerBound
-    let needsExpansion = !currentRange.contains(targetIndex)
-    if requiredCount > visibleMessageLimit {
-      visibleMessageLimit = requiredCount
-    }
-
-    pendingSourceMessageID = nil
-    scrollState.followsLatest = false
-    scrollState.isUserDraggingTimeline = false
-    scrollState.showJumpToLatest = true
-
-    if needsExpansion {
-      pendingScrollTarget = PendingScrollTarget(messageID: messageID)
-      return true
-    }
-
-    let scroll = {
-      proxy.scrollTo(messageID.rawValue, anchor: .center)
-    }
-    if hasRevealedInitialLayout && !reduceMotion {
-      withAnimation(.easeOut(duration: 0.18), scroll)
-    } else {
-      scroll()
-    }
-    return true
-  }
-
-  private func scrollToBottom(_ proxy: ScrollViewProxy, animated: Bool) {
-    guard isActive else { return }
-    let scroll = {
-      proxy.scrollTo(ScrollTarget.bottom, anchor: .bottom)
-    }
-    if animated && !reduceMotion {
-      withAnimation(.easeOut(duration: 0.18), scroll)
-    } else {
-      scroll()
-    }
-  }
-}
-
-private enum MacTranscriptRowSheet: Identifiable {
-  case details(ChatMessage)
-  case edit(ChatMessage)
-  case previewAttachment(ChatAttachment, ChatMessage)
-  case saveImages(ChatMessage, [MacResponseImageCandidate])
-
-  var id: String {
-    switch self {
-    case .details(let message): "details-\(message.id.rawValue)"
-    case .edit(let message): "edit-\(message.id.rawValue)"
-    case .previewAttachment(let attachment, let message): "attachment-\(message.id.rawValue)-\(attachment.id)"
-    case .saveImages(let message, _): "save-images-\(message.id.rawValue)"
-    }
-  }
-}
-
-@MainActor
-@Observable
-private final class MacTranscriptModalState {
-  var activeRowSheet: MacTranscriptRowSheet?
-  var showingRegenerateConfirmation = false
-}
-
-@MainActor
-private struct MacTranscriptModalHost: View {
-  @Bindable var modalState: MacTranscriptModalState
-  let providers: MacProviderModel
-  let chats: MacChatSessionModel
-  let mcp: MacMCPModel
-  let workspace: MacWorkspaceModel
-  let toastCenter: MacToastCenter?
-  let conversationID: ConversationID?
-  let chooseTarget: () -> Void
-  let manageProviders: () -> Void
-  let onConfirmRegenerate: () -> Void
-
-  var body: some View {
-    Color.clear
-      .allowsHitTesting(false)
-      .accessibilityHidden(true)
-      .sheet(item: $modalState.activeRowSheet) { sheet in
-        rowModalContent(for: sheet)
-      }
-      .confirmationDialog(
-        "Regenerate this response?",
-        isPresented: $modalState.showingRegenerateConfirmation,
-        titleVisibility: .visible
-      ) {
-        Button("Regenerate") {
-          onConfirmRegenerate()
-        }
-        Button("Cancel", role: .cancel) {}
-      } message: {
-        Text("The provider may have completed the previous request even though BYOK Chat could not confirm it. Regenerating can create another billable response.")
-      }
-  }
-
-  @ViewBuilder
-  private func rowModalContent(for sheet: MacTranscriptRowSheet) -> some View {
-    switch sheet {
-    case .details(let message):
-      MacMessageDetailsView(
-        message: message,
-        providers: providers,
-        conversation: chats.conversation(conversationID),
-        toolDisplayName: mcp.toolDisplayName
-      )
-
-    case .edit(let message):
-      if let conversationID {
-        MacEditAndResendView(
-          chats: chats,
-          conversationID: conversationID,
-          original: message.content,
-          chooseTarget: chooseTarget,
-          manageProviders: manageProviders,
-          save: { value in
-            await chats.editAndResend(
-              conversationID: conversationID,
-              messageID: message.id,
-              text: value
-            )
-          }
-        )
-      }
-
-    case .previewAttachment(let attachment, let owner):
-      let isStreamingOwner = owner.status == .pending || owner.status == .streaming
-      MacAttachmentPreviewSheet(
-        attachment: attachment,
-        loadData: { id in
-          await chats.attachmentData(id)
-        },
-        saveToLibrary: (conversationID != nil && !isStreamingOwner)
-          ? {
-            guard let conversationID else { return nil }
-            let ok = await workspace.saveStoredAttachmentToLibrary(
-              attachment,
-              conversationID: conversationID,
-              messageID: owner.id
-            )
-            if ok { return nil }
-            return workspace.consumeErrorMessage() ?? "Could not save attachment to Library."
-          }
-          : nil
-      )
-
-    case .saveImages(let message, let candidates):
-      if let conversationID {
-        MacResponseImageSaveSheet(
-          candidates: candidates,
-          conversationID: conversationID,
-          messageID: message.id,
-          workspace: workspace
-        ) { savedCount in
-          guard savedCount > 0 else { return }
-          toastCenter?.success(
-            savedCount == 1
-              ? "Saved 1 image to Library"
-              : "Saved \(savedCount) images to Library"
-          )
-        }
-      }
-    }
-  }
 }
 
 private struct MacTranscriptSkeletonView: View {
@@ -2756,7 +2077,7 @@ private struct MacTranscriptSkeletonView: View {
   }
 }
 
-private struct MacTranscriptSkeletonContent: View {
+struct MacTranscriptSkeletonContent: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var isPulsing = false
 
@@ -4177,859 +3498,6 @@ private struct MacComposerSendButton: View {
   }
 }
 
-private struct MacTranscriptMessageRow: View {
-  @Bindable var providers: MacProviderModel
-  @Bindable var chats: MacChatSessionModel
-  @Bindable var mcp: MacMCPModel
-  let conversationID: ConversationID?
-  let message: ChatMessage
-  let failureContext: String?
-  let isLatestAssistant: Bool
-  let onShowDetails: (ChatMessage) -> Void
-  let onEditMessage: (ChatMessage) -> Void
-  let onPreviewAttachment: (ChatAttachment, ChatMessage) -> Void
-  let onSaveImages: ([MacResponseImageCandidate]) -> Void
-  let onRequestRegenerate: () -> Void
-
-  @Environment(\.macTranscriptFind) private var findContext
-  @Environment(\.macAppTheme) private var theme
-
-  private var isActiveFindMessage: Bool {
-    findContext.isActive && findContext.activeMessageID == message.id
-  }
-
-  var body: some View {
-    Group {
-      if message.role == .user {
-        MacUserMessageRowContainer(
-          providers: providers,
-          chats: chats,
-          mcp: mcp,
-          conversationID: conversationID,
-          message: message,
-          failureContext: failureContext,
-          isLatestAssistant: isLatestAssistant,
-          onShowDetails: onShowDetails,
-          onEditMessage: onEditMessage,
-          onPreviewAttachment: onPreviewAttachment,
-          onRequestRegenerate: onRequestRegenerate
-        )
-      } else {
-        VStack(alignment: .leading, spacing: 8) {
-          MacRichMessageView(
-            providers: providers,
-            chats: chats,
-            mcp: mcp,
-            conversationID: conversationID,
-            message: message,
-            failureContext: failureContext,
-            isLatestAssistant: isLatestAssistant,
-            onShowDetails: onShowDetails,
-            onEditMessage: onEditMessage,
-            onPreviewAttachment: onPreviewAttachment,
-            onRequestRegenerate: onRequestRegenerate
-          )
-
-          if message.status != .pending, message.status != .streaming {
-            MacAssistantMessageActions(
-              chats: chats,
-              conversationID: conversationID,
-              message: message,
-              isLatestAssistant: isLatestAssistant,
-              includeRetry: true,
-              onShowDetails: { onShowDetails(message) },
-              onSaveImages: onSaveImages,
-              onRequestRegenerate: onRequestRegenerate
-            )
-          }
-        }
-      }
-    }
-    .padding(.leading, isActiveFindMessage ? 10 : 0)
-    .overlay(alignment: .leading) {
-      if isActiveFindMessage {
-        RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-          .fill(theme.accent)
-          .frame(width: 3)
-          .padding(.vertical, 2)
-      }
-    }
-  }
-}
-
-@Observable
-@MainActor
-private final class MacRowHoverState {
-  var isHovered = false
-}
-
-/// Isolates hover state to user messages so moving the cursor over messages
-/// during scroll never re-evaluates message bodies.
-private struct MacUserMessageRowContainer: View {
-  @Bindable var providers: MacProviderModel
-  @Bindable var chats: MacChatSessionModel
-  @Bindable var mcp: MacMCPModel
-  let conversationID: ConversationID?
-  let message: ChatMessage
-  let failureContext: String?
-  let isLatestAssistant: Bool
-  let onShowDetails: (ChatMessage) -> Void
-  let onEditMessage: (ChatMessage) -> Void
-  let onPreviewAttachment: (ChatAttachment, ChatMessage) -> Void
-  let onRequestRegenerate: () -> Void
-
-  @State private var hoverState = MacRowHoverState()
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 4) {
-      MacRichMessageView(
-        providers: providers,
-        chats: chats,
-        mcp: mcp,
-        conversationID: conversationID,
-        message: message,
-        failureContext: failureContext,
-        isLatestAssistant: isLatestAssistant,
-        onShowDetails: onShowDetails,
-        onEditMessage: onEditMessage,
-        onPreviewAttachment: onPreviewAttachment,
-        onRequestRegenerate: onRequestRegenerate
-      )
-
-      MacUserMessageActions(
-        chats: chats,
-        conversationID: conversationID,
-        message: message,
-        hoverState: hoverState,
-        onEditMessage: { onEditMessage(message) },
-        onShowDetails: { onShowDetails(message) }
-      )
-    }
-    .onHover { hoverState.isHovered = $0 }
-  }
-}
-
-@Observable
-@MainActor
-private final class MacTranscriptScrollState {
-  @ObservationIgnored var isNearBottom = true
-  @ObservationIgnored var followsLatest = true
-  @ObservationIgnored var isUserDraggingTimeline = false
-  var showJumpToLatest = false
-}
-
-private struct MacTranscriptJumpToLatestButton: View {
-  let scrollState: MacTranscriptScrollState
-  let bottomSpace: CGFloat
-  let action: () -> Void
-
-  var body: some View {
-    if scrollState.showJumpToLatest {
-      Button(action: action) {
-        Image(systemName: "arrow.down")
-          .font(.system(size: 13, weight: .semibold))
-          .foregroundStyle(.secondary)
-          .frame(width: 32, height: 32)
-          .background(.ultraThinMaterial, in: Circle())
-          .overlay(Circle().stroke(Color.primary.opacity(0.08), lineWidth: 0.5))
-          .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
-          .frame(width: 44, height: 44)
-          .contentShape(Rectangle())
-      }
-      .buttonStyle(.plain)
-      .padding(.bottom, bottomSpace)
-      .help("Scroll to bottom of chat")
-      .accessibilityLabel("Scroll to bottom of chat")
-    }
-  }
-}
-
-private struct MacUserMessageActions: View {
-  @Environment(\.macTranscriptIsActive) private var isTranscriptActive
-  @Environment(\.macToastCenter) private var toastCenter
-  @Environment(MacWorkspaceModel.self) private var workspace
-  @Bindable var chats: MacChatSessionModel
-  let conversationID: ConversationID?
-  let message: ChatMessage
-  let hoverState: MacRowHoverState
-  let onEditMessage: () -> Void
-  let onShowDetails: () -> Void
-
-  @State private var copied = false
-  @State private var copyResetTask: Task<Void, Never>?
-  @State private var showingMorePopover = false
-
-  private var hasCopyableContent: Bool {
-    !message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-  }
-
-  private var canEdit: Bool {
-    guard isTranscriptActive, let conversationID, hasCopyableContent else { return false }
-    return !chats.isGenerating(conversationID)
-  }
-
-  private var attachments: [ChatAttachment] {
-    message.attachments ?? []
-  }
-
-  private var editHelpText: String {
-    if canEdit { return "Edit & Resend" }
-    if !hasCopyableContent { return "Attachment-only messages can't be edited" }
-    return "Wait for the current response to finish before editing"
-  }
-
-  private var isVisible: Bool {
-    hoverState.isHovered || showingMorePopover || copied
-  }
-
-  var body: some View {
-    HStack(spacing: 2) {
-      Spacer(minLength: 0)
-
-      Button {
-        copyText(message.content)
-      } label: {
-        Image(systemName: copied ? "checkmark" : "square.on.square")
-          .contentTransition(.symbolEffect(.replace))
-          .font(.system(size: 12.5, weight: .medium))
-          .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
-      }
-      .buttonStyle(MacIconButtonStyle())
-      .disabled(!hasCopyableContent)
-      .help(copied ? "Copied" : (hasCopyableContent ? "Copy message" : "No text to copy"))
-      .accessibilityLabel(copied ? "Message copied" : "Copy message")
-
-      Button(action: onEditMessage) {
-        Image(systemName: "pencil")
-          .font(.system(size: 12.5, weight: .medium))
-          .foregroundStyle(MacDesignTokens.Colors.textMuted)
-      }
-      .buttonStyle(MacIconButtonStyle())
-      .disabled(!canEdit)
-      .help(editHelpText)
-      .accessibilityLabel("Edit and resend")
-
-      Button {
-        showingMorePopover.toggle()
-      } label: {
-        Image(systemName: "ellipsis")
-          .font(.system(size: 12.5, weight: .medium))
-          .foregroundStyle(
-            showingMorePopover ? MacDesignTokens.Colors.textPrimary : MacDesignTokens.Colors.textMuted
-          )
-      }
-      .buttonStyle(MacIconButtonStyle())
-      .popover(isPresented: $showingMorePopover, arrowEdge: .bottom) {
-        morePopoverContent
-          .presentationBackground(MacDesignTokens.Colors.surface)
-      }
-      .help("More actions")
-      .accessibilityLabel("More actions")
-    }
-    .frame(height: MacDesignTokens.Control.iconButtonSize)
-    .opacity(isVisible ? 1 : 0)
-    .allowsHitTesting(isVisible)
-    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isVisible)
-    .onChange(of: message.content) { _, _ in
-      copyResetTask?.cancel()
-      copyResetTask = nil
-      copied = false
-    }
-    .onDisappear {
-      copyResetTask?.cancel()
-      copyResetTask = nil
-    }
-  }
-
-  private var morePopoverContent: some View {
-    let hasTopActions = hasCopyableContent || (conversationID != nil && !attachments.isEmpty)
-    return MacThemedActionPopoverContainer {
-      if hasCopyableContent {
-        MacThemedPopoverActionRow(
-          title: "Export as Markdown",
-          systemImage: "square.and.arrow.down"
-        ) {
-          showingMorePopover = false
-          exportMessage()
-        }
-
-        ShareLink(item: message.content) {
-          MacThemedPopoverActionRowLabel(
-            title: "Share",
-            systemImage: "square.and.arrow.up"
-          )
-        }
-        .buttonStyle(.plain)
-      }
-
-      if let conversationID, !attachments.isEmpty {
-        MacThemedPopoverActionRow(
-          title: attachments.count == 1
-            ? "Save Attachment to Library"
-            : "Save Attachments to Library (\(attachments.count))",
-          systemImage: "books.vertical"
-        ) {
-          showingMorePopover = false
-          saveAttachmentsToLibrary(conversationID: conversationID)
-        }
-      }
-
-      if hasTopActions {
-        MacThemedPopoverDivider()
-      }
-
-      MacThemedPopoverActionRow(
-        title: "Message Details",
-        systemImage: "info.circle"
-      ) {
-        showingMorePopover = false
-        onShowDetails()
-      }
-    }
-  }
-
-  private func copyText(_ value: String) {
-    NSPasteboard.general.clearContents()
-    NSPasteboard.general.setString(value, forType: .string)
-    withAnimation(.snappy(duration: 0.2)) {
-      copied = true
-    }
-    copyResetTask?.cancel()
-    copyResetTask = Task { @MainActor in
-      try? await Task.sleep(for: .seconds(1.5))
-      guard !Task.isCancelled else { return }
-      withAnimation(.snappy(duration: 0.2)) {
-        copied = false
-      }
-    }
-  }
-
-  private func saveAttachmentsToLibrary(conversationID: ConversationID) {
-    let items = attachments
-    Task { @MainActor in
-      var savedCount = 0
-      var firstError: String?
-      for attachment in items {
-        let ok = await workspace.saveStoredAttachmentToLibrary(
-          attachment,
-          conversationID: conversationID,
-          messageID: message.id
-        )
-        if ok {
-          savedCount += 1
-        } else if firstError == nil {
-          firstError = workspace.consumeErrorMessage()
-        }
-      }
-      if let firstError {
-        chats.errorMessage = firstError
-      } else if savedCount == 1 {
-        toastCenter?.success(workspace.statusMessage ?? "Saved attachment to Library")
-      } else if savedCount > 1 {
-        toastCenter?.success("Saved \(savedCount) attachments to Library")
-      }
-    }
-  }
-
-  private func exportMessage() {
-    let content = message.content
-    let suggestedName = MacMessageExportSupport.filename(
-      for: message,
-      conversationTitle: chats.summary(conversationID)?.title
-    )
-    Task { @MainActor in
-      let panel = NSSavePanel()
-      panel.allowedContentTypes = [.markdown, .plainText]
-      panel.canCreateDirectories = true
-      panel.isExtensionHidden = false
-      panel.nameFieldStringValue = suggestedName
-
-      let response: NSApplication.ModalResponse
-      if let window = NSApp.keyWindow {
-        response = await panel.beginSheetModal(for: window)
-      } else {
-        response = panel.runModal()
-      }
-      guard response == .OK, let url = panel.url else { return }
-
-      do {
-        try content.write(to: url, atomically: true, encoding: .utf8)
-        toastCenter?.success("Exported \"\(url.lastPathComponent)\"")
-      } catch {
-        MacAppAnalytics.reportError(
-          operation: "msg_export",
-          component: "chat",
-          error: error
-        )
-        chats.errorMessage = error.localizedDescription
-      }
-    }
-  }
-}
-
-private struct MacAssistantMessageActions: View {
-  @Environment(\.macTranscriptIsActive) private var isTranscriptActive
-  @Environment(\.macPreparedAnswers) private var preparedAnswers
-  @Environment(\.macToastCenter) private var toastCenter
-  @Environment(MacWorkspaceModel.self) private var workspace
-  @Bindable var chats: MacChatSessionModel
-  let conversationID: ConversationID?
-  let message: ChatMessage
-  let isLatestAssistant: Bool
-  var includeRetry: Bool = true
-  let onShowDetails: () -> Void
-  let onSaveImages: ([MacResponseImageCandidate]) -> Void
-  let onRequestRegenerate: () -> Void
-
-  @State private var copied = false
-  @State private var copyResetTask: Task<Void, Never>?
-  @State private var resolvedAnswer: MacPreparedAnswer?
-  @State private var showingSourcesPopover = false
-  @State private var showingMorePopover = false
-
-  private struct PrepareRequest: Equatable {
-    let cacheKey: MacAnswerCacheKey
-    let isActive: Bool
-  }
-
-  private var contentCacheKey: MacAnswerCacheKey {
-    MacAnswerCacheKey(source: message.content)
-  }
-
-  private var preparedAnswer: MacPreparedAnswer? {
-    let key = contentCacheKey
-    if let resolvedAnswer, resolvedAnswer.cacheKey == key { return resolvedAnswer }
-    return preparedAnswers[key]
-      ?? MacAnswerContentParseCache.shared.cachedAnswer(forKey: key)
-  }
-
-  private var hasConfigurationIssue: Bool {
-    chats.configurationIssue(for: conversationID) != nil
-  }
-
-  private var isBlockedByStarterQuota: Bool {
-    guard let conversation = chats.conversation(conversationID),
-      StarterPreviewTarget.isStarterConversation(conversation)
-    else { return false }
-    return chats.starterPreview?.canSend == false
-  }
-
-  private var canRetry: Bool {
-    guard isTranscriptActive, isLatestAssistant, let conversationID else { return false }
-    return !chats.isGenerating(conversationID) && !hasConfigurationIssue && !isBlockedByStarterQuota
-  }
-
-  private var hasCopyableContent: Bool {
-    !message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-  }
-
-  private var combinedReasoning: String {
-    MacAssistantActivityTimeline.combinedReasoning(
-      rounds: message.toolRounds ?? [],
-      finalReasoning: message.reasoning
-    )
-  }
-
-  private var hasReasoning: Bool {
-    !combinedReasoning.isEmpty
-  }
-
-  private var attachments: [ChatAttachment] {
-    message.attachments ?? []
-  }
-
-  private var extractedSources: [MacAnswerSource] {
-    let textSources = hasCopyableContent ? (preparedAnswer?.sources ?? []) : []
-    return MacCitationSupport.mergedSources(
-      structuredCitations: message.citations,
-      extractedSources: textSources
-    )
-  }
-
-  private var hasSavableImages: Bool {
-    guard conversationID != nil, hasCopyableContent else { return false }
-    return preparedAnswer?.hasSavableImages ?? false
-  }
-
-  var body: some View {
-    let sources = extractedSources
-    let isStarterQuotaExhausted =
-      StarterPreviewTarget.isStarterQuotaExhausted(message) || isBlockedByStarterQuota
-    HStack(spacing: 2) {
-      Button {
-        copyResponse()
-      } label: {
-        Image(systemName: copied ? "checkmark" : "square.on.square")
-          .contentTransition(.symbolEffect(.replace))
-          .font(.system(size: 13, weight: .medium))
-          .foregroundStyle(copied ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
-      }
-      .buttonStyle(MacIconButtonStyle())
-      .disabled(!hasCopyableContent)
-      .help(copied ? "Copied" : (hasCopyableContent ? "Copy response" : "No text to copy"))
-      .accessibilityLabel(copied ? "Response copied" : "Copy response")
-
-      if includeRetry && isLatestAssistant && !isStarterQuotaExhausted {
-        if message.status == .failed {
-          if !hasConfigurationIssue {
-            MacInlineRetryActionButton(
-              isEnabled: canRetry,
-              action: onRequestRegenerate
-            )
-          }
-        } else {
-          Button(action: onRequestRegenerate) {
-            Image(systemName: "arrow.clockwise")
-              .font(.system(size: 13, weight: .medium))
-              .foregroundStyle(MacDesignTokens.Colors.textMuted)
-          }
-          .buttonStyle(MacIconButtonStyle())
-          .disabled(!canRetry)
-          .help(
-            hasConfigurationIssue
-              ? "Resolve the chat configuration issue before retrying"
-              : (canRetry ? "Retry response" : "Wait for generation to finish before retrying")
-          )
-          .accessibilityLabel("Retry response")
-        }
-      }
-
-      if !sources.isEmpty {
-        MacSourcesPillButton(
-          count: sources.count,
-          isPresented: showingSourcesPopover
-        ) {
-          showingSourcesPopover.toggle()
-        }
-        .popover(isPresented: $showingSourcesPopover, arrowEdge: .bottom) {
-          MacAnswerSourcesPopover(sources: sources) {
-            showingSourcesPopover = false
-          }
-          .presentationBackground(MacDesignTokens.Colors.surface)
-        }
-        .padding(.horizontal, 4)
-      }
-
-      Button {
-        showingMorePopover.toggle()
-      } label: {
-        Image(systemName: "ellipsis")
-          .font(.system(size: 13, weight: .medium))
-          .foregroundStyle(
-            showingMorePopover ? MacDesignTokens.Colors.textPrimary : MacDesignTokens.Colors.textMuted
-          )
-      }
-      .buttonStyle(MacIconButtonStyle())
-      .popover(isPresented: $showingMorePopover, arrowEdge: .bottom) {
-        morePopoverContent
-          .presentationBackground(MacDesignTokens.Colors.surface)
-      }
-      .help("More actions")
-      .accessibilityLabel("More actions")
-    }
-    // Pulls the leading glyph back over its centered frame's inset so the
-    // first icon's visual edge lines up with the message text above.
-    .padding(.leading, -6)
-    .onChange(of: message.content) { _, _ in
-      copyResetTask?.cancel()
-      copyResetTask = nil
-      copied = false
-    }
-    .onDisappear {
-      copyResetTask?.cancel()
-      copyResetTask = nil
-    }
-    .task(id: PrepareRequest(cacheKey: contentCacheKey, isActive: isTranscriptActive)) {
-      guard isTranscriptActive, hasCopyableContent else { return }
-      if let cached = preparedAnswer {
-        resolvedAnswer = cached
-        return
-      }
-      let source = message.content
-      let key = contentCacheKey
-      if let prepared = try? await MacAnswerContentParseCache.shared.answer(for: source),
-        !Task.isCancelled,
-        key == contentCacheKey
-      {
-        resolvedAnswer = prepared
-      }
-    }
-  }
-
-  private var morePopoverContent: some View {
-    let hasSaveAttachments = conversationID != nil && !attachments.isEmpty
-    let hasSaveResponse = conversationID != nil && hasCopyableContent
-    let hasExportOrShare = hasCopyableContent
-    let hasTopSection =
-      hasReasoning || hasSavableImages
-      || hasSaveResponse || hasSaveAttachments || hasExportOrShare
-
-    return MacThemedActionPopoverContainer {
-      if hasReasoning {
-        MacThemedPopoverActionRow(
-          title: "Copy Reasoning",
-          systemImage: "brain"
-        ) {
-          showingMorePopover = false
-          copyToPasteboard(combinedReasoning)
-          toastCenter?.success("Reasoning copied")
-        }
-      }
-
-      if hasSavableImages {
-        MacThemedPopoverActionRow(
-          title: "Save Images",
-          systemImage: "photo.on.rectangle.angled"
-        ) {
-          showingMorePopover = false
-          let candidates = MacResponseImageScanner.imageCandidates(in: message.content)
-          if !candidates.isEmpty {
-            onSaveImages(candidates)
-          }
-        }
-      }
-
-      if hasSaveResponse, let conversationID {
-        MacThemedPopoverActionRow(
-          title: "Save Response to Library",
-          systemImage: "books.vertical"
-        ) {
-          showingMorePopover = false
-          saveResponseToLibrary(conversationID: conversationID)
-        }
-      }
-
-      if hasSaveAttachments, let conversationID {
-        MacThemedPopoverActionRow(
-          title: attachments.count == 1
-            ? "Save Attachment to Library"
-            : "Save Attachments to Library (\(attachments.count))",
-          systemImage: "paperclip"
-        ) {
-          showingMorePopover = false
-          saveAttachmentsToLibrary(conversationID: conversationID)
-        }
-      }
-
-      if hasExportOrShare {
-        MacThemedPopoverActionRow(
-          title: "Export as Markdown",
-          systemImage: "square.and.arrow.down"
-        ) {
-          showingMorePopover = false
-          exportMessage()
-        }
-
-        ShareLink(item: message.content) {
-          MacThemedPopoverActionRowLabel(
-            title: "Share",
-            systemImage: "square.and.arrow.up"
-          )
-        }
-        .buttonStyle(.plain)
-      }
-
-      if hasTopSection {
-        MacThemedPopoverDivider()
-      }
-
-      MacThemedPopoverActionRow(
-        title: "Message Details",
-        systemImage: "info.circle"
-      ) {
-        showingMorePopover = false
-        onShowDetails()
-      }
-    }
-  }
-
-  private func copyResponse() {
-    copyToPasteboard(message.content)
-    withAnimation(.snappy(duration: 0.2)) {
-      copied = true
-    }
-    copyResetTask?.cancel()
-    copyResetTask = Task { @MainActor in
-      try? await Task.sleep(for: .seconds(1.5))
-      guard !Task.isCancelled else { return }
-      withAnimation(.snappy(duration: 0.2)) {
-        copied = false
-      }
-    }
-  }
-
-  private func copyToPasteboard(_ value: String) {
-    NSPasteboard.general.clearContents()
-    NSPasteboard.general.setString(value, forType: .string)
-  }
-
-  private func saveResponseToLibrary(conversationID: ConversationID) {
-    let content = message.content
-    let messageID = message.id
-    let createdAt = message.createdAt
-    let title = chats.summary(conversationID)?.title
-    Task { @MainActor in
-      let ok = await workspace.saveResponseToLibrary(
-        content,
-        conversationID: conversationID,
-        messageID: messageID,
-        createdAt: createdAt,
-        conversationTitle: title
-      )
-      if ok {
-        toastCenter?.success(workspace.statusMessage ?? "Saved response to Library")
-      } else if let error = workspace.consumeErrorMessage() {
-        chats.errorMessage = error
-      }
-    }
-  }
-
-  private func saveAttachmentsToLibrary(conversationID: ConversationID) {
-    let items = attachments
-    Task { @MainActor in
-      var savedCount = 0
-      var firstError: String?
-      for attachment in items {
-        let ok = await workspace.saveStoredAttachmentToLibrary(
-          attachment,
-          conversationID: conversationID,
-          messageID: message.id
-        )
-        if ok {
-          savedCount += 1
-        } else if firstError == nil {
-          firstError = workspace.consumeErrorMessage()
-        }
-      }
-      if let firstError {
-        chats.errorMessage = firstError
-      } else if savedCount == 1 {
-        toastCenter?.success(workspace.statusMessage ?? "Saved attachment to Library")
-      } else if savedCount > 1 {
-        toastCenter?.success("Saved \(savedCount) attachments to Library")
-      }
-    }
-  }
-
-  private func exportMessage() {
-    let content = message.content
-    let suggestedName = MacMessageExportSupport.filename(
-      for: message,
-      conversationTitle: chats.summary(conversationID)?.title
-    )
-    Task { @MainActor in
-      let panel = NSSavePanel()
-      panel.allowedContentTypes = [.markdown, .plainText]
-      panel.canCreateDirectories = true
-      panel.isExtensionHidden = false
-      panel.nameFieldStringValue = suggestedName
-
-      let response: NSApplication.ModalResponse
-      if let window = NSApp.keyWindow {
-        response = await panel.beginSheetModal(for: window)
-      } else {
-        response = panel.runModal()
-      }
-      guard response == .OK, let url = panel.url else { return }
-
-      do {
-        try content.write(to: url, atomically: true, encoding: .utf8)
-        toastCenter?.success("Exported \"\(url.lastPathComponent)\"")
-      } catch {
-        MacAppAnalytics.reportError(
-          operation: "msg_export",
-          component: "chat",
-          error: error
-        )
-        chats.errorMessage = error.localizedDescription
-      }
-    }
-  }
-}
-
-private struct MacInlineRetryActionButton: View {
-  let isEnabled: Bool
-  let action: () -> Void
-
-  @State private var isHovered = false
-
-  var body: some View {
-    Button(action: action) {
-      HStack(spacing: 5) {
-        Image(systemName: "arrow.clockwise")
-          .font(.system(size: 11.5, weight: .semibold))
-        Text("Retry")
-          .font(.system(size: 12.5, weight: .medium))
-      }
-      .foregroundStyle(
-        isEnabled ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted
-      )
-      .padding(.horizontal, 6)
-      .frame(height: MacDesignTokens.Control.iconButtonSize)
-      .background(
-        Color.primary.opacity(isHovered && isEnabled ? MacDesignTokens.Control.hoverOpacity : 0),
-        in: RoundedRectangle(cornerRadius: MacDesignTokens.Radius.small, style: .continuous)
-      )
-      .contentShape(
-        RoundedRectangle(cornerRadius: MacDesignTokens.Radius.small, style: .continuous)
-      )
-      .opacity(isEnabled ? 1 : MacDesignTokens.Control.disabledOpacity)
-    }
-    .buttonStyle(.plain)
-    .disabled(!isEnabled)
-    .onHover { isHovered = $0 }
-    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isHovered)
-    .help(isEnabled ? "Retry response" : "Wait for generation to finish before retrying")
-    .accessibilityLabel("Retry response")
-  }
-}
-
-private struct MacSourcesPillButton: View {
-  let count: Int
-  var isPresented: Bool = false
-  let action: () -> Void
-
-  @State private var isHovered = false
-
-  private var isActive: Bool {
-    isHovered || isPresented
-  }
-
-  var body: some View {
-    Button(action: action) {
-      HStack(spacing: 4) {
-        Image(systemName: "globe")
-          .font(.system(size: 11.5, weight: .medium))
-          .foregroundStyle(isActive ? MacDesignTokens.Colors.accent : MacDesignTokens.Colors.textMuted)
-        Text(count == 1 ? "1 Source" : "\(count) Sources")
-          .font(.system(size: 11.5, weight: .medium))
-          .foregroundStyle(isActive ? MacDesignTokens.Colors.textPrimary : MacDesignTokens.Colors.textMuted)
-      }
-      .padding(.horizontal, 8)
-      .frame(height: 26)
-      .background(
-        isActive ? MacDesignTokens.Colors.selection.opacity(0.65) : MacDesignTokens.Colors.surface,
-        in: Capsule()
-      )
-      .overlay {
-        Capsule()
-          .stroke(
-            isActive
-              ? MacDesignTokens.Colors.accent.opacity(0.45)
-              : MacDesignTokens.Colors.separator.opacity(0.75),
-            lineWidth: 0.65
-          )
-      }
-      .contentShape(Capsule())
-    }
-    .buttonStyle(.plain)
-    .onHover { isHovered = $0 }
-    .animation(.easeOut(duration: MacDesignTokens.Control.interactionDuration), value: isActive)
-    .help("View \(count) cited \(count == 1 ? "source" : "sources")")
-    .accessibilityLabel("Sources, \(count)")
-  }
-}
-
 struct MacThemedActionPopoverContainer<Content: View>: View {
   var minWidth: CGFloat = 214
   var maxWidth: CGFloat? = nil
@@ -5245,10 +3713,6 @@ private struct MacTranscriptActivityKey: EnvironmentKey {
   static let defaultValue = true
 }
 
-private struct MacPreparedAnswersKey: EnvironmentKey {
-  static let defaultValue: [MacAnswerCacheKey: MacPreparedAnswer] = [:]
-}
-
 private struct MacTranscriptContentWidthKey: EnvironmentKey {
   static let defaultValue: CGFloat = 0
 }
@@ -5257,11 +3721,6 @@ extension EnvironmentValues {
   var macTranscriptIsActive: Bool {
     get { self[MacTranscriptActivityKey.self] }
     set { self[MacTranscriptActivityKey.self] = newValue }
-  }
-
-  var macPreparedAnswers: [MacAnswerCacheKey: MacPreparedAnswer] {
-    get { self[MacPreparedAnswersKey.self] }
-    set { self[MacPreparedAnswersKey.self] = newValue }
   }
 
   var macTranscriptContentWidth: CGFloat {

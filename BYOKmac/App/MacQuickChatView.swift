@@ -161,7 +161,6 @@ private struct MacQuickChatReadyView: View {
   @State private var showingOverflowPopover = false
   @State private var confirmDelete = false
   @State private var isSavingTemporary = false
-  @State private var preparedAnswers: [MacAnswerCacheKey: MacPreparedAnswer] = [:]
   @State private var voiceInterruptRequestID = 0
 
   private var activeChats: MacChatSessionModel {
@@ -230,7 +229,7 @@ private struct MacQuickChatReadyView: View {
         .frame(height: 1)
 
       ZStack(alignment: .bottom) {
-        MacTranscriptView(
+        MacNativeTranscriptView(
           providers: providers,
           chats: activeChats,
           mcp: mcp,
@@ -249,8 +248,6 @@ private struct MacQuickChatReadyView: View {
           onInitialLayoutReady: {}
         )
         .id(sessionScopeKey)
-        .environment(\.macPreparedAnswers, preparedAnswers)
-        .environment(\.macTranscriptIsActive, true)
         .environment(\.macTranscriptFind, .empty)
 
         MacComposerView(
@@ -655,18 +652,7 @@ private struct MacQuickChatReadyView: View {
       for: conversationID,
       pendingStore: model.pendingAttachmentStore
     )
-    guard let conversationID else {
-      preparedAnswers = [:]
-      return
-    }
-    let targetSession = activeChats
-    let expectedScope = sessionScopeKey
-    if let prepared = try? await targetSession.prepareConversation(conversationID) {
-      if sessionScopeKey == expectedScope {
-        preparedAnswers = prepared.answers
-      }
-    } else {
-      await targetSession.loadConversation(conversationID)
-    }
+    guard let conversationID else { return }
+    await activeChats.loadConversation(conversationID)
   }
 }

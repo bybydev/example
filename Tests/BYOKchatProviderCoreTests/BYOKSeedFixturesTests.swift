@@ -68,7 +68,8 @@ struct BYOKSeedFixturesTests {
     let libraryFiles = BYOKSeedFixtures.libraryFiles
     let mcpServers = BYOKSeedFixtures.mcpServers
 
-    #expect(conversations.count == 5)
+    #expect(conversations.count == 6)
+    #expect(conversations.contains { $0.title == BYOKSeedFixtures.markdownTortureTestTitle })
     #expect(BYOKSeedFixtures.minimalConversations(referenceDate: now).count == 2)
     #expect(BYOKSeedFixtures.SeedMode.allCases == [.append, .resetAndSeed])
     #expect(BYOKSeedFixtures.SeedSelection(

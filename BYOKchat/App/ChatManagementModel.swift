@@ -403,7 +403,6 @@ final class ChatManagementModel {
     )
     let store = conversationStore
     await Task.detached(priority: .userInitiated) {
-      MarkdownParseCache.shared.prewarm(messages: tailMessages)
       await withTaskGroup(of: Void.self) { group in
         for attachment in recentImageAttachments {
           let key = AsyncAttachmentThumbnail.cacheKey(for: attachment.id)
@@ -1456,7 +1455,6 @@ final class ChatManagementModel {
       removeHydratedConversation(id)
     }
     await conversationStore.evictCachedConversations(keeping: protected)
-    MarkdownParseCache.shared.removeAll()
     AttachmentThumbnailLoader.clearMemoryCache()
   }
 

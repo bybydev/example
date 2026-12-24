@@ -253,8 +253,8 @@ struct AnswerContentParserTests {
     #expect(AnswerContentParser.isLikelyBalancedInlineMath(#"Line break \(x\\\)"#))
   }
 
-  @Test("Parses same-line multi-line display math, trailing punctuation, standalone environments, and normalizes MathAnswerView input")
-  func parsesFlexibleDisplayMathAndNormalizesForMathJax() {
+  @Test("Parses same-line multi-line display math, trailing punctuation, and standalone environments")
+  func parsesFlexibleDisplayMath() {
     let text = #"""
     $$\begin{aligned}
     a &= b \\
@@ -279,20 +279,6 @@ struct AnswerContentParserTests {
     #expect(blocks[1].block == .math("E = mc^2"))
     #expect(blocks[2].block == .math("x + y\n= z"))
     #expect(blocks[3].block == .math("\\begin{align}\nu &= 1 \\\\\nv &= 2\n\\end{align}"))
-
-    // Inner environments stay wrapped in $$...$$ with newlines collapsed; top-level environments are not double-wrapped.
-    let alignedRendered = MathAnswerView.renderedDisplayInput(
-      for: "\\begin{aligned}\na &= 1 \\\\\nb &= 2\n\\end{aligned}"
-    )
-    #expect(alignedRendered == "$$\\begin{aligned} a &= 1 \\\\ b &= 2 \\end{aligned}$$")
-
-    let alignRendered = MathAnswerView.renderedDisplayInput(
-      for: "\\begin{align}\na &= 1 \\\\\nb &= 2\n\\end{align}"
-    )
-    #expect(alignRendered == "\\begin{align} a &= 1 \\\\ b &= 2 \\end{align}")
-
-    let withComment = MathAnswerView.renderedDisplayInput(for: "x = 1 % note\ny = 2")
-    #expect(withComment == "$$x = 1 % note\ny = 2$$")
   }
 
   @Test("Preserves balanced parentheses in URLs and rejects hostless browser URLs")
@@ -744,68 +730,6 @@ struct AnswerContentParserTests {
     )
   }
 
-  @Test("Defers inline LaTeX only for the actively streaming trailing segment")
-  func streamingInlineLaTeXGating() {
-    // Completed messages always allow inline LaTeX on every segment.
-    #expect(
-      MarkdownMessageContent.allowsInlineLaTeX(
-        isStreaming: false,
-        isTrailingBlock: true,
-        segmentIndex: 0,
-        segmentCount: 1
-      ) == true
-    )
-
-    // Completed earlier blocks during streaming allow inline LaTeX even on their last segment.
-    #expect(
-      MarkdownMessageContent.allowsInlineLaTeX(
-        isStreaming: true,
-        isTrailingBlock: false,
-        segmentIndex: 1,
-        segmentCount: 2
-      ) == true
-    )
-
-    // Within the trailing streaming block, completed earlier segments render with LaTeX,
-    // while the still-streaming final segment stays on Markdown until closed or finished.
-    #expect(
-      MarkdownMessageContent.allowsInlineLaTeX(
-        isStreaming: true,
-        isTrailingBlock: true,
-        segmentIndex: 0,
-        segmentCount: 2
-      ) == true
-    )
-    #expect(
-      MarkdownMessageContent.allowsInlineLaTeX(
-        isStreaming: true,
-        isTrailingBlock: true,
-        segmentIndex: 1,
-        segmentCount: 2
-      ) == false
-    )
-    #expect(
-      MarkdownMessageContent.allowsInlineLaTeX(
-        isStreaming: true,
-        isTrailingBlock: true,
-        segmentIndex: 0,
-        segmentCount: 1
-      ) == false
-    )
-  }
-
-  @Test("LaTeX render identity tracks input text and scaled font size")
-  func latexRenderIdentityEquality() {
-    let base = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$.", fontSize: 17)
-    let same = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$.", fontSize: 17)
-    let differentText = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$, i.e., small.", fontSize: 17)
-    let differentFont = LaTeXRenderIdentity(text: "We need $\\mathbb{E}[X] < 1$.", fontSize: 20)
-
-    #expect(base == same)
-    #expect(base != differentText)
-    #expect(base != differentFont)
-  }
-
   @Test("iOS in-chat find indexes only user-facing text and steps cleanly across all occurrences")
   func iosInChatFindSupport() {
     let first = ChatMessage(
@@ -867,11 +791,6 @@ struct AnswerContentParserTests {
     #expect(String(secondHit.snippet[start..<end]).lowercased() == "help")
     #expect(!secondHit.snippet.contains("\n"))
 
-    // Per-block counts stay aligned with total assistant matches.
-    let prepared = PreparedMarkdownMessage(source: second.content)
-    let blockSum = prepared.blocks.reduce(0) { $0 + ChatInChatFindSupport.matchCount(in: $1, query: "help") }
-    #expect(blockSum == 4)
-
     // Wrapping occurrence navigation across every match (including same-message matches).
     #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: -1, count: 6) == 5)
     #expect(ChatInChatFindSupport.nextMatchIndex(current: 0, delta: 1, count: 6) == 1)
@@ -905,13 +824,6 @@ struct AnswerContentParserTests {
     #expect(!AnswerCitationSupport.containsInlineCitationLink(in: "Year [2026](https://example.com)"))
     #expect(!AnswerCitationSupport.containsInlineCitationLink(in: "See [Swift](https://swift.org)"))
     #expect(!AnswerCitationSupport.containsInlineCitationLink(in: "![1](https://example.com/img.png)"))
-
-    let prepared = PreparedMarkdownMessage(source: "Answer text [1](https://swift.org).")
-    if case .markdown(let segments) = prepared.blocks.first {
-      #expect(segments.first?.hasCitationLinks == true)
-    } else {
-      Issue.record("Expected markdown block")
-    }
 
     let sources = AnswerContentParser.sources(
       in: AnswerContentParser.parse("Result [1](https://swift.org/docs) and [Guide](https://example.com).")
@@ -1016,20 +928,10 @@ struct AnswerContentParserTests {
     // ResponseImageScanner sees images inside callouts
     #expect(ResponseImageScanner.hasImageCandidates(in: withFootnotes))
 
-    // PreparedMarkdownMessage flags inline footnote references and maps new blocks
-    let prepared = PreparedMarkdownMessage(source: withFootnotes)
-    if case .markdown(let segments) = prepared.blocks.first {
-      #expect(segments.first?.hasFootnoteReferences == true)
-    } else {
-      Issue.record("Expected markdown block")
-    }
-
     // In-chat find covers details summary/body, callouts, and footnotes
     let message = ChatMessage(role: .assistant, content: withFootnotes, status: .complete)
     let findIndex = ChatInChatFindSupport.search(query: "find", in: [message])
     #expect(findIndex.totalMatches == 2)
-    let blockSum = prepared.blocks.reduce(0) { $0 + ChatInChatFindSupport.matchCount(in: $1, query: "find") }
-    #expect(blockSum == 2)
     #expect(ChatInChatFindSupport.assistantMarkdownContainsMatch("Hidden answer for find.", query: "find"))
   }
 }

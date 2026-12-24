@@ -743,7 +743,7 @@ private func makeMacCoreTestContext() async throws -> MacCoreTestContext {
 @Suite("Prepared macOS chat navigation")
 struct MacChatNavigationTests {
   private func prepared(_ id: ConversationID) -> MacPreparedConversation {
-    MacPreparedConversation(id: id, conversation: nil, answers: [:])
+    MacPreparedConversation(id: id, conversation: nil)
   }
 
   @Test("A slow earlier selection cannot replace a later selected chat")
@@ -907,46 +907,6 @@ private final class MacChatPreparationGate {
   func finish(with value: MacPreparedConversation) {
     continuation?.resume(returning: value)
     continuation = nil
-  }
-}
-
-@Suite("Prepared Markdown cache")
-struct MacPreparedAnswerCacheTests {
-  @Test("Prepared Markdown trees are reused across row lifetimes")
-  func reusesParsedMarkdown() async throws {
-    let cache = MacAnswerContentParseCache()
-    let source = "| Name | Value |\n| --- | ---: |\n| One | **2** |"
-    let first = try await cache.answer(for: source)
-    let second = try await cache.answer(for: source)
-    #expect(first === second)
-    #expect(cache.cachedAnswer(for: source) === first)
-    let markdown = try #require(first.markdown[source])
-    #expect(markdown.renderPlainText().contains("One"))
-    let changed = try await cache.answer(for: source + "\n\nUpdated")
-    #expect(changed !== first)
-  }
-
-  @Test("Least recently used entries are evicted and pinned results stay valid")
-  func evictsOldEntries() async throws {
-    let cache = MacAnswerContentParseCache(limit: 2)
-    let pinned = try await cache.answer(for: "one")
-    _ = try await cache.answer(for: "two")
-    _ = cache.cachedAnswer(for: "one")
-    _ = try await cache.answer(for: "three")
-    #expect(cache.cachedAnswer(for: "two") == nil)
-    #expect(cache.cachedAnswer(for: "one") === pinned)
-    #expect(pinned.blocks == [.markdown("one")])
-  }
-
-  @Test("Source-byte budget bounds shared cache retention")
-  func sourceBudget() async throws {
-    let cache = MacAnswerContentParseCache(limit: 10, byteLimit: 6)
-    _ = try await cache.answer(for: "one")
-    _ = try await cache.answer(for: "four")
-    #expect(cache.cachedAnswer(for: "one") == nil)
-    let oversized = try await cache.answer(for: "a longer answer")
-    #expect(cache.cachedAnswer(for: oversized.source) == nil)
-    #expect(!oversized.blocks.isEmpty)
   }
 }
 

@@ -4,6 +4,7 @@ import Foundation
 import MacAppFoundation
 import QuartzCore
 import SwiftUI
+import os
 
 // MARK: - Transcript Environment Keys
 
@@ -376,6 +377,31 @@ struct MacTranscriptFindIndex: Equatable, Sendable {
 }
 
 enum MacTranscriptFindSupport {
+  private struct VisibleSegmentsCacheState: Sendable {
+    var entries: [String: [String]] = [:]
+    var order: [String] = []
+  }
+
+  private static let visibleSegmentsCache = OSAllocatedUnfairLock(
+    initialState: VisibleSegmentsCacheState()
+  )
+  private static let maxCachedVisibleSegmentEntries = 2_048
+
+  /// Runs `search(query:in:)` off the main thread with cooperative cancellation propagation.
+  nonisolated static func searchAsync(
+    query rawQuery: String,
+    in messages: [ChatMessage]
+  ) async -> MacTranscriptFindIndex {
+    let worker = Task.detached(priority: .userInitiated) {
+      search(query: rawQuery, in: messages)
+    }
+    return await withTaskCancellationHandler {
+      await worker.value
+    } onCancel: {
+      worker.cancel()
+    }
+  }
+
   /// Searches only visible user-facing text in a single conversation's user and
   /// assistant messages (excluding collapsed reasoning, raw Markdown syntax,
   /// hidden URLs, display LaTeX, and Mermaid diagram source).
@@ -386,7 +412,10 @@ enum MacTranscriptFindSupport {
     var matches: [MacTranscriptFindMatch] = []
     var counts: [ChatMessageID: Int] = [:]
 
-    for message in messages {
+    for (idx, message) in messages.enumerated() {
+      if (idx & 7) == 0, Task.isCancelled {
+        return .empty
+      }
       var messageMatchCount = 0
       for text in visibleTextSegments(for: message) where !text.isEmpty {
         var searchStart = text.startIndex
@@ -559,11 +588,28 @@ enum MacTranscriptFindSupport {
 
   static func visibleTextSegments(forAssistantMarkdown markdown: String) -> [String] {
     guard !markdown.isEmpty else { return [] }
+    if let cached = visibleSegmentsCache.withLock({ $0.entries[markdown] }) {
+      return cached
+    }
     var result: [String] = []
     for block in MacAnswerContentParser.parse(markdown) {
       result.append(contentsOf: visibleTextSegments(forBlock: block))
     }
-    return result
+    let frozenResult = result
+    visibleSegmentsCache.withLock { state in
+      if state.entries[markdown] == nil {
+        state.entries[markdown] = frozenResult
+        state.order.append(markdown)
+        if state.entries.count > maxCachedVisibleSegmentEntries {
+          let evictCount = maxCachedVisibleSegmentEntries / 4
+          for oldKey in state.order.prefix(evictCount) {
+            state.entries.removeValue(forKey: oldKey)
+          }
+          state.order.removeFirst(min(evictCount, state.order.count))
+        }
+      }
+    }
+    return frozenResult
   }
 
   static func visibleTextSegments(forBlock block: MacAnswerContentBlock) -> [String] {

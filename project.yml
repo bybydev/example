@@ -10,21 +10,17 @@ options:
 packages:
   BYOKchatProviderCore:
     path: .
+  BYOKChatRenderer:
+    path: Packages/BYOKChatRenderer
   AppFoundation:
     url: https://github.com/hoangbkit/AppFoundation
     exactVersion: 1.7.0
   MacAppFoundation:
     url: https://github.com/hoangbkit/MacAppFoundation
     exactVersion: 1.9.0
-  MarkdownUI:
-    url: https://github.com/gonzalezreal/swift-markdown-ui
-    exactVersion: 2.4.1
   Highlighter:
     url: https://github.com/smittytone/HighlighterSwift
     exactVersion: 4.0.0
-  LaTeXSwiftUI:
-    url: https://github.com/hoangbkit/LaTeXSwiftUI
-    exactVersion: 2.0.3
   BeautifulMermaid:
     url: https://github.com/lukilabs/beautiful-mermaid-swift
     exactVersion: 1.0.4
@@ -87,14 +83,14 @@ targets:
         product: BYOKVoiceInput
       - package: AppFoundation
         product: AppFoundation
-      - package: MarkdownUI
-        product: MarkdownUI
       - package: Highlighter
         product: Highlighter
-      - package: LaTeXSwiftUI
-        product: LaTeXSwiftUI
       - package: BeautifulMermaid
         product: BeautifulMermaid
+      - package: BYOKChatRenderer
+        product: BYOKChatRendererCore
+      - package: BYOKChatRenderer
+        product: BYOKChatRendererUIKit
 
   BYOKmac:
     type: application
@@ -170,14 +166,14 @@ targets:
         product: BYOKVoiceInput
       - package: MacAppFoundation
         product: MacAppFoundation
-      - package: MarkdownUI
-        product: MarkdownUI
       - package: Highlighter
         product: Highlighter
-      - package: LaTeXSwiftUI
-        product: LaTeXSwiftUI
       - package: BeautifulMermaid
         product: BeautifulMermaid
+      - package: BYOKChatRenderer
+        product: BYOKChatRendererCore
+      - package: BYOKChatRenderer
+        product: BYOKChatRendererAppKit
 
   BYOKchatTests:
     type: bundle.unit-test

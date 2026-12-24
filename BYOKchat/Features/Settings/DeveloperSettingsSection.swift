@@ -172,6 +172,15 @@ struct BYOKDeveloperToolsView: View {
             ),
             .destination(
               FoundationDeveloperDestination(
+                id: "native-renderer",
+                title: "Native Chat Renderer",
+                systemImage: "bolt.horizontal.fill"
+              ) {
+                NativeRendererDeveloperView(restartApp: restartApp)
+              }
+            ),
+            .destination(
+              FoundationDeveloperDestination(
                 id: "screenshot-studio",
                 title: "Screenshot Studio",
                 systemImage: "photo.stack.fill"
@@ -995,10 +1004,17 @@ private struct SeedDataDeveloperView: View {
           }
         }
         .disabled(isWorking)
+
+        Button("Seed Markdown Feature Torture Test (Append)", systemImage: "doc.richtext.fill") {
+          Task { @MainActor in
+            await runQuickMarkdownTortureSeed()
+          }
+        }
+        .disabled(isWorking)
       } header: {
         Text("Quick Stress Test")
       } footer: {
-        Text("Non-destructively seeds (or replaces by title) \"\(BYOKSeedFixtures.rendererAllInOneTitle)\" — 10 realistic turns testing every chat renderer feature — while keeping your API keys and chats.")
+        Text("Non-destructively seeds (or replaces by title) \"\(BYOKSeedFixtures.rendererAllInOneTitle)\" or \"\(BYOKSeedFixtures.markdownTortureTestTitle)\" while keeping your API keys and chats.")
           .foregroundStyle(theme.secondaryForegroundColor)
       }
       .listRowBackground(theme.surfaceColor)
@@ -1189,6 +1205,39 @@ private struct SeedDataDeveloperView: View {
         environment: model.storageEnvironment,
         telemetryRecorder: model.telemetryRecorder
       )
+      isWorking = false
+      restartApp()
+    } catch {
+      isWorking = false
+      errorMessage = error.localizedDescription
+    }
+  }
+
+  @MainActor
+  private func runQuickMarkdownTortureSeed() async {
+    guard !isWorking else { return }
+    isWorking = true
+    errorMessage = nil
+
+    do {
+      await model.chats.stopAllGenerations()
+      let now = Date()
+      let target = activeSeedTarget()
+      let spec = BYOKSeedFixtures.markdownTortureTestConversation(referenceDate: now)
+      let store = model.debugCoreServices.conversationStore
+      let existing = await store.conversationSummaries()
+      for summary in existing where summary.title == spec.title {
+        try await store.deleteConversation(summary.id)
+      }
+      let built = BYOKSeedFixtures.makeChatConversation(
+        from: spec,
+        id: ConversationID(rawValue: UUID().uuidString.lowercased()),
+        providerID: target.providerID,
+        accountID: target.accountID,
+        modelID: target.modelID,
+        baseDate: now.addingTimeInterval(-3_600)
+      )
+      _ = try await store.saveConversation(built)
       isWorking = false
       restartApp()
     } catch {

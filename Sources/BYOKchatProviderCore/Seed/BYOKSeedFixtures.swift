@@ -199,6 +199,8 @@ public enum BYOKSeedFixtures {
 
   public static let rendererAllInOneTitle = "Q2 Architecture & AI Release Review"
   public static let rendererAllInOneConversationID: ConversationID = "seed-chat-renderer-all-in-one"
+  public static let markdownTortureTestTitle = "Markdown Feature Torture Test"
+  public static let markdownTortureTestConversationID: ConversationID = "seed-chat-markdown-torture-test"
 
   /// Self-contained 128×64 geometric PNG data URI so inline image rendering and
   /// zoom previews work completely offline on both platforms.
@@ -208,7 +210,10 @@ public enum BYOKSeedFixtures {
   // MARK: - Conversation Catalog
 
   public static func allConversations(referenceDate now: Date = .now) -> [SeedConversationSpec] {
-    [rendererAllInOneConversation(referenceDate: now)] + companionConversations(referenceDate: now)
+    [
+      rendererAllInOneConversation(referenceDate: now),
+      markdownTortureTestConversation(referenceDate: now),
+    ] + companionConversations(referenceDate: now)
   }
 
   public static func minimalConversations(referenceDate now: Date = .now) -> [SeedConversationSpec] {
@@ -775,6 +780,477 @@ public enum BYOKSeedFixtures {
       key: "renderer-all-in-one",
       title: rendererAllInOneTitle,
       systemPrompt: "You are a concise staff Apple-platforms engineer helping review Q2 architecture, model benchmarks, and release readiness.",
+      projectKey: "architecture",
+      turns: turns
+    )
+  }
+
+  /// Dedicated edge-case torture test exercising every Markdown, GFM, math, code,
+  /// table, artifact, Mermaid, citation, RTL/emoji, and long-bubble rendering path.
+  public static func markdownTortureTestConversation(referenceDate now: Date = .now) -> SeedConversationSpec {
+    let turn1Typography = #"""
+    # Heading 1 — Markdown Feature Torture Test
+    ## Heading 2 — Inline Styling & Escapes
+    ### Heading 3 — Math vs Currency Edge Cases
+    #### Heading 4 — Links, Autolinks & Code Spans
+    ##### Heading 5 — Emoji & Grapheme Clusters
+    ###### Heading 6 — Subtle Metadata Heading
+
+    Regular paragraph with **bold**, *italic*, ***bold italic***, ~~strikethrough~~, `inline_code()`, ``nested `backticks` span``, [styled **bold** link](https://swift.org), [inline `code` link](https://github.com/swiftlang/swift-markdown), and raw autolink https://developer.apple.com.
+
+    Escaped Markdown tokens should stay literal: \*not italic\*, \_not italic\_, \`not code\`, \~not strike\~, \[not a link\](https://example.com).
+
+    Currency literals must **never** trigger LaTeX: a latte costs $4.99, hardware budgets range between $1,250 and $25,000, and discounts run from $10 to $20 off.
+
+    Real inline LaTeX mixed with prose: Einstein's $E = mc^2$, Basel's sum $\sum_{i=1}^{n} \frac{1}{i^2} = \frac{\pi^2}{6}$, inline parentheses \(\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}\), and inline vectors $\vec{v} \in \mathbb{R}^3$.
+
+    Complex Unicode graphemes (double-click & drag-selection safety): family 👨‍👩‍👧‍👦, flag 🇺🇸, technologist 👩🏽‍💻, combining café (café), and CJK 日本語テスト / 한국어 테스트.
+
+    ---
+    """#
+
+    let turn2Lists = """
+    ## Deeply Nested Lists, Multi-Paragraph Items & Tasks
+
+    - Top-level bullet (tier 1 `•`) with **bold** and `inline code`
+
+      Continuation paragraph indented under the first bullet so vertical rhythm and hanging alignment stay crisp.
+
+      - Second-level bullet (tier 2 `◦`) with [reference link](https://example.com/lists)
+        - Third-level bullet (tier 3 `▪`) verifying nested indentation stability
+        - Another tier-3 item containing inline math $\\alpha + \\beta = \\gamma$
+      - Back to tier 2 with a sibling item
+    *   Multi-space `*   ` CommonMark bullet that must align flush with `- ` siblings
+
+    ### Ordered List (Multi-Digit Gutter Alignment)
+
+    1. First item verifying single-digit gutter width
+    2. Second item with nested unordered children:
+       - Nested child A
+       - Nested child B
+         1. Deep ordered sub-item 1
+         2. Deep ordered sub-item 2
+    3. Third item
+    4. Fourth item
+    5. Fifth item
+    6. Sixth item
+    7. Seventh item
+    8. Eighth item
+    9. Ninth item
+    10. Tenth item — verify `10.` aligns cleanly with `1.`–`9.`
+    11. Eleventh item — `11.` with `monospace_identifier`
+    12. Twelfth item — final check for hanging wrap on a longer sentence that wraps onto multiple lines inside narrow mobile viewports and wider desktop panes
+
+    ### GFM Task Lists
+
+    - [x] Headings H1–H6 and thematic breaks
+    - [x] Nested bullets (`•` / `◦` / `▪`) and multi-digit ordered lists
+      - [x] Verify **completed** nested task alignment
+      - [ ] Verify *pending* nested task alignment with `code`
+    - [ ] Verify `⌘F` / iOS Find highlights across every block type
+    """
+
+    let turn3CalloutsDetailsFootnotes = """
+    ## Blockquotes, All 5 GFM Callouts, `<details>`, Footnotes & Citations
+
+    > Standard blockquote with **emphasis**, `inline code`, and a wrapped second line to check vertical bar continuity.
+    >
+    > > Nested blockquote level inside the outer quote block.
+
+    > [!NOTE]
+    > **Note callout** — useful context with inline math $O(\\log N)$ and a [link](https://example.com/note).
+
+    > [!TIP]
+    > **Tip callout** — press `⌘+`, `⌘-`, or `⌘0` on macOS to verify live zoom anchor preservation.
+
+    > [!IMPORTANT]
+    > **Important callout** — CoreText frames stay cached off-main across repeated toggles.
+
+    > [!WARNING]
+    > **Warning callout** — collapsing or expanding disclosure sections must not cause a scroll jump.
+
+    > [!CAUTION]
+    > **Caution callout** — sandboxed HTML/SVG previews block all external network fetches via strict CSP.
+
+    <details>
+    <summary>Expandable details with nested prose, inline code, and math</summary>
+
+    Inside a collapsed `<details>` block: searching for `torture-needle` should auto-expand and highlight this text, along with inline math $\\det(A - \\lambda I) = 0$ and a [deep link](https://example.com/details).
+
+    </details>
+
+    <details>
+    <summary>Second disclosure panel (short summary)</summary>
+
+    Confirm independent expand/collapse state keyed by `BlockID` without affecting the first panel.
+
+    </details>
+
+    Inline citations and footnotes work side by side: CoreText layout stays off the main thread[^1], and Fenwick trees keep prefix sums logarithmic[^2] with structured source chips attached directly to the sentence.
+
+    [^1]: Footnote 1 explains that `CTFramesetterCreateWithAttributedString` runs on a background actor pool so scrolling never blocks the main thread.
+    [^2]: Footnote 2 references Fenwick (1994) binary indexed trees for $O(\\log N)$ dynamic height updates and `visibleRange` queries.
+    """
+
+    let turn3Citations: [ChatCitation] = [
+      makeCitation(
+        in: turn3CalloutsDetailsFootnotes,
+        after: "attached directly to the sentence.",
+        url: "https://developer.apple.com/documentation/coretext",
+        title: "Apple Developer — Core Text",
+        snippet: "Create text layouts, optimize font handling, and access font metrics and glyph data."
+      ),
+      makeCitation(
+        in: turn3CalloutsDetailsFootnotes,
+        after: "attached directly to the sentence.",
+        url: "https://en.wikipedia.org/wiki/Fenwick_tree",
+        title: "Wikipedia — Fenwick Tree",
+        snippet: "A data structure that updates elements and calculates prefix sums in O(log n) time."
+      ),
+    ]
+
+    let turn4CodeAndArtifacts = #"""
+    ## Code Blocks, Diff Tinting, Long Collapse & Sandboxed HTML/SVG Previews
+
+    ### Swift (Horizontal Overflow + Wrap Toggle)
+
+    ```swift
+    struct FenwickCheck {
+      static let veryLongDiagnosticLine = "This intentionally wide Swift string literal exceeds typical mobile and desktop column widths to verify horizontal scrolling, soft-wrap re-layout, and find-match highlighting (torture-needle) without clipping."
+
+      func verify(_ heights: [Double]) -> Double {
+        heights.reduce(0, +)
+      }
+    }
+    ```
+
+    ### Diff Block (`+` / `-` Tinting)
+
+    ```diff
+    - _ = layout.updateHeight(snapshot.totalHeight, at: index)
+    + _ = layout.heightIndex.setHeight(snapshot.totalHeight, at: index)
+      layout.invalidateLayout()
+    ```
+
+    ### Long Collapsible Code Block (32 Lines)
+
+    ```typescript
+    export interface LayoutMetrics {
+      readonly blockIndex: number;
+      readonly widthHalfPoints: number;
+      readonly durationMs: number;
+    }
+
+    export function summarizeBatch(items: readonly LayoutMetrics[]) {
+      let total = 0;
+      let maxDuration = 0;
+      let slowestIndex = -1;
+
+      for (const item of items) {
+        total += item.durationMs;
+        if (item.durationMs > maxDuration) {
+          maxDuration = item.durationMs;
+          slowestIndex = item.blockIndex;
+        }
+      }
+
+      const count = Math.max(items.length, 1);
+      const averageMs = total / count;
+      const within120HzBudget = maxDuration <= 8.33;
+
+      return {
+        count: items.length,
+        totalMs: Number(total.toFixed(2)),
+        averageMs: Number(averageMs.toFixed(2)),
+        maxDurationMs: Number(maxDuration.toFixed(2)),
+        slowestIndex,
+        within120HzBudget,
+        marker: "torture-needle-line-31",
+      };
+    }
+    ```
+
+    ### Sandboxed SVG Artifact (Toggle Preview Eye Button)
+
+    ```svg
+    <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6366f1"/>
+          <stop offset="100%" stop-color="#ec4899"/>
+        </linearGradient>
+      </defs>
+      <rect x="8" y="8" width="344" height="124" rx="18" fill="url(#bg)"/>
+      <circle cx="62" cy="70" r="28" fill="rgba(255,255,255,0.22)"/>
+      <path d="M52 70 L60 78 L75 60" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="108" y="64" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">Sandboxed SVG Preview</text>
+      <text x="108" y="88" fill="rgba(255,255,255,0.88)" font-family="-apple-system, sans-serif" font-size="13">Zero network · strict CSP · Retina crisp</text>
+    </svg>
+    ```
+
+    ### Sandboxed HTML Artifact (Interactive Preview Toggle)
+
+    ```html
+    <!doctype html>
+    <html>
+    <head>
+      <style>
+        .card { max-width: 340px; margin: 12px auto; padding: 16px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.3); font-family: -apple-system, sans-serif; }
+        .row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+        button { padding: 6px 14px; border-radius: 8px; border: none; background: #6366f1; color: #fff; font-weight: 600; cursor: pointer; }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <strong>Sandboxed HTML Widget</strong>
+        <p style="margin:6px 0 0;opacity:0.78;font-size:13px;">Tap the button to verify inline JS inside non-persistent WKWebView.</p>
+        <div class="row">
+          <span id="count">Clicks: 0</span>
+          <button onclick="window._c=(window._c||0)+1;document.getElementById('count').textContent='Clicks: '+window._c;">Increment</button>
+        </div>
+      </div>
+    </body>
+    </html>
+    ```
+    """#
+
+    let turn5Tables = """
+    ## Markdown Tables (Alignment, Inline Math & >12-Row Collapsible Overflow)
+
+    ### Formatted Table with Inline Math
+
+    | Structure | Lookup | Update | Space | Notes |
+    | :--- | :---: | :---: | ---: | :--- |
+    | **Fenwick Tree** | $O(\\log n)$ | $O(\\log n)$ | $O(n)$ | Exact prefix sums & `visibleRange` |
+    | **Segment Tree** | $O(\\log n)$ | $O(\\log n)$ | $O(4n)$ | Supports arbitrary monoids |
+    | **Prefix Array** | $O(1)$ | $O(n)$ | $O(n)$ | Slow on streaming tail mutations |
+    | **LRU Cache** | $O(1)$ | $O(1)$ | $O(k)$ | Bounded `torture-needle` snapshot store |
+
+    ### Wide 7-Column × 16-Row Collapsible Table
+
+    | # | Subsystem | Complexity | iOS Host | macOS Host | Budget (120Hz) | Verification Notes |
+    | :-: | :--- | :---: | :--- | :--- | ---: | :--- |
+    | 1 | `CoreTextLayouter` | $O(L)$ | UIKit | AppKit | 1.8 ms | Off-main actor pool |
+    | 2 | `FenwickHeightIndex` | $O(\\log N)$ | UIKit | AppKit | 0.02 ms | Exact frame lookup |
+    | 3 | `TableLayouter` | $O(R \\cdot C)$ | UIKit | AppKit | 2.4 ms | Single CG canvas + fades |
+    | 4 | `SwaTex` Inline Math | $O(M)$ | UIKit | AppKit | 0.6 ms | `CTRunDelegate` baseline |
+    | 5 | `SwaTex` Display Math | $O(M)$ | UIKit | AppKit | 0.9 ms | Vector display list |
+    | 6 | `HighlightProvider` | $O(K)$ | UIKit | AppKit | 3.1 ms | Off-main LRU cache |
+    | 7 | `DiagramProvider` | $O(V + E)$ | UIKit | AppKit | 4.0 ms | Aspect-ratio locked |
+    | 8 | `ImageRendererProvider` | $O(P)$ | UIKit | AppKit | 1.5 ms | `ImageIO` downsampling |
+    | 9 | `ArtifactPreviewSupport` | $O(1)$ | WKWebView | WKWebView | Lazy | Strict no-network CSP |
+    | 10 | `TranscriptSearchEngine` | $O(C)$ | UIKit | AppKit | 0.8 ms | Draw-time highlights |
+    | 11 | `ActivityTimeline` | $O(S)$ | UIKit | AppKit | 0.5 ms | Locked 2pt guide bars |
+    | 12 | `DetailsDisclosure` | $O(1)$ | UIKit | AppKit | 0.3 ms | Keyed by `BlockID` |
+    | 13 | `CalloutBlock` | $O(1)$ | UIKit | AppKit | 0.3 ms | All 5 GFM alert kinds |
+    | 14 | `FootnotesBlock` | $O(F)$ | UIKit | AppKit | 0.4 ms | Inline jump + divider |
+    | 15 | `UserBubble` | $O(L)$ | UIKit | AppKit | 0.4 ms | >12-line collapse + URLs |
+    | 16 | `InteractiveMCPCard` | SwiftUI | UIHosting | NSHosting | Lazy | Reactive geometry sync |
+    """
+
+    let turn6MathMermaidImage = """
+    ## Display LaTeX Math, Mermaid Diagrams & Embedded Image
+
+    ### Piecewise `cases` & Matrix
+
+    $$
+    f(x) = \\begin{cases}
+      x^2 + \\alpha x & x \\ge 0 \\\\
+      -\\sqrt{|x|} & x < 0
+    \\end{cases}, \\qquad
+    \\mathbf{A} = \\begin{bmatrix}
+      1 & \\cos\\theta & -\\sin\\theta \\\\
+      0 & \\sin\\theta & \\cos\\theta \\\\
+      0 & 0 & 1
+    \\end{bmatrix}
+    $$
+
+    ### Multi-Line `aligned` & Wide Scroll Equation
+
+    $$
+    \\begin{aligned}
+    \\mathcal{L}(\\theta) &= -\\frac{1}{N} \\sum_{i=1}^{N} \\log p_\\theta(y_i \\mid x_i) + \\lambda \\|\\theta\\|_2^2 \\\\
+    \\mathbb{E}[T_{\\text{frame}}] &= T_{\\text{lookup}} + T_{\\text{draw}} + \\sum_{k=1}^{m} \\Pr(\\text{miss}_k) \\cdot T_{\\text{layout}}(k) \\le 8.33\\,\\text{ms}
+    \\end{aligned}
+    $$
+
+    ### Mermaid Flowchart
+
+    ```mermaid
+    flowchart LR
+      MD[Markdown AST] --> Flat[TranscriptFlattener]
+      Flat --> Eng[TranscriptLayoutEngine]
+      Eng --> Fen[FenwickHeightIndex]
+      Fen --> UI[UIKit / AppKit Cells]
+    ```
+
+    ### Mermaid Sequence Diagram
+
+    ```mermaid
+    sequenceDiagram
+      participant User
+      participant Host as Native Host
+      participant Engine as Layout Engine
+      User->>Host: Type in Find Bar (⌘F)
+      Host->>Host: Index blocks & repaint highlights
+      User->>Host: Press Next Match (⌘G)
+      Host->>Engine: Ensure target block measured
+      Engine-->>Host: Exact line Y offset
+      Host-->>User: Center match in viewport
+    ```
+
+    ### Offline Embedded Image
+
+    ![Torture test sample chart](\(samplePNGDataURI))
+    """
+
+    let longUserPrompt = """
+    This is an intentionally long user message (>12 lines) to torture-test user bubble collapse, expand/collapse toggling, and off-main URL link detection inside the native chat renderer.
+
+    Line 3: Verify https://developer.apple.com/documentation/coretext is tappable/clickable.
+    Line 4: Verify https://github.com/swiftlang/swift-markdown renders as an underlined link.
+    Line 5: Verify search highlighting finds torture-needle inside user bubbles too.
+    Line 6: Keep line spacing clean and readable across both iPhone and Mac widths.
+    Line 7: Check right-aligned 20pt rounded bubble geometry.
+    Line 8: Check long-press context menu on iOS and right-click menu on macOS.
+    Line 9: Check double-click word selection and drag selection on macOS.
+    Line 10: Check lazy UITextView selection overlay on iOS.
+    Line 11: Check VoiceOver label announcement ("You: ...").
+    Line 12: Check Edit & Resend callback wiring.
+    Line 13: Almost past the 12-line collapse threshold now!
+    Line 14: Now test RTL (Arabic & Hebrew) plus a mixed-status tool timeline in your reply.
+    """
+
+    let turn7RTLAndTimeline = """
+    ## Bidirectional RTL (Arabic & Hebrew) + Mixed LTR Inline Elements
+
+    مرحبا بالعالم! هذا اختبار شامل للنصوص العربية مع `inlineCode()` و [رابط خارجي](https://example.com/rtl) ومعادلة $a^2 + b^2 = c^2$.
+
+    שלום עולם! בדיקת טקסט בעברית עם **הדגשה**, `swift_token`, ו-`torture-needle` בתוך משפט דו-כיווני.
+
+    > اقتباس عربي يختبر ظهور الشريط الجانبي على الحافة اليمنى مع التفاف عدة أسطر داخل نفس الاقتباس.
+
+    - عنصر قائمة عربي أول مع `code_span`
+    - عنصر قائمة عربي ثانٍ مع **نص عريض**
+      - عنصر فرعي متداخل للتحقق من محاذاة التبويب في اتجاه اليمين إلى اليسار
+
+    All Markdown, RTL, emoji, table, math, artifact, and timeline checks are present in this conversation.
+    """
+
+    let inspectTool = MCPToolNamespace.exposedName(
+      serverID: MCPServerID(rawValue: "seed-mcp-github"),
+      remoteName: "inspect_renderer_snapshot"
+    )
+    let failingTool = MCPToolNamespace.exposedName(
+      serverID: MCPServerID(rawValue: "seed-mcp-linear"),
+      remoteName: "fetch_ci_artifact"
+    )
+
+    let tortureToolRounds: [ChatToolRound] = [
+      ChatToolRound(
+        id: "seed-torture-round-1",
+        calls: [
+          ChatToolCall(
+            id: "seed-torture-call-1",
+            name: inspectTool,
+            arguments: .object([
+              "suite": .string("markdown-torture-test"),
+              "checks": .array([.string("rtl"), .string("math"), .string("tables"), .string("artifacts")]),
+            ])
+          ),
+          ChatToolCall(
+            id: "seed-torture-call-2",
+            name: failingTool,
+            arguments: .object([
+              "run_id": .string("51479619496"),
+            ])
+          ),
+        ],
+        results: [
+          ChatToolResult(
+            callID: "seed-torture-call-1",
+            name: inspectTool,
+            content: .object([
+              "status": .string("ok"),
+              "blocks_verified": .number(48),
+            ]),
+            isError: false
+          ),
+          ChatToolResult(
+            callID: "seed-torture-call-2",
+            name: failingTool,
+            content: .object([
+              "error": .string("401 Unauthorized — token not configured"),
+            ]),
+            isError: true
+          ),
+        ],
+        assistantText: "Verifying RTL, math, tables, and simulated tool failure badge in timeline.",
+        assistantReasoning: "Run one passing diagnostic tool and one failing tool to confirm the locked timeline shows normal and orange-tinted failure states cleanly."
+      )
+    ]
+
+    let turns: [SeedTurn] = [
+      SeedTurn(
+        prompt: "Run a Markdown torture test: headings H1–H6, inline styles, escapes, currency vs inline LaTeX, and emoji clusters.",
+        answer: turn1Typography,
+        inTokens: 980,
+        outTokens: 420,
+        cost: "0.0054"
+      ),
+      SeedTurn(
+        prompt: "Next: deeply nested unordered/ordered lists, continuation paragraphs, multi-digit numbering, and task lists.",
+        answer: turn2Lists,
+        inTokens: 1_240,
+        outTokens: 480,
+        cost: "0.0068"
+      ),
+      SeedTurn(
+        prompt: "Test blockquotes, all 5 GFM alert callouts, collapsible <details>, footnotes, and adjacent inline citations.",
+        answer: turn3CalloutsDetailsFootnotes,
+        inTokens: 1_560,
+        outTokens: 590,
+        cost: "0.0084",
+        citations: turn3Citations
+      ),
+      SeedTurn(
+        prompt: "Now test code blocks: wide horizontal line, diff tinting, >25-line collapse, plus sandboxed SVG and HTML previews.",
+        answer: turn4CodeAndArtifacts,
+        inTokens: 1_920,
+        outTokens: 860,
+        cost: "0.0112"
+      ),
+      SeedTurn(
+        prompt: "Test Markdown tables: aligned cells with inline math, plus a wide 7×16 collapsible table.",
+        answer: turn5Tables,
+        inTokens: 2_310,
+        outTokens: 780,
+        cost: "0.0108"
+      ),
+      SeedTurn(
+        prompt: "Test display LaTeX math (cases, matrices, aligned), Mermaid flowchart + sequence diagrams, and an inline image.",
+        answer: turn6MathMermaidImage,
+        inTokens: 2_740,
+        outTokens: 690,
+        cost: "0.0101"
+      ),
+      SeedTurn(
+        prompt: longUserPrompt,
+        answer: turn7RTLAndTimeline,
+        reasoning: "Checked RTL writing direction (`CTWritingDirection.natural`), trailing blockquote bars, Arabic/Hebrew bidi inline code pills, and mixed success/error tool timeline rows.",
+        reasoningDurationSeconds: 5,
+        inTokens: 3_120,
+        outTokens: 430,
+        reasoningTokens: 185,
+        cost: "0.0092",
+        toolRounds: tortureToolRounds
+      ),
+    ]
+
+    return SeedConversationSpec(
+      key: "markdown-torture-test",
+      title: markdownTortureTestTitle,
+      systemPrompt: "You are a Markdown rendering test generator covering every syntax, layout, bidi, math, diagram, and interactive edge case.",
       projectKey: "architecture",
       turns: turns
     )

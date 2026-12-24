@@ -3,6 +3,7 @@ import BYOKchatProviderCore
 import Foundation
 import SwiftUI
 import UIKit
+import os
 
 struct ChatConversationBanner: Identifiable {
   struct Action: Identifiable {
@@ -43,6 +44,7 @@ struct ChatConversationBanner: Identifiable {
 struct ChatBottomBannerView: View {
   let banners: [ChatConversationBanner]
   var horizontalInset: CGFloat = 16
+  var onTapBackground: (() -> Void)? = nil
 
   @Environment(\.appFoundationTheme) private var theme
   @State private var selectedID: String?
@@ -138,9 +140,16 @@ struct ChatBottomBannerView: View {
             .padding(.vertical, 2)
           }
           .padding(.top, 10)
+          .onTapGesture {
+            onTapBackground?()
+          }
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
+      .contentShape(Rectangle())
+      .onTapGesture {
+        onTapBackground?()
+      }
       .animation(.easeInOut(duration: 0.16), value: banner.id)
       .onChange(of: banners.map(\.id)) { _, ids in
         if let selectedID, !ids.contains(selectedID) {
@@ -622,574 +631,6 @@ struct AsyncAttachmentThumbnail: View {
   }
 }
 
-struct ChatMessageView: View {
-  private struct AnalysisKey: Equatable, Sendable {
-    let role: ChatMessageRole
-    let isStreaming: Bool
-    let content: String
-    let citations: [ChatCitation]?
-    let hasLibraryContext: Bool
-  }
-
-  let message: ChatMessage
-  let accountLabel: String?
-  /// Identity line for remote failures, e.g. "Work · OpenAI · gpt-4o".
-  /// Local failures pass nil so the error stands alone above its Retry pill.
-  var failureContext: String? = nil
-  let canEdit: Bool
-  var isLatestAssistant: Bool = false
-  let canRegenerate: Bool
-  /// Library saving ("Save to Library" / "Save Images…") is only offered when
-  /// both are provided.
-  var conversationID: ConversationID? = nil
-  var library: LibraryManagementModel? = nil
-  var onLibraryError: ((Error) -> Void)? = nil
-  /// Async thumbnail fetch for persisted attachment blobs (nil hides the
-  /// loading/unavailable pipeline; only in-memory bytes render).
-  var loadThumbnail: ((String, CGFloat) async -> Data?)? = nil
-  var onOpenAttachment: ((ChatAttachment) -> Void)? = nil
-  var hasActiveToolCalls: Bool = false
-  var activeToolCalls: [ChatToolCall] = []
-  var waitingApprovalCallIDs: Set<String> = []
-  var toolDisplayName: (String) -> String = { $0 }
-  var findQuery: String = ""
-  var activeFindOccurrence: Int? = nil
-  let edit: () -> Void
-  let regenerate: () -> Void
-  let copy: () -> Void
-
-  @Environment(\.appFoundationTheme) private var theme
-  @Environment(\.colorScheme) private var colorScheme
-  @Environment(BYOKToastCenter.self) private var toastCenter
-  @State private var showMessageInfo = false
-  @State private var showSourcesSheet = false
-  @State private var showImageSaveSheet = false
-  @State private var pendingSavedImageCount = 0
-  @State private var cachedSources: [AnswerSource] = []
-  @State private var hasImageCandidates = false
-  @State private var imageSaveCandidates: [ResponseImageCandidate] = []
-
-  private var isMessageStreaming: Bool {
-    message.status == .pending || message.status == .streaming
-  }
-
-  private var analysisKey: AnalysisKey {
-    AnalysisKey(
-      role: message.role,
-      isStreaming: isMessageStreaming,
-      content: isMessageStreaming ? "" : message.content,
-      citations: isMessageStreaming ? nil : message.citations,
-      hasLibraryContext: library != nil && conversationID != nil
-    )
-  }
-
-  private var providerCitationSources: [AnswerSource] {
-    guard let citations = message.citations, !citations.isEmpty else { return [] }
-    return AnswerCitationSupport.mergedSources(
-      structuredCitations: citations,
-      extractedSources: []
-    )
-  }
-
-  private var effectiveSources: [AnswerSource] {
-    cachedSources.isEmpty ? providerCitationSources : cachedSources
-  }
-
-  private var displayAssistantContent: String {
-    guard !isMessageStreaming,
-      let citations = message.citations,
-      !citations.isEmpty
-    else { return message.content }
-    return AnswerCitationSupport.annotateInlineCitations(
-      in: message.content,
-      citations: citations,
-      mergedSources: providerCitationSources
-    )
-  }
-
-  var body: some View {
-    Group {
-      if message.role == .user {
-        userMessage
-      } else {
-        assistantMessage
-      }
-    }
-    .foregroundStyle(theme.primaryForegroundColor)
-    .accessibilityElement(children: .contain)
-  }
-
-  @ViewBuilder
-  private var userMessage: some View {
-    let hasContextActions = !message.content.isEmpty || canEdit
-    let row = HStack(alignment: .top) {
-      Spacer(minLength: 54)
-      userBubble
-    }
-    .frame(maxWidth: .infinity, alignment: .trailing)
-
-    if hasContextActions {
-      row.contextMenu {
-        if !message.content.isEmpty {
-          Button("Copy", systemImage: "square.on.square") {
-            copy()
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            toastCenter.success("Copied")
-          }
-          ShareLink(item: message.content) {
-            Label("Share", systemImage: "square.and.arrow.up")
-          }
-        }
-        if canEdit {
-          Button("Edit and Resend", systemImage: "pencil", action: edit)
-        }
-      }
-    } else {
-      row
-    }
-  }
-
-  /// Media and text share one continuous capsule so attachments hug the same
-  /// edge as the message instead of stretching edge-to-edge on their own.
-  @ViewBuilder
-  private var userBubble: some View {
-    let attachments = message.attachments ?? []
-    let hasMedia = !attachments.isEmpty
-    let hasText = !message.content.isEmpty
-
-    VStack(alignment: .leading, spacing: hasMedia && hasText ? 8 : 0) {
-      if hasMedia {
-        ChatAttachmentStrip(
-          attachments: attachments,
-          presentation: .bubble,
-          saveToLibrary: attachmentSaveClosure,
-          loadThumbnail: loadThumbnail,
-          onOpenAttachment: onOpenAttachment
-        )
-        .padding(.horizontal, 10)
-        .padding(.top, 10)
-        .padding(.bottom, hasText ? 0 : 10)
-      }
-
-      if hasText {
-        UserMessageTextView(
-          text: message.content,
-          findQuery: findQuery,
-          activeFindOccurrence: activeFindOccurrence
-        )
-          .padding(.horizontal, 15)
-          .padding(.top, hasMedia ? 0 : 10)
-          .padding(.bottom, 10)
-      }
-    }
-    .background(theme.elevatedSurfaceColor, in: userBubbleShape)
-    .overlay(userBubbleShape.stroke(theme.borderColor, lineWidth: 0.5))
-    .shadow(
-      color: colorScheme == .light ? theme.appearance.shadow.color.opacity(0.45) : .clear,
-      radius: 5,
-      y: 1
-    )
-  }
-
-  private var userBubbleShape: RoundedRectangle {
-    RoundedRectangle(cornerRadius: 22, style: .continuous)
-  }
-
-  /// Save-to-Library is offered on sent attachments only when library context
-  /// exists; the closure adds a Library reference without copying bytes.
-  private var attachmentSaveClosure: ((ChatAttachment) -> Void)? {
-    guard conversationID != nil, library != nil else { return nil }
-    return { attachment in
-      guard let conversationID, let library else { return }
-      Task {
-        let saved = await library.ensureListed(
-          fileID: attachment.id,
-          filename: attachment.filename,
-          mimeType: attachment.mimeType,
-          byteCount: attachment.byteCount,
-          source: .chat(conversationID: conversationID, messageID: message.id),
-          onError: onLibraryError
-        )
-        if saved != nil { toastCenter.success("Saved to Library") }
-      }
-    }
-  }
-
-  @ViewBuilder
-  private var assistantMessage: some View {
-    let isStarterQuotaExhausted = StarterPreviewTarget.isStarterQuotaExhausted(message)
-    let showRetry =
-      message.status == .failed
-      ? (canRegenerate && !isStarterQuotaExhausted)
-      : (isLatestAssistant || canRegenerate) && !isStarterQuotaExhausted
-
-    VStack(alignment: .leading, spacing: 14) {
-      messageBody
-      footer
-
-      if !isMessageStreaming {
-        assistantActions(includeRetry: showRetry)
-      }
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .task(id: analysisKey) {
-      let key = analysisKey
-      guard key.role == .assistant, !key.isStreaming, !key.content.isEmpty else {
-        if !cachedSources.isEmpty { cachedSources = [] }
-        if hasImageCandidates { hasImageCandidates = false }
-        return
-      }
-      let content = key.content
-      let citations = key.citations
-      let hasLibraryContext = key.hasLibraryContext
-      let analyzed = await Task.detached(priority: .utility) {
-        let blocks = AnswerContentParser.parse(content)
-        let extracted = AnswerContentParser.sources(in: blocks)
-        let sources = AnswerCitationSupport.mergedSources(
-          structuredCitations: citations,
-          extractedSources: extracted
-        )
-        let hasImages = hasLibraryContext
-          ? ResponseImageScanner.hasImageCandidates(in: content)
-          : false
-        return (sources, hasImages)
-      }.value
-      guard !Task.isCancelled else { return }
-      if cachedSources != analyzed.0 {
-        cachedSources = analyzed.0
-      }
-      if hasImageCandidates != analyzed.1 {
-        hasImageCandidates = analyzed.1
-      }
-    }
-    .sheet(isPresented: $showMessageInfo) {
-      MessageInfoView(message: message, accountLabel: accountLabel)
-    }
-    .sheet(isPresented: $showSourcesSheet) {
-      AnswerSourcesSheet(sources: effectiveSources)
-    }
-    .sheet(isPresented: $showImageSaveSheet, onDismiss: {
-      imageSaveCandidates = []
-      guard pendingSavedImageCount > 0 else { return }
-      let count = pendingSavedImageCount
-      pendingSavedImageCount = 0
-      toastCenter.success(count == 1 ? "Image saved to Library" : "\(count) images saved to Library")
-    }) {
-      if let conversationID, let library {
-        ResponseImageSaveSheet(
-          candidates: imageSaveCandidates,
-          conversationID: conversationID,
-          messageID: message.id,
-          library: library,
-          onSaved: { pendingSavedImageCount = $0 }
-        )
-      }
-    }
-  }
-
-  private func assistantActions(
-    includeRetry: Bool
-  ) -> some View {
-    HStack(spacing: 4) {
-      CopyButton(text: message.content, size: .messageAction)
-
-      if includeRetry {
-        if message.status == .failed {
-          Button(action: regenerate) {
-            HStack(spacing: 5) {
-              Image(systemName: "arrow.clockwise")
-                .font(.system(size: 12.5, weight: .semibold))
-              Text("Retry")
-                .font(.system(size: 13.5, weight: .semibold))
-            }
-            .foregroundStyle(theme.accentColor)
-            .padding(.horizontal, 8)
-            .frame(height: CopyButton.Size.messageAction.height)
-            .contentShape(Rectangle())
-          }
-          .buttonStyle(.plain)
-          .disabled(!canRegenerate)
-          .accessibilityLabel("Retry")
-        } else {
-          actionButton("Retry", systemImage: "arrow.clockwise", action: regenerate)
-            .disabled(!canRegenerate)
-            .opacity(canRegenerate ? 1 : 0.35)
-        }
-      }
-
-      ShareLink(item: message.content) {
-        Image(systemName: "square.and.arrow.up")
-          .frame(
-            width: CopyButton.Size.messageAction.width,
-            height: CopyButton.Size.messageAction.height
-          )
-          .contentShape(Rectangle())
-      }
-      .disabled(message.content.isEmpty)
-      .opacity(message.content.isEmpty ? 0.35 : 1)
-      .accessibilityLabel("Share")
-
-      if !effectiveSources.isEmpty {
-        let count = effectiveSources.count
-        Button {
-          showSourcesSheet = true
-        } label: {
-          HStack(spacing: 4) {
-            Image(systemName: "globe")
-              .font(.system(size: 12, weight: .medium))
-            Text("\(count) \(count == 1 ? "Source" : "Sources")")
-              .font(.system(size: 12.5, weight: .medium))
-              .lineLimit(1)
-          }
-          .foregroundStyle(theme.secondaryForegroundColor)
-          .padding(.horizontal, 10)
-          .frame(height: 28)
-          .background(theme.surfaceColor, in: Capsule())
-          .overlay(
-            Capsule()
-              .stroke(theme.borderColor, lineWidth: 0.6)
-          )
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(count) \(count == 1 ? "source" : "sources")")
-      }
-
-      Menu {
-        Button("Message Info", systemImage: "info.circle") {
-          showMessageInfo = true
-        }
-        let combinedReasoning = ChatAssistantActivityTimeline.combinedReasoning(
-          rounds: message.toolRounds ?? [],
-          finalReasoning: message.reasoning
-        )
-        if !combinedReasoning.isEmpty {
-          Button("Copy Reasoning", systemImage: "square.on.square") {
-            UIPasteboard.general.string = combinedReasoning
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            toastCenter.success("Reasoning copied")
-          }
-        }
-        libraryActions
-      } label: {
-        Image(systemName: "ellipsis")
-          .frame(
-            width: CopyButton.Size.messageAction.width,
-            height: CopyButton.Size.messageAction.height
-          )
-          .contentShape(Rectangle())
-      }
-      .accessibilityLabel("More")
-    }
-    .font(.system(size: 15, weight: .medium))
-    .foregroundStyle(theme.secondaryForegroundColor)
-    .buttonStyle(.plain)
-    .padding(.leading, -9)
-    .padding(.top, -6)
-    .frame(maxWidth: .infinity, alignment: .leading)
-  }
-
-  /// Save-into-library actions. Rendered inside the More menu only when the
-  /// caller provided library context.
-  @ViewBuilder
-  private var libraryActions: some View {
-    if let conversationID, let library {
-      Button("Save to Library", systemImage: "books.vertical") {
-        Task { @MainActor in
-          // Locale-independent stamp keeps generated filenames predictable.
-          let parts = Calendar.current.dateComponents([.year, .month, .day], from: message.createdAt)
-          let name =
-            "Response-\(parts.year ?? 0)-\(parts.month ?? 0)-\(parts.day ?? 0).md"
-          let saved = await library.addAttachment(
-            ChatAttachment(
-              kind: .file,
-              filename: name,
-              mimeType: "text/markdown",
-              data: Data(message.content.utf8)
-            ),
-            source: .chat(conversationID: conversationID, messageID: message.id),
-            onError: onLibraryError
-          )
-          if saved != nil { toastCenter.success("Saved to Library") }
-        }
-      }
-      .disabled(message.content.isEmpty)
-
-      if hasImageCandidates {
-        Button("Save Images…", systemImage: "photo.on.rectangle") {
-          let content = message.content
-          Task { @MainActor in
-            let candidates = await Task.detached(priority: .userInitiated) {
-              ResponseImageScanner.imageCandidates(in: content)
-            }.value
-            guard !candidates.isEmpty else {
-              hasImageCandidates = false
-              return
-            }
-            imageSaveCandidates = candidates
-            showImageSaveSheet = true
-          }
-        }
-      }
-    }
-  }
-
-  @ViewBuilder
-  private var messageBody: some View {
-    let isActivityStreaming = isMessageStreaming && message.content.isEmpty
-    let liveToolCalls = (isLatestAssistant && isMessageStreaming) ? activeToolCalls : []
-    let liveWaitingApprovalIDs: Set<String> = liveToolCalls.isEmpty ? [] : waitingApprovalCallIDs
-    let activitySummary = ChatAssistantActivityTimeline.build(
-      rounds: message.toolRounds ?? [],
-      finalReasoning: message.reasoning,
-      webSearches: message.webSearches ?? [],
-      activeToolCalls: liveToolCalls,
-      waitingApprovalCallIDs: liveWaitingApprovalIDs,
-      toolDisplayName: toolDisplayName
-    )
-    let summaryShowsLiveActivity =
-      isActivityStreaming
-      && (activitySummary.usesSummaryWrapper
-        || activitySummary.activeWebSearchCount > 0
-        || activitySummary.activeToolCallCount > 0
-        || (activitySummary.steps.count == 1 && activitySummary.hasFinalReasoning))
-
-    if !activitySummary.isEmpty {
-      ChatAssistantActivityTimelineView(
-        summary: activitySummary,
-        isStreaming: isActivityStreaming,
-        persistedDurationSeconds: message.metadata["reasoningDurationSeconds"].flatMap(Int.init),
-        displayName: toolDisplayName
-      )
-    }
-
-    if let attachments = message.attachments, !attachments.isEmpty {
-      ChatAttachmentStrip(
-        attachments: attachments,
-        presentation: .message,
-        saveToLibrary: attachmentSaveClosure,
-        loadThumbnail: loadThumbnail,
-        onOpenAttachment: onOpenAttachment
-      )
-    }
-
-    if !message.content.isEmpty {
-      MarkdownMessageContent(
-        text: displayAssistantContent,
-        isStreaming: isMessageStreaming,
-        findQuery: findQuery,
-        activeFindOccurrence: activeFindOccurrence
-      )
-    } else if isActivityStreaming
-      && (message.attachments?.isEmpty ?? true)
-      && !summaryShowsLiveActivity
-      && !hasActiveToolCalls
-    {
-      HStack(spacing: 8) {
-        ProgressView()
-          .controlSize(.mini)
-        Text("Thinking…")
-          .font(.system(size: 13, weight: .semibold))
-          .foregroundStyle(theme.secondaryForegroundColor)
-          .phaseAnimator([false, true]) { content, phase in
-            content.opacity(phase ? 0.45 : 1)
-          } animation: { _ in
-            .easeInOut(duration: 0.8)
-          }
-      }
-      .padding(.vertical, 4)
-    } else if message.status == .complete,
-      activitySummary.isEmpty,
-      message.attachments?.isEmpty ?? true
-    {
-      Text("No response")
-        .font(.callout)
-        .foregroundStyle(theme.secondaryForegroundColor)
-    }
-  }
-
-  private func actionButton(
-    _ title: String,
-    systemImage: String,
-    action: @escaping () -> Void
-  ) -> some View {
-    Button(action: action) {
-      Image(systemName: systemImage)
-        .frame(
-          width: CopyButton.Size.messageAction.width,
-          height: CopyButton.Size.messageAction.height
-        )
-        .contentShape(Rectangle())
-    }
-    .accessibilityLabel(title)
-  }
-
-  @ViewBuilder
-  private var footer: some View {
-    switch message.status {
-    case .failed:
-      failureFooter
-    case .cancelled:
-      HStack(spacing: 5) {
-        Image(systemName: "stop.circle.fill")
-          .font(.system(size: 11, weight: .semibold))
-          .foregroundStyle(theme.secondaryForegroundColor)
-        Text("Stopped")
-          .font(.system(size: 11.5, weight: .medium))
-          .foregroundStyle(theme.secondaryForegroundColor)
-      }
-      .padding(.horizontal, 9)
-      .padding(.vertical, 4)
-      .background(theme.surfaceColor, in: Capsule())
-      .overlay(Capsule().stroke(theme.borderColor, lineWidth: 0.6))
-    case .interrupted:
-      HStack(spacing: 5) {
-        Image(systemName: "bolt.slash.fill")
-          .font(.system(size: 11, weight: .semibold))
-          .foregroundStyle(Color.orange)
-        Text("Response interrupted")
-          .font(.system(size: 11.5, weight: .medium))
-          .foregroundStyle(theme.primaryForegroundColor)
-      }
-      .padding(.horizontal, 9)
-      .padding(.vertical, 4)
-      .background(theme.surfaceColor, in: Capsule())
-      .overlay(Capsule().stroke(Color.orange.opacity(0.38), lineWidth: 0.7))
-    case .complete, .pending, .streaming:
-      EmptyView()
-    }
-  }
-
-  private var failureFooter: some View {
-    let description = message.errorDescription ?? "Something went wrong. Try again."
-
-    return VStack(alignment: .leading, spacing: 3) {
-      Text(description)
-        .font(.system(size: 13.5))
-        .foregroundStyle(theme.primaryForegroundColor)
-        .fixedSize(horizontal: false, vertical: true)
-        .textSelection(.enabled)
-
-      if let failureContext, !failureContext.isEmpty {
-        Text(failureContext)
-          .font(.system(size: 11.5, weight: .medium))
-          .foregroundStyle(theme.secondaryForegroundColor)
-          .lineLimit(1)
-          .truncationMode(.tail)
-      }
-    }
-    .padding(.leading, 11)
-    .padding(.vertical, 1)
-    .overlay(alignment: .leading) {
-      RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-        .fill(Color.red.opacity(0.65))
-        .frame(width: 2.5)
-        .padding(.vertical, 2)
-        .accessibilityHidden(true)
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
-  }
-}
-
 struct MessageEditorSheet: View {
   let original: String
   @Binding var text: String
@@ -1520,6 +961,19 @@ nonisolated enum ChatAssistantActivityTimeline {
       }
       return "brain"
     }
+
+    var primaryAssetName: String {
+      if reasoningCount > 0 {
+        return "timeline.reasoning"
+      }
+      if webSearchCount > 0 {
+        return "timeline.search"
+      }
+      if toolCallCount > 0 || activeToolCallCount > 0 {
+        return "timeline.tool"
+      }
+      return "timeline.reasoning"
+    }
   }
 
   static func build(
@@ -1818,15 +1272,21 @@ private struct ChatAssistantActivityTimelineView: View {
     return HStack(spacing: 6) {
       Group {
         if isStreaming, summary.waitingApprovalCount > 0 {
-          Image(systemName: "hand.raised")
-            .font(.system(size: 12, weight: .semibold))
+          Image("timeline.approval")
+            .renderingMode(.template)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 14, height: 14)
             .foregroundStyle(Color.orange)
         } else if isStreaming {
           ProgressView()
             .controlSize(.mini)
         } else {
-          Image(systemName: summary.primaryIconName)
-            .font(.system(size: 12, weight: .semibold))
+          Image(summary.primaryAssetName)
+            .renderingMode(.template)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 14, height: 14)
             .foregroundStyle(
               summary.hasFailures
                 ? Color.orange
@@ -1842,9 +1302,12 @@ private struct ChatAssistantActivityTimelineView: View {
         .lineLimit(1)
 
       if let failureNote = parts.failureNote {
-        HStack(spacing: 3) {
-          Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 11, weight: .semibold))
+        HStack(spacing: 3.5) {
+          Image("timeline.warning")
+            .renderingMode(.template)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 12, height: 12)
             .accessibilityHidden(true)
           Text(failureNote)
             .font(.system(size: 12.5, weight: .medium))
@@ -1854,8 +1317,11 @@ private struct ChatAssistantActivityTimelineView: View {
         .layoutPriority(1)
       }
 
-      Image(systemName: "chevron.right")
-        .font(.system(size: 10.5, weight: .semibold))
+      Image("timeline.chevron.right")
+        .renderingMode(.template)
+        .resizable()
+        .aspectRatio(contentMode: .fit)
+        .frame(width: 11, height: 11)
         .foregroundStyle(isExpanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
         .rotationEffect(.degrees(isExpanded ? 90 : 0))
     }
@@ -2043,8 +1509,11 @@ private struct ChatWebSearchActivityRow: View {
           ProgressView()
             .controlSize(.mini)
         } else {
-          Image(systemName: "globe")
-            .font(.system(size: 12, weight: .semibold))
+          Image("timeline.search")
+            .renderingMode(.template)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 13.5, height: 13.5)
             .foregroundStyle(
               activity.status == .failed
                 ? Color.orange
@@ -2060,9 +1529,12 @@ private struct ChatWebSearchActivityRow: View {
         .lineLimit(1)
 
       if activity.status == .failed {
-        HStack(spacing: 3) {
-          Image(systemName: "exclamationmark.triangle")
-            .font(.system(size: 11, weight: .semibold))
+        HStack(spacing: 3.5) {
+          Image("timeline.warning")
+            .renderingMode(.template)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 12, height: 12)
             .accessibilityHidden(true)
           Text("Failed")
             .font(.system(size: 12.5, weight: .medium))
@@ -2083,8 +1555,11 @@ private struct ChatWebSearchActivityRow: View {
       }
 
       if interactive {
-        Image(systemName: "chevron.right")
-          .font(.system(size: 10.5, weight: .semibold))
+        Image("timeline.chevron.right")
+          .renderingMode(.template)
+          .resizable()
+          .aspectRatio(contentMode: .fit)
+          .frame(width: 11, height: 11)
           .foregroundStyle(isHighlighted ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
           .rotationEffect(.degrees(isExpanded ? 90 : 0))
           .layoutPriority(1)
@@ -2253,8 +1728,11 @@ private struct ChatInlineReasoningDisclosure: View {
                 ProgressView()
                   .controlSize(.mini)
               } else {
-                Image(systemName: "brain")
-                  .font(.system(size: 12, weight: .semibold))
+                Image("timeline.reasoning")
+                  .renderingMode(.template)
+                  .resizable()
+                  .aspectRatio(contentMode: .fit)
+                  .frame(width: 14, height: 14)
               }
             }
             .frame(width: 14, height: 14)
@@ -2271,8 +1749,11 @@ private struct ChatInlineReasoningDisclosure: View {
                 .lineLimit(1)
             }
 
-            Image(systemName: "chevron.right")
-              .font(.system(size: 10.5, weight: .semibold))
+            Image("timeline.chevron.right")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 11, height: 11)
               .rotationEffect(.degrees(expanded ? 90 : 0))
           }
           .imageScale(.small)
@@ -2292,9 +1773,11 @@ private struct ChatInlineReasoningDisclosure: View {
           Button {
             showSheet = true
           } label: {
-            Image(systemName: "arrow.up.left.and.arrow.down.right")
-              .font(.system(size: 11.5, weight: .semibold))
-              .imageScale(.small)
+            Image("timeline.expand")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 13, height: 13)
               .foregroundStyle(theme.secondaryForegroundColor)
               .frame(width: 32, height: 32)
               .contentShape(Rectangle())
@@ -2641,9 +2124,34 @@ nonisolated enum ChatInChatFindMarkdownBlock: Equatable, Sendable {
 }
 
 nonisolated enum ChatInChatFindSupport {
+  private struct VisibleSegmentsCacheState: Sendable {
+    var entries: [String: [String]] = [:]
+    var order: [String] = []
+  }
+
+  private static let visibleSegmentsCache = OSAllocatedUnfairLock(
+    initialState: VisibleSegmentsCacheState()
+  )
+  private static let maxCachedVisibleSegmentEntries = 2_048
+
   private static let leadingContextCharacters = 48
   private static let trailingContextCharacters = 104
   private static let wordSnapBudget = 14
+
+  /// Runs `search(query:in:)` off the main thread with cooperative cancellation propagation.
+  static func searchAsync(
+    query rawQuery: String,
+    in messages: [ChatMessage]
+  ) async -> ChatInChatFindIndex {
+    let worker = Task.detached(priority: .userInitiated) {
+      search(query: rawQuery, in: messages)
+    }
+    return await withTaskCancellationHandler {
+      await worker.value
+    } onCancel: {
+      worker.cancel()
+    }
+  }
 
   static func matchHighlightColor(for colorScheme: ColorScheme) -> Color {
     colorScheme == .dark ? Color.yellow.opacity(0.28) : Color.yellow.opacity(0.36)
@@ -2713,7 +2221,10 @@ nonisolated enum ChatInChatFindSupport {
 
     var matches: [ChatInChatFindMatch] = []
 
-    for message in messages {
+    for (idx, message) in messages.enumerated() {
+      if (idx & 7) == 0, Task.isCancelled {
+        return .empty
+      }
       var occurrenceInMessage = 0
       let segments = visibleTextSegments(for: message)
 
@@ -2801,33 +2312,6 @@ nonisolated enum ChatInChatFindSupport {
     matchCount(inAssistantMarkdown: markdown, query: query) > 0
   }
 
-  static func matchCount(in block: PreparedMarkdownMessage.Block, query: String) -> Int {
-    guard !query.isEmpty else { return 0 }
-    switch block {
-    case .markdown(let segments):
-      return segments.reduce(0) { partial, segment in
-        partial + matchCount(inMarkdownSegment: segment.text, query: query)
-      }
-    case .code(let language, let content, _):
-      guard !AnswerContentParser.isMermaidLanguage(language) else { return 0 }
-      return matchCount(in: content, query: query)
-    case .table(let table, _):
-      return matchCount(in: table, query: query)
-    case .callout(_, let body):
-      return matchCount(inAssistantMarkdown: body, query: query)
-    case .details(let summary, let body, _):
-      return matchCount(in: summary, query: query)
-        + matchCount(inAssistantMarkdown: body, query: query)
-    case .footnotes(let footnotes):
-      return footnotes.reduce(0) { partial, footnote in
-        let plain = visiblePlainText(fromInlineMarkdown: footnote.body)
-        return partial + matchCount(in: plain, query: query)
-      }
-    case .math:
-      return 0
-    }
-  }
-
   static func applyHighlights(
     to attributed: AttributedString,
     query: String,
@@ -2876,6 +2360,9 @@ nonisolated enum ChatInChatFindSupport {
 
   static func visibleTextSegments(forAssistantMarkdown markdown: String) -> [String] {
     guard !markdown.isEmpty else { return [] }
+    if let cached = visibleSegmentsCache.withLock({ $0.entries[markdown] }) {
+      return cached
+    }
     var segments: [String] = []
     for block in AnswerContentParser.parse(markdown) {
       switch block {
@@ -2914,7 +2401,21 @@ nonisolated enum ChatInChatFindSupport {
         break
       }
     }
-    return segments
+    let frozenSegments = segments
+    visibleSegmentsCache.withLock { state in
+      if state.entries[markdown] == nil {
+        state.entries[markdown] = frozenSegments
+        state.order.append(markdown)
+        if state.entries.count > maxCachedVisibleSegmentEntries {
+          let evictCount = maxCachedVisibleSegmentEntries / 4
+          for oldKey in state.order.prefix(evictCount) {
+            state.entries.removeValue(forKey: oldKey)
+          }
+          state.order.removeFirst(min(evictCount, state.order.count))
+        }
+      }
+    }
+    return frozenSegments
   }
 
   static func visibleTextSegments(forMarkdownSegment markdown: String) -> [String] {
@@ -3393,6 +2894,7 @@ nonisolated enum ChatInChatFindSupport {
 
 struct ChatInChatFindBar: View {
   @Binding var query: String
+  let committedQuery: String
   let focusToken: Int
   let activeIndex: Int?
   let totalMatches: Int
@@ -3404,13 +2906,16 @@ struct ChatInChatFindBar: View {
 
   @Environment(\.appFoundationTheme) private var theme
   @FocusState private var isFocused: Bool
+  @State private var draftQuery = ""
+  @State private var debounceTask: Task<Void, Never>?
 
-  private var trimmedQuery: String {
-    query.trimmingCharacters(in: .whitespacesAndNewlines)
+  private var trimmedDraftQuery: String {
+    draftQuery.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
   private var counterText: String? {
-    guard !trimmedQuery.isEmpty else { return nil }
+    guard !trimmedDraftQuery.isEmpty else { return nil }
+    guard trimmedDraftQuery == committedQuery else { return nil }
     guard totalMatches > 0, let activeIndex else { return "0 of 0" }
     return "\(activeIndex + 1) of \(totalMatches)"
   }
@@ -3436,7 +2941,7 @@ struct ChatInChatFindBar: View {
 
         TextField(
           "",
-          text: $query,
+          text: $draftQuery,
           prompt: Text("Find in chat")
             .foregroundStyle(theme.secondaryForegroundColor)
         )
@@ -3447,7 +2952,15 @@ struct ChatInChatFindBar: View {
         .autocorrectionDisabled()
         .submitLabel(.search)
         .focused($isFocused)
-        .onSubmit(onSubmitSearch)
+        .onSubmit {
+          if draftQuery != query {
+            debounceTask?.cancel()
+            debounceTask = nil
+            query = draftQuery
+          } else {
+            onSubmitSearch()
+          }
+        }
         .frame(maxWidth: .infinity, alignment: .leading)
 
         if let counterText {
@@ -3498,7 +3011,12 @@ struct ChatInChatFindBar: View {
     .padding(.top, 6)
     .padding(.bottom, 8)
     .onAppear {
+      draftQuery = query
       isFocused = true
+    }
+    .onDisappear {
+      debounceTask?.cancel()
+      debounceTask = nil
     }
     .onChange(of: focusToken) { _, _ in
       isFocused = true
@@ -3506,6 +3024,31 @@ struct ChatInChatFindBar: View {
     .onChange(of: isFocused) { _, focused in
       if focused {
         onFocusSearch()
+      }
+    }
+    .onChange(of: query) { _, externalQuery in
+      if externalQuery.isEmpty && !draftQuery.isEmpty {
+        debounceTask?.cancel()
+        debounceTask = nil
+        draftQuery = ""
+      }
+    }
+    .onChange(of: draftQuery) { _, newValue in
+      debounceTask?.cancel()
+      let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+      if trimmed.isEmpty {
+        debounceTask = nil
+        if !query.isEmpty {
+          query = ""
+        }
+        return
+      }
+      debounceTask = Task { @MainActor in
+        try? await Task.sleep(for: .milliseconds(120))
+        guard !Task.isCancelled else { return }
+        if query != newValue {
+          query = newValue
+        }
       }
     }
   }

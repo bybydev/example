@@ -64,16 +64,7 @@ nonisolated struct ChatTimelineGeometry: Equatable, Sendable {
   }
 }
 
-private extension View {
-  func chatTimelineRow() -> some View {
-    listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
-      .listRowSeparator(.hidden)
-      .listRowBackground(Color.clear)
-  }
-}
-
 extension ChatView {
-  private static let bottomAnchorID = "chat.timeline.bottom"
   var freshChatContent: some View {
     emptyChatContainer {
       emptyStateContent
@@ -86,12 +77,7 @@ extension ChatView {
   @ViewBuilder
   func chatContent(_ conversation: ChatConversation) -> some View {
     let isUntouched = conversation.messages.isEmpty && !chats.isGenerating(conversation.id)
-    let searchableMessages = isSearchingInChat
-      ? conversation.messages.map { chats.displayMessage($0) }
-      : []
-    let findIndex = isSearchingInChat
-      ? ChatInChatFindSupport.search(query: inChatFindQuery, in: searchableMessages)
-      : .empty
+    let findIndex = isSearchingInChat ? inChatFindIndex : .empty
     let clampedFindIndex: Int? = findIndex.matches.isEmpty
       ? nil
       : min(max(activeFindMatchIndex, 0), findIndex.matches.count - 1)
@@ -112,7 +98,7 @@ extension ChatView {
           existingEmptyState(conversation)
         }
       } else {
-        scrollViewContent(
+        nativeTranscriptContent(
           conversation,
           findQuery: activeTranscriptFindQuery,
           activeFindMatch: activeTranscriptFindMatch
@@ -133,7 +119,7 @@ extension ChatView {
                 selectInChatFindMatch(
                   at: index,
                   in: findIndex,
-                  messages: searchableMessages
+                  messages: conversation.messages
                 )
               },
               onDismissKeyboard: dismissKeyboard
@@ -147,6 +133,7 @@ extension ChatView {
       if isSearchingInChat && !isUntouched {
         ChatInChatFindBar(
           query: $inChatFindQuery,
+          committedQuery: findIndex.query,
           focusToken: inChatFindFocusToken,
           activeIndex: clampedFindIndex,
           totalMatches: findIndex.totalMatches,
@@ -160,17 +147,17 @@ extension ChatView {
               selectInChatFindMatch(
                 at: clampedFindIndex,
                 in: findIndex,
-                messages: searchableMessages
+                messages: conversation.messages
               )
             } else {
-              advanceInChatFind(delta: 1, in: findIndex, messages: searchableMessages)
+              advanceInChatFind(delta: 1, in: findIndex, messages: conversation.messages)
             }
           },
           onPrevious: {
-            advanceInChatFind(delta: -1, in: findIndex, messages: searchableMessages)
+            advanceInChatFind(delta: -1, in: findIndex, messages: conversation.messages)
           },
           onNext: {
-            advanceInChatFind(delta: 1, in: findIndex, messages: searchableMessages)
+            advanceInChatFind(delta: 1, in: findIndex, messages: conversation.messages)
           },
           onClose: closeInChatFind
         )
@@ -178,10 +165,16 @@ extension ChatView {
         chatComposer(for: conversation, isGenerating: !isUntouched && chats.isGenerating(conversationID))
       }
     }
-    .onChange(of: inChatFindQuery) { _, _ in
+    .onChange(of: inChatFindQuery) { _, updatedQuery in
       activeFindMatchIndex = 0
       isShowingFindSnippets = true
       findScrollTarget = nil
+      scheduleInChatFindSearch(for: updatedQuery, in: conversation)
+    }
+    .onChange(of: conversation.messages.count) { _, _ in
+      if isSearchingInChat, !inChatFindQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        scheduleInChatFindSearch(for: inChatFindQuery, in: conversation)
+      }
     }
   }
 
@@ -311,455 +304,65 @@ extension ChatView {
     )
   }
 
-  private func scrollViewContent(
+  private func nativeTranscriptContent(
     _ conversation: ChatConversation,
     findQuery: String,
     activeFindMatch: ChatInChatFindMatch?
   ) -> some View {
-    let activeFindMessageID = activeFindMatch?.messageID
     let isGenerating = chats.isGenerating(conversationID)
-    let canMutateConversation = configurationIssue(conversation) == nil && chats.canSend(conversation.id)
-    let approvals = mcp.pendingApprovals(for: conversationID)
-    let approvalCallIDs = Set(approvals.map(\.callID))
-    let elicitations = mcp.pendingElicitations(for: conversationID)
+    let canMutate = configurationIssue(conversation) == nil && chats.canSend(conversation.id)
     let activeTools = chats.activeToolCalls(for: conversationID)
-
-    let allMessages = conversation.messages
-    let targetMessageID = findScrollTarget?.messageID ?? activeFindMessageID ?? initialScrollMessageID
-    let targetIndex = targetMessageID.flatMap { targetID in
-      allMessages.firstIndex { $0.id == targetID }
-    }
-    let visibleRange = ChatMessageWindowPolicy.visibleRange(
-      totalCount: allMessages.count,
-      visibleCount: visibleMessageLimit,
-      targetMessageIndex: targetIndex
-    )
-    let visibleMessages = allMessages[visibleRange]
-    let hiddenEarlierCount = visibleRange.lowerBound
-    let latestAssistantMessageID = allMessages.last(where: { $0.role == .assistant })?.id
+    let approvalCallIDs = Set(mcp.pendingApprovals(for: conversationID).map(\.callID))
     let accountsByID = Dictionary(
       providers.accounts.map { ($0.id, $0) },
       uniquingKeysWith: { first, _ in first }
     )
-
+    let displayedMessages = conversation.messages.map { chats.displayMessage($0) }
     let bottomBanners = conversationBottomBanners(
       for: conversation,
       isGenerating: isGenerating,
-      latestDisplayedMessage: visibleMessages.last.map { chats.displayMessage($0) }
+      latestDisplayedMessage: displayedMessages.last
     )
-
-    let activeScrollRequest: ChatInChatFindScrollRequest? = {
-      guard isSearchingInChat, !findQuery.isEmpty, let target = findScrollTarget else {
-        return nil
-      }
-      let canSkipCoarseScroll = target.isSameMessage
-        && !target.needsLayoutSettle
-        && findScrollBridge.activeAnchorView?.window != nil
-      return ChatInChatFindScrollRequest(
-        token: target.id,
-        delayMilliseconds: canSkipCoarseScroll ? 0 : (target.needsLayoutSettle ? 120 : 80),
-        needsSecondSettle: target.needsLayoutSettle
-      )
-    }()
-    findScrollBridge.isUserDragging = { [scrollCoordinator] in
-      scrollCoordinator.isUserDraggingTimeline
-    }
-    findScrollBridge.onBeforeScroll = { [scrollCoordinator] in
-      scrollCoordinator.followsLatest = false
-      scrollCoordinator.isUserDraggingTimeline = false
-      scrollCoordinator.isProgrammaticScroll = true
-      scrollCoordinator.isAnimatedProgrammaticScroll = true
-    }
-    findScrollBridge.onAfterScroll = { [scrollCoordinator] _ in
-      scrollCoordinator.isProgrammaticScroll = false
-      scrollCoordinator.isAnimatedProgrammaticScroll = false
-    }
-
-    // Use a plain List (UICollectionView-backed) rather than ScrollView + LazyVStack:
-    // UICollectionView recycles self-sizing variable-height Markdown cells reliably,
-    // never lands in an unrealized blank viewport on open, and resolves scrollTo(id)
-    // across arbitrarily tall chats.
-    return ScrollViewReader { proxy in
-      List {
-        if hiddenEarlierCount > 0 {
-          loadEarlierMessagesButton(
-            hiddenCount: hiddenEarlierCount,
-            allMessages: allMessages,
-            currentStartIndex: visibleRange.lowerBound,
-            anchorMessageID: visibleMessages.first?.id
-          )
-          .chatTimelineRow()
+    return NativeTranscriptView(
+      conversationID: conversationID,
+      chats: chats,
+      mcp: mcp,
+      library: library,
+      messages: displayedMessages,
+      bottomBanners: bottomBanners,
+      accountLabelByMessageID: Dictionary(
+        uniqueKeysWithValues: displayedMessages.compactMap { msg -> (ChatMessageID, String)? in
+          guard let label = msg.accountID.flatMap({ accountsByID[$0]?.label }) else { return nil }
+          return (msg.id, label)
         }
-
-        ForEach(visibleMessages) { stored in
-          let displayed = chats.displayMessage(stored)
-          let isLatest = stored.id == latestAssistantMessageID
-          let isActiveFindMessage = activeFindMessageID == stored.id
-          ChatMessageView(
-            message: displayed,
-            accountLabel: stored.accountID.flatMap { accountsByID[$0]?.label },
-            failureContext: failureContextLabel(for: stored, accountsByID: accountsByID),
-            canEdit: stored.role == .user
-              && !isGenerating
-              && canMutateConversation,
-            isLatestAssistant: isLatest,
-            canRegenerate: isLatest
-              && !isGenerating
-              && canMutateConversation,
-            conversationID: conversationID,
-            library: library,
-            onLibraryError: handleLibraryError,
-            loadThumbnail: chats.attachmentThumbnail,
-            onOpenAttachment: openAttachment,
-            hasActiveToolCalls: isLatest && !activeTools.isEmpty,
-            activeToolCalls: isLatest ? activeTools : [],
-            waitingApprovalCallIDs: isLatest ? approvalCallIDs : [],
-            toolDisplayName: { mcp.toolDisplayName($0) },
-            findQuery: findQuery,
-            activeFindOccurrence: isActiveFindMessage ? activeFindMatch?.occurrenceInMessage : nil,
-            edit: {
-              editText = stored.content
-              editTarget = stored
-            },
-            regenerate: regenerate,
-            copy: { UIPasteboard.general.string = displayed.content }
-          )
-          .contentShape(Rectangle())
-          .onTapGesture {
-            dismissKeyboard()
-          }
-          .id(stored.id)
-          .chatTimelineRow()
+      ),
+      failureContextByMessageID: Dictionary(
+        uniqueKeysWithValues: displayedMessages.compactMap { msg -> (ChatMessageID, String)? in
+          guard let ctx = failureContextLabel(for: msg, accountsByID: accountsByID) else { return nil }
+          return (msg.id, ctx)
         }
-
-        ForEach(approvals) { request in
-          MCPToolApprovalCard(request: request) { decision in
-            Task { @MainActor in
-              await mcp.resolveApproval(request.id, decision: decision)
-            }
-          }
-          .contentShape(Rectangle())
-          .onTapGesture {
-            dismissKeyboard()
-          }
-          .chatTimelineRow()
-        }
-
-        ForEach(elicitations) { request in
-          MCPElicitationCard(request: request) { decision in
-            Task { @MainActor in
-              await mcp.resolveElicitation(request.id, decision: decision)
-            }
-          }
-          .contentShape(Rectangle())
-          .onTapGesture {
-            dismissKeyboard()
-          }
-          .chatTimelineRow()
-        }
-
-        if !bottomBanners.isEmpty {
-          ChatBottomBannerView(banners: bottomBanners)
-            .contentShape(Rectangle())
-            .onTapGesture {
-              dismissKeyboard()
-            }
-            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 12, trailing: 0))
-            .listRowSeparator(.hidden)
-            .listRowBackground(Color.clear)
-        }
-
-        Color.clear
-          .frame(height: 1)
-          .id(Self.bottomAnchorID)
-          .listRowInsets(EdgeInsets())
-          .listRowSeparator(.hidden)
-          .listRowBackground(Color.clear)
-      }
-      .listStyle(.plain)
-      .scrollContentBackground(.hidden)
-      .environment(\.defaultMinListRowHeight, 1)
-      .environment(\.chatInChatFindScrollRequest, activeScrollRequest)
-      .environment(\.chatInChatFindScrollBridge, findScrollBridge)
-      .contentMargins(.top, 2, for: .scrollContent)
-      .contentMargins(.bottom, 6, for: .scrollContent)
-      .opacity(hasCompletedInitialScroll ? 1 : 0)
-      .defaultScrollAnchor(
-        initialScrollMessageID == nil ? UnitPoint.bottom : nil,
-        for: .initialOffset
-      )
-      .scrollDismissesKeyboard(.interactively)
-      .onScrollPhaseChange { _, newPhase in
-        switch newPhase {
-        case .tracking, .interacting, .decelerating:
-          if !hasCompletedInitialScroll {
-            hasCompletedInitialScroll = true
-          }
-          scrollCoordinator.isProgrammaticScroll = false
-          scrollCoordinator.isAnimatedProgrammaticScroll = false
-          scrollCoordinator.isUserDraggingTimeline = true
-          if !scrollCoordinator.isNearBottom {
-            scrollCoordinator.followsLatest = false
-            if !showJumpToLatest { showJumpToLatest = true }
-          }
-        case .idle:
-          let wasUserDriven = scrollCoordinator.isUserDraggingTimeline
-          scrollCoordinator.isUserDraggingTimeline = false
-          scrollCoordinator.isProgrammaticScroll = false
-          scrollCoordinator.isAnimatedProgrammaticScroll = false
-          if scrollCoordinator.isNearBottom {
-            scrollCoordinator.followsLatest = true
-            if showJumpToLatest { showJumpToLatest = false }
-          } else if wasUserDriven || !chats.isGenerating(conversationID) {
-            scrollCoordinator.followsLatest = false
-            if !showJumpToLatest { showJumpToLatest = true }
-          }
-        case .animating:
-          // Non-programmatic animating transitions include status-bar tap to top
-          // and VoiceOver scroll; treat them as user-driven so auto-follow pauses.
-          if !scrollCoordinator.isProgrammaticScroll {
-            scrollCoordinator.isUserDraggingTimeline = true
-            if !scrollCoordinator.isNearBottom {
-              scrollCoordinator.followsLatest = false
-              if !showJumpToLatest { showJumpToLatest = true }
-            }
-          } else {
-            scrollCoordinator.isUserDraggingTimeline = false
-          }
-        @unknown default:
-          break
-        }
-      }
-      .onScrollGeometryChange(for: ChatTimelineGeometry.self) { geometry in
-        let distanceFromBottom = max(0, geometry.contentSize.height - geometry.visibleRect.maxY)
-        return ChatTimelineGeometry(
-          contentHeight: geometry.contentSize.height,
-          containerHeight: geometry.containerSize.height,
-          needsBottomPin: distanceFromBottom > 2,
-          isNearBottom: distanceFromBottom <= 28
-        )
-      } action: { oldGeometry, newGeometry in
-        scrollCoordinator.latestGeometry = newGeometry
-        scrollCoordinator.isNearBottom = newGeometry.isNearBottom
-        if newGeometry.isNearBottom {
-          scrollCoordinator.followsLatest = true
-          if showJumpToLatest { showJumpToLatest = false }
-        } else if hasCompletedInitialScroll && scrollCoordinator.isUserDraggingTimeline {
-          scrollCoordinator.followsLatest = false
-          if !showJumpToLatest { showJumpToLatest = true }
-        }
-        guard hasCompletedInitialScroll,
-          !isSearchingInChat,
-          scrollCoordinator.followsLatest,
-          !scrollCoordinator.isUserDraggingTimeline,
-          !scrollCoordinator.isProgrammaticScroll,
-          !scrollCoordinator.isAnimatedProgrammaticScroll,
-          newGeometry.needsBottomPin
-        else { return }
-
-        if newGeometry.contentHeight > oldGeometry.contentHeight + 0.5,
-          chats.isGenerating(conversationID)
-        {
-          performScrollToBottom(using: proxy, animated: false)
-        } else if newGeometry.containerHeight < oldGeometry.containerHeight - 0.5 {
-          performScrollToBottom(using: proxy, animated: false)
-        }
-      }
-      .task(id: pendingEarlierAnchorID) {
-        guard let anchorID = pendingEarlierAnchorID else { return }
-        await Task.yield()
-        guard !Task.isCancelled else { return }
-        scrollCoordinator.isProgrammaticScroll = true
-        proxy.scrollTo(anchorID, anchor: .top)
-        await Task.yield()
-        scrollCoordinator.isProgrammaticScroll = false
-        pendingEarlierAnchorID = nil
-      }
-      .task(id: scrollToBottomRequest) {
-        guard scrollToBottomRequest.id > 0 else { return }
-        await Task.yield()
-        guard !Task.isCancelled else { return }
-        performScrollToBottom(using: proxy, animated: scrollToBottomRequest.animated)
-      }
-      .task(id: findScrollTarget) {
-        guard let target = findScrollTarget else { return }
-        await Task.yield()
-        guard !Task.isCancelled else { return }
-        scrollCoordinator.followsLatest = false
-        scrollCoordinator.isUserDraggingTimeline = false
-
-        let skipCoarseScroll = target.isSameMessage
-          && !target.needsLayoutSettle
-          && findScrollBridge.activeAnchorView?.window != nil
-        if skipCoarseScroll {
-          return
-        }
-
-        scrollCoordinator.isProgrammaticScroll = true
-        scrollCoordinator.isAnimatedProgrammaticScroll = false
-        proxy.scrollTo(target.messageID, anchor: target.messageAnchor)
-
-        do {
-          try await Task.sleep(for: .milliseconds(target.needsLayoutSettle ? 420 : 280))
-        } catch {
-          return
-        }
-        guard !Task.isCancelled else { return }
-        scrollCoordinator.isProgrammaticScroll = false
-        scrollCoordinator.isAnimatedProgrammaticScroll = false
-      }
-      .onChange(of: chats.isGenerating(conversationID)) { _, generating in
-        if generating {
-          scrollCoordinator.followsLatest = true
-          if showJumpToLatest { showJumpToLatest = false }
-        } else if !scrollCoordinator.isNearBottom {
-          if !showJumpToLatest { showJumpToLatest = true }
-        }
-      }
-      .task(id: conversationID) {
-        hasCompletedInitialScroll = false
-        visibleMessageLimit = ChatMessageWindowPolicy.initialVisibleCount
-        dismissedBottomBannerIDs = []
-        isSearchingInChat = false
-        inChatFindQuery = ""
-        activeFindMatchIndex = 0
-        isShowingFindSnippets = true
-        findScrollTarget = nil
-        isLoadingEarlierMessages = false
-        pendingEarlierAnchorID = nil
-        scrollCoordinator.reset(followsLatest: initialScrollMessageID == nil)
-        showJumpToLatest = false
-
-        scrollCoordinator.isProgrammaticScroll = true
-        await Task.yield()
-        guard !Task.isCancelled else {
-          scrollCoordinator.isProgrammaticScroll = false
-          return
-        }
-
-        if initialScrollMessageID == nil {
-          if !scrollCoordinator.isUserDraggingTimeline {
-            proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
-          }
-          var previousContentHeight = scrollCoordinator.latestGeometry?.contentHeight ?? 0
-          // Give List + MarkdownUI up to a few brief layout frames to
-          // measure tall self-sizing bottom rows, stopping early once pinned.
-          for _ in 0..<3 {
-            do {
-              try await Task.sleep(for: .milliseconds(32))
-            } catch {
-              scrollCoordinator.isProgrammaticScroll = false
-              return
-            }
-            guard !Task.isCancelled else {
-              scrollCoordinator.isProgrammaticScroll = false
-              return
-            }
-            if scrollCoordinator.isUserDraggingTimeline { break }
-            let geometry = scrollCoordinator.latestGeometry
-            let shouldContinue = ChatTimelineGeometry.shouldContinueBottomSettle(
-              geometry: geometry,
-              previousContentHeight: previousContentHeight,
-              isNearBottom: scrollCoordinator.isNearBottom
-            )
-            previousContentHeight = geometry?.contentHeight ?? previousContentHeight
-            if shouldContinue {
-              proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
-            } else {
-              break
-            }
-          }
-          await Task.yield()
-          scrollCoordinator.isProgrammaticScroll = false
-          withAnimation(.easeOut(duration: 0.14)) {
-            hasCompletedInitialScroll = true
-          }
-          return
-        }
-
-        if !scrollCoordinator.isUserDraggingTimeline {
-          scrollToInitialTarget(proxy)
-        }
-
-        do {
-          try await Task.sleep(for: .milliseconds(32))
-        } catch {
-          scrollCoordinator.isProgrammaticScroll = false
-          return
-        }
-        guard !Task.isCancelled else {
-          scrollCoordinator.isProgrammaticScroll = false
-          return
-        }
-        if !scrollCoordinator.isUserDraggingTimeline {
-          scrollToInitialTarget(proxy)
-        }
-        await Task.yield()
-        scrollCoordinator.isProgrammaticScroll = false
-        withAnimation(.easeOut(duration: 0.14)) {
-          hasCompletedInitialScroll = true
-        }
-        showJumpToLatest = !scrollCoordinator.isNearBottom
-      }
-    }
-  }
-
-  private func loadEarlierMessagesButton(
-    hiddenCount: Int,
-    allMessages: [ChatMessage],
-    currentStartIndex: Int,
-    anchorMessageID: ChatMessageID?
-  ) -> some View {
-    let batchCount = min(hiddenCount, ChatMessageWindowPolicy.loadMoreBatchSize)
-    return HStack {
-      Spacer()
-      Button {
-        guard !isLoadingEarlierMessages else { return }
-        isLoadingEarlierMessages = true
-        let targetConversationID = conversationID
-        let batchStart = max(0, currentStartIndex - batchCount)
-        let nextBatch = Array(allMessages[batchStart..<currentStartIndex])
-        let expandedCount = (allMessages.count - currentStartIndex) + batchCount
-        Task { @MainActor in
-          await Task.detached(priority: .userInitiated) {
-            MarkdownParseCache.shared.prewarm(messages: nextBatch)
-          }.value
-          guard conversationID == targetConversationID else { return }
-          pendingEarlierAnchorID = anchorMessageID
-          visibleMessageLimit = max(visibleMessageLimit, expandedCount)
-          isLoadingEarlierMessages = false
-        }
-      } label: {
-        HStack(spacing: 8) {
-          if isLoadingEarlierMessages {
-            ProgressView()
-              .controlSize(.mini)
-          } else {
-            Image(systemName: "arrow.up.circle")
-              .font(.system(size: 13, weight: .semibold))
-          }
-          Text(
-            hiddenCount > batchCount
-              ? "Load \(batchCount) earlier messages (\(hiddenCount) hidden)"
-              : "Load \(hiddenCount) earlier message\(hiddenCount == 1 ? "" : "s")"
-          )
-          .font(.system(size: 13, weight: .medium))
-        }
-        .foregroundStyle(theme.secondaryForegroundColor)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(theme.surfaceColor, in: Capsule())
-        .overlay(Capsule().stroke(theme.borderColor, lineWidth: 0.75))
-      }
-      .buttonStyle(.plain)
-      .disabled(isLoadingEarlierMessages)
-      Spacer()
-    }
-  }
-
-  private func scrollToInitialTarget(_ proxy: ScrollViewProxy) {
-    guard let initialScrollMessageID else { return }
-    proxy.scrollTo(initialScrollMessageID, anchor: .center)
+      ),
+      activeToolCalls: activeTools,
+      waitingApprovalCallIDs: approvalCallIDs,
+      toolDisplayName: { mcp.toolDisplayName($0) },
+      canMutateConversation: !isGenerating && canMutate,
+      onEditMessage: { message in
+        editText = message.content
+        editTarget = message
+      },
+      onRegenerate: regenerate,
+      onOpenAttachment: openAttachment,
+      onLibraryError: handleLibraryError,
+      scrollCoordinator: scrollCoordinator,
+      showJumpToLatest: $showJumpToLatest,
+      hasCompletedInitialScroll: $hasCompletedInitialScroll,
+      scrollToBottomRequest: scrollToBottomRequest,
+      initialScrollMessageID: initialScrollMessageID,
+      findQuery: findQuery,
+      activeFindMatch: activeFindMatch,
+      findScrollTarget: findScrollTarget,
+      dismissKeyboard: dismissKeyboard
+    )
   }
 
   private func send() {
@@ -1080,10 +683,47 @@ extension ChatView {
     inChatFindFocusToken &+= 1
   }
 
+  func scheduleInChatFindSearch(for rawQuery: String, in conversation: ChatConversation) {
+    inChatFindSearchTask?.cancel()
+    inChatFindSearchTask = nil
+    inChatFindSearchGeneration &+= 1
+    let generation = inChatFindSearchGeneration
+    let trimmed = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+
+    guard isSearchingInChat, !trimmed.isEmpty else {
+      inChatFindIndex = .empty
+      activeFindMatchIndex = 0
+      return
+    }
+
+    let snapshot = conversation.messages.map { chats.displayMessage($0) }
+    let targetConversationID = conversation.id
+
+    inChatFindSearchTask = Task { @MainActor in
+      let updated = await ChatInChatFindSupport.searchAsync(query: trimmed, in: snapshot)
+      guard !Task.isCancelled,
+        inChatFindSearchGeneration == generation,
+        isSearchingInChat,
+        conversationID == targetConversationID
+      else { return }
+      inChatFindSearchTask = nil
+      inChatFindIndex = updated
+      if updated.matches.isEmpty {
+        activeFindMatchIndex = 0
+      } else {
+        activeFindMatchIndex = min(max(activeFindMatchIndex, 0), updated.matches.count - 1)
+      }
+    }
+  }
+
   func closeInChatFind() {
     dismissKeyboard()
+    inChatFindSearchTask?.cancel()
+    inChatFindSearchTask = nil
+    inChatFindSearchGeneration &+= 1
     isSearchingInChat = false
     inChatFindQuery = ""
+    inChatFindIndex = .empty
     activeFindMatchIndex = 0
     isShowingFindSnippets = true
     findScrollTarget = nil
@@ -1106,7 +746,6 @@ extension ChatView {
     activeFindMatchIndex = index
     isShowingFindSnippets = false
     dismissKeyboard()
-    _ = ensureMessageVisible(match.messageID, in: messages)
     findScrollTarget = ChatInChatFindScrollTarget(
       messageID: match.messageID,
       needsLayoutSettle: true,
@@ -1144,24 +783,12 @@ extension ChatView {
       isShowingFindSnippets = false
       dismissKeyboard()
     }
-    let didExpandWindow = ensureMessageVisible(match.messageID, in: messages)
     findScrollTarget = ChatInChatFindScrollTarget(
       messageID: match.messageID,
-      needsLayoutSettle: wasShowingSnippets || didExpandWindow,
+      needsLayoutSettle: wasShowingSnippets,
       isSameMessage: isSameMessage,
       messageAnchor: anchor
     )
-  }
-
-  @discardableResult
-  private func ensureMessageVisible(_ messageID: ChatMessageID, in messages: [ChatMessage]) -> Bool {
-    guard let index = messages.firstIndex(where: { $0.id == messageID }) else { return false }
-    let needed = messages.count - max(0, index - ChatMessageWindowPolicy.searchContextAbove)
-    if needed > visibleMessageLimit {
-      visibleMessageLimit = needed
-      return true
-    }
-    return false
   }
 
   func dismissKeyboard() {
@@ -1179,39 +806,9 @@ extension ChatView {
       animated: animated
     )
   }
-
-  private func performScrollToBottom(using proxy: ScrollViewProxy, animated: Bool) {
-    scrollCoordinator.programmaticScrollGeneration &+= 1
-    let generation = scrollCoordinator.programmaticScrollGeneration
-    scrollCoordinator.isProgrammaticScroll = true
-    scrollCoordinator.isAnimatedProgrammaticScroll = animated
-    if animated {
-      withAnimation(.easeOut(duration: 0.22)) {
-        proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
-      }
-    } else {
-      proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
-    }
-    Task { @MainActor in
-      try? await Task.sleep(for: animated ? .milliseconds(250) : .milliseconds(60))
-      guard scrollCoordinator.programmaticScrollGeneration == generation else { return }
-      // If tall variable-height cells expanded during a long animated jump,
-      // finish with one silent un-animated snap to the true bottom.
-      if animated, !scrollCoordinator.isUserDraggingTimeline, scrollCoordinator.followsLatest,
-        scrollCoordinator.latestGeometry?.needsBottomPin ?? false
-      {
-        scrollCoordinator.isAnimatedProgrammaticScroll = false
-        proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
-        try? await Task.sleep(for: .milliseconds(50))
-        guard scrollCoordinator.programmaticScrollGeneration == generation else { return }
-      }
-      scrollCoordinator.isProgrammaticScroll = false
-      scrollCoordinator.isAnimatedProgrammaticScroll = false
-    }
-  }
 }
 
-private struct MCPToolApprovalCard: View {
+struct MCPToolApprovalCard: View {
   let request: MCPToolApprovalRequest
   let resolve: (MCPToolApprovalDecision) -> Void
 
@@ -1584,8 +1181,11 @@ struct MCPToolRunningCard: View {
           HStack(spacing: 6) {
             Group {
               if isWaitingForApproval {
-                Image(systemName: "hand.raised")
-                  .font(.system(size: 11.5, weight: .semibold))
+                Image("timeline.approval")
+                  .renderingMode(.template)
+                  .resizable()
+                  .aspectRatio(contentMode: .fit)
+                  .frame(width: 13.5, height: 13.5)
                   .foregroundStyle(Color.orange)
               } else {
                 ProgressView()
@@ -1606,8 +1206,11 @@ struct MCPToolRunningCard: View {
               .lineLimit(1)
               .layoutPriority(1)
 
-            Image(systemName: "chevron.right")
-              .font(.system(size: 10.5, weight: .semibold))
+            Image("timeline.chevron.right")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 11, height: 11)
               .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
               .rotationEffect(.degrees(expanded ? 90 : 0))
           }
@@ -1626,9 +1229,11 @@ struct MCPToolRunningCard: View {
           Button {
             showingInspector = true
           } label: {
-            Image(systemName: "arrow.up.left.and.arrow.down.right")
-              .font(.system(size: 11.5, weight: .semibold))
-              .imageScale(.small)
+            Image("timeline.expand")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 13, height: 13)
               .foregroundStyle(theme.secondaryForegroundColor)
               .frame(width: 32, height: 32)
               .contentShape(Rectangle())
@@ -1706,8 +1311,11 @@ struct MCPToolResultRow: View {
           }
         } label: {
           HStack(spacing: 6) {
-            Image(systemName: "wrench.and.screwdriver")
-              .font(.system(size: 11.5, weight: .semibold))
+            Image("timeline.tool")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 13.5, height: 13.5)
               .foregroundStyle(
                 failed
                   ? Color.orange
@@ -1722,9 +1330,12 @@ struct MCPToolResultRow: View {
               .truncationMode(.tail)
 
             if failed {
-              HStack(spacing: 3) {
-                Image(systemName: "exclamationmark.triangle")
-                  .font(.system(size: 11, weight: .semibold))
+              HStack(spacing: 3.5) {
+                Image("timeline.warning")
+                  .renderingMode(.template)
+                  .resizable()
+                  .aspectRatio(contentMode: .fit)
+                  .frame(width: 12, height: 12)
                   .accessibilityHidden(true)
                 Text("Failed")
                   .font(.system(size: 12.5, weight: .medium))
@@ -1734,8 +1345,11 @@ struct MCPToolResultRow: View {
               .layoutPriority(1)
             }
 
-            Image(systemName: "chevron.right")
-              .font(.system(size: 10.5, weight: .semibold))
+            Image("timeline.chevron.right")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 11, height: 11)
               .foregroundStyle(expanded ? theme.primaryForegroundColor : theme.secondaryForegroundColor)
               .rotationEffect(.degrees(expanded ? 90 : 0))
           }
@@ -1752,9 +1366,11 @@ struct MCPToolResultRow: View {
           Button {
             showingInspector = true
           } label: {
-            Image(systemName: "arrow.up.left.and.arrow.down.right")
-              .font(.system(size: 11.5, weight: .semibold))
-              .imageScale(.small)
+            Image("timeline.expand")
+              .renderingMode(.template)
+              .resizable()
+              .aspectRatio(contentMode: .fit)
+              .frame(width: 13, height: 13)
               .foregroundStyle(theme.secondaryForegroundColor)
               .frame(width: 32, height: 32)
               .contentShape(Rectangle())
@@ -2343,7 +1959,7 @@ nonisolated enum MCPElicitationFormSupport {
   }
 }
 
-private struct MCPElicitationCard: View {
+struct MCPElicitationCard: View {
   let request: MCPElicitationRequest
   let resolve: (MCPElicitationDecision) -> Void
 

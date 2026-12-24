@@ -165,20 +165,19 @@ struct ChatView: View {
   @State var showDeleteConfirmation = false
   @State var isDeleting = false
   @State var scrollCoordinator = ChatScrollCoordinator()
-  @State var findScrollBridge = ChatInChatFindScrollBridge()
   @State var showJumpToLatest = false
   @State var dismissedBottomBannerIDs: Set<String> = []
   @State var isSearchingInChat = false
   @State var inChatFindQuery = ""
+  @State var inChatFindIndex: ChatInChatFindIndex = .empty
+  @State var inChatFindSearchTask: Task<Void, Never>?
+  @State var inChatFindSearchGeneration: UInt64 = 0
   @State var inChatFindFocusToken = 0
   @State var activeFindMatchIndex = 0
   @State var isShowingFindSnippets = true
   @State var findScrollTarget: ChatInChatFindScrollTarget?
   @State var hasCompletedInitialScroll = false
   @State var scrollToBottomRequest = ChatScrollToBottomRequest()
-  @State var visibleMessageLimit = ChatMessageWindowPolicy.initialVisibleCount
-  @State var isLoadingEarlierMessages = false
-  @State var pendingEarlierAnchorID: ChatMessageID?
   @State var markdownDocument: MarkdownExportDocument?
   @State var showMarkdownExporter = false
   struct CameraAccessAlert: Equatable {
