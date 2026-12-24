@@ -1,0 +1,178 @@
+name: Render Remotion Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "What to render"
+        required: true
+        default: "Main"
+        type: choice
+        options:
+          - Main
+          - ThumbnailsOnly
+          - SocialOnly
+          - Full
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remotion-release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Resolve build metadata
+        env:
+          FALLBACK_SLUG: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          raw_slug="$(node -e "const fs = require('fs'); if (!fs.existsSync('video.config.json')) process.exit(0); const cfg = JSON.parse(fs.readFileSync('video.config.json', 'utf8')); console.log(typeof cfg.slug === 'string' ? cfg.slug.trim() : '');")"
+          raw_slug="${raw_slug:-$FALLBACK_SLUG}"
+          video_slug="$(printf '%s' "$raw_slug" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^[-._]+|[-._]+$//g')"
+          if [ -z "$video_slug" ]; then
+            echo "error: could not resolve a valid video slug from video.config.json" >&2
+            exit 1
+          fi
+          short_sha="${GITHUB_SHA:0:7}"
+          release_tag="remotion-build-r${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}-${short_sha}"
+          echo "VIDEO_SLUG=${video_slug}" >> "$GITHUB_ENV"
+          echo "SHORT_SHA=${short_sha}" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=${release_tag}" >> "$GITHUB_ENV"
+          echo "Resolved VIDEO_SLUG=${video_slug}, SHORT_SHA=${short_sha}, RELEASE_TAG=${release_tag}"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci || (sleep 5 && npm ci)
+          else
+            npm install || (sleep 5 && npm install)
+          fi
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Install Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Render video
+        env:
+          COMPOSITION: ${{ inputs.composition || 'Main' }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [ "$COMPOSITION" = "Main" ] || [ "$COMPOSITION" = "Full" ]; then
+            npm run build
+          else
+            echo "Skipping main video render (composition=${COMPOSITION})"
+          fi
+
+      - name: Render thumbnails
+        env:
+          COMPOSITION: ${{ inputs.composition || 'Main' }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [ "$COMPOSITION" = "Main" ] || [ "$COMPOSITION" = "ThumbnailsOnly" ] || [ "$COMPOSITION" = "Full" ]; then
+            npx remotion still src/index.ts Thumbnail out/thumbnail.png
+            node scripts/render-thumbnails.mjs --extra-only
+          else
+            echo "Skipping thumbnail render (composition=${COMPOSITION})"
+          fi
+
+      - name: Render social launch assets
+        env:
+          COMPOSITION: ${{ inputs.composition || 'Main' }}
+        run: |
+          set -euo pipefail
+          if [ "$COMPOSITION" = "SocialOnly" ] || [ "$COMPOSITION" = "Full" ]; then
+            node scripts/render-social.mjs
+          else
+            echo "Skipping social launch assets (composition=${COMPOSITION})"
+          fi
+
+      - name: Stage release assets
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          thumbnails=(out/thumbnail*.png)
+          social_pngs=(out/social/*.png)
+          social_mp4s=(out/social/*.mp4)
+
+          if (( ${#videos[@]} == 0 && ${#thumbnails[@]} == 0 && ${#social_pngs[@]} == 0 && ${#social_mp4s[@]} == 0 )); then
+            echo "error: render produced no video, thumbnail, or social assets in out/" >&2
+            exit 1
+          fi
+
+          mkdir -p artifacts
+          for video in "${videos[@]}"; do
+            name="$(basename "$video" .mp4)"
+            if [ "$name" = "main" ]; then
+              cp "$video" "artifacts/${VIDEO_SLUG}-${SHORT_SHA}.mp4"
+            else
+              cp "$video" "artifacts/${VIDEO_SLUG}-${name}-${SHORT_SHA}.mp4"
+            fi
+          done
+
+          for thumb in "${thumbnails[@]}"; do
+            name="$(basename "$thumb" .png)"
+            cp "$thumb" "artifacts/${VIDEO_SLUG}-${name}-${SHORT_SHA}.png"
+          done
+
+          if [ -s content/subtitles.srt ]; then
+            cp content/subtitles.srt "artifacts/${VIDEO_SLUG}-${SHORT_SHA}.srt"
+          fi
+
+          for img in "${social_pngs[@]}"; do
+            name="$(basename "$img" .png)"
+            cp "$img" "artifacts/${VIDEO_SLUG}-social-${name}-${SHORT_SHA}.png"
+          done
+
+          for clip in "${social_mp4s[@]}"; do
+            name="$(basename "$clip" .mp4)"
+            cp "$clip" "artifacts/${VIDEO_SLUG}-social-${name}-${SHORT_SHA}.mp4"
+          done
+
+      - name: Verify release assets
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=(artifacts/*.mp4 artifacts/*.png artifacts/*.srt)
+          if (( ${#assets[@]} == 0 )); then
+            echo "error: no release assets staged" >&2
+            exit 1
+          fi
+
+          for asset in "${assets[@]}"; do
+            test -s "$asset"
+            bytes=$(stat -c%s "$asset")
+            if (( bytes >= 2147483648 )); then
+              echo "error: $asset exceeds GitHub's 2 GiB release asset limit" >&2
+              exit 1
+            fi
+            echo "$asset: $bytes bytes"
+          done
+
+      - name: Create pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_TAG" artifacts/* \
+            --target "$GITHUB_SHA" \
+            --title "$RELEASE_TAG" \
+            --prerelease \
+            --generate-notes

@@ -1,0 +1,318 @@
+{
+  "audio": "002.here-is-the.mp3",
+  "paragraph": 2,
+  "text": "Here is the main point. Split your script into one paragraph per blank line so each paragraph maps to one voiceover clip and one Whisper timing sidecar.",
+  "transcript": "Here is the main point. Split your script into one paragraph per blank line, so each paragraph maps to one voiceover clip and one whisper timing sidecar.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 8.56,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Here",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.32,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.46,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "main",
+      "start": 0.56,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "point.",
+      "start": 0.74,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "Split",
+      "start": 1.22,
+      "end": 1.7,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 1.7,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "script",
+      "start": 1.9,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 2.22,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 2.44,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "paragraph",
+      "start": 2.66,
+      "end": 3.14,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "start": 3.14,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "blank",
+      "start": 3.42,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "line",
+      "start": 3.68,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 4.1,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 4.28,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "paragraph",
+      "start": 4.48,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "maps",
+      "start": 4.9,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.28,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 5.52,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "voiceover",
+      "start": 5.76,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "clip",
+      "start": 6.22,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.46,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 6.9,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "Whisper",
+      "start": 7.12,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "timing",
+      "start": 7.44,
+      "end": 7.76,
+      "match": "exact"
+    },
+    {
+      "word": "sidecar.",
+      "start": 7.76,
+      "end": 8.26,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Here",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "is",
+      "start": 0.32,
+      "end": 0.46
+    },
+    {
+      "word": "the",
+      "start": 0.46,
+      "end": 0.56
+    },
+    {
+      "word": "main",
+      "start": 0.56,
+      "end": 0.74
+    },
+    {
+      "word": "point.",
+      "start": 0.74,
+      "end": 0.98
+    },
+    {
+      "word": "Split",
+      "start": 1.22,
+      "end": 1.7
+    },
+    {
+      "word": "your",
+      "start": 1.7,
+      "end": 1.9
+    },
+    {
+      "word": "script",
+      "start": 1.9,
+      "end": 2.22
+    },
+    {
+      "word": "into",
+      "start": 2.22,
+      "end": 2.44
+    },
+    {
+      "word": "one",
+      "start": 2.44,
+      "end": 2.66
+    },
+    {
+      "word": "paragraph",
+      "start": 2.66,
+      "end": 3.14
+    },
+    {
+      "word": "per",
+      "start": 3.14,
+      "end": 3.42
+    },
+    {
+      "word": "blank",
+      "start": 3.42,
+      "end": 3.68
+    },
+    {
+      "word": "line,",
+      "start": 3.68,
+      "end": 3.96
+    },
+    {
+      "word": "so",
+      "start": 4.1,
+      "end": 4.28
+    },
+    {
+      "word": "each",
+      "start": 4.28,
+      "end": 4.48
+    },
+    {
+      "word": "paragraph",
+      "start": 4.48,
+      "end": 4.9
+    },
+    {
+      "word": "maps",
+      "start": 4.9,
+      "end": 5.28
+    },
+    {
+      "word": "to",
+      "start": 5.28,
+      "end": 5.52
+    },
+    {
+      "word": "one",
+      "start": 5.52,
+      "end": 5.76
+    },
+    {
+      "word": "voiceover",
+      "start": 5.76,
+      "end": 6.22
+    },
+    {
+      "word": "clip",
+      "start": 6.22,
+      "end": 6.46
+    },
+    {
+      "word": "and",
+      "start": 6.46,
+      "end": 6.9
+    },
+    {
+      "word": "one",
+      "start": 6.9,
+      "end": 7.12
+    },
+    {
+      "word": "whisper",
+      "start": 7.12,
+      "end": 7.44
+    },
+    {
+      "word": "timing",
+      "start": 7.44,
+      "end": 7.76
+    },
+    {
+      "word": "sidecar.",
+      "start": 7.76,
+      "end": 8.26
+    }
+  ]
+}

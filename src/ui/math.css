@@ -1,0 +1,14 @@
+/* Scoped KaTeX overrides so Remotion layouts control sizing and spacing predictably. */
+.remotion-latex .katex {
+  font-size: 1em;
+  line-height: 1.25;
+}
+
+.remotion-latex .katex-display {
+  margin: 0;
+  text-align: inherit;
+}
+
+.remotion-latex .katex-display > .katex {
+  text-align: inherit;
+}
