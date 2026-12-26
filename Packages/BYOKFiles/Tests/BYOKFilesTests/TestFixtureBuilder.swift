@@ -164,6 +164,8 @@ enum TestFixtureBuilder {
 
   static func makeEPUB(
     title: String,
+    creator: String? = nil,
+    publisher: String? = nil,
     chapters: [(id: String, title: String, body: String)],
     includeEncryptionXML: Bool = false
   ) throws -> Data {
@@ -219,12 +221,21 @@ enum TestFixtureBuilder {
       </html>
       """
 
+    var optionalMetadataLines: [String] = []
+    if let creator {
+      optionalMetadataLines.append("<dc:creator>\(creator)</dc:creator>")
+    }
+    if let publisher {
+      optionalMetadataLines.append("<dc:publisher>\(publisher)</dc:publisher>")
+    }
+
     let opfXML = """
       <?xml version="1.0" encoding="UTF-8"?>
       <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">
         <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
           <dc:identifier id="uid">urn:uuid:12345</dc:identifier>
           <dc:title>\(title)</dc:title>
+          \(optionalMetadataLines.joined(separator: "\n          "))
           <dc:language>en</dc:language>
         </metadata>
         <manifest>\(manifestItems.joined())</manifest>

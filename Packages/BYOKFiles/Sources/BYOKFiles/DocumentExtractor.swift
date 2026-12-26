@@ -186,6 +186,7 @@ public struct DocumentExtractor: Sendable {
       filename: document.filename,
       format: document.format,
       title: document.title,
+      metadata: document.metadata,
       units: keptUnits,
       warnings: warnings
     )

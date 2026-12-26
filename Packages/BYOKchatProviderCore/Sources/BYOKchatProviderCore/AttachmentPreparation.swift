@@ -465,18 +465,16 @@ public enum AttachmentPreparation {
     }
   }
 
-  /// Renders extracted units with section/page/slide/chapter markers without
+  /// Renders compact metadata lines and section/page/slide/chapter markers without
   /// duplicating the `File: <filename>` prefix that provider adapters already add.
   private static func renderBodyForProvider(_ document: ExtractedDocument) -> String {
     let useSectionMarkers = !document.format.isRawTextFamily || document.units.count > 1
     var sections: [String] = []
     sections.reserveCapacity(document.units.count + 1)
 
-    if let title = document.title?.trimmingCharacters(in: .whitespacesAndNewlines),
-      !title.isEmpty,
-      title.caseInsensitiveCompare(document.filename) != .orderedSame
-    {
-      sections.append("Title: \(title)")
+    let metadataLines = document.promptMetadataHeaderLines()
+    if !metadataLines.isEmpty {
+      sections.append(metadataLines.joined(separator: "\n"))
     }
 
     for unit in document.units {

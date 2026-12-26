@@ -123,13 +123,25 @@ public struct RenderedDocumentText: Sendable, Equatable {
   }
 }
 
+public enum DocumentMetadataKey {
+  public static let author = "author"
+  public static let language = "language"
+  public static let publisher = "publisher"
+  public static let subject = "subject"
+  public static let pageCount = "pageCount"
+  public static let chapterCount = "chapterCount"
+  public static let slideCount = "slideCount"
+  public static let modified = "modified"
+}
+
 public struct ExtractedDocument: Codable, Sendable, Equatable {
-  public static let currentExtractorVersion = 1
+  public static let currentExtractorVersion = 2
 
   public let extractorVersion: Int
   public let filename: String
   public let format: BYOKFileFormat
   public let title: String?
+  public let metadata: [String: String]
   public let units: [ExtractedUnit]
   public let warnings: [ExtractionWarning]
   public let estimatedTokenCount: Int
@@ -139,6 +151,7 @@ public struct ExtractedDocument: Codable, Sendable, Equatable {
     filename: String,
     format: BYOKFileFormat,
     title: String? = nil,
+    metadata: [String: String] = [:],
     units: [ExtractedUnit],
     warnings: [ExtractionWarning] = [],
     estimatedTokenCount: Int? = nil
@@ -147,9 +160,68 @@ public struct ExtractedDocument: Codable, Sendable, Equatable {
     self.filename = filename
     self.format = format
     self.title = title
+    self.metadata = metadata
     self.units = units
     self.warnings = warnings
     self.estimatedTokenCount = estimatedTokenCount ?? units.reduce(0) { $0 + $1.estimatedTokens }
+  }
+
+  private enum CodingKeys: String, CodingKey {
+    case extractorVersion, filename, format, title, metadata, units, warnings, estimatedTokenCount
+  }
+
+  public init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    extractorVersion = try container.decode(Int.self, forKey: .extractorVersion)
+    filename = try container.decode(String.self, forKey: .filename)
+    format = try container.decode(BYOKFileFormat.self, forKey: .format)
+    title = try container.decodeIfPresent(String.self, forKey: .title)
+    metadata = try container.decodeIfPresent([String: String].self, forKey: .metadata) ?? [:]
+    units = try container.decode([ExtractedUnit].self, forKey: .units)
+    warnings = try container.decodeIfPresent([ExtractionWarning].self, forKey: .warnings) ?? []
+    estimatedTokenCount = try container.decodeIfPresent(Int.self, forKey: .estimatedTokenCount)
+      ?? units.reduce(0) { $0 + $1.estimatedTokens }
+  }
+
+  /// Compact, deterministic metadata and coverage lines suitable for LLM prompt headers.
+  public func promptMetadataHeaderLines() -> [String] {
+    var lines: [String] = []
+
+    if let title = title?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !title.isEmpty,
+      title.caseInsensitiveCompare(filename) != .orderedSame
+    {
+      lines.append("Title: \(title)")
+    }
+
+    let orderedFields: [(key: String, label: String)] = [
+      (DocumentMetadataKey.author, "Author"),
+      (DocumentMetadataKey.publisher, "Publisher"),
+      (DocumentMetadataKey.language, "Language"),
+      (DocumentMetadataKey.subject, "Subject"),
+      (DocumentMetadataKey.pageCount, "Pages"),
+      (DocumentMetadataKey.chapterCount, "Chapters"),
+      (DocumentMetadataKey.slideCount, "Slides"),
+    ]
+
+    for field in orderedFields {
+      if let value = metadata[field.key]?.trimmingCharacters(in: .whitespacesAndNewlines),
+        !value.isEmpty
+      {
+        lines.append("\(field.label): \(value)")
+      }
+    }
+
+    for warning in warnings {
+      switch warning.code {
+      case .ocrUsed, .emptyPages, .fixedLayout, .partialContent, .truncated:
+        lines.append("Note: \(warning.message)")
+      default:
+        break
+      }
+    }
+
+    return lines
   }
 
   public var fullText: String {
@@ -167,13 +239,9 @@ public struct ExtractedDocument: Codable, Sendable, Equatable {
   /// markers for LLM prompts, optionally bounding the output length.
   public func renderForPrompt(maxCharacters: Int? = nil) -> RenderedDocumentText {
     let limit = maxCharacters.map { max(1, $0) }
-    var header = "File: \(filename)"
-    if let title = title?.trimmingCharacters(in: .whitespacesAndNewlines),
-      !title.isEmpty,
-      title.caseInsensitiveCompare(filename) != .orderedSame
-    {
-      header += " (\(title))"
-    }
+    var headerLines = ["File: \(filename)"]
+    headerLines.append(contentsOf: promptMetadataHeaderLines())
+    let header = headerLines.joined(separator: "\n")
 
     let useSectionMarkers = !format.isRawTextFamily || units.count > 1
     var output = header

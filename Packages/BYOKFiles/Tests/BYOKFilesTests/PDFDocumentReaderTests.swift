@@ -16,6 +16,7 @@ struct PDFDocumentReaderTests {
     let doc = try await extractor.extract(data: pdfData, filename: "report.pdf", options: options)
 
     #expect(doc.format == .pdf)
+    #expect(doc.metadata[DocumentMetadataKey.pageCount] == "2")
     #expect(doc.units.count == 2)
     #expect(doc.units[0].location == .page(1))
     #expect(doc.units[0].provenance == .native)

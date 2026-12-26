@@ -128,11 +128,35 @@ struct PDFDocumentReader: DocumentReading {
       )
     }
 
+    let totalPages = max(book.metadata.pageCount, book.pages.count)
+    var metadata: [String: String] = [:]
+    if totalPages > 0 {
+      metadata[DocumentMetadataKey.pageCount] = String(totalPages)
+    }
+    let authors = book.metadata.authors
+      .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+      .filter { !$0.isEmpty }
+    if !authors.isEmpty {
+      metadata[DocumentMetadataKey.author] = authors.joined(separator: ", ")
+    }
+    if let subject = book.metadata.subject?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !subject.isEmpty
+    {
+      metadata[DocumentMetadataKey.subject] = subject
+    }
+    if let language = book.metadata.detectedLanguage?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !language.isEmpty
+    {
+      metadata[DocumentMetadataKey.language] = language
+    }
+
     let trimmedTitle = book.metadata.title.trimmingCharacters(in: .whitespacesAndNewlines)
+    let resolvedTitle: String? = (trimmedTitle.isEmpty || trimmedTitle == "Untitled") ? nil : trimmedTitle
     return ExtractedDocument(
       filename: filename,
       format: .pdf,
-      title: trimmedTitle.isEmpty ? nil : trimmedTitle,
+      title: resolvedTitle,
+      metadata: metadata,
       units: units,
       warnings: warnings
     )

@@ -77,10 +77,16 @@ struct OfficeAndTextReader: DocumentReading {
       ? nil
       : cleanedTitle
 
+    var metadata: [String: String] = [:]
+    if format == .pptx {
+      metadata[DocumentMetadataKey.slideCount] = extracted.metadata["slideCount"] ?? String(units.count)
+    }
+
     return ExtractedDocument(
       filename: filename,
       format: format,
       title: title,
+      metadata: metadata,
       units: units,
       warnings: warnings
     )

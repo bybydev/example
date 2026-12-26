@@ -181,7 +181,13 @@ struct AttachmentPreparationTests {
     ])
   }
 
-  private func makeEPUB(title: String, chapterTitle: String, body: String) -> Data {
+  private func makeEPUB(
+    title: String,
+    creator: String = "Alex Rivera",
+    publisher: String = "BYOK Press",
+    chapterTitle: String,
+    body: String
+  ) -> Data {
     let containerXML = """
       <?xml version="1.0" encoding="UTF-8"?>
       <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
@@ -196,6 +202,9 @@ struct AttachmentPreparationTests {
         <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
           <dc:identifier id="uid">urn:uuid:epub-test</dc:identifier>
           <dc:title>\(title)</dc:title>
+          <dc:creator>\(creator)</dc:creator>
+          <dc:publisher>\(publisher)</dc:publisher>
+          <dc:language>en</dc:language>
         </metadata>
         <manifest>
           <item id="ch1" href="ch1.xhtml" media-type="application/xhtml+xml"/>
@@ -335,6 +344,10 @@ struct AttachmentPreparationTests {
     #expect(attachments[0].mimeType == "text/plain")
     #expect(attachments[0].utf8Text?.contains("Ship BYOKFiles across iOS and macOS.") == true)
     #expect(attachments[1].mimeType == "text/plain")
+    #expect(attachments[1].utf8Text?.contains("Title: Focus Book") == true)
+    #expect(attachments[1].utf8Text?.contains("Author: Alex Rivera") == true)
+    #expect(attachments[1].utf8Text?.contains("Publisher: BYOK Press") == true)
+    #expect(attachments[1].utf8Text?.contains("Chapters: 1") == true)
     #expect(attachments[1].utf8Text?.contains("Consistency wins.") == true)
     try ModelRequestPolicy.validateAttachments(attachments, kind: .anthropic, capabilities: capabilities)
 

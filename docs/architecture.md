@@ -24,13 +24,21 @@ BYOKchat/
 │   │   └── Tests/
 │   │       ├── BYOKchatProviderCoreTests/     # Core unit tests
 │   │       └── BYOKVoiceInputTests/           # Voice input unit tests
-│   └── BYOKChatRenderer/                      # Shared block-virtualized native chat renderer
+│   ├── BYOKChatRenderer/                      # Shared block-virtualized native chat renderer
+│   │   ├── Package.swift                      # swift-tools-version: 6.2 (Swift 6)
+│   │   ├── Sources/
+│   │   │   ├── BYOKChatRendererCore/          # Platform-agnostic CoreText/CoreGraphics engine
+│   │   │   ├── BYOKChatRendererUIKit/         # iOS UICollectionView host
+│   │   │   └── BYOKChatRendererAppKit/        # macOS NSTableView host
+│   │   └── Tests/BYOKChatRendererCoreTests/
+│   └── BYOKFiles/                             # Stateless file import, image normalization & document extraction
 │       ├── Package.swift                      # swift-tools-version: 6.2 (Swift 6)
 │       ├── Sources/
-│       │   ├── BYOKChatRendererCore/          # Platform-agnostic CoreText/CoreGraphics engine
-│       │   ├── BYOKChatRendererUIKit/         # iOS UICollectionView host
-│       │   └── BYOKChatRendererAppKit/        # macOS NSTableView host
-│       └── Tests/BYOKChatRendererCoreTests/
+│       │   ├── BYOKFileImport/                # Zero-dep format sniffing, text decoding & ImageIO normalization
+│       │   └── BYOKFiles/                     # DocumentExtractor wrapping PDFKitAudio, TextExtractor & EpubKit
+│       └── Tests/
+│           ├── BYOKFileImportTests/
+│           └── BYOKFilesTests/
 ├── project.yml                                # Single source of truth for XcodeGen (never edit .xcodeproj directly)
 ├── scripts/                                   # Catalog validators (model & MCP server) and screenshot helpers
 ├── ci_scripts/                                # Xcode Cloud pre/post archive hooks
@@ -67,7 +75,10 @@ BYOKChatRendererUIKit  │                      │   BYOKChatRendererAppKit
   - `HighlighterSwift` (`4.0.0`, code syntax highlighting injected into `BYOKChatRenderer`)
   - `BeautifulMermaid` (`1.0.4`, Mermaid diagram rendering injected into `BYOKChatRenderer`)
 - **In [Packages/BYOKchatProviderCore/Package.swift](../Packages/BYOKchatProviderCore/Package.swift):**
+  - Local `../BYOKFiles` (`BYOKFiles` document extraction & `BYOKFileImport`)
   - `ZIPFoundation` (`0.9.20`, `.byokchat` backup archives)
+- **In [Packages/BYOKFiles/Package.swift](../Packages/BYOKFiles/Package.swift):**
+  - `PDFKitAudio` (`1.2.1`), `TextExtractor` (`1.2.0`), `EpubKit` (`1.1.0`), and `ZIPFoundation` (`0.9.20`, tests)
 - **In [Packages/BYOKChatRenderer/Package.swift](../Packages/BYOKChatRenderer/Package.swift):**
   - `swiftlang/swift-markdown` (`0.9.0`) and `PhraseHQ/SwaTex` (`0.6.0`)
 
@@ -106,7 +117,7 @@ Application Support/
 │   ├── mcp-servers-v1.json                    # Remote MCP servers, snapshots, per-chat configs
 │   ├── memory-v1.json                         # Saved Memories + settings
 │   ├── files-v1/                              # Immutable ID-keyed attachment & Library blobs
-│   │   └── derived/                           # Regenerable thumbnail cache
+│   │   └── derived/                           # Regenerable thumbnail & extracted-text (`extracted/`) cache
 │   ├── search-v1/
 │   │   └── conversations-fts.sqlite           # Rebuildable SQLite FTS5 index (excluded from backup)
 │   ├── Recovery/                              # Startup recovery metadata
@@ -130,7 +141,7 @@ Application Support/
   - [validate_model_catalog.py](../scripts/validate_model_catalog.py) validates `Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/Resources/ModelCatalog.json`.
   - [validate_mcp_server_catalog.py](../scripts/validate_mcp_server_catalog.py) validates `Resources/MCPServerCatalog.json` and logo entries in `MCPServerCatalog.swift`.
 - **GitHub Actions (all manually triggered via `workflow_dispatch`):**
-  - [fast-ci.yml](../.github/workflows/fast-ci.yml) — catalog validation, `swift test --package-path Packages/BYOKchatProviderCore`, `swift test --package-path Packages/BYOKChatRenderer`, `xcodegen generate`, and platform build checks (`iOS` / `macOS` / `Both`).
+  - [fast-ci.yml](../.github/workflows/fast-ci.yml) — selectable `target` (`All (iOS)` / `All (macOS)` / `All (Both)` / `BYOKFiles` / `BYOKChatRenderer` / `BYOKchatProviderCore` / `All Packages` / `BYOKchatTests (iOS)` / `BYOKmacTests (macOS)`) + optional `filter` for catalog validation, SwiftPM package tests, and XcodeGen/Simulator unit tests.
   - [full-ci.yml](../.github/workflows/full-ci.yml) — full package + app unit test suites and Release build validation.
   - [release.yml](../.github/workflows/release.yml) — unsigned Debug/Release archives (`iOS` / `macOS` / `both`).
   - [screenshots.yml](../.github/workflows/screenshots.yml) — automated iOS App Store screenshot capture.
@@ -141,6 +152,7 @@ Application Support/
 ## 6. Official Feature Documentation Index
 
 - [ai-providers.md](./ai-providers.md) — Supported cloud, local, and custom AI providers
+- [file-formats.md](./file-formats.md) — Supported file formats, `Packages/BYOKFiles` extraction, image normalization, metadata framing, and provider-aware attachment sending
 - [storage.md](./storage.md) — Canonical storage layout, schema versions, Keychain/SQLite, and **strict data migration guardrails**
 - [chat-renderer.md](./chat-renderer.md) — Production native block-virtualized chat renderer (`Packages/BYOKChatRenderer`)
 - [reasoning-timeline-design.md](./reasoning-timeline-design.md) — Reasoning & tool-call timeline visual/motion spec

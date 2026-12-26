@@ -87,11 +87,37 @@ struct EPUBDocumentReader: DocumentReading {
       return ExtractionWarning(code: code, message: diagnostic.message)
     }
 
+    var metadata: [String: String] = [
+      DocumentMetadataKey.chapterCount: String(units.count),
+    ]
+    let authors = document.metadata.creators
+      .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+      .filter { !$0.isEmpty }
+    if !authors.isEmpty {
+      metadata[DocumentMetadataKey.author] = authors.joined(separator: ", ")
+    }
+    if let publisher = document.metadata.publisher?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !publisher.isEmpty
+    {
+      metadata[DocumentMetadataKey.publisher] = publisher
+    }
+    if let language = document.metadata.language?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !language.isEmpty
+    {
+      metadata[DocumentMetadataKey.language] = language
+    }
+    if let modified = document.metadata.modified?.trimmingCharacters(in: .whitespacesAndNewlines),
+      !modified.isEmpty
+    {
+      metadata[DocumentMetadataKey.modified] = modified
+    }
+
     let title = document.metadata.title?.trimmingCharacters(in: .whitespacesAndNewlines)
     return ExtractedDocument(
       filename: filename,
       format: .epub,
       title: title?.isEmpty == true ? nil : title,
+      metadata: metadata,
       units: units,
       warnings: warnings
     )
