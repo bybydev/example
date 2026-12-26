@@ -278,8 +278,8 @@ struct MacAttachmentWorkflowTests {
     )
   }
 
-  @Test("Composer attachment compatibility warning handles metadata-only text files, vision limits, and Anthropic limits")
-  func composerAttachmentCompatibilityWarning() {
+  @Test("Pre-send attachment preflight handles metadata-only text files, extractable docs, vision limits, and Anthropic limits")
+  func preSendAttachmentPreflightValidation() {
     let textOnlyEvidence: ModelCapabilityEvidence = {
       var evidence = ModelCapabilityEvidence()
       evidence.modalities(["text"], input: true)
@@ -307,14 +307,14 @@ struct MacAttachmentWorkflowTests {
       declaredByteCount: 256
     )
     #expect(
-      MacComposerSupport.attachmentCompatibilityWarning(
-        attachments: [pendingTextFile],
-        providerKind: .anthropic,
+      AttachmentPreparation.preSendAttachmentError(
+        pendingTextFile,
+        kind: .anthropic,
         capabilities: textOnlyCapabilities
       ) == nil
     )
 
-    // Image on text-only model surfaces an inline warning.
+    // Image on text-only model fails preflight before send.
     let pendingImage = ChatAttachment(
       kind: .image,
       filename: "screen.png",
@@ -323,9 +323,9 @@ struct MacAttachmentWorkflowTests {
       declaredByteCount: 2_048
     )
     #expect(
-      MacComposerSupport.attachmentCompatibilityWarning(
-        attachments: [pendingImage],
-        providerKind: .anthropic,
+      AttachmentPreparation.preSendAttachmentError(
+        pendingImage,
+        kind: .anthropic,
         capabilities: textOnlyCapabilities
       ) != nil
     )
@@ -348,7 +348,7 @@ struct MacAttachmentWorkflowTests {
       model: visionModel
     )
 
-    // Auto-transcodable HEIC image under 5 MB does not trigger a false warning.
+    // Auto-transcodable HEIC image under 5 MB passes preflight.
     let pendingHEIC = ChatAttachment(
       kind: .image,
       filename: "photo.heic",
@@ -357,14 +357,14 @@ struct MacAttachmentWorkflowTests {
       declaredByteCount: 1_024 * 1_024
     )
     #expect(
-      MacComposerSupport.attachmentCompatibilityWarning(
-        attachments: [pendingHEIC],
-        providerKind: .anthropic,
+      AttachmentPreparation.preSendAttachmentError(
+        pendingHEIC,
+        kind: .anthropic,
         capabilities: visionCapabilities
       ) == nil
     )
 
-    // Image over 5 MB is allowed because ChatRuntime auto-downscales raster images for Anthropic.
+    // Image over 5 MB passes preflight because ChatRuntime auto-downscales raster images for Anthropic.
     let largeAnthropicImage = ChatAttachment(
       kind: .image,
       filename: "huge.jpg",
@@ -373,14 +373,14 @@ struct MacAttachmentWorkflowTests {
       declaredByteCount: 6 * 1_024 * 1_024
     )
     #expect(
-      MacComposerSupport.attachmentCompatibilityWarning(
-        attachments: [largeAnthropicImage],
-        providerKind: .anthropic,
+      AttachmentPreparation.preSendAttachmentError(
+        largeAnthropicImage,
+        kind: .anthropic,
         capabilities: visionCapabilities
       ) == nil
     )
 
-    // Extractable documents and audio/video are allowed on Anthropic and text-only models.
+    // Extractable documents and audio/video pass preflight on Anthropic and text-only models.
     let extractableAttachments: [ChatAttachment] = [
       ChatAttachment(
         kind: .file,
@@ -418,15 +418,15 @@ struct MacAttachmentWorkflowTests {
         declaredByteCount: 12_288
       ),
     ]
-    #expect(
-      MacComposerSupport.attachmentCompatibilityWarning(
-        attachments: extractableAttachments,
-        providerKind: .anthropic,
+    #expect(throws: Never.self) {
+      try AttachmentPreparation.validateBeforeSend(
+        extractableAttachments,
+        kind: .anthropic,
         capabilities: textOnlyCapabilities
-      ) == nil
-    )
+      )
+    }
 
-    // Unsupported binary archive still triggers a clear composer warning.
+    // Unsupported binary archive still fails preflight with a clear message.
     let archiveFile = ChatAttachment(
       kind: .file,
       filename: "bundle.zip",
@@ -435,12 +435,46 @@ struct MacAttachmentWorkflowTests {
       declaredByteCount: 4_096
     )
     #expect(
-      MacComposerSupport.attachmentCompatibilityWarning(
-        attachments: [archiveFile],
-        providerKind: .anthropic,
+      AttachmentPreparation.preSendAttachmentError(
+        archiveFile,
+        kind: .anthropic,
         capabilities: visionCapabilities
       )?.contains("supported") == true
     )
+  }
+
+  @Test("MacAttachmentImporter uses BYOKFileImport to preserve PNG and sniff canonical MIME types")
+  func attachmentImporterPreservesPNGAndSniffsCanonicalMIME() async throws {
+    let context = try makeContext()
+    defer { context.cleanup() }
+
+    let pngBase64 =
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+    let pngData = try #require(Data(base64Encoded: pngBase64))
+    let pngURL = context.root.appendingPathComponent("pixel.png")
+    try pngData.write(to: pngURL)
+
+    let epubURL = context.root.appendingPathComponent("handbook.epub")
+    try Data("epub-placeholder".utf8).write(to: epubURL)
+
+    let audioURL = context.root.appendingPathComponent("memo.m4a")
+    try Data("m4a-placeholder".utf8).write(to: audioURL)
+
+    let videoURL = context.root.appendingPathComponent("demo.mp4")
+    try Data("mp4-placeholder".utf8).write(to: videoURL)
+
+    let imported = try await MacAttachmentImporter.importURLs([pngURL, epubURL, audioURL, videoURL])
+    #expect(imported.count == 4)
+    #expect(imported[0].filename == "pixel.png")
+    #expect(imported[0].mimeType == "image/png")
+    #expect(imported[0].data == pngData)
+    #expect(imported[1].mimeType == "application/epub+zip")
+    #expect(imported[2].mimeType == "audio/mp4")
+    #expect(imported[3].mimeType == "video/mp4")
+
+    #expect(MacLibraryThumbnailCache.fileSymbol(mimeType: "audio/mp4", isImage: false) == "waveform")
+    #expect(MacLibraryThumbnailCache.fileSymbol(mimeType: "video/mp4", isImage: false) == "film")
+    #expect(MacLibraryThumbnailCache.fileSymbol(mimeType: "application/epub+zip", isImage: false) == "book.closed")
   }
 
   @Test("Composer prompt merge trims whitespace and separates existing draft with a blank line")

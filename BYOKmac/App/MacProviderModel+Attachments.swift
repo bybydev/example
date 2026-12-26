@@ -21,12 +21,20 @@ enum MacAttachmentCompatibility {
 extension MacProviderModel {
   func validateAttachments(_ attachments: [ChatAttachment], for target: MacChatTarget) throws {
     guard !attachments.isEmpty else { return }
-    guard let account = account(target.accountID) else {
+    let providerKind: ProviderKind
+    if StarterPreviewTarget.isStarterAccount(target.accountID) {
+      providerKind = .openAICompatible
+    } else if let account = account(target.accountID) {
+      providerKind = account.kind
+    } else {
       throw ProviderError.accountNotFound(target.accountID)
     }
 
-    try AttachmentPreparation.validateBeforeSend(attachments, kind: account.kind,
-      capabilities: capabilities(accountID: target.accountID, modelID: target.modelID))
+    try AttachmentPreparation.validateBeforeSend(
+      attachments,
+      kind: providerKind,
+      capabilities: capabilities(accountID: target.accountID, modelID: target.modelID)
+    )
   }
 
   /// Auto-transcodes image attachments whose MIME type is unsupported by
@@ -37,7 +45,12 @@ extension MacProviderModel {
     for target: MacChatTarget
   ) async throws -> [ChatAttachment] {
     guard !attachments.isEmpty else { return attachments }
-    guard let account = account(target.accountID) else {
+    let providerKind: ProviderKind
+    if StarterPreviewTarget.isStarterAccount(target.accountID) {
+      providerKind = .openAICompatible
+    } else if let account = account(target.accountID) {
+      providerKind = account.kind
+    } else {
       throw ProviderError.accountNotFound(target.accountID)
     }
 
@@ -46,7 +59,7 @@ extension MacProviderModel {
     if resolvedCapabilities[.imageInput] != .unsupported {
       prepared = try await MacAttachmentImporter.transcodeUnsupportedImages(
         attachments,
-        for: account.kind
+        for: providerKind
       )
     } else {
       prepared = attachments
@@ -54,7 +67,7 @@ extension MacProviderModel {
 
     try AttachmentPreparation.validateBeforeSend(
       prepared,
-      kind: account.kind,
+      kind: providerKind,
       capabilities: resolvedCapabilities
     )
     return prepared

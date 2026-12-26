@@ -1,4 +1,5 @@
 import AppKit
+import BYOKFileImport
 import BYOKchatProviderCore
 import CoreTransferable
 import Foundation
@@ -57,7 +58,7 @@ enum MacAttachmentImporter {
       var totalBytes = 0
 
       for (index, value) in values.enumerated() {
-        let attachment = try normalizedImageAttachment(
+        let attachment = try preparedImageAttachment(
           data: value.data,
           suggestedName: "image-\(index + 1)"
         )
@@ -96,7 +97,7 @@ enum MacAttachmentImporter {
     for type in pasteboardImageTypes {
       if let data = pasteboard.data(forType: type), !data.isEmpty {
         return try await Task.detached(priority: .userInitiated) {
-          [try normalizedImageAttachment(data: data, suggestedName: "clipboard-image")]
+          [try preparedImageAttachment(data: data, suggestedName: "clipboard-image")]
         }.value
       }
     }
@@ -183,34 +184,77 @@ enum MacAttachmentImporter {
     if values.isRegularFile == false {
       throw ProviderError.invalidRequest("\(url.lastPathComponent) is not a readable file.")
     }
-    if let fileSize = values.fileSize, fileSize > maximumFileBytes {
-      throw ProviderError.invalidRequest("\(url.lastPathComponent) is larger than 20 MB.")
-    }
 
-    let data = try Data(contentsOf: url, options: [.mappedIfSafe])
-    guard !data.isEmpty else {
-      throw ProviderError.invalidRequest("\(url.lastPathComponent) is empty.")
-    }
-    guard data.count <= maximumFileBytes else {
-      throw ProviderError.invalidRequest("\(url.lastPathComponent) is larger than 20 MB.")
-    }
-
-    let type = values.contentType ?? UTType(filenameExtension: url.pathExtension) ?? .data
-    if type.conforms(to: .image) {
-      return try normalizedImageAttachment(
-        data: data,
-        suggestedName: url.deletingPathExtension().lastPathComponent
+    let options = FileImportOptions(
+      maxBytes: maximumFileBytes,
+      rejectEmptyFiles: true,
+      startAccessingSecurityScopedResource: false,
+      imageSpec: ImageTargetSpec(
+        maxBytes: maximumFileBytes,
+        maxPixelDimension: maximumImagePixelDimension
       )
-    }
-
-    return ChatAttachment(
-      kind: .file,
-      filename: url.lastPathComponent,
-      mimeType: type.preferredMIMEType ?? "application/octet-stream",
-      data: data
     )
+    do {
+      let imported = try FileImporter.read(at: url, options: options)
+      return ChatAttachment(
+        kind: imported.isImage ? .image : .file,
+        filename: imported.filename,
+        mimeType: imported.mimeType,
+        data: imported.data
+      )
+    } catch let error as BYOKFileError {
+      switch error {
+      case .folderNotSupported(let filename):
+        throw ProviderError.invalidRequest("\(filename) is a folder and cannot be attached.")
+      case .emptyFile(let filename):
+        throw ProviderError.invalidRequest("\(filename) is empty.")
+      case .fileTooLarge(let filename, _, _), .imageExceedsLimit(let filename, _, _):
+        throw ProviderError.invalidRequest("\(filename) is larger than 20 MB.")
+      case .imageDecodingFailed:
+        throw ProviderError.invalidRequest("The selected image could not be read.")
+      default:
+        throw ProviderError.invalidRequest(error.localizedDescription)
+      }
+    }
   }
 
+  /// Preserves PNG/JPEG/GIF/WebP images within size & dimension limits and
+  /// normalizes HEIC/TIFF/oversized images to JPEG via `BYOKFileImport`.
+  static func preparedImageAttachment(data: Data, suggestedName: String) throws -> ChatAttachment {
+    guard !data.isEmpty else {
+      throw ProviderError.invalidRequest("The selected image is empty.")
+    }
+    guard data.count <= maximumFileBytes else {
+      throw ProviderError.invalidRequest("The selected image is larger than 20 MB.")
+    }
+    let base = suggestedName.trimmingCharacters(in: .whitespacesAndNewlines)
+    let stem = base.isEmpty ? "image" : base
+    let spec = ImageTargetSpec(
+      maxBytes: maximumFileBytes,
+      maxPixelDimension: maximumImagePixelDimension
+    )
+    do {
+      let normalized = try ImageNormalizer.fitImage(data: data, filename: stem, spec: spec)
+      return ChatAttachment(
+        kind: .image,
+        filename: "\(stem).\(normalized.fileExtension)",
+        mimeType: normalized.mimeType,
+        data: normalized.data
+      )
+    } catch let error as BYOKFileError {
+      switch error {
+      case .imageExceedsLimit:
+        throw ProviderError.invalidRequest("The selected image is larger than 20 MB after conversion.")
+      case .imageDecodingFailed:
+        throw ProviderError.invalidRequest("The selected image could not be read.")
+      default:
+        throw ProviderError.invalidRequest(error.localizedDescription)
+      }
+    }
+  }
+
+  /// Forces conversion to JPEG via `BYOKFileImport` (used when transcoding
+  /// provider-unsupported image formats such as HEIC/TIFF/GIF/WebP).
   static func normalizedImageAttachment(data: Data, suggestedName: String) throws -> ChatAttachment {
     guard !data.isEmpty else {
       throw ProviderError.invalidRequest("The selected image is empty.")
@@ -218,53 +262,31 @@ enum MacAttachmentImporter {
     guard data.count <= maximumFileBytes else {
       throw ProviderError.invalidRequest("The selected image is larger than 20 MB.")
     }
-    guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
-      throw ProviderError.invalidRequest("The selected image could not be read.")
-    }
-
-    let thumbnailOptions: [CFString: Any] = [
-      kCGImageSourceCreateThumbnailFromImageAlways: true,
-      kCGImageSourceCreateThumbnailWithTransform: true,
-      kCGImageSourceThumbnailMaxPixelSize: maximumImagePixelDimension,
-      kCGImageSourceShouldCacheImmediately: true,
-    ]
-    guard let image = CGImageSourceCreateThumbnailAtIndex(
-      source,
-      0,
-      thumbnailOptions as CFDictionary
-    ) else {
-      throw ProviderError.invalidRequest("The selected image could not be decoded.")
-    }
-
-    let output = NSMutableData()
-    guard let destination = CGImageDestinationCreateWithData(
-      output,
-      UTType.jpeg.identifier as CFString,
-      1,
-      nil
-    ) else {
-      throw ProviderError.invalidRequest("The selected image could not be converted.")
-    }
-    CGImageDestinationAddImage(
-      destination,
-      image,
-      [kCGImageDestinationLossyCompressionQuality: 0.9] as CFDictionary
-    )
-    guard CGImageDestinationFinalize(destination) else {
-      throw ProviderError.invalidRequest("The selected image could not be converted.")
-    }
-
-    let jpeg = output as Data
-    guard !jpeg.isEmpty, jpeg.count <= maximumFileBytes else {
-      throw ProviderError.invalidRequest("The selected image is larger than 20 MB after conversion.")
-    }
     let base = suggestedName.trimmingCharacters(in: .whitespacesAndNewlines)
-    return ChatAttachment(
-      kind: .image,
-      filename: (base.isEmpty ? "image" : base) + ".jpg",
-      mimeType: "image/jpeg",
-      data: jpeg
+    let stem = base.isEmpty ? "image" : base
+    let spec = ImageTargetSpec(
+      maxBytes: maximumFileBytes,
+      maxPixelDimension: maximumImagePixelDimension,
+      allowedMIMETypes: []
     )
+    do {
+      let normalized = try ImageNormalizer.fitImage(data: data, filename: stem, spec: spec)
+      return ChatAttachment(
+        kind: .image,
+        filename: "\(stem).jpg",
+        mimeType: "image/jpeg",
+        data: normalized.data
+      )
+    } catch let error as BYOKFileError {
+      switch error {
+      case .imageExceedsLimit:
+        throw ProviderError.invalidRequest("The selected image is larger than 20 MB after conversion.")
+      case .imageDecodingFailed:
+        throw ProviderError.invalidRequest("The selected image could not be read.")
+      default:
+        throw ProviderError.invalidRequest(error.localizedDescription)
+      }
+    }
   }
 
   /// Transcodes any image attachment whose MIME type is not accepted by
@@ -640,7 +662,19 @@ private struct MacAttachmentTile: View {
 
   private var fileSymbol: String {
     let mime = attachment.mimeType.lowercased()
-    if mime.contains("pdf") { return "doc.richtext.fill" }
+    let ext = (attachment.filename as NSString).pathExtension.lowercased()
+    if mime.hasPrefix("audio/")
+      || ["m4a", "mp3", "wav", "aac", "aif", "aiff", "caf", "flac"].contains(ext)
+    {
+      return "waveform"
+    }
+    if mime.hasPrefix("video/") || ["mp4", "mov", "m4v"].contains(ext) {
+      return "film"
+    }
+    if mime == "application/epub+zip" || ext == "epub" {
+      return "book.closed.fill"
+    }
+    if mime.contains("pdf") || ext == "pdf" { return "doc.richtext.fill" }
     if mime.contains("json") || mime.contains("javascript") { return "curlybraces.square.fill" }
     if attachment.isTextLike { return "doc.text.fill" }
     return "doc.fill"

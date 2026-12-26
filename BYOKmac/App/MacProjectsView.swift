@@ -1,4 +1,5 @@
 import AppKit
+import BYOKFileImport
 import BYOKchatProviderCore
 import Foundation
 import ImageIO
@@ -56,7 +57,7 @@ enum MacProjectFileImportSupport {
       .trimmingCharacters(in: .whitespacesAndNewlines)
       .lowercased() ?? ""
     guard !normalized.isEmpty else { return false }
-    if normalized.hasPrefix("text/") { return true }
+    if FileFormatSniffer.detect(filename: "file", mimeType: normalized).isTextLike { return true }
     if explicitTextMIMETypes.contains(normalized) { return true }
     if normalized.hasSuffix("+json") || normalized.hasSuffix("+xml") { return true }
     if let type = UTType(mimeType: normalized), type.conforms(to: .text) { return true }
@@ -175,57 +176,45 @@ enum MacProjectFileImportSupport {
 
     var additions: [ProjectFile] = []
     var actualBytes = existingBytes
+    let imageSpec = ImageTargetSpec(maxBytes: maximumFileBytes)
     for (index, dropped) in images.enumerated() {
+      let baseName = "Dropped Image \(index + 1)"
       guard !dropped.data.isEmpty else {
-        throw ProjectWorkspaceError.emptyFile("Dropped Image \(index + 1)")
+        throw ProjectWorkspaceError.emptyFile(baseName)
       }
-      let detectedType: UTType? = if let source = CGImageSourceCreateWithData(dropped.data as CFData, nil),
-        let typeIdentifier = CGImageSourceGetType(source) as String?
-      {
-        UTType(typeIdentifier)
-      } else {
-        nil
-      }
-      let preservesOriginal = (detectedType == .png || detectedType == .jpeg || detectedType == .gif || detectedType == .webP)
-        && dropped.data.count <= maximumFileBytes
-      let filename: String
-      let resolvedMIME: String
-      let data: Data
-      if preservesOriginal, let detectedType {
-        let ext = switch detectedType {
-        case .png: "png"
-        case .gif: "gif"
-        case .webP: "webp"
-        default: "jpg"
-        }
-        filename = "Dropped Image \(index + 1).\(ext)"
-        resolvedMIME = detectedType.preferredMIMEType ?? "image/jpeg"
-        data = dropped.data
-      } else {
-        guard let jpeg = normalizedJPEG(from: dropped.data) else {
+      let normalized: NormalizedImage
+      do {
+        normalized = try ImageNormalizer.fitImage(
+          data: dropped.data,
+          filename: baseName,
+          spec: imageSpec
+        )
+      } catch let error as BYOKFileError {
+        switch error {
+        case .imageExceedsLimit:
+          throw ProjectWorkspaceError.fileTooLarge("\(baseName).jpg")
+        default:
           throw ProviderError.invalidRequest(
-            "Dropped Image \(index + 1) could not be converted to a supported format."
+            "\(baseName) could not be converted to a supported format."
           )
         }
-        filename = "Dropped Image \(index + 1).jpg"
-        resolvedMIME = "image/jpeg"
-        data = jpeg
       }
-      guard !data.isEmpty else {
+      let filename = "\(baseName).\(normalized.fileExtension)"
+      guard !normalized.data.isEmpty else {
         throw ProjectWorkspaceError.emptyFile(filename)
       }
-      guard data.count <= maximumFileBytes else {
+      guard normalized.data.count <= maximumFileBytes else {
         throw ProjectWorkspaceError.fileTooLarge(filename)
       }
-      guard data.count <= maximumTotalBytes - actualBytes else {
+      guard normalized.data.count <= maximumTotalBytes - actualBytes else {
         throw ProjectWorkspaceError.filesTooLarge
       }
-      actualBytes += data.count
+      actualBytes += normalized.data.count
       additions.append(
         ProjectFile(
           filename: filename,
-          mimeType: resolvedMIME,
-          data: data
+          mimeType: normalized.mimeType,
+          data: normalized.data
         )
       )
     }
@@ -233,41 +222,12 @@ enum MacProjectFileImportSupport {
   }
 
   static func normalizedJPEG(from data: Data) -> Data? {
-    // Prefer ImageIO with thumbnail transform so EXIF orientation is baked in
-    // reliably when normalizing HEIC/TIFF/WebP images to JPEG.
-    if let source = CGImageSourceCreateWithData(data as CFData, nil) {
-      let options: [CFString: Any] = [
-        kCGImageSourceCreateThumbnailFromImageAlways: true,
-        kCGImageSourceCreateThumbnailWithTransform: true,
-        kCGImageSourceShouldCacheImmediately: true,
-        kCGImageSourceThumbnailMaxPixelSize: 8192,
-      ]
-      if let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) {
-        let bitmap = NSBitmapImageRep(cgImage: cgImage)
-        if let jpeg = bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.9]),
-          !jpeg.isEmpty
-        {
-          return jpeg
-        }
-      }
-    }
-    if let image = NSImage(data: data),
-      let cgImage = image.cgImage(forProposedRect: nil, context: nil, hints: nil)
-    {
-      let bitmap = NSBitmapImageRep(cgImage: cgImage)
-      if let jpeg = bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.9]),
-        !jpeg.isEmpty
-      {
-        return jpeg
-      }
-    }
-    if let bitmap = NSBitmapImageRep(data: data),
-      let jpeg = bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.9]),
-      !jpeg.isEmpty
-    {
-      return jpeg
-    }
-    return nil
+    let spec = ImageTargetSpec(
+      maxBytes: ProjectWorkspaceStore.maxFileBytes,
+      maxPixelDimension: 8_192,
+      allowedMIMETypes: []
+    )
+    return try? ImageNormalizer.fitImage(data: data, filename: "image", spec: spec).data
   }
 
   private static func preparedFile(
@@ -276,30 +236,35 @@ enum MacProjectFileImportSupport {
     rawData: Data,
     maxBytes: Int
   ) throws -> (filename: String, mimeType: String, data: Data) {
-    if type.conforms(to: .image) {
-      let preservesOriginal = (type == .png || type == .jpeg || type == .gif || type == .webP)
-        && rawData.count <= maxBytes
-      if preservesOriginal {
-        return (
-          filename: url.lastPathComponent,
-          mimeType: type.preferredMIMEType ?? "image/jpeg",
-          data: rawData
-        )
-      }
-      guard let jpeg = normalizedJPEG(from: rawData) else {
-        throw ProviderError.invalidRequest(
-          "The image '\(url.lastPathComponent)' could not be converted to a supported format."
-        )
-      }
-      let stem = url.deletingPathExtension().lastPathComponent
-      let base = stem.isEmpty ? "image" : stem
-      return (filename: base + ".jpg", mimeType: "image/jpeg", data: jpeg)
-    }
-    return (
-      filename: url.lastPathComponent,
-      mimeType: type.preferredMIMEType ?? "application/octet-stream",
-      data: rawData
+    let options = FileImportOptions(
+      maxBytes: maxBytes,
+      rejectEmptyFiles: true,
+      startAccessingSecurityScopedResource: false,
+      imageSpec: ImageTargetSpec(maxBytes: maxBytes)
     )
+    do {
+      let imported = try FileImporter.prepare(
+        data: rawData,
+        filename: url.lastPathComponent,
+        mimeType: type.preferredMIMEType,
+        contentType: type,
+        options: options
+      )
+      return (filename: imported.filename, mimeType: imported.mimeType, data: imported.data)
+    } catch let error as BYOKFileError {
+      switch error {
+      case .emptyFile(let filename):
+        throw ProjectWorkspaceError.emptyFile(filename)
+      case .fileTooLarge(let filename, _, _), .imageExceedsLimit(let filename, _, _):
+        throw ProjectWorkspaceError.fileTooLarge(filename)
+      case .imageDecodingFailed(let filename):
+        throw ProviderError.invalidRequest(
+          "The image '\(filename)' could not be converted to a supported format."
+        )
+      default:
+        throw ProviderError.invalidRequest(error.localizedDescription)
+      }
+    }
   }
 }
 

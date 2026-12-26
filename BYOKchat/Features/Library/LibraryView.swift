@@ -1,4 +1,5 @@
 import AppFoundation
+import BYOKFileImport
 import BYOKchatProviderCore
 import Photos
 import PhotosUI
@@ -990,8 +991,8 @@ enum LibraryImportSupport {
     let isImage: Bool
   }
 
-  /// Preserves PNG/JPEG bytes when already in a universally supported format
-  /// within the size cap; normalizes HEIC/TIFF/other formats to JPEG.
+  /// Preserves PNG/JPEG/GIF/WebP bytes when already within the size cap;
+  /// normalizes HEIC/TIFF/oversized images to JPEG via ImageIO (`BYOKFileImport`).
   static func preparedPhotoPayload(from rawData: Data) -> PreparedPhoto? {
     if rawData.count <= LibraryStore.maxByteCount {
       if isPNG(rawData) {
@@ -1001,84 +1002,64 @@ enum LibraryImportSupport {
         return PreparedPhoto(data: rawData, mimeType: "image/jpeg", fileExtension: "jpg")
       }
     }
-    guard let jpeg = normalizedJPEG(from: rawData) else { return nil }
-    return PreparedPhoto(data: jpeg, mimeType: "image/jpeg", fileExtension: "jpg")
+    let spec = ImageTargetSpec(maxBytes: LibraryStore.maxByteCount)
+    guard let normalized = try? ImageNormalizer.fitImage(
+      data: rawData,
+      filename: "photo",
+      spec: spec
+    ) else {
+      return nil
+    }
+    return PreparedPhoto(
+      data: normalized.data,
+      mimeType: normalized.mimeType,
+      fileExtension: normalized.fileExtension
+    )
   }
 
-  /// Reads a security-scoped file off the main thread, rejecting directories,
-  /// empty files (when requested), and oversized payloads.
+  /// Reads a security-scoped file off the main thread via `BYOKFileImport`,
+  /// rejecting directories, empty files (when requested), and oversized payloads.
   static func readImportedFile(
     at url: URL,
     folderErrorMessage: String = "Folders cannot be added to the Library.",
     rejectEmptyFiles: Bool = false
   ) throws -> PreparedFile {
-    let access = url.startAccessingSecurityScopedResource()
-    defer { if access { url.stopAccessingSecurityScopedResource() } }
-
-    let values = try url.resourceValues(forKeys: [.contentTypeKey, .fileSizeKey, .isDirectoryKey])
-    if values.isDirectory == true {
-      throw ProviderError.invalidRequest(folderErrorMessage)
-    }
-    if let fileSize = values.fileSize, fileSize > LibraryStore.maxByteCount {
-      throw ProviderError.invalidRequest(
-        "\(url.lastPathComponent) is larger than 20 MB."
-      )
-    }
-
-    let data = try Data(contentsOf: url, options: [.mappedIfSafe])
-    if rejectEmptyFiles, data.isEmpty {
-      throw ProviderError.invalidRequest(
-        "\(url.lastPathComponent) is empty and cannot be attached."
-      )
-    }
-    if data.count > LibraryStore.maxByteCount {
-      throw ProviderError.invalidRequest(
-        "\(url.lastPathComponent) is larger than 20 MB."
-      )
-    }
-
-    let type = values.contentType ?? UTType(filenameExtension: url.pathExtension) ?? .data
-    if type.conforms(to: .image) {
-      let preservesOriginal = (type == .png || type == .jpeg || type == .gif || type == .webP)
-        && data.count <= LibraryStore.maxByteCount
-      if preservesOriginal {
-        return PreparedFile(
-          filename: url.lastPathComponent,
-          mimeType: type.preferredMIMEType ?? "image/jpeg",
-          data: data,
-          isImage: true
-        )
-      }
-      guard let jpeg = normalizedJPEG(from: data) else {
-        throw ProviderError.invalidRequest(
-          "The selected image '\(url.lastPathComponent)' could not be read."
-        )
-      }
-      if jpeg.count > LibraryStore.maxByteCount {
-        throw ProviderError.invalidRequest(
-          "\(url.lastPathComponent) is larger than 20 MB."
-        )
-      }
-      let stem = url.deletingPathExtension().lastPathComponent
-      let base = stem.isEmpty ? "image" : stem
-      return PreparedFile(
-        filename: base + ".jpg",
-        mimeType: "image/jpeg",
-        data: jpeg,
-        isImage: true
-      )
-    }
-    return PreparedFile(
-      filename: url.lastPathComponent,
-      mimeType: type.preferredMIMEType ?? "application/octet-stream",
-      data: data,
-      isImage: false
+    let options = FileImportOptions(
+      maxBytes: LibraryStore.maxByteCount,
+      rejectEmptyFiles: rejectEmptyFiles,
+      startAccessingSecurityScopedResource: true,
+      imageSpec: ImageTargetSpec(maxBytes: LibraryStore.maxByteCount)
     )
+    do {
+      let imported = try FileImporter.read(at: url, options: options)
+      return PreparedFile(
+        filename: imported.filename,
+        mimeType: imported.mimeType,
+        data: imported.data,
+        isImage: imported.isImage
+      )
+    } catch let error as BYOKFileError {
+      switch error {
+      case .folderNotSupported:
+        throw ProviderError.invalidRequest(folderErrorMessage)
+      case .emptyFile(let filename):
+        throw ProviderError.invalidRequest("\(filename) is empty and cannot be attached.")
+      case .fileTooLarge(let filename, _, _), .imageExceedsLimit(let filename, _, _):
+        throw ProviderError.invalidRequest("\(filename) is larger than 20 MB.")
+      case .imageDecodingFailed(let filename):
+        throw ProviderError.invalidRequest("The selected image '\(filename)' could not be read.")
+      default:
+        throw ProviderError.invalidRequest(error.localizedDescription)
+      }
+    }
   }
 
   static func normalizedJPEG(from data: Data) -> Data? {
-    guard let image = UIImage(data: data) else { return nil }
-    return image.jpegData(compressionQuality: 0.9)
+    let spec = ImageTargetSpec(
+      maxBytes: LibraryStore.maxByteCount,
+      allowedMIMETypes: []
+    )
+    return try? ImageNormalizer.fitImage(data: data, filename: "image", spec: spec).data
   }
 
   static func isPNG(_ data: Data) -> Bool {

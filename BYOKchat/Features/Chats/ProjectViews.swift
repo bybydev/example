@@ -1,4 +1,5 @@
 import AppFoundation
+import BYOKFileImport
 import BYOKchatProviderCore
 import Foundation
 import SwiftUI
@@ -122,7 +123,7 @@ enum ProjectFileImportSupport {
       .trimmingCharacters(in: .whitespacesAndNewlines)
       .lowercased() ?? ""
     guard !normalized.isEmpty else { return false }
-    if normalized.hasPrefix("text/") { return true }
+    if FileFormatSniffer.detect(filename: "file", mimeType: normalized).isTextLike { return true }
     if explicitTextMIMETypes.contains(normalized) { return true }
     if normalized.hasSuffix("+json") || normalized.hasSuffix("+xml") { return true }
     if let type = UTType(mimeType: normalized), type.conforms(to: .text) { return true }
@@ -212,30 +213,35 @@ enum ProjectFileImportSupport {
     rawData: Data,
     maxBytes: Int
   ) throws -> (filename: String, mimeType: String, data: Data) {
-    if type.conforms(to: .image) {
-      let preservesOriginal = (type == .png || type == .jpeg || type == .gif || type == .webP)
-        && rawData.count <= maxBytes
-      if preservesOriginal {
-        return (
-          filename: url.lastPathComponent,
-          mimeType: type.preferredMIMEType ?? "image/jpeg",
-          data: rawData
-        )
-      }
-      guard let jpeg = LibraryImportSupport.normalizedJPEG(from: rawData) else {
-        throw ProviderError.invalidRequest(
-          "The image '\(url.lastPathComponent)' could not be converted to a supported format."
-        )
-      }
-      let stem = url.deletingPathExtension().lastPathComponent
-      let base = stem.isEmpty ? "image" : stem
-      return (filename: base + ".jpg", mimeType: "image/jpeg", data: jpeg)
-    }
-    return (
-      filename: url.lastPathComponent,
-      mimeType: type.preferredMIMEType ?? "application/octet-stream",
-      data: rawData
+    let options = FileImportOptions(
+      maxBytes: maxBytes,
+      rejectEmptyFiles: true,
+      startAccessingSecurityScopedResource: false,
+      imageSpec: ImageTargetSpec(maxBytes: maxBytes)
     )
+    do {
+      let imported = try FileImporter.prepare(
+        data: rawData,
+        filename: url.lastPathComponent,
+        mimeType: type.preferredMIMEType,
+        contentType: type,
+        options: options
+      )
+      return (filename: imported.filename, mimeType: imported.mimeType, data: imported.data)
+    } catch let error as BYOKFileError {
+      switch error {
+      case .emptyFile(let filename):
+        throw ProjectWorkspaceError.emptyFile(filename)
+      case .fileTooLarge(let filename, _, _), .imageExceedsLimit(let filename, _, _):
+        throw ProjectWorkspaceError.fileTooLarge(filename)
+      case .imageDecodingFailed(let filename):
+        throw ProviderError.invalidRequest(
+          "The image '\(filename)' could not be converted to a supported format."
+        )
+      default:
+        throw ProviderError.invalidRequest(error.localizedDescription)
+      }
+    }
   }
 }
 

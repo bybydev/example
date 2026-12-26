@@ -253,14 +253,17 @@ struct LibraryEntryThumbnailView: View {
     }
   }
 
-  static func fileSymbolName(for entry: LibraryEntry) -> String {
+  nonisolated static func fileSymbolName(for entry: LibraryEntry) -> String {
     let mime = entry.mimeType.lowercased()
     let ext = (entry.filename as NSString).pathExtension.lowercased()
 
     if mime == "application/pdf" || ext == "pdf" {
       return "doc.richtext"
     }
-    if mime.hasPrefix("audio/") || ["mp3", "m4a", "wav", "aac", "flac"].contains(ext) {
+    if mime == "application/epub+zip" || ext == "epub" {
+      return "book.closed"
+    }
+    if mime.hasPrefix("audio/") || ["mp3", "m4a", "wav", "aac", "aif", "aiff", "caf", "flac"].contains(ext) {
       return "waveform"
     }
     if mime.hasPrefix("video/") || ["mp4", "mov", "m4v", "webm"].contains(ext) {

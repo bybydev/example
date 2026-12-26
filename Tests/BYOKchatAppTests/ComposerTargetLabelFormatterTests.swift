@@ -643,5 +643,40 @@ struct ChatComposerLayoutPolicyTests {
     } catch {
       #expect(error.localizedDescription == "empty.txt is empty and cannot be attached.")
     }
+
+    let epubFile = dir.appendingPathComponent("handbook.epub")
+    try Data("epub-placeholder".utf8).write(to: epubFile)
+    let importedEpub = try LibraryImportSupport.readImportedFile(
+      at: epubFile,
+      rejectEmptyFiles: true
+    )
+    #expect(importedEpub.mimeType == "application/epub+zip")
+    #expect(!importedEpub.isImage)
+
+    let audioFile = dir.appendingPathComponent("memo.m4a")
+    try Data("m4a-placeholder".utf8).write(to: audioFile)
+    let importedAudio = try LibraryImportSupport.readImportedFile(
+      at: audioFile,
+      rejectEmptyFiles: true
+    )
+    #expect(importedAudio.mimeType == "audio/mp4")
+
+    let videoFile = dir.appendingPathComponent("clip.mp4")
+    try Data("mp4-placeholder".utf8).write(to: videoFile)
+    let importedVideo = try LibraryImportSupport.readImportedFile(
+      at: videoFile,
+      rejectEmptyFiles: true
+    )
+    #expect(importedVideo.mimeType == "video/mp4")
+
+    let epubEntry = LibraryEntry(
+      id: "e-epub",
+      filename: "handbook.epub",
+      kind: .file,
+      mimeType: "application/epub+zip",
+      byteCount: 16,
+      source: .manual
+    )
+    #expect(LibraryEntryThumbnailView.fileSymbolName(for: epubEntry) == "book.closed")
   }
 }

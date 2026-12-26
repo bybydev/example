@@ -368,6 +368,26 @@ extension ChatView {
   private func send() {
     let text = draft
     let attachments = pendingAttachments
+    if !attachments.isEmpty, let activeConversation = conversation {
+      let providerKind: ProviderKind = StarterPreviewTarget.isStarterConversation(activeConversation)
+        ? .openAICompatible
+        : (providers.accounts.first(where: { $0.id == activeConversation.accountID })?.kind
+            ?? .openAICompatible)
+      let capabilities = providers.capabilities(
+        accountID: activeConversation.accountID,
+        modelID: activeConversation.modelID
+      )
+      do {
+        try AttachmentPreparation.validateBeforeSend(
+          attachments,
+          kind: providerKind,
+          capabilities: capabilities
+        )
+      } catch {
+        chats.errorMessage = error.localizedDescription
+        return
+      }
+    }
     scrollCoordinator.followsLatest = true
     showJumpToLatest = false
     chats.send(

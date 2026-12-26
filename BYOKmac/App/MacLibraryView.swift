@@ -1,4 +1,5 @@
 import AppKit
+import BYOKFileImport
 import BYOKchatProviderCore
 import ImageIO
 import QuickLook
@@ -148,39 +149,32 @@ enum MacLibraryFileImporter {
             skippedMessages.append("\(name): not a readable file.")
             continue
           }
-          if let fileSize = values.fileSize, fileSize > maxByteCount {
-            skippedMessages.append("\(name): exceeds the 20 MB limit.")
-            continue
-          }
-
-          let data = try Data(contentsOf: url, options: [.mappedIfSafe])
-          guard !data.isEmpty else {
-            skippedMessages.append("\(name): file is empty.")
-            continue
-          }
-          guard data.count <= maxByteCount else {
-            skippedMessages.append("\(name): exceeds the 20 MB limit.")
-            continue
-          }
-
-          let type = values.contentType ?? UTType(filenameExtension: url.pathExtension) ?? .data
-          let isImage = type.conforms(to: .image)
-          let mimeType: String
-          if isImage {
-            mimeType = type.preferredMIMEType
-              ?? MacResponseImageScanner.mimeType(for: data, filename: name)
-          } else {
-            mimeType = type.preferredMIMEType ?? "application/octet-stream"
-          }
-
+          let options = FileImportOptions(
+            maxBytes: maxByteCount,
+            rejectEmptyFiles: true,
+            startAccessingSecurityScopedResource: false,
+            imageSpec: ImageTargetSpec(maxBytes: maxByteCount)
+          )
+          let imported = try FileImporter.read(at: url, options: options)
           attachments.append(
             ChatAttachment(
-              kind: isImage ? .image : .file,
-              filename: name,
-              mimeType: mimeType,
-              data: data
+              kind: imported.isImage ? .image : .file,
+              filename: imported.filename,
+              mimeType: imported.mimeType,
+              data: imported.data
             )
           )
+        } catch let error as BYOKFileError {
+          switch error {
+          case .folderNotSupported:
+            skippedMessages.append("\(name): folders cannot be imported.")
+          case .emptyFile:
+            skippedMessages.append("\(name): file is empty.")
+          case .fileTooLarge, .imageExceedsLimit:
+            skippedMessages.append("\(name): exceeds the 20 MB limit.")
+          default:
+            skippedMessages.append("\(name): \(error.localizedDescription)")
+          }
         } catch {
           skippedMessages.append("\(name): \(error.localizedDescription)")
         }
@@ -199,6 +193,7 @@ enum MacLibraryFileImporter {
       var skippedMessages: [String] = []
       attachments.reserveCapacity(images.count)
 
+      let spec = ImageTargetSpec(maxBytes: maxByteCount)
       for (index, dropped) in images.enumerated() {
         let data = dropped.data
         let fallbackLabel = "image-\(index + 1)"
@@ -210,36 +205,27 @@ enum MacLibraryFileImporter {
           skippedMessages.append("\(fallbackLabel): exceeds the 20 MB limit.")
           continue
         }
-        guard MacResponseImageScanner.isValidImageData(data) else {
-          skippedMessages.append("\(fallbackLabel): unsupported or invalid image data.")
-          continue
-        }
-        let mimeType = MacResponseImageScanner.mimeType(for: data, filename: "\(fallbackLabel).png")
-        let ext = preferredExtension(forImageMIMEType: mimeType)
-        attachments.append(
-          ChatAttachment(
-            kind: .image,
-            filename: "\(fallbackLabel).\(ext)",
-            mimeType: mimeType,
-            data: data
+        do {
+          let normalized = try ImageNormalizer.fitImage(
+            data: data,
+            filename: fallbackLabel,
+            spec: spec
           )
-        )
+          attachments.append(
+            ChatAttachment(
+              kind: .image,
+              filename: "\(fallbackLabel).\(normalized.fileExtension)",
+              mimeType: normalized.mimeType,
+              data: normalized.data
+            )
+          )
+        } catch {
+          skippedMessages.append("\(fallbackLabel): unsupported or invalid image data.")
+        }
       }
 
       return ImportResult(attachments: attachments, skippedMessages: skippedMessages)
     }.value
-  }
-
-  private static func preferredExtension(forImageMIMEType mimeType: String) -> String {
-    switch mimeType.lowercased() {
-    case "image/png": "png"
-    case "image/jpeg": "jpg"
-    case "image/gif": "gif"
-    case "image/webp": "webp"
-    case "image/heic": "heic"
-    case "image/tiff": "tiff"
-    default: UTType(mimeType: mimeType)?.preferredFilenameExtension ?? "png"
-    }
   }
 }
 
@@ -336,6 +322,9 @@ final class MacLibraryThumbnailCache {
   static func fileSymbol(mimeType: String, isImage: Bool) -> String {
     if isImage { return "photo" }
     let mime = mimeType.lowercased()
+    if mime.hasPrefix("audio/") { return "waveform" }
+    if mime.hasPrefix("video/") { return "film" }
+    if mime == "application/epub+zip" { return "book.closed" }
     if mime.contains("pdf") { return "doc.richtext" }
     if mime.contains("json") || mime.contains("javascript") {
       return "curlybraces.square"

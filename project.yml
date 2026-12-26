@@ -10,6 +10,8 @@ options:
 packages:
   BYOKchatProviderCore:
     path: Packages/BYOKchatProviderCore
+  BYOKFiles:
+    path: Packages/BYOKFiles
   BYOKChatRenderer:
     path: Packages/BYOKChatRenderer
   AppFoundation:
@@ -85,6 +87,8 @@ targets:
         product: BYOKchatProviderCore
       - package: BYOKchatProviderCore
         product: BYOKVoiceInput
+      - package: BYOKFiles
+        product: BYOKFileImport
       - package: AppFoundation
         product: AppFoundation
       - package: Highlighter
@@ -176,6 +180,8 @@ targets:
         product: BYOKchatProviderCore
       - package: BYOKchatProviderCore
         product: BYOKVoiceInput
+      - package: BYOKFiles
+        product: BYOKFileImport
       - package: MacAppFoundation
         product: MacAppFoundation
       - package: Highlighter
@@ -210,6 +216,8 @@ targets:
         product: BYOKchatProviderCore
       - package: BYOKchatProviderCore
         product: BYOKVoiceInput
+      - package: BYOKFiles
+        product: BYOKFileImport
 
   BYOKmacTests:
     type: bundle.unit-test
@@ -232,6 +240,8 @@ targets:
         product: BYOKchatProviderCore
       - package: BYOKchatProviderCore
         product: BYOKVoiceInput
+      - package: BYOKFiles
+        product: BYOKFileImport
 
   BYOKchatUITests:
     type: bundle.ui-testing

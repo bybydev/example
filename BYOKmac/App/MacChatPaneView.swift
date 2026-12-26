@@ -2188,32 +2188,6 @@ nonisolated enum MacComposerSupport: Sendable {
     return .passThroughToEditor
   }
 
-  /// Checks whether any pending composer attachment is incompatible with the
-  /// currently selected provider/model before send. Delegates directly to
-  /// `AttachmentPreparation.preSendAttachmentError` so macOS matches iOS and
-  /// allows extractable documents (DOCX/PPTX/ODT/EPUB/RTF/HTML/subtitles,
-  /// fallback PDFs, audio/video) and auto-fittable raster images through to
-  /// `ChatRuntime`.
-  static func attachmentCompatibilityWarning(
-    attachments: [ChatAttachment],
-    providerKind: ProviderKind,
-    capabilities: ResolvedModelCapabilities
-  ) -> String? {
-    guard !attachments.isEmpty else { return nil }
-
-    for attachment in attachments {
-      if let error = AttachmentPreparation.preSendAttachmentError(
-        attachment,
-        kind: providerKind,
-        capabilities: capabilities
-      ) {
-        return error
-      }
-    }
-
-    return nil
-  }
-
   static func attachmentBudgetSummary(count: Int, totalBytes: Int) -> String {
     let size = ByteCountFormatter.string(fromByteCount: Int64(max(0, totalBytes)), countStyle: .file)
     return "\(count) / \(MacAttachmentImporter.maximumCount) · \(size)"
@@ -2316,17 +2290,6 @@ struct MacComposerView: View {
     attachments.reduce(0) { $0 + $1.byteCount }
   }
 
-  private var attachmentCompatibilityWarning: String? {
-    guard let target, !attachments.isEmpty else { return nil }
-    let capabilities = providers.capabilities(accountID: target.accountID, modelID: target.modelID)
-    let providerKind = selectedAccount?.kind ?? .openAICompatible
-    return MacComposerSupport.attachmentCompatibilityWarning(
-      attachments: attachments,
-      providerKind: providerKind,
-      capabilities: capabilities
-    )
-  }
-
   private var draftBinding: Binding<String> {
     if let draftOverride {
       return draftOverride
@@ -2342,7 +2305,6 @@ struct MacComposerView: View {
       || !attachments.isEmpty)
       && target != nil
       && !hasConfigurationIssue
-      && attachmentCompatibilityWarning == nil
       && !isStreaming
       && !isSending
       && !isImportingAttachments
@@ -2420,10 +2382,6 @@ struct MacComposerView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      if let warning = attachmentCompatibilityWarning {
-        attachmentWarningBar(warning)
-      }
-
       if !attachments.isEmpty {
         VStack(alignment: .leading, spacing: 4) {
           HStack(spacing: 6) {
@@ -2626,37 +2584,6 @@ struct MacComposerView: View {
       .background(MacDesignTokens.Colors.surface.opacity(0.92), in: Capsule())
     }
     .allowsHitTesting(false)
-  }
-
-  private func attachmentWarningBar(_ message: String) -> some View {
-    HStack(spacing: 8) {
-      Image(systemName: "exclamationmark.triangle.fill")
-        .font(.system(size: 11.5, weight: .semibold))
-        .foregroundStyle(.orange)
-        .accessibilityHidden(true)
-
-      Text(message)
-        .font(.caption)
-        .foregroundStyle(MacDesignTokens.Colors.textPrimary)
-        .fixedSize(horizontal: false, vertical: true)
-
-      Spacer(minLength: 6)
-
-      Button("Switch Model") {
-        editorFocused = false
-        showingTargetPopover = true
-      }
-      .buttonStyle(MacActionButtonStyle(.secondary, size: .small))
-      .disabled(isStreaming || isSending)
-    }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 8)
-    .background(Color.orange.opacity(0.10))
-    .overlay(alignment: .bottom) {
-      Rectangle()
-        .fill(Color.orange.opacity(0.28))
-        .frame(height: 0.75)
-    }
   }
 
   private var messageField: some View {
@@ -3213,7 +3140,6 @@ struct MacComposerView: View {
     guard (!text.isEmpty || !attachments.isEmpty),
       target != nil,
       !hasConfigurationIssue,
-      attachmentCompatibilityWarning == nil,
       !isStreaming,
       !isSending,
       !isImportingAttachments,

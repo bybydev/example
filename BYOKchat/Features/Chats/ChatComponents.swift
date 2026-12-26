@@ -473,7 +473,19 @@ struct ChatAttachmentStrip: View {
 
   private func fileSymbol(for attachment: ChatAttachment) -> String {
     let mime = attachment.mimeType.lowercased()
-    if mime.contains("pdf") { return "doc.richtext.fill" }
+    let ext = (attachment.filename as NSString).pathExtension.lowercased()
+    if mime.hasPrefix("audio/")
+      || ["m4a", "mp3", "wav", "aac", "aif", "aiff", "caf", "flac"].contains(ext)
+    {
+      return "waveform"
+    }
+    if mime.hasPrefix("video/") || ["mp4", "mov", "m4v"].contains(ext) {
+      return "film"
+    }
+    if mime == "application/epub+zip" || ext == "epub" {
+      return "book.closed.fill"
+    }
+    if mime.contains("pdf") || ext == "pdf" { return "doc.richtext.fill" }
     if mime.contains("json") || mime.contains("javascript") { return "curlybraces.square.fill" }
     if attachment.isTextLike { return "doc.text.fill" }
     return "doc.fill"
