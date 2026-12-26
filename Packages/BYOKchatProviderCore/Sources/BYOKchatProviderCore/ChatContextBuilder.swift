@@ -380,17 +380,27 @@ public enum ChatContextBuilder {
       if !attachment.data.isEmpty, let text = attachment.utf8Text {
         return partial + 16 + metadataCost + estimateTokens(text)
       }
-      if attachment.data.isEmpty, let declaredBytes = attachment.declaredByteCount, declaredBytes > 0 {
+      let bytes = attachment.byteCount
+      let mime = attachment.mimeType.lowercased()
+      if attachment.data.isEmpty, bytes > 0 {
         // Metadata-only row: the bytes will be fetched right before the provider
         // call. Estimate text-like files conservatively from their declared byte
         // length so large unhydrated text/code/JSON files never bypass budgeting.
         if attachment.isTextLike {
-          let estimatedTextTokens = max(1, Int(ceil(Double(declaredBytes) / 3.0)))
+          let estimatedTextTokens = max(1, Int(ceil(Double(bytes) / 3.0)))
           return partial + 16 + metadataCost + estimatedTextTokens
         }
-        return partial + metadataCost + (attachment.isImage ? 1_024 : 2_048)
       }
-      return partial + metadataCost + (attachment.isImage ? 1_024 : 2_048)
+      if attachment.isImage {
+        return partial + metadataCost + 1_024
+      }
+      if mime.hasPrefix("video/") {
+        return partial + metadataCost + max(4_096, bytes / 256)
+      }
+      if mime.hasPrefix("audio/") {
+        return partial + metadataCost + max(1_024, bytes / 512)
+      }
+      return partial + metadataCost + 2_048
     }
   }
 

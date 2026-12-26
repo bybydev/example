@@ -53,46 +53,25 @@ public struct VideoDocumentReader: DocumentReading {
     }
 
     guard !audioTracks.isEmpty else {
-      throw BYOKFileError.noReadableContent(filename: filename)
+      throw BYOKFileError.noAudioTrack(filename: filename)
     }
 
     try Task.checkCancellation()
 
-    let extractedAudioURL = FileManager.default.temporaryDirectory
-      .appendingPathComponent("byok-video-audio-\(UUID().uuidString).m4a")
-    defer {
-      try? FileManager.default.removeItem(at: extractedAudioURL)
-    }
-
-    guard let exportSession = AVAssetExportSession(
-      asset: asset,
-      presetName: AVAssetExportPresetAppleM4A
-    ) else {
-      throw BYOKFileError.extractionFailed(
-        filename: filename,
-        reason: "Could not create audio export session for video."
-      )
-    }
-
-    do {
-      try await exportSession.export(to: extractedAudioURL, as: .m4a)
-    } catch is CancellationError {
-      throw BYOKFileError.cancelled
-    } catch {
-      throw BYOKFileError.extractionFailed(
-        filename: filename,
-        reason: "Could not extract audio track from video: \(error.localizedDescription)"
-      )
-    }
+    let audioOnlyWarning = ExtractionWarning(
+      code: .partialContent,
+      message: "Audio transcript only; visual video frames were not included."
+    )
 
     return try await audioReader.extractAudioFile(
-      at: extractedAudioURL,
+      at: prepared.url,
       filename: filename,
       format: .video,
       options: options,
       overrideDuration: durationSeconds,
       overrideTitle: assetTitle,
-      overrideAuthor: assetAuthor
+      overrideAuthor: assetAuthor,
+      additionalWarnings: [audioOnlyWarning]
     )
   }
 }

@@ -13,7 +13,7 @@ Turn Library into a local knowledge base for BYOKchat. Users collect files once,
 
 **V1 priorities** — Enforce file and range permissions, budget cumulative provider input across tool rounds, and make indexing interruptible on iPhone. These decisions affect the engine API, storage format and chat runtime from the start.
 
-**Prerequisite — Build `Packages/BYOKSQLite` first:** Before implementing `Packages/BYOKLibrary`'s FTS5 index, extract the thin shared `Packages/BYOKSQLite` wrapper (see [project-structure-proposal.md](./project-structure-proposal.md)) so `ConversationSearchIndexStore`, `TelemetrySQLiteStore`, and `BYOKLibrary` share one `CSQLite` shim and low-level SQLite helper instead of duplicating C-interop boilerplate across packages.
+**Prerequisite — Build `Packages/BYOKSQLite` first & reuse `Packages/BYOKFiles`:** Before implementing `Packages/BYOKLibrary`'s FTS5 index, extract the thin shared `Packages/BYOKSQLite` wrapper (see [project-structure-proposal.md](./project-structure-proposal.md)) so `ConversationSearchIndexStore`, `TelemetrySQLiteStore`, and `BYOKLibrary` share one `CSQLite` shim and low-level SQLite helper instead of duplicating C-interop boilerplate across packages. For document and media extraction, `Packages/BYOKFiles` is already shipped (see [docs/file-formats.md](../file-formats.md)), so `BYOKLibrary` should depend on `.package(path: "../BYOKFiles")` instead of re-declaring `PDFKitAudio`, `TextExtractor`, or `EpubKit` directly.
 
 ## Product assessment
 
@@ -481,7 +481,7 @@ The engine enforces document-unit and size limits and returns typed locations, e
 ### SwiftPM and runtime wiring
 
 1. Add `.package(path: "Packages/BYOKLibrary")` to the [root manifest](../../Package.swift). Add `.product(name: "BYOKLibrary", package: "BYOKLibrary")` to the `BYOKchatProviderCore` target. The existing app dependencies in [project.yml](../../project.yml) already reach ProviderCore.
-2. Declare TextExtractor, PDFKitAudio and EpubKit in the new package manifest using pinned releases or revisions. Keep developer-specific paths out of the manifest.
+2. Depend on `.package(path: "../BYOKFiles")` (already shipped — wraps `PDFKitAudio`, `TextExtractor`, `EpubKit`, `RawTextDocumentReader`, and `AVFoundation + Speech`, see [docs/file-formats.md](../file-formats.md)) instead of duplicating document extractors in `BYOKLibrary`.
 3. **Build `Packages/BYOKSQLite` first** (see [project-structure-proposal.md](./project-structure-proposal.md)) and depend on `.package(path: "../BYOKSQLite")` from both `BYOKchatProviderCore` and `BYOKLibrary` so all SQLite stores share one internal `CSQLite` shim and low-level wrapper without depending back on `BYOKchatProviderCore` or duplicating C-interop plumbing.
 4. Construct the engine in `BYOKCoreServices` with a dedicated, rebuildable index URL. Keep `LibraryStore` and the shared blob store authoritative for metadata and originals. ProviderCore forwards committed file changes to the engine and reconciles missing or stale index entries after restore.
 5. Keep `LibraryAccessPolicy`, `LibraryToolBudget` and `BuiltInLibraryTool` in `Sources/BYOKchatProviderCore/`. Share the same engine between local Library search and tool calls, with separate scopes for each.

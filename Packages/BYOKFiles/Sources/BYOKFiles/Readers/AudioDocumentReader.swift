@@ -1,6 +1,7 @@
 import AVFAudio
 import AVFoundation
 import BYOKFileImport
+import CoreMedia
 import Foundation
 import Speech
 
@@ -62,7 +63,7 @@ public struct AppleAudioTranscriber: AudioTranscribing {
       locale: locale,
       transcriptionOptions: [],
       reportingOptions: [],
-      attributeOptions: []
+      attributeOptions: [.audioTimeRange]
     )
 
     if let installRequest = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
@@ -88,9 +89,25 @@ public struct AppleAudioTranscriber: AudioTranscribing {
         try Task.checkCancellation()
         guard result.isFinal else { continue }
         let text = String(result.text.characters).trimmingCharacters(in: .whitespacesAndNewlines)
-        if !text.isEmpty {
-          segments.append(MediaTranscriptSegment(text: text))
-        }
+        guard !text.isEmpty else { continue }
+        let range = result.range
+        let startSeconds = CMTimeGetSeconds(range.start)
+        let endSeconds = CMTimeGetSeconds(range.end)
+        let hasValidRange = range.isValid
+          && !range.isIndefinite
+          && startSeconds.isFinite
+          && startSeconds >= 0
+        let startTime: TimeInterval? = hasValidRange ? startSeconds : nil
+        let endTime: TimeInterval? = (hasValidRange && endSeconds.isFinite && endSeconds >= startSeconds)
+          ? endSeconds
+          : nil
+        segments.append(
+          MediaTranscriptSegment(
+            text: text,
+            startTime: startTime,
+            endTime: endTime
+          )
+        )
       }
       return segments
     }
@@ -99,11 +116,12 @@ public struct AppleAudioTranscriber: AudioTranscribing {
       try await analyzer.start(inputSequence: inputSequence)
 
       do {
-        try feedAudioFile(
-          at: fileURL,
-          targetFormat: targetFormat,
-          continuation: inputContinuation
-        )
+        try await MediaAudioPCMReader.streamPCM(
+          from: fileURL,
+          targetFormat: targetFormat
+        ) { buffer in
+          inputContinuation.yield(AnalyzerInput(buffer: buffer))
+        }
         inputContinuation.finish()
         try await analyzer.finalizeAndFinishThroughEndOfInput()
         return try await resultsTask.value
@@ -122,63 +140,6 @@ public struct AppleAudioTranscriber: AudioTranscribing {
     }
   }
 
-  @available(iOS 26.0, macOS 26.0, *)
-  private static func feedAudioFile(
-    at fileURL: URL,
-    targetFormat: AVAudioFormat,
-    continuation: AsyncStream<AnalyzerInput>.Continuation
-  ) throws {
-    let audioFile = try AVAudioFile(forReading: fileURL)
-    let sourceFormat = audioFile.processingFormat
-    let converter: AVAudioConverter?
-    if sourceFormat == targetFormat {
-      converter = nil
-    } else {
-      guard let created = AVAudioConverter(from: sourceFormat, to: targetFormat) else {
-        throw BYOKFileError.extractionFailed(
-          filename: fileURL.lastPathComponent,
-          reason: "Could not configure audio format converter for speech recognition."
-        )
-      }
-      converter = created
-    }
-
-    let chunkSize: AVAudioFrameCount = 8_192
-    while audioFile.framePosition < audioFile.length {
-      try Task.checkCancellation()
-
-      guard let readBuffer = AVAudioPCMBuffer(pcmFormat: sourceFormat, frameCapacity: chunkSize) else {
-        break
-      }
-      try audioFile.read(into: readBuffer)
-      guard readBuffer.frameLength > 0 else { break }
-
-      if let converter {
-        let ratio = targetFormat.sampleRate / max(1, sourceFormat.sampleRate)
-        let capacity = max(1, AVAudioFrameCount(ceil(Double(readBuffer.frameLength) * ratio)) + 64)
-        guard let converted = AVAudioPCMBuffer(pcmFormat: targetFormat, frameCapacity: capacity) else {
-          continue
-        }
-        var didProvide = false
-        var conversionError: NSError?
-        let status = converter.convert(to: converted, error: &conversionError) { _, outStatus in
-          if didProvide {
-            outStatus.pointee = .noDataNow
-            return nil
-          }
-          didProvide = true
-          outStatus.pointee = .haveData
-          return readBuffer
-        }
-        if conversionError == nil, status != .error, converted.frameLength > 0 {
-          continuation.yield(AnalyzerInput(buffer: converted))
-        }
-      } else {
-        continuation.yield(AnalyzerInput(buffer: readBuffer))
-      }
-    }
-  }
-
   private static func transcribeWithLegacyRecognizer(
     fileURL: URL,
     locale: Locale
@@ -192,6 +153,45 @@ public struct AppleAudioTranscriber: AudioTranscribing {
     }
 
     try Task.checkCancellation()
+
+    // SFSpeechURLRecognitionRequest expects an audio file; when given a video
+    // container on macOS 15, extract its audio track into a temporary .m4a first.
+    let asset = AVURLAsset(url: fileURL)
+    let videoTracks = (try? await asset.loadTracks(withMediaType: .video)) ?? []
+    let recognitionURL: URL
+    var temporaryExportURL: URL?
+    if !videoTracks.isEmpty {
+      let exportedURL = FileManager.default.temporaryDirectory
+        .appendingPathComponent("byok-legacy-speech-\(UUID().uuidString).m4a")
+      guard let exportSession = AVAssetExportSession(
+        asset: asset,
+        presetName: AVAssetExportPresetAppleM4A
+      ) else {
+        throw BYOKFileError.extractionFailed(
+          filename: fileURL.lastPathComponent,
+          reason: "Could not create audio export session for video."
+        )
+      }
+      do {
+        try await exportSession.export(to: exportedURL, as: .m4a)
+      } catch is CancellationError {
+        throw BYOKFileError.cancelled
+      } catch {
+        throw BYOKFileError.extractionFailed(
+          filename: fileURL.lastPathComponent,
+          reason: "Could not extract audio track from video: \(error.localizedDescription)"
+        )
+      }
+      temporaryExportURL = exportedURL
+      recognitionURL = exportedURL
+    } else {
+      recognitionURL = fileURL
+    }
+    defer {
+      if let temporaryExportURL {
+        try? FileManager.default.removeItem(at: temporaryExportURL)
+      }
+    }
 
     guard let recognizer = SFSpeechRecognizer(locale: locale)
       ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
@@ -208,7 +208,7 @@ public struct AppleAudioTranscriber: AudioTranscribing {
       )
     }
 
-    let request = SFSpeechURLRecognitionRequest(url: fileURL)
+    let request = SFSpeechURLRecognitionRequest(url: recognitionURL)
     request.shouldReportPartialResults = false
     request.addsPunctuation = true
     request.taskHint = .dictation
@@ -391,7 +391,8 @@ public struct AudioDocumentReader: DocumentReading {
     options: DocumentExtractionOptions,
     overrideDuration: TimeInterval? = nil,
     overrideTitle: String? = nil,
-    overrideAuthor: String? = nil
+    overrideAuthor: String? = nil,
+    additionalWarnings: [ExtractionWarning] = []
   ) async throws -> ExtractedDocument {
     try Task.checkCancellation()
 
@@ -441,7 +442,8 @@ public struct AudioDocumentReader: DocumentReading {
       format: format,
       title: resolvedTitle?.isEmpty == true ? nil : resolvedTitle,
       metadata: metadata,
-      units: units
+      units: units,
+      warnings: additionalWarnings
     )
   }
 
@@ -634,5 +636,212 @@ enum MediaFileMaterializer {
       try data.write(to: tempURL, options: .atomic)
       return MaterializedFile(url: tempURL, temporaryURL: tempURL)
     }
+  }
+}
+
+/// Decodes audio directly from any audio or video asset into Linear PCM buffers
+/// matching `targetFormat` via `AVAssetReader`, avoiding lossy temp `.m4a`
+/// re-encoding, AAC EOF issues, and unbounded memory buffering.
+enum MediaAudioPCMReader {
+  static func streamPCM(
+    from fileURL: URL,
+    targetFormat: AVAudioFormat,
+    onBuffer: (AVAudioPCMBuffer) -> Void
+  ) async throws {
+    try Task.checkCancellation()
+
+    let asset = AVURLAsset(url: fileURL)
+    let audioTracks: [AVAssetTrack]
+    do {
+      audioTracks = try await asset.loadTracks(withMediaType: .audio)
+    } catch is CancellationError {
+      throw BYOKFileError.cancelled
+    } catch {
+      throw BYOKFileError.extractionFailed(
+        filename: fileURL.lastPathComponent,
+        reason: error.localizedDescription
+      )
+    }
+
+    guard !audioTracks.isEmpty else {
+      throw BYOKFileError.noAudioTrack(filename: fileURL.lastPathComponent)
+    }
+
+    let reader: AVAssetReader
+    do {
+      reader = try AVAssetReader(asset: asset)
+    } catch {
+      throw BYOKFileError.extractionFailed(
+        filename: fileURL.lastPathComponent,
+        reason: "Could not initialize audio reader: \(error.localizedDescription)"
+      )
+    }
+
+    let (pcmSettings, readerFormat) = makePCMSettings(matching: targetFormat)
+    let output = AVAssetReaderAudioMixOutput(audioTracks: audioTracks, audioSettings: pcmSettings)
+    output.alwaysCopiesSampleData = false
+    guard reader.canAdd(output) else {
+      throw BYOKFileError.extractionFailed(
+        filename: fileURL.lastPathComponent,
+        reason: "Could not configure audio track reader."
+      )
+    }
+    reader.add(output)
+
+    guard reader.startReading() else {
+      throw BYOKFileError.extractionFailed(
+        filename: fileURL.lastPathComponent,
+        reason: reader.error?.localizedDescription ?? "Could not read audio samples."
+      )
+    }
+    defer {
+      if reader.status == .reading {
+        reader.cancelReading()
+      }
+    }
+
+    let converter: AVAudioConverter?
+    if readerFormat == targetFormat {
+      converter = nil
+    } else {
+      guard let created = AVAudioConverter(from: readerFormat, to: targetFormat) else {
+        throw BYOKFileError.extractionFailed(
+          filename: fileURL.lastPathComponent,
+          reason: "Could not configure audio format converter."
+        )
+      }
+      converter = created
+    }
+
+    var chunkCounter = 0
+    while let sampleBuffer = output.copyNextSampleBuffer() {
+      try Task.checkCancellation()
+
+      let numSamples = CMSampleBufferGetNumSamples(sampleBuffer)
+      guard numSamples > 0 else { continue }
+
+      guard let pcmBuffer = AVAudioPCMBuffer(
+        pcmFormat: readerFormat,
+        frameCapacity: AVAudioFrameCount(numSamples)
+      ) else {
+        continue
+      }
+      pcmBuffer.frameLength = AVAudioFrameCount(numSamples)
+
+      let status = CMSampleBufferCopyPCMDataIntoAudioBufferList(
+        sampleBuffer,
+        at: 0,
+        frameCount: Int32(numSamples),
+        into: pcmBuffer.mutableAudioBufferList
+      )
+      guard status == noErr else { continue }
+
+      if let converter {
+        if let converted = convertBuffer(pcmBuffer, using: converter, to: targetFormat) {
+          onBuffer(converted)
+        }
+      } else {
+        onBuffer(pcmBuffer)
+      }
+
+      chunkCounter += 1
+      if chunkCounter.isMultiple(of: 8) {
+        await Task.yield()
+      }
+    }
+
+    // Flush any remaining frames buffered inside AVAudioConverter's resampler.
+    if let converter,
+      let flushed = flushConverter(converter, to: targetFormat)
+    {
+      onBuffer(flushed)
+    }
+
+    if reader.status == .failed {
+      throw BYOKFileError.extractionFailed(
+        filename: fileURL.lastPathComponent,
+        reason: reader.error?.localizedDescription ?? "Audio decoding failed."
+      )
+    }
+  }
+
+  private static func makePCMSettings(
+    matching targetFormat: AVAudioFormat
+  ) -> ([String: Any], AVAudioFormat) {
+    let commonFormat: AVAudioCommonFormat
+    let isFloat: Bool
+    let bitDepth: Int
+    switch targetFormat.commonFormat {
+    case .pcmFormatInt16:
+      commonFormat = .pcmFormatInt16
+      isFloat = false
+      bitDepth = 16
+    case .pcmFormatInt32:
+      commonFormat = .pcmFormatInt32
+      isFloat = false
+      bitDepth = 32
+    default:
+      commonFormat = .pcmFormatFloat32
+      isFloat = true
+      bitDepth = 32
+    }
+
+    let settings: [String: Any] = [
+      AVFormatIDKey: kAudioFormatLinearPCM,
+      AVSampleRateKey: targetFormat.sampleRate,
+      AVNumberOfChannelsKey: Int(targetFormat.channelCount),
+      AVLinearPCMBitDepthKey: bitDepth,
+      AVLinearPCMIsFloatKey: isFloat,
+      AVLinearPCMIsBigEndianKey: false,
+      AVLinearPCMIsNonInterleaved: !targetFormat.isInterleaved,
+    ]
+    let resolvedFormat = AVAudioFormat(
+      commonFormat: commonFormat,
+      sampleRate: targetFormat.sampleRate,
+      channels: targetFormat.channelCount,
+      interleaved: targetFormat.isInterleaved
+    ) ?? targetFormat
+    return (settings, resolvedFormat)
+  }
+
+  private static func convertBuffer(
+    _ input: AVAudioPCMBuffer,
+    using converter: AVAudioConverter,
+    to targetFormat: AVAudioFormat
+  ) -> AVAudioPCMBuffer? {
+    let ratio = targetFormat.sampleRate / max(1, input.format.sampleRate)
+    let capacity = max(1, AVAudioFrameCount(ceil(Double(input.frameLength) * ratio)) + 64)
+    guard let converted = AVAudioPCMBuffer(pcmFormat: targetFormat, frameCapacity: capacity) else {
+      return nil
+    }
+    var didProvide = false
+    var error: NSError?
+    let status = converter.convert(to: converted, error: &error) { _, outStatus in
+      if didProvide {
+        outStatus.pointee = .noDataNow
+        return nil
+      }
+      didProvide = true
+      outStatus.pointee = .haveData
+      return input
+    }
+    guard error == nil, status != .error, converted.frameLength > 0 else { return nil }
+    return converted
+  }
+
+  private static func flushConverter(
+    _ converter: AVAudioConverter,
+    to targetFormat: AVAudioFormat
+  ) -> AVAudioPCMBuffer? {
+    guard let output = AVAudioPCMBuffer(pcmFormat: targetFormat, frameCapacity: 4_096) else {
+      return nil
+    }
+    var error: NSError?
+    let status = converter.convert(to: output, error: &error) { _, outStatus in
+      outStatus.pointee = .endOfStream
+      return nil
+    }
+    guard error == nil, status != .error, output.frameLength > 0 else { return nil }
+    return output
   }
 }

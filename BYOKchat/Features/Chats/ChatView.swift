@@ -285,7 +285,7 @@ struct ChatView: View {
         1,
         ChatComposerLayoutPolicy.maxAttachmentCount - pendingAttachments.count
       ),
-      matching: .images
+      matching: .any(of: [.images, .videos])
     )
     .onChange(of: photoPickerItems) { _, items in
       importPhotos(items)
@@ -978,6 +978,35 @@ struct ChatView: View {
       for item in items {
         guard attachmentImportGeneration == generation else { return }
         do {
+          if LibraryImportSupport.isVideoPickerItem(item) {
+            guard let picked = try await item.loadTransferable(type: LibraryImportSupport.PickedMovieFile.self) else {
+              failures.append("One of the selected videos could not be read.")
+              continue
+            }
+            defer { try? FileManager.default.removeItem(at: picked.fileURL) }
+            let prepared = try await Task.detached(priority: .userInitiated) {
+              try LibraryImportSupport.readImportedFile(at: picked.fileURL, rejectEmptyFiles: true)
+            }.value
+            guard attachmentImportGeneration == generation else { return }
+            batchIndex += 1
+            let ext = (prepared.filename as NSString).pathExtension
+            let filename = LibraryImportSupport.importFilename(
+              prefix: "video",
+              stamp: stamp,
+              index: batchIndex,
+              fileExtension: ext.isEmpty ? "mov" : ext.lowercased()
+            )
+            imported.append(
+              ChatAttachment(
+                kind: .file,
+                filename: filename,
+                mimeType: prepared.mimeType,
+                data: prepared.data
+              )
+            )
+            continue
+          }
+
           guard let rawData = try await item.loadTransferable(type: Data.self), !rawData.isEmpty else {
             if !reportedAnalyticsFailure {
               reportedAnalyticsFailure = true

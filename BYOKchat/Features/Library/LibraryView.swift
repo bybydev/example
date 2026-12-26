@@ -1,6 +1,7 @@
 import AppFoundation
 import BYOKFileImport
 import BYOKchatProviderCore
+import CoreTransferable
 import Photos
 import PhotosUI
 import SwiftUI
@@ -142,7 +143,7 @@ struct LibraryView: View {
       .photosPicker(
         isPresented: $isPhotoPickerPresented,
         selection: $photoPickerItems,
-        matching: .images
+        matching: .any(of: [.images, .videos])
       )
       .fileImporter(
         isPresented: $isFileImporterPresented,
@@ -833,9 +834,49 @@ struct LibraryView: View {
       var addedEntries: [LibraryEntry] = []
       var failures: [String] = []
       var reportedAnalyticsFailure = false
+      var includedVideo = false
 
       for item in items {
         do {
+          if LibraryImportSupport.isVideoPickerItem(item) {
+            includedVideo = true
+            guard let picked = try await item.loadTransferable(type: LibraryImportSupport.PickedMovieFile.self) else {
+              failures.append("One of the selected videos could not be read.")
+              continue
+            }
+            defer { try? FileManager.default.removeItem(at: picked.fileURL) }
+            let prepared = try await Task.detached(priority: .userInitiated) {
+              try LibraryImportSupport.readImportedFile(at: picked.fileURL, rejectEmptyFiles: true)
+            }.value
+            batchIndex += 1
+            let ext = (prepared.filename as NSString).pathExtension
+            let filename = LibraryImportSupport.importFilename(
+              prefix: "video",
+              stamp: stamp,
+              index: batchIndex,
+              fileExtension: ext.isEmpty ? "mov" : ext.lowercased()
+            )
+            if let entry = await library.add(
+              filename: filename,
+              mimeType: prepared.mimeType,
+              data: prepared.data,
+              onError: { error in
+                if !reportedAnalyticsFailure {
+                  reportedAnalyticsFailure = true
+                  BYOKAppAnalytics.reportError(
+                    operation: "lib_video_save",
+                    component: "library",
+                    error: error
+                  )
+                }
+                failures.append(error.localizedDescription)
+              }
+            ) {
+              addedEntries.append(entry)
+            }
+            continue
+          }
+
           guard let rawData = try await item.loadTransferable(type: Data.self), !rawData.isEmpty else {
             if !reportedAnalyticsFailure {
               reportedAnalyticsFailure = true
@@ -892,7 +933,11 @@ struct LibraryView: View {
         }
       }
 
-      finishImportBatch(addedEntries: addedEntries, failures: failures, itemLabel: "photo")
+      finishImportBatch(
+        addedEntries: addedEntries,
+        failures: failures,
+        itemLabel: includedVideo ? "item" : "photo"
+      )
     }
   }
 
@@ -1079,10 +1124,44 @@ enum LibraryImportSupport {
     return formatter.string(from: date)
   }
 
-  static func importFilename(stamp: String, index: Int, fileExtension: String = "jpg") -> String {
+  /// Disk-backed `Transferable` wrapper for `PhotosPickerItem` videos that checks
+  /// the 20 MB cap on disk before copying or reading bytes into memory.
+  struct PickedMovieFile: Transferable, Sendable {
+    let fileURL: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+      FileRepresentation(importedContentType: .movie) { received in
+        let values = try? received.file.resourceValues(forKeys: [.fileSizeKey])
+        if let size = values?.fileSize, size > LibraryStore.maxByteCount {
+          throw ProviderError.invalidRequest("The selected video is larger than 20 MB.")
+        }
+        let ext = received.file.pathExtension.isEmpty ? "mov" : received.file.pathExtension
+        let copyURL = FileManager.default.temporaryDirectory
+          .appendingPathComponent("byok-picked-video-\(UUID().uuidString).\(ext)")
+        try FileManager.default.copyItem(at: received.file, to: copyURL)
+        return PickedMovieFile(fileURL: copyURL)
+      }
+    }
+  }
+
+  /// Distinguishes true videos from photos and Live Photos (which expose both
+  /// `.image` and `.movie` content types in `PhotosPickerItem`).
+  static func isVideoPickerItem(_ item: PhotosPickerItem) -> Bool {
+    let types = item.supportedContentTypes
+    let hasMovie = types.contains { $0.conforms(to: .movie) || $0.conforms(to: .video) }
+    let hasImage = types.contains { $0.conforms(to: .image) }
+    return hasMovie && !hasImage
+  }
+
+  static func importFilename(
+    prefix: String = "image",
+    stamp: String,
+    index: Int,
+    fileExtension: String = "jpg"
+  ) -> String {
     index == 1
-      ? "image-\(stamp).\(fileExtension)"
-      : "image-\(stamp)-\(index).\(fileExtension)"
+      ? "\(prefix)-\(stamp).\(fileExtension)"
+      : "\(prefix)-\(stamp)-\(index).\(fileExtension)"
   }
 
   static func formattedBatchErrors(_ errors: [String]) -> String {

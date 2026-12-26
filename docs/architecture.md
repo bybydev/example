@@ -71,6 +71,7 @@ BYOKChatRendererUIKit  │                      │   BYOKChatRendererAppKit
 
 ### External Dependencies
 - **In [project.yml](../project.yml):**
+  - Local `Packages/BYOKFiles` (`BYOKFileImport` linked directly by `BYOKchat`, `BYOKmac`, `BYOKchatTests`, and `BYOKmacTests`)
   - `AppFoundation` (`1.7.0`, iOS app shell/theme) and `MacAppFoundation` (`1.9.0`, macOS app shell/theme)
   - `HighlighterSwift` (`4.0.0`, code syntax highlighting injected into `BYOKChatRenderer`)
   - `BeautifulMermaid` (`1.0.4`, Mermaid diagram rendering injected into `BYOKChatRenderer`)

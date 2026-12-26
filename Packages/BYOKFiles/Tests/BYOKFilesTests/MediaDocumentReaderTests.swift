@@ -236,15 +236,48 @@ struct MediaDocumentReaderTests {
     #expect(doc.format == .video)
     #expect(doc.metadata[DocumentMetadataKey.duration] != nil)
     #expect(doc.fullText.contains("Walkthrough of the new file pipeline."))
+    #expect(doc.warnings.contains { $0.code == .partialContent })
+    #expect(doc.renderForPrompt().text.contains("Note: Audio transcript only; visual video frames were not included."))
 
     let silentURL = dir.appendingPathComponent("silent.mp4")
     try await makeMP4Video(at: silentURL, includeAudio: false)
 
-    await #expect(throws: BYOKFileError.noReadableContent(filename: "silent.mp4")) {
+    do {
       _ = try await extractor.extract(
         at: silentURL,
         options: DocumentExtractionOptions(startAccessingSecurityScopedResource: false)
       )
+      Issue.record("Expected silent video rejection")
+    } catch let error as BYOKFileError {
+      #expect(error == .noAudioTrack(filename: "silent.mp4"))
+      #expect(error.localizedDescription.contains("Gemini"))
     }
+  }
+
+  @Test func streamsPCMDirectlyFromVideoAndAudioViaAVAssetReader() async throws {
+    let dir = try makeTempDirectory()
+    defer { try? FileManager.default.removeItem(at: dir) }
+
+    let targetFormat = try #require(
+      AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16_000, channels: 1, interleaved: true)
+    )
+
+    let wavURL = dir.appendingPathComponent("tone.wav")
+    try makeWAVFile(at: wavURL, durationSeconds: 0.5)
+    var wavFrames: AVAudioFrameCount = 0
+    try await MediaAudioPCMReader.streamPCM(from: wavURL, targetFormat: targetFormat) { buffer in
+      #expect(buffer.format == targetFormat)
+      wavFrames += buffer.frameLength
+    }
+    #expect(wavFrames > 4_000)
+
+    let mp4URL = dir.appendingPathComponent("clip.mp4")
+    try await makeMP4Video(at: mp4URL, includeAudio: true)
+    var mp4Frames: AVAudioFrameCount = 0
+    try await MediaAudioPCMReader.streamPCM(from: mp4URL, targetFormat: targetFormat) { buffer in
+      #expect(buffer.format == targetFormat)
+      mp4Frames += buffer.frameLength
+    }
+    #expect(mp4Frames > 4_000)
   }
 }

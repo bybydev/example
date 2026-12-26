@@ -607,7 +607,7 @@ struct AttachmentPreparationTests {
     try await blobs.writeIfAbsent("audio-1", data: audioBytes)
     let cachedAudioJSON = Data("""
       {
-        "extractorVersion": 3,
+        "extractorVersion": 4,
         "filename": "voice-memo.wav",
         "format": "audio",
         "metadata": { "duration": "00:12" },
@@ -623,7 +623,7 @@ struct AttachmentPreparationTests {
         "estimatedTokenCount": 10
       }
       """.utf8)
-    await blobs.saveDerivedExtractedData(cachedAudioJSON, for: "audio-1", cacheKey: "v3-audio-auto")
+    await blobs.saveDerivedExtractedData(cachedAudioJSON, for: "audio-1", cacheKey: "v4-audio-auto")
 
     let anthropicConvo = ChatConversation(
       providerID: BuiltInProviders.anthropicID,
@@ -658,5 +658,148 @@ struct AttachmentPreparationTests {
     #expect(anthropicWire.utf8Text?.contains("Duration: 00:12") == true)
     #expect(anthropicWire.utf8Text?.contains("Ship audio and video support.") == true)
     try ModelRequestPolicy.validateAttachments([anthropicWire], kind: .anthropic, capabilities: anthropicCaps)
+  }
+
+  @Test("Gemini video normalizes .mov and .m4v MIME types, excludes Gemma, and falls back above 14 MiB inline cap")
+  func geminiVideoMIMENormalizationModelFilterAndInlineCap() async throws {
+    let geminiCaps = ModelCapabilityResolver.resolve(kind: .gemini, modelID: "gemini-2.5-pro")
+
+    // Gemma on Gemini endpoint must not receive raw native video/audio.
+    #expect(
+      AttachmentPreparation.prefersNativeVideo(
+        kind: .gemini,
+        capabilities: geminiCaps,
+        modelID: "gemma-3-27b-it",
+        byteCount: 1_024
+      ) == false
+    )
+    #expect(
+      AttachmentPreparation.prefersNativeAudio(
+        kind: .gemini,
+        capabilities: geminiCaps,
+        modelID: "gemma-3-27b-it",
+        byteCount: 1_024
+      ) == false
+    )
+
+    // Videos over 14 MiB raw exceed Gemini's 20 MB base64 HTTP inline cap -> fall back to local transcript.
+    #expect(
+      AttachmentPreparation.prefersNativeVideo(
+        kind: .gemini,
+        capabilities: geminiCaps,
+        modelID: "gemini-2.5-pro",
+        byteCount: 15 * 1_024 * 1_024
+      ) == false
+    )
+    #expect(
+      AttachmentPreparation.prefersNativeVideo(
+        kind: .gemini,
+        capabilities: geminiCaps,
+        modelID: "gemini-2.5-pro",
+        byteCount: 14 * 1_024 * 1_024
+      ) == true
+    )
+
+    // .mov and .m4v MIME types normalize to Gemini's documented video/mov and video/mp4.
+    let movBytes = Data([0x00, 0x00, 0x00, 0x14]) + Data("ftypqt  ".utf8)
+    let m4vBytes = Data([0x00, 0x00, 0x00, 0x14]) + Data("ftypM4V ".utf8)
+    let movAttachment = ChatAttachment(
+      id: "mov-1",
+      kind: .file,
+      filename: "screen.mov",
+      mimeType: "video/quicktime",
+      data: movBytes
+    )
+    let m4vAttachment = ChatAttachment(
+      id: "m4v-1",
+      kind: .file,
+      filename: "clip.m4v",
+      mimeType: "video/x-m4v",
+      data: m4vBytes
+    )
+    let geminiConvo = ChatConversation(
+      providerID: BuiltInProviders.geminiID,
+      accountID: "acc",
+      modelID: "gemini-2.5-pro",
+      messages: [
+        ChatMessage(
+          role: .user,
+          content: "Watch these",
+          attachments: [movAttachment, m4vAttachment],
+          status: .complete
+        ),
+      ]
+    )
+    let prepared = try await AttachmentPreparation.prepare(
+      conversation: geminiConvo,
+      kind: .gemini,
+      capabilities: geminiCaps,
+      backend: .blobs(InMemoryAttachmentBlobStore())
+    )
+    let wire = try #require(prepared.messages.first?.attachments)
+    #expect(wire[0].mimeType == "video/mov")
+    #expect(wire[1].mimeType == "video/mp4")
+
+    // Large (15 MiB) video on Gemini falls back cleanly to cached local transcript instead of hitting HTTP 413.
+    let largeVideoBytes = Data(repeating: 0x00, count: 15 * 1_024 * 1_024)
+    let blobs = InMemoryAttachmentBlobStore()
+    try await blobs.writeIfAbsent("big-vid-1", data: largeVideoBytes)
+    let cachedVideoJSON = Data("""
+      {
+        "extractorVersion": 4,
+        "filename": "long-demo.mp4",
+        "format": "video",
+        "metadata": { "duration": "02:30" },
+        "units": [
+          {
+            "location": { "timestamp": { "_0": "00:00–02:30" } },
+            "text": "[00:00] Long walkthrough transcript.",
+            "provenance": "native",
+            "estimatedTokens": 8
+          }
+        ],
+        "warnings": [
+          {
+            "code": "partialContent",
+            "message": "Audio transcript only; visual video frames were not included."
+          }
+        ],
+        "estimatedTokenCount": 8
+      }
+      """.utf8)
+    await blobs.saveDerivedExtractedData(cachedVideoJSON, for: "big-vid-1", cacheKey: "v4-video-auto")
+
+    let bigVideoConvo = ChatConversation(
+      providerID: BuiltInProviders.geminiID,
+      accountID: "acc",
+      modelID: "gemini-2.5-pro",
+      messages: [
+        ChatMessage(
+          role: .user,
+          content: "Summarize walkthrough",
+          attachments: [
+            ChatAttachment(
+              id: "big-vid-1",
+              kind: .file,
+              filename: "long-demo.mp4",
+              mimeType: "video/mp4",
+              data: Data(),
+              declaredByteCount: largeVideoBytes.count
+            ),
+          ],
+          status: .complete
+        ),
+      ]
+    )
+    let bigPrepared = try await AttachmentPreparation.prepare(
+      conversation: bigVideoConvo,
+      kind: .gemini,
+      capabilities: geminiCaps,
+      backend: .blobs(blobs)
+    )
+    let bigWire = try #require(bigPrepared.messages.first?.attachments?.first)
+    #expect(bigWire.mimeType == "text/plain")
+    #expect(bigWire.utf8Text?.contains("Note: Audio transcript only; visual video frames were not included.") == true)
+    #expect(bigWire.utf8Text?.contains("Long walkthrough transcript.") == true)
   }
 }

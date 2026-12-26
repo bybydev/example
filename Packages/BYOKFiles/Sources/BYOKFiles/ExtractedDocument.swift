@@ -136,7 +136,7 @@ public enum DocumentMetadataKey {
 }
 
 public struct ExtractedDocument: Codable, Sendable, Equatable {
-  public static let currentExtractorVersion = 3
+  public static let currentExtractorVersion = 4
 
   public let extractorVersion: Int
   public let filename: String

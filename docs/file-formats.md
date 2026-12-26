@@ -35,8 +35,8 @@ Attachment processing is split cleanly into two layers:
 | **Rich Text & HTML** | `.rtf` (or `{\rtf` magic), `.html`, `.htm`, `.xhtml` | `OfficeAndTextReader` | `TextExtractor` (`1.2.0`) + Apple `NSAttributedString` (with Swift HTML fallback) | `.paragraph(n)` | Strips HTML `<script>` / `<style>` blocks and preserves paragraph boundaries. |
 | **Subtitles / Transcripts** | `.srt`, `.vtt`, `.webvtt` | `OfficeAndTextReader` | `TextExtractor` (`1.2.0`, pure Swift cue parser) | `.timestamp(range)` | Groups cues with formatted timestamps (`MM:SS` / `HH:MM:SS`). |
 | **EPUB** | `.epub` | `EPUBDocumentReader` | `EpubKit` (`1.1.0`) + `ZIPFoundation` (`0.9.20`) + `SwiftSoup` (`2.13.6`) | `.chapter(n)` (1-based) | Extracts EPUB 2 & 3 spine-ordered chapters with TOC titles, metadata, and DRM/fixed-layout diagnostics directly from blob file URLs when available. |
-| **Audio** | `.m4a`, `.mp3`, `.wav`, `.aac`, `.aif`, `.aiff`, `.caf`, `.flac` | Native Audio or `AudioDocumentReader` | Native passthrough on Gemini, or Apple `AVFoundation` + `Speech` (`SpeechAnalyzer` on iOS/macOS 26+, `SFSpeechRecognizer` fallback on macOS 15) | `.timestamp(range)` | Sent natively on Gemini (`audioInput`); automatically transcribed on-device with duration/metadata on all other 18 providers. |
-| **Video** | `.mp4`, `.mov`, `.m4v` | Native Video or `VideoDocumentReader` | Native passthrough on Gemini, or Apple `AVFoundation` (`AVAssetExportSession` audio track) + `Speech` | `.timestamp(range)` | Sent natively on Gemini (`fileInput`, ≤ 20 MiB); on all other 18 providers, strips the audio track locally and transcribes it on-device (silent videos return `.noReadableContent`). |
+| **Audio** | `.m4a`, `.mp3`, `.wav`, `.aac`, `.aif`, `.aiff`, `.caf`, `.flac` | Native Audio or `AudioDocumentReader` | Native passthrough on `gemini-*` (≤ 14 MiB raw), or Apple `AVFoundation` (`AVAssetReader` PCM) + `Speech` (`SpeechAnalyzer` with `.audioTimeRange` on iOS/macOS 26+, `SFSpeechRecognizer` fallback on macOS 15) | `.timestamp(range)` | Sent natively on Gemini (`audioInput`, ≤ 14 MiB raw); automatically transcribed on-device with duration/metadata on larger files (14–20 MiB), non-Gemini Gemini-endpoint models (e.g. Gemma), and all other 18 providers. |
+| **Video** | `.mp4`, `.mov`, `.m4v` | Native Video or `VideoDocumentReader` | Native passthrough on `gemini-*` (≤ 14 MiB raw), or Apple `AVFoundation` (`AVAssetReader` PCM on 26+, `AVAssetExportSession` on macOS 15) + `Speech` | `.timestamp(range)` | Sent natively on Gemini (`fileInput`, ≤ 14 MiB raw, `.m4v` normalized to `video/mp4`, `.mov` to `video/mov`); on larger clips (14–20 MiB), non-video models (e.g. Gemma), and all other 18 providers, transcribes the audio track on-device with an explicit *"Audio transcript only; visual video frames were not included."* note (silent videos return `.noAudioTrack`). Pickable from both Files and the iOS Photo Library. |
 | **Unsupported Binaries** | `.zip`, `.ogg`, `.webm`, `.mkv`, `.dmg`, `.exe`, etc. | Rejected (`binaryUnknown`) | `BYOKFileImport` (`FileFormatSniffer` magic bytes & binary check) | — | Fails cleanly with a readable error on the latest user turn; omitted gracefully on historical turns. |
 
 ---
@@ -51,10 +51,10 @@ Attachment processing is split cleanly into two layers:
 | **DOCX, PPTX, ODT, DOC (macOS), RTF, HTML, SRT, VTT, EPUB** | All 19 providers + custom endpoints | Extracted locally via `BYOKFiles` (using derived cache), rendered with metadata + section markers, and sent as `text/plain` UTF-8. |
 | **PDF** | **Anthropic, OpenAI, Gemini, xAI** *(when `fileInput != .unsupported`)*, or any provider with explicit `fileInput == .supported` | Kept as **native `application/pdf`** (preserves charts, diagrams, and visual layout). |
 | **PDF** | **DeepSeek, Groq, Mistral, Ollama, LM Studio, custom / text-only models** *(without native `fileInput`)* | Automatically extracted locally via `PDFKitAudio` (cached) and sent as page-labeled `text/plain` UTF-8. |
-| **Audio** | **Gemini** *(when `audioInput != .unsupported`)* | Sent as **native audio** (`inlineData`, preserving tone, music, and speakers). |
-| **Audio** | **All other 18 providers** *(Anthropic, OpenAI, DeepSeek, Groq, Ollama, etc.)* | Automatically transcribed on-device via Apple `Speech` (cached) and sent as timestamped `text/plain` UTF-8. |
-| **Video** | **Gemini** *(when `fileInput != .unsupported`, ≤ 20 MiB)* | Sent as **native video** (`inlineData`). |
-| **Video** | **All other 18 providers** | Extracts the audio track via `AVFoundation` and transcribes on-device via Apple `Speech` (cached), sending timestamped `text/plain` UTF-8. |
+| **Audio** | **Gemini (`gemini-*`)** *(when `audioInput != .unsupported` and ≤ 14 MiB raw)* | Sent as **native audio** (`inlineData`, preserving tone, music, and speakers). |
+| **Audio** | **All other 18 providers** *(plus >14 MiB or non-Gemini models like Gemma)* | Automatically transcribed on-device via Apple `Speech` (cached) and sent as timestamped `text/plain` UTF-8. |
+| **Video** | **Gemini (`gemini-*`)** *(when `fileInput != .unsupported` and ≤ 14 MiB raw)* | Sent as **native video** (`inlineData`, with `.m4v` → `video/mp4` and `.mov` → `video/mov`). |
+| **Video** | **All other 18 providers** *(plus >14 MiB or non-Gemini models like Gemma)* | Transcribes the audio track on-device via Apple `AVFoundation` + `Speech` (cached) and sends timestamped `text/plain` UTF-8 with an explicit *"Audio transcript only; visual video frames were not included."* note. |
 | **Images** | Models with `imageInput != .unsupported` | Sent as-is if MIME is supported and byte count is within provider limit (**5 MB** on Anthropic; **20 MB** elsewhere). Otherwise auto-downscaled/recompressed to JPEG in memory for that request only. |
 | **Images** | Text-only models (`imageInput == .unsupported`) | Rejected on the latest user turn; omitted with an inline placeholder note on historical turns. |
 
@@ -97,12 +97,14 @@ Chapters: 2
 | Maximum attachments per message | **8** | `AttachmentPreparation.validateBeforeSend`, `ModelRequestPolicy.validateAttachments` |
 | Maximum total attachment bytes per message | **40 MB** | `AttachmentPreparation.validateBeforeSend`, `ModelRequestPolicy.validateAttachments` |
 | Maximum single-file input size | **20 MB** | `FileImportOptions`, `DocumentExtractionOptions`, `LibraryStore`, `ModelRequestPolicy` |
+| Gemini native `inlineData` audio/video cap | **14 MiB** *(~18.7 MiB base64)* | `AttachmentPreparation.maxGeminiInlineMediaBytes` (larger 14–20 MiB clips fall back to local transcription to stay within Gemini's 20 MB HTTP request cap) |
 | Anthropic wire image byte cap | **5 MB** | Auto-fitted by `AttachmentPreparation`; strict wire check in `ModelRequestPolicy` |
 | Max archive entry / expanded bytes / entry count | **32 MiB** / **128 MiB** / **2,048** | `DocumentExtractionOptions` (`TextExtractor` / `EpubKit`) |
 | Max extracted characters per document | **2,000,000** | `DocumentExtractor` (truncates cleanly and adds `.truncated` warning) |
 
-### Pre-Send vs. Wire Validation
-- **Pre-send (`AttachmentPreparation.validateBeforeSend`):** Used by pre-send UI guards (such as [MacProviderModel+Attachments.swift](../BYOKmac/App/MacProviderModel+Attachments.swift)) to reject unsupported binaries, SVG images, missing modalities, and >20 MB / >8-file payloads while allowing extractable documents, fallback PDFs, and >5 MB raster images through to `ChatRuntime`.
+### Unified Import & Pre-Send vs. Wire Validation
+- **Unified platform import (`BYOKFileImport`):** Chat, Library, and Project file/photo importers on both iOS ([LibraryView.swift](../BYOKchat/Features/Library/LibraryView.swift), [ProjectViews.swift](../BYOKchat/Features/Chats/ProjectViews.swift), [ChatView.swift](../BYOKchat/Features/Chats/ChatView.swift)) and macOS ([MacAttachmentSupport.swift](../BYOKmac/App/MacAttachmentSupport.swift), [MacLibraryView.swift](../BYOKmac/App/MacLibraryView.swift), [MacProjectsView.swift](../BYOKmac/App/MacProjectsView.swift)) route through `FileImporter`, `ImageNormalizer`, and `FileFormatSniffer` for canonical MIME detection, low-RAM `ImageIO` normalization (preserving PNG/JPEG/GIF/WebP within caps and normalizing HEIC/TIFF to JPEG with EXIF orientation), and consistent 20 MB/folder/empty-file validation. On iOS, the Photos picker accepts both photos and videos (validating the 20 MB cap on disk via `FileRepresentation` before reading bytes into RAM).
+- **Pre-send (`AttachmentPreparation.validateBeforeSend`):** Run client-side on Send across both iOS ([ChatView+Content.swift](../BYOKchat/Features/Chats/ChatView+Content.swift)) and macOS ([MacProviderModel+Attachments.swift](../BYOKmac/App/MacProviderModel+Attachments.swift)) to reject unsupported binaries, SVG images, missing modalities, and >20 MB / >8-file payloads via an alert while keeping Send clickable and preserving the user's draft and attachments for editing. Extractable documents, fallback PDFs, audio/video, and >5 MB raster images pass through to `ChatRuntime`.
 - **Wire-level (`ModelRequestPolicy.validateAttachments` / `prepare`):** Validates final provider-ready requests inside `ChatContextBuilder` and every provider adapter after `AttachmentPreparation` has transformed attachments.
 
 ---
@@ -110,7 +112,7 @@ Chapters: 2
 ## 6. Derived Extraction Cache & Originals
 
 - **Original blobs stay immutable:** Raw uploaded bytes in `files-v1/<id>` are never overwritten by image downscaling or text extraction.
-- **Derived cache path:** `Application Support/BYOKchat/files-v1/derived/extracted/<blobID>--<cacheKey>.json` (schema version `ExtractedDocument.currentExtractorVersion = 3`).
+- **Derived cache path:** `Application Support/BYOKchat/files-v1/derived/extracted/<blobID>--<cacheKey>.json` (schema version `ExtractedDocument.currentExtractorVersion = 4`).
 - **Backup & storage behavior:**
   - Inherits `isExcludedFromBackup = true` from `files-v1/derived/` and is excluded from `.byokchat` backups.
   - Counted inside derived-cache storage by [StorageEnvironment.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/StorageEnvironment.swift) (not double-counted as attachment bytes).
@@ -132,8 +134,7 @@ Chapters: 2
   - [AttachmentBlobStore.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/AttachmentBlobStore.swift)
   - [ChatRuntime.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/ChatRuntime.swift)
   - [ModelRequestPolicy.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/ModelRequestPolicy.swift)
-- **Platform Pre-Send & Tests:**
-  - [MacProviderModel+Attachments.swift](../BYOKmac/App/MacProviderModel+Attachments.swift)
-  - `Packages/BYOKFiles/Tests/BYOKFileImportTests/` & `Packages/BYOKFiles/Tests/BYOKFilesTests/`
-  - [AttachmentPreparationTests.swift](../Packages/BYOKchatProviderCore/Tests/BYOKchatProviderCoreTests/AttachmentPreparationTests.swift)
-  - [MacAttachmentWorkflowTests.swift](../Tests/BYOKmacTests/MacAttachmentWorkflowTests.swift)
+- **Platform Import, Pre-Send & Tests:**
+  - **iOS:** [LibraryView.swift](../BYOKchat/Features/Library/LibraryView.swift), [ProjectViews.swift](../BYOKchat/Features/Chats/ProjectViews.swift), [ChatView.swift](../BYOKchat/Features/Chats/ChatView.swift), [ChatView+Content.swift](../BYOKchat/Features/Chats/ChatView+Content.swift), [ChatComponents.swift](../BYOKchat/Features/Chats/ChatComponents.swift), [LibraryThumbnailView.swift](../BYOKchat/Features/Library/LibraryThumbnailView.swift)
+  - **macOS:** [MacAttachmentSupport.swift](../BYOKmac/App/MacAttachmentSupport.swift), [MacLibraryView.swift](../BYOKmac/App/MacLibraryView.swift), [MacProjectsView.swift](../BYOKmac/App/MacProjectsView.swift), [MacProviderModel+Attachments.swift](../BYOKmac/App/MacProviderModel+Attachments.swift)
+  - **Tests:** `Packages/BYOKFiles/Tests/BYOKFileImportTests/`, `Packages/BYOKFiles/Tests/BYOKFilesTests/`, [AttachmentPreparationTests.swift](../Packages/BYOKchatProviderCore/Tests/BYOKchatProviderCoreTests/AttachmentPreparationTests.swift), [ComposerTargetLabelFormatterTests.swift](../Tests/BYOKchatAppTests/ComposerTargetLabelFormatterTests.swift), [MacAttachmentWorkflowTests.swift](../Tests/BYOKmacTests/MacAttachmentWorkflowTests.swift)

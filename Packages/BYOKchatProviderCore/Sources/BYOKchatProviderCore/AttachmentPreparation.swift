@@ -102,22 +102,76 @@ public enum AttachmentPreparation {
     }
   }
 
+  /// Raw byte cap for Gemini `inlineData` audio/video (~18.7 MiB after base64),
+  /// staying safely within Gemini's 20 MB total HTTP request payload limit.
+  /// Larger 14–20 MiB media attachments fall back to local on-device transcription.
+  public static let maxGeminiInlineMediaBytes = 14 * 1_024 * 1_024
+
+  /// Returns whether `modelID` (when known) is a native multimodal Gemini model
+  /// rather than a non-video model hosted on the Gemini endpoint (such as Gemma).
+  private static func isGeminiMultimodalModel(_ modelID: ModelID?) -> Bool {
+    guard let raw = modelID?.rawValue.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+      !raw.isEmpty
+    else {
+      return true
+    }
+    let excluded = ["gemma", "learnlm", "embedding", "aqa", "imagen", "veo", "tts"]
+    if excluded.contains(where: { raw.contains($0) }) {
+      return false
+    }
+    return raw.contains("gemini")
+  }
+
+  /// Normalizes video MIME types to Gemini's documented `inlineData` video table.
+  static func geminiNativeVideoMIME(for mimeType: String) -> String {
+    switch mimeType.lowercased() {
+    case "video/x-m4v":
+      return "video/mp4"
+    case "video/quicktime":
+      return "video/mov"
+    default:
+      return mimeType
+    }
+  }
+
   /// Returns whether `kind` + `capabilities` should send audio natively instead
   /// of transcribing locally via Apple Speech.
   public static func prefersNativeAudio(
     kind: ProviderKind,
-    capabilities: ResolvedModelCapabilities
+    capabilities: ResolvedModelCapabilities,
+    modelID: ModelID? = nil,
+    byteCount: Int? = nil
   ) -> Bool {
-    kind == .gemini && capabilities[.audioInput] != .unsupported
+    guard kind == .gemini,
+      capabilities[.audioInput] != .unsupported,
+      isGeminiMultimodalModel(modelID)
+    else {
+      return false
+    }
+    if let byteCount, byteCount > maxGeminiInlineMediaBytes {
+      return false
+    }
+    return true
   }
 
   /// Returns whether `kind` + `capabilities` should send video natively instead
   /// of extracting and transcribing its audio track locally.
   public static func prefersNativeVideo(
     kind: ProviderKind,
-    capabilities: ResolvedModelCapabilities
+    capabilities: ResolvedModelCapabilities,
+    modelID: ModelID? = nil,
+    byteCount: Int? = nil
   ) -> Bool {
-    kind == .gemini && capabilities[.fileInput] != .unsupported
+    guard kind == .gemini,
+      capabilities[.fileInput] != .unsupported,
+      isGeminiMultimodalModel(modelID)
+    else {
+      return false
+    }
+    if let byteCount, byteCount > maxGeminiInlineMediaBytes {
+      return false
+    }
+    return true
   }
 
   /// Pre-send validation for raw user attachments before `prepare(...)` runs.
@@ -163,7 +217,11 @@ public enum AttachmentPreparation {
     }
 
     if detected.format == .audio {
-      if prefersNativeAudio(kind: kind, capabilities: capabilities) {
+      if prefersNativeAudio(
+        kind: kind,
+        capabilities: capabilities,
+        byteCount: attachment.byteCount
+      ) {
         return nil
       }
       if capabilities[.textInput] == .unsupported {
@@ -173,7 +231,11 @@ public enum AttachmentPreparation {
     }
 
     if detected.format == .video {
-      if prefersNativeVideo(kind: kind, capabilities: capabilities) {
+      if prefersNativeVideo(
+        kind: kind,
+        capabilities: capabilities,
+        byteCount: attachment.byteCount
+      ) {
         return nil
       }
       if capabilities[.textInput] == .unsupported {
@@ -281,6 +343,7 @@ public enum AttachmentPreparation {
           diskURL: diskURL,
           isLatestUser: isLatestUser,
           kind: kind,
+          modelID: copy.modelID,
           capabilities: capabilities,
           backend: backend
         ) {
@@ -308,6 +371,7 @@ public enum AttachmentPreparation {
     diskURL: URL?,
     isLatestUser: Bool,
     kind: ProviderKind,
+    modelID: ModelID,
     capabilities: ResolvedModelCapabilities,
     backend: Backend
   ) async throws -> ChatAttachment? {
@@ -353,9 +417,14 @@ public enum AttachmentPreparation {
       )
     }
 
-    // 3. Audio: keep native on Gemini, else transcribe locally via Apple Speech.
+    // 3. Audio: keep native on Gemini within inlineData cap, else transcribe locally via Apple Speech.
     if detected.format == .audio {
-      if prefersNativeAudio(kind: kind, capabilities: capabilities) {
+      if prefersNativeAudio(
+        kind: kind,
+        capabilities: capabilities,
+        modelID: modelID,
+        byteCount: attachment.byteCount
+      ) {
         var audio = attachment
         audio.mimeType = detected.mimeType
         return audio
@@ -369,11 +438,16 @@ public enum AttachmentPreparation {
       )
     }
 
-    // 4. Video: keep native on Gemini, else extract audio track and transcribe locally.
+    // 4. Video: keep native on Gemini within inlineData cap, else extract audio track and transcribe locally.
     if detected.format == .video {
-      if prefersNativeVideo(kind: kind, capabilities: capabilities) {
+      if prefersNativeVideo(
+        kind: kind,
+        capabilities: capabilities,
+        modelID: modelID,
+        byteCount: attachment.byteCount
+      ) {
         var video = attachment
-        video.mimeType = detected.mimeType
+        video.mimeType = geminiNativeVideoMIME(for: detected.mimeType)
         return video
       }
       return try await extractDocumentAttachment(

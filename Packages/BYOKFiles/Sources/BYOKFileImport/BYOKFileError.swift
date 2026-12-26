@@ -12,6 +12,7 @@ public enum BYOKFileError: Error, LocalizedError, Sendable, Equatable {
   case imageExceedsLimit(filename: String, actualBytes: Int, maxBytes: Int)
   case encryptedDocument(filename: String)
   case noReadableContent(filename: String)
+  case noAudioTrack(filename: String)
   case extractionFailed(filename: String, reason: String)
   case cancelled
 
@@ -43,6 +44,8 @@ public enum BYOKFileError: Error, LocalizedError, Sendable, Equatable {
       return "\(filename) is encrypted or password-protected and cannot be read."
     case .noReadableContent(let filename):
       return "\(filename) does not contain readable text."
+    case .noAudioTrack(let filename):
+      return "\(filename) has no audio track to transcribe. Switch to a Gemini model to send silent videos natively."
     case .extractionFailed(let filename, let reason):
       return "Failed to extract \(filename): \(reason)"
     case .cancelled:
