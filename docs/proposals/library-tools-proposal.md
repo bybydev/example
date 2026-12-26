@@ -13,6 +13,8 @@ Turn Library into a local knowledge base for BYOKchat. Users collect files once,
 
 **V1 priorities** — Enforce file and range permissions, budget cumulative provider input across tool rounds, and make indexing interruptible on iPhone. These decisions affect the engine API, storage format and chat runtime from the start.
 
+**Prerequisite — Build `Packages/BYOKSQLite` first:** Before implementing `Packages/BYOKLibrary`'s FTS5 index, extract the thin shared `Packages/BYOKSQLite` wrapper (see [project-structure-proposal.md](./project-structure-proposal.md)) so `ConversationSearchIndexStore`, `TelemetrySQLiteStore`, and `BYOKLibrary` share one `CSQLite` shim and low-level SQLite helper instead of duplicating C-interop boilerplate across packages.
+
 ## Product assessment
 
 **9.5/10 overall.** Make Library a core part of BYOKchat alongside Chat, Projects and Memory. Users can organize sources once, reuse them across conversations and switch providers without rebuilding their Project knowledge base. The scores below reflect product judgment and should be revisited after launch.
@@ -480,7 +482,7 @@ The engine enforces document-unit and size limits and returns typed locations, e
 
 1. Add `.package(path: "Packages/BYOKLibrary")` to the [root manifest](../../Package.swift). Add `.product(name: "BYOKLibrary", package: "BYOKLibrary")` to the `BYOKchatProviderCore` target. The existing app dependencies in [project.yml](../../project.yml) already reach ProviderCore.
 2. Declare TextExtractor, PDFKitAudio and EpubKit in the new package manifest using pinned releases or revisions. Keep developer-specific paths out of the manifest.
-3. Keep the existing root `CSQLite` target for conversation search. Use a distinctly named system-library target such as `CBYOKLibrarySQLite` inside the new package for access to system SQLite. This avoids a dependency back to the root package.
+3. **Build `Packages/BYOKSQLite` first** (see [project-structure-proposal.md](./project-structure-proposal.md)) and depend on `.package(path: "../BYOKSQLite")` from both `BYOKchatProviderCore` and `BYOKLibrary` so all SQLite stores share one internal `CSQLite` shim and low-level wrapper without depending back on `BYOKchatProviderCore` or duplicating C-interop plumbing.
 4. Construct the engine in `BYOKCoreServices` with a dedicated, rebuildable index URL. Keep `LibraryStore` and the shared blob store authoritative for metadata and originals. ProviderCore forwards committed file changes to the engine and reconciles missing or stale index entries after restore.
 5. Keep `LibraryAccessPolicy`, `LibraryToolBudget` and `BuiltInLibraryTool` in `Sources/BYOKchatProviderCore/`. Share the same engine between local Library search and tool calls, with separate scopes for each.
 
@@ -490,7 +492,7 @@ The engine enforces document-unit and size limits and returns typed locations, e
 |---|---|---|
 | SwiftPM dependency conflicts | High | Review the full dependency graph when pinning or upgrading extractors. A local package still shares version resolution with the host. |
 | Overengineering | High | Start with one main Swift target, one small public API and three read-only tools. Add abstractions when a second concrete use needs them. |
-| Duplicate SQLite infrastructure | Medium | Keep separate databases for Library and conversations. Avoid maintaining two general-purpose SQLite wrappers. Extract shared low-level code only if duplication warrants it. |
+| Duplicate SQLite infrastructure | Medium | Build the thin shared `Packages/BYOKSQLite` wrapper first (see [project-structure-proposal.md](./project-structure-proposal.md)) so Library, conversations, and telemetry keep separate `.sqlite` databases while sharing one `CSQLite` shim and low-level wrapper. |
 | Build time and binary growth | Medium | Track clean and incremental build times and app size on each platform. Link only the extractor products used by the readers. |
 | Duplicate data models | Medium | Keep document types in the engine and map them to host metadata and tool responses at the ProviderCore boundary. |
 | Maintenance overhead | Medium | Keep small representative document fixtures and regression cases in the package. Review extraction and citation changes together when upgrading dependencies. |
@@ -556,6 +558,7 @@ The product assessment rates architectural fit at **9.5/10**. The main delivery 
 
 | Phase | Deliverable |
 |---|---|
+| **0. SQLite prerequisite** | Extract the thin shared `Packages/BYOKSQLite` package first (see [project-structure-proposal.md](./project-structure-proposal.md)) so `BYOKLibrary`, `ConversationSearchIndexStore`, and `TelemetrySQLiteStore` share one `CSQLite` shim and wrapper. |
 | **1. Document foundation** | Create `Packages/BYOKLibrary`, integrate the three extractors and expose typed passages. Define file and range scope, storage limits, resumable OCR and the turn budget. Wire token estimates and previews. |
 | **2. Ask Your Files** | Add on-demand FTS5 search and bounded reads. Connect three read-only tools, enforce permissions and cumulative cost limits, and show clickable citations and partial coverage. Compact completed tool exchanges for follow-ups. |
 | **3. Project knowledge** | Automatic retrieval across authorized Project files |

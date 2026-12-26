@@ -3,30 +3,110 @@ name: Fast CI
 on:
   workflow_dispatch:
     inputs:
-      platform:
-        description: Platform to validate
+      target:
+        description: Test target to run
         required: true
         type: choice
-        default: iOS
+        default: All (iOS)
         options:
-          - iOS
-          - macOS
-          - Both
+          - All (iOS)
+          - All (macOS)
+          - All (Both)
+          - BYOKFiles
+          - BYOKChatRenderer
+          - BYOKchatProviderCore
+          - All Packages
+          - BYOKchatTests (iOS)
+          - BYOKmacTests (macOS)
+      filter:
+        description: Optional test filter for single-target runs (e.g. PDFDocumentReaderTests)
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: byokchat-fast-ci-${{ github.repository }}-${{ github.ref }}-${{ inputs.platform }}
+  group: byokchat-fast-ci-${{ github.repository }}-${{ github.ref }}-${{ inputs.target }}
   cancel-in-progress: true
 
 jobs:
   fast-ci:
-    name: Fast validation
+    name: Fast validation (${{ inputs.target }})
     runs-on: macos-26
     timeout-minutes: 30
 
     steps:
+      - name: Resolve test plan
+        id: plan
+        shell: bash
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          run_catalog=false
+          run_core=false
+          run_renderer=false
+          run_files=false
+          run_ios=false
+          run_macos=false
+
+          case "$TARGET" in
+            "All (iOS)")
+              run_catalog=true; run_core=true; run_renderer=true; run_files=true; run_ios=true
+              ;;
+            "All (macOS)")
+              run_catalog=true; run_core=true; run_renderer=true; run_files=true; run_macos=true
+              ;;
+            "All (Both)")
+              run_catalog=true; run_core=true; run_renderer=true; run_files=true; run_ios=true; run_macos=true
+              ;;
+            "All Packages")
+              run_catalog=true; run_core=true; run_renderer=true; run_files=true
+              ;;
+            "BYOKchatProviderCore")
+              run_catalog=true; run_core=true
+              ;;
+            "BYOKChatRenderer")
+              run_renderer=true
+              ;;
+            "BYOKFiles")
+              run_files=true
+              ;;
+            "BYOKchatTests (iOS)")
+              run_ios=true
+              ;;
+            "BYOKmacTests (macOS)")
+              run_macos=true
+              ;;
+            *)
+              echo "error: unknown target '$TARGET'" >&2
+              exit 1
+              ;;
+          esac
+
+          run_any_spm=false
+          if [[ "$run_core" == "true" || "$run_renderer" == "true" || "$run_files" == "true" ]]; then
+            run_any_spm=true
+          fi
+
+          run_any_xcode=false
+          if [[ "$run_ios" == "true" || "$run_macos" == "true" ]]; then
+            run_any_xcode=true
+          fi
+
+          {
+            echo "run_catalog=$run_catalog"
+            echo "run_core=$run_core"
+            echo "run_renderer=$run_renderer"
+            echo "run_files=$run_files"
+            echo "run_any_spm=$run_any_spm"
+            echo "run_ios=$run_ios"
+            echo "run_macos=$run_macos"
+            echo "run_any_xcode=$run_any_xcode"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Checkout selected ref
         uses: actions/checkout@v5
         with:
@@ -45,6 +125,7 @@ jobs:
           git config --global \
             url."https://x-access-token:${PRIVATE_REPO_TOKEN}@github.com/".insteadOf \
             "https://github.com/"
+
       - name: Show toolchain
         shell: bash
         run: |
@@ -55,40 +136,72 @@ jobs:
           swift --version
 
       - name: Validate model catalog
+        if: steps.plan.outputs.run_catalog == 'true'
         shell: bash
         run: |
           set -euo pipefail
           python3 scripts/validate_model_catalog.py
 
       - name: Validate MCP server catalog
+        if: steps.plan.outputs.run_catalog == 'true'
         shell: bash
         run: |
           set -euo pipefail
           python3 scripts/validate_mcp_server_catalog.py
 
       - name: Cache SwiftPM build artifacts
+        if: steps.plan.outputs.run_any_spm == 'true'
         uses: actions/cache@v4
         with:
           path: |
             Packages/BYOKchatProviderCore/.build
             Packages/BYOKChatRenderer/.build
-          key: byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKchatProviderCore/Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved') }}
+            Packages/BYOKFiles/.build
+          key: byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKchatProviderCore/Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved', 'Packages/BYOKFiles/Package.swift', 'Packages/BYOKFiles/Package.resolved') }}
           restore-keys: |
             byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Run package tests
+      - name: Run BYOKchatProviderCore package tests
+        if: steps.plan.outputs.run_core == 'true'
         shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
         run: |
           set -euo pipefail
-          swift test --package-path Packages/BYOKchatProviderCore
+          if [[ -n "$FILTER" ]]; then
+            swift test --package-path Packages/BYOKchatProviderCore --filter "$FILTER"
+          else
+            swift test --package-path Packages/BYOKchatProviderCore
+          fi
 
-      - name: Run chat renderer package tests
+      - name: Run BYOKChatRenderer package tests
+        if: steps.plan.outputs.run_renderer == 'true'
         shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
         run: |
           set -euo pipefail
-          swift test --package-path Packages/BYOKChatRenderer
+          if [[ -n "$FILTER" ]]; then
+            swift test --package-path Packages/BYOKChatRenderer --filter "$FILTER"
+          else
+            swift test --package-path Packages/BYOKChatRenderer
+          fi
+
+      - name: Run BYOKFiles package tests
+        if: steps.plan.outputs.run_files == 'true'
+        shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$FILTER" ]]; then
+            swift test --package-path Packages/BYOKFiles --filter "$FILTER"
+          else
+            swift test --package-path Packages/BYOKFiles
+          fi
 
       - name: Ensure XcodeGen is installed
+        if: steps.plan.outputs.run_any_xcode == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -98,12 +211,14 @@ jobs:
           xcodegen --version
 
       - name: Generate Xcode project
+        if: steps.plan.outputs.run_any_xcode == 'true'
         shell: bash
         run: |
           set -euo pipefail
           xcodegen generate
 
       - name: Cache Swift package sources
+        if: steps.plan.outputs.run_any_xcode == 'true'
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/BYOKchat-SourcePackages
@@ -112,7 +227,7 @@ jobs:
             byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Select iPhone simulator for active SDK
-        if: inputs.platform == 'iOS' || inputs.platform == 'Both'
+        if: steps.plan.outputs.run_ios == 'true'
         id: simulator
         shell: bash
         run: |
@@ -169,11 +284,17 @@ jobs:
           echo "Using iOS SDK $SDK_VERSION with $SIMULATOR_NAME (runtime $RUNTIME_VERSION, $SIMULATOR_UDID)"
 
       - name: Run iOS unit tests on simulator
-        if: inputs.platform == 'iOS' || inputs.platform == 'Both'
+        if: steps.plan.outputs.run_ios == 'true'
         shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
         run: |
           set -euo pipefail
           SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
+          ONLY_TESTING="BYOKchatTests"
+          if [[ -n "$FILTER" ]]; then
+            ONLY_TESTING="BYOKchatTests/$FILTER"
+          fi
           xcodebuild test \
             -project BYOKchat.xcodeproj \
             -scheme BYOKchat \
@@ -181,16 +302,22 @@ jobs:
             -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
             -derivedDataPath "$RUNNER_TEMP/BYOKchat-fast-iOS" \
             -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
-            -only-testing:BYOKchatTests \
+            -only-testing:"$ONLY_TESTING" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
       - name: Run macOS unit tests
-        if: inputs.platform == 'macOS' || inputs.platform == 'Both'
+        if: steps.plan.outputs.run_macos == 'true'
         shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
         run: |
           set -euo pipefail
           SOURCE_PACKAGES="$RUNNER_TEMP/BYOKchat-SourcePackages"
+          ONLY_TESTING="BYOKmacTests"
+          if [[ -n "$FILTER" ]]; then
+            ONLY_TESTING="BYOKmacTests/$FILTER"
+          fi
           xcodebuild test \
             -project BYOKchat.xcodeproj \
             -scheme BYOKmac \
@@ -198,6 +325,6 @@ jobs:
             -destination "platform=macOS,arch=arm64" \
             -derivedDataPath "$RUNNER_TEMP/BYOKchat-fast-macOS" \
             -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
-            -only-testing:BYOKmacTests \
+            -only-testing:"$ONLY_TESTING" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
