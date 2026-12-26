@@ -623,7 +623,8 @@ struct NativeTranscriptView: View {
         attachmentCount: mappedAttachments.count,
         streamingPlaceholderLabel: streamingPlaceholder,
         modelLabel: message.modelID?.rawValue,
-        usageLabel: Self.formatUsage(message.usage)
+        usageLabel: Self.formatUsage(message.usage),
+        timestampLabel: Self.formatTimestamp(message.createdAt)
       )
     }
   }
@@ -1305,6 +1306,25 @@ struct NativeTranscriptView: View {
       return String(format: "%.1fk tok", Double(total) / 1_000.0)
     }
     return "\(total) tok"
+  }
+
+  private static func formatTimestamp(_ date: Date) -> String {
+    let calendar = Calendar.current
+    let time = date.formatted(date: .omitted, time: .shortened)
+    if calendar.isDateInToday(date) {
+      return "Today, \(time)"
+    }
+    if calendar.isDateInYesterday(date) {
+      return "Yesterday, \(time)"
+    }
+    let nowYear = calendar.component(.year, from: Date())
+    let dateYear = calendar.component(.year, from: date)
+    if nowYear == dateYear {
+      let day = date.formatted(.dateTime.month(.abbreviated).day())
+      return "\(day), \(time)"
+    }
+    let day = date.formatted(.dateTime.month(.abbreviated).day().year())
+    return "\(day), \(time)"
   }
 
   private static func rgba(from color: Color, traits: UITraitCollection) -> RGBA {

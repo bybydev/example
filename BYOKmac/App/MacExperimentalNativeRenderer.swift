@@ -746,7 +746,8 @@ struct MacNativeTranscriptView: View {
         canExportMarkdown: true,
         streamingPlaceholderLabel: streamingPlaceholder,
         modelLabel: displayed.modelID?.rawValue,
-        usageLabel: Self.formatUsage(displayed.usage)
+        usageLabel: Self.formatUsage(displayed.usage),
+        timestampLabel: Self.formatTimestamp(displayed.createdAt)
       )
     }
   }
@@ -1529,6 +1530,25 @@ struct MacNativeTranscriptView: View {
       return String(format: "%.1fk tok", Double(total) / 1_000.0)
     }
     return "\(total) tok"
+  }
+
+  private static func formatTimestamp(_ date: Date) -> String {
+    let calendar = Calendar.current
+    let time = date.formatted(date: .omitted, time: .shortened)
+    if calendar.isDateInToday(date) {
+      return "Today, \(time)"
+    }
+    if calendar.isDateInYesterday(date) {
+      return "Yesterday, \(time)"
+    }
+    let nowYear = calendar.component(.year, from: Date())
+    let dateYear = calendar.component(.year, from: date)
+    if nowYear == dateYear {
+      let day = date.formatted(.dateTime.month(.abbreviated).day())
+      return "\(day), \(time)"
+    }
+    let day = date.formatted(.dateTime.month(.abbreviated).day().year())
+    return "\(day), \(time)"
   }
 
   private static func rgba(from color: Color, appearance: NSAppearance?) -> RGBA {

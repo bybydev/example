@@ -52,6 +52,11 @@ final class AppPreferencesModel {
     static let defaultSystemPrompt = "defaultSystemPrompt"
     static let webSearchEnabled = "byokchat.webAccess.webSearchEnabled"
     static let webFetchEnabled = "byokchat.webAccess.webFetchEnabled"
+    static let notificationsEnabled = "byokchat.notifications.enabled"
+    static let notifyOnTurnCompleted = "byokchat.notifications.turnCompleted"
+    static let notifyOnActionRequired = "byokchat.notifications.actionRequired"
+    static let notifyOnTurnFailed = "byokchat.notifications.turnFailed"
+    static let notificationSoundEnabled = "byokchat.notifications.soundEnabled"
   }
 
   private let defaults: UserDefaults
@@ -90,6 +95,51 @@ final class AppPreferencesModel {
     }
   }
 
+  var notificationsEnabled: Bool {
+    didSet {
+      guard oldValue != notificationsEnabled else { return }
+      defaults.set(notificationsEnabled, forKey: Key.notificationsEnabled)
+    }
+  }
+
+  var notifyOnTurnCompleted: Bool {
+    didSet {
+      guard oldValue != notifyOnTurnCompleted else { return }
+      defaults.set(notifyOnTurnCompleted, forKey: Key.notifyOnTurnCompleted)
+    }
+  }
+
+  var notifyOnActionRequired: Bool {
+    didSet {
+      guard oldValue != notifyOnActionRequired else { return }
+      defaults.set(notifyOnActionRequired, forKey: Key.notifyOnActionRequired)
+    }
+  }
+
+  var notifyOnTurnFailed: Bool {
+    didSet {
+      guard oldValue != notifyOnTurnFailed else { return }
+      defaults.set(notifyOnTurnFailed, forKey: Key.notifyOnTurnFailed)
+    }
+  }
+
+  var notificationSoundEnabled: Bool {
+    didSet {
+      guard oldValue != notificationSoundEnabled else { return }
+      defaults.set(notificationSoundEnabled, forKey: Key.notificationSoundEnabled)
+    }
+  }
+
+  var notificationPreferences: LocalNotificationPreferences {
+    LocalNotificationPreferences(
+      isEnabled: notificationsEnabled,
+      notifyOnTurnCompleted: notifyOnTurnCompleted,
+      notifyOnActionRequired: notifyOnActionRequired,
+      notifyOnTurnFailed: notifyOnTurnFailed,
+      playSound: notificationSoundEnabled
+    )
+  }
+
   var webAccessSummaryText: String {
     switch (webSearchEnabled, webFetchEnabled) {
     case (true, true):
@@ -117,6 +167,12 @@ final class AppPreferencesModel {
     )
     webSearchEnabled = defaults.object(forKey: Key.webSearchEnabled) as? Bool ?? true
     webFetchEnabled = defaults.object(forKey: Key.webFetchEnabled) as? Bool ?? true
+    notificationsEnabled = defaults.object(forKey: Key.notificationsEnabled) as? Bool ?? false
+    notifyOnTurnCompleted = defaults.object(forKey: Key.notifyOnTurnCompleted) as? Bool ?? true
+    notifyOnActionRequired = defaults.object(forKey: Key.notifyOnActionRequired) as? Bool ?? true
+    notifyOnTurnFailed = defaults.object(forKey: Key.notifyOnTurnFailed) as? Bool ?? true
+    notificationSoundEnabled =
+      defaults.object(forKey: Key.notificationSoundEnabled) as? Bool ?? true
     globalPromptPresets = GlobalPromptPresetPolicy.load(from: defaults)
   }
 
@@ -160,6 +216,11 @@ final class AppPreferencesModel {
     defaultSystemPrompt = ""
     webSearchEnabled = true
     webFetchEnabled = true
+    notificationsEnabled = false
+    notifyOnTurnCompleted = true
+    notifyOnActionRequired = true
+    notifyOnTurnFailed = true
+    notificationSoundEnabled = true
     globalPromptPresets = []
     clearPinnedConversations()
   }

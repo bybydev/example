@@ -1,4 +1,11 @@
-# Conversation Branching / Forking
+# Proposal: Conversation Branching / Forking
+
+> [!WARNING]
+> **Unapproved Design Proposal — Not Implemented / Not Committed Roadmap.**
+> This document explores *proposed* conversation forking/branching options across `BYOKchatProviderCore`, iOS (`BYOKchat`), and macOS (`BYOKmac`). None of the proposed forking APIs, metadata fields, or UI flows exist today or are guaranteed to ship.
+> **For AI agents and contributors:** Do **not** treat anything in this file as current behavior, established fact, or a committed future feature set when making decisions elsewhere in this repository. Always verify against the actual source code.
+
+> **Status:** Proposal only (not implemented).
 
 ## Recommendation
 

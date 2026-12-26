@@ -492,6 +492,7 @@ public struct DisplayMathLayoutData: Sendable {
 public struct ActivityTimelineStepLayout: Sendable {
   public let stepID: String
   public let titleText: String
+  public let subtitleText: String?
   public let statusText: String?
   public let icon: TranscriptActivityTimelinePayload.SummaryIconKind?
   public let iconRect: CGRect?
@@ -517,10 +518,30 @@ public struct ActivityTimelineStepLayout: Sendable {
   public let detailOrigin: CGPoint?
   public let detailFrame: SendableCTFrame?
   public let detailLinkHitRects: [LinkHitRect]
+  public let detailExpandHitRects: [CGRect]
+
+  /// Embedded steps use the icon slot as a stable center, including during expansion.
+  var nodeRect: CGRect? {
+    guard let slot = iconRect else { return nil }
+    let diameter: CGFloat = isStreaming || isOrangeTinted ? 8 : 6
+    return slot.insetBy(dx: (slot.width - diameter) / 2, dy: (slot.height - diameter) / 2)
+  }
+
+  var nodeCenterRect: CGRect? {
+    nodeRect?.insetBy(dx: 2.5, dy: 2.5)
+  }
+
+  var contentMaxY: CGFloat {
+    if let detailOrigin, let detailFrame {
+      return detailOrigin.y + detailFrame.size.height
+    }
+    return titleOrigin.y + titleFrame.size.height
+  }
 
   public init(
     stepID: String,
     titleText: String = "",
+    subtitleText: String? = nil,
     statusText: String? = nil,
     icon: TranscriptActivityTimelinePayload.SummaryIconKind?,
     iconRect: CGRect?,
@@ -545,10 +566,12 @@ public struct ActivityTimelineStepLayout: Sendable {
     nestedGuideBarRect: CGRect? = nil,
     detailOrigin: CGPoint? = nil,
     detailFrame: SendableCTFrame? = nil,
-    detailLinkHitRects: [LinkHitRect] = []
+    detailLinkHitRects: [LinkHitRect] = [],
+    detailExpandHitRects: [CGRect] = []
   ) {
     self.stepID = stepID
     self.titleText = titleText
+    self.subtitleText = subtitleText
     self.statusText = statusText
     self.icon = icon
     self.iconRect = iconRect
@@ -574,10 +597,37 @@ public struct ActivityTimelineStepLayout: Sendable {
     self.detailOrigin = detailOrigin
     self.detailFrame = detailFrame
     self.detailLinkHitRects = detailLinkHitRects
+    self.detailExpandHitRects = detailExpandHitRects
   }
 }
 
-/// Precomputed geometry for the locked reasoning, tool-call, and web-search activity timeline
+/// Precomputed geometry for an inline fold toggle row collapsing long runs of earlier steps.
+public struct ActivityTimelineFoldRowLayout: Sendable {
+  public let hiddenCount: Int
+  public let labelText: String
+  public let headerRect: CGRect
+  public let markerRect: CGRect
+  public let labelOrigin: CGPoint
+  public let labelFrame: SendableCTFrame
+
+  public init(
+    hiddenCount: Int,
+    labelText: String,
+    headerRect: CGRect,
+    markerRect: CGRect,
+    labelOrigin: CGPoint,
+    labelFrame: SendableCTFrame
+  ) {
+    self.hiddenCount = hiddenCount
+    self.labelText = labelText
+    self.headerRect = headerRect
+    self.markerRect = markerRect
+    self.labelOrigin = labelOrigin
+    self.labelFrame = labelFrame
+  }
+}
+
+/// Precomputed geometry for the reasoning, tool-call, and web-search activity timeline
 /// (`docs/reasoning-timeline-design.md`).
 public struct ActivityTimelineLayoutData: Sendable {
   public let usesSummaryWrapper: Bool
@@ -597,6 +647,45 @@ public struct ActivityTimelineLayoutData: Sendable {
   public let chevronOrigin: CGPoint?
   public let outerGuideBarRect: CGRect?
   public let steps: [ActivityTimelineStepLayout]
+  public let foldRows: [ActivityTimelineFoldRowLayout]
+
+  public var hiddenStepCount: Int {
+    foldRows.reduce(0) { $0 + $1.hiddenCount }
+  }
+
+  var headerIconRect: CGRect? {
+    usesSummaryWrapper ? iconRect : steps.first?.iconRect
+  }
+
+  /// Separate segments leave transparent gaps even on nonuniform message backgrounds.
+  var connectingSegments: [CGRect] {
+    guard let line = outerGuideBarRect else { return [] }
+    if !usesSummaryWrapper {
+      return line.height > 0 ? [line] : []
+    }
+    var gaps: [CGRect] = steps.compactMap(\.nodeRect)
+    gaps.append(contentsOf: foldRows.map(\.markerRect))
+    gaps.sort { $0.minY < $1.minY }
+
+    var top = line.minY
+    var segments: [CGRect] = []
+    for gap in gaps {
+      let bottom = gap.minY - 2
+      if bottom > top {
+        segments.append(CGRect(x: line.minX, y: top, width: line.width, height: bottom - top))
+      }
+      top = max(top, gap.maxY + 2)
+    }
+    if line.maxY > top {
+      segments.append(CGRect(x: line.minX, y: top, width: line.width, height: line.maxY - top))
+    }
+    return segments
+  }
+
+  func headerTint(_ theme: TranscriptTheme) -> RGBA {
+    if isOrangeTinted { return CoreTextLayouter.timelineOrangeRGBA(isDark: theme.isDark) }
+    return isWrapperExpanded ? theme.textPrimaryRGBA : theme.textSecondaryRGBA
+  }
 
   public init(
     usesSummaryWrapper: Bool,
@@ -615,7 +704,8 @@ public struct ActivityTimelineLayoutData: Sendable {
     failureFrame: SendableCTFrame? = nil,
     chevronOrigin: CGPoint? = nil,
     outerGuideBarRect: CGRect? = nil,
-    steps: [ActivityTimelineStepLayout] = []
+    steps: [ActivityTimelineStepLayout] = [],
+    foldRows: [ActivityTimelineFoldRowLayout] = []
   ) {
     self.usesSummaryWrapper = usesSummaryWrapper
     self.isWrapperExpanded = isWrapperExpanded
@@ -634,6 +724,7 @@ public struct ActivityTimelineLayoutData: Sendable {
     self.chevronOrigin = chevronOrigin
     self.outerGuideBarRect = outerGuideBarRect
     self.steps = steps
+    self.foldRows = foldRows
   }
 }
 

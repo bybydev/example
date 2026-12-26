@@ -19,6 +19,7 @@ struct BYOKchatApp: App {
     // Bind before preparing StoreKit so verified access and theme persistence
     // stay in sync even when the root view is not mounted yet.
     appModel.themeManager.bind(to: purchaseStore.manager)
+    LocalNotificationDelegateBridge.shared.installAndBind(appModel.notifications)
     _model = State(initialValue: appModel)
     _purchases = State(initialValue: purchaseStore)
   }
@@ -32,6 +33,7 @@ struct BYOKchatApp: App {
           let newModel = AppModel()
           let newPurchases = BYOKPurchaseStore()
           newModel.themeManager.bind(to: newPurchases.manager)
+          LocalNotificationDelegateBridge.shared.installAndBind(newModel.notifications)
           purchases = newPurchases
           model = newModel
         }

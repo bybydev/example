@@ -196,7 +196,8 @@ final class MacQuickChatModel {
   static let freshAttachmentKey = "__quickchat_fresh__"
 
   var conversationID: ConversationID?
-  var isTemporary = false
+  var isTemporary: Bool
+  private(set) var preferredTemporary: Bool
   var freshDraft = ""
   var freshTarget: MacChatTarget?
   var pendingAttachments: [ChatAttachment] = []
@@ -206,6 +207,11 @@ final class MacQuickChatModel {
   var composerFocusRequestID = 0
   var hotkeyConflictMessage: String?
   @ObservationIgnored var cancelActiveVoiceInput: (@MainActor () -> Bool)?
+
+  init(defaultTemporary: Bool = true) {
+    self.isTemporary = defaultTemporary
+    self.preferredTemporary = defaultTemporary
+  }
 
   var isImportingAttachments: Bool {
     importingAttachmentCount > 0
@@ -235,6 +241,9 @@ final class MacQuickChatModel {
 
   func setTemporary(_ enabled: Bool, appModel: MacAppModel) async {
     guard canToggleTemporary, isTemporary != enabled else { return }
+
+    preferredTemporary = enabled
+    appModel.preferences.quickChatTemporaryDefault = enabled
 
     if enabled {
       // Switching Normal -> Temporary while empty: lift any staged attachments
@@ -324,6 +333,7 @@ final class MacQuickChatModel {
     let previousID = conversationID
     let wasTemporary = isTemporary
     conversationID = nil
+    isTemporary = preferredTemporary
     freshDraft = ""
     pendingAttachments = []
 
@@ -365,6 +375,7 @@ final class MacQuickChatModel {
     guard !isTemporary else { return }
     guard let activeID = conversationID, !validIDs.contains(activeID) else { return }
     conversationID = nil
+    isTemporary = preferredTemporary
     freshDraft = ""
     pendingAttachments = []
     if let pendingStore {
@@ -588,6 +599,7 @@ final class MacQuickChatModel {
         )
       }
       conversationID = nil
+      isTemporary = preferredTemporary
       freshDraft = ""
       pendingAttachments = []
       requestComposerFocus()

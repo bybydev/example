@@ -159,7 +159,8 @@ public enum TranscriptFlattener {
             canExportMarkdown: message.canExportMarkdown,
             sources: mergedSources,
             modelLabel: message.modelLabel,
-            usageLabel: message.usageLabel
+            usageLabel: message.usageLabel,
+            timestampLabel: message.timestampLabel
           )
         )
       )
@@ -364,6 +365,7 @@ public enum TranscriptFlattener {
       hasher.combine(actions.canShowInfo)
       hasher.combine(actions.modelLabel ?? "")
       hasher.combine(actions.usageLabel ?? "")
+      hasher.combine(actions.timestampLabel ?? "")
       hasher.combine(actions.sources.count)
       for src in actions.sources {
         hasher.combine(src.index)

@@ -390,13 +390,15 @@ public final class TranscriptTableViewController: NSViewController,
 
     let initialHeights = blocks.map { block -> CGFloat in
       if let cached = snapshotsByBlockID[block.id], cached.key.contentHash == block.contentHash {
-        return cached.totalHeight
+        return normalizedRowHeight(cached.totalHeight)
       }
-      return TranscriptLayoutEngine.estimatedHeight(
-        for: block,
-        containerWidth: effectiveWidth,
-        theme: theme,
-        displayState: displayStatesByBlockID[block.id] ?? .default
+      return normalizedRowHeight(
+        TranscriptLayoutEngine.estimatedHeight(
+          for: block,
+          containerWidth: effectiveWidth,
+          theme: theme,
+          displayState: displayStatesByBlockID[block.id] ?? .default
+        )
       )
     }
     heightIndex.rebuild(with: initialHeights)
@@ -504,7 +506,7 @@ public final class TranscriptTableViewController: NSViewController,
 
   public func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat {
     guard row >= 0, row < heightIndex.count else { return 1 }
-    return max(heightIndex.height(at: row), 1)
+    return normalizedRowHeight(heightIndex.height(at: row))
   }
 
   public func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
@@ -689,7 +691,12 @@ public final class TranscriptTableViewController: NSViewController,
           theme: theme,
           maxContentWidth: maxContentWidth,
           onToggleWrapper: { [weak self] in
-            self?.toggleBlockDisplayState(for: blockID) { $0.isExpanded.toggle() }
+            self?.toggleBlockDisplayState(for: blockID) { state in
+              state.isExpanded.toggle()
+              if !state.isExpanded {
+                state.isShowingAllTimelineSteps = false
+              }
+            }
           },
           onToggleStep: { [weak self] stepID in
             self?.toggleBlockDisplayState(for: blockID) { state in
@@ -706,6 +713,9 @@ public final class TranscriptTableViewController: NSViewController,
                 state.expandedStepIDs.insert(stepID)
               }
             }
+          },
+          onExpandFold: { [weak self] in
+            self?.toggleBlockDisplayState(for: blockID) { $0.isShowingAllTimelineSteps = true }
           },
           onCopyReasoning: interaction.onCopyReasoning,
           onExpandReasoning: interaction.onExpandReasoning,
@@ -1231,7 +1241,7 @@ public final class TranscriptTableViewController: NSViewController,
           let row = self.blocks.firstIndex(where: { $0.id == blockID })
         else { return }
         self.snapshotsByBlockID[blockID] = snapshot
-        let delta = self.heightIndex.setHeight(snapshot.totalHeight, at: row)
+        let delta = self.heightIndex.setHeight(self.normalizedRowHeight(snapshot.totalHeight), at: row)
 
         NSAnimationContext.runAnimationGroup { context in
           context.duration = 0.16
@@ -1299,15 +1309,18 @@ public final class TranscriptTableViewController: NSViewController,
     snapshotsByBlockID.removeAll(keepingCapacity: true)
 
     let estimated = blocks.map {
-      TranscriptLayoutEngine.estimatedHeight(
-        for: $0,
-        containerWidth: width,
-        theme: theme,
-        displayState: displayStatesByBlockID[$0.id] ?? .default
+      normalizedRowHeight(
+        TranscriptLayoutEngine.estimatedHeight(
+          for: $0,
+          containerWidth: width,
+          theme: theme,
+          displayState: displayStatesByBlockID[$0.id] ?? .default
+        )
       )
     }
     heightIndex.rebuild(with: estimated)
     tableView.reloadData()
+    tableView.layoutSubtreeIfNeeded()
 
     if let anchor, let anchorIdx = blocks.firstIndex(where: { $0.id == anchor.blockID }) {
       let y = heightIndex.offset(for: anchorIdx) + anchor.offsetWithinBlock - topInset
@@ -1575,7 +1588,7 @@ public final class TranscriptTableViewController: NSViewController,
       let block = newBlocks[idx]
       let oldHeight = idx < heightIndex.count ? heightIndex.height(at: idx) : 1
       if let updatedSnapshot = measured[block.id] {
-        let newHeight = updatedSnapshot.totalHeight
+        let newHeight = normalizedRowHeight(updatedSnapshot.totalHeight)
         nextHeights.append(newHeight)
         reconfigureRows.append(idx)
         let delta = newHeight - oldHeight
@@ -1595,14 +1608,16 @@ public final class TranscriptTableViewController: NSViewController,
     for idx in sameIDPrefix..<newBlocks.count {
       let block = newBlocks[idx]
       if let snapshot = snapshotsByBlockID[block.id] {
-        nextHeights.append(snapshot.totalHeight)
+        nextHeights.append(normalizedRowHeight(snapshot.totalHeight))
       } else {
         nextHeights.append(
-          TranscriptLayoutEngine.estimatedHeight(
-            for: block,
-            containerWidth: effectiveWidth,
-            theme: theme,
-            displayState: displayStatesByBlockID[block.id] ?? .default
+          normalizedRowHeight(
+            TranscriptLayoutEngine.estimatedHeight(
+              for: block,
+              containerWidth: effectiveWidth,
+              theme: theme,
+              displayState: displayStatesByBlockID[block.id] ?? .default
+            )
           )
         )
       }
@@ -1702,7 +1717,7 @@ public final class TranscriptTableViewController: NSViewController,
         else { return }
         self.tailUpdateTask = nil
         self.snapshotsByBlockID[block.id] = snapshot
-        let delta = self.heightIndex.setHeight(snapshot.totalHeight, at: row)
+        let delta = self.heightIndex.setHeight(self.normalizedRowHeight(snapshot.totalHeight), at: row)
 
         NSAnimationContext.runAnimationGroup { context in
           context.duration = 0
@@ -1832,7 +1847,7 @@ public final class TranscriptTableViewController: NSViewController,
       updatedRows.append(index)
       scheduleInlineImageLoadIfNeeded(for: block, snapshot: snapshot)
 
-      let delta = heightIndex.setHeight(snapshot.totalHeight, at: index)
+      let delta = heightIndex.setHeight(normalizedRowHeight(snapshot.totalHeight), at: index)
       if abs(delta) > 0.25 {
         changedRows.insert(index)
         aboveViewportDelta += FenwickHeightIndex.anchorOffsetDelta(
@@ -1849,6 +1864,7 @@ public final class TranscriptTableViewController: NSViewController,
 
       if !changedRows.isEmpty {
         tableView.noteHeightOfRows(withIndexesChanged: changedRows)
+        tableView.layoutSubtreeIfNeeded()
       }
 
       if let preserveAnchor,
@@ -2012,7 +2028,12 @@ public final class TranscriptTableViewController: NSViewController,
         theme: theme,
         maxContentWidth: maxContentWidth,
         onToggleWrapper: { [weak self] in
-          self?.toggleBlockDisplayState(for: blockID) { $0.isExpanded.toggle() }
+          self?.toggleBlockDisplayState(for: blockID) { state in
+            state.isExpanded.toggle()
+            if !state.isExpanded {
+              state.isShowingAllTimelineSteps = false
+            }
+          }
         },
         onToggleStep: { [weak self] stepID in
           self?.toggleBlockDisplayState(for: blockID) { state in
@@ -2029,6 +2050,9 @@ public final class TranscriptTableViewController: NSViewController,
               state.expandedStepIDs.insert(stepID)
             }
           }
+        },
+        onExpandFold: { [weak self] in
+          self?.toggleBlockDisplayState(for: blockID) { $0.isShowingAllTimelineSteps = true }
         },
         onCopyReasoning: interaction.onCopyReasoning,
         onExpandReasoning: interaction.onExpandReasoning,
@@ -2123,7 +2147,7 @@ public final class TranscriptTableViewController: NSViewController,
     snapshotsByBlockID[targetID] = snapshot
 
     let wasNearBottom = isPinnedToBottom && !isUserScrolling
-    _ = heightIndex.setHeight(snapshot.totalHeight, at: index)
+    _ = heightIndex.setHeight(normalizedRowHeight(snapshot.totalHeight), at: index)
     NSAnimationContext.runAnimationGroup { ctx in
       ctx.duration = 0
       tableView.noteHeightOfRows(withIndexesChanged: IndexSet(integer: index))
@@ -2139,9 +2163,19 @@ public final class TranscriptTableViewController: NSViewController,
 
   // MARK: - Scroll Notifications & Helpers
 
+  private func normalizedRowHeight(_ raw: CGFloat) -> CGFloat {
+    max(1, ceil(raw))
+  }
+
   private func bottomScrollOffsetY() -> CGFloat {
-    let documentHeight = heightIndex.totalHeight
     let clipHeight = scrollView.contentView.bounds.height
+    let documentHeight: CGFloat
+    if !blocks.isEmpty, tableView.numberOfRows == blocks.count {
+      let lastRowMaxY = tableView.rect(ofRow: blocks.count - 1).maxY
+      documentHeight = lastRowMaxY > 0 ? lastRowMaxY : tableView.frame.height
+    } else {
+      documentHeight = heightIndex.totalHeight
+    }
     return max(-topInset, documentHeight + bottomInset - clipHeight)
   }
 
@@ -2151,7 +2185,10 @@ public final class TranscriptTableViewController: NSViewController,
 
   private func setScrollOffsetImmediate(_ y: CGFloat) {
     isApplyingProgrammaticScroll = true
-    scrollView.contentView.scroll(to: NSPoint(x: 0, y: y))
+    let constrained = scrollView.contentView.constrainBoundsRect(
+      NSRect(origin: NSPoint(x: 0, y: y), size: scrollView.contentView.bounds.size)
+    ).origin
+    scrollView.contentView.scroll(to: constrained)
     scrollView.reflectScrolledClipView(scrollView.contentView)
     isApplyingProgrammaticScroll = false
   }

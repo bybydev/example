@@ -108,6 +108,7 @@ final class DataPortabilityModel {
   private let telemetryRecorder: TelemetryRecorder?
 
   var onConversationsDeleted: (@MainActor () async -> Void)?
+  var onNotificationsCleared: (@MainActor () -> Void)?
   var isBusy = false
   var isMeasuringStorage = false
   var storageReport: BYOKStorageUsageReport?
@@ -263,6 +264,9 @@ final class DataPortabilityModel {
       }
 
       shouldSweepOrphans = true
+      if strategy == .replaceExisting {
+        onNotificationsCleared?()
+      }
       if summary.restoredPrompts {
         preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
           existing: existingDefaultPrompt,
@@ -333,6 +337,7 @@ final class DataPortabilityModel {
     await perform("All conversations deleted.") {
       await chatsModel.stopAllGenerations()
       try await conversations.deleteAllConversations()
+      onNotificationsCleared?()
       shouldSweepOrphans = true
       preferences.clearPinnedConversations()
       await chatsModel.reloadFromStorage()
@@ -391,6 +396,7 @@ final class DataPortabilityModel {
         createBackup: false
       )
       preferences.reset()
+      onNotificationsCleared?()
       return result
     }
   }

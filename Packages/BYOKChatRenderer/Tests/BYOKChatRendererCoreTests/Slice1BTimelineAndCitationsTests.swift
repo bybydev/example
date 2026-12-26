@@ -1,4 +1,6 @@
 import CoreGraphics
+import CoreText
+import Foundation
 import Testing
 
 @testable import BYOKChatRendererCore
@@ -33,7 +35,7 @@ struct Slice1BTimelineAndCitationsTests {
     #expect(payload.usesSummaryWrapper)
     #expect(payload.hasFailures)
     #expect(payload.isOrangeTinted)
-    #expect(payload.primaryIcon == .brain)
+    #expect(payload.primaryIcon == .activity)
     #expect(summary.primary == "Thought for 6s · 2 tool calls")
     #expect(summary.failureNote == "(1 failed)")
   }
@@ -80,14 +82,18 @@ struct Slice1BTimelineAndCitationsTests {
       ],
       isStreaming: true
     )
-    #expect(searchingTimeline.primaryIcon == .globe)
+    #expect(searchingTimeline.primaryIcon == .activity)
     #expect(searchingTimeline.summaryParts().primary == "Searching “CoreText CTRunDelegate”")
   }
 
-  @Test func preservesLockedTimelineHierarchyNestedGuideBarsAndCopyRect() async {
+  @Test func preservesSingleRailHierarchyFlushDetailsAndLinks() async {
     let timeline = TranscriptActivityTimelinePayload(
       steps: [
-        .reasoning(id: "r1", text: "Inspect ConversationShardPersistence before summarizing.", isFinal: false),
+        .reasoning(
+          id: "r1",
+          text: "Inspect ConversationShardPersistence before summarizing.\nVerify atomic shard writes and recovery.",
+          isFinal: false
+        ),
         .toolCall(
           id: "t1",
           displayName: "GitHub · Search Code",
@@ -147,7 +153,7 @@ struct Slice1BTimelineAndCitationsTests {
       Issue.record("Expected .activityTimeline layout payload")
     }
 
-    // 2. Top-level expanded: outer 2pt guide bar appears, all sub-items strictly 1-line collapsed.
+    // 2. Top-level expanded: 1pt connecting line appears, all sub-items strictly 1-line collapsed.
     let wrapperExpanded = await engine.layoutBlock(
       blocks[0],
       containerWidth: 420,
@@ -157,9 +163,17 @@ struct Slice1BTimelineAndCitationsTests {
     #expect(wrapperExpanded.totalHeight > collapsed.totalHeight + 40)
     if case .activityTimeline(let data) = wrapperExpanded.payload {
       #expect(data.outerGuideBarRect != nil)
-      #expect(data.outerGuideBarRect?.width == 2)
+      #expect(data.outerGuideBarRect?.width == 1)
+      #expect(data.outerGuideBarRect?.midX == data.iconRect?.midX)
+      #expect(data.connectingSegments.count == 3)
       #expect(data.steps.count == 3)
       for step in data.steps {
+        #expect(step.nodeRect?.width == 6)
+        #expect(step.nodeRect?.midX == data.iconRect?.midX)
+        #expect(step.titleOrigin.x == data.titleOrigin?.x)
+        if let node = step.nodeRect {
+          #expect(data.connectingSegments.allSatisfy { !$0.intersects(node) })
+        }
         #expect(!step.isExpanded)
         #expect(step.nestedGuideBarRect == nil)
         #expect(step.detailFrame == nil)
@@ -168,8 +182,8 @@ struct Slice1BTimelineAndCitationsTests {
       Issue.record("Expected .activityTimeline layout payload")
     }
 
-    // 3. Sub-items expanded: nested 2pt guide bars appear on EVERY expanded child,
-    //    reasoning shows inline Copy rect, and web search extracts clickable link hit rects.
+    // 3. Sub-items expanded: single 1pt rail only (no inner bar), details flush under title,
+    //    reasoning expands directly without Copy/Expand buttons, and rail extends beside the last expanded step.
     let childExpanded = await engine.layoutBlock(
       blocks[0],
       containerWidth: 420,
@@ -183,26 +197,386 @@ struct Slice1BTimelineAndCitationsTests {
 
       let reasoningStep = data.steps[0]
       #expect(reasoningStep.isExpanded)
-      #expect(reasoningStep.nestedGuideBarRect?.width == 2)
-      #expect(reasoningStep.nestedGuideBarRect?.minX == 30)
-      #expect(reasoningStep.copyButtonRect != nil)
-      #expect(reasoningStep.expandButtonRect != nil)
-      #expect(reasoningStep.copyText == "Inspect ConversationShardPersistence before summarizing.")
+      #expect(reasoningStep.nestedGuideBarRect == nil)
+      #expect(reasoningStep.titleOrigin.x == data.titleOrigin?.x)
+      #expect(reasoningStep.copyButtonRect == nil)
+      #expect(reasoningStep.expandButtonRect == nil)
+      #expect(reasoningStep.detailExpandHitRects.isEmpty)
 
       let toolStep = data.steps[1]
       #expect(toolStep.isExpanded)
-      #expect(toolStep.nestedGuideBarRect?.width == 2)
+      #expect(toolStep.nestedGuideBarRect == nil)
+      #expect(toolStep.detailOrigin?.x == toolStep.titleOrigin.x)
       #expect(toolStep.expandButtonRect != nil)
       #expect(toolStep.detailFrame != nil)
 
       let webStep = data.steps[2]
       #expect(webStep.isExpanded)
-      #expect(webStep.nestedGuideBarRect?.width == 2)
+      #expect(webStep.nestedGuideBarRect == nil)
+      #expect(webStep.detailOrigin?.x == webStep.titleOrigin.x)
+      if let railMaxY = data.outerGuideBarRect?.maxY, let nodeMaxY = webStep.nodeRect?.maxY {
+        #expect(railMaxY > nodeMaxY)
+      } else {
+        Issue.record("Expected outer rail to extend past the last expanded node")
+      }
+      #expect(data.connectingSegments.count == 4)
       #expect(webStep.detailLinkHitRects.count == 1)
       #expect(webStep.detailLinkHitRects[0].urlString == "https://developer.apple.com/documentation/coretext")
     } else {
       Issue.record("Expected .activityTimeline layout payload")
     }
+  }
+
+  private func layoutTimeline(
+    _ steps: [TranscriptActivityStep],
+    streaming: Bool = false,
+    expanded: Set<String> = [],
+    showAllSteps: Bool = false,
+    containerWidth: CGFloat = 280
+  ) async throws -> ActivityTimelineLayoutData {
+    let message = TranscriptInputMessage(
+      id: "activity", role: .assistant, markdown: "",
+      activityTimeline: TranscriptActivityTimelinePayload(steps: steps, isStreaming: streaming)
+    )
+    let block = try #require(TranscriptFlattener.flatten([message]).first)
+    let snapshot = await TranscriptLayoutEngine().layoutBlock(
+      block,
+      containerWidth: containerWidth,
+      theme: .defaultLight,
+      displayState: BlockDisplayState(
+        isExpanded: steps.count > 1,
+        expandedStepIDs: expanded,
+        isShowingAllTimelineSteps: showAllSteps
+      )
+    )
+    guard case .activityTimeline(let data) = snapshot.payload else {
+      throw TimelineError.missingTimeline
+    }
+    return data
+  }
+
+  private enum TimelineError: Error { case missingTimeline }
+
+  @Test func reasoningCollapsesBlankParagraphsOnlyForInlineDisplay() async throws {
+    let raw = "\r\nFirst\r\n \t\r\n\r\nSecond\nThird\n\n"
+    let compact = "First\nSecond\nThird"
+    #expect(CoreTextLayouter.reasoningDisplayText(raw) == compact)
+    #expect(CoreTextLayouter.reasoningDisplayText(" \n\t\n") == "")
+    let original = try await layoutTimeline([.reasoning(id: "r", text: raw, isFinal: true)], expanded: ["r"])
+    let normalized = try await layoutTimeline([.reasoning(id: "r", text: compact, isFinal: true)], expanded: ["r"])
+    let step = try #require(original.steps.first)
+    let detail = try #require(step.detailFrame)
+    #expect(detail.size.height == normalized.steps.first?.detailFrame?.size.height)
+    #expect(step.copyButtonRect == nil)
+    #expect(step.expandText == raw)
+  }
+
+  @Test func reasoningPreservesCodeSpacing() {
+    let fenced = "````swift\nlet x = 1\n\n```\n \t\nprint(x)\n````"
+    let indented = "    first()\n\n    second()"
+    let streaming = "~~~js\nlet x = 1\n\nconsole.log(x)"
+    let raw = "Start\n\n\(fenced)\n\n\(indented)\n\n\(streaming)"
+    #expect(CoreTextLayouter.reasoningDisplayText(raw) == "Start\n\(fenced)\n\(indented)\n\(streaming)")
+  }
+
+  @Test func standaloneReasoningKeepsOneSparkleSlot() async throws {
+    let steps: [TranscriptActivityStep] = [.reasoning(id: "r", text: "Inspect", isFinal: true)]
+    let live = try await layoutTimeline(steps, streaming: true)
+    let complete = try await layoutTimeline(steps, expanded: ["r"])
+    #expect(!live.usesSummaryWrapper)
+    #expect(live.connectingSegments.isEmpty)
+    #expect(live.headerIconRect?.width == 14)
+    #expect(live.headerIconRect == complete.headerIconRect)
+    #expect(live.steps.first?.icon == .activity)
+    #expect(TimelineMotion(timeline: live, theme: .defaultLight)?.sparkle == live.headerIconRect)
+    #expect(TimelineMotion(timeline: complete, theme: .defaultLight) == nil)
+    #expect(complete.steps.first?.nestedGuideBarRect == nil)
+    #expect(complete.outerGuideBarRect?.width == 1)
+    #expect(complete.outerGuideBarRect?.midX == complete.headerIconRect?.midX)
+    #expect(complete.connectingSegments.count == 1)
+    #expect(complete.steps.first?.detailOrigin?.x == complete.steps.first?.titleOrigin.x)
+  }
+
+  @Test func approvalStopsRotationWhileOtherRunningNodesStillPulse() async throws {
+    let running = TranscriptActivityStep.activeToolCall(
+      id: "a", displayName: "Read File", argumentsJSON: "{}", waitingForApproval: false
+    )
+    let waiting = TranscriptActivityStep.activeToolCall(
+      id: "b", displayName: "Update File", argumentsJSON: "{}", waitingForApproval: true
+    )
+    let single = try await layoutTimeline([waiting], streaming: true)
+    #expect(single.primaryIcon == .handRaised)
+    #expect(TimelineMotion(timeline: single, theme: .defaultLight) == nil)
+
+    let mixed = try await layoutTimeline([running, waiting], streaming: true)
+    let motion = try #require(TimelineMotion(timeline: mixed, theme: .defaultLight))
+    #expect(motion.sparkle == nil)
+    #expect(motion.centers.count == 1)
+    #expect(motion.centers.first == mixed.steps.first?.nodeCenterRect)
+    #expect(mixed.steps.last?.isOrangeTinted == true)
+    #expect(mixed.steps.first?.nodeRect?.width == 8)
+
+    let both = try await layoutTimeline([
+      running, .activeToolCall(id: "b", displayName: "Update File", argumentsJSON: "{}", waitingForApproval: false),
+    ], streaming: true)
+    let resumed = try #require(TimelineMotion(timeline: both, theme: .defaultLight))
+    #expect(resumed.sparkle == both.headerIconRect)
+    #expect(resumed.centers.count == 2)
+  }
+
+  @Test func narrationHasNoNodeAndLongFailureReservesActions() async throws {
+    let before = TranscriptActivityStep.narration(id: "before", text: "Starting.")
+    let after = TranscriptActivityStep.narration(id: "after", text: "Finished.")
+    let narration = try await layoutTimeline([before, after])
+    #expect(narration.outerGuideBarRect == nil)
+    #expect(narration.connectingSegments.isEmpty)
+
+    let failed = TranscriptActivityStep.toolCall(
+      id: "tool", displayName: String(repeating: "Long tool name ", count: 10),
+      argumentsJSON: "{}", resultJSON: "Denied", isError: true, roundNote: ""
+    )
+    let data = try await layoutTimeline([before, failed, after], expanded: ["tool"])
+    let tool = try #require(data.steps.first { $0.stepID == "tool" })
+    #expect(data.connectingSegments.count == 2)
+    if let railMaxY = data.outerGuideBarRect?.maxY, let nodeMaxY = tool.nodeRect?.maxY {
+      #expect(railMaxY > nodeMaxY)
+    } else {
+      Issue.record("Expected outer rail to extend alongside expanded final node")
+    }
+    #expect(data.steps.first?.titleOrigin.x == tool.titleOrigin.x)
+    #expect(tool.isOrangeTinted)
+    #expect(tool.statusText == "Failed")
+    #expect(tool.statusIconRect != nil)
+    #expect(tool.chevronOrigin != nil)
+    let expand = try #require(tool.expandButtonRect)
+    #expect(expand.maxX <= 280 - 18)
+    #expect(expand.minX > tool.headerRect.maxX)
+  }
+
+  @Test func embeddedReasoningUsesExcerptAsTitleAndClipsLongThoughts() async throws {
+    let shortThought = TranscriptActivityStep.reasoning(
+      id: "r-short",
+      text: "Summarize the findings.",
+      isFinal: false
+    )
+    let mediumThought = TranscriptActivityStep.reasoning(
+      id: "r-med",
+      text: "## Check permissions\nVerify branch protection before updating.",
+      isFinal: false
+    )
+    let longText = (1...16).map { "Reasoning step \($0) inspecting persistence guarantees." }.joined(separator: "\n")
+    let longThought = TranscriptActivityStep.reasoning(
+      id: "r-long",
+      text: longText,
+      isFinal: false
+    )
+
+    let collapsed = try await layoutTimeline([shortThought, mediumThought, longThought], containerWidth: 380)
+    let cShort = try #require(collapsed.steps.first { $0.stepID == "r-short" })
+    let cMed = try #require(collapsed.steps.first { $0.stepID == "r-med" })
+    let cLong = try #require(collapsed.steps.first { $0.stepID == "r-long" })
+    #expect(cShort.titleText == "Summarize the findings.")
+    #expect(!cShort.isExpandable)
+    #expect(cShort.chevronOrigin == nil)
+    #expect(cMed.titleText == "Check permissions Verify branch protection before updating.")
+    #expect(cMed.isExpandable)
+    #expect(cMed.chevronOrigin != nil)
+    #expect(cLong.isExpandable)
+    #expect(collapsed.outerGuideBarRect?.maxY == cLong.nodeRect?.midY)
+
+    let expanded = try await layoutTimeline(
+      [shortThought, mediumThought, longThought],
+      expanded: ["r-med", "r-long"],
+      containerWidth: 380
+    )
+    let eMed = try #require(expanded.steps.first { $0.stepID == "r-med" })
+    let eLong = try #require(expanded.steps.first { $0.stepID == "r-long" })
+    #expect(eMed.isExpanded)
+    #expect(eMed.nestedGuideBarRect == nil)
+    #expect(eMed.copyButtonRect == nil)
+    #expect(eMed.expandButtonRect == nil)
+    #expect(eMed.detailExpandHitRects.isEmpty)
+    #expect(eLong.isExpanded)
+    #expect(eLong.detailExpandHitRects.count == 1)
+    #expect(eLong.expandText == longText)
+    if let railMaxY = expanded.outerGuideBarRect?.maxY, let nodeMaxY = eLong.nodeRect?.maxY {
+      #expect(railMaxY > nodeMaxY)
+    } else {
+      Issue.record("Expected outer rail to extend alongside expanded final reasoning step")
+    }
+  }
+
+  @Test func foldsLongRunsWhilePinningFailuresActiveStepsAndTail() async throws {
+    let atThreshold: [TranscriptActivityStep] = (0..<CoreTextLayouter.timelineFoldThreshold).map { i in
+      .toolCall(
+        id: "s\(i)", displayName: "GitHub · Read File",
+        argumentsJSON: #"{"path":"File\#(i).swift"}"#, resultJSON: "{}", isError: false, roundNote: ""
+      )
+    }
+    let notFolded = try await layoutTimeline(atThreshold)
+    #expect(notFolded.foldRows.isEmpty)
+    #expect(notFolded.hiddenStepCount == 0)
+    #expect(notFolded.steps.count == CoreTextLayouter.timelineFoldThreshold)
+
+    // 14 steps with a failure at index 4 (earlier in the run) and a running step at index 13.
+    var longSteps: [TranscriptActivityStep] = (0..<13).map { i in
+      .toolCall(
+        id: "t\(i)",
+        displayName: "GitHub · Read File",
+        argumentsJSON: #"{"path":"Sources/File\#(i).swift"}"#,
+        resultJSON: #"{"ok":true}"#,
+        isError: i == 4,
+        roundNote: ""
+      )
+    }
+    longSteps.append(
+      .activeToolCall(
+        id: "t13",
+        displayName: "GitHub · Search Code",
+        argumentsJSON: #"{"query":"TimelineMotion"}"#,
+        waitingForApproval: false
+      )
+    )
+
+    let folded = try await layoutTimeline(longSteps, streaming: true)
+    #expect(folded.foldRows.count == 2)
+    #expect(folded.foldRows[0].hiddenCount == 4)
+    #expect(folded.foldRows[0].labelText == "Show 4 earlier steps")
+    #expect(folded.foldRows[1].hiddenCount == 5)
+    #expect(folded.foldRows[1].labelText == "Show 5 hidden steps")
+    #expect(folded.hiddenStepCount == 9)
+    #expect(folded.steps.map(\.stepID) == ["t4", "t10", "t11", "t12", "t13"])
+
+    for foldRow in folded.foldRows {
+      #expect(foldRow.markerRect.midX == folded.iconRect?.midX)
+      #expect(foldRow.labelOrigin.x == folded.titleOrigin?.x)
+      #expect(folded.connectingSegments.allSatisfy { !$0.intersects(foldRow.markerRect) })
+    }
+    #expect(folded.outerGuideBarRect?.maxY == folded.steps.last?.nodeRect?.midY)
+
+    let expandedAll = try await layoutTimeline(longSteps, streaming: true, showAllSteps: true)
+    #expect(expandedAll.foldRows.isEmpty)
+    #expect(expandedAll.hiddenStepCount == 0)
+    #expect(expandedAll.steps.count == 14)
+
+    let collapsedState = BlockDisplayState(isExpanded: true, isShowingAllTimelineSteps: false)
+    let allState = BlockDisplayState(isExpanded: true, isShowingAllTimelineSteps: true)
+    #expect(collapsedState.stateHash != allState.stateHash)
+  }
+
+  @Test func extractsConciseOneLineToolHintsAndPreservesNarrowFailureControls() async throws {
+    #expect(
+      CoreTextLayouter.toolArgumentHint(
+        from: #"{"file_path":"/Users/dev/BYOKchat/Core/ChatRuntime.swift"}"#,
+        displayName: "Read File"
+      ) == "Core/ChatRuntime.swift"
+    )
+    #expect(
+      CoreTextLayouter.toolArgumentHint(
+        from: #"{"url":"https://www.developer.apple.com/documentation/coretext"}"#,
+        displayName: "Fetch URL"
+      ) == "developer.apple.com"
+    )
+    #expect(
+      CoreTextLayouter.toolArgumentHint(
+        from: #"{"query":"ConversationShardPersistence\n  atomic"}"#,
+        displayName: "Search Code"
+      ) == "ConversationShardPersistence atomic"
+    )
+    #expect(CoreTextLayouter.toolArgumentHint(from: "{not valid json", displayName: "Tool") == nil)
+    #expect(CoreTextLayouter.toolArgumentHint(from: "{}", displayName: "Tool") == nil)
+
+    let failed = TranscriptActivityStep.toolCall(
+      id: "narrow-fail",
+      displayName: "GitHub · Update File",
+      argumentsJSON: #"{"file_path":"Sources/BYOKchatProviderCore/ChatRuntime.swift"}"#,
+      resultJSON: #"{"message":"Protected branch"}"#,
+      isError: true,
+      roundNote: ""
+    )
+    let data = try await layoutTimeline(
+      [.reasoning(id: "r0", text: "Check branch.", isFinal: false), failed],
+      expanded: ["narrow-fail"],
+      containerWidth: 260
+    )
+    let tool = try #require(data.steps.first { $0.stepID == "narrow-fail" })
+    #expect(tool.subtitleText == "ChatRuntime.swift")
+    #expect(tool.statusIconRect != nil)
+    #expect(tool.chevronOrigin != nil)
+    let expand = try #require(tool.expandButtonRect)
+    #expect(expand.maxX <= 260 - 18)
+    #expect(expand.minX > tool.headerRect.maxX)
+  }
+
+  @Test func truncatesLargeInlinePayloadsWhilePreservingFullExpandText() async throws {
+    let shortResult = #"{"matches":3}"#
+    let shortPreview = CoreTextLayouter.truncatedPayloadPreview(shortResult)
+    #expect(!shortPreview.isTruncated)
+    #expect(shortPreview.preview == shortResult)
+
+    let manyLines = (1...40).map { #"  "line_\#($0)": "value""# }.joined(separator: "\n")
+    let linePreview = CoreTextLayouter.truncatedPayloadPreview(manyLines)
+    #expect(linePreview.isTruncated)
+    #expect(linePreview.omittedLineCount == 40 - CoreTextLayouter.timelinePayloadMaxLines)
+
+    let hugeMinified = #"{"blob":""# + String(repeating: "a", count: 3_000) + #""}"#
+    let charPreview = CoreTextLayouter.truncatedPayloadPreview(hugeMinified)
+    #expect(charPreview.isTruncated)
+    #expect(charPreview.preview.count <= CoreTextLayouter.timelinePayloadMaxCharacters)
+
+    let tool = TranscriptActivityStep.toolCall(
+      id: "big",
+      displayName: "GitHub · Read File",
+      argumentsJSON: #"{"path":"Huge.json"}"#,
+      resultJSON: manyLines,
+      isError: false,
+      roundNote: ""
+    )
+    let active = TranscriptActivityStep.activeToolCall(
+      id: "active-big",
+      displayName: "Shell · Run",
+      argumentsJSON: hugeMinified,
+      waitingForApproval: false
+    )
+    let data = try await layoutTimeline([tool, active], streaming: true, expanded: ["big", "active-big"])
+    let bigStep = try #require(data.steps.first { $0.stepID == "big" })
+    let activeStep = try #require(data.steps.first { $0.stepID == "active-big" })
+    #expect(bigStep.expandText?.contains("line_40") == true)
+    #expect(bigStep.detailExpandHitRects.count == 1)
+    #expect(activeStep.expandButtonRect != nil)
+    #expect(activeStep.expandText?.contains(hugeMinified) == true)
+    #expect(activeStep.detailExpandHitRects.count == 1)
+  }
+
+  @Test func prettyPrintsValidJSONAndAppliesMutedHighlightingWithoutTouchingPlainText() {
+    let pretty = CoreTextLayouter.prettyPrintedJSONIfValid(#"{"b":2,"a":"https://swift.org","ok":true}"#)
+    #expect(pretty.contains("\n"))
+    #expect(pretty.contains(#""a" : "https://swift.org""#))
+    #expect(!pretty.contains(#"\/"#))
+    #expect(CoreTextLayouter.prettyPrintedJSONIfValid("plain error text") == "plain error text")
+
+    let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    let baseColor = TranscriptTheme.defaultLight.textPrimaryRGBA.cgColor
+    let attr = NSMutableAttributedString(
+      string: pretty,
+      attributes: [colorKey: baseColor]
+    )
+    CoreTextLayouter.applyMutedJSONHighlighting(to: attr, theme: .defaultLight)
+
+    var distinctColors = Set<String>()
+    attr.enumerateAttribute(
+      colorKey,
+      in: NSRange(location: 0, length: attr.length),
+      options: []
+    ) { value, _, _ in
+      guard let value else { return }
+      let cgColor = value as! CGColor
+      if let comps = cgColor.components {
+        distinctColors.insert(comps.map { String(format: "%.2f", $0) }.joined(separator: ","))
+      }
+    }
+    // Keys, strings, literals, and punctuation produce distinct muted colors.
+    #expect(distinctColors.count >= 4)
   }
 
   @Test func extractsInlineCitationChipsAndEmitsMessageActionsBlock() async {
@@ -393,7 +767,8 @@ struct Slice1BTimelineAndCitationsTests {
     let thinkingSnap = await engine.layoutBlock(thinkingBlocks[0], containerWidth: 420, theme: .defaultLight)
     if case .messageError(let data) = thinkingSnap.payload {
       #expect(data.kind == .streamingPlaceholder)
-      #expect(data.iconRect != nil)
+      #expect(data.iconRect?.width == 14)
+      #expect(TimelineMotion(placeholder: data, theme: .defaultLight)?.sparkle == data.iconRect)
     } else {
       Issue.record("Expected .streamingPlaceholder layout")
     }

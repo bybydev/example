@@ -206,6 +206,7 @@ struct AppStartupFailureView: View {
           environment: model.storageEnvironment,
           telemetryRecorder: model.telemetryRecorder
         )
+        model.notifications.clearAllNotifications()
         isWorking = false
         restartApp()
       } catch {

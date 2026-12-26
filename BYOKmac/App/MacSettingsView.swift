@@ -32,7 +32,8 @@ struct MacSettingsView: View {
           ) {
             MacGeneralSettingsView(
               preferences: model.preferences,
-              quickChat: model.quickChat
+              quickChat: model.quickChat,
+              notifications: model.notifications
             )
           }
         }
@@ -340,8 +341,11 @@ struct MacSettingsButtonStyle: ButtonStyle {
 private struct MacGeneralSettingsView: View {
   @Bindable var preferences: MacPreferencesModel
   @Bindable var quickChat: MacQuickChatModel
+  @Bindable var notifications: MacNotificationCoordinator
 
   @Environment(\.macAppTheme) private var theme
+  @State private var isUpdatingNotificationPermission = false
+  @State private var showNotificationsConfigSheet = false
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
@@ -432,6 +436,74 @@ private struct MacGeneralSettingsView: View {
         }
       }
 
+      MacSettingsCard {
+        VStack(alignment: .leading, spacing: 8) {
+          VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+              Text("Allow notifications")
+                .foregroundStyle(theme.textPrimary)
+              Spacer()
+              if notifications.isEffectivelyEnabled {
+                Button("Configure…") {
+                  showNotificationsConfigSheet = true
+                }
+                .buttonStyle(MacSettingsButtonStyle())
+              }
+              Toggle(
+                "Allow notifications",
+                isOn: Binding(
+                  get: { notifications.isEffectivelyEnabled },
+                  set: { enabled in
+                    guard !isUpdatingNotificationPermission else { return }
+                    isUpdatingNotificationPermission = true
+                    Task { @MainActor in
+                      defer { isUpdatingNotificationPermission = false }
+                      await notifications.setNotificationsEnabled(enabled)
+                    }
+                  }
+                )
+              )
+              .labelsHidden()
+              .toggleStyle(.switch)
+              .tint(theme.accent)
+              .disabled(isUpdatingNotificationPermission)
+            }
+
+            Text("Notify when a reply finishes, fails, or needs input while you're in another chat or app.")
+              .font(.caption)
+              .foregroundStyle(theme.textSecondary)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+
+          if notifications.isDenied {
+            MacSettingsDivider()
+
+            HStack(spacing: 8) {
+              Label(
+                "Notifications are off in System Settings.",
+                systemImage: "exclamationmark.triangle.fill"
+              )
+              .font(.caption)
+              .foregroundStyle(.orange)
+              .fixedSize(horizontal: false, vertical: true)
+
+              Spacer(minLength: 8)
+
+              Button("Open System Settings") {
+                notifications.openSystemNotificationSettings()
+              }
+              .buttonStyle(MacSettingsButtonStyle())
+            }
+          }
+        }
+      }
+      .task {
+        await notifications.refreshAuthorizationStatus()
+      }
+      .sheet(isPresented: $showNotificationsConfigSheet) {
+        MacNotificationsConfigSheet(preferences: preferences)
+      }
+
       if MacAppAnalytics.isFeatureEnabled {
         MacSettingsCard {
           VStack(alignment: .leading, spacing: 4) {
@@ -458,6 +530,57 @@ private struct MacGeneralSettingsView: View {
     }
     .padding(.top, 8)
     .padding(.bottom, 4)
+  }
+}
+
+private struct MacNotificationsConfigSheet: View {
+  @Bindable var preferences: MacPreferencesModel
+
+  @Environment(\.dismiss) private var dismiss
+  @Environment(\.macAppTheme) private var theme
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      Text("Notifications")
+        .font(.headline)
+        .foregroundStyle(theme.textPrimary)
+
+      MacSettingsCard {
+        VStack(alignment: .leading, spacing: 10) {
+          toggleRow("Response ready", isOn: $preferences.notifyOnTurnCompleted)
+          MacSettingsDivider()
+          toggleRow("Tool approval or input needed", isOn: $preferences.notifyOnActionRequired)
+          MacSettingsDivider()
+          toggleRow("Response failed", isOn: $preferences.notifyOnTurnFailed)
+          MacSettingsDivider()
+          toggleRow("Play sound", isOn: $preferences.notificationSoundEnabled)
+        }
+      }
+
+      HStack {
+        Spacer()
+        Button("Done") {
+          dismiss()
+        }
+        .keyboardShortcut(.defaultAction)
+        .buttonStyle(MacSettingsButtonStyle())
+      }
+    }
+    .padding(18)
+    .frame(width: 360)
+    .background(theme.canvas)
+  }
+
+  private func toggleRow(_ title: String, isOn: Binding<Bool>) -> some View {
+    HStack {
+      Text(title)
+        .foregroundStyle(theme.textPrimary)
+      Spacer()
+      Toggle(title, isOn: isOn)
+        .labelsHidden()
+        .toggleStyle(.switch)
+        .tint(theme.accent)
+    }
   }
 }
 

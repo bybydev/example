@@ -1,6 +1,11 @@
-# Live Context-Fill Meter Plan
+# Proposal: Live Context-Fill Meter
 
-> **Status:** Proposal / Design Draft — not yet implemented.
+> [!WARNING]
+> **Unapproved Design Proposal — Not Implemented / Not Committed Roadmap.**
+> This document explores a *proposed* live context-fill meter for `BYOKchatProviderCore`, macOS (`BYOKmac`), and iOS (`BYOKchat`). None of the proposed meter UI or live-estimation APIs exist today or are guaranteed to ship.
+> **For AI agents and contributors:** Do **not** treat anything in this file as current behavior, established fact, or a committed future feature set when making decisions elsewhere in this repository. Always verify against the actual source code.
+
+> **Status:** Proposal only (design draft — not implemented).
 > **Scope:** Shared core (`BYOKchatProviderCore`), plus platform-specific UX options for macOS (`BYOKmac`) and iOS (`BYOKchat`).
 
 ---
@@ -18,16 +23,16 @@
 
 Most of the underlying calculation and post-turn reporting already exists:
 
-- **Context budgeting & estimation:** `ChatContextBuilder` ([ChatContextBuilder.swift](../Sources/BYOKchatProviderCore/ChatContextBuilder.swift)) already handles:
+- **Context budgeting & estimation:** `ChatContextBuilder` ([ChatContextBuilder.swift](../../Sources/BYOKchatProviderCore/ChatContextBuilder.swift)) already handles:
   - `contextWindow` and `contextWindowKind` (`.combined` vs `.inputOnly`),
   - output token reserve (`ChatContextPolicy.outputReserve`) and safety margin,
   - byte/scalar heuristic token estimation (`estimateTokens(_:)`) for messages, reasoning, attachments (including unhydrated metadata-only rows), MCP tool definitions, tool calls/results, and provider continuations,
   - contiguous turn dropping (`omittedMessageCount`) and overflow detection (`ProviderError.contextWindowExceeded`).
-- **Model metadata:** `ModelCatalog` ([ModelCatalog.swift](../Sources/BYOKchatProviderCore/ModelCatalog.swift)) and provider discovery provide `contextWindow`, `contextWindowKind`, and `maxOutputTokens` when known.
-- **Post-turn context analytics:** `ConversationContextUsage` ([UsageAnalytics.swift](../Sources/BYOKchatProviderCore/UsageAnalytics.swift)) computes latest-turn fill using actual provider-reported `inputTokens` (falling back to `contextBuilt` telemetry estimates) and renders a **Context Window** card in:
-  - iOS: `ConversationAnalyticsView.contextWindowCard` ([ConversationAnalyticsView.swift](../BYOKchat/Features/Chats/ConversationAnalyticsView.swift))
-  - macOS: `MacAnalyticsView.contextWindowCard` ([MacAnalyticsView.swift](../BYOKmac/App/MacAnalyticsView.swift))
-- **Post-truncation warning:** Both iOS ([ChatView+Content.swift](../BYOKchat/Features/Chats/ChatView+Content.swift)) and macOS ([MacChatPaneView.swift](../BYOKmac/App/MacChatPaneView.swift)) already show an omitted-messages banner *after* `conversation.lastContextOmittedMessageCount > 0`.
+- **Model metadata:** `ModelCatalog` ([ModelCatalog.swift](../../Sources/BYOKchatProviderCore/ModelCatalog.swift)) and provider discovery provide `contextWindow`, `contextWindowKind`, and `maxOutputTokens` when known.
+- **Post-turn context analytics:** `ConversationContextUsage` ([UsageAnalytics.swift](../../Sources/BYOKchatProviderCore/UsageAnalytics.swift)) computes latest-turn fill using actual provider-reported `inputTokens` (falling back to `contextBuilt` telemetry estimates) and renders a **Context Window** card in:
+  - iOS: `ConversationAnalyticsView.contextWindowCard` ([ConversationAnalyticsView.swift](../../BYOKchat/Features/Chats/ConversationAnalyticsView.swift))
+  - macOS: `MacAnalyticsView.contextWindowCard` ([MacAnalyticsView.swift](../../BYOKmac/App/MacAnalyticsView.swift))
+- **Post-truncation warning:** Both iOS ([ChatView+Content.swift](../../BYOKchat/Features/Chats/ChatView+Content.swift)) and macOS ([MacChatPaneView.swift](../../BYOKmac/App/MacChatPaneView.swift)) already show an omitted-messages banner *after* `conversation.lastContextOmittedMessageCount > 0`.
 
 ### What's Missing Today
 Users currently get **reactive** feedback (after sending, or by opening Chat Analytics), not **proactive** feedback while composing, attaching files, enabling MCP tools, or switching to a smaller-window model.
@@ -44,7 +49,7 @@ Users currently get **reactive** feedback (after sending, or by opening Chat Ana
 ### Risks & Pitfalls
 1. **Heuristic drift vs. provider truth:** `ChatContextBuilder.estimateTokens` is an approximation (~4 ASCII bytes/token; fixed `1,024` / `2,048` token estimates for binary images/files). If the live meter shows a hyper-precise number that jumps sharply once real `inputTokens` come back, users lose trust in it.
 2. **Unknown context windows:** Custom OpenAI-compatible and local models frequently have `contextWindow == nil`, leaving no valid denominator for a percentage bar.
-3. **Visual noise in short chats:** Most everyday chats stay at 1–5% of a 128k–1M window. A permanent gauge competes for space—especially in iOS's compact composer bottom bar ([ChatInputComposer.swift](../BYOKchat/Features/Chats/ChatInputComposer.swift)).
+3. **Visual noise in short chats:** Most everyday chats stay at 1–5% of a 128k–1M window. A permanent gauge competes for space—especially in iOS's compact composer bottom bar ([ChatInputComposer.swift](../../BYOKchat/Features/Chats/ChatInputComposer.swift)).
 4. **Main-thread typing lag:** Re-running full `ChatContextBuilder.build` across a large conversation on every keystroke will hurt typing responsiveness.
 5. **Low utility without a next action:** Showing "86% full" is frustrating unless clicking/tapping it helps the user do something about it.
 
@@ -102,7 +107,7 @@ Split live estimation into a **settled baseline** + an **incremental draft delta
 
 ### 5.1 macOS (`BYOKmac`)
 - **Placement options:**
-  1. **Composer footer** (next to model/tools pills in [MacChatPaneView.swift](../BYOKmac/App/MacChatPaneView.swift)) — closest to where the user types, attaches files, and switches models.
+  1. **Composer footer** (next to model/tools pills in [MacChatPaneView.swift](../../BYOKmac/App/MacChatPaneView.swift)) — closest to where the user types, attaches files, and switches models.
   2. **Chat header** (`MacChatHeader`) — keeps the composer uncluttered, though slightly farther from typing focus.
 - **Visual form:** Small 14–16pt circular progress ring + optional compact `%` (e.g., `42%`), appearing once a chat has messages or a non-trivial draft/attachment.
 - **Popover on click (or hover tooltip + click):**
@@ -117,8 +122,8 @@ Split live estimation into a **settled baseline** + an **incremental draft delta
   - **Option A — Threshold-gated (Recommended):** Hidden during normal short chats; appears only when `fill >= 50–60%`, `projectedOmittedMessageCount > 0`, `wouldExceedBudget`, or large attachments push usage significantly.
   - **Option B — Always visible (tiny ring):** Always visible in the expanded composer row or navigation subtitle once the chat has messages.
   - **Option C — Opt-in preference:** Toggle in Settings ("Show Context Meter").
-- **Placement:** Small ring/pill either above the composer (when warning/overflowing, similar to a compact status strip) or tucked into the expanded composer bar next to the target pill in [ChatInputComposer.swift](../BYOKchat/Features/Chats/ChatInputComposer.swift).
-- **Tap action:** Opens a compact breakdown sheet/popover or routes straight to `ConversationAnalyticsView` ([ConversationAnalyticsView.swift](../BYOKchat/Features/Chats/ConversationAnalyticsView.swift)).
+- **Placement:** Small ring/pill either above the composer (when warning/overflowing, similar to a compact status strip) or tucked into the expanded composer bar next to the target pill in [ChatInputComposer.swift](../../BYOKchat/Features/Chats/ChatInputComposer.swift).
+- **Tap action:** Opens a compact breakdown sheet/popover or routes straight to `ConversationAnalyticsView` ([ConversationAnalyticsView.swift](../../BYOKchat/Features/Chats/ConversationAnalyticsView.swift)).
 
 ---
 
@@ -126,7 +131,7 @@ Split live estimation into a **settled baseline** + an **incremental draft delta
 
 - **Omitted-messages banner:** Today's post-send omitted banner can remain as an explicit notification after truncation occurs, or be consolidated into the meter's warning state so users don't see duplicate warnings.
 - **Pairs well with future features:**
-  - **Forking** ([forking.md](./forking.md)): Starting a fresh branch or switching to a larger-context model straight from the meter popover.
+  - **Forking** ([forking-proposal.md](./forking-proposal.md)): Starting a fresh branch or switching to a larger-context model straight from the meter popover.
   - **Conversation compaction / summarization (future):** A live meter is the natural entry point for a "Summarize & continue in new chat" action when fill crosses ~80%.
 
 ---

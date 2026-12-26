@@ -71,7 +71,7 @@ struct LibraryQuickLookView: UIViewControllerRepresentable {
     let controller = DismissibleQuickLookController()
     controller.dataSource = context.coordinator
     controller.onDismiss = onDismiss
-    return UINavigationController(rootViewController: controller)
+    return QuickLookNavigationController(rootViewController: controller)
   }
 
   func updateUIViewController(_ navigation: UINavigationController, context: Context) {
@@ -81,20 +81,83 @@ struct LibraryQuickLookView: UIViewControllerRepresentable {
     if context.coordinator.update(files: files) {
       controller.reloadData()
     }
+    controller.ensureCloseButton()
   }
 
   func makeCoordinator() -> Coordinator { Coordinator(files: files) }
 
-  /// Quick Look adds its own Done button only when presented modally by UIKit;
-  /// inside a SwiftUI sheet it is a child controller, so supply one on the left
-  /// to preserve QuickLook's native right-side Share/Markup buttons.
+  /// Prevents QuickLook's single-tap chrome toggle from hiding the top bar and
+  /// stranding the user without a close button inside a SwiftUI sheet.
+  private final class QuickLookNavigationController: UINavigationController {
+    override func setNavigationBarHidden(_ hidden: Bool, animated: Bool) {
+      super.setNavigationBarHidden(false, animated: false)
+    }
+
+    override var isNavigationBarHidden: Bool {
+      get { super.isNavigationBarHidden }
+      set { super.isNavigationBarHidden = false }
+    }
+  }
+
+  /// Quick Look adds its own Done button only when presented modally by UIKit,
+  /// and its remote preview extension asynchronously resets `navigationItem.leftBarButtonItems`
+  /// after load, search, or reload. Re-pin a consistent Close (`xmark`) button whenever
+  /// QuickLook modifies the navigation bar while preserving right-side Share/Markup controls.
   final class DismissibleQuickLookController: QLPreviewController {
     var onDismiss: (() -> Void)?
 
+    private lazy var closeButton = UIBarButtonItem(
+      barButtonSystemItem: .close,
+      target: self,
+      action: #selector(done)
+    )
+    private var leftItemObservation: NSKeyValueObservation?
+    private var leftItemsObservation: NSKeyValueObservation?
+    private var isEnforcingCloseButton = false
+
     override func viewDidLoad() {
       super.viewDidLoad()
-      navigationItem.leftBarButtonItem = UIBarButtonItem(
-        barButtonSystemItem: .done, target: self, action: #selector(done))
+      ensureCloseButton()
+      leftItemObservation = navigationItem.observe(\.leftBarButtonItem, options: [.new]) { [weak self] _, _ in
+        Task { @MainActor [weak self] in
+          self?.ensureCloseButton()
+        }
+      }
+      leftItemsObservation = navigationItem.observe(\.leftBarButtonItems, options: [.new]) { [weak self] _, _ in
+        Task { @MainActor [weak self] in
+          self?.ensureCloseButton()
+        }
+      }
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+      super.viewWillAppear(animated)
+      ensureCloseButton()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+      super.viewDidAppear(animated)
+      ensureCloseButton()
+    }
+
+    override func viewDidLayoutSubviews() {
+      super.viewDidLayoutSubviews()
+      ensureCloseButton()
+    }
+
+    override func reloadData() {
+      super.reloadData()
+      ensureCloseButton()
+    }
+
+    func ensureCloseButton() {
+      guard !isEnforcingCloseButton else { return }
+      let current = navigationItem.leftBarButtonItems ?? []
+      if current.first === closeButton { return }
+      isEnforcingCloseButton = true
+      defer { isEnforcingCloseButton = false }
+      let remaining = current.filter { $0 !== closeButton }
+      navigationItem.setLeftBarButtonItems([closeButton] + remaining, animated: false)
     }
 
     @objc private func done() {

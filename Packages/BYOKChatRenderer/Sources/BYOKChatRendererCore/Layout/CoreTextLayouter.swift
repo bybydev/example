@@ -19,6 +19,7 @@ public enum CoreTextLayouter {
   private static let inlineMathIndexKey = NSAttributedString.Key("byok.inlineMathIndex")
   private static let blockquoteKey = NSAttributedString.Key("byok.blockquote")
   private static let thematicBreakKey = NSAttributedString.Key("byok.thematicBreak")
+  private static let expandDetailActionKey = NSAttributedString.Key("byok.expandDetailAction")
 
   // MARK: - Top-Level Entry Point
 
@@ -727,6 +728,22 @@ public enum CoreTextLayouter {
     // ordered items (`1.`..`10.`..`100.`) right-align on their `.` with tabular digits and
     // share one crisp vertical text column (even when long lists span prose chunks).
     let listMarkerFont = systemFont(size: baseFontSize)
+    let unorderedBulletFont: CTFont = {
+      let bulletSize = baseFontSize * 1.12
+      let base =
+        CTFontCreateUIFontForLanguage(.system, bulletSize, nil)
+        ?? CTFontCreateWithName("Helvetica" as CFString, bulletSize, nil)
+      return CTFontCreateCopyWithSymbolicTraits(
+        base,
+        bulletSize,
+        nil,
+        .traitBold,
+        .traitBold
+      ) ?? semiboldSystemFont(size: bulletSize)
+    }()
+    func isBulletMarker(_ marker: String) -> Bool {
+      marker == "•" || marker == "◦" || marker == "▪"
+    }
     let orderedMarkerFont = tabularSystemFont(size: baseFontSize)
     let twoDigitProbeLine = CTLineCreateWithAttributedString(
       NSAttributedString(string: "00.", attributes: [fontKey: orderedMarkerFont]) as CFAttributedString
@@ -772,9 +789,10 @@ public enum CoreTextLayouter {
             let needed = max(minOrderedMarkerWidth, measured)
             maxOrderedWidthByLevel[level] = max(maxOrderedWidthByLevel[level] ?? minOrderedMarkerWidth, needed)
           } else {
+            let markerFont = isBulletMarker(marker) ? unorderedBulletFont : listMarkerFont
             let attr = NSAttributedString(
               string: marker,
-              attributes: [fontKey: listMarkerFont]
+              attributes: [fontKey: markerFont]
             )
             let line = CTLineCreateWithAttributedString(attr as CFAttributedString)
             let measured = ceil(CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil)))
@@ -927,15 +945,20 @@ public enum CoreTextLayouter {
             tabAlignment: itemIsRTL ? .right : .left
           )
           markerString = marker.isEmpty ? "" : "\(marker)\t"
-          activeMarkerFont = listMarkerFont
+          activeMarkerFont = isBulletMarker(marker) ? unorderedBulletFont : listMarkerFont
         }
 
         newlineFont = systemFont(size: baseFontSize)
         newlineParagraphStyle = pStyle
         if !markerString.isEmpty {
-          let markerColor: CGColor = (marker == "☑")
-            ? theme.accentRGBA.cgColor
-            : secondaryColor
+          let markerColor: CGColor
+          if marker == "☑" {
+            markerColor = theme.accentRGBA.cgColor
+          } else if isBulletMarker(marker) {
+            markerColor = theme.textPrimaryRGBA.withAlpha(theme.isDark ? 0.78 : 0.74).cgColor
+          } else {
+            markerColor = secondaryColor
+          }
           let markerAttrs: [NSAttributedString.Key: Any] = [
             fontKey: activeMarkerFont,
             colorKey: markerColor,
@@ -2326,10 +2349,10 @@ public enum CoreTextLayouter {
       )
 
     case .streamingPlaceholder:
-      let iconSize: CGFloat = 12
-      let iconGap: CGFloat = 8
-      let labelFont = systemFont(size: 13, style: [.bold])
-      let maxLabelWidth = max(60, availableWidth - iconSize - iconGap)
+      let iconSize: CGFloat = 14
+      let iconGap: CGFloat = 6.5
+      let labelFont = semiboldSystemFont(size: 13)
+      let maxLabelWidth = max(60, availableWidth - 2 - iconSize - iconGap)
       let (labelFrame, labelSize) = buildSingleLineFrame(
         text: payload.text,
         font: labelFont,
@@ -2337,16 +2360,16 @@ public enum CoreTextLayouter {
         maxWidth: maxLabelWidth
       )
 
-      let rowHeight = max(24, labelSize.height + 6)
+      let rowHeight = max(26, labelSize.height + 6)
       let iconRect = CGRect(
-        x: outerInsets.leading,
+        x: outerInsets.leading + 2,
         y: outerInsets.top + (rowHeight - iconSize) * 0.5,
         width: iconSize,
         height: iconSize
       )
       let textOrigin = CGPoint(
         x: iconRect.maxX + iconGap,
-        y: outerInsets.top + (rowHeight - labelSize.height) * 0.5
+        y: iconRect.midY - singleLineVisualCenterY(in: labelFrame, font: labelFont)
       )
 
       return BlockLayoutSnapshot(
@@ -2397,27 +2420,69 @@ public enum CoreTextLayouter {
     color: CGColor,
     maxWidth: CGFloat
   ) -> (SendableCTFrame, CGSize) {
+    buildSingleLineFrame(
+      title: text,
+      subtitle: nil,
+      titleFont: font,
+      subtitleFont: font,
+      titleColor: color,
+      subtitleColor: color,
+      maxWidth: maxWidth
+    )
+  }
+
+  private static func buildSingleLineFrame(
+    title: String,
+    subtitle: String?,
+    titleFont: CTFont,
+    subtitleFont: CTFont,
+    titleColor: CGColor,
+    subtitleColor: CGColor,
+    maxWidth: CGFloat
+  ) -> (SendableCTFrame, CGSize) {
     let safeMaxWidth = max(maxWidth, 20)
     let pStyle = makeParagraphStyle(
       lineSpacing: 0,
       paragraphSpacing: 0,
       lineBreakMode: .byTruncatingTail
     )
-    var attrs: [NSAttributedString.Key: Any] = [
-      NSAttributedString.Key(kCTFontAttributeName as String): font,
-      NSAttributedString.Key(kCTForegroundColorAttributeName as String): color,
+    var titleAttrs: [NSAttributedString.Key: Any] = [
+      NSAttributedString.Key(kCTFontAttributeName as String): titleFont,
+      NSAttributedString.Key(kCTForegroundColorAttributeName as String): titleColor,
       NSAttributedString.Key(kCTParagraphStyleAttributeName as String): pStyle,
     ]
-    if !containsCursiveScript(text) {
-      let fontSize = CTFontGetSize(font)
+    if !containsCursiveScript(title) {
+      let fontSize = CTFontGetSize(titleFont)
       let tracking = opticalTracking(forSize: fontSize)
       if tracking != 0 {
-        attrs[NSAttributedString.Key(kCTKernAttributeName as String)] = NSNumber(
+        titleAttrs[NSAttributedString.Key(kCTKernAttributeName as String)] = NSNumber(
           value: Double(tracking)
         )
       }
     }
-    let attrString = NSAttributedString(string: text.isEmpty ? " " : text, attributes: attrs)
+    let mutable = NSMutableAttributedString(
+      string: title.isEmpty ? " " : title,
+      attributes: titleAttrs
+    )
+    if let subtitle, !subtitle.isEmpty {
+      let suffix = " · \(subtitle)"
+      var subAttrs: [NSAttributedString.Key: Any] = [
+        NSAttributedString.Key(kCTFontAttributeName as String): subtitleFont,
+        NSAttributedString.Key(kCTForegroundColorAttributeName as String): subtitleColor,
+        NSAttributedString.Key(kCTParagraphStyleAttributeName as String): pStyle,
+      ]
+      if !containsCursiveScript(suffix) {
+        let fontSize = CTFontGetSize(subtitleFont)
+        let tracking = opticalTracking(forSize: fontSize)
+        if tracking != 0 {
+          subAttrs[NSAttributedString.Key(kCTKernAttributeName as String)] = NSNumber(
+            value: Double(tracking)
+          )
+        }
+      }
+      mutable.append(NSAttributedString(string: suffix, attributes: subAttrs))
+    }
+    let attrString: NSAttributedString = mutable
     let rawLine = CTLineCreateWithAttributedString(attrString as CFAttributedString)
     var ascent: CGFloat = 0
     var descent: CGFloat = 0
@@ -2487,6 +2552,19 @@ public enum CoreTextLayouter {
         theme: theme
       )
       cursorY = nextY
+      var standaloneRailRect: CGRect?
+      if stepExpanded, let stepIcon = stepLayout.iconRect, stepLayout.detailFrame != nil {
+        let railTop = stepIcon.maxY + 4
+        let railBottom = stepLayout.contentMaxY - 2
+        if railBottom > railTop {
+          standaloneRailRect = CGRect(
+            x: stepIcon.midX - 0.5,
+            y: railTop,
+            width: 1,
+            height: railBottom - railTop
+          )
+        }
+      }
       return BlockLayoutSnapshot(
         key: key,
         totalHeight: cursorY + outerInsets.bottom,
@@ -2501,6 +2579,7 @@ public enum CoreTextLayouter {
             primaryIcon: payload.primaryIcon,
             summaryText: stepLayout.titleText,
             failureNote: stepLayout.statusText,
+            outerGuideBarRect: standaloneRailRect,
             steps: [stepLayout]
           )
         )
@@ -2586,42 +2665,95 @@ public enum CoreTextLayouter {
     cursorY = headerRect.maxY
 
     var stepLayouts: [ActivityTimelineStepLayout] = []
+    var foldRowLayouts: [ActivityTimelineFoldRowLayout] = []
     var outerGuideBarRect: CGRect?
 
     if displayState.isExpanded, !payload.steps.isEmpty {
-      let childrenStartY = cursorY + 4
-      cursorY = childrenStartY
-      let childX = outerInsets.leading + 12
+      cursorY += 4
 
-      for (idx, step) in payload.steps.enumerated() {
-        let isStepExpanded = displayState.expandedStepIDs.contains(step.id)
-        let (stepLayout, nextY) = layoutActivityStep(
-          step: step,
-          overrideTitle: nil,
-          isExpanded: isStepExpanded,
-          isStreamingTimeline: payload.isStreaming,
-          startX: childX,
-          startY: cursorY,
-          maxRightX: maxRightX,
-          headerFontSize: headerFontSize,
-          theme: theme
-        )
-        stepLayouts.append(stepLayout)
-        cursorY = nextY
-        if idx < payload.steps.count - 1 {
+      let displayItems = timelineDisplayItems(for: payload, displayState: displayState)
+      let foldFont = systemFont(size: headerFontSize)
+      let foldMaxLabelWidth = max(60, maxRightX - (outerInsets.leading + iconSize + iconGap) - 6)
+
+      for (idx, item) in displayItems.enumerated() {
+        switch item {
+        case .step(let step):
+          let isStepExpanded = displayState.expandedStepIDs.contains(step.id)
+          let (stepLayout, nextY) = layoutActivityStep(
+            step: step,
+            overrideTitle: nil,
+            isExpanded: isStepExpanded,
+            isStreamingTimeline: payload.isStreaming,
+            startX: outerInsets.leading,
+            embedded: true,
+            startY: cursorY,
+            maxRightX: maxRightX,
+            headerFontSize: headerFontSize,
+            theme: theme
+          )
+          stepLayouts.append(stepLayout)
+          cursorY = nextY
+
+        case .fold(let hiddenCount, let isLeading):
+          let labelText = isLeading
+            ? "Show \(hiddenCount) earlier steps"
+            : "Show \(hiddenCount) hidden steps"
+          let (labelFrame, labelSize) = buildSingleLineFrame(
+            text: labelText,
+            font: foldFont,
+            color: secondaryColor,
+            maxWidth: foldMaxLabelWidth
+          )
+          let foldRowHeight = max(timelineStepHeight, labelSize.height + 6)
+          let foldMidY = cursorY + foldRowHeight * 0.5
+          let markerRect = CGRect(
+            x: iconRect.midX - 1.5,
+            y: foldMidY - 5,
+            width: 3,
+            height: 10
+          )
+          let labelOrigin = CGPoint(
+            x: iconRect.maxX + iconGap,
+            y: foldMidY - singleLineVisualCenterY(in: labelFrame, font: foldFont)
+          )
+          let foldEndX = min(maxRightX, labelOrigin.x + labelSize.width + 6)
+          let foldHeaderRect = CGRect(
+            x: outerInsets.leading - 2,
+            y: cursorY,
+            width: max(24, foldEndX - (outerInsets.leading - 2)),
+            height: foldRowHeight
+          )
+          foldRowLayouts.append(
+            ActivityTimelineFoldRowLayout(
+              hiddenCount: hiddenCount,
+              labelText: labelText,
+              headerRect: foldHeaderRect,
+              markerRect: markerRect,
+              labelOrigin: labelOrigin,
+              labelFrame: labelFrame
+            )
+          )
+          cursorY = foldHeaderRect.maxY
+        }
+
+        if idx < displayItems.count - 1 {
           cursorY += 2
         }
       }
 
-      let childrenEndY = max(childrenStartY + 10, cursorY)
-      // Invariant #3: Outer timeline wrapper renders a 2pt rounded left guide bar aligned
-      // at `outerInsets.leading` with children indented by 12pt.
-      outerGuideBarRect = CGRect(
-        x: outerInsets.leading,
-        y: childrenStartY + 2,
-        width: 2,
-        height: max(8, childrenEndY - childrenStartY - 4)
-      )
+      // The rail shares the sparkle's center, stops at the last collapsed node,
+      // and extends down beside the last step's expanded content when open.
+      if let lastNodeStep = stepLayouts.last(where: { $0.iconRect != nil }),
+        let lastNode = lastNodeStep.iconRect
+      {
+        let railTop = iconRect.maxY + 4
+        let railBottom: CGFloat = lastNodeStep.isExpanded
+          ? max(lastNode.midY, lastNodeStep.contentMaxY - 2)
+          : lastNode.midY
+        outerGuideBarRect = CGRect(
+          x: iconRect.midX - 0.5, y: railTop, width: 1, height: max(0, railBottom - railTop)
+        )
+      }
     }
 
     return BlockLayoutSnapshot(
@@ -2647,10 +2779,93 @@ public enum CoreTextLayouter {
           failureFrame: failureFrame,
           chevronOrigin: chevronOrigin,
           outerGuideBarRect: outerGuideBarRect,
-          steps: stepLayouts
+          steps: stepLayouts,
+          foldRows: foldRowLayouts
         )
       )
     )
+  }
+
+  /// Step count above which an expanded multi-step timeline folds earlier completed steps.
+  public static let timelineFoldThreshold = 10
+  /// Number of trailing steps always kept visible when a long timeline is folded.
+  public static let timelineFoldVisibleTailCount = 4
+  /// Maximum inline lines per payload section (`ARGUMENTS` / `RESULT` / `ERROR`) before clipping.
+  public static let timelinePayloadMaxLines = 24
+  /// Maximum inline characters per payload section before clipping.
+  public static let timelinePayloadMaxCharacters = 1_600
+  /// Maximum inline lines for an expanded reasoning step before showing `Open full view`.
+  public static let timelineReasoningMaxLines = 10
+  /// Maximum inline characters for an expanded reasoning step before showing `Open full view`.
+  public static let timelineReasoningMaxCharacters = 600
+
+  enum TimelineDisplayItem {
+    case step(TranscriptActivityStep)
+    case fold(hiddenCount: Int, isLeading: Bool)
+  }
+
+  static func timelineDisplayItems(
+    for payload: TranscriptActivityTimelinePayload,
+    displayState: BlockDisplayState
+  ) -> [TimelineDisplayItem] {
+    let steps = payload.steps
+    guard !displayState.isShowingAllTimelineSteps,
+      steps.count > timelineFoldThreshold
+    else {
+      return steps.map { .step($0) }
+    }
+
+    var pinnedIndices = Set<Int>()
+    let tailStart = max(0, steps.count - timelineFoldVisibleTailCount)
+    for idx in tailStart..<steps.count {
+      pinnedIndices.insert(idx)
+    }
+
+    // Ensure the rail always ends at an actual node when the run contains any non-narration step.
+    if let lastNodeIdx = steps.lastIndex(where: {
+      if case .narration = $0 { return false }
+      return true
+    }) {
+      pinnedIndices.insert(lastNodeIdx)
+    }
+
+    for (idx, step) in steps.enumerated() {
+      if step.isWarningOrFailure || displayState.expandedStepIDs.contains(step.id) {
+        pinnedIndices.insert(idx)
+        continue
+      }
+      switch step {
+      case .activeToolCall:
+        pinnedIndices.insert(idx)
+      case .webSearch(_, _, .searching, _):
+        pinnedIndices.insert(idx)
+      case .reasoning(_, _, true) where payload.isStreaming:
+        pinnedIndices.insert(idx)
+      default:
+        break
+      }
+    }
+
+    var items: [TimelineDisplayItem] = []
+    var idx = 0
+    while idx < steps.count {
+      if pinnedIndices.contains(idx) {
+        items.append(.step(steps[idx]))
+        idx += 1
+      } else {
+        let runStart = idx
+        while idx < steps.count && !pinnedIndices.contains(idx) {
+          idx += 1
+        }
+        let runCount = idx - runStart
+        if runCount >= 2 {
+          items.append(.fold(hiddenCount: runCount, isLeading: items.isEmpty))
+        } else {
+          items.append(.step(steps[runStart]))
+        }
+      }
+    }
+    return items
   }
 
   private static func singleStepTitle(
@@ -2667,23 +2882,31 @@ public enum CoreTextLayouter {
     }
   }
 
+  #if os(iOS)
+  static let timelineStepHeight: CGFloat = 32
+  #else
+  static let timelineStepHeight: CGFloat = 26
+  #endif
+
   private static func layoutActivityStep(
     step: TranscriptActivityStep,
     overrideTitle: String?,
     isExpanded: Bool,
     isStreamingTimeline: Bool,
     startX: CGFloat,
+    embedded: Bool = false,
     startY: CGFloat,
     maxRightX: CGFloat,
     headerFontSize: CGFloat,
     theme: TranscriptTheme
   ) -> (ActivityTimelineStepLayout, CGFloat) {
-    let headerFont = semiboldSystemFont(size: headerFontSize)
+    let headerFont = embedded && !isExpanded
+      ? systemFont(size: headerFontSize) : semiboldSystemFont(size: headerFontSize)
     let statusFont = systemFont(size: max(12, headerFontSize - 0.5))
     let primaryColor = theme.textPrimaryRGBA.cgColor
     let secondaryColor = theme.textSecondaryRGBA.cgColor
     let orangeColor = timelineOrangeRGBA(isDark: theme.isDark).cgColor
-    let iconSize: CGFloat = 13.5
+    let iconSize: CGFloat = 14
     let iconGap: CGFloat = 6.5
     let statusGap: CGFloat = 6
     let statusIconSize: CGFloat = 12
@@ -2696,6 +2919,7 @@ public enum CoreTextLayouter {
 
     // Standalone narration (only emitted when a round has no tool calls)
     if case .narration(let id, let text) = step {
+      let indent = embedded ? iconSize + iconGap : 0
       let pStyle = makeParagraphStyle(lineSpacing: 3, paragraphSpacing: 0)
       let attrs: [NSAttributedString.Key: Any] = [
         NSAttributedString.Key(kCTFontAttributeName as String): systemFont(
@@ -2706,7 +2930,7 @@ public enum CoreTextLayouter {
       ]
       let (frame, _) = buildCTFrame(
         for: NSAttributedString(string: text, attributes: attrs),
-        constrainedToWidth: availableWidth
+        constrainedToWidth: availableWidth - indent
       )
       let rect = CGRect(x: startX, y: startY, width: availableWidth, height: frame.size.height)
       let layout = ActivityTimelineStepLayout(
@@ -2720,24 +2944,152 @@ public enum CoreTextLayouter {
         isOrangeTinted: false,
         isStreaming: false,
         headerRect: rect,
-        titleOrigin: CGPoint(x: startX, y: startY),
+        titleOrigin: CGPoint(x: startX + indent, y: startY),
         titleFrame: frame
       )
       return (layout, rect.maxY)
     }
 
-    // Determine icon, title, optional inline status, and orange tinting (NO capsule/pill badges!).
+    // Embedded completed reasoning renders its excerpt directly without a redundant `Thought` label:
+    // - Short 1-line thoughts render inline with no chevron.
+    // - Multi-line thoughts collapse to a 1-line excerpt with `›`, and expand directly in place
+    //   beside the filled `●` node and 1 pt rail (with `Open full view` only when long).
+    if embedded, case .reasoning(let id, let text, let isFinal) = step {
+      let stepIsStreaming = isStreamingTimeline && isFinal
+      let displayText = reasoningDisplayText(text)
+      if !stepIsStreaming, !displayText.isEmpty {
+        let excerpt = reasoningExcerpt(text)
+        let bodyFontSize = max(12.5, min(13.5, theme.baseFontSize * 0.80))
+        let bodyFont = systemFont(size: bodyFontSize)
+        let titleX = startX + iconSize + iconGap
+        let headerPadding: CGFloat = 4
+
+        let measureAttr = NSAttributedString(
+          string: excerpt.isEmpty ? displayText : excerpt,
+          attributes: [NSAttributedString.Key(kCTFontAttributeName as String): systemFont(size: headerFontSize)]
+        )
+        let measureLine = CTLineCreateWithAttributedString(measureAttr as CFAttributedString)
+        let naturalWidth = ceil(CGFloat(CTLineGetTypographicBounds(measureLine, nil, nil, nil))) + 1
+        let singleLineFitWidth = max(36, availableWidth - iconSize - iconGap - headerPadding)
+        let fitsOnSingleLine = !displayText.contains("\n") && naturalWidth <= singleLineFitWidth
+
+        if isExpanded && !fitsOnSingleLine {
+          let bodyWidth = max(60, maxRightX - titleX)
+          let bodyAttr = buildReasoningBodyAttributedString(text: text, theme: theme)
+          let (bodyFrame, _) = buildCTFrame(for: bodyAttr, constrainedToWidth: bodyWidth)
+          let bodyTopY = startY + 4
+          let bodyOrigin = CGPoint(x: titleX, y: bodyTopY)
+          let firstLineMidY = bodyTopY + singleLineVisualCenterY(in: bodyFrame, font: bodyFont)
+          let iconRect = CGRect(
+            x: startX,
+            y: firstLineMidY - iconSize * 0.5,
+            width: iconSize,
+            height: iconSize
+          )
+          let expandHitRects = extractAttributeRects(
+            key: expandDetailActionKey,
+            from: bodyFrame,
+            textOrigin: bodyOrigin
+          )
+          let bottomY = max(startY + timelineStepHeight, bodyTopY + bodyFrame.size.height + 4)
+          let headerRect = CGRect(
+            x: startX - 2,
+            y: startY,
+            width: max(24, maxRightX - (startX - 2)),
+            height: bottomY - startY
+          )
+          let layout = ActivityTimelineStepLayout(
+            stepID: id,
+            titleText: excerpt.isEmpty ? "Thought" : excerpt,
+            subtitleText: nil,
+            statusText: nil,
+            icon: .brain,
+            iconRect: iconRect,
+            isExpandable: true,
+            isExpanded: true,
+            isOrangeTinted: false,
+            isStreaming: false,
+            headerRect: headerRect,
+            titleOrigin: bodyOrigin,
+            titleFrame: bodyFrame,
+            chevronOrigin: nil,
+            expandTitle: "Reasoning",
+            expandText: text,
+            detailExpandHitRects: expandHitRects
+          )
+          return (layout, bottomY)
+        }
+
+        let expandable = !fitsOnSingleLine
+        let reserved = iconSize + iconGap + (expandable ? (chevronGap + chevronWidth) : 0) + headerPadding
+        let maxTitleWidth = max(36, availableWidth - reserved)
+        let rowTitle = excerpt.isEmpty ? "Thought" : excerpt
+        let rowFont = systemFont(size: headerFontSize)
+        let (titleFrame, titleSize) = buildSingleLineFrame(
+          text: rowTitle,
+          font: rowFont,
+          color: secondaryColor,
+          maxWidth: maxTitleWidth
+        )
+        let rowHeight = max(timelineStepHeight, titleSize.height + 6)
+        let rowMidY = startY + rowHeight * 0.5
+        let iconRect = CGRect(
+          x: startX,
+          y: rowMidY - iconSize * 0.5,
+          width: iconSize,
+          height: iconSize
+        )
+        let titleOrigin = CGPoint(
+          x: iconRect.maxX + iconGap,
+          y: rowMidY - singleLineVisualCenterY(in: titleFrame, font: rowFont)
+        )
+        var nextX = titleOrigin.x + titleSize.width
+        var chevronOrigin: CGPoint?
+        if expandable {
+          chevronOrigin = CGPoint(x: nextX + chevronGap, y: rowMidY - chevronWidth * 0.5)
+          nextX = nextX + chevronGap + chevronWidth
+        }
+        let headerEndX = min(maxRightX, nextX + headerPadding)
+        let headerRect = CGRect(
+          x: startX - 2,
+          y: startY,
+          width: max(24, headerEndX - (startX - 2)),
+          height: rowHeight
+        )
+        let layout = ActivityTimelineStepLayout(
+          stepID: id,
+          titleText: rowTitle,
+          subtitleText: nil,
+          statusText: nil,
+          icon: .brain,
+          iconRect: iconRect,
+          isExpandable: expandable,
+          isExpanded: false,
+          isOrangeTinted: false,
+          isStreaming: false,
+          headerRect: headerRect,
+          titleOrigin: titleOrigin,
+          titleFrame: titleFrame,
+          chevronOrigin: chevronOrigin
+        )
+        return (layout, headerRect.maxY)
+      }
+    }
+
+    // Determine icon, title, optional inline hint/status, and orange tinting (NO capsule/pill badges!).
     let icon: TranscriptActivityTimelinePayload.SummaryIconKind
     let titleText: String
+    var subtitleText: String?
     var statusText: String?
     var statusHasWarningIcon = false
     var statusIsOrange = false
     let isOrangeTinted = step.isWarningOrFailure
     var isExpandable = true
     var stepIsStreaming = false
-    var copyText: String?
+    let copyText: String? = nil
     var expandTitle: String?
     var expandText: String?
+    var showHeaderExpandButton = false
 
     switch step {
     case .reasoning(_, let text, let isFinal):
@@ -2746,7 +3098,6 @@ public enum CoreTextLayouter {
       titleText = overrideTitle ?? (stepIsStreaming ? "Thinking…" : "Thought")
       isExpandable = !text.isEmpty
       if isExpanded && !text.isEmpty {
-        copyText = text
         expandTitle = "Reasoning"
         expandText = text
       }
@@ -2754,6 +3105,7 @@ public enum CoreTextLayouter {
     case .toolCall(_, let displayName, let argumentsJSON, let resultJSON, let isError, let roundNote):
       icon = .wrench
       titleText = displayName
+      subtitleText = Self.toolArgumentHint(from: argumentsJSON, displayName: displayName)
       if isError {
         statusText = "Failed"
         statusHasWarningIcon = true
@@ -2769,23 +3121,31 @@ public enum CoreTextLayouter {
         }
         expandTitle = displayName
         expandText = sections.joined(separator: "\n\n")
+        showHeaderExpandButton = true
       }
 
-    case .activeToolCall(_, let displayName, _, let waiting):
+    case .activeToolCall(_, let displayName, let argumentsJSON, let waiting):
       icon = waiting ? .handRaised : .wrench
       titleText = displayName
-      stepIsStreaming = true
+      subtitleText = Self.toolArgumentHint(from: argumentsJSON, displayName: displayName)
+      stepIsStreaming = isStreamingTimeline
       if waiting {
         statusText = "· Waiting for approval"
         statusIsOrange = true
       } else {
         statusText = "· Running…"
       }
+      if isExpanded {
+        let trimmedArgs = argumentsJSON.trimmingCharacters(in: .whitespacesAndNewlines)
+        expandTitle = displayName
+        expandText = "ARGUMENTS\n\(trimmedArgs.isEmpty ? "{}" : trimmedArgs)"
+        showHeaderExpandButton = true
+      }
 
     case .webSearch(_, let label, let status, let results):
       icon = .globe
       titleText = overrideTitle ?? (label.isEmpty ? "Searched the web" : label)
-      stepIsStreaming = (status == .searching)
+      stepIsStreaming = isStreamingTimeline && status == .searching
       if status == .failed {
         statusText = "Failed"
         statusHasWarningIcon = true
@@ -2817,25 +3177,31 @@ public enum CoreTextLayouter {
       statusFrame != nil
       ? (statusGap + (statusHasWarningIcon ? (statusIconSize + statusIconGap) : 0) + statusSize.width)
       : 0
+    let headerPadding: CGFloat = 4
     let actionButtonsWidth: CGFloat =
       (copyText != nil ? (actionGap + actionIconSize) : 0)
-      + (expandText != nil ? (actionGap + actionIconSize) : 0)
+      + (showHeaderExpandButton && expandText != nil ? (actionGap + actionIconSize) : 0)
 
     let reserved =
       iconSize + iconGap
       + statusBlockWidth
       + (isExpandable ? (chevronGap + chevronWidth) : 0)
-      + actionButtonsWidth
+      + actionButtonsWidth + headerPadding
     let maxTitleWidth = max(36, availableWidth - reserved)
     let titleColor: CGColor = isExpanded ? primaryColor : secondaryColor
+    let subtitleColor = theme.textPrimaryRGBA.withAlpha(theme.isDark ? 0.48 : 0.44).cgColor
+    let subtitleFont = systemFont(size: headerFontSize)
     let (titleFrame, titleSize) = buildSingleLineFrame(
-      text: titleText,
-      font: headerFont,
-      color: titleColor,
+      title: titleText,
+      subtitle: subtitleText,
+      titleFont: headerFont,
+      subtitleFont: subtitleFont,
+      titleColor: titleColor,
+      subtitleColor: subtitleColor,
       maxWidth: maxTitleWidth
     )
 
-    let rowHeight = max(26, max(titleSize.height, statusSize.height) + 6)
+    let rowHeight = max(embedded ? timelineStepHeight : 30, max(titleSize.height, statusSize.height) + 6)
     let rowMidY = startY + rowHeight * 0.5
     let iconRect = CGRect(
       x: startX,
@@ -2876,7 +3242,7 @@ public enum CoreTextLayouter {
       nextX = nextX + chevronGap + chevronWidth
     }
 
-    let headerEndX = min(maxRightX, nextX + 4)
+    let headerEndX = min(maxRightX, nextX + headerPadding)
     let headerRect = CGRect(
       x: startX - 2,
       y: startY,
@@ -2897,7 +3263,7 @@ public enum CoreTextLayouter {
     }
 
     var expandButtonRect: CGRect?
-    if expandText != nil, (actionCursorX + actionIconSize) <= maxRightX {
+    if showHeaderExpandButton, expandText != nil, (actionCursorX + actionIconSize) <= maxRightX {
       expandButtonRect = CGRect(
         x: actionCursorX,
         y: rowMidY - actionIconSize * 0.5,
@@ -2907,13 +3273,14 @@ public enum CoreTextLayouter {
     }
 
     var bottomY = headerRect.maxY
-    var nestedGuideBarRect: CGRect?
+    let nestedGuideBarRect: CGRect? = nil
     var detailOrigin: CGPoint?
     var detailFrame: SendableCTFrame?
     var detailLinkHitRects: [LinkHitRect] = []
+    var detailExpandHitRects: [CGRect] = []
 
     if isExpandable && isExpanded {
-      let detailX = startX + 12
+      let detailX = titleOrigin.x
       let detailWidth = max(60, maxRightX - detailX)
       let detailTopY = headerRect.maxY + 2
       if let detailAttr = buildActivityStepDetailAttributedString(
@@ -2932,24 +3299,23 @@ public enum CoreTextLayouter {
             inlineMathLayouts: []
           )
           detailLinkHitRects = decorations.linkHitRects
+        } else {
+          detailExpandHitRects = extractAttributeRects(
+            key: expandDetailActionKey,
+            from: builtFrame,
+            textOrigin: origin
+          )
         }
         bottomY = detailTopY + builtFrame.size.height + 4
-        // Invariant #3: Every expanded sub-item renders its own 2pt rounded left guide bar
-        // aligned at `startX` with details indented by 12pt.
-        nestedGuideBarRect = CGRect(
-          x: startX,
-          y: detailTopY + 2,
-          width: 2,
-          height: max(8, builtFrame.size.height - 4)
-        )
       }
     }
 
     let stepLayout = ActivityTimelineStepLayout(
       stepID: step.id,
       titleText: titleText,
+      subtitleText: subtitleText,
       statusText: statusText,
-      icon: icon,
+      icon: embedded ? icon : (icon == .handRaised ? .handRaised : .activity),
       iconRect: iconRect,
       isExpandable: isExpandable,
       isExpanded: isExpanded,
@@ -2972,9 +3338,484 @@ public enum CoreTextLayouter {
       nestedGuideBarRect: nestedGuideBarRect,
       detailOrigin: detailOrigin,
       detailFrame: detailFrame,
-      detailLinkHitRects: detailLinkHitRects
+      detailLinkHitRects: detailLinkHitRects,
+      detailExpandHitRects: detailExpandHitRects
     )
     return (stepLayout, bottomY)
+  }
+
+  /// Extracts a concise single-line target hint (path, host, query, command, or identifier)
+  /// from JSON tool arguments so repeated tool calls stay distinguishable without wrapping.
+  static func toolArgumentHint(from argumentsJSON: String, displayName: String) -> String? {
+    let trimmed = argumentsJSON.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard trimmed.first == "{",
+      let data = trimmed.data(using: .utf8),
+      let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+      !json.isEmpty
+    else { return nil }
+
+    var lowercased: [String: Any] = [:]
+    lowercased.reserveCapacity(json.count)
+    for (k, v) in json {
+      lowercased[k.lowercased()] = v
+    }
+
+    func scalarString(for key: String) -> String? {
+      guard let raw = lowercased[key] else { return nil }
+      if let s = raw as? String { return s }
+      if let n = raw as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() {
+        return n.stringValue
+      }
+      return nil
+    }
+
+    func clean(_ raw: String, maxLength: Int = 48) -> String? {
+      let collapsed = raw
+        .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+      guard !collapsed.isEmpty else { return nil }
+      if collapsed.caseInsensitiveCompare(displayName) == .orderedSame { return nil }
+      if collapsed.count <= maxLength { return collapsed }
+      return String(collapsed.prefix(maxLength - 1)).trimmingCharacters(in: .whitespaces) + "…"
+    }
+
+    let pathKeys = [
+      "file_path", "filepath", "path", "file", "filename", "target_file",
+      "directory", "dir", "folder",
+    ]
+    for key in pathKeys {
+      if let raw = lowercased[key] as? String {
+        let trimmedPath = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedPath.isEmpty else { continue }
+        let components = trimmedPath.split(separator: "/").map(String.init)
+        let formatted: String
+        if components.count >= 2 {
+          let lastTwo = "\(components[components.count - 2])/\(components[components.count - 1])"
+          formatted = lastTwo.count <= 32 ? lastTwo : components[components.count - 1]
+        } else {
+          formatted = components.first ?? trimmedPath
+        }
+        if let result = clean(formatted) { return result }
+      }
+    }
+
+    let urlKeys = ["url", "uri", "href", "endpoint", "link"]
+    for key in urlKeys {
+      if let raw = lowercased[key] as? String {
+        let trimmedURL = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedURL.isEmpty else { continue }
+        if let comps = URLComponents(string: trimmedURL), let host = comps.host, !host.isEmpty {
+          let cleanHost = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+          let path = comps.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+          let combined = (!path.isEmpty && (cleanHost.count + 1 + path.count) <= 36)
+            ? "\(cleanHost)/\(path)"
+            : cleanHost
+          if let result = clean(combined) { return result }
+        } else if let result = clean(trimmedURL) {
+          return result
+        }
+      }
+    }
+
+    let queryKeys = [
+      "query", "q", "search", "search_query", "pattern", "regex", "term", "keyword", "symbol",
+    ]
+    for key in queryKeys {
+      if let raw = lowercased[key] as? String, let result = clean(raw) {
+        return result
+      }
+    }
+
+    let commandKeys = ["command", "cmd", "script", "expression", "code"]
+    for key in commandKeys {
+      if let raw = lowercased[key] as? String {
+        let firstLine = raw
+          .split(whereSeparator: \.isNewline)
+          .map { $0.trimmingCharacters(in: .whitespaces) }
+          .first(where: { !$0.isEmpty }) ?? ""
+        if let result = clean(firstLine) { return result }
+      }
+    }
+
+    let entityKeys = [
+      "title", "name", "repo", "repository", "branch", "ref", "issue", "pr",
+      "key", "id", "action", "operation", "method", "topic", "subject",
+    ]
+    for key in entityKeys {
+      if let raw = scalarString(for: key), let result = clean(raw) {
+        return result
+      }
+    }
+
+    if json.count == 1, let onlyString = json.values.first as? String {
+      let trimmedOnly = onlyString.trimmingCharacters(in: .whitespacesAndNewlines)
+      if !trimmedOnly.hasPrefix("{"), !trimmedOnly.hasPrefix("["), let result = clean(trimmedOnly) {
+        return result
+      }
+    }
+
+    return nil
+  }
+
+  /// Pretty-prints valid JSON objects/arrays for inline readability while leaving
+  /// plain text or partial streaming payloads unchanged.
+  static func prettyPrintedJSONIfValid(_ raw: String) -> String {
+    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return "{}" }
+    guard trimmed.first == "{" || trimmed.first == "[",
+      let data = trimmed.data(using: .utf8),
+      let json = try? JSONSerialization.jsonObject(with: data),
+      let prettyData = try? JSONSerialization.data(
+        withJSONObject: json,
+        options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+      ),
+      let pretty = String(data: prettyData, encoding: .utf8)
+    else {
+      return trimmed
+    }
+    return pretty
+  }
+
+  /// Caps inline JSON payload previews in expanded tool steps while keeping full content in `[expand]`.
+  static func truncatedPayloadPreview(
+    _ raw: String,
+    maxLines: Int = timelinePayloadMaxLines,
+    maxCharacters: Int = timelinePayloadMaxCharacters
+  ) -> (preview: String, isTruncated: Bool, omittedLineCount: Int) {
+    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return ("{}", false, 0) }
+
+    let lines = trimmed.split(omittingEmptySubsequences: false, whereSeparator: { $0.isNewline })
+    let needsLineClip = lines.count > maxLines
+    let needsCharClip = trimmed.count > maxCharacters
+    guard needsLineClip || needsCharClip else {
+      return (trimmed, false, 0)
+    }
+
+    var keptLines: [Substring] = []
+    keptLines.reserveCapacity(min(lines.count, maxLines))
+    var charCount = 0
+    for line in lines.prefix(maxLines) {
+      let separatorCost = keptLines.isEmpty ? 0 : 1
+      if charCount + separatorCost + line.count > maxCharacters {
+        let remaining = max(0, maxCharacters - charCount - separatorCost)
+        if remaining > 0 {
+          keptLines.append(line.prefix(remaining))
+        }
+        break
+      }
+      keptLines.append(line)
+      charCount += separatorCost + line.count
+    }
+
+    let preview = keptLines.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+    let omitted = max(0, lines.count - keptLines.count)
+    return (preview.isEmpty ? String(trimmed.prefix(maxCharacters)) : preview, true, omitted)
+  }
+
+  /// Applies a muted JSON syntax palette (keys, strings, literals, punctuation) directly in UTF-16
+  /// without JS overhead so expanded tool payloads stay scannable without competing with main code blocks.
+  static func applyMutedJSONHighlighting(
+    to attributed: NSMutableAttributedString,
+    theme: TranscriptTheme
+  ) {
+    let string = attributed.string
+    let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard trimmed.first == "{" || trimmed.first == "[" else { return }
+
+    let utf16 = Array(string.utf16)
+    let count = utf16.count
+    let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    let keyColor = (theme.isDark
+      ? RGBA(r: 0.58, g: 0.76, b: 0.92, a: 0.90)
+      : RGBA(r: 0.16, g: 0.38, b: 0.62, a: 0.90)).cgColor
+    let stringColor = (theme.isDark
+      ? RGBA(r: 0.64, g: 0.82, b: 0.66, a: 0.88)
+      : RGBA(r: 0.18, g: 0.48, b: 0.28, a: 0.88)).cgColor
+    let literalColor = (theme.isDark
+      ? RGBA(r: 0.86, g: 0.72, b: 0.56, a: 0.90)
+      : RGBA(r: 0.58, g: 0.36, b: 0.12, a: 0.90)).cgColor
+    let punctuationColor = theme.textSecondaryRGBA.withAlpha(theme.isDark ? 0.70 : 0.75).cgColor
+
+    var i = 0
+    while i < count {
+      let c = utf16[i]
+
+      // Quoted JSON key or string value
+      if c == 0x22 {
+        let start = i
+        i += 1
+        while i < count {
+          if utf16[i] == 0x5C && i + 1 < count {
+            i += 2
+            continue
+          }
+          if utf16[i] == 0x22 {
+            i += 1
+            break
+          }
+          i += 1
+        }
+        var lookahead = i
+        while lookahead < count {
+          let w = utf16[lookahead]
+          if w == 0x20 || w == 0x09 || w == 0x0A || w == 0x0D {
+            lookahead += 1
+          } else {
+            break
+          }
+        }
+        let isKey = lookahead < count && utf16[lookahead] == 0x3A
+        attributed.addAttribute(
+          colorKey,
+          value: isKey ? keyColor : stringColor,
+          range: NSRange(location: start, length: i - start)
+        )
+        continue
+      }
+
+      // Structural punctuation: { } [ ] : ,
+      if c == 0x7B || c == 0x7D || c == 0x5B || c == 0x5D || c == 0x3A || c == 0x2C {
+        attributed.addAttribute(
+          colorKey,
+          value: punctuationColor,
+          range: NSRange(location: i, length: 1)
+        )
+        i += 1
+        continue
+      }
+
+      // Numeric literal
+      if (c >= 0x30 && c <= 0x39)
+        || (c == 0x2D && i + 1 < count && utf16[i + 1] >= 0x30 && utf16[i + 1] <= 0x39)
+      {
+        let start = i
+        i += 1
+        while i < count {
+          let n = utf16[i]
+          if (n >= 0x30 && n <= 0x39) || n == 0x2E || n == 0x65 || n == 0x45 || n == 0x2B || n == 0x2D {
+            i += 1
+          } else {
+            break
+          }
+        }
+        attributed.addAttribute(
+          colorKey,
+          value: literalColor,
+          range: NSRange(location: start, length: i - start)
+        )
+        continue
+      }
+
+      // Boolean / null keywords
+      if c == 0x74 || c == 0x66 || c == 0x6E {
+        let start = i
+        while i < count && utf16[i] >= 0x61 && utf16[i] <= 0x7A {
+          i += 1
+        }
+        let len = i - start
+        if (len == 4 && utf16[start] == 0x74 && utf16[start + 1] == 0x72 && utf16[start + 2] == 0x75 && utf16[start + 3] == 0x65)
+          || (len == 5 && utf16[start] == 0x66 && utf16[start + 1] == 0x61 && utf16[start + 2] == 0x6C && utf16[start + 3] == 0x73 && utf16[start + 4] == 0x65)
+          || (len == 4 && utf16[start] == 0x6E && utf16[start + 1] == 0x75 && utf16[start + 2] == 0x6C && utf16[start + 3] == 0x6C)
+        {
+          attributed.addAttribute(
+            colorKey,
+            value: literalColor,
+            range: NSRange(location: start, length: len)
+          )
+        }
+        continue
+      }
+
+      i += 1
+    }
+  }
+
+  private static func extractAttributeRects(
+    key: NSAttributedString.Key,
+    from sendableFrame: SendableCTFrame,
+    textOrigin: CGPoint
+  ) -> [CGRect] {
+    let ctFrame = sendableFrame.frame
+    let frameHeight = sendableFrame.size.height
+    let cfLines = CTFrameGetLines(ctFrame)
+    let lineCount = CFArrayGetCount(cfLines)
+    guard lineCount > 0 else { return [] }
+
+    var lineOrigins = [CGPoint](repeating: .zero, count: lineCount)
+    CTFrameGetLineOrigins(ctFrame, CFRange(location: 0, length: lineCount), &lineOrigins)
+
+    var rects: [CGRect] = []
+    for lineIndex in 0..<lineCount {
+      let line = unsafeBitCast(CFArrayGetValueAtIndex(cfLines, lineIndex), to: CTLine.self)
+      let lineOrigin = lineOrigins[lineIndex]
+      let baselineY = textOrigin.y + (frameHeight - lineOrigin.y)
+      let cfRuns = CTLineGetGlyphRuns(line)
+      let runCount = CFArrayGetCount(cfRuns)
+      var lineRect: CGRect?
+
+      for runIndex in 0..<runCount {
+        let run = unsafeBitCast(CFArrayGetValueAtIndex(cfRuns, runIndex), to: CTRun.self)
+        let attrs = CTRunGetAttributes(run) as NSDictionary
+        guard attrs[key] != nil else { continue }
+        let runRange = CTRunGetStringRange(run)
+        var ascent: CGFloat = 0
+        var descent: CGFloat = 0
+        var leading: CGFloat = 0
+        let width = CGFloat(CTRunGetTypographicBounds(run, CFRange(location: 0, length: 0), &ascent, &descent, &leading))
+        guard width > 0 else { continue }
+        var secondaryOffset: CGFloat = 0
+        let startX = textOrigin.x + lineOrigin.x + CTLineGetOffsetForStringIndex(line, runRange.location, &secondaryOffset)
+        let runRect = CGRect(
+          x: startX,
+          y: baselineY - ascent,
+          width: width,
+          height: max(ascent + descent, 14)
+        )
+        lineRect = lineRect?.union(runRect) ?? runRect
+      }
+
+      if let lineRect {
+        rects.append(lineRect)
+      }
+    }
+    return rects
+  }
+
+  private static func truncationNotePrefix(omittedLineCount: Int) -> String {
+    if omittedLineCount > 0 {
+      let noun = omittedLineCount == 1 ? "line" : "lines"
+      return "… \(omittedLineCount) more \(noun) · "
+    }
+    return "… truncated · "
+  }
+
+  /// Extracts a clean single-line excerpt for a collapsed embedded reasoning step.
+  static func reasoningExcerpt(_ text: String) -> String {
+    let display = reasoningDisplayText(text)
+    guard !display.isEmpty else { return "" }
+    let lines = display
+      .split(whereSeparator: \.isNewline)
+      .map { rawLine -> String in
+        var line = rawLine.trimmingCharacters(in: .whitespaces)
+        while let first = line.first, first == "#" || first == ">" || first == "-" || first == "*" {
+          line.removeFirst()
+          line = line.trimmingCharacters(in: .whitespaces)
+        }
+        line = line
+          .replacingOccurrences(of: "**", with: "")
+          .replacingOccurrences(of: "__", with: "")
+          .replacingOccurrences(of: "`", with: "")
+        return line.trimmingCharacters(in: .whitespaces)
+      }
+      .filter { !$0.isEmpty }
+    let joined = lines.joined(separator: " ")
+    return joined
+      .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+      .trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  private static func buildReasoningBodyAttributedString(
+    text: String,
+    theme: TranscriptTheme
+  ) -> NSAttributedString {
+    let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
+    let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
+    let kernKey = NSAttributedString.Key(kCTKernAttributeName as String)
+
+    let bodyFontSize = max(12.5, min(13.5, theme.baseFontSize * 0.80))
+    let bodyFont = systemFont(size: bodyFontSize)
+    let noteFont = systemFont(size: max(11, theme.baseFontSize * 0.75))
+    let secondaryColor = theme.textSecondaryRGBA.cgColor
+    let bodyStyle = makeParagraphStyle(lineSpacing: 4.5, paragraphSpacing: 8)
+
+    let displayText = reasoningDisplayText(text)
+    let clipped = truncatedPayloadPreview(
+      displayText,
+      maxLines: timelineReasoningMaxLines,
+      maxCharacters: timelineReasoningMaxCharacters
+    )
+
+    var attrs: [NSAttributedString.Key: Any] = [
+      fontKey: bodyFont,
+      colorKey: secondaryColor,
+      paragraphKey: bodyStyle,
+    ]
+    let bodyTracking = opticalTracking(forSize: bodyFontSize)
+    if bodyTracking != 0, !containsCursiveScript(clipped.preview) {
+      attrs[kernKey] = NSNumber(value: Double(bodyTracking))
+    }
+
+    let mutable = NSMutableAttributedString(string: clipped.preview, attributes: attrs)
+    if clipped.isTruncated {
+      mutable.append(
+        NSAttributedString(
+          string: "\n",
+          attributes: [
+            fontKey: noteFont,
+            colorKey: secondaryColor,
+            paragraphKey: bodyStyle,
+          ]
+        )
+      )
+      mutable.append(
+        NSAttributedString(
+          string: truncationNotePrefix(omittedLineCount: clipped.omittedLineCount),
+          attributes: [
+            fontKey: noteFont,
+            colorKey: secondaryColor,
+            paragraphKey: bodyStyle,
+            expandDetailActionKey: NSNumber(value: true),
+          ]
+        )
+      )
+      mutable.append(
+        NSAttributedString(
+          string: "Open full view",
+          attributes: [
+            fontKey: noteFont,
+            colorKey: theme.accentRGBA.withAlpha(0.90).cgColor,
+            paragraphKey: bodyStyle,
+            expandDetailActionKey: NSNumber(value: true),
+          ]
+        )
+      )
+    }
+    return mutable
+  }
+
+  /// Core Text already adds paragraph spacing. Keep blank lines only inside code,
+  /// including a fence whose closing delimiter has not streamed in yet.
+  static func reasoningDisplayText(_ text: String) -> String {
+    let lines = text.split(omittingEmptySubsequences: false, whereSeparator: { $0.isNewline })
+    var output: [Substring] = []
+    var fence: (Character, Int)?
+    var previousIndentedLine: Int?
+
+    for (index, line) in lines.enumerated() {
+      let trimmed = line.trimmingCharacters(in: .whitespaces)
+      if let (marker, length) = fence {
+        output.append(line)
+        if StreamingTailStabilizer.isClosingFence(trimmed, char: marker, minLength: length) {
+          fence = nil
+        }
+        continue
+      }
+      guard !trimmed.isEmpty else { continue }
+
+      if line.hasPrefix("    ") || line.hasPrefix("\t") {
+        if let previousIndentedLine {
+          output.append(contentsOf: lines[(previousIndentedLine + 1)..<index])
+        }
+        previousIndentedLine = index
+      } else {
+        previousIndentedLine = nil
+        fence = StreamingTailStabilizer.openingFence(trimmed)
+      }
+      output.append(line)
+    }
+    return output.joined(separator: "\n")
   }
 
   private static func buildActivityStepDetailAttributedString(
@@ -2991,6 +3832,7 @@ public enum CoreTextLayouter {
     let bodyFont = systemFont(size: bodyFontSize)
     let sectionFont = systemFont(size: max(10, theme.baseFontSize * 0.70), style: [.bold])
     let monoFont = monospaceFont(size: max(11, theme.baseFontSize * 0.78))
+    let noteFont = systemFont(size: max(11, theme.baseFontSize * 0.75))
     let secondaryColor = theme.textSecondaryRGBA.cgColor
     let primaryColor = theme.textPrimaryRGBA.cgColor
     let accentColor = theme.accentRGBA.cgColor
@@ -3001,21 +3843,62 @@ public enum CoreTextLayouter {
 
     let mutable = NSMutableAttributedString()
 
+    func appendTruncatedPayload(_ raw: String, color: CGColor, highlightJSON: Bool) {
+      let formatted = prettyPrintedJSONIfValid(raw)
+      let clipped = truncatedPayloadPreview(formatted)
+      let payloadAttr = NSMutableAttributedString(
+        string: clipped.preview,
+        attributes: [
+          fontKey: monoFont,
+          colorKey: color,
+          paragraphKey: monoStyle,
+        ]
+      )
+      if highlightJSON {
+        applyMutedJSONHighlighting(to: payloadAttr, theme: theme)
+      }
+      mutable.append(payloadAttr)
+      if clipped.isTruncated {
+        mutable.append(
+          NSAttributedString(
+            string: "\n",
+            attributes: [
+              fontKey: noteFont,
+              colorKey: secondaryColor,
+              paragraphKey: monoStyle,
+            ]
+          )
+        )
+        mutable.append(
+          NSAttributedString(
+            string: truncationNotePrefix(omittedLineCount: clipped.omittedLineCount),
+            attributes: [
+              fontKey: noteFont,
+              colorKey: secondaryColor,
+              paragraphKey: monoStyle,
+              expandDetailActionKey: NSNumber(value: true),
+            ]
+          )
+        )
+        mutable.append(
+          NSAttributedString(
+            string: "Open full view",
+            attributes: [
+              fontKey: noteFont,
+              colorKey: theme.accentRGBA.withAlpha(0.90).cgColor,
+              paragraphKey: monoStyle,
+              expandDetailActionKey: NSNumber(value: true),
+            ]
+          )
+        )
+      }
+    }
+
     switch step {
     case .reasoning(_, let text, _):
-      let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !trimmed.isEmpty else { return nil }
-      var attrs: [NSAttributedString.Key: Any] = [
-        fontKey: bodyFont,
-        colorKey: secondaryColor,
-        paragraphKey: bodyStyle,
-      ]
-      let bodyTracking = opticalTracking(forSize: bodyFontSize)
-      if bodyTracking != 0, !containsCursiveScript(trimmed) {
-        attrs[kernKey] = NSNumber(value: Double(bodyTracking))
-      }
-      mutable.append(NSAttributedString(string: trimmed, attributes: attrs))
-      return mutable
+      let displayText = reasoningDisplayText(text)
+      guard !displayText.isEmpty else { return nil }
+      return buildReasoningBodyAttributedString(text: text, theme: theme)
 
     case .toolCall(_, _, let argumentsJSON, let resultJSON, let isError, let roundNote):
       // Invariant #2: Attach round notes above ARGUMENTS inside the first tool call's details.
@@ -3043,17 +3926,7 @@ public enum CoreTextLayouter {
           ]
         )
       )
-      let argsDisplay = argumentsJSON.trimmingCharacters(in: .whitespacesAndNewlines)
-      mutable.append(
-        NSAttributedString(
-          string: (argsDisplay.isEmpty ? "{}" : argsDisplay),
-          attributes: [
-            fontKey: monoFont,
-            colorKey: primaryColor,
-            paragraphKey: monoStyle,
-          ]
-        )
-      )
+      appendTruncatedPayload(argumentsJSON, color: primaryColor, highlightJSON: true)
 
       if let resultJSON {
         let trimmedResult = resultJSON.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3069,15 +3942,10 @@ public enum CoreTextLayouter {
               ]
             )
           )
-          mutable.append(
-            NSAttributedString(
-              string: trimmedResult,
-              attributes: [
-                fontKey: monoFont,
-                colorKey: isError ? orangeColor : primaryColor,
-                paragraphKey: monoStyle,
-              ]
-            )
+          appendTruncatedPayload(
+            trimmedResult,
+            color: isError ? orangeColor : primaryColor,
+            highlightJSON: !isError
           )
         }
       }
@@ -3094,17 +3962,7 @@ public enum CoreTextLayouter {
           ]
         )
       )
-      let argsDisplay = argumentsJSON.trimmingCharacters(in: .whitespacesAndNewlines)
-      mutable.append(
-        NSAttributedString(
-          string: (argsDisplay.isEmpty ? "{}" : argsDisplay),
-          attributes: [
-            fontKey: monoFont,
-            colorKey: primaryColor,
-            paragraphKey: monoStyle,
-          ]
-        )
-      )
+      appendTruncatedPayload(argumentsJSON, color: primaryColor, highlightJSON: true)
       return mutable
 
     case .webSearch(_, _, let status, let results):

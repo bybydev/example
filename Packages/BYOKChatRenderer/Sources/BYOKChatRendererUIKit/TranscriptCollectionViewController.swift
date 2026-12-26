@@ -793,7 +793,12 @@ public final class TranscriptCollectionViewController: UIViewController,
           data: data,
           theme: theme,
           onToggleWrapper: { [weak self] in
-            self?.toggleBlockDisplayState(for: blockID) { $0.isExpanded.toggle() }
+            self?.toggleBlockDisplayState(for: blockID) { state in
+              state.isExpanded.toggle()
+              if !state.isExpanded {
+                state.isShowingAllTimelineSteps = false
+              }
+            }
           },
           onToggleStep: { [weak self] stepID in
             self?.toggleBlockDisplayState(for: blockID) { state in
@@ -810,6 +815,9 @@ public final class TranscriptCollectionViewController: UIViewController,
                 state.expandedStepIDs.insert(stepID)
               }
             }
+          },
+          onExpandFold: { [weak self] in
+            self?.toggleBlockDisplayState(for: blockID) { $0.isShowingAllTimelineSteps = true }
           },
           onCopyReasoning: interaction.onCopyReasoning,
           onExpandReasoning: interaction.onExpandReasoning,
@@ -2009,7 +2017,12 @@ public final class TranscriptCollectionViewController: UIViewController,
         data: data,
         theme: theme,
         onToggleWrapper: { [weak self] in
-          self?.toggleBlockDisplayState(for: blockID) { $0.isExpanded.toggle() }
+          self?.toggleBlockDisplayState(for: blockID) { state in
+            state.isExpanded.toggle()
+            if !state.isExpanded {
+              state.isShowingAllTimelineSteps = false
+            }
+          }
         },
         onToggleStep: { [weak self] stepID in
           self?.toggleBlockDisplayState(for: blockID) { state in
@@ -2026,6 +2039,9 @@ public final class TranscriptCollectionViewController: UIViewController,
               state.expandedStepIDs.insert(stepID)
             }
           }
+        },
+        onExpandFold: { [weak self] in
+          self?.toggleBlockDisplayState(for: blockID) { $0.isShowingAllTimelineSteps = true }
         },
         onCopyReasoning: interaction.onCopyReasoning,
         onExpandReasoning: interaction.onExpandReasoning,

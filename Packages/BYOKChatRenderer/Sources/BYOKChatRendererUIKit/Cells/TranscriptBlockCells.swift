@@ -1647,6 +1647,50 @@ private final class UserBubbleCanvasView: CoreTextSelectableCanvasView {
   }
 }
 
+@MainActor
+private final class AnimatedCopySymbolButton: UIControl {
+  private let symbolImageView = UIImageView()
+
+  override init(frame: CGRect) {
+    super.init(frame: frame)
+    isAccessibilityElement = true
+    accessibilityTraits = .button
+    symbolImageView.contentMode = .center
+    symbolImageView.isUserInteractionEnabled = false
+    addSubview(symbolImageView)
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) {
+    fatalError("init(coder:) has not been implemented")
+  }
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    symbolImageView.frame = bounds
+  }
+
+  override var isHighlighted: Bool {
+    didSet {
+      UIView.animate(withDuration: 0.12) {
+        self.symbolImageView.alpha = self.isHighlighted ? 0.45 : 1.0
+      }
+    }
+  }
+
+  func setSymbolImage(_ image: UIImage?, tintColor: UIColor, animated: Bool = false) {
+    if animated, let image {
+      symbolImageView.setSymbolImage(image, contentTransition: .replace)
+      UIView.animate(withDuration: 0.2) {
+        self.symbolImageView.tintColor = tintColor
+      }
+    } else {
+      symbolImageView.image = image
+      symbolImageView.tintColor = tintColor
+    }
+  }
+}
+
 // MARK: - Code Block Cell (Highlighting, Line Numbers, Wrap, Full Screen, Share, Copy, Collapse)
 
 @MainActor
@@ -1665,7 +1709,7 @@ final class CodeBlockCell: UICollectionViewCell, TranscriptBlockCellState, Trans
   private let wrapButton = UIButton(type: .system)
   private let expandButton = UIButton(type: .system)
   private let shareButton = UIButton(type: .system)
-  private let copyButton = UIButton(type: .system)
+  private let copyButton = AnimatedCopySymbolButton()
   private let scrollView = UIScrollView()
   private let canvasView = CodeCanvasView()
   private var previewWebView: IOSSandboxedArtifactWebView?
@@ -1743,9 +1787,9 @@ final class CodeBlockCell: UICollectionViewCell, TranscriptBlockCellState, Trans
     shareButton.accessibilityLabel = "Share code"
     shareButton.addTarget(self, action: #selector(handleShare), for: .touchUpInside)
 
-    copyButton.setImage(
+    copyButton.setSymbolImage(
       UIImage(systemName: "doc.on.doc", withConfiguration: Self.headerSymbolConfig),
-      for: .normal
+      tintColor: .secondaryLabel
     )
     copyButton.accessibilityLabel = "Copy code"
     copyButton.addTarget(self, action: #selector(handleCopy), for: .touchUpInside)
@@ -1784,7 +1828,7 @@ final class CodeBlockCell: UICollectionViewCell, TranscriptBlockCellState, Trans
     let spacing: CGFloat = 2
     var rightX = width - 8
 
-    let orderedButtons: [UIButton] = [
+    let orderedButtons: [UIControl] = [
       copyButton,
       shareButton,
       expandButton,
@@ -1968,11 +2012,10 @@ final class CodeBlockCell: UICollectionViewCell, TranscriptBlockCellState, Trans
     expandButton.tintColor = inactiveColor
     shareButton.isHidden = (onShareCode == nil)
     shareButton.tintColor = inactiveColor
-    copyButton.setImage(
+    copyButton.setSymbolImage(
       UIImage(systemName: "doc.on.doc", withConfiguration: Self.headerSymbolConfig),
-      for: .normal
+      tintColor: inactiveColor
     )
-    copyButton.tintColor = inactiveColor
 
     scrollView.backgroundColor = theme.codeBackgroundRGBA.uiColor
     footerSeparator.backgroundColor = theme.borderRGBA.withAlpha(0.6).uiColor
@@ -2027,20 +2070,20 @@ final class CodeBlockCell: UICollectionViewCell, TranscriptBlockCellState, Trans
     UIPasteboard.general.string = code
     UIImpactFeedbackGenerator(style: .light).impactOccurred()
     onCopyCode?(code)
-    copyButton.setImage(
+    copyButton.setSymbolImage(
       UIImage(systemName: "checkmark", withConfiguration: Self.headerSymbolConfig),
-      for: .normal
+      tintColor: theme.accentRGBA.uiColor,
+      animated: true
     )
-    copyButton.tintColor = theme.accentRGBA.uiColor
     copiedResetTask?.cancel()
     copiedResetTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(1500))
       guard let self, !Task.isCancelled else { return }
-      self.copyButton.setImage(
+      self.copyButton.setSymbolImage(
         UIImage(systemName: "doc.on.doc", withConfiguration: Self.headerSymbolConfig),
-        for: .normal
+        tintColor: self.theme.textSecondaryRGBA.uiColor,
+        animated: true
       )
-      self.copyButton.tintColor = self.theme.textSecondaryRGBA.uiColor
     }
   }
 
@@ -2729,19 +2772,58 @@ final class ErrorBannerBlockCell: UICollectionViewCell, TranscriptBlockCellState
 }
 
 @MainActor
-private final class ErrorBannerCanvasView: CrispCanvasView {
+private class ActivityCanvasView: CrispCanvasView {
+  let motionLayers = TimelineMotionLayers()
+  var motion: TimelineMotion? {
+    didSet { refreshMotion() }
+  }
+
+  private static let activityMask: CGImage? = {
+    guard let image = UIImage(named: "timeline.activity") else { return nil }
+    let size = CGSize(width: 14, height: 14)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 3
+    return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+      image.draw(in: CGRect(origin: .zero, size: size))
+    }.cgImage
+  }()
+
+  override func didMoveToWindow() {
+    super.didMoveToWindow()
+    let center = NotificationCenter.default
+    let name = UIAccessibility.reduceMotionStatusDidChangeNotification
+    center.removeObserver(self, name: name, object: nil)
+    if window != nil {
+      center.addObserver(self, selector: #selector(motionChanged(_:)), name: name, object: nil)
+    }
+    refreshMotion()
+  }
+
+  @objc private func motionChanged(_ notification: Notification) {
+    refreshMotion()
+  }
+
+  private func refreshMotion() {
+    let enabled = window != nil && !UIAccessibility.isReduceMotionEnabled
+    motionLayers.update(enabled ? motion : nil, on: layer, image: Self.activityMask)
+    setNeedsDisplay()
+  }
+}
+
+@MainActor
+private final class ErrorBannerCanvasView: ActivityCanvasView {
   private var data: ErrorBannerLayoutData?
   private var theme: TranscriptTheme = .defaultLight
 
   func update(data: ErrorBannerLayoutData?, theme: TranscriptTheme) {
     self.data = data
     self.theme = theme
-    setNeedsDisplay()
+    motion = TimelineMotion(placeholder: data, theme: theme)
   }
 
   override func draw(_ rect: CGRect) {
     guard let data, let context = UIGraphicsGetCurrentContext() else { return }
-    CoreTextBlockDrawer.drawErrorBanner(data, in: context, theme: theme)
+    CoreTextBlockDrawer.drawErrorBanner(data, in: context, theme: theme, motionActive: motionLayers.isActive)
   }
 }
 
@@ -2755,6 +2837,7 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
   private let canvasView = ActivityTimelineCanvasView()
   private var onToggleWrapper: (() -> Void)?
   private var onToggleStep: ((String) -> Void)?
+  private var onExpandFold: (() -> Void)?
   private var onCopyReasoning: (@Sendable @MainActor (String) -> Void)?
   private var onExpandReasoning: (@Sendable @MainActor (String, String) -> Void)?
   private var onOpenURL: (@Sendable @MainActor (URL) -> Void)?
@@ -2805,6 +2888,7 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
     canvasView.update(data: nil, theme: .defaultLight)
     onToggleWrapper = nil
     onToggleStep = nil
+    onExpandFold = nil
     onCopyReasoning = nil
     onExpandReasoning = nil
     onOpenURL = nil
@@ -2820,12 +2904,14 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
     theme: TranscriptTheme,
     onToggleWrapper: (() -> Void)?,
     onToggleStep: ((String) -> Void)?,
+    onExpandFold: (() -> Void)? = nil,
     onCopyReasoning: (@Sendable @MainActor (String) -> Void)?,
     onExpandReasoning: (@Sendable @MainActor (String, String) -> Void)? = nil,
     onOpenURL: (@Sendable @MainActor (URL) -> Void)?
   ) {
     self.onToggleWrapper = onToggleWrapper
     self.onToggleStep = onToggleStep
+    self.onExpandFold = onExpandFold
     self.onCopyReasoning = onCopyReasoning
     self.onExpandReasoning = onExpandReasoning
     self.onOpenURL = onOpenURL
@@ -2851,9 +2937,13 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
     let failureSuffix = data.failureNote.map { " \($0)" } ?? ""
     var labelParts = ["\(summary)\(failureSuffix)"]
     if data.isWrapperExpanded && data.usesSummaryWrapper {
+      if data.hiddenStepCount > 0 {
+        labelParts.append("\(data.hiddenStepCount) earlier steps hidden")
+      }
       let stepSummaries = data.steps.map { step in
+        let subtitle = step.subtitleText.map { ", \($0)" } ?? ""
         let status = step.statusText.map { " (\($0))" } ?? ""
-        return "\(step.titleText)\(status)"
+        return "\(step.titleText)\(subtitle)\(status)"
       }
       if !stepSummaries.isEmpty {
         labelParts.append(stepSummaries.joined(separator: ", "))
@@ -2870,6 +2960,14 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
           name: data.isWrapperExpanded ? "Collapse activity" : "Expand activity"
         ) { _ in
           onToggleWrapper()
+          return true
+        }
+      )
+    }
+    if data.hiddenStepCount > 0, let onExpandFold {
+      actions.append(
+        UIAccessibilityCustomAction(name: "Show \(data.hiddenStepCount) hidden steps") { _ in
+          onExpandFold()
           return true
         }
       )
@@ -2934,6 +3032,11 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
       return
     }
 
+    for foldRow in data.foldRows where foldRow.headerRect.insetBy(dx: -4, dy: -3).contains(point) {
+      onExpandFold?()
+      return
+    }
+
     for step in data.steps {
       if let copyRect = step.copyButtonRect,
         let copyText = step.copyText,
@@ -2951,8 +3054,10 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
         onExpandReasoning?(step.expandTitle ?? "Reasoning", expandText)
         return
       }
-      if step.isExpandable, step.headerRect.insetBy(dx: -4, dy: -3).contains(point) {
-        onToggleStep?(step.stepID)
+      if let expandText = step.expandText,
+        step.detailExpandHitRects.contains(where: { $0.insetBy(dx: -4, dy: -4).contains(point) })
+      {
+        onExpandReasoning?(step.expandTitle ?? "Reasoning", expandText)
         return
       }
       for linkHit in step.detailLinkHitRects where linkHit.rect.insetBy(dx: -4, dy: -4).contains(point) {
@@ -2961,24 +3066,30 @@ final class ActivityTimelineBlockCell: UICollectionViewCell, TranscriptBlockCell
           return
         }
       }
+      if step.isExpandable, step.headerRect.insetBy(dx: -4, dy: -3).contains(point) {
+        onToggleStep?(step.stepID)
+        return
+      }
     }
   }
 }
 
 @MainActor
-private final class ActivityTimelineCanvasView: CrispCanvasView {
+private final class ActivityTimelineCanvasView: ActivityCanvasView {
   private(set) var data: ActivityTimelineLayoutData?
   private var theme: TranscriptTheme = .defaultLight
 
   func update(data: ActivityTimelineLayoutData?, theme: TranscriptTheme) {
     self.data = data
     self.theme = theme
-    setNeedsDisplay()
+    motion = TimelineMotion(timeline: data, theme: theme)
   }
 
   override func draw(_ rect: CGRect) {
     guard let data, let context = UIGraphicsGetCurrentContext() else { return }
-    CoreTextBlockDrawer.drawActivityTimeline(data, in: context, theme: theme) {
+    CoreTextBlockDrawer.drawActivityTimeline(
+      data, in: context, theme: theme, motionActive: motionLayers.isActive
+    ) {
       assetName, symbolRect, rgba, _, _ in
       let isRotatedChevron = (assetName == "timeline.chevron.down")
       let resolvedName = isRotatedChevron ? "timeline.chevron.right" : assetName
@@ -3028,7 +3139,7 @@ final class MessageActionsBlockCell: UICollectionViewCell, TranscriptBlockCellSt
   )
 
   var configuredLayoutKey: LayoutKey?
-  private let copyButton = UIButton(type: .system)
+  private let copyButton = AnimatedCopySymbolButton()
   private let retryButton = UIButton(type: .system)
   private let shareButton = UIButton(type: .system)
   private let sourcesButton = UIButton(type: .system)
@@ -3169,12 +3280,10 @@ final class MessageActionsBlockCell: UICollectionViewCell, TranscriptBlockCellSt
 
     // 1. Copy icon button
     copyButton.isHidden = false
-    copyButton.setTitle(nil, for: .normal)
-    copyButton.setImage(
+    copyButton.setSymbolImage(
       UIImage(systemName: "square.on.square", withConfiguration: Self.iconSymbolConfig),
-      for: .normal
+      tintColor: secondaryColor
     )
-    copyButton.tintColor = secondaryColor
     copyButton.isEnabled = hasCopyableText
     copyButton.alpha = hasCopyableText ? 1 : 0.35
 
@@ -3247,7 +3356,7 @@ final class MessageActionsBlockCell: UICollectionViewCell, TranscriptBlockCellSt
         for: .normal
       )
       moreButton.tintColor = secondaryColor
-      moreButton.menu = UIMenu(title: "", children: menuActions)
+      moreButton.menu = UIMenu(title: payload.timestampLabel ?? "", children: menuActions)
     } else {
       moreButton.isHidden = true
       moreButton.menu = nil
@@ -3323,20 +3432,20 @@ final class MessageActionsBlockCell: UICollectionViewCell, TranscriptBlockCellSt
     UIImpactFeedbackGenerator(style: .light).impactOccurred()
     interaction.onCopyMessage?(payload.messageID, payload.copyableMarkdown)
 
-    copyButton.setImage(
+    copyButton.setSymbolImage(
       UIImage(systemName: "checkmark", withConfiguration: Self.iconSymbolConfig),
-      for: .normal
+      tintColor: theme.accentRGBA.uiColor,
+      animated: true
     )
-    copyButton.tintColor = theme.accentRGBA.uiColor
     copiedResetTask?.cancel()
     copiedResetTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(1500))
       guard let self, !Task.isCancelled else { return }
-      self.copyButton.setImage(
+      self.copyButton.setSymbolImage(
         UIImage(systemName: "square.on.square", withConfiguration: Self.iconSymbolConfig),
-        for: .normal
+        tintColor: self.theme.textSecondaryRGBA.uiColor,
+        animated: true
       )
-      self.copyButton.tintColor = self.theme.textSecondaryRGBA.uiColor
     }
   }
 
@@ -3528,14 +3637,18 @@ final class MermaidDiagramBlockCell: UICollectionViewCell, TranscriptBlockCellSt
     guard let source = data?.source else { return }
     UIPasteboard.general.string = source
     onCopyCode?(source)
-    copyButton.setTitle("Copied", for: .normal)
-    copyButton.setTitleColor(theme.accentRGBA.uiColor, for: .normal)
+    UIView.transition(with: copyButton, duration: 0.18, options: .transitionCrossDissolve) {
+      self.copyButton.setTitle("Copied", for: .normal)
+      self.copyButton.setTitleColor(self.theme.accentRGBA.uiColor, for: .normal)
+    }
     copiedResetTask?.cancel()
     copiedResetTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(1500))
       guard let self, !Task.isCancelled else { return }
-      self.copyButton.setTitle("Copy", for: .normal)
-      self.copyButton.setTitleColor(self.theme.textSecondaryRGBA.uiColor, for: .normal)
+      UIView.transition(with: self.copyButton, duration: 0.18, options: .transitionCrossDissolve) {
+        self.copyButton.setTitle("Copy", for: .normal)
+        self.copyButton.setTitleColor(self.theme.textSecondaryRGBA.uiColor, for: .normal)
+      }
     }
   }
 }
@@ -4134,6 +4247,7 @@ final class InteractiveCardBlockCell: UICollectionViewCell, TranscriptBlockCellS
     let cardID = data.cardID
     let wrapped = AnyView(
       cardView
+        .id(cardID)
         .frame(maxWidth: .infinity, alignment: .leading)
         .onGeometryChange(for: CGFloat.self) { proxy in
           proxy.size.height

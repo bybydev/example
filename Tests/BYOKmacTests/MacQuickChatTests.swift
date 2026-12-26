@@ -71,11 +71,13 @@ struct MacQuickChatTests {
     let initial = MacPreferencesModel(defaults: defaults)
     #expect(initial.showMenuBarQuickChat == true)
     #expect(initial.quickChatAlwaysOnTop == true)
+    #expect(initial.quickChatTemporaryDefault == true)
     #expect(initial.quickChatShortcut == .defaultShortcut)
     #expect(initial.quickChatPanelFrame == nil)
 
     initial.showMenuBarQuickChat = false
     initial.quickChatAlwaysOnTop = false
+    initial.quickChatTemporaryDefault = false
     let customShortcut = MacQuickChatShortcut(keyCode: 40, modifiers: [.option, .command])
     initial.quickChatShortcut = customShortcut
     let savedFrame = CGRect(x: 120, y: 180, width: 440, height: 580)
@@ -84,6 +86,7 @@ struct MacQuickChatTests {
     let reloaded = MacPreferencesModel(defaults: defaults)
     #expect(reloaded.showMenuBarQuickChat == false)
     #expect(reloaded.quickChatAlwaysOnTop == false)
+    #expect(reloaded.quickChatTemporaryDefault == false)
     #expect(reloaded.quickChatShortcut == customShortcut)
     #expect(reloaded.quickChatPanelFrame == savedFrame)
 
@@ -95,6 +98,7 @@ struct MacQuickChatTests {
     afterClear.reset()
     #expect(afterClear.showMenuBarQuickChat == true)
     #expect(afterClear.quickChatAlwaysOnTop == true)
+    #expect(afterClear.quickChatTemporaryDefault == true)
     #expect(afterClear.quickChatShortcut == .defaultShortcut)
     #expect(afterClear.quickChatPanelFrame == nil)
     #expect(afterClear.webSearchEnabled == true)
@@ -112,7 +116,7 @@ struct MacQuickChatTests {
 
   @Test("Quick Chat model resets cleanly and reconciles deleted conversations")
   func quickChatModelResetAndReconcile() async {
-    let quickChat = MacQuickChatModel()
+    let quickChat = MacQuickChatModel(defaultTemporary: false)
     let convoA = ConversationID(rawValue: "conv-a")
     let convoB = ConversationID(rawValue: "conv-b")
 
@@ -179,16 +183,15 @@ struct MacQuickChatTests {
     #expect(freshPopOut.conversationID == nil)
   }
 
-  @Test("Temporary Quick Chat toggles only when empty and ignores persisted reconciliation")
+  @Test("Temporary Quick Chat defaults ON, remembers last toggle, and ignores persisted reconciliation")
   func temporaryModeToggleGuardsAndReconciliation() async {
     let quickChat = MacQuickChatModel()
     let tempID = ConversationID(rawValue: "temp-conv")
     let persistedID = ConversationID(rawValue: "persisted-conv")
 
-    #expect(quickChat.isTemporary == false)
+    #expect(quickChat.isTemporary == true)
     #expect(quickChat.canToggleTemporary == true)
 
-    quickChat.isTemporary = true
     quickChat.conversationID = tempID
     #expect(quickChat.canToggleTemporary == false)
 
@@ -197,20 +200,25 @@ struct MacQuickChatTests {
     #expect(quickChat.isTemporary == true)
     #expect(quickChat.conversationID == tempID)
 
-    // Popping out a persisted conversation exits temporary mode cleanly.
+    // Popping out a persisted conversation exits temporary mode for that chat,
+    // without forgetting the user's preferred temporary default for new chats.
     quickChat.openPersistedConversation(persistedID, temporaryChats: nil)
     #expect(quickChat.isTemporary == false)
     #expect(quickChat.conversationID == persistedID)
 
-    // New Quick Chat preserves temporary mode across resets.
+    // Starting a new Quick Chat restores the remembered temporary preference (ON by default).
     await quickChat.startNewQuickChat(pendingStore: nil)
     #expect(quickChat.conversationID == nil)
     #expect(quickChat.canToggleTemporary == true)
-    quickChat.isTemporary = true
-    quickChat.conversationID = tempID
-    await quickChat.startNewQuickChat(pendingStore: nil)
-    #expect(quickChat.conversationID == nil)
     #expect(quickChat.isTemporary == true)
+
+    // A model initialized with remembered OFF starts new chats in normal mode.
+    let savedDefault = MacQuickChatModel(defaultTemporary: false)
+    #expect(savedDefault.isTemporary == false)
+    savedDefault.conversationID = persistedID
+    await savedDefault.startNewQuickChat(pendingStore: nil)
+    #expect(savedDefault.conversationID == nil)
+    #expect(savedDefault.isTemporary == false)
   }
 
   @Test("Temporary Quick Chat keeps data off disk until explicitly saved")
@@ -249,8 +257,16 @@ struct MacQuickChatTests {
     let tempChats = try #require(appModel.temporaryQuickChats)
     let pendingStore = try #require(appModel.pendingAttachmentStore)
     let quickChat = appModel.quickChat
+    #expect(quickChat.isTemporary == true)
+    #expect(appModel.preferences.quickChatTemporaryDefault == true)
 
-    // Turning Temporary ON moves staged attachments out of the disk manifest into memory.
+    // Toggling Temporary OFF persists the user's choice for future new Quick Chats.
+    await quickChat.setTemporary(false, appModel: appModel)
+    #expect(quickChat.isTemporary == false)
+    #expect(appModel.preferences.quickChatTemporaryDefault == false)
+
+    // Turning Temporary ON moves staged attachments out of the disk manifest into memory
+    // and persists the choice back to ON.
     let payload = Data("ephemeral payload".utf8)
     let staged = ChatAttachment(
       kind: .file,
@@ -263,6 +279,7 @@ struct MacQuickChatTests {
 
     await quickChat.setTemporary(true, appModel: appModel)
     #expect(quickChat.isTemporary == true)
+    #expect(appModel.preferences.quickChatTemporaryDefault == true)
     #expect(await pendingStore.attachments(for: MacQuickChatModel.freshAttachmentKey).isEmpty)
     #expect(quickChat.pendingAttachments.count == 1)
     #expect(quickChat.pendingAttachments.first?.data == payload)

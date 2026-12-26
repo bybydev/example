@@ -920,6 +920,9 @@ struct MCPToolApprovalCard: View {
           lineWidth: 0.85
         )
     )
+    .onChange(of: request.id) { _, _ in
+      isResolving = false
+    }
   }
 
   private func submit(_ decision: MCPToolApprovalDecision) {
@@ -2058,6 +2061,9 @@ struct MCPElicitationCard: View {
       RoundedRectangle(cornerRadius: 18, style: .continuous)
         .stroke(theme.borderColor, lineWidth: 0.8)
     )
+    .onChange(of: request.id) { _, _ in
+      isResolving = false
+    }
   }
 
   private func submitDecision(_ decision: MCPElicitationDecision) {

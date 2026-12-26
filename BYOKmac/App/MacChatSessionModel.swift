@@ -132,6 +132,8 @@ final class MacChatSessionModel {
   var onSummariesChanged: (([ChatConversation]) -> Void)?
   var onFileReferencesChanged: (() -> Void)?
   var onTurnFinished: (() -> Void)?
+  var onNotificationEvent: ((LocalNotificationEvent, ConversationID, Bool, TimeInterval?) -> Void)?
+  var onConversationDeleted: ((ConversationID) -> Void)?
 
   let isTemporary: Bool
   private let store: ConversationStore
@@ -807,6 +809,7 @@ final class MacChatSessionModel {
           try? await temporaryBlobs?.deleteIDs(attachmentIDs)
         }
         clearPresentationState(for: id)
+        onConversationDeleted?(id)
         try? await reloadSummaries()
         return true
       } catch {
@@ -828,6 +831,7 @@ final class MacChatSessionModel {
       )
 
       clearPresentationState(for: id)
+      onConversationDeleted?(id)
 
       do {
         try await reloadSummaries()
@@ -1429,6 +1433,8 @@ final class MacChatSessionModel {
       guard let self else { return }
       var didStartTurn = false
       var didRecordAnalyticsOutcome = isTemporary
+      var didEmitNotificationOutcome = false
+      let turnStartedAt = Date.now
       var inlineFailedMessage: ChatMessage?
 
       do {
@@ -1460,6 +1466,33 @@ final class MacChatSessionModel {
             if !isTemporary {
               await self.trackAcceptedTurn(action)
             }
+          }
+
+          switch event {
+          case .completed:
+            if !didEmitNotificationOutcome {
+              didEmitNotificationOutcome = true
+              let duration = Date.now.timeIntervalSince(turnStartedAt)
+              await self.emitNotificationEvent(
+                .turnCompleted,
+                conversationID: conversationID,
+                duration: duration
+              )
+            }
+          case .cancelled:
+            didEmitNotificationOutcome = true
+          case .failed:
+            if !didEmitNotificationOutcome {
+              didEmitNotificationOutcome = true
+              let duration = Date.now.timeIntervalSince(turnStartedAt)
+              await self.emitNotificationEvent(
+                .turnFailed,
+                conversationID: conversationID,
+                duration: duration
+              )
+            }
+          default:
+            break
           }
 
           // A terminal runtime event can be followed by a thrown error.
@@ -1509,6 +1542,7 @@ final class MacChatSessionModel {
           }
         }
       } catch is CancellationError {
+        didEmitNotificationOutcome = true
         if didStartTurn, !didRecordAnalyticsOutcome {
           didRecordAnalyticsOutcome = true
           let detail = await self.analyticsDimension(conversationID: conversationID)
@@ -1520,6 +1554,15 @@ final class MacChatSessionModel {
           didStartTurn: didStartTurn
         )
       } catch {
+        if !didEmitNotificationOutcome {
+          didEmitNotificationOutcome = true
+          let duration = Date.now.timeIntervalSince(turnStartedAt)
+          await self.emitNotificationEvent(
+            .turnFailed,
+            conversationID: conversationID,
+            duration: duration
+          )
+        }
         if !didRecordAnalyticsOutcome {
           didRecordAnalyticsOutcome = true
           let resolvedProviderID = await self.analyticsProviderID(
@@ -1600,6 +1643,14 @@ final class MacChatSessionModel {
       }
       await self.finishGeneration(conversationID)
     }
+  }
+
+  private func emitNotificationEvent(
+    _ event: LocalNotificationEvent,
+    conversationID: ConversationID,
+    duration: TimeInterval?
+  ) {
+    onNotificationEvent?(event, conversationID, isTemporary, duration)
   }
 
   private func recordStarterMessageSentIfNeeded(conversationID: ConversationID) {

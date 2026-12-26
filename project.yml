@@ -9,7 +9,7 @@ options:
 
 packages:
   BYOKchatProviderCore:
-    path: .
+    path: Packages/BYOKchatProviderCore
   BYOKChatRenderer:
     path: Packages/BYOKChatRenderer
   AppFoundation:
@@ -32,6 +32,10 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - path: BYOKchat
+    entitlements:
+      path: BYOKchat/Resources/BYOKchat.entitlements
+      properties:
+        com.apple.developer.declared-age-range: true
     info:
       path: BYOKchat/Resources/Info.plist
       properties:
@@ -102,6 +106,14 @@ targets:
         buildPhase: resources
       - path: BYOKchat/Resources/Assets.xcassets
         buildPhase: resources
+    entitlements:
+      path: BYOKmac/Resources/BYOKmac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.device.audio-input: true
+        com.apple.developer.declared-age-range: true
     info:
       path: BYOKmac/Resources/Info.plist
       properties:
@@ -174,14 +186,16 @@ targets:
         product: BYOKChatRendererCore
       - package: BYOKChatRenderer
         product: BYOKChatRendererAppKit
+      - sdk: DeclaredAgeRange.framework
+        weak: true
 
   BYOKchatTests:
     type: bundle.unit-test
     platform: iOS
     deploymentTarget: "26.0"
     sources:
-      - path: Tests/BYOKchatProviderCoreTests
-      - path: Tests/BYOKVoiceInputTests
+      - path: Packages/BYOKchatProviderCore/Tests/BYOKchatProviderCoreTests
+      - path: Packages/BYOKchatProviderCore/Tests/BYOKVoiceInputTests
       - path: Tests/BYOKchatAppTests
     settings:
       base:
@@ -203,7 +217,7 @@ targets:
     deploymentTarget: "15.0"
     sources:
       - path: Tests/BYOKmacTests
-      - path: Tests/BYOKVoiceInputTests
+      - path: Packages/BYOKchatProviderCore/Tests/BYOKVoiceInputTests
     settings:
       base:
         DEVELOPMENT_TEAM: J458WW3452

@@ -21,6 +21,7 @@ final class MacMCPModel {
   var errorMessage: String?
   var statusMessage: String?
   var onProjectStateChanged: (@MainActor () async -> Void)?
+  var onPendingInteractionsChanged: (([MCPToolApprovalRequest], [MCPElicitationRequest]) -> Void)?
 
   @ObservationIgnored private var activeOperationCount = 0
 
@@ -677,6 +678,7 @@ final class MacMCPModel {
         for await requests in stream {
           guard let self, !Task.isCancelled else { return }
           pendingApprovals = requests
+          onPendingInteractionsChanged?(pendingApprovals, pendingElicitations)
         }
       }
     }
@@ -688,6 +690,7 @@ final class MacMCPModel {
         for await requests in stream {
           guard let self, !Task.isCancelled else { return }
           pendingElicitations = requests
+          onPendingInteractionsChanged?(pendingApprovals, pendingElicitations)
         }
       }
     }

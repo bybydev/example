@@ -1,87 +1,108 @@
-# Built-In Client Tools Roadmap (iOS & macOS)
+# Built-In Client Tools
 
-A prioritized roadmap for client-side built-in tools in BYOKchat across **shared core (`BYOKchatProviderCore`)**, **iOS (`BYOKchat`)**, and **macOS (`BYOKmac`)**.
+Official documentation for client-side built-in tools shipped in BYOKchat across **shared core (`BYOKchatProviderCore`)**, **iOS (`BYOKchat`)**, and **macOS (`BYOKmac`)**.
 
-Built-in tools are a major differentiator: most users will not configure external MCP servers just to read a webpage, run exact math/data transforms, or search past chats. Native Swift tools also tap Apple frameworks (`URLSession`, `JavaScriptCore`, `PDFKit`, `Vision`, `EventKit`, `MapKit`, `CoreLocation`) locally, inside the App Store sandbox, at zero external API cost, and unlock **cross-provider parity** across all 20 supported providers (including Ollama, LM Studio, DeepSeek, Groq, Together, and custom OpenAI-compatible servers).
-
----
-
-## Current Baseline (Shipped on iOS & macOS)
-
-- **Extensible Built-In Tool Foundation:** `BuiltInToolID`, `BuiltInToolDescriptor`, `BuiltInToolRuntime`, compile-time `BYOKFeatureFlags`, and backward-compatible `ProviderRequestOptions.builtInTools` overrides in `BYOKchatProviderCore` (automatically wired into both main chats and macOS Temporary Quick Chat).
-- **Web Fetch (`fetch_url`):** Shipped as the first user-configurable built-in tool — per-chat toggle defaulting **ON** in `Tools → Built-in` whenever the active model supports tool calling, SSRF-protected on initial URL and every redirect hop, ephemeral/cookieless, HTML/text/Markdown/JSON/XML/CSV extraction, per-turn cap, and auto-merged into `ChatMessage.citations` (Sources).
-- **Local Date & Timezone Context:** Cache-safe local calendar date + timezone injection into system context behind `BYOKFeatureFlags.injectCurrentDateContext` (no clock time, zero Settings clutter).
-- **Sandboxed JavaScript (`run_js` / `JavaScript`):** Always-on ambient `JavaScriptCore` evaluator behind `BYOKFeatureFlags.builtInRunJS` (hidden from `Tools`, visible as `JavaScript` in the reasoning timeline, App Store-safe loop guard & timeout).
-- **Unified Memory (`manage_memory`, `search_conversations`, `read_conversation_excerpt`):** Shipped under `Settings → Memory` behind `BYOKFeatureFlags.memory` (see [unified-memory-plan.md](./unified-memory-plan.md)) — Free **Saved Memories** (default OFF, editable local list + cache-safe prompt injection) and Pro **Reference Past Chats** (default OFF, SQLite FTS5 past-chat recall tied to the `chatSearch` Pro entitlement; both always disabled in Temporary Quick Chat and Starter Preview).
-- **Native Web Search (Server-Side):** Shipped for OpenAI, Anthropic, Gemini, xAI, OpenRouter, and DeepSeek (see [web-search-plan.md](./web-search-plan.md)).
-- **Remote MCP Presets:** Streamable HTTP MCP servers (including Exa, Tavily, GitHub, Linear, Context7, Stripe, Supabase, etc.) via `MCPServerCatalog.json`.
+Built-in tools execute locally in Swift inside the App Store sandbox (`ENABLE_APP_SANDBOX: YES`) at zero external API cost and work uniformly across all tool-capable models and providers (including local Ollama, LM Studio, and custom OpenAI-compatible servers).
 
 ---
 
-## Product & UX Guardrails
+## 1. Shipped Built-In Tools
 
-- **Hierarchy — Modes vs. Ambient Built-In Tools vs. Personal Features:**
-  - Top-level chat modes (like **Web Search**, which carry provider fees and change answer behavior) live in `Tools → Built-in` (with a macOS composer pill and iOS `+` menu `Tools` shortcut).
-  - **User-configurable built-in tools** (like `fetch_url` / **Web Fetch**) live strictly inside **`Tools → Built-in`** — never cluttering the composer `+` menu, never adding per-tool composer pills, and never inflating the composer's MCP `Tools · N` badge.
-  - **Always-on ambient utilities** (like `run_js` / **JavaScript**) are hidden from `Tools` (controlled via compile-time `BYOKFeatureFlags`) while still surfacing every call transparently in the reasoning timeline.
-  - **Personal / stateful features** (like **Unified Memory**) live under their own **`Settings`** section (default OFF / opt-in) rather than per-chat `Tools` toggles, and stay disabled in Temporary Quick Chat and Starter Preview.
-- **Keep Default-ON Tool Schemas Lean:** Every enabled tool schema adds ~100–200 input tokens per turn. Keep only ultra-universal, pure-compute / read-only tools enabled by default (`fetch_url`, `run_js`). Make anything personal, stateful, or permissioned (`Memory`, `Calendar`, `Folder Reader`) **opt-in** (default OFF).
-- **Don't Rebuild SaaS Connectors:** GitHub, Linear, Stripe, Supabase, Notion, Slack, etc. belong in Remote MCP (`MCPServerCatalog.json`), not built-in client tools.
-- **Approval-Gate Writes & Sensitive Reads:** Calendar/reminder writes, clipboard/screenshot access, and any destructive actions require explicit user confirmation before executing.
-- **Request Permissions Lazily:** Never prompt for `EventKit`, `CoreLocation`, `Contacts`, or `HealthKit` at onboarding — only when the user enables that tool or approves a call.
-- **Cap Payloads & Survive Backgrounding:** Enforce strict per-tool timeouts, byte caps, and tighter output char caps on iOS; wrap active iOS tool loops in `UIApplication.beginBackgroundTask` so app switching does not drop in-flight turns.
-- **Respect Timeline Design:** All built-in tools render inside the locked reasoning & tool-call timeline ([reasoning-timeline-design.md](./reasoning-timeline-design.md)) using friendly `BuiltInToolDescriptor.displayName` labels.
+All built-in tool identifiers and display metadata are defined in [BuiltInTools.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/BuiltInTools.swift).
 
----
+| Tool Name (`BuiltInToolID`) | Display Name | Default | Control & Entitlement | Temporary Quick Chat (macOS) | Starter Preview |
+| :--- | :--- | :---: | :--- | :---: | :---: |
+| `fetch_url` | **Web Fetch** | **ON** | Global toggle in `Settings → Web Access` (iOS) / `Settings → AI → Web Access` (macOS) | Enabled *(follows setting)* | Disabled |
+| `run_js` | **JavaScript** | **ON** | Always-on ambient (`BYOKFeatureFlags.builtInRunJS`) | Enabled | Disabled |
+| `manage_memory` | **Memory** | **OFF** | Opt-in in `Settings → Memory` (Free, `BYOKFeatureFlags.memory`) | Disabled | Disabled |
+| `search_conversations` | **Past Chats** | **OFF** | Opt-in in `Settings → Memory → Reference Past Chats` (Pro `chatSearch`, `BYOKFeatureFlags.memory`) | Disabled | Disabled |
+| `read_conversation_excerpt` | **Past Chats** | **OFF** | Same as `search_conversations` | Disabled | Disabled |
 
-## Next Candidates (Prioritized Roadmap)
-
-### Tier 1 — Strongest Next Picks
-
-| Candidate | Platforms | Framework / Existing Infra | Default State | Why It Earns Its Spot |
-| :--- | :--- | :--- | :---: | :--- |
-| **Client-Side BYOK `web_search`** *(Web Search Phase 2)* | iOS & macOS | `URLSession` (Brave, Tavily, Exa, self-hosted SearXNG) | Auto-fallback via `Settings → Web Search` | Closes the biggest cross-provider gap: brings the existing **Web Search** toggle + **Sources** chips to Ollama, LM Studio, Groq, Together, Fireworks, Mistral, and custom OpenAI-compatible servers (and gives OpenAI/Anthropic users a cheaper/private search option). Reuses existing chat UI and pairs naturally with `fetch_url` (see [web-search-plan.md](./web-search-plan.md)). |
-| **Scoped Local Folder Reader** (`list_files`, `grep_search`, `read_file_lines`) | macOS *(Mac-first)* | Security-Scoped Bookmarks + `FileManager` | Opt-in (per-chat / per-Project) | 100% Mac App Store sandbox-safe, read-only local folder access. Lets models inspect only needed files/lines in a codebase, docs repo, or Obsidian vault without manually dragging files into context. |
-| **Project & Library File Search** (`search_project_files`, `read_project_file`, `search_library`) | iOS & macOS | Existing `ProjectWorkspace` & `LibraryStore` | Opt-in | Lets models search and pull only relevant excerpts from saved Project and Library files instead of attaching whole files on every turn. Highest value when paired with local `PDFKit` text extraction for stored PDFs. |
-| **Calendar & Reminders (`EventKit`)** | iOS & macOS *(shines on iPhone)* | `EventKit` | Opt-in (lazy permission + write confirmation) | True native Apple differentiator that web ChatGPT/Claude cannot match: read upcoming schedule, find free slots, and create events/reminders behind an explicit user confirmation prompt. |
+All five tools require a tool-capable model (`requiresModelTools == true`) and are surfaced transparently in the reasoning & tool-call timeline ([reasoning-timeline-design.md](./reasoning-timeline-design.md)) using `BuiltInToolDescriptor.displayName`.
 
 ---
 
-### Tier 2 — Lightweight / Zero-Schema Enhancements & Supporting Capabilities
+## 2. Tool Specifications & Safety Limits
 
-| Capability | Platforms | Framework / Existing Infra | Notes |
-| :--- | :--- | :--- | :--- |
-| **YouTube Transcript Extraction in `fetch_url`** | iOS & macOS | `URLSession` captions/transcript parser | **Zero extra tool-schema tokens.** Extracts title/chapters/transcript when a user pastes a YouTube URL and `fetch_url` runs. |
-| **Local `PDFKit` + `Vision` OCR Fallback for Dropped Attachments** | iOS & macOS | `PDFKit` + `VNRecognizeTextRequest` | Not a tool call — transparently extracts local text from dropped PDFs/scanned docs/screenshots so text-only or OpenAI-compatible models (DeepSeek, Ollama, LM Studio, Groq) can consume dropped PDFs natively without failing. |
+### Web Fetch (`fetch_url`)
+Implemented in [BuiltInWebFetchTool.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/BuiltInWebFetchTool.swift).
 
-> **Deferred / Explicitly Skipped for Now:**
-> - **Remote PDF fetching inside `fetch_url`:** Intentionally deferred — downloading and parsing arbitrary remote PDFs mid-turn is heavy and slow, and users normally download PDFs themselves and drop them into chat rather than expecting `fetch_url` to scrape remote PDFs.
-> - **Dedicated `get_current_datetime` tool:** Superseded by cache-safe local date/timezone system context injection + `run_js` for date/timezone math.
+- **Purpose:** Fetches public webpages referenced or linked in conversation and extracts readable content (HTML, plain text, Markdown, JSON, XML, CSV via `HTMLTextExtractor`).
+- **SSRF & privacy protections:**
+  - `WebFetchURLValidator` blocks non-HTTP(S) schemes, credentials in URLs, localhost, and private/link-local/reserved IP ranges on the initial URL **and every redirect hop**.
+  - Runs over an ephemeral, cookieless `URLSession` (`URLSessionWebFetchTransport`).
+  - Wraps extracted output with `BuiltInWebFetchTool.untrustedContentNote` and automatically merges fetched URLs into `ChatMessage.citations` (Sources).
+- **Limits:**
+  - Max **25 calls per turn** (`BuiltInWebFetchTool.maxCallsPerTurn`)
+  - **12 s** request timeout / **24 s** resource timeout (`defaultTimeout`)
+  - Max **5** redirects (`defaultMaxRedirects`)
+  - Max **2 MB** response body (`defaultMaxBytes`)
+  - Output length: default **8,000 chars** on iOS / **16,000 chars** on macOS (clamped to **500–32,000 chars**)
+
+### Sandboxed JavaScript (`run_js`)
+Implemented in [BuiltInRunJSTool.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/BuiltInRunJSTool.swift).
+
+- **Purpose:** Ambient local `JavaScriptCore` evaluator for exact arithmetic, date/timezone calculations, regex, JSON/CSV transforms, and structured formatting.
+- **Sandbox & safety:**
+  - Runs in an isolated `JSContext` with no network, filesystem, or DOM APIs.
+  - `JavaScriptLoopGuard` instruments loops to prevent runaway execution inside the App Store sandbox.
+- **Limits:**
+  - Max **25 calls per turn** (`BuiltInRunJSTool.maxCallsPerTurn`)
+  - **2.0 s** execution timeout (`defaultTimeoutSeconds`)
+  - Max **250,000** loop iterations (`defaultMaxLoopIterations`)
+  - Max **16,000** input code chars (`maxCodeChars`), **8,000** output chars (`maxOutputChars`), **4,000** console log chars (`maxLogChars`)
+
+### Saved Memories (`manage_memory`)
+Implemented in [BuiltInMemoryTool.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/BuiltInMemoryTool.swift) and [MemoryStore.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/MemoryStore.swift) (see [memory.md](./memory.md)).
+
+- **Purpose:** Saves, updates, or deletes durable user facts and preferences stored locally across all providers. Saved memories are also injected into the system prompt in a cache-safe format when enabled.
+- **Limits:**
+  - Max **10 calls per turn** (`BuiltInMemoryTool.maxCallsPerTurn`)
+  - Storage capped at **100 items**, **≤200 chars** per item (`MemoryStore.maxItems`, `MemoryStore.maxItemLength`)
+
+### Reference Past Chats (`search_conversations` & `read_conversation_excerpt`)
+Implemented in [BuiltInConversationSearchTool.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/BuiltInConversationSearchTool.swift) backed by [ConversationSearchIndexStore.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/ConversationSearchIndexStore.swift).
+
+- **Purpose:** Searches past conversations locally via SQLite FTS5 (`search_conversations`) and reads bounded message excerpts around matched turns (`read_conversation_excerpt`), excluding the active conversation.
+- **Entitlement:** Requires BYOK Pro (`chatSearch`) in addition to the user opt-in toggle under `Settings → Memory`.
+- **Limits:**
+  - Shared **25 calls per turn** cap (`BuiltInConversationSearchTool.maxCallsPerTurn`)
+  - Search results: **1–10** matches (default **5**), snippet max **280 chars**
+  - Excerpt window: **1–8** messages (default **4**), max **6,000 chars** on iOS / **12,000 chars** on macOS
 
 ---
 
-### Tier 3 — Platform-Specific & Niche Ecosystem Ideas (Opt-In)
+## 3. Runtime Architecture & Controls
 
-#### macOS (`BYOKmac`)
-- **Apple Shortcuts Bridge:** Lets users whitelist specific Apple Shortcuts as callable tools — a safe, user-controlled gateway to Apple Notes, Mail, Things, Bear, Obsidian, and home automation.
-- **Clipboard & Active Screenshot (Confirmation-Gated):** Optional quick capture behind an explicit approval prompt.
-- **Shell Execution & Local File Patching *(Direct/Notarized Build Only)*:** Blocked by the Mac App Store sandbox; only consider if shipping a direct-download build outside the App Store, with explicit confirmation on every write/command.
+### Execution & Turn Limits
+- **`BuiltInToolRuntime` ([BuiltInTools.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/BuiltInTools.swift)):** Conforms to `ChatConversationToolExecuting`. Computes available tool definitions per conversation, enforces Starter Preview / Settings / Pro / feature-flag gates at both discovery and execution time, and delegates non-built-in local tools to an optional `extraLocalRuntime`.
+- **`ChatRuntime` ([ChatRuntime.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/ChatRuntime.swift)):**
+  - Enforces a **100-round** consecutive tool-call limit per turn (`maxToolRounds`), prompting the model to answer with gathered information if the cap is reached.
+  - Tracks per-tool call counts per turn (`webFetchCount`, `runJSCount`, `memoryCallCount`, `pastChatSearchCount`) and records them in turn telemetry (`ChatRuntimeTelemetry`).
+- **Coexistence with Remote MCP:** `MCPConversationToolRuntime` composes `BuiltInToolRuntime` alongside connected Streamable HTTP MCP servers so built-in and remote tools can run in the same turn without name collisions.
 
-#### iOS (`BYOKchat`)
-- **Nearby Places & Local Search (`MapKit` `MKLocalSearch`, opt-in `CoreLocation`):** Free, fast local business hours, ratings, and distance lookups without requiring a paid Google Maps API key.
-- **Voice Note & Audio Transcription (`Speech` / On-Device STT):** Transcribe imported audio clips locally before sending to text models.
-- **Contacts / HealthKit (Read-Only, Strictly Opt-In, Optional Niche):** High personal utility, but lower priority due to App Store privacy-review overhead.
+### Compile-Time Feature Flags
+Defined in [BYOKFeatureFlags.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/BYOKFeatureFlags.swift) and shared across core, iOS, and macOS:
+
+| Flag | Default | Compile-Time Disable Condition | Effect |
+| :--- | :---: | :--- | :--- |
+| `injectCurrentDateContext` | `true` | `-DBYOK_DISABLE_DATE_CONTEXT` | Injects local calendar date & timezone (without clock time, preserving prompt caching) into system context |
+| `builtInRunJS` | `true` | `-DBYOK_DISABLE_RUN_JS` | Exposes `run_js` on tool-capable models |
+| `memory` | `true` | `-DBYOK_DISABLE_MEMORY` | Enables Unified Memory (`manage_memory`, `search_conversations`, `read_conversation_excerpt`) |
+
+### Platform Settings Wiring
+- **Web Fetch (`byokchat.webAccess.webFetchEnabled`, default `true`):**
+  - iOS: [WebAccessSettingsView.swift](../BYOKchat/Features/Settings/WebAccessSettingsView.swift) & [AppPreferencesModel.swift](../BYOKchat/App/AppPreferencesModel.swift)
+  - macOS: [MacSettingsView.swift](../BYOKmac/App/MacSettingsView.swift) & [MacPreferencesModel.swift](../BYOKmac/App/MacPreferencesModel.swift)
+- **Temporary Quick Chat (macOS):** [MacChatSessionModel.swift](../BYOKmac/App/MacChatSessionModel.swift) constructs an isolated in-memory `BuiltInToolRuntime` with `memoryStore: nil` and `memoryEnabled: false`, keeping `fetch_url` (following `webFetchEnabled`) and `run_js` available while keeping personal memory and past-chat recall off.
 
 ---
 
-## Platform Sandbox Limitations & Workarounds
+## 4. Related Capabilities & Tests
 
-App Store builds assume standard sandbox entitlements on both iOS and macOS (`ENABLE_APP_SANDBOX: YES`):
-
-| Capability | Sandbox Reality | Practical Workaround |
-| :--- | :--- | :--- |
-| **Local `stdio` MCP servers** | Cannot spawn local subprocesses (`node`, `uvx`, binaries) on iOS or Mac App Store builds | Remote Streamable HTTP MCP (`MCPServerCatalog.json`), or LAN/Tailscale HTTP bridge |
-| **Local folder / codebase grep** | Arbitrary filesystem access blocked on iOS | Security-Scoped Bookmarks on macOS; Files picker + `fetch_url` / GitHub MCP on iOS |
-| **Shell / local Python execution** | Blocked by iOS & Mac App Store sandbox | `JavaScriptCore` (`run_js`) for deterministic math/JSON/CSV/data work |
-| **Localhost Ollama / LM Studio on iPhone** | No local desktop server on iOS | LAN / Tailscale base URLs to reach a home Mac (while keeping `fetch_url` SSRF-blocked from private LAN IPs) |
-| **Apple Shortcuts runner** | iOS URL schemes force app switching | Inbound App Intents on iOS (Action Button, Share Sheet); outbound Shortcuts bridge on macOS |
+- **Native Server-Side Web Search:** Handled at the provider adapter level (not a client-side tool); see [web-search.md](./web-search.md).
+- **Test suites:**
+  - [WebFetchTests.swift](../Packages/BYOKchatProviderCore/Tests/BYOKchatProviderCoreTests/WebFetchTests.swift)
+  - [RunJSTests.swift](../Packages/BYOKchatProviderCore/Tests/BYOKchatProviderCoreTests/RunJSTests.swift)
+  - [MemoryTests.swift](../Packages/BYOKchatProviderCore/Tests/BYOKchatProviderCoreTests/MemoryTests.swift)
+  - [ToolCallingTests.swift](../Packages/BYOKchatProviderCore/Tests/BYOKchatProviderCoreTests/ToolCallingTests.swift)

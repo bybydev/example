@@ -243,7 +243,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/BYOKchat-SourcePackages
-          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Package.swift') }}
+          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKChatRenderer/Package.swift') }}
           restore-keys: |
             byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-
 

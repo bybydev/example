@@ -231,9 +231,14 @@ struct MacShellView: View {
       } else {
         chats.updateSearch("")
       }
+      model.notifications.updateMainWindow(isVisible: true, conversationID: navigation.displayedID)
     }
     .onDisappear {
       model.canExportActiveConversation = false
+      model.notifications.updateMainWindow(isVisible: false, conversationID: nil)
+    }
+    .onChange(of: navigation.displayedID, initial: true) { _, displayedID in
+      model.notifications.updateMainWindow(isVisible: true, conversationID: displayedID)
     }
     .task {
       await restorePendingAttachmentsIfNeeded()

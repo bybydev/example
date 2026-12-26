@@ -137,8 +137,9 @@ func resolveMacProjectTarget(
 final class MacAppModel {
   let storageEnvironment: BYOKStorageEnvironment
   let preferences: MacPreferencesModel
+  let notifications: MacNotificationCoordinator
   let themeStore: MacAppThemeStore
-  let quickChat = MacQuickChatModel()
+  let quickChat: MacQuickChatModel
 
   private(set) var startupState: MacStartupState = .idle
   private(set) var coreServices: BYOKCoreServices?
@@ -198,8 +199,11 @@ final class MacAppModel {
   ) {
     self.storageEnvironment = storageEnvironment
     self.coreServicesFactory = coreServicesFactory
-    preferences = MacPreferencesModel(defaults: storageEnvironment.makeUserDefaults())
+    let preferences = MacPreferencesModel(defaults: storageEnvironment.makeUserDefaults())
+    self.preferences = preferences
+    notifications = MacNotificationCoordinator(preferences: preferences)
     themeStore = MacThemeFoundation.store
+    quickChat = MacQuickChatModel(defaultTemporary: preferences.quickChatTemporaryDefault)
   }
 
   var isReady: Bool {
@@ -240,6 +244,7 @@ final class MacAppModel {
         MacSidebarPinStore.clear(in: storageEnvironment.makeUserDefaults())
       }
       ModelCatalogRegistry.resetToBundled()
+      notifications.clearAllNotifications()
       clearRuntimeModels()
       await performStart()
     } catch {
@@ -686,13 +691,47 @@ final class MacAppModel {
           await self?.memory?.refreshFromStore()
         }
       }
+      chatModel.onNotificationEvent = { [weak self] event, conversationID, isTemporary, duration in
+        guard let self else { return }
+        let title =
+          self.chats?.summary(conversationID)?.title
+          ?? self.chats?.conversation(conversationID)?.title
+        let surface: LocalNotificationSurface =
+          (!self.quickChat.isTemporary && self.quickChat.conversationID == conversationID)
+          ? .quickChat : .main
+        self.notifications.handleEvent(
+          event,
+          conversationID: conversationID,
+          conversationTitle: title,
+          surface: surface,
+          isTemporary: isTemporary,
+          turnDurationSeconds: duration
+        )
+      }
+      chatModel.onConversationDeleted = { [weak self] conversationID in
+        self?.notifications.clearNotifications(for: conversationID)
+      }
       chats = chatModel
-      temporaryQuickChats = MacChatSessionModel.makeTemporary(
+      let temporaryChatModel = MacChatSessionModel.makeTemporary(
         services: services,
         providers: providerModel,
         preferences: preferences,
         starterPreview: starterPreviewModel
       )
+      temporaryChatModel.onNotificationEvent = { [weak self] event, conversationID, _, duration in
+        self?.notifications.handleEvent(
+          event,
+          conversationID: conversationID,
+          conversationTitle: nil,
+          surface: .quickChat,
+          isTemporary: true,
+          turnDurationSeconds: duration
+        )
+      }
+      temporaryChatModel.onConversationDeleted = { [weak self] conversationID in
+        self?.notifications.clearNotifications(for: conversationID)
+      }
+      temporaryQuickChats = temporaryChatModel
 
       currentStage = .reconciling
       startupState = .loading(currentStage)
@@ -713,6 +752,27 @@ final class MacAppModel {
       mcpModel.onProjectStateChanged = { [weak workspaceModel] in
         await workspaceModel?.reload()
       }
+      mcpModel.onPendingInteractionsChanged = { [weak self] approvals, elicitations in
+        guard let self else { return }
+        self.notifications.syncMCPInteractions(
+          approvals: approvals,
+          elicitations: elicitations,
+          resolveConversation: { conversationID in
+            let isTemp = self.temporaryQuickChats?.summary(conversationID) != nil
+              || self.temporaryQuickChats?.conversation(conversationID) != nil
+            if isTemp {
+              return (nil, .quickChat, true)
+            }
+            let title =
+              self.chats?.summary(conversationID)?.title
+              ?? self.chats?.conversation(conversationID)?.title
+            let surface: LocalNotificationSurface =
+              (!self.quickChat.isTemporary && self.quickChat.conversationID == conversationID)
+              ? .quickChat : .main
+            return (title, surface, false)
+          }
+        )
+      }
       workspace = workspaceModel
       mcp = mcpModel
 
@@ -722,6 +782,10 @@ final class MacAppModel {
       canExportActiveConversation = false
       runtimeGeneration &+= 1
       startupState = .ready
+      notifications.onTapReceived?()
+      Task { @MainActor [weak self] in
+        await self?.notifications.refreshAuthorizationStatus()
+      }
       schedulePostStartupMaintenance(services: services, providerModel: providerModel)
     } catch let staged as StagedStartupError {
       MacAppAnalytics.reportError(

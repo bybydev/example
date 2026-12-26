@@ -274,7 +274,7 @@ def validate_catalog(
     assets_dir: Path | None = None
     if not skip_logo_check and repo_root is not None:
         logo_map = parse_logo_catalog(
-            repo_root / "Sources/BYOKchatProviderCore/MCPServerCatalog.swift"
+            repo_root / "Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/MCPServerCatalog.swift"
         )
         candidate_assets = repo_root / "BYOKchat/Resources/Assets.xcassets"
         if candidate_assets.is_dir():
@@ -426,7 +426,7 @@ def validate_catalog(
             asset_name = logo_map.get(sid)
             if asset_name is None:
                 errors.append(
-                    f"{ctx} ({sid!r}): missing MCPServerLogoCatalog entry in Sources/BYOKchatProviderCore/MCPServerCatalog.swift."
+                    f"{ctx} ({sid!r}): missing MCPServerLogoCatalog entry in Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/MCPServerCatalog.swift."
                 )
             elif assets_dir is not None:
                 asset_err = validate_imageset(assets_dir, asset_name)
@@ -452,7 +452,7 @@ def validate_catalog(
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    default_catalog = repo_root / "Sources/BYOKchatProviderCore/Resources/MCPServerCatalog.json"
+    default_catalog = repo_root / "Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/Resources/MCPServerCatalog.json"
 
     parser = argparse.ArgumentParser(description="Validate BYOKchat MCPServerCatalog.json")
     parser.add_argument(

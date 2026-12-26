@@ -777,11 +777,12 @@ public enum CoreTextBlockDrawer {
   /// - `.failed`: red `2.5pt` rounded left bar + primary error text + optional muted context subtitle
   /// - `.cancelled`: neutral rounded capsule with stop icon + "Stopped"
   /// - `.interrupted`: orange-bordered capsule with bolt-slash icon + label
-  /// - `.streamingPlaceholder`: subtle muted activity ring + "Thinking…" / "Generating…"
+  /// - `.streamingPlaceholder`: activity sparkle + "Thinking…" / "Generating…"
   public static func drawErrorBanner(
     _ data: ErrorBannerLayoutData,
     in context: CGContext,
-    theme: TranscriptTheme
+    theme: TranscriptTheme,
+    motionActive: Bool = false
   ) {
     switch data.kind {
     case .failed:
@@ -881,37 +882,19 @@ public enum CoreTextBlockDrawer {
       drawFrame(data.frame, in: context, at: data.textOrigin)
 
     case .streamingPlaceholder:
-      if let iconRect = data.iconRect {
-        context.saveGState()
-        context.setStrokeColor(theme.textSecondaryRGBA.withAlpha(0.35).cgColor)
-        context.setLineWidth(1.5)
-        context.strokeEllipse(in: iconRect.insetBy(dx: 1, dy: 1))
-        context.setStrokeColor(theme.textSecondaryRGBA.withAlpha(0.85).cgColor)
-        context.setLineCap(.round)
-        context.addArc(
-          center: CGPoint(x: iconRect.midX, y: iconRect.midY),
-          radius: (iconRect.width - 2) * 0.5,
-          startAngle: -.pi * 0.5,
-          endAngle: .pi * 0.35,
-          clockwise: false
-        )
-        context.strokePath()
-        context.restoreGState()
+      if !motionActive, let rect = data.iconRect {
+        drawTimelineIcon(.activity, in: context, rect: rect, color: theme.textSecondaryRGBA.cgColor)
       }
-
       drawFrame(data.frame, in: context, at: data.textOrigin)
     }
   }
 
-  /// Paints the locked reasoning, tool-call, and web-search activity timeline in flipped coordinates
-  /// (`docs/reasoning-timeline-design.md`). Pass a platform `symbolDrawer` from UIKit/AppKit to
-  /// paint crisp native SF Symbols (`brain`, `wrench.and.screwdriver`, `globe`, `hand.raised`,
-  /// `chevron.right`/`chevron.down`, `exclamationmark.triangle`, `doc.on.doc`,
-  /// `arrow.up.left.and.arrow.down.right`).
+  /// The native canvases supply template SVGs and separate layers for moving parts.
   public static func drawActivityTimeline(
     _ data: ActivityTimelineLayoutData,
     in context: CGContext,
     theme: TranscriptTheme,
+    motionActive: Bool = false,
     symbolDrawer: ((_ symbolName: String, _ rect: CGRect, _ rgba: RGBA, _ pointSize: CGFloat, _ isSemibold: Bool) -> Void)? = nil
   ) {
     let orange = CoreTextLayouter.timelineOrangeRGBA(isDark: theme.isDark)
@@ -920,19 +903,18 @@ public enum CoreTextBlockDrawer {
     let mutedGuide = theme.borderRGBA.withAlpha(0.85).cgColor
     let orangeGuide = orange.withAlpha(0.45).cgColor
 
-    // 1. Optional multi-step summary header row
+    // Both standalone disclosures and wrappers have one header icon.
+    if let rect = data.headerIconRect, !(motionActive && data.primaryIcon == .activity) {
+      let tint = data.headerTint(theme)
+      if let symbolDrawer {
+        symbolDrawer(data.primaryIcon.assetName, rect, tint, 14, true)
+      } else {
+        drawTimelineIcon(data.primaryIcon, in: context, rect: rect, color: tint.cgColor)
+      }
+    }
+
     if data.usesSummaryWrapper {
       let headerRGBA = data.isWrapperExpanded ? primaryRGBA : mutedRGBA
-      let iconRGBA = data.isOrangeTinted ? orange : headerRGBA
-      if let iconRect = data.iconRect {
-        if data.isStreaming && data.primaryIcon != .handRaised {
-          drawStreamingSpinnerRing(in: context, rect: iconRect, color: iconRGBA)
-        } else if let symbolDrawer {
-          symbolDrawer(data.primaryIcon.assetName, iconRect, iconRGBA, 14, true)
-        } else {
-          drawTimelineIcon(data.primaryIcon, in: context, rect: iconRect, color: iconRGBA.cgColor)
-        }
-      }
       if let titleFrame = data.titleFrame, let titleOrigin = data.titleOrigin {
         drawFrame(titleFrame, in: context, at: titleOrigin)
       }
@@ -967,29 +949,56 @@ public enum CoreTextBlockDrawer {
         }
       }
 
-      // Outer 2pt rounded vertical left guide line (Invariant #3)
-      if let outerGuide = data.outerGuideBarRect {
-        drawRoundedGuideBar(
-          outerGuide,
-          in: context,
-          color: data.isOrangeTinted ? orangeGuide : mutedGuide
-        )
+      if !data.foldRows.isEmpty {
+        let dotColor = mutedRGBA.withAlpha(0.75).cgColor
+        for foldRow in data.foldRows {
+          context.saveGState()
+          context.setFillColor(dotColor)
+          let dotSize: CGFloat = 2
+          let dotX = foldRow.markerRect.midX - dotSize * 0.5
+          for offset: CGFloat in [-3.5, 0, 3.5] {
+            let dotRect = CGRect(
+              x: dotX,
+              y: foldRow.markerRect.midY + offset - dotSize * 0.5,
+              width: dotSize,
+              height: dotSize
+            )
+            context.fillEllipse(in: dotRect)
+          }
+          context.restoreGState()
+          drawFrame(foldRow.labelFrame, in: context, at: foldRow.labelOrigin)
+        }
       }
     }
 
-    // 2. Steps (all steps when wrapper expanded, or the single direct step when !usesSummaryWrapper)
+    if !data.connectingSegments.isEmpty {
+      let lineColor = primaryRGBA.withAlpha(0.15).cgColor
+      for segment in data.connectingSegments {
+        drawRoundedGuideBar(segment, in: context, color: lineColor)
+      }
+    }
+
     for step in data.steps {
       let stepHeaderRGBA = step.isExpanded ? primaryRGBA : mutedRGBA
-      let stepIconRGBA = step.isOrangeTinted ? orange : stepHeaderRGBA
-
-      if let icon = step.icon, let iconRect = step.iconRect {
-        if step.isStreaming && icon != .handRaised {
-          drawStreamingSpinnerRing(in: context, rect: iconRect, color: stepIconRGBA)
-        } else if let symbolDrawer {
-          symbolDrawer(icon.assetName, iconRect, stepIconRGBA, 13.5, true)
+      if data.usesSummaryWrapper, let node = step.nodeRect {
+        context.saveGState()
+        let special = step.isOrangeTinted || step.isStreaming
+        let tint = step.isOrangeTinted
+          ? orange
+          : ((special || step.isExpanded) ? mutedRGBA : primaryRGBA.withAlpha(0.4))
+        context.setFillColor(tint.cgColor)
+        if step.isExpanded && !special {
+          context.fillEllipse(in: node)
         } else {
-          drawTimelineIcon(icon, in: context, rect: iconRect, color: stepIconRGBA.cgColor)
+          let stroke: CGFloat = 1.25
+          context.setStrokeColor(tint.cgColor)
+          context.setLineWidth(stroke)
+          context.strokeEllipse(in: node.insetBy(dx: stroke / 2, dy: stroke / 2))
+          if special, step.isOrangeTinted || !motionActive, let center = step.nodeCenterRect {
+            context.fillEllipse(in: center)
+          }
         }
+        context.restoreGState()
       }
       drawFrame(step.titleFrame, in: context, at: step.titleOrigin)
       if let statusIconRect = step.statusIconRect {
@@ -1053,29 +1062,6 @@ public enum CoreTextBlockDrawer {
         drawFrame(detailFrame, in: context, at: detailOrigin)
       }
     }
-  }
-
-  private static func drawStreamingSpinnerRing(
-    in context: CGContext,
-    rect: CGRect,
-    color: RGBA
-  ) {
-    let inset = rect.insetBy(dx: 1.5, dy: 1.5)
-    context.saveGState()
-    context.setStrokeColor(color.withAlpha(0.28).cgColor)
-    context.setLineWidth(1.5)
-    context.strokeEllipse(in: inset)
-    context.setStrokeColor(color.withAlpha(0.85).cgColor)
-    context.setLineCap(.round)
-    context.addArc(
-      center: CGPoint(x: inset.midX, y: inset.midY),
-      radius: inset.width * 0.5,
-      startAngle: -.pi * 0.5,
-      endAngle: .pi * 0.35,
-      clockwise: false
-    )
-    context.strokePath()
-    context.restoreGState()
   }
 
   private static func drawWarningTriangleFallback(
@@ -1205,12 +1191,17 @@ public enum CoreTextBlockDrawer {
       context.strokePath()
 
     case .activity:
-      context.move(to: CGPoint(x: x + w * 0.08, y: y + h * 0.52))
-      context.addLine(to: CGPoint(x: x + w * 0.32, y: y + h * 0.52))
-      context.addLine(to: CGPoint(x: x + w * 0.46, y: y + h * 0.18))
-      context.addLine(to: CGPoint(x: x + w * 0.62, y: y + h * 0.84))
-      context.addLine(to: CGPoint(x: x + w * 0.76, y: y + h * 0.52))
-      context.addLine(to: CGPoint(x: x + w * 0.92, y: y + h * 0.52))
+      // Mirror the 24 × 24 timeline.activity template when no asset drawer is available.
+      context.translateBy(x: x, y: y)
+      context.scaleBy(x: w / 24, y: h / 24)
+      context.setLineWidth(2.1)
+      context.addLines(between: [
+        CGPoint(x: 12, y: 2.5), CGPoint(x: 14.4, y: 9.6),
+        CGPoint(x: 21.5, y: 12), CGPoint(x: 14.4, y: 14.4),
+        CGPoint(x: 12, y: 21.5), CGPoint(x: 9.6, y: 14.4),
+        CGPoint(x: 2.5, y: 12), CGPoint(x: 9.6, y: 9.6),
+      ])
+      context.closePath()
       context.strokePath()
     }
 

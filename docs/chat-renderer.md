@@ -1,40 +1,141 @@
 # Chat Renderer
 
-An assessment of the current macOS chat message renderer (`MacMarkdownMessageContent`, `MacStreamingRenderedContentView`, `MacStreamingAnswerRenderer`, `MacAnswerContentParser`, `MacAnswerContentParseCache`, `MacHorizontalPassthroughScrollView`, `MacRichMessageView`, and `MacAnswerSourcesPopover`), including features expected in a best-in-class desktop AI chat renderer.
+Official documentation for BYOKchat's production block-virtualized native chat renderer across **iOS (`BYOKchat`)**, **macOS (`BYOKmac`)**, and **macOS Quick Chat**, backed by the shared local Swift package [Packages/BYOKChatRenderer](../Packages/BYOKChatRenderer/Package.swift).
 
-## Feature Assessment Matrix
+> **Related:** [Reasoning & Tool-Call Timeline Design](./reasoning-timeline-design.md)
 
-| Feature | Status | Score | Current Implementation & Strengths | Gaps vs. a Perfect Renderer |
-| --- | --- | :---: | --- | --- |
-| **Core Markdown** | Supported | **8.5 / 10** | `MarkdownUI` + custom `chatTheme`, off-main-actor batch prewarming (`MacAnswerContentParseCache`), headings, lists, task lists, blockquotes, links, thematic breaks. | Headings/blockquotes use system `.primary`/`.secondary` rather than explicit `appTheme` tokens; no GFM alerts (`> [!NOTE]`), footnotes, or `<details>` support. |
-| **Streaming Incremental Render** | Supported | **8.5 / 10** | Serialized `MacStreamingAnswerRenderer` actor freezes immutable prefix blocks (`Equatable`), keeps per-token parsing off main thread, stabilizes unfinished inline math. | Mutable tail renders raw Markdown syntax (`**bold**`, `[link](url)`) until the block completes, causing a brief visual "pop"; no progressive inline Markdown on the active paragraph. |
-| **Code Blocks & Highlighting** | Supported | **8.0 / 10** | Async `Highlighter` actor, collapsible long blocks, full-screen sheet, Copy/Share, passthrough horizontal scroll with indicator. | Hardcoded `NSColor.textBackgroundColor` + `github`/`github-dark` instead of custom app themes; no line numbers, no soft-wrap toggle, no diff (`+`/`-`) highlighting, no live highlighting while streaming. |
-| **Markdown Tables** | Supported | **9.0 / 10** | Custom `MacMarkdownTableView` with computed column widths, alignments, alternating themed rows, edge fades, passthrough horizontal scroll, collapse >12 rows, full-screen view, Copy as Markdown & TSV. | No column sorting/filtering, no CSV file export, occasional edge cases mixing inline math + Markdown inside a single cell. |
-| **LaTeX / Math** | Supported | **7.5 / 10** | `LaTeXSwiftUI` for display (`$$`, `\[`) and inline (`$`, `\(`) math; streaming tail prevents raw `$` flicker. | Paragraphs mixing inline math with bold/links/code can't render both seamlessly together; wide display equations have no horizontal scroll; no click-to-copy LaTeX source. |
-| **Mermaid Diagrams** | Supported | **8.5 / 10** | Async `BeautifulMermaid` rasterization + theme/scale cache, click-to-zoom full-screen canvas, source toggle, PNG save/share, error & unsupported-kind fallbacks. | Limited to diagram types supported by `BeautifulMermaid`; rasterized (no text selection inside nodes); no SVG export. |
-| **Inline Images (Remote & Base64)** | Supported | **8.0 / 10** | `MacMarkdownResponseImageProvider` with memory + disk cache, `CGImageSource` downsampling, `MacImageGeometryCache` (prevents scroll jump), preview modal, Save to Library. | No animated GIF/WebP playback; no inline SVG rendering; no direct right-click **Copy Image** on inline images. |
-| **Reasoning / Thinking Disclosure** | Supported | **8.5 / 10** | Inline collapsible disclosure with `2 pt` guide bar, muted Markdown, live `TimelineView` duration timer, inline Copy, bottom Collapse for long traces, lazy streaming render gating. | Elapsed thinking duration isn't persisted on `ChatMessage` (reopening chat shows `"Thought"` without time); no optional auto-collapse when the answer starts streaming. |
-| **Sources & Citations** | Supported | **7.5 / 10** | Clean extraction from Markdown + tables (skips code/math/images, cleans titles, numeric citation fallback, case-sensitive dedup) + lightweight themed `MacAnswerSourcesPopover`. | Extracted from text only—no structured provider citation payloads (`url_citation`, Anthropic citations, Gemini grounding); no favicons; no hoverable inline `[1]` citation chips. |
-| **MCP / Tool Call Rounds** | Supported | **7.5 / 10** | Collapsible `MacToolRoundsView` + interactive `MacMCPElicitationCard` forms/approvals. | JSON tool inputs/outputs lack syntax highlighting, collapsible tree view, and quick-copy per payload. |
-| **User Messages** | Supported | **8.0 / 10** | Clean bubble, long-message collapse (>12 lines / 900 chars), cached URL detection, attachment strip, Edit & Resend. | Plain text only—pasted Markdown/code fences in user prompts don't format as code blocks. |
-| **Error & Interrupted States** | Supported | **8.5 / 10** | Minimalist borderless left-bar error notice with provider/model context and inline `Retry` button in the action bar. | Could add expandable raw HTTP/error details inline for debugging without opening Message Details. |
-| **Scroll & Layout Performance** | Supported | **8.5 / 10** | `List` virtualization, batch answer prewarming, cached image heights, `MacHorizontalPassthroughScrollView` preventing nested-scroll traps. | Very large single messages (dozens of code blocks/tables) still lay out all blocks inside one `List` row rather than per-block virtualization. |
-| **Cross-Block Text Selection** | Partial | **3.0 / 10** | `.textSelection(.enabled)` works within each individual `Text` / Markdown / code block. | **Expected in a perfect macOS renderer:** drag-selecting smoothly across paragraphs, lists, code blocks, and tables in one sweep + **Copy as Markdown** for selections. |
-| **Adjustable Reading Typography / Zoom** | Partial | **2.0 / 10** | `textSize` parameter already exists on `MacMarkdownMessageContent` (`BYOKmac/App/MacMarkdownMessageContent.swift`). | **Expected in a perfect macOS renderer:** `⌘+` / `⌘-` / `⌘0` transcript font scaling and compact/comfortable reading width preference. |
-| **In-Conversation Find (`⌘F`)** | Missing | **0.0 / 10** | Only global conversation search (`⌘K`) exists. | **Expected in a perfect macOS renderer:** inline `⌘F` find bar inside the active chat with match highlighting and `⌘G` / `⇧⌘G` navigation. |
-| **Interactive Artifacts (HTML / SVG / Charts)** | Missing | **0.0 / 10** | HTML/SVG renders as syntax-highlighted code only. | **Expected in a perfect macOS renderer:** sandboxed `WKWebView` live preview toggle for HTML/SVG/interactive snippets (with console/error isolation). |
-| **GFM Callouts, Footnotes & `<details>`** | Missing | **1.0 / 10** | Standard blockquotes render cleanly; extensions fall back to plain text. | **Expected in a perfect macOS renderer:** styled `> [!NOTE]` / `[!WARNING]` callouts, clickable `[^1]` footnotes, and native collapsible `<details><summary>` blocks. |
-| **Response Branching (`< 1 / 3 >`)** | Missing | **0.0 / 10** | Retry regenerates in place; edit truncates downstream history. | **Expected in a perfect macOS renderer:** inline version switcher on regenerated/edited turns without losing prior answers. |
+---
 
-## Overall Score
+## 1. Overview & Architecture
 
-- **Current Supported Feature Set:** **8.2 / 10** — strong native SwiftUI/AppKit renderer (tables, Mermaid, streaming stability, passthrough scrolling, and reasoning are well above typical macOS SwiftUI chat apps).
-- **Against a "Perfect" Desktop AI Renderer:** **6.8 / 10**
+BYOKchat uses a single shared native rendering engine (`BYOKChatRenderer`) with thin platform hosts—replacing the earlier SwiftUI `List` / `MarkdownUI` / `LaTeXSwiftUI` renderers across all surfaces:
 
-## Highest-Leverage Improvements Toward 10/10
+1. **Block-level virtualization:** Messages are flattened into individual blocks (`TranscriptBlock`) rather than rendering one whole message per row, keeping very long responses fast and responsive.
+2. **Off-main layout, on-main paint:** Markdown parsing, syntax highlighting, LaTeX math rendering, CoreText line shaping, table metrics, and exact `CGRect` / height snapshots run on background Swift concurrency actors. Scrolling performs `O(1)` / `O(log N)` height lookups, cell reuse, and CoreGraphics/CoreText drawing.
+3. **Native platform hosts:**
+   - **iOS (`BYOKChatRendererUIKit`):** UIKit `UICollectionView` with a custom `TranscriptCollectionViewLayout` bridged to SwiftUI (`NativeTranscriptView` in [ExperimentalNativeTranscriptView.swift](../BYOKchat/Features/Chats/ExperimentalNativeTranscriptView.swift), mounted from [ChatView+Content.swift](../BYOKchat/Features/Chats/ChatView+Content.swift)).
+   - **macOS (`BYOKChatRendererAppKit`):** AppKit `NSScrollView` + single-column `NSTableView` (`usesAutomaticRowHeights = false`) bridged to SwiftUI (`MacNativeTranscriptView` in [MacExperimentalNativeRenderer.swift](../BYOKmac/App/MacExperimentalNativeRenderer.swift), mounted from [MacChatPaneView.swift](../BYOKmac/App/MacChatPaneView.swift) and [MacQuickChatView.swift](../BYOKmac/App/MacQuickChatView.swift)).
 
-1. **Cross-block text selection** — the biggest desktop ergonomics difference vs. web or unified `NSTextView`-backed renderers.
-2. **Theme-matched code blocks with wrap toggle & line numbers** — quick, high-impact visual and usability polish.
-3. **In-chat `⌘F` find + `⌘+`/`⌘-` font scaling** — core macOS reading expectations.
-4. **Progressive inline Markdown on the streaming tail** — eliminates the formatting "pop" when a streaming paragraph completes.
-5. **Structured provider web-search citations & inline chips** — native support for OpenAI `url_citation`, Anthropic citations, and Gemini grounding metadata with hoverable inline citation badges.
+### Locked Design Invariants
+- **Reasoning & tool-call timeline:** Preserves all layout, visual, and interaction invariants in [reasoning-timeline-design.md](./reasoning-timeline-design.md).
+- **Floating scroll-to-bottom button (`↓`):** Centered floating placement is unchanged; the renderer reports bottom-proximity and scroll state to drive it.
+- **iOS `ChatView` chrome:** The chat composer and top-right toolbar remain always visible; the renderer owns only the scrollable transcript surface.
+
+---
+
+## 2. Package Structure & Dependencies
+
+[Packages/BYOKChatRenderer](../Packages/BYOKChatRenderer/Package.swift) (`swift-tools-version: 6.2`, Swift 6 strict concurrency, iOS 26 / macOS 15) is **decoupled from `BYOKchatProviderCore`, `AppFoundation`, and `MacAppFoundation`**. App bridges map `ChatMessage` and app theme values into pure `Sendable` DTOs (`TranscriptInputMessage`, `TranscriptTheme`).
+
+```text
+Packages/BYOKChatRenderer/
+├── Package.swift
+├── Sources/
+│   ├── BYOKChatRendererCore/          # Foundation + CoreText + CoreGraphics (zero UIKit/AppKit)
+│   │   ├── Model/                     # TranscriptBlock, TranscriptFlattener, TranscriptInputMessage, TranscriptTheme, ContentHasher
+│   │   ├── Parsing/                   # BlockMarkdownParser, StreamingTailStabilizer, HighlightProvider, DiagramProvider, ImageRendererProvider, ArtifactPreviewSupport
+│   │   ├── Layout/                    # TranscriptLayoutEngine, BlockLayoutSnapshot, CoreTextLayouter, CoreTextSelectionGeometry, TableLayouter, FenwickHeightIndex, SendableCoreGraphics
+│   │   ├── Math/                      # MathRendererProvider (SwaTex)
+│   │   ├── Rendering/                 # CoreTextBlockDrawer, TableBlockDrawer, TimelineMotion
+│   │   ├── Search/                    # TranscriptSearchEngine
+│   │   └── Fixtures/                  # TranscriptStressFixture
+│   ├── BYOKChatRendererUIKit/         # iOS host (#if canImport(UIKit))
+│   │   ├── TranscriptCollectionViewController.swift
+│   │   ├── TranscriptCollectionViewLayout.swift
+│   │   ├── TranscriptSwiftUIBridge.swift
+│   │   └── Cells/TranscriptBlockCells.swift
+│   └── BYOKChatRendererAppKit/        # macOS host (#if canImport(AppKit))
+│       ├── TranscriptTableViewController.swift
+│       ├── MacPassthroughHorizontalScrollView.swift
+│       ├── TranscriptSwiftUIBridge.swift
+│       └── Cells/MacTranscriptBlockCellViews.swift
+└── Tests/
+    └── BYOKChatRendererCoreTests/     # Run via `swift test --package-path Packages/BYOKChatRenderer`
+```
+
+### Dependencies
+
+| Library / Framework | Role | Notes |
+| :--- | :--- | :--- |
+| **`swiftlang/swift-markdown`** (`0.9.0`) | GFM Markdown AST (`cmark-gfm`) | Direct dependency of `BYOKChatRendererCore`; paired with lightweight passes for BYOK extensions (math, callouts, `<details>`, footnotes, citations). |
+| **`PhraseHQ/SwaTex`** (`0.6.0`) | Pure-Swift LaTeX math (`SwaTex` + `SwaTexRender`) | Runs off-main via `MathRendererProvider` with CoreGraphics/CoreText (zero JSContext/MathJax). |
+| **`HighlighterSwift`** (`4.0.0`) | Code syntax highlighting | Injected from app hosts behind `HighlightProvider` (off-main actor + LRU cache). |
+| **`BeautifulMermaid`** (`1.0.4`) | Mermaid diagram rasterization | Injected from app hosts behind `DiagramProvider` with cached aspect ratios. |
+| **Apple Frameworks** | Rendering & platform primitives | `CoreText`, `CoreGraphics`, `QuartzCore`, `ImageIO`, `WebKit` (lazy sandboxed HTML/SVG preview), `UIKit` / `AppKit`, `SafariServices`. |
+
+---
+
+## 3. Data Model & Supported Block Kinds
+
+`TranscriptFlattener` ([TranscriptFlattener.swift](../Packages/BYOKChatRenderer/Sources/BYOKChatRendererCore/Model/TranscriptFlattener.swift)) flattens `[TranscriptInputMessage]` into `[TranscriptBlock]`, chunking long prose at natural Markdown boundaries and hashing each block into `contentHash` for `O(1)` layout cache lookups.
+
+All 16 `BlockKind` cases in [TranscriptBlock.swift](../Packages/BYOKChatRenderer/Sources/BYOKChatRendererCore/Model/TranscriptBlock.swift):
+
+| Category | `BlockKind` Cases | Capabilities |
+| :--- | :--- | :--- |
+| **Prose & GFM** | `prose`, `callout`, `details`, `footnotes` | Headings, lists, task lists, blockquotes, rules, inline code pills, inline LaTeX (`CTRunDelegate`), inline citation pills (`[1]`), GFM alerts (`NOTE`/`TIP`/`IMPORTANT`/`WARNING`/`CAUTION`), collapsible `<details><summary>`, and clickable footnotes. |
+| **Code & Artifacts** | `codeBlock` | Off-main syntax highlighting, theme-matched palette, optional line-number gutter, soft-wrap toggle, long-block collapse, full-screen sheet, Copy/Share, and lazy sandboxed `WKWebView` live preview for HTML/SVG artifacts (`ArtifactPreviewSupport` with strict no-network CSP). |
+| **Tables** | `table` | Off-main `TableLayouter` + `TableBlockDrawer` canvas with horizontal scroll, column alignments, alternating themed rows, >12-row collapse, full-screen view, inline math in cells, and Copy as Markdown / TSV. |
+| **Math & Diagrams** | `displayMath`, `mermaidDiagram` | Off-main `SwaTex` display math with horizontal scroll & copy-LaTeX; off-main `BeautifulMermaid` diagrams with cached aspect ratios, source toggle, PNG export, and full-screen zoom. |
+| **Reasoning & Tools** | `activityTimeline` | Reasoning, web search, built-in tools, and MCP tool calls rendered per [reasoning-timeline-design.md](./reasoning-timeline-design.md) with a single `1pt` connecting rail, long-run folding, live timer, and expand/collapse animations. |
+| **Media & Attachments** | `inlineImage`, `attachmentStrip` | Off-main `ImageIO` (`CGImageSource`) downsampling + geometry cache, full-screen preview, Copy Image, Save to Library, and horizontal attachment strips with QuickLook/image preview. |
+| **Interactive Cards** | `interactiveCard` | Isolated SwiftUI-hosted cell (`UIHostingController` on iOS, `NSHostingView` on macOS) with reactive height measurement for interactive MCP approval and elicitation forms. |
+| **Conversation Chrome** | `userBubble`, `messageError`, `statusNotice`, `messageActions` | User bubbles (>12-line / 900-char collapse + off-main URL detection), error/interrupted banners with Retry, status notices (e.g. omitted context), and recycled message action bars (Copy, Retry, Edit, Sources, Message Info). |
+
+Per-block interactive toggles (`isExpanded`, `isSoftWrapped`, `showLineNumbers`, `isShowingSource`, `isShowingPreview`, `expandedStepIDs`, `isShowingAllTimelineSteps`) are stored in `BlockDisplayState`, keyed by `TranscriptBlock.ID` and hashed into `LayoutKey.expandedStateHash`.
+
+---
+
+## 4. Layout, Streaming & Platform Host Behavior
+
+### Off-Main Layout & Height Indexing
+- **`TranscriptLayoutEngine` ([TranscriptLayoutEngine.swift](../Packages/BYOKChatRenderer/Sources/BYOKChatRendererCore/Layout/TranscriptLayoutEngine.swift)):** Background actor with an LRU cache of immutable `BlockLayoutSnapshot`s keyed by `(contentHash, kindTag, containerWidth, fontScalePermille, themeRevision, expandedStateHash)`.
+- **Viewport-first scheduling:** Measures visible viewport + buffer first (Tier 1), prefetches surrounding screens on a bounded background pool (Tier 2), and uses fast heuristic height estimates for distant off-screen blocks (Tier 3) with anchor-preserving `contentOffset` adjustments when above-viewport blocks refine height.
+- **`FenwickHeightIndex` ([FenwickHeightIndex.swift](../Packages/BYOKChatRenderer/Sources/BYOKChatRendererCore/Layout/FenwickHeightIndex.swift)):** Binary Indexed Tree providing `O(log N)` single-block height updates, `O(log N)` y-offset lookups, and `O(log N)` visible-range binary search.
+
+### Streaming & Scroll Anchoring
+- **Prefix freezing (`StreamingTailStabilizer`):** Completed Markdown blocks freeze as immutable `TranscriptBlock`s; only the active streaming tail re-parses and re-measures on a coalesced cadence, with speculative inline delimiter stabilization to prevent raw Markdown/LaTeX flicker.
+- **Bottom pinning & navigation:** Both hosts maintain explicit bottom-pinning during streaming, preserve reading anchor across window resizes / font zoom (`⌘+`/`⌘-`/`⌘0` on macOS, Dynamic Type on iOS), and support direct `O(log N)` scroll-to-message navigation (`initialScrollMessageID` on iOS, `navigationTarget` on macOS).
+- **Horizontal scroll passthrough:** Code blocks, tables, and wide display math scroll horizontally inside dedicated native scroll views (`MacPassthroughHorizontalScrollView` on macOS avoids vertical trackpad scroll traps).
+
+### Search, Selection & Accessibility
+- **In-conversation find (`TranscriptSearchEngine`):** Indexes plain text off-main, paints active/inactive CoreText highlight rects at draw time (without invalidating layout caches), and jumps directly to matches (`⌘F` / `⌘G` / `⇧⌘G` on macOS, find bar on iOS), auto-expanding collapsed blocks as needed.
+- **Text selection:**
+  - **iOS:** Lazy native per-block `UITextView` overlay for prose/code selection handles, loupe, and edit menu with zero passive scroll cost.
+  - **macOS:** Direct CoreText per-block selection (`CoreTextSelectionGeometry`) across prose, callouts, `<details>`, footnotes, user bubbles, code blocks, and table cells (click/double-click/triple-click/drag, `⌘C`/`⌘A`, context menus).
+- **Accessibility & internationalization:** Explicit `UIAccessibilityElement` / `NSAccessibilityElement` support across all block cells, plus CoreText `.natural` writing direction, RTL run/blockquote geometry, bidi selection rects, and composed-grapheme emoji handling.
+
+---
+
+## 5. Known Limitations & Deferred Enhancements
+
+The following enhancements are intentionally not implemented today:
+
+| ID | Area | Current State |
+| :--- | :--- | :--- |
+| **N1** | **Cross-Block Text Selection + Copy as Markdown (macOS)** | Per-block CoreText selection is supported across all text blocks; single-drag selection spanning multiple blocks is deferred. |
+| **N2** | **Rich File Attachment Cards** | Basic attachment strips with QuickLook/preview are supported; upgraded progress/metadata file cards are deferred. |
+| **N3** | **Native Audio Player & Audio Generation Card** | Not implemented. |
+| **N4** | **Native Video Player Card** | Not implemented. |
+| **N5** | **Image Generation Card** | Standard inline/attached image cells are supported; dedicated progressive generation shimmer cards are deferred. |
+| **N6** | **Background `CGImage` Tile Baking** | Deferred unless Instruments traces show `CTFrameDraw` / table drawing exceeding the 120Hz frame budget. |
+| **N7** | **Response Branching Switcher (`< 1 / 3 >`)** | Deferred (no in-place message tree branching in `ConversationStore`). |
+| **M1** | **Animated GIF / WebP & Remote SVG URLs** | `ImageIO` renders frame 0 for animated images and does not rasterize remote `image/svg+xml` URLs (fenced SVG code blocks render live via `WKWebView` preview). |
+
+---
+
+## 6. Test Suites
+
+Headless unit tests live in [Packages/BYOKChatRenderer/Tests/BYOKChatRendererCoreTests/](../Packages/BYOKChatRenderer/Tests/BYOKChatRendererCoreTests) and run in CI via `swift test --package-path Packages/BYOKChatRenderer`:
+
+- `FenwickHeightIndexTests.swift` — `O(log N)` height updates, prefix sums, and visible-range queries
+- `TranscriptFlattenerTests.swift` — block flattening, prose chunking, streaming stability, and content hashing
+- `CoreTextLayouterTests.swift` — CoreText measurement, width re-wrapping, cache hits, and anchor deltas
+- `MathRendererProviderTests.swift` — `SwaTex` inline/display math and malformed-TeX fallback
+- `Slice1AExtensionsTests.swift` — GFM callouts, `<details>`, footnotes, and Markdown extensions
+- `Slice1BTimelineAndCitationsTests.swift` — reasoning/tool timeline geometry, folding, and citations
+- `Slice1CMermaidAndSelectionTests.swift` — Mermaid diagrams and CoreText selection geometry
+- `Slice1FImagesAndAttachmentsTests.swift` — inline images and attachment strips
+- `Slice1GArtifactsMCPAndAccessibilityTests.swift` — HTML/SVG artifact CSP/preview, MCP cards, VoiceOver, and RTL/emoji handling
+- `Phase2SearchAndNavigationTests.swift` — in-conversation search, match highlights, and jump-to-message
+- `StressFixtureTests.swift` — 200-message stress fixture flattening and Tier 1 viewport layout

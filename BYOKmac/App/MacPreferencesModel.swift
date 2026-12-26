@@ -58,9 +58,15 @@ final class MacPreferencesModel {
     static let transcriptFontSize = "byokchat.transcriptFontSize"
     static let showMenuBarQuickChat = "byokchat.quickChat.showMenuBar"
     static let quickChatAlwaysOnTop = "byokchat.quickChat.alwaysOnTop"
+    static let quickChatTemporaryDefault = "byokchat.quickChat.temporaryDefault"
     static let quickChatShortcut = "byokchat.quickChat.shortcut"
     static let quickChatShortcutCleared = "byokchat.quickChat.shortcutCleared"
     static let quickChatPanelFrame = "byokchat.quickChat.panelFrame"
+    static let notificationsEnabled = "byokchat.notifications.enabled"
+    static let notifyOnTurnCompleted = "byokchat.notifications.turnCompleted"
+    static let notifyOnActionRequired = "byokchat.notifications.actionRequired"
+    static let notifyOnTurnFailed = "byokchat.notifications.turnFailed"
+    static let notificationSoundEnabled = "byokchat.notifications.soundEnabled"
   }
 
   private let defaults: UserDefaults
@@ -101,6 +107,51 @@ final class MacPreferencesModel {
       guard oldValue != webFetchEnabled else { return }
       defaults.set(webFetchEnabled, forKey: Key.webFetchEnabled)
     }
+  }
+
+  var notificationsEnabled: Bool {
+    didSet {
+      guard oldValue != notificationsEnabled else { return }
+      defaults.set(notificationsEnabled, forKey: Key.notificationsEnabled)
+    }
+  }
+
+  var notifyOnTurnCompleted: Bool {
+    didSet {
+      guard oldValue != notifyOnTurnCompleted else { return }
+      defaults.set(notifyOnTurnCompleted, forKey: Key.notifyOnTurnCompleted)
+    }
+  }
+
+  var notifyOnActionRequired: Bool {
+    didSet {
+      guard oldValue != notifyOnActionRequired else { return }
+      defaults.set(notifyOnActionRequired, forKey: Key.notifyOnActionRequired)
+    }
+  }
+
+  var notifyOnTurnFailed: Bool {
+    didSet {
+      guard oldValue != notifyOnTurnFailed else { return }
+      defaults.set(notifyOnTurnFailed, forKey: Key.notifyOnTurnFailed)
+    }
+  }
+
+  var notificationSoundEnabled: Bool {
+    didSet {
+      guard oldValue != notificationSoundEnabled else { return }
+      defaults.set(notificationSoundEnabled, forKey: Key.notificationSoundEnabled)
+    }
+  }
+
+  var notificationPreferences: LocalNotificationPreferences {
+    LocalNotificationPreferences(
+      isEnabled: notificationsEnabled,
+      notifyOnTurnCompleted: notifyOnTurnCompleted,
+      notifyOnActionRequired: notifyOnActionRequired,
+      notifyOnTurnFailed: notifyOnTurnFailed,
+      playSound: notificationSoundEnabled
+    )
   }
 
   private(set) var globalPromptPresets: [ProjectPromptPreset] = [] {
@@ -163,6 +214,13 @@ final class MacPreferencesModel {
     }
   }
 
+  var quickChatTemporaryDefault: Bool {
+    didSet {
+      guard oldValue != quickChatTemporaryDefault else { return }
+      defaults.set(quickChatTemporaryDefault, forKey: Key.quickChatTemporaryDefault)
+    }
+  }
+
   var quickChatShortcut: MacQuickChatShortcut? {
     didSet {
       guard oldValue != quickChatShortcut else { return }
@@ -204,6 +262,12 @@ final class MacPreferencesModel {
     )
     webSearchEnabled = defaults.object(forKey: Key.webSearchEnabled) as? Bool ?? true
     webFetchEnabled = defaults.object(forKey: Key.webFetchEnabled) as? Bool ?? true
+    notificationsEnabled = defaults.object(forKey: Key.notificationsEnabled) as? Bool ?? false
+    notifyOnTurnCompleted = defaults.object(forKey: Key.notifyOnTurnCompleted) as? Bool ?? true
+    notifyOnActionRequired = defaults.object(forKey: Key.notifyOnActionRequired) as? Bool ?? true
+    notifyOnTurnFailed = defaults.object(forKey: Key.notifyOnTurnFailed) as? Bool ?? true
+    notificationSoundEnabled =
+      defaults.object(forKey: Key.notificationSoundEnabled) as? Bool ?? true
     globalPromptPresets = GlobalPromptPresetPolicy.load(from: defaults)
     let storedFontSize = defaults.object(forKey: Key.transcriptFontSize) as? Double
     transcriptFontSize = Self.clampedTranscriptFontSize(
@@ -212,6 +276,7 @@ final class MacPreferencesModel {
     shareUsageData = MacAppAnalytics.shareUsageDataPreference(in: defaults)
     showMenuBarQuickChat = defaults.object(forKey: Key.showMenuBarQuickChat) as? Bool ?? true
     quickChatAlwaysOnTop = defaults.object(forKey: Key.quickChatAlwaysOnTop) as? Bool ?? true
+    quickChatTemporaryDefault = defaults.object(forKey: Key.quickChatTemporaryDefault) as? Bool ?? true
 
     let shortcutCleared = defaults.bool(forKey: Key.quickChatShortcutCleared)
     if shortcutCleared {
@@ -293,8 +358,14 @@ final class MacPreferencesModel {
     transcriptFontSize = Self.defaultTranscriptFontSize
     showMenuBarQuickChat = true
     quickChatAlwaysOnTop = true
+    quickChatTemporaryDefault = true
     quickChatShortcut = .defaultShortcut
     quickChatPanelFrame = nil
+    notificationsEnabled = false
+    notifyOnTurnCompleted = true
+    notifyOnActionRequired = true
+    notifyOnTurnFailed = true
+    notificationSoundEnabled = true
     clearPinnedConversations()
   }
 }

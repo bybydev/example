@@ -36,6 +36,8 @@ final class ChatManagementModel {
   var onFileReferencesChanged: (() -> Void)?
   var onNewChatDiscarded: (() async -> Void)?
   var onTurnOutcome: ((ConversationID, Bool, Bool) -> Void)?
+  var onNotificationEvent: ((LocalNotificationEvent, ConversationID, TimeInterval?) -> Void)?
+  var onConversationDeleted: ((ConversationID) -> Void)?
   var canUseStarterPreview: () -> Bool = { false }
   var onStarterMessageSent: (() -> Void)?
   var backgroundKeeper: BackgroundActivityKeeper?
@@ -762,6 +764,7 @@ final class ChatManagementModel {
       try await mcpWorkspace?.removeChatConfiguration(conversationID: id)
       try await projectWorkspace?.removeConversation(id)
       try await conversationStore.deleteConversation(id)
+      onConversationDeleted?(id)
       ownedNewChatIDs.remove(id)
       abandonedNewChatIDs.remove(id)
       failedConfigurationKeys.removeValue(forKey: id)
@@ -1158,6 +1161,8 @@ final class ChatManagementModel {
       var inlineFailedMessage: ChatMessage?
       var reportedPersistence = false
       var didRecordAnalyticsOutcome = false
+      var didEmitNotificationOutcome = false
+      let turnStartedAt = Date.now
       let isRegenerate: Bool = {
         if case .regenerate = action { return true }
         return false
@@ -1228,6 +1233,14 @@ final class ChatManagementModel {
           // Count the outcome here once, with catch blocks only as a fallback.
           switch event {
           case .completed(let message):
+            if !didEmitNotificationOutcome {
+              didEmitNotificationOutcome = true
+              onNotificationEvent?(
+                .turnCompleted,
+                conversationID,
+                Date.now.timeIntervalSince(turnStartedAt)
+              )
+            }
             if !didRecordAnalyticsOutcome {
               didRecordAnalyticsOutcome = true
               onTurnOutcome?(conversationID, true, isRegenerate)
@@ -1239,6 +1252,7 @@ final class ChatManagementModel {
               )
             }
           case .cancelled(let message):
+            didEmitNotificationOutcome = true
             if !didRecordAnalyticsOutcome {
               didRecordAnalyticsOutcome = true
               BYOKAppAnalytics.track(
@@ -1251,12 +1265,21 @@ final class ChatManagementModel {
           case .failed(let message):
             inlineFailedMessage = message
             didReceiveInlineFailure = true
+            if !didEmitNotificationOutcome {
+              didEmitNotificationOutcome = true
+              onNotificationEvent?(
+                .turnFailed,
+                conversationID,
+                Date.now.timeIntervalSince(turnStartedAt)
+              )
+            }
           default:
             break
           }
           await handle(event, conversationID: conversationID)
         }
       } catch is CancellationError {
+        didEmitNotificationOutcome = true
         if !didRecordAnalyticsOutcome, reportedPersistence {
           didRecordAnalyticsOutcome = true
           BYOKAppAnalytics.track(
@@ -1266,6 +1289,14 @@ final class ChatManagementModel {
         }
         try? await reloadSnapshot()
       } catch {
+        if !didEmitNotificationOutcome {
+          didEmitNotificationOutcome = true
+          onNotificationEvent?(
+            .turnFailed,
+            conversationID,
+            Date.now.timeIntervalSince(turnStartedAt)
+          )
+        }
         if !didRecordAnalyticsOutcome {
           didRecordAnalyticsOutcome = true
           onTurnOutcome?(conversationID, false, isRegenerate)

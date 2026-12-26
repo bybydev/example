@@ -80,7 +80,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/BYOKchat-SourcePackages
-          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Package.swift') }}
+          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKChatRenderer/Package.swift') }}
           restore-keys: |
             byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-
 
@@ -159,7 +159,7 @@ jobs:
             rm -rf "$IOS_DERIVED" "$IOS_ARCHIVE"
           done
 
-      - name: Build unsigned universal macOS app
+      - name: Archive unsigned universal macOS app
         if: ${{ inputs.platform == 'macOS' || inputs.platform == 'both' }}
         env:
           BUILD_CONFIGURATION: ${{ inputs.configuration }}
@@ -186,26 +186,30 @@ jobs:
 
           for CONFIGURATION in "${configurations[@]}"; do
             MAC_DERIVED="$RUNNER_TEMP/BYOKchat-macOS-$CONFIGURATION"
+            MAC_ARCHIVE="$RUNNER_TEMP/BYOKchat-macOS-$CONFIGURATION.xcarchive"
 
             xcodebuild \
               -project BYOKchat.xcodeproj \
               -scheme BYOKmac \
               -configuration "$CONFIGURATION" \
               -sdk macosx \
-              -destination "platform=macOS" \
+              -destination "generic/platform=macOS" \
               -derivedDataPath "$MAC_DERIVED" \
               -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" \
+              -archivePath "$MAC_ARCHIVE" \
               ARCHS="arm64 x86_64" \
               ONLY_ACTIVE_ARCH=NO \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               AI_PROXY_APP_KEY_BYOKCHAT="$AI_PROXY_APP_KEY_BYOKCHAT" \
-              build
+              archive
 
-            MAC_PRODUCTS="$MAC_DERIVED/Build/Products/$CONFIGURATION"
+            test -d "$MAC_ARCHIVE"
+            test -f "$MAC_ARCHIVE/Info.plist"
+            MAC_PRODUCTS="$MAC_ARCHIVE/Products/Applications"
             MAC_APP_COUNT="$(find "$MAC_PRODUCTS" -maxdepth 1 -type d -name '*.app' -print | wc -l | tr -d ' ')"
             if [[ "$MAC_APP_COUNT" != "1" ]]; then
-              echo "error: expected exactly one macOS app for $CONFIGURATION, found $MAC_APP_COUNT" >&2
+              echo "error: expected exactly one macOS app in $CONFIGURATION archive, found $MAC_APP_COUNT" >&2
               exit 1
             fi
             MAC_APP="$(find "$MAC_PRODUCTS" -maxdepth 1 -type d -name '*.app' -print)"
@@ -244,10 +248,10 @@ jobs:
 
             CONFIGURATION_LOWER="$(echo "$CONFIGURATION" | tr '[:upper:]' '[:lower:]')"
             ditto -c -k --sequesterRsrc --keepParent \
-              "$MAC_APP" \
-              "$ARTIFACTS/BYOKchat-macOS-universal-$CONFIGURATION_LOWER-unsigned-${{ steps.release.outputs.tag }}.zip"
+              "$MAC_ARCHIVE" \
+              "$ARTIFACTS/BYOKchat-macOS-universal-$CONFIGURATION_LOWER-unsigned-${{ steps.release.outputs.tag }}.xcarchive.zip"
 
-            rm -rf "$MAC_DERIVED"
+            rm -rf "$MAC_DERIVED" "$MAC_ARCHIVE"
           done
 
       - name: Package generated Xcode project
@@ -298,7 +302,7 @@ jobs:
               test -f "artifacts/BYOKchat-iOS-$configuration-unsigned-${{ steps.release.outputs.tag }}.xcarchive.zip"
             fi
             if [[ "$BUILD_PLATFORM" == "macOS" || "$BUILD_PLATFORM" == "both" ]]; then
-              test -f "artifacts/BYOKchat-macOS-universal-$configuration-unsigned-${{ steps.release.outputs.tag }}.zip"
+              test -f "artifacts/BYOKchat-macOS-universal-$configuration-unsigned-${{ steps.release.outputs.tag }}.xcarchive.zip"
             fi
           done
 

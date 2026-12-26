@@ -97,13 +97,18 @@ public actor TranscriptLayoutEngine {
       if !payload.usesSummaryWrapper {
         let singleExpanded = displayState.isExpanded
           || (payload.steps.first.map { displayState.expandedStepIDs.contains($0.id) } ?? false)
-        return (singleExpanded ? 110 : 28) + timelineBottom
+        return (singleExpanded ? 110 : 32) + timelineBottom
       }
       if !displayState.isExpanded {
-        return 28 + timelineBottom
+        return 32 + timelineBottom
       }
       let expandedChildren = displayState.expandedStepIDs.count
-      return 32 + CGFloat(payload.steps.count) * 28 + CGFloat(expandedChildren) * 90 + timelineBottom
+      let visibleRowCount =
+        (!displayState.isShowingAllTimelineSteps && payload.steps.count > CoreTextLayouter.timelineFoldThreshold)
+        ? CoreTextLayouter.timelineDisplayItems(for: payload, displayState: displayState).count
+        : payload.steps.count
+      let stepStride = CoreTextLayouter.timelineStepHeight + 2
+      return 34 + CGFloat(visibleRowCount) * stepStride + CGFloat(expandedChildren) * 90 + timelineBottom
 
     case .prose(let payload):
       let elementOverhead = CGFloat(max(payload.elements.count - 1, 0)) * 9

@@ -35,6 +35,7 @@ struct SettingsView: View {
       }
       .task {
         await model.dataPortability.refreshStorageUsage()
+        await model.notifications.refreshAuthorizationStatus()
       }
       .onChange(of: model.dataPortability.statusMessage) { _, message in
         guard let message else { return }
@@ -240,6 +241,20 @@ struct SettingsView: View {
               .foregroundStyle(theme.secondaryForegroundColor)
           } label: {
             Label("Web Access", systemImage: "globe")
+          }
+        }
+
+        NavigationLink {
+          NotificationsSettingsView(
+            preferences: model.preferences,
+            notifications: model.notifications
+          )
+        } label: {
+          LabeledContent {
+            Text(model.notifications.summaryText)
+              .foregroundStyle(theme.secondaryForegroundColor)
+          } label: {
+            Label("Notifications", systemImage: "bell")
           }
         }
       }

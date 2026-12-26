@@ -439,7 +439,7 @@ def validate_catalog(
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    default_catalog = repo_root / "Sources/BYOKchatProviderCore/Resources/ModelCatalog.json"
+    default_catalog = repo_root / "Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/Resources/ModelCatalog.json"
 
     parser = argparse.ArgumentParser(description="Validate BYOKchat ModelCatalog.json")
     parser.add_argument(

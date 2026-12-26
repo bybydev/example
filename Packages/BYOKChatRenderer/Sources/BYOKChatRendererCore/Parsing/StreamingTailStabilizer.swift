@@ -130,7 +130,7 @@ public enum StreamingTailStabilizer {
     return suffix
   }
 
-  private static func openingFence(_ trimmedLine: String) -> (Character, Int)? {
+  static func openingFence(_ trimmedLine: String) -> (Character, Int)? {
     guard let first = trimmedLine.first, first == "`" || first == "~" else { return nil }
     var count = 0
     for ch in trimmedLine {
@@ -141,7 +141,7 @@ public enum StreamingTailStabilizer {
     return (first, count)
   }
 
-  private static func isClosingFence(_ trimmedLine: String, char: Character, minLength: Int) -> Bool {
+  static func isClosingFence(_ trimmedLine: String, char: Character, minLength: Int) -> Bool {
     guard !trimmedLine.isEmpty else { return false }
     var count = 0
     for ch in trimmedLine {

@@ -1,4 +1,5 @@
 import AppKit
+import BYOKchatProviderCore
 import Foundation
 import MacAppFoundation
 import Observation
@@ -17,6 +18,10 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
   private var openMainWindowHandler: (@MainActor () -> Void)?
   private var openSettingsHandler: (@MainActor () -> Void)?
 
+  func applicationDidFinishLaunching(_ notification: Notification) {
+    MacNotificationDelegateBridge.shared.install()
+  }
+
   func configureQuickChat(
     model: MacAppModel,
     purchases: PurchaseManager,
@@ -28,6 +33,10 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
     self.model = model
     openMainWindowHandler = openMainWindow
     openSettingsHandler = openSettings
+    model.notifications.onTapReceived = { [weak self] in
+      self?.drainPendingNotificationRouteIfReady()
+    }
+    MacNotificationDelegateBridge.shared.installAndBind(model.notifications)
 
     if let coordinator = quickChatCoordinator {
       coordinator.updateWindowActions(
@@ -41,6 +50,7 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
           self?.openSettingsWindow()
         }
       )
+      drainPendingNotificationRouteIfReady()
       return
     }
 
@@ -68,6 +78,33 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
     )
     quickChatCoordinator = coordinator
     coordinator.start()
+    drainPendingNotificationRouteIfReady()
+  }
+
+  func drainPendingNotificationRouteIfReady() {
+    guard let model, model.isReady, openMainWindowHandler != nil else { return }
+    guard let route = model.notifications.consumePendingRoute() else { return }
+
+    switch route.surface {
+    case .quickChat:
+      if route.isTemporary {
+        guard model.quickChat.isTemporary,
+          model.quickChat.conversationID == route.conversationID
+        else { return }
+        quickChatCoordinator?.showQuickChat()
+      } else if !model.quickChat.isTemporary,
+        model.quickChat.conversationID == route.conversationID
+      {
+        quickChatCoordinator?.showQuickChat()
+      } else if model.chats?.summary(route.conversationID) != nil {
+        bringMainWindowToFront()
+        model.requestOpenConversationInMainWindow(route.conversationID)
+      }
+    case .main:
+      guard model.chats?.summary(route.conversationID) != nil else { return }
+      bringMainWindowToFront()
+      model.requestOpenConversationInMainWindow(route.conversationID)
+    }
   }
 
   func applicationShouldHandleReopen(
@@ -162,12 +199,19 @@ final class BYOKmacAppDelegate: NSObject, NSApplicationDelegate {
   #endif
 
   func applicationDidResignActive(_ notification: Notification) {
+    model?.notifications.updateAppActive(false)
     Task { @MainActor [weak self] in
       await self?.model?.flushPendingState()
     }
   }
 
   func applicationDidBecomeActive(_ notification: Notification) {
+    model?.notifications.updateAppActive(true)
+    if let notifications = model?.notifications {
+      Task { @MainActor in
+        await notifications.refreshAuthorizationStatus()
+      }
+    }
     model?.handleApplicationDidBecomeActive()
   }
 
@@ -234,8 +278,19 @@ struct BYOKmacApp: App {
           purchases: purchases,
           proGateCenter: proGateCenter
         )
+        .requestsMacDeclaredAgeRangeIfEligible(
+          when: onboarding.isCompleted && model.isReady
+        )
         .onAppear {
           configureQuickChatCoordinator()
+        }
+        .onChange(of: model.isReady) { _, ready in
+          if ready {
+            appDelegate.drainPendingNotificationRouteIfReady()
+          }
+        }
+        .onChange(of: model.notifications.routeRevision) { _, _ in
+          appDelegate.drainPendingNotificationRouteIfReady()
         }
         .task {
           await model.start()
@@ -349,6 +404,14 @@ struct BYOKmacApp: App {
         )
         .onAppear {
           configureQuickChatCoordinator()
+        }
+        .onChange(of: model.isReady) { _, ready in
+          if ready {
+            appDelegate.drainPendingNotificationRouteIfReady()
+          }
+        }
+        .onChange(of: model.notifications.routeRevision) { _, _ in
+          appDelegate.drainPendingNotificationRouteIfReady()
         }
         .task {
           await model.start()
@@ -484,7 +547,16 @@ private final class MacQuickChatCoordinator {
     menuBarController.setVisible(lastShowMenuBar)
     panelController.updateAlwaysOnTop(lastAlwaysOnTop)
     model.quickChat.hotkeyConflictMessage = hotkeyManager.register(lastShortcut)
+    model.notifications.updateQuickChat(
+      isVisible: model.quickChat.isPanelVisible,
+      isTemporary: model.quickChat.isTemporary,
+      conversationID: model.quickChat.conversationID
+    )
     startObserving()
+  }
+
+  func showQuickChat() {
+    panelController?.show(anchorFrame: menuBarController?.statusItemScreenFrame, startNew: false)
   }
 
   private func startObserving() {
@@ -495,6 +567,9 @@ private final class MacQuickChatCoordinator {
       _ = model.quickChatToggleRequestID
       _ = model.quickChatNewRequestID
       _ = model.quickChatPopOutRequestID
+      _ = model.quickChat.isPanelVisible
+      _ = model.quickChat.isTemporary
+      _ = model.quickChat.conversationID
     } onChange: { [weak self] in
       Task { @MainActor [weak self] in
         self?.handleObservedChanges()
@@ -547,6 +622,12 @@ private final class MacQuickChatCoordinator {
         }
       }
     }
+
+    model.notifications.updateQuickChat(
+      isVisible: model.quickChat.isPanelVisible,
+      isTemporary: model.quickChat.isTemporary,
+      conversationID: model.quickChat.conversationID
+    )
 
     startObserving()
   }

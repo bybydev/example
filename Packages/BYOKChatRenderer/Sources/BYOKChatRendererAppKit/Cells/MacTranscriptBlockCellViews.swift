@@ -1552,6 +1552,265 @@ private final class MacUserBubbleCanvasView: MacCrispCanvasView {
   }
 }
 
+/// Native AppKit icon button matching `MacIconButtonStyle` hover/press pill feedback
+/// with macOS 14+ SF Symbol `.replace` transitions for copy checkmarks.
+@MainActor
+private final class MacHoverIconButton: NSView {
+  var onTap: (() -> Void)?
+  var isEnabled: Bool = true {
+    didSet {
+      if !isEnabled {
+        isHovered = false
+        isPressed = false
+      }
+      updateAppearance()
+      window?.invalidateCursorRects(for: self)
+    }
+  }
+
+  private let symbolView = NSImageView()
+  private var theme: TranscriptTheme = .defaultLight
+  private var normalTintColor: NSColor?
+  private var hoverTintColor: NSColor?
+  private var isActiveTint = false
+  private var baseBackgroundColor: CGColor?
+  private var isHovered = false
+  private var isPressed = false
+  private var trackingArea: NSTrackingArea?
+
+  override init(frame frameRect: NSRect) {
+    super.init(frame: frameRect)
+    wantsLayer = true
+    layer?.cornerRadius = 7
+    layer?.cornerCurve = .continuous
+    symbolView.imageScaling = .scaleNone
+    symbolView.imageAlignment = .alignCenter
+    addSubview(symbolView)
+    setAccessibilityElement(true)
+    setAccessibilityRole(.button)
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) {
+    fatalError("init(coder:) has not been implemented")
+  }
+
+  override func layout() {
+    super.layout()
+    symbolView.frame = bounds
+  }
+
+  override func updateTrackingAreas() {
+    super.updateTrackingAreas()
+    if let existing = trackingArea {
+      removeTrackingArea(existing)
+    }
+    let area = NSTrackingArea(
+      rect: bounds,
+      options: [.mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect],
+      owner: self,
+      userInfo: nil
+    )
+    addTrackingArea(area)
+    trackingArea = area
+  }
+
+  override func resetCursorRects() {
+    super.resetCursorRects()
+    if isEnabled {
+      addCursorRect(bounds, cursor: .pointingHand)
+    }
+  }
+
+  override func viewDidMoveToWindow() {
+    super.viewDidMoveToWindow()
+    if window == nil {
+      resetInteractionState()
+    }
+  }
+
+  override func mouseEntered(with event: NSEvent) {
+    super.mouseEntered(with: event)
+    guard isEnabled else { return }
+    isHovered = true
+    updateAppearance()
+  }
+
+  override func mouseExited(with event: NSEvent) {
+    super.mouseExited(with: event)
+    isHovered = false
+    isPressed = false
+    updateAppearance()
+  }
+
+  override func mouseDown(with event: NSEvent) {
+    guard isEnabled else { return }
+    isPressed = true
+    updateAppearance()
+  }
+
+  override func mouseUp(with event: NSEvent) {
+    guard isEnabled else { return }
+    let point = convert(event.locationInWindow, from: nil)
+    let inside = bounds.contains(point)
+    isPressed = false
+    isHovered = inside
+    updateAppearance()
+    if inside {
+      onTap?()
+    }
+  }
+
+  override func accessibilityPerformPress() -> Bool {
+    guard isEnabled else { return false }
+    onTap?()
+    return true
+  }
+
+  func resetInteractionState() {
+    isHovered = false
+    isPressed = false
+    updateAppearance()
+  }
+
+  func configure(
+    symbol: NSImage?,
+    theme: TranscriptTheme,
+    isActiveTint: Bool = false,
+    baseBackgroundColor: CGColor? = nil,
+    cornerRadius: CGFloat = 7,
+    animated: Bool = false
+  ) {
+    self.theme = theme
+    self.isActiveTint = isActiveTint
+    self.baseBackgroundColor = baseBackgroundColor
+    self.normalTintColor = isActiveTint ? theme.accentRGBA.nsColor : theme.textSecondaryRGBA.nsColor
+    self.hoverTintColor = isActiveTint ? theme.accentRGBA.nsColor : theme.textPrimaryRGBA.nsColor
+    layer?.cornerRadius = cornerRadius
+    if animated, let symbol {
+      symbolView.setSymbolImage(symbol, contentTransition: .replace)
+    } else {
+      symbolView.image = symbol
+    }
+    updateAppearance()
+  }
+
+  func setSymbol(_ symbol: NSImage?, isActiveTint: Bool, animated: Bool) {
+    self.isActiveTint = isActiveTint
+    self.normalTintColor = isActiveTint ? theme.accentRGBA.nsColor : theme.textSecondaryRGBA.nsColor
+    self.hoverTintColor = isActiveTint ? theme.accentRGBA.nsColor : theme.textPrimaryRGBA.nsColor
+    if animated, let symbol {
+      symbolView.setSymbolImage(symbol, contentTransition: .replace)
+    } else {
+      symbolView.image = symbol
+    }
+    updateAppearance()
+  }
+
+  private func updateAppearance() {
+    let tint = (isHovered || isPressed)
+      ? (hoverTintColor ?? theme.textPrimaryRGBA.nsColor)
+      : (normalTintColor ?? theme.textSecondaryRGBA.nsColor)
+    symbolView.contentTintColor = tint
+    alphaValue = isEnabled ? 1.0 : 0.35
+
+    let fillColor: CGColor
+    if isEnabled && isPressed {
+      fillColor = theme.textPrimaryRGBA.withAlpha(theme.isDark ? 0.16 : 0.11).cgColor
+    } else if isEnabled && isHovered {
+      fillColor = theme.textPrimaryRGBA.withAlpha(theme.isDark ? 0.10 : 0.065).cgColor
+    } else {
+      fillColor = baseBackgroundColor ?? NSColor.clear.cgColor
+    }
+    layer?.backgroundColor = fillColor
+  }
+}
+
+/// Borderless `NSButton` with rounded macOS hover pill and pointing-hand cursor.
+@MainActor
+private final class MacHoverButton: NSButton {
+  var hoverTheme: TranscriptTheme = .defaultLight {
+    didSet { updateHoverAppearance() }
+  }
+  var baseBackgroundColor: CGColor? {
+    didSet { updateHoverAppearance() }
+  }
+  var hoverCornerRadius: CGFloat = 7 {
+    didSet { layer?.cornerRadius = hoverCornerRadius }
+  }
+
+  private var isHovered = false
+  private var trackingArea: NSTrackingArea?
+
+  override init(frame frameRect: NSRect) {
+    super.init(frame: frameRect)
+    wantsLayer = true
+    layer?.cornerRadius = hoverCornerRadius
+    layer?.cornerCurve = .continuous
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) {
+    fatalError("init(coder:) has not been implemented")
+  }
+
+  override func updateTrackingAreas() {
+    super.updateTrackingAreas()
+    if let existing = trackingArea {
+      removeTrackingArea(existing)
+    }
+    let area = NSTrackingArea(
+      rect: bounds,
+      options: [.mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect],
+      owner: self,
+      userInfo: nil
+    )
+    addTrackingArea(area)
+    trackingArea = area
+  }
+
+  override func resetCursorRects() {
+    super.resetCursorRects()
+    if isEnabled {
+      addCursorRect(bounds, cursor: .pointingHand)
+    }
+  }
+
+  override func viewDidMoveToWindow() {
+    super.viewDidMoveToWindow()
+    if window == nil {
+      resetHoverState()
+    }
+  }
+
+  override func mouseEntered(with event: NSEvent) {
+    super.mouseEntered(with: event)
+    guard isEnabled else { return }
+    isHovered = true
+    updateHoverAppearance()
+  }
+
+  override func mouseExited(with event: NSEvent) {
+    super.mouseExited(with: event)
+    isHovered = false
+    updateHoverAppearance()
+  }
+
+  func resetHoverState() {
+    isHovered = false
+    updateHoverAppearance()
+  }
+
+  private func updateHoverAppearance() {
+    if isEnabled && isHovered {
+      layer?.backgroundColor = hoverTheme.textPrimaryRGBA
+        .withAlpha(hoverTheme.isDark ? 0.10 : 0.065).cgColor
+    } else {
+      layer?.backgroundColor = baseBackgroundColor ?? NSColor.clear.cgColor
+    }
+  }
+}
+
 // MARK: - Code Block Cell (Highlighting, Line Numbers, Wrap, Full Screen, Copy, Collapse)
 
 @MainActor
@@ -1562,16 +1821,16 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
   private let headerView = MacFlippedView()
   private let headerSeparator = NSView()
   private let languageLabel = NSTextField(labelWithString: "code")
-  private let previewButton = NSButton(title: "", target: nil, action: nil)
-  private let lineNumbersButton = NSButton(title: "", target: nil, action: nil)
-  private let wrapButton = NSButton(title: "", target: nil, action: nil)
-  private let expandButton = NSButton(title: "", target: nil, action: nil)
-  private let copyButton = NSButton(title: "", target: nil, action: nil)
+  private let previewButton = MacHoverIconButton()
+  private let lineNumbersButton = MacHoverIconButton()
+  private let wrapButton = MacHoverIconButton()
+  private let expandButton = MacHoverIconButton()
+  private let copyButton = MacHoverIconButton()
   private let codeCanvas = MacCodeCanvasView()
   private lazy var horizontalScrollView = MacPassthroughHorizontalScrollView(contentView: codeCanvas)
   private var previewWebView: MacInlineSandboxedArtifactWebView?
   private let footerSeparator = NSView()
-  private let footerButton = NSButton(title: "Show all lines", target: nil, action: nil)
+  private let footerButton = MacHoverButton(title: "Show all lines", target: nil, action: nil)
 
   private var data: CodeBlockLayoutData?
   private var theme: TranscriptTheme = .defaultLight
@@ -1604,36 +1863,36 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
 
     configureIconButton(
       previewButton,
-      symbol: "eye",
-      tooltip: "Preview sandboxed artifact",
-      action: #selector(handleTogglePreview)
-    )
+      tooltip: "Preview sandboxed artifact"
+    ) { [weak self] in
+      self?.handleTogglePreview()
+    }
     previewButton.isHidden = true
 
     configureIconButton(
       lineNumbersButton,
-      symbol: "number",
-      tooltip: "Toggle line numbers",
-      action: #selector(handleToggleLineNumbers)
-    )
+      tooltip: "Toggle line numbers"
+    ) { [weak self] in
+      self?.handleToggleLineNumbers()
+    }
     configureIconButton(
       wrapButton,
-      symbol: "arrow.turn.down.left",
-      tooltip: "Toggle word wrap",
-      action: #selector(handleToggleWrap)
-    )
+      tooltip: "Toggle word wrap"
+    ) { [weak self] in
+      self?.handleToggleWrap()
+    }
     configureIconButton(
       expandButton,
-      symbol: "arrow.up.left.and.arrow.down.right",
-      tooltip: "View full screen",
-      action: #selector(handleExpand)
-    )
+      tooltip: "View full screen"
+    ) { [weak self] in
+      self?.handleExpand()
+    }
     configureIconButton(
       copyButton,
-      symbol: "doc.on.doc",
-      tooltip: "Copy code",
-      action: #selector(handleCopy)
-    )
+      tooltip: "Copy code"
+    ) { [weak self] in
+      self?.handleCopy()
+    }
 
     cardView.addSubview(horizontalScrollView)
 
@@ -1642,7 +1901,7 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
 
     footerButton.bezelStyle = .inline
     footerButton.isBordered = false
-    footerButton.wantsLayer = true
+    footerButton.hoverCornerRadius = 0
     footerButton.target = self
     footerButton.action = #selector(handleToggleExpand)
     cardView.addSubview(footerButton)
@@ -1655,24 +1914,20 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
 
   private func symbolImage(_ name: String, pointSize: CGFloat = 11.5) -> NSImage? {
     let config = NSImage.SymbolConfiguration(pointSize: pointSize, weight: .medium)
-    return NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+    let image = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
       .withSymbolConfiguration(config)
+    image?.isTemplate = true
+    return image
   }
 
   private func configureIconButton(
-    _ button: NSButton,
-    symbol: String,
+    _ button: MacHoverIconButton,
     tooltip: String,
-    action: Selector
+    onTap: @escaping @MainActor () -> Void
   ) {
-    button.bezelStyle = .inline
-    button.isBordered = false
-    button.imagePosition = .imageOnly
-    button.image = symbolImage(symbol)
     button.toolTip = tooltip
     button.setAccessibilityLabel(tooltip)
-    button.target = self
-    button.action = action
+    button.onTap = onTap
     headerView.addSubview(button)
   }
 
@@ -1695,7 +1950,7 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
     let btnY = (data.headerHeight - btnH) * 0.5
     var rightX = width - 8
 
-    let orderedButtons: [NSButton] = [
+    let orderedButtons: [NSView] = [
       copyButton,
       expandButton,
       wrapButton,
@@ -1766,6 +2021,12 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
     onToggleWrap = nil
     onToggleLineNumbers = nil
     onToggleExpand = nil
+    previewButton.resetInteractionState()
+    lineNumbersButton.resetInteractionState()
+    wrapButton.resetInteractionState()
+    expandButton.resetInteractionState()
+    copyButton.resetInteractionState()
+    footerButton.resetHoverState()
     horizontalScrollView.resetScrollPosition()
     codeCanvas.update(data: nil, theme: .defaultLight)
     previewWebView?.resetForReuse()
@@ -1832,33 +2093,55 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
 
     let hasArtifact = (data?.artifactKind != nil) && (onTogglePreview != nil)
     previewButton.isHidden = !hasArtifact
-    previewButton.image = symbolImage(
-      isShowingPreview ? "chevron.left.forwardslash.chevron.right" : "eye"
+    previewButton.configure(
+      symbol: symbolImage(
+        isShowingPreview ? "chevron.left.forwardslash.chevron.right" : "eye"
+      ),
+      theme: theme,
+      isActiveTint: isShowingPreview,
+      cornerRadius: 5
     )
-    previewButton.contentTintColor = isShowingPreview ? activeColor : inactiveColor
     let previewLabel = isShowingPreview ? "Show code" : "Preview sandboxed artifact"
     previewButton.toolTip = previewLabel
     previewButton.setAccessibilityLabel(previewLabel)
 
     lineNumbersButton.isHidden = isShowingPreview || (data?.totalLineCount ?? 0) < 2
-    lineNumbersButton.contentTintColor = (data?.showLineNumbers == true) ? activeColor : inactiveColor
+    lineNumbersButton.configure(
+      symbol: symbolImage("number"),
+      theme: theme,
+      isActiveTint: data?.showLineNumbers == true,
+      cornerRadius: 5
+    )
     let lineNumLabel = (data?.showLineNumbers == true) ? "Hide line numbers" : "Show line numbers"
     lineNumbersButton.toolTip = lineNumLabel
     lineNumbersButton.setAccessibilityLabel(lineNumLabel)
 
     wrapButton.isHidden = isShowingPreview
-    wrapButton.contentTintColor = (data?.isSoftWrapped == true) ? activeColor : inactiveColor
+    wrapButton.configure(
+      symbol: symbolImage("arrow.turn.down.left"),
+      theme: theme,
+      isActiveTint: data?.isSoftWrapped == true,
+      cornerRadius: 5
+    )
     let wrapLabel = (data?.isSoftWrapped == true) ? "Disable word wrap" : "Wrap long lines"
     wrapButton.toolTip = wrapLabel
     wrapButton.setAccessibilityLabel(wrapLabel)
 
     expandButton.isHidden = (onExpandCode == nil)
-    expandButton.contentTintColor = inactiveColor
-    copyButton.image = symbolImage("doc.on.doc")
-    copyButton.contentTintColor = inactiveColor
+    expandButton.configure(
+      symbol: symbolImage("arrow.up.left.and.arrow.down.right"),
+      theme: theme,
+      cornerRadius: 5
+    )
+    copyButton.configure(
+      symbol: symbolImage("doc.on.doc"),
+      theme: theme,
+      cornerRadius: 5
+    )
 
     footerSeparator.layer?.backgroundColor = theme.borderRGBA.withAlpha(0.6).cgColor
-    footerButton.layer?.backgroundColor = theme.surfaceRGBA.cgColor
+    footerButton.hoverTheme = theme
+    footerButton.baseBackgroundColor = theme.surfaceRGBA.cgColor
     if let data, data.isCollapsible, !isShowingPreview {
       let title = data.isExpanded
         ? "Show less"
@@ -1904,14 +2187,12 @@ final class MacCodeBlockCellView: MacCenteredBlockCellView, MacTranscriptSearchH
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(code, forType: .string)
     onCopyCode?(code)
-    copyButton.image = symbolImage("checkmark")
-    copyButton.contentTintColor = theme.accentRGBA.nsColor
+    copyButton.setSymbol(symbolImage("checkmark"), isActiveTint: true, animated: true)
     copiedResetTask?.cancel()
     copiedResetTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(1500))
       guard let self, !Task.isCancelled else { return }
-      self.copyButton.image = self.symbolImage("doc.on.doc")
-      self.copyButton.contentTintColor = self.theme.textSecondaryRGBA.nsColor
+      self.copyButton.setSymbol(self.symbolImage("doc.on.doc"), isActiveTint: false, animated: true)
     }
   }
 
@@ -2122,14 +2403,14 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
 
   private let cardView = MacFlippedView()
   private let hoverActionsView = MacFlippedView()
-  private let expandButton = NSButton(title: "", target: nil, action: nil)
-  private let copyButton = NSButton(title: "", target: nil, action: nil)
+  private let expandButton = MacHoverIconButton()
+  private let copyButton = MacHoverIconButton()
   private let tableCanvas = MacTableCanvasView()
   private lazy var horizontalScrollView = MacPassthroughHorizontalScrollView(contentView: tableCanvas)
   private let leadingFadeLayer = CAGradientLayer()
   private let trailingFadeLayer = CAGradientLayer()
   private let footerSeparator = NSView()
-  private let footerButton = NSButton(title: "Show all rows", target: nil, action: nil)
+  private let footerButton = MacHoverButton(title: "Show all rows", target: nil, action: nil)
 
   private var data: TableLayoutData?
   private var theme: TranscriptTheme = .defaultLight
@@ -2170,7 +2451,7 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
 
     footerButton.bezelStyle = .inline
     footerButton.isBordered = false
-    footerButton.wantsLayer = true
+    footerButton.hoverCornerRadius = 0
     footerButton.target = self
     footerButton.action = #selector(handleToggleExpand)
     cardView.addSubview(footerButton)
@@ -2184,16 +2465,16 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
 
     configureIconButton(
       expandButton,
-      symbol: "arrow.up.left.and.arrow.down.right",
-      tooltip: "Expand table",
-      action: #selector(handleExpand)
-    )
+      tooltip: "Expand table"
+    ) { [weak self] in
+      self?.handleExpand()
+    }
     configureIconButton(
       copyButton,
-      symbol: "doc.on.doc",
-      tooltip: "Copy table",
-      action: #selector(handleCopyMenu)
-    )
+      tooltip: "Copy table"
+    ) { [weak self] in
+      self?.handleCopyMenu()
+    }
   }
 
   @available(*, unavailable)
@@ -2210,19 +2491,13 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
   }
 
   private func configureIconButton(
-    _ button: NSButton,
-    symbol: String,
+    _ button: MacHoverIconButton,
     tooltip: String,
-    action: Selector
+    onTap: @escaping @MainActor () -> Void
   ) {
-    button.bezelStyle = .inline
-    button.isBordered = false
-    button.imagePosition = .imageOnly
-    button.image = symbolImage(symbol)
     button.toolTip = tooltip
     button.setAccessibilityLabel(tooltip)
-    button.target = self
-    button.action = action
+    button.onTap = onTap
     hoverActionsView.addSubview(button)
   }
 
@@ -2323,6 +2598,9 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
     onToggleExpand = nil
     onCopyTable = nil
     onExpandTable = nil
+    expandButton.resetInteractionState()
+    copyButton.resetInteractionState()
+    footerButton.resetHoverState()
     isHovered = false
     hoverActionsView.isHidden = true
     leadingFadeLayer.isHidden = true
@@ -2353,14 +2631,20 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
     hoverActionsView.layer?.backgroundColor = theme.surfaceRGBA.withAlpha(0.94).cgColor
     hoverActionsView.layer?.borderColor = theme.borderRGBA.withAlpha(0.85).cgColor
 
-    let muted = theme.textSecondaryRGBA.nsColor
     let accent = theme.accentRGBA.nsColor
 
     expandButton.isHidden = (onExpandTable == nil || data?.markdownText.isEmpty != false)
-    expandButton.contentTintColor = muted
+    expandButton.configure(
+      symbol: symbolImage("arrow.up.left.and.arrow.down.right"),
+      theme: theme,
+      cornerRadius: 5
+    )
     expandButton.setAccessibilityLabel("Expand table")
-    copyButton.image = symbolImage("doc.on.doc")
-    copyButton.contentTintColor = muted
+    copyButton.configure(
+      symbol: symbolImage("doc.on.doc"),
+      theme: theme,
+      cornerRadius: 5
+    )
     copyButton.setAccessibilityLabel("Copy table")
 
     let edgeOpaque = theme.surfaceRGBA.withAlpha(0.92).cgColor
@@ -2369,7 +2653,8 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
     trailingFadeLayer.colors = [edgeClear, edgeOpaque]
 
     footerSeparator.layer?.backgroundColor = theme.borderRGBA.withAlpha(0.6).cgColor
-    footerButton.layer?.backgroundColor = theme.surfaceRGBA.cgColor
+    footerButton.hoverTheme = theme
+    footerButton.baseBackgroundColor = theme.surfaceRGBA.cgColor
     if let data, data.isCollapsible {
       let title = data.isExpanded
         ? "Show fewer rows"
@@ -2465,15 +2750,13 @@ final class MacTableBlockCellView: MacCenteredBlockCellView, MacTranscriptSearch
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(text, forType: .string)
     onCopyTable?(text)
-    copyButton.image = symbolImage("checkmark")
-    copyButton.contentTintColor = theme.accentRGBA.nsColor
+    copyButton.setSymbol(symbolImage("checkmark"), isActiveTint: true, animated: true)
     copiedResetTask?.cancel()
     copiedResetTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(1500))
       guard let self, !Task.isCancelled else { return }
       self.copiedResetTask = nil
-      self.copyButton.image = self.symbolImage("doc.on.doc")
-      self.copyButton.contentTintColor = self.theme.textSecondaryRGBA.nsColor
+      self.copyButton.setSymbol(self.symbolImage("doc.on.doc"), isActiveTint: false, animated: true)
       self.updateHoverActionsVisibility()
     }
     updateHoverActionsVisibility()
@@ -2785,7 +3068,7 @@ final class MacDisplayMathCellView: MacCenteredBlockCellView {
   private let containerView = MacFlippedView()
   private let mathCanvas = MacDisplayMathCanvasView()
   private lazy var horizontalScrollView = MacPassthroughHorizontalScrollView(contentView: mathCanvas)
-  private let copyButton = NSButton(title: "", target: nil, action: nil)
+  private let copyButton = MacHoverIconButton()
   private var data: DisplayMathLayoutData?
   private var theme: TranscriptTheme = .defaultLight
   private var onCopyMath: (@Sendable @MainActor (String) -> Void)?
@@ -2800,14 +3083,10 @@ final class MacDisplayMathCellView: MacCenteredBlockCellView {
     contentContainer.addSubview(containerView)
     containerView.addSubview(horizontalScrollView)
 
-    copyButton.bezelStyle = .inline
-    copyButton.isBordered = false
-    copyButton.imagePosition = .imageOnly
-    copyButton.wantsLayer = true
-    copyButton.layer?.cornerRadius = 6
     copyButton.layer?.borderWidth = 0.5
-    copyButton.target = self
-    copyButton.action = #selector(handleCopy)
+    copyButton.onTap = { [weak self] in
+      self?.handleCopy()
+    }
     copyButton.isHidden = true
     copyButton.toolTip = "Copy LaTeX"
     copyButton.setAccessibilityLabel("Copy LaTeX")
@@ -2876,6 +3155,7 @@ final class MacDisplayMathCellView: MacCenteredBlockCellView {
     onCopyMath = nil
     isHovered = false
     copyButton.isHidden = true
+    copyButton.resetInteractionState()
     horizontalScrollView.resetScrollPosition()
     mathCanvas.update(data: nil, theme: .defaultLight, onCopyLatex: nil)
   }
@@ -2892,9 +3172,8 @@ final class MacDisplayMathCellView: MacCenteredBlockCellView {
     self.data = data
     self.theme = theme
     self.onCopyMath = onCopyMath
-    copyButton.layer?.backgroundColor = theme.surfaceRGBA.withAlpha(0.92).cgColor
     copyButton.layer?.borderColor = theme.borderRGBA.withAlpha(0.7).cgColor
-    applyCopyButtonSymbol(copied: false)
+    applyCopyButtonSymbol(copied: false, animated: false)
     mathCanvas.update(
       data: data,
       theme: theme,
@@ -2906,17 +3185,21 @@ final class MacDisplayMathCellView: MacCenteredBlockCellView {
     needsLayout = true
   }
 
-  private func applyCopyButtonSymbol(copied: Bool) {
+  private func applyCopyButtonSymbol(copied: Bool, animated: Bool) {
     let config = NSImage.SymbolConfiguration(pointSize: 11.5, weight: .medium)
     let symbol = NSImage(
       systemSymbolName: copied ? "checkmark" : "doc.on.doc",
       accessibilityDescription: copied ? "Copied" : "Copy LaTeX"
     )?.withSymbolConfiguration(config)
     symbol?.isTemplate = true
-    copyButton.image = symbol
-    copyButton.contentTintColor = copied
-      ? theme.accentRGBA.nsColor
-      : theme.textSecondaryRGBA.nsColor
+    copyButton.configure(
+      symbol: symbol,
+      theme: theme,
+      isActiveTint: copied,
+      baseBackgroundColor: theme.surfaceRGBA.withAlpha(0.92).cgColor,
+      cornerRadius: 6,
+      animated: animated
+    )
     copyButton.toolTip = copied ? "Copied LaTeX" : "Copy LaTeX"
   }
 
@@ -2925,13 +3208,13 @@ final class MacDisplayMathCellView: MacCenteredBlockCellView {
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(latex, forType: .string)
     onCopyMath?(latex)
-    applyCopyButtonSymbol(copied: true)
+    applyCopyButtonSymbol(copied: true, animated: true)
     copiedResetTask?.cancel()
     copiedResetTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(1500))
       guard let self, !Task.isCancelled else { return }
       self.copiedResetTask = nil
-      self.applyCopyButtonSymbol(copied: false)
+      self.applyCopyButtonSymbol(copied: false, animated: true)
       self.updateCopyButtonVisibility()
     }
     updateCopyButtonVisibility()
@@ -3028,7 +3311,74 @@ final class MacErrorBannerCellView: MacCenteredBlockCellView {
 }
 
 @MainActor
-private final class MacErrorBannerCanvasView: MacCrispCanvasView {
+private class MacActivityCanvasView: MacCrispCanvasView {
+  let motionLayers = TimelineMotionLayers()
+  var motion: TimelineMotion? {
+    didSet { refreshMotion() }
+  }
+
+  private static let activityMask: CGImage? = {
+    guard let image = NSImage(named: "timeline.activity") else { return nil }
+    let px = 42
+    guard let ctx = CGContext(
+      data: nil,
+      width: px,
+      height: px,
+      bitsPerComponent: 8,
+      bytesPerRow: 0,
+      space: CGColorSpaceCreateDeviceRGB(),
+      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+    ) else {
+      return image.cgImage(forProposedRect: nil, context: nil, hints: nil)
+    }
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: true)
+    image.draw(
+      in: NSRect(x: 0, y: 0, width: px, height: px),
+      from: .zero,
+      operation: .sourceOver,
+      fraction: 1.0,
+      respectFlipped: true,
+      hints: nil
+    )
+    NSGraphicsContext.restoreGraphicsState()
+    return ctx.makeImage()
+  }()
+
+  override init(frame frameRect: NSRect) {
+    super.init(frame: frameRect)
+    wantsLayer = true
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) {
+    fatalError("init(coder:) has not been implemented")
+  }
+
+  override func viewDidMoveToWindow() {
+    super.viewDidMoveToWindow()
+    let center = NSWorkspace.shared.notificationCenter
+    let name = NSWorkspace.accessibilityDisplayOptionsDidChangeNotification
+    center.removeObserver(self, name: name, object: nil)
+    if window != nil {
+      center.addObserver(self, selector: #selector(motionChanged(_:)), name: name, object: nil)
+    }
+    refreshMotion()
+  }
+
+  @objc private func motionChanged(_ notification: Notification) {
+    refreshMotion()
+  }
+
+  private func refreshMotion() {
+    let enabled = window != nil && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+    motionLayers.update(enabled ? motion : nil, on: layer, image: Self.activityMask)
+    needsDisplay = true
+  }
+}
+
+@MainActor
+private final class MacErrorBannerCanvasView: MacActivityCanvasView {
   private var data: ErrorBannerLayoutData?
   private var theme: TranscriptTheme = .defaultLight
 
@@ -3037,6 +3387,7 @@ private final class MacErrorBannerCanvasView: MacCrispCanvasView {
   func update(data: ErrorBannerLayoutData?, theme: TranscriptTheme) {
     self.data = data
     self.theme = theme
+    motion = TimelineMotion(placeholder: data, theme: theme)
     if let data {
       let prefix: String
       switch data.kind {
@@ -3055,12 +3406,11 @@ private final class MacErrorBannerCanvasView: MacCrispCanvasView {
       setAccessibilityElement(false)
       setAccessibilityValue(nil)
     }
-    needsDisplay = true
   }
 
   override func draw(_ dirtyRect: NSRect) {
     guard let data, let context = NSGraphicsContext.current?.cgContext else { return }
-    CoreTextBlockDrawer.drawErrorBanner(data, in: context, theme: theme)
+    CoreTextBlockDrawer.drawErrorBanner(data, in: context, theme: theme, motionActive: motionLayers.isActive)
   }
 }
 
@@ -3094,6 +3444,7 @@ final class MacActivityTimelineCellView: MacCenteredBlockCellView {
       theme: .defaultLight,
       onToggleWrapper: nil,
       onToggleStep: nil,
+      onExpandFold: nil,
       onCopyReasoning: nil,
       onExpandReasoning: nil,
       onOpenURL: nil
@@ -3106,6 +3457,7 @@ final class MacActivityTimelineCellView: MacCenteredBlockCellView {
     maxContentWidth: CGFloat,
     onToggleWrapper: (() -> Void)?,
     onToggleStep: ((String) -> Void)?,
+    onExpandFold: (() -> Void)? = nil,
     onCopyReasoning: (@Sendable @MainActor (String) -> Void)?,
     onExpandReasoning: (@Sendable @MainActor (String, String) -> Void)? = nil,
     onOpenURL: (@Sendable @MainActor (URL) -> Void)?
@@ -3116,6 +3468,7 @@ final class MacActivityTimelineCellView: MacCenteredBlockCellView {
       theme: theme,
       onToggleWrapper: onToggleWrapper,
       onToggleStep: onToggleStep,
+      onExpandFold: onExpandFold,
       onCopyReasoning: onCopyReasoning,
       onExpandReasoning: onExpandReasoning,
       onOpenURL: onOpenURL
@@ -3125,30 +3478,119 @@ final class MacActivityTimelineCellView: MacCenteredBlockCellView {
 }
 
 @MainActor
-private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
+private final class MacActivityTimelineCanvasView: MacActivityCanvasView {
   private var data: ActivityTimelineLayoutData?
   private var theme: TranscriptTheme = .defaultLight
   private var onToggleWrapper: (() -> Void)?
   private var onToggleStep: ((String) -> Void)?
+  private var onExpandFold: (() -> Void)?
   private var onCopyReasoning: (@Sendable @MainActor (String) -> Void)?
   private var onExpandReasoning: (@Sendable @MainActor (String, String) -> Void)?
   private var onOpenURL: (@Sendable @MainActor (URL) -> Void)?
+  private var hoveredRect: CGRect?
+  private var hoverTrackingArea: NSTrackingArea?
 
   override var isFlipped: Bool { true }
+
+  override func updateTrackingAreas() {
+    super.updateTrackingAreas()
+    if let existing = hoverTrackingArea {
+      removeTrackingArea(existing)
+    }
+    let area = NSTrackingArea(
+      rect: bounds,
+      options: [.mouseEnteredAndExited, .mouseMoved, .activeInKeyWindow, .inVisibleRect],
+      owner: self,
+      userInfo: nil
+    )
+    addTrackingArea(area)
+    hoverTrackingArea = area
+  }
+
+  override func viewDidMoveToWindow() {
+    super.viewDidMoveToWindow()
+    if window == nil && hoveredRect != nil {
+      hoveredRect = nil
+      needsDisplay = true
+    }
+  }
+
+  override func mouseEntered(with event: NSEvent) {
+    super.mouseEntered(with: event)
+    updateHover(for: event)
+  }
+
+  override func mouseMoved(with event: NSEvent) {
+    super.mouseMoved(with: event)
+    updateHover(for: event)
+  }
+
+  override func mouseExited(with event: NSEvent) {
+    super.mouseExited(with: event)
+    if hoveredRect != nil {
+      hoveredRect = nil
+      needsDisplay = true
+    }
+  }
+
+  private func updateHover(for event: NSEvent) {
+    let point = convert(event.locationInWindow, from: nil)
+    let target = hoverTargetRect(at: point)
+    if target != hoveredRect {
+      hoveredRect = target
+      needsDisplay = true
+    }
+  }
+
+  private func hoverTargetRect(at point: CGPoint) -> CGRect? {
+    guard let data else { return nil }
+    if data.usesSummaryWrapper,
+      let headerRect = data.headerRect,
+      headerRect.insetBy(dx: -3, dy: -2).contains(point)
+    {
+      return headerRect.insetBy(dx: -4, dy: -1)
+    }
+    for foldRow in data.foldRows where foldRow.headerRect.insetBy(dx: -3, dy: -2).contains(point) {
+      return foldRow.headerRect.insetBy(dx: -4, dy: -1)
+    }
+    for step in data.steps {
+      if let expandRect = step.expandButtonRect,
+        step.expandText != nil,
+        expandRect.insetBy(dx: -3, dy: -3).contains(point)
+      {
+        return expandRect
+      }
+      if step.expandText != nil,
+        let expandHit = step.detailExpandHitRects.first(where: { $0.insetBy(dx: -3, dy: -3).contains(point) })
+      {
+        return expandHit.insetBy(dx: -4, dy: -2)
+      }
+      if let linkHit = step.detailLinkHitRects.first(where: { $0.rect.insetBy(dx: -3, dy: -3).contains(point) }) {
+        return linkHit.rect.insetBy(dx: -3, dy: -1)
+      }
+      if step.isExpandable, step.headerRect.insetBy(dx: -3, dy: -2).contains(point) {
+        return step.headerRect.insetBy(dx: -4, dy: -1)
+      }
+    }
+    return nil
+  }
 
   func update(
     data: ActivityTimelineLayoutData?,
     theme: TranscriptTheme,
     onToggleWrapper: (() -> Void)?,
     onToggleStep: ((String) -> Void)?,
+    onExpandFold: (() -> Void)? = nil,
     onCopyReasoning: (@Sendable @MainActor (String) -> Void)?,
     onExpandReasoning: (@Sendable @MainActor (String, String) -> Void)? = nil,
     onOpenURL: (@Sendable @MainActor (URL) -> Void)?
   ) {
     self.data = data
     self.theme = theme
+    motion = TimelineMotion(timeline: data, theme: theme)
     self.onToggleWrapper = onToggleWrapper
     self.onToggleStep = onToggleStep
+    self.onExpandFold = onExpandFold
     self.onCopyReasoning = onCopyReasoning
     self.onExpandReasoning = onExpandReasoning
     self.onOpenURL = onOpenURL
@@ -3160,21 +3602,29 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
       setAccessibilityRole(.button)
       setAccessibilityLabel("\(summary)\(failureSuffix), \(state)")
       if data.isWrapperExpanded && data.usesSummaryWrapper {
+        var valueParts: [String] = []
+        if data.hiddenStepCount > 0 {
+          valueParts.append("\(data.hiddenStepCount) earlier steps hidden")
+        }
         let stepDetails = data.steps.map { step in
+          let subtitle = step.subtitleText.map { ", \($0)" } ?? ""
           let status = step.statusText.map { " (\($0))" } ?? ""
-          return "\(step.titleText)\(status)"
+          return "\(step.titleText)\(subtitle)\(status)"
         }.joined(separator: ", ")
-        setAccessibilityValue(stepDetails)
+        if !stepDetails.isEmpty {
+          valueParts.append(stepDetails)
+        }
+        setAccessibilityValue(valueParts.isEmpty ? nil : valueParts.joined(separator: ". "))
       } else {
         setAccessibilityValue(nil)
       }
     } else {
+      hoveredRect = nil
       setAccessibilityElement(false)
       setAccessibilityLabel(nil)
       setAccessibilityValue(nil)
     }
     window?.invalidateCursorRects(for: self)
-    needsDisplay = true
   }
 
   override func resetCursorRects() {
@@ -3182,6 +3632,9 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
     guard let data else { return }
     if data.usesSummaryWrapper, let headerRect = data.headerRect {
       addCursorRect(headerRect, cursor: .pointingHand)
+    }
+    for foldRow in data.foldRows {
+      addCursorRect(foldRow.headerRect, cursor: .pointingHand)
     }
     for step in data.steps {
       if step.isExpandable {
@@ -3192,6 +3645,9 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
       }
       if let expandRect = step.expandButtonRect {
         addCursorRect(expandRect, cursor: .pointingHand)
+      }
+      for expandHit in step.detailExpandHitRects {
+        addCursorRect(expandHit, cursor: .pointingHand)
       }
       for linkHit in step.detailLinkHitRects {
         addCursorRect(linkHit.rect, cursor: .pointingHand)
@@ -3214,7 +3670,24 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
 
   override func draw(_ dirtyRect: NSRect) {
     guard let data, let context = NSGraphicsContext.current?.cgContext else { return }
-    CoreTextBlockDrawer.drawActivityTimeline(data, in: context, theme: theme) {
+    if let hoverRect = hoveredRect {
+      context.saveGState()
+      context.setFillColor(
+        theme.textPrimaryRGBA.withAlpha(theme.isDark ? 0.08 : 0.055).cgColor
+      )
+      let hoverPath = CGPath(
+        roundedRect: hoverRect,
+        cornerWidth: 6,
+        cornerHeight: 6,
+        transform: nil
+      )
+      context.addPath(hoverPath)
+      context.fillPath()
+      context.restoreGState()
+    }
+    CoreTextBlockDrawer.drawActivityTimeline(
+      data, in: context, theme: theme, motionActive: motionLayers.isActive
+    ) {
       assetName, symbolRect, rgba, _, _ in
       let isRotatedChevron = (assetName == "timeline.chevron.down")
       let resolvedName = isRotatedChevron ? "timeline.chevron.right" : assetName
@@ -3284,6 +3757,11 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
       return
     }
 
+    for foldRow in data.foldRows where foldRow.headerRect.insetBy(dx: -3, dy: -3).contains(point) {
+      onExpandFold?()
+      return
+    }
+
     for step in data.steps {
       if let copyRect = step.copyButtonRect,
         let copyText = step.copyText,
@@ -3301,8 +3779,10 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
         onExpandReasoning?(step.expandTitle ?? "Reasoning", expandText)
         return
       }
-      if step.isExpandable, step.headerRect.insetBy(dx: -3, dy: -3).contains(point) {
-        onToggleStep?(step.stepID)
+      if let expandText = step.expandText,
+        step.detailExpandHitRects.contains(where: { $0.insetBy(dx: -3, dy: -3).contains(point) })
+      {
+        onExpandReasoning?(step.expandTitle ?? "Reasoning", expandText)
         return
       }
       for linkHit in step.detailLinkHitRects where linkHit.rect.insetBy(dx: -3, dy: -3).contains(point) {
@@ -3310,6 +3790,10 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
           onOpenURL?(url)
           return
         }
+      }
+      if step.isExpandable, step.headerRect.insetBy(dx: -3, dy: -3).contains(point) {
+        onToggleStep?(step.stepID)
+        return
       }
     }
 
@@ -3320,28 +3804,40 @@ private final class MacActivityTimelineCanvasView: MacCrispCanvasView {
 // MARK: - Message Actions Footer Cell
 
 @MainActor
-final class MacMessageActionsCellView: MacCenteredBlockCellView {
+final class MacMessageActionsCellView: MacCenteredBlockCellView, NSPopoverDelegate {
   static let reuseIdentifier = NSUserInterfaceItemIdentifier("BYOKMacMessageActionsCell")
 
-  private let copyButton = NSButton(title: "", target: nil, action: nil)
-  private let retryButton = NSButton(title: "", target: nil, action: nil)
-  private let editButton = NSButton(title: "", target: nil, action: nil)
+  private let copyButton = MacHoverIconButton()
+  private let retryButton = MacHoverButton(title: "", target: nil, action: nil)
+  private let editButton = MacHoverIconButton()
   private let sourcesButton = MacSourcesPillButton()
-  private let moreButton = NSButton(title: "", target: nil, action: nil)
+  private let moreButton = MacHoverIconButton()
 
   private var data: MessageActionsLayoutData?
   private var theme: TranscriptTheme = .defaultLight
   private var interaction: TranscriptInteraction = .none
   private var copiedResetTask: Task<Void, Never>?
+  private var morePopover: NSPopover?
   private var isHovered = false
   private var hoverTrackingArea: NSTrackingArea?
 
   override init(frame frameRect: NSRect) {
     super.init(frame: frameRect)
-    configureIconButton(copyButton, action: #selector(handleCopy))
-    configureIconButton(retryButton, action: #selector(handleRetry))
-    configureIconButton(editButton, action: #selector(handleEdit))
-    configureIconButton(moreButton, action: #selector(handleMore))
+    copyButton.onTap = { [weak self] in self?.handleCopy() }
+    contentContainer.addSubview(copyButton)
+
+    retryButton.bezelStyle = .inline
+    retryButton.isBordered = false
+    retryButton.imagePosition = .imageOnly
+    retryButton.target = self
+    retryButton.action = #selector(handleRetry)
+    contentContainer.addSubview(retryButton)
+
+    editButton.onTap = { [weak self] in self?.handleEdit() }
+    contentContainer.addSubview(editButton)
+
+    moreButton.onTap = { [weak self] in self?.handleMore() }
+    contentContainer.addSubview(moreButton)
 
     sourcesButton.onTap = { [weak self] in
       self?.handleSources()
@@ -3352,15 +3848,6 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
   @available(*, unavailable)
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
-  }
-
-  private func configureIconButton(_ button: NSButton, action: Selector) {
-    button.bezelStyle = .inline
-    button.isBordered = false
-    button.imagePosition = .imageOnly
-    button.target = self
-    button.action = action
-    contentContainer.addSubview(button)
   }
 
   override func updateTrackingAreas() {
@@ -3393,10 +3880,33 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
   private func updateRowHoverOpacity() {
     guard let payload = data?.payload else { return }
     if payload.role == .user {
-      let targetAlpha: CGFloat = (isHovered || copiedResetTask != nil) ? 1.0 : 0.45
+      let targetAlpha: CGFloat = (isHovered || copiedResetTask != nil || morePopover?.isShown == true) ? 1.0 : 0.45
       contentContainer.alphaValue = targetAlpha
     } else {
       contentContainer.alphaValue = 1.0
+    }
+  }
+
+  override func viewDidMoveToWindow() {
+    super.viewDidMoveToWindow()
+    if window == nil {
+      dismissMorePopover()
+    }
+  }
+
+  private func dismissMorePopover() {
+    guard let popover = morePopover else { return }
+    morePopover = nil
+    if popover.isShown {
+      popover.performClose(nil)
+    }
+    updateRowHoverOpacity()
+  }
+
+  func popoverDidClose(_ notification: Notification) {
+    if let closed = notification.object as? NSPopover, closed === morePopover {
+      morePopover = nil
+      updateRowHoverOpacity()
     }
   }
 
@@ -3466,16 +3976,21 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
     super.prepareForReuse()
     copiedResetTask?.cancel()
     copiedResetTask = nil
+    dismissMorePopover()
     data = nil
     interaction = .none
     isHovered = false
     contentContainer.alphaValue = 1.0
     copyButton.isHidden = true
+    copyButton.resetInteractionState()
     retryButton.isHidden = true
+    retryButton.resetHoverState()
     editButton.isHidden = true
+    editButton.resetInteractionState()
     sourcesButton.isHidden = true
     sourcesButton.resetInteractionState()
     moreButton.isHidden = true
+    moreButton.resetInteractionState()
   }
 
   func configure(
@@ -3507,10 +4022,11 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
 
     // 1. Copy button
     copyButton.isHidden = false
-    copyButton.image = symbolImage("square.on.square", pointSize: iconPointSize, weight: .medium)
-    copyButton.contentTintColor = secondaryColor
+    copyButton.configure(
+      symbol: symbolImage("square.on.square", pointSize: iconPointSize, weight: .medium),
+      theme: theme
+    )
     copyButton.isEnabled = hasCopyableText
-    copyButton.alphaValue = hasCopyableText ? 1.0 : 0.35
     copyButton.toolTip = hasCopyableText
       ? (payload.role == .user ? "Copy message" : "Copy response")
       : "No text to copy"
@@ -3521,18 +4037,22 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
       sourcesButton.isHidden = true
 
       editButton.isHidden = false
-      editButton.image = symbolImage("pencil", pointSize: 12.5, weight: .medium)
-      editButton.contentTintColor = secondaryColor
+      editButton.configure(
+        symbol: symbolImage("pencil", pointSize: 12.5, weight: .medium),
+        theme: theme
+      )
       editButton.isEnabled = payload.canEdit
-      editButton.alphaValue = payload.canEdit ? 1.0 : 0.35
       editButton.toolTip = payload.canEdit
         ? "Edit & Resend"
         : (hasCopyableText ? "Wait for the current response to finish before editing" : "Attachment-only messages can't be edited")
       editButton.setAccessibilityLabel("Edit and resend")
 
       moreButton.isHidden = false
-      moreButton.image = symbolImage("ellipsis", pointSize: 12.5, weight: .medium)
-      moreButton.contentTintColor = secondaryColor
+      moreButton.configure(
+        symbol: symbolImage("ellipsis", pointSize: 12.5, weight: .medium),
+        theme: theme
+      )
+      moreButton.isEnabled = true
       moreButton.toolTip = "More actions"
       moreButton.setAccessibilityLabel("More actions")
     } else {
@@ -3541,6 +4061,7 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
       // 2. Retry button
       if payload.showRetry {
         retryButton.isHidden = false
+        retryButton.hoverTheme = theme
         if payload.isFailed {
           retryButton.imagePosition = .imageLeading
           retryButton.image = symbolImage("arrow.clockwise", pointSize: 11.5, weight: .semibold)
@@ -3584,8 +4105,11 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
 
       // 4. More (`ellipsis`) button
       moreButton.isHidden = false
-      moreButton.image = symbolImage("ellipsis", pointSize: 13, weight: .medium)
-      moreButton.contentTintColor = secondaryColor
+      moreButton.configure(
+        symbol: symbolImage("ellipsis", pointSize: 13, weight: .medium),
+        theme: theme
+      )
+      moreButton.isEnabled = true
       moreButton.toolTip = "More actions"
       moreButton.setAccessibilityLabel("More actions")
     }
@@ -3609,15 +4133,21 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
     interaction.onCopyMessage?(payload.messageID, payload.copyableMarkdown)
 
     let pointSize: CGFloat = payload.role == .user ? 12.5 : 13
-    copyButton.image = symbolImage("checkmark", pointSize: pointSize, weight: .medium)
-    copyButton.contentTintColor = theme.accentRGBA.nsColor
+    copyButton.setSymbol(
+      symbolImage("checkmark", pointSize: pointSize, weight: .medium),
+      isActiveTint: true,
+      animated: true
+    )
     copiedResetTask?.cancel()
     copiedResetTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(1500))
       guard let self, !Task.isCancelled else { return }
       self.copiedResetTask = nil
-      self.copyButton.image = self.symbolImage("square.on.square", pointSize: pointSize, weight: .medium)
-      self.copyButton.contentTintColor = self.theme.textSecondaryRGBA.nsColor
+      self.copyButton.setSymbol(
+        self.symbolImage("square.on.square", pointSize: pointSize, weight: .medium),
+        isActiveTint: false,
+        animated: true
+      )
       self.updateRowHoverOpacity()
     }
     updateRowHoverOpacity()
@@ -3639,78 +4169,113 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
   }
 
   @objc private func handleMore() {
+    if morePopover?.isShown == true {
+      dismissMorePopover()
+      return
+    }
     guard let payload = data?.payload else { return }
-    let menu = NSMenu()
     let hasCopyableText = !payload.copyableMarkdown.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    var addedTopItem = false
+    var primaryItems: [MacMessageMoreActionItem] = []
+    var footerItems: [MacMessageMoreActionItem] = []
 
-    func addItem(title: String, symbol: String, action: Selector) {
-      let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
-      item.target = self
-      item.image = symbolImage(symbol, pointSize: 12, weight: .regular)
-      menu.addItem(item)
-      addedTopItem = true
+    func addPrimary(id: String, title: String, symbol: String, action: @escaping @MainActor () -> Void) {
+      primaryItems.append(MacMessageMoreActionItem(id: id, title: title, systemImage: symbol, action: action))
     }
 
     if payload.role == .assistant {
       if let reasoning = payload.copyableReasoning?.trimmingCharacters(in: .whitespacesAndNewlines),
         !reasoning.isEmpty
       {
-        addItem(title: "Copy Reasoning", symbol: "brain", action: #selector(handleCopyReasoning))
+        addPrimary(id: "copy-reasoning", title: "Copy Reasoning", symbol: "brain") { [weak self] in
+          self?.handleCopyReasoning()
+        }
       }
       if payload.canSaveImages, interaction.onSaveMessageImages != nil {
-        addItem(title: "Save Images", symbol: "photo.on.rectangle.angled", action: #selector(handleSaveImages))
+        addPrimary(id: "save-images", title: "Save Images", symbol: "photo.on.rectangle.angled") { [weak self] in
+          self?.handleSaveImages()
+        }
       }
       if payload.canSaveToLibrary, hasCopyableText, interaction.onSaveMessageToLibrary != nil {
-        addItem(title: "Save Response to Library", symbol: "books.vertical", action: #selector(handleSaveToLibrary))
+        addPrimary(id: "save-library", title: "Save Response to Library", symbol: "books.vertical") { [weak self] in
+          self?.handleSaveToLibrary()
+        }
       }
       if payload.attachmentCount > 0, interaction.onSaveMessageAttachments != nil {
         let title = payload.attachmentCount == 1
           ? "Save Attachment to Library"
           : "Save Attachments to Library (\(payload.attachmentCount))"
-        addItem(title: title, symbol: "paperclip", action: #selector(handleSaveAttachments))
+        addPrimary(id: "save-attachments", title: title, symbol: "paperclip") { [weak self] in
+          self?.handleSaveAttachments()
+        }
       }
       if payload.canExportMarkdown, hasCopyableText, interaction.onExportMessageMarkdown != nil {
-        addItem(title: "Export as Markdown…", symbol: "square.and.arrow.down", action: #selector(handleExportMarkdown))
+        addPrimary(id: "export-md", title: "Export as Markdown…", symbol: "square.and.arrow.down") { [weak self] in
+          self?.handleExportMarkdown()
+        }
       }
       if hasCopyableText {
-        addItem(title: "Share…", symbol: "square.and.arrow.up", action: #selector(handleShare))
+        addPrimary(id: "share", title: "Share…", symbol: "square.and.arrow.up") { [weak self] in
+          self?.handleShare()
+        }
       }
     } else {
       if payload.canExportMarkdown, hasCopyableText, interaction.onExportMessageMarkdown != nil {
-        addItem(title: "Export as Markdown…", symbol: "square.and.arrow.down", action: #selector(handleExportMarkdown))
+        addPrimary(id: "export-md", title: "Export as Markdown…", symbol: "square.and.arrow.down") { [weak self] in
+          self?.handleExportMarkdown()
+        }
       }
       if hasCopyableText {
-        addItem(title: "Share…", symbol: "square.and.arrow.up", action: #selector(handleShare))
+        addPrimary(id: "share", title: "Share…", symbol: "square.and.arrow.up") { [weak self] in
+          self?.handleShare()
+        }
       }
       if payload.attachmentCount > 0, interaction.onSaveMessageAttachments != nil {
         let title = payload.attachmentCount == 1
           ? "Save Attachment to Library"
           : "Save Attachments to Library (\(payload.attachmentCount))"
-        addItem(title: title, symbol: "books.vertical", action: #selector(handleSaveAttachments))
+        addPrimary(id: "save-attachments", title: title, symbol: "books.vertical") { [weak self] in
+          self?.handleSaveAttachments()
+        }
       }
     }
 
     if payload.canShowInfo, interaction.onShowMessageInfo != nil {
-      if addedTopItem {
-        menu.addItem(.separator())
-      }
-      let detailsItem = NSMenuItem(
-        title: "Message Details",
-        action: #selector(handleShowDetails),
-        keyEquivalent: ""
+      footerItems.append(
+        MacMessageMoreActionItem(
+          id: "details",
+          title: "Message Details",
+          subtitle: payload.timestampLabel,
+          systemImage: "info.circle"
+        ) { [weak self] in
+          self?.handleShowDetails()
+        }
       )
-      detailsItem.target = self
-      detailsItem.image = symbolImage("info.circle", pointSize: 12, weight: .regular)
-      menu.addItem(detailsItem)
     }
 
-    guard !menu.items.isEmpty else { return }
-    menu.popUp(
-      positioning: nil,
-      at: NSPoint(x: 0, y: moreButton.bounds.height + 4),
-      in: moreButton
+    guard !primaryItems.isEmpty || !footerItems.isEmpty else { return }
+
+    let popover = NSPopover()
+    popover.behavior = .transient
+    popover.animates = true
+    popover.delegate = self
+    popover.appearance = NSAppearance(named: theme.isDark ? .darkAqua : .aqua)
+
+    let rootView = MacMessageMorePopoverView(
+      primaryItems: primaryItems,
+      footerItems: footerItems,
+      theme: theme,
+      onInvoke: { [weak self] action in
+        self?.dismissMorePopover()
+        action()
+      }
     )
+    let hosting = NSHostingController(rootView: rootView)
+    hosting.sizingOptions = .preferredContentSize
+    popover.contentViewController = hosting
+
+    morePopover = popover
+    updateRowHoverOpacity()
+    popover.show(relativeTo: moreButton.bounds, of: moreButton, preferredEdge: .maxY)
   }
 
   @objc private func handleCopyReasoning() {
@@ -3742,17 +4307,134 @@ final class MacMessageActionsCellView: MacCenteredBlockCellView {
 
   @objc private func handleShare() {
     guard let payload = data?.payload, !payload.copyableMarkdown.isEmpty else { return }
+    let markdown = payload.copyableMarkdown
     if let onShare = interaction.onShareMessage {
-      onShare(payload.messageID, payload.copyableMarkdown)
+      onShare(payload.messageID, markdown)
     } else {
-      let picker = NSSharingServicePicker(items: [payload.copyableMarkdown])
-      picker.show(relativeTo: moreButton.bounds, of: moreButton, preferredEdge: .maxY)
+      DispatchQueue.main.async { [weak self] in
+        guard let self, self.window != nil else { return }
+        let picker = NSSharingServicePicker(items: [markdown])
+        picker.show(relativeTo: self.moreButton.bounds, of: self.moreButton, preferredEdge: .maxY)
+      }
     }
   }
 
   @objc private func handleShowDetails() {
     guard let payload = data?.payload else { return }
     interaction.onShowMessageInfo?(payload.messageID)
+  }
+}
+
+private struct MacMessageMoreActionItem: Identifiable {
+  let id: String
+  let title: String
+  var subtitle: String? = nil
+  let systemImage: String
+  let action: @MainActor () -> Void
+}
+
+private struct MacMessageMorePopoverView: View {
+  let primaryItems: [MacMessageMoreActionItem]
+  let footerItems: [MacMessageMoreActionItem]
+  let theme: TranscriptTheme
+  let onInvoke: @MainActor (@escaping @MainActor () -> Void) -> Void
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      ForEach(primaryItems) { item in
+        MacMessageMorePopoverRow(
+          title: item.title,
+          subtitle: item.subtitle,
+          systemImage: item.systemImage,
+          theme: theme
+        ) {
+          onInvoke(item.action)
+        }
+      }
+      if !primaryItems.isEmpty && !footerItems.isEmpty {
+        Rectangle()
+          .fill(Color(nsColor: theme.borderRGBA.nsColor).opacity(0.75))
+          .frame(height: 1)
+          .padding(.horizontal, 6)
+          .padding(.vertical, 4)
+      }
+      ForEach(footerItems) { item in
+        MacMessageMorePopoverRow(
+          title: item.title,
+          subtitle: item.subtitle,
+          systemImage: item.systemImage,
+          theme: theme
+        ) {
+          onInvoke(item.action)
+        }
+      }
+    }
+    .padding(6)
+    .frame(minWidth: 214, alignment: .leading)
+    .background(Color(nsColor: theme.surfaceRGBA.nsColor))
+    .environment(\.colorScheme, theme.isDark ? .dark : .light)
+  }
+}
+
+private struct MacMessageMorePopoverRow: View {
+  let title: String
+  var subtitle: String? = nil
+  let systemImage: String
+  let theme: TranscriptTheme
+  let action: () -> Void
+
+  @State private var isHovered = false
+
+  private var hasSubtitle: Bool {
+    guard let subtitle else { return false }
+    return !subtitle.isEmpty
+  }
+
+  var body: some View {
+    Button(action: action) {
+      HStack(spacing: 8) {
+        Image(systemName: systemImage)
+          .font(.system(size: 12, weight: .medium))
+          .foregroundStyle(
+            isHovered
+              ? Color(nsColor: theme.accentRGBA.nsColor)
+              : Color(nsColor: theme.textSecondaryRGBA.nsColor)
+          )
+          .frame(width: 16, alignment: .center)
+
+        VStack(alignment: .leading, spacing: 1) {
+          Text(title)
+            .font(.system(size: 12.5, weight: .medium))
+            .foregroundStyle(Color(nsColor: theme.textPrimaryRGBA.nsColor))
+            .lineLimit(1)
+            .truncationMode(.tail)
+
+          if let subtitle, !subtitle.isEmpty {
+            Text(subtitle)
+              .font(.system(size: 10.5, weight: .regular))
+              .foregroundStyle(Color(nsColor: theme.textSecondaryRGBA.nsColor))
+              .lineLimit(1)
+              .truncationMode(.tail)
+          }
+        }
+
+        Spacer(minLength: 4)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, hasSubtitle ? 5 : 0)
+      .frame(minHeight: hasSubtitle ? 36 : 28)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .background(
+        isHovered
+          ? Color(nsColor: theme.accentRGBA.nsColor).opacity(theme.isDark ? 0.20 : 0.12)
+          : Color.clear,
+        in: RoundedRectangle(cornerRadius: 6, style: .continuous)
+      )
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .onHover { isHovered = $0 }
+    .animation(.easeOut(duration: 0.12), value: isHovered)
   }
 }
 
@@ -3949,9 +4631,9 @@ final class MacMermaidDiagramCellView: MacCenteredBlockCellView {
   private let headerView = MacFlippedView()
   private let headerSeparator = NSView()
   private let titleLabel = NSTextField(labelWithString: "mermaid")
-  private let sourceToggleButton = NSButton(title: "Source", target: nil, action: nil)
-  private let expandButton = NSButton(title: "Zoom", target: nil, action: nil)
-  private let copyButton = NSButton(title: "Copy", target: nil, action: nil)
+  private let sourceToggleButton = MacHoverButton(title: "Source", target: nil, action: nil)
+  private let expandButton = MacHoverButton(title: "Zoom", target: nil, action: nil)
+  private let copyButton = MacHoverButton(title: "Copy", target: nil, action: nil)
   private let canvasView = MacMermaidDiagramCanvasView()
 
   private var data: MermaidDiagramLayoutData?
@@ -3991,9 +4673,10 @@ final class MacMermaidDiagramCellView: MacCenteredBlockCellView {
     fatalError("init(coder:) has not been implemented")
   }
 
-  private func configureHeaderButton(_ button: NSButton, action: Selector) {
+  private func configureHeaderButton(_ button: MacHoverButton, action: Selector) {
     button.bezelStyle = .inline
     button.isBordered = false
+    button.hoverCornerRadius = 5
     button.target = self
     button.action = action
     headerView.addSubview(button)
@@ -4039,6 +4722,9 @@ final class MacMermaidDiagramCellView: MacCenteredBlockCellView {
     onToggleSource = nil
     onExpand = nil
     onCopyCode = nil
+    sourceToggleButton.resetHoverState()
+    expandButton.resetHoverState()
+    copyButton.resetHoverState()
     canvasView.update(data: nil, theme: .defaultLight, onClickExpand: nil)
   }
 
@@ -4069,6 +4755,9 @@ final class MacMermaidDiagramCellView: MacCenteredBlockCellView {
     let mutedColor = theme.textSecondaryRGBA.nsColor
     let buttonFont = NSFont.systemFont(ofSize: 11.5, weight: .medium)
     let showingSource = data?.isShowingSource ?? false
+    sourceToggleButton.hoverTheme = theme
+    expandButton.hoverTheme = theme
+    copyButton.hoverTheme = theme
 
     sourceToggleButton.attributedTitle = NSAttributedString(
       string: showingSource ? "Diagram" : "Source",
@@ -4652,6 +5341,7 @@ final class MacInteractiveCardCellView: MacCenteredBlockCellView {
     let cardID = data.cardID
     let wrapped = AnyView(
       cardView
+        .id(cardID)
         .frame(maxWidth: .infinity, alignment: .leading)
         .onGeometryChange(for: CGFloat.self) { proxy in
           proxy.size.height

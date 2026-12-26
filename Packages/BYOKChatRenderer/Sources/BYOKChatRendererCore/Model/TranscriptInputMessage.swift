@@ -216,10 +216,7 @@ public struct TranscriptActivityTimelinePayload: Hashable, Sendable {
 
   public var primaryIcon: SummaryIconKind {
     if isStreaming && waitingApprovalCount > 0 { return .handRaised }
-    if reasoningCount > 0 { return .brain }
-    if webSearchCount > 0 { return .globe }
-    if toolCallCount > 0 || !activeToolCalls.isEmpty { return .wrench }
-    return .brain
+    return .activity
   }
 
   /// Exact summary label & optional inline `(N failed)` suffix matching
@@ -346,6 +343,7 @@ public struct TranscriptMessageActionPayload: Hashable, Sendable {
   public let sources: [TranscriptCitationSource]
   public let modelLabel: String?
   public let usageLabel: String?
+  public let timestampLabel: String?
 
   public init(
     messageID: String,
@@ -363,7 +361,8 @@ public struct TranscriptMessageActionPayload: Hashable, Sendable {
     canShowInfo: Bool = true,
     sources: [TranscriptCitationSource] = [],
     modelLabel: String? = nil,
-    usageLabel: String? = nil
+    usageLabel: String? = nil,
+    timestampLabel: String? = nil
   ) {
     self.messageID = messageID
     self.role = role
@@ -381,6 +380,7 @@ public struct TranscriptMessageActionPayload: Hashable, Sendable {
     self.sources = sources
     self.modelLabel = modelLabel
     self.usageLabel = usageLabel
+    self.timestampLabel = timestampLabel
   }
 }
 
@@ -431,6 +431,7 @@ public struct TranscriptInputMessage: Identifiable, Hashable, Sendable {
   public let streamingPlaceholderLabel: String?
   public let modelLabel: String?
   public let usageLabel: String?
+  public let timestampLabel: String?
   public let contentVersion: UInt64
 
   public init(
@@ -456,6 +457,7 @@ public struct TranscriptInputMessage: Identifiable, Hashable, Sendable {
     streamingPlaceholderLabel: String? = nil,
     modelLabel: String? = nil,
     usageLabel: String? = nil,
+    timestampLabel: String? = nil,
     contentVersion: UInt64? = nil
   ) {
     let resolvedStatus: TranscriptMessageStatus =
@@ -485,6 +487,7 @@ public struct TranscriptInputMessage: Identifiable, Hashable, Sendable {
     self.streamingPlaceholderLabel = streamingPlaceholderLabel
     self.modelLabel = modelLabel
     self.usageLabel = usageLabel
+    self.timestampLabel = timestampLabel
     if let contentVersion {
       self.contentVersion = contentVersion
     } else {
@@ -516,6 +519,7 @@ public struct TranscriptInputMessage: Identifiable, Hashable, Sendable {
       hasher.combine(streamingPlaceholderLabel ?? "")
       hasher.combine(modelLabel ?? "")
       hasher.combine(usageLabel ?? "")
+      hasher.combine(timestampLabel ?? "")
       hasher.combine(sources.count)
       for src in sources {
         hasher.combine(src.index)
@@ -586,6 +590,7 @@ public struct TranscriptInputMessage: Identifiable, Hashable, Sendable {
     streamingPlaceholderLabel: String? = nil,
     modelLabel: String? = nil,
     usageLabel: String? = nil,
+    timestampLabel: String? = nil,
     contentVersion: UInt64? = nil
   ) {
     self.init(
@@ -611,6 +616,7 @@ public struct TranscriptInputMessage: Identifiable, Hashable, Sendable {
       streamingPlaceholderLabel: streamingPlaceholderLabel,
       modelLabel: modelLabel,
       usageLabel: usageLabel,
+      timestampLabel: timestampLabel,
       contentVersion: contentVersion
     )
   }

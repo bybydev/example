@@ -247,6 +247,7 @@ public struct BlockDisplayState: Hashable, Sendable {
   public var isShowingSource: Bool
   public var isShowingPreview: Bool
   public var expandedStepIDs: Set<String>
+  public var isShowingAllTimelineSteps: Bool
 
   public static let `default` = BlockDisplayState(
     isExpanded: false,
@@ -254,7 +255,8 @@ public struct BlockDisplayState: Hashable, Sendable {
     showLineNumbers: true,
     isShowingSource: false,
     isShowingPreview: false,
-    expandedStepIDs: []
+    expandedStepIDs: [],
+    isShowingAllTimelineSteps: false
   )
 
   public init(
@@ -263,7 +265,8 @@ public struct BlockDisplayState: Hashable, Sendable {
     showLineNumbers: Bool = true,
     isShowingSource: Bool = false,
     isShowingPreview: Bool = false,
-    expandedStepIDs: Set<String> = []
+    expandedStepIDs: Set<String> = [],
+    isShowingAllTimelineSteps: Bool = false
   ) {
     self.isExpanded = isExpanded
     self.isSoftWrapped = isSoftWrapped
@@ -271,6 +274,7 @@ public struct BlockDisplayState: Hashable, Sendable {
     self.isShowingSource = isShowingSource
     self.isShowingPreview = isShowingPreview
     self.expandedStepIDs = expandedStepIDs
+    self.isShowingAllTimelineSteps = isShowingAllTimelineSteps
   }
 
   public var stateHash: UInt64 {
@@ -280,6 +284,7 @@ public struct BlockDisplayState: Hashable, Sendable {
     hasher.combine(showLineNumbers)
     hasher.combine(isShowingSource)
     hasher.combine(isShowingPreview)
+    hasher.combine(isShowingAllTimelineSteps)
     let sortedSteps = expandedStepIDs.sorted()
     hasher.combine(sortedSteps.count)
     for stepID in sortedSteps {

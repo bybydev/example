@@ -1,13 +1,55 @@
 # Changelog
 
-## v1.x
+## iOS v1.9 & macOS v1.4 (Unreleased)
 
-- Conversation forking/branching
+- Replace legacy SwiftUI transcript renderers, `MarkdownUI`, and `LaTeXSwiftUI` with the new shared native block-virtualized chat renderer (`Packages/BYOKChatRenderer`) across iOS, macOS, and Quick Chat
+- Redesign and polish the reasoning & tool-call timeline (single `1pt` rail, excerpt-first thoughts, >10-step folding, inline JSON payload highlighting and truncation)
+- Add opt-in Local Notifications on iOS and macOS for background replies, failures, and MCP approval/elicitation prompts with deep-linking
+- Add minimal pass-through Declared Age Range compliance support for iOS and macOS
+- Update model catalog (Claude 5.6) and fix interactive MCP card state across consecutive requests
 
-## macOS v1.2 (next)
 
-- Export/Import Backup (done)
-- Remove global prompts from new chat empty state
+## iOS v1.8 & macOS v1.3 (2026-12-21)
+
+- Add Unified Memory: Free opt-in Saved Memories across all providers and Pro Reference Past Chats via local SQLite FTS5 search
+- Add built-in local Web Fetch (`fetch_url`), sandboxed JavaScript (`run_js`), and cache-safe local date/timezone context injection
+- Implement resilient `.byokchat` backup restore with section-isolated decoding, per-item sanitization, non-fatal warnings, and security-scoped archive staging
+- Consolidate AI settings and move Web Search and Web Fetch to global toggles under Web Access
+- Add Vercel AI Gateway provider
+- Add monochrome brand logos for curated MCP servers
+- Update model catalog and tool-calling limits, and fix multi-line display math trimming
+
+
+## iOS v1.7 (2026-12-17)
+
+- Add Web Search menu toggle and expanded pills in composer, plus expandable result links on web search turns
+- Add Projects banner and shared themed segmented control in Project Detail and Analytics
+- Improve markdown typography, list bullets/spacing, citation pills, code block spacing, and empty states
+- Polish reasoning timeline animation and unify live activity line
+- Sort provider models by release date by default and update model catalog
+
+
+## macOS v1.2 (2026-12-17)
+
+- Add `.byokchat` Export/Import Backup and Reset Data
+- Add Temporary Chat in Menu Bar Quick Chat
+- Add Meta AI provider and Chat Completions / Responses API selection for Custom OpenAI-Compatible servers
+- Add native server-side Web Search and curated suggested MCP servers catalog
+- Add composer voice input and in-chat Find (`⌘F`)
+- Add Espresso (dark) and Stone (light) Pro themes and redesign macOS onboarding layout
+- Improve markdown typography, tables, callouts, citation pills, code blocks, reasoning timeline, and compact composer model picker
+- Sort provider models by release date by default, fix vertically flipped Mermaid diagrams, and update model catalog
+- Remove global prompts from new chat empty state and disable remote product analytics
+
+
+## iOS v1.6 (2026-12-16)
+
+- Add Meta AI provider and Chat Completions / Responses API selection for Custom OpenAI-Compatible servers
+- Add native server-side Web Search across supported providers
+- Add curated suggested MCP servers catalog
+- Add composer voice input, in-chat Find, Tools sheet, improved error cards, and Reset Data
+- Simplify AI providers empty states and picker-first add flow
+- Disable remote product analytics and Starter Preview
 
 
 ## macOS v1.1 (2026-12-12)

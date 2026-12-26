@@ -51,6 +51,11 @@ struct AppRootView: View {
     let revision: UInt
   }
 
+  private struct NotificationVisibilitySnapshot: Equatable {
+    let isInBackground: Bool
+    let visibleConversationID: ConversationID?
+  }
+
   @Bindable var model: AppModel
   let purchases: BYOKPurchaseStore
   let restartApp: () -> Void
@@ -75,6 +80,7 @@ struct AppRootView: View {
   @State private var sidebarChatSelectionRevision: UInt = 0
   @State private var isSidebarPresented = false
   @State private var isSettingsPresented = false
+  @State private var isRequestingAgeRange = false
   @State private var isKeyboardVisible = false
   @State private var hasResolvedInitialProState = false
   #if DEBUG
@@ -106,6 +112,8 @@ struct AppRootView: View {
       await bootstrap.start(model: model) { initialConversationID in
         selectedConversationID = initialConversationID
       }
+      await model.notifications.refreshAuthorizationStatus()
+      consumePendingNotificationRouteIfReady()
       #if DEBUG
       if case .ready = bootstrap.state, BYOKSeedLaunchOptions.consumePendingOpenPaywall() {
         debugPaywallManager = BYOKPurchaseStore.makeScreenshotPreviewManager()
@@ -261,6 +269,7 @@ struct AppRootView: View {
         Task { await model.chats.persistActiveMessages() }
       } else {
         model.chats.retryAbandonedNewChats()
+        Task { await model.notifications.refreshAuthorizationStatus() }
         Task(priority: .utility) {
           await model.providers.refreshModelCatalogIfNeeded()
         }
@@ -271,6 +280,20 @@ struct AppRootView: View {
         }
       }
     }
+    .onChange(of: notificationVisibilitySnapshot, initial: true) { _, snapshot in
+      model.notifications.updateVisibility(
+        isInBackground: snapshot.isInBackground,
+        visibleConversationID: snapshot.visibleConversationID
+      )
+    }
+    .onChange(of: model.notifications.routeRevision) { _, _ in
+      consumePendingNotificationRouteIfReady()
+    }
+    .onChange(of: hasCompletedOnboarding) { _, completed in
+      if completed {
+        consumePendingNotificationRouteIfReady()
+      }
+    }
     .sheet(isPresented: $isSettingsPresented) {
       SettingsView(model: model, purchases: purchases, restartApp: restartApp)
         .appFoundationTheme(model.themeManager)
@@ -279,6 +302,13 @@ struct AppRootView: View {
     .task(id: purchases.hasPro) {
       model.chats.setFullTextSearchEnabled(purchases.hasPro)
     }
+    .requestsDeclaredAgeRangeIfEligible(
+      when: scenePhase == .active
+        && hasCompletedOnboarding
+        && !isSettingsPresented
+        && presentedRootError == nil,
+      isRequestInFlight: $isRequestingAgeRange
+    )
     #if DEBUG
     .sheet(
       isPresented: Binding(
@@ -990,11 +1020,44 @@ struct AppRootView: View {
     BYOKAppAnalytics.track(.featureOpened, dimension: .settings)
   }
 
+  private var notificationVisibleConversationID: ConversationID? {
+    guard scenePhase == .active,
+      hasCompletedOnboarding,
+      !isSettingsPresented,
+      !isSidebarPresented
+    else { return nil }
+    if let topRoute = navigationPath.last {
+      return topRoute.chatID
+    }
+    guard activeScreen == nil, activeProjectViewID == nil else { return nil }
+    return selectedConversationID
+  }
+
+  private var notificationVisibilitySnapshot: NotificationVisibilitySnapshot {
+    NotificationVisibilitySnapshot(
+      isInBackground: scenePhase == .background,
+      visibleConversationID: notificationVisibleConversationID
+    )
+  }
+
+  private func consumePendingNotificationRouteIfReady() {
+    guard case .ready = bootstrap.state,
+      hasCompletedOnboarding,
+      let route = model.notifications.consumePendingRoute()
+    else { return }
+    guard model.chats.hasConversation(route.conversationID) else { return }
+    if isSettingsPresented {
+      isSettingsPresented = false
+    }
+    selectConversation(route.conversationID)
+  }
+
   private var canPresentReviewPromptNow: Bool {
     guard case .ready = bootstrap.state,
       scenePhase == .active,
       hasCompletedOnboarding,
       !isSettingsPresented,
+      !isRequestingAgeRange,
       !isSidebarPresented,
       !isKeyboardVisible,
       presentedRootError == nil,

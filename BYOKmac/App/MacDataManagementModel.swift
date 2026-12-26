@@ -217,6 +217,9 @@ final class MacDataManagementModel {
         throw error
       }
 
+      if strategy == .replaceExisting {
+        app.notifications.clearAllNotifications()
+      }
       if summary.restoredPrompts {
         app.preferences.defaultSystemPrompt = BYOKBackupPolicy.mergedDefaultSystemPrompt(
           existing: existingDefaultPrompt,
@@ -323,6 +326,7 @@ final class MacDataManagementModel {
       // project references are secondary metadata and must never make a failed
       // cleanup look like the conversations themselves were not deleted.
       try await conversations.deleteAllConversations()
+      app.notifications.clearAllNotifications()
       clearPinnedConversations()
 
       var cleanupError: String?
@@ -387,6 +391,7 @@ final class MacDataManagementModel {
         telemetryRecorder: app.coreServices?.telemetryRecorder
       )
       app.preferences.reset()
+      app.notifications.clearAllNotifications()
       clearPinnedConversations()
       app.recordRecoveryBackup(result.backupURL)
       await app.restartAfterReset()

@@ -14,6 +14,7 @@ final class AppModel {
   let mcp: MCPManagementModel
   let memory: MemoryManagementModel
   let preferences: AppPreferencesModel
+  let notifications: LocalNotificationCoordinator
   let reviewPrompt: AppReviewPromptController
   let dataPortability: DataPortabilityModel
   let themeManager: ThemeManager
@@ -85,6 +86,8 @@ final class AppModel {
     fileBlobStore = coreServices.fileBlobStore
 
     self.preferences = preferences
+    let notifications = LocalNotificationCoordinator(preferences: preferences)
+    self.notifications = notifications
     let reviewPrompt = AppReviewPromptController(defaults: defaults)
     self.reviewPrompt = reviewPrompt
     // Preserve the committed Free theme while StoreKit resolves entitlement.
@@ -180,6 +183,30 @@ final class AppModel {
         reviewPrompt?.recordSessionError()
       }
     }
+    chatModel.onNotificationEvent = { [weak notifications, weak chatModel] event, conversationID, duration in
+      let title =
+        chatModel?.summary(conversationID)?.title
+        ?? chatModel?.conversation(conversationID)?.title
+      notifications?.handleEvent(
+        event,
+        conversationID: conversationID,
+        conversationTitle: title,
+        turnDurationSeconds: duration
+      )
+    }
+    chatModel.onConversationDeleted = { [weak notifications] conversationID in
+      notifications?.clearNotifications(for: conversationID)
+    }
+    mcpModel.onPendingInteractionsChanged = { [weak notifications, weak chatModel] approvals, elicitations in
+      notifications?.syncMCPInteractions(
+        approvals: approvals,
+        elicitations: elicitations,
+        titleForConversation: { conversationID in
+          chatModel?.summary(conversationID)?.title
+            ?? chatModel?.conversation(conversationID)?.title
+        }
+      )
+    }
     dataPortability = DataPortabilityModel(
       service: coreServices.dataPortability,
       conversations: coreServices.conversationStore,
@@ -197,6 +224,9 @@ final class AppModel {
     )
     dataPortability.onConversationsDeleted = { [weak self] in
       await self?.sweepOrphanFilesIfIdle()
+    }
+    dataPortability.onNotificationsCleared = { [weak notifications] in
+      notifications?.clearAllNotifications()
     }
     libraryModel.onFileReferencesChanged = { [weak self] in
       self?.scheduleOrphanFileSweep()
@@ -298,6 +328,7 @@ final class MCPManagementModel {
   var beginChatConfiguration: (ConversationID, String) -> Bool = { _, _ in true }
   var endChatConfiguration: (ConversationID, String, Bool) -> Void = { _, _, _ in }
   var onProjectStateChanged: @MainActor () async -> Void = {}
+  var onPendingInteractionsChanged: (([MCPToolApprovalRequest], [MCPElicitationRequest]) -> Void)?
   private(set) var servers: [MCPRemoteServer] = []
   private(set) var snapshotsByServer: [MCPServerID: MCPServerSnapshot] = [:]
   private(set) var credentialServerIDs: Set<MCPServerID> = []
@@ -863,6 +894,7 @@ final class MCPManagementModel {
         for await requests in stream {
           guard let self, !Task.isCancelled else { return }
           pendingApprovals = requests
+          onPendingInteractionsChanged?(pendingApprovals, pendingElicitations)
         }
       }
     }
@@ -874,6 +906,7 @@ final class MCPManagementModel {
         for await requests in stream {
           guard let self, !Task.isCancelled else { return }
           pendingElicitations = requests
+          onPendingInteractionsChanged?(pendingApprovals, pendingElicitations)
         }
       }
     }
