@@ -18,6 +18,7 @@ public struct DocumentExtractionOptions: Sendable, Equatable {
   public var pdfOCRMode: PDFOCRMode
   public var pdfRecognitionLanguages: [String]
   public var pdfOutputStyle: PDFOutputStyle
+  public var speechLocaleIdentifier: String?
   public var includePPTXSpeakerNotes: Bool
   public var maxArchiveEntryBytes: Int
   public var maxExpandedArchiveBytes: Int
@@ -31,6 +32,7 @@ public struct DocumentExtractionOptions: Sendable, Equatable {
     pdfOCRMode: PDFOCRMode = .auto,
     pdfRecognitionLanguages: [String] = [],
     pdfOutputStyle: PDFOutputStyle = .plainText,
+    speechLocaleIdentifier: String? = nil,
     includePPTXSpeakerNotes: Bool = false,
     maxArchiveEntryBytes: Int = 32 * 1_024 * 1_024,
     maxExpandedArchiveBytes: Int = 128 * 1_024 * 1_024,
@@ -43,6 +45,7 @@ public struct DocumentExtractionOptions: Sendable, Equatable {
     self.pdfOCRMode = pdfOCRMode
     self.pdfRecognitionLanguages = pdfRecognitionLanguages
     self.pdfOutputStyle = pdfOutputStyle
+    self.speechLocaleIdentifier = speechLocaleIdentifier
     self.includePPTXSpeakerNotes = includePPTXSpeakerNotes
     self.maxArchiveEntryBytes = max(1_024, maxArchiveEntryBytes)
     self.maxExpandedArchiveBytes = max(1_024, maxExpandedArchiveBytes)

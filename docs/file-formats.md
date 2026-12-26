@@ -35,7 +35,9 @@ Attachment processing is split cleanly into two layers:
 | **Rich Text & HTML** | `.rtf` (or `{\rtf` magic), `.html`, `.htm`, `.xhtml` | `OfficeAndTextReader` | `TextExtractor` (`1.2.0`) + Apple `NSAttributedString` (with Swift HTML fallback) | `.paragraph(n)` | Strips HTML `<script>` / `<style>` blocks and preserves paragraph boundaries. |
 | **Subtitles / Transcripts** | `.srt`, `.vtt`, `.webvtt` | `OfficeAndTextReader` | `TextExtractor` (`1.2.0`, pure Swift cue parser) | `.timestamp(range)` | Groups cues with formatted timestamps (`MM:SS` / `HH:MM:SS`). |
 | **EPUB** | `.epub` | `EPUBDocumentReader` | `EpubKit` (`1.1.0`) + `ZIPFoundation` (`0.9.20`) + `SwiftSoup` (`2.13.6`) | `.chapter(n)` (1-based) | Extracts EPUB 2 & 3 spine-ordered chapters with TOC titles, metadata, and DRM/fixed-layout diagnostics directly from blob file URLs when available. |
-| **Unsupported Binaries** | `.zip`, `.mp4`, `.dmg`, `.exe`, etc. | Rejected (`binaryUnknown`) | `BYOKFileImport` (`FileFormatSniffer` magic bytes & binary check) | — | Fails cleanly with a readable error on the latest user turn; omitted gracefully on historical turns. |
+| **Audio** | `.m4a`, `.mp3`, `.wav`, `.aac`, `.aif`, `.aiff`, `.caf`, `.flac` | Native Audio or `AudioDocumentReader` | Native passthrough on Gemini, or Apple `AVFoundation` + `Speech` (`SpeechAnalyzer` on iOS/macOS 26+, `SFSpeechRecognizer` fallback on macOS 15) | `.timestamp(range)` | Sent natively on Gemini (`audioInput`); automatically transcribed on-device with duration/metadata on all other 18 providers. |
+| **Video** | `.mp4`, `.mov`, `.m4v` | Native Video or `VideoDocumentReader` | Native passthrough on Gemini, or Apple `AVFoundation` (`AVAssetExportSession` audio track) + `Speech` | `.timestamp(range)` | Sent natively on Gemini (`fileInput`, ≤ 20 MiB); on all other 18 providers, strips the audio track locally and transcribes it on-device (silent videos return `.noReadableContent`). |
+| **Unsupported Binaries** | `.zip`, `.ogg`, `.webm`, `.mkv`, `.dmg`, `.exe`, etc. | Rejected (`binaryUnknown`) | `BYOKFileImport` (`FileFormatSniffer` magic bytes & binary check) | — | Fails cleanly with a readable error on the latest user turn; omitted gracefully on historical turns. |
 
 ---
 
@@ -49,6 +51,10 @@ Attachment processing is split cleanly into two layers:
 | **DOCX, PPTX, ODT, DOC (macOS), RTF, HTML, SRT, VTT, EPUB** | All 19 providers + custom endpoints | Extracted locally via `BYOKFiles` (using derived cache), rendered with metadata + section markers, and sent as `text/plain` UTF-8. |
 | **PDF** | **Anthropic, OpenAI, Gemini, xAI** *(when `fileInput != .unsupported`)*, or any provider with explicit `fileInput == .supported` | Kept as **native `application/pdf`** (preserves charts, diagrams, and visual layout). |
 | **PDF** | **DeepSeek, Groq, Mistral, Ollama, LM Studio, custom / text-only models** *(without native `fileInput`)* | Automatically extracted locally via `PDFKitAudio` (cached) and sent as page-labeled `text/plain` UTF-8. |
+| **Audio** | **Gemini** *(when `audioInput != .unsupported`)* | Sent as **native audio** (`inlineData`, preserving tone, music, and speakers). |
+| **Audio** | **All other 18 providers** *(Anthropic, OpenAI, DeepSeek, Groq, Ollama, etc.)* | Automatically transcribed on-device via Apple `Speech` (cached) and sent as timestamped `text/plain` UTF-8. |
+| **Video** | **Gemini** *(when `fileInput != .unsupported`, ≤ 20 MiB)* | Sent as **native video** (`inlineData`). |
+| **Video** | **All other 18 providers** | Extracts the audio track via `AVFoundation` and transcribes on-device via Apple `Speech` (cached), sending timestamped `text/plain` UTF-8. |
 | **Images** | Models with `imageInput != .unsupported` | Sent as-is if MIME is supported and byte count is within provider limit (**5 MB** on Anthropic; **20 MB** elsewhere). Otherwise auto-downscaled/recompressed to JPEG in memory for that request only. |
 | **Images** | Text-only models (`imageInput == .unsupported`) | Rejected on the latest user turn; omitted with an inline placeholder note on historical turns. |
 
@@ -79,7 +85,7 @@ Chapters: 2
 ...
 ```
 
-- **Metadata fields emitted when present:** `Title` (omitted when blank, `"Untitled"`, or identical to filename), `Author`, `Publisher`, `Language`, `Subject`, `Pages` (PDF), `Chapters` (EPUB), `Slides` (PPTX).
+- **Metadata fields emitted when present:** `Title` (omitted when blank, `"Untitled"`, or identical to filename), `Author`, `Publisher`, `Language`, `Subject`, `Pages` (PDF), `Chapters` (EPUB), `Slides` (PPTX), `Duration` (Audio/Video).
 - **Coverage & extraction notes:** Non-fatal warnings with codes `.ocrUsed`, `.emptyPages`, `.fixedLayout`, `.partialContent`, or `.truncated` are appended as `Note: ...` lines so models know when OCR ran, pages were empty, or content was truncated.
 
 ---
@@ -104,7 +110,7 @@ Chapters: 2
 ## 6. Derived Extraction Cache & Originals
 
 - **Original blobs stay immutable:** Raw uploaded bytes in `files-v1/<id>` are never overwritten by image downscaling or text extraction.
-- **Derived cache path:** `Application Support/BYOKchat/files-v1/derived/extracted/<blobID>--<cacheKey>.json` (schema version `ExtractedDocument.currentExtractorVersion = 2`).
+- **Derived cache path:** `Application Support/BYOKchat/files-v1/derived/extracted/<blobID>--<cacheKey>.json` (schema version `ExtractedDocument.currentExtractorVersion = 3`).
 - **Backup & storage behavior:**
   - Inherits `isExcludedFromBackup = true` from `files-v1/derived/` and is excluded from `.byokchat` backups.
   - Counted inside derived-cache storage by [StorageEnvironment.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/StorageEnvironment.swift) (not double-counted as attachment bytes).
@@ -119,7 +125,7 @@ Chapters: 2
   - [Package.swift](../Packages/BYOKFiles/Package.swift)
   - [FileFormatSniffer.swift](../Packages/BYOKFiles/Sources/BYOKFileImport/FileFormatSniffer.swift), [TextEncodingDetector.swift](../Packages/BYOKFiles/Sources/BYOKFileImport/TextEncodingDetector.swift), [ImageNormalizer.swift](../Packages/BYOKFiles/Sources/BYOKFileImport/ImageNormalizer.swift), [FileImportPolicy.swift](../Packages/BYOKFiles/Sources/BYOKFileImport/FileImportPolicy.swift), [BYOKFileError.swift](../Packages/BYOKFiles/Sources/BYOKFileImport/BYOKFileError.swift)
   - [DocumentExtractor.swift](../Packages/BYOKFiles/Sources/BYOKFiles/DocumentExtractor.swift), [ExtractedDocument.swift](../Packages/BYOKFiles/Sources/BYOKFiles/ExtractedDocument.swift), [DocumentExtractionOptions.swift](../Packages/BYOKFiles/Sources/BYOKFiles/DocumentExtractionOptions.swift)
-  - Readers: [RawTextDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/RawTextDocumentReader.swift), [PDFDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/PDFDocumentReader.swift), [OfficeAndTextReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/OfficeAndTextReader.swift), [EPUBDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/EPUBDocumentReader.swift)
+  - Readers: [RawTextDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/RawTextDocumentReader.swift), [PDFDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/PDFDocumentReader.swift), [OfficeAndTextReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/OfficeAndTextReader.swift), [EPUBDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/EPUBDocumentReader.swift), [AudioDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/AudioDocumentReader.swift), [VideoDocumentReader.swift](../Packages/BYOKFiles/Sources/BYOKFiles/Readers/VideoDocumentReader.swift)
 - **Core Integration (`Packages/BYOKchatProviderCore`):**
   - [AttachmentPreparation.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/AttachmentPreparation.swift)
   - [ConversationTypes.swift](../Packages/BYOKchatProviderCore/Sources/BYOKchatProviderCore/ConversationTypes.swift)

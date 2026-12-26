@@ -89,4 +89,43 @@ struct FileFormatSnifferTests {
     #expect(zipInfo.isTextLike == false)
     #expect(zipInfo.isImage == false)
   }
+
+  @Test func classifiesAudioAndVideoByExtensionAndMagicBytes() {
+    let extensionCases: [(String, BYOKFileFormat, String)] = [
+      ("memo.m4a", .audio, "audio/mp4"),
+      ("podcast.mp3", .audio, "audio/mpeg"),
+      ("clip.wav", .audio, "audio/wav"),
+      ("lossless.flac", .audio, "audio/flac"),
+      ("demo.mp4", .video, "video/mp4"),
+      ("screen.mov", .video, "video/quicktime"),
+      ("lecture.m4v", .video, "video/x-m4v"),
+    ]
+
+    for (filename, expectedFormat, expectedMIME) in extensionCases {
+      let info = FileFormatSniffer.detect(filename: filename, mimeType: "application/octet-stream")
+      #expect(info.format == expectedFormat, "Unexpected format for \(filename)")
+      #expect(info.mimeType == expectedMIME)
+      #expect(info.isTextLike == false)
+      #expect(info.isImage == false)
+    }
+
+    let wavMagic = Data("RIFF\u{24}\u{00}\u{00}\u{00}WAVEfmt ".utf8)
+    let wavInfo = FileFormatSniffer.detect(filename: "blob", mimeType: "application/octet-stream", data: wavMagic)
+    #expect(wavInfo.format == .audio)
+    #expect(wavInfo.mimeType == "audio/wav")
+
+    let flacMagic = Data("fLaC\u{00}\u{00}\u{00}\u{22}".utf8)
+    let flacInfo = FileFormatSniffer.detect(filename: "blob", mimeType: nil, data: flacMagic)
+    #expect(flacInfo.format == .audio)
+    #expect(flacInfo.mimeType == "audio/flac")
+
+    let mp4Magic = Data([0x00, 0x00, 0x00, 0x18]) + Data("ftypmp42".utf8)
+    let mp4Info = FileFormatSniffer.detect(filename: "blob", mimeType: "application/octet-stream", data: mp4Magic)
+    #expect(mp4Info.format == .video)
+    #expect(mp4Info.mimeType == "video/mp4")
+
+    // Unsupported container formats remain binaryUnknown in V1.
+    let oggInfo = FileFormatSniffer.detect(filename: "voice.ogg", mimeType: "audio/ogg")
+    #expect(oggInfo.format == .binaryUnknown)
+  }
 }

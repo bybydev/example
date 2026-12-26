@@ -131,11 +131,12 @@ public enum DocumentMetadataKey {
   public static let pageCount = "pageCount"
   public static let chapterCount = "chapterCount"
   public static let slideCount = "slideCount"
+  public static let duration = "duration"
   public static let modified = "modified"
 }
 
 public struct ExtractedDocument: Codable, Sendable, Equatable {
-  public static let currentExtractorVersion = 2
+  public static let currentExtractorVersion = 3
 
   public let extractorVersion: Int
   public let filename: String
@@ -202,6 +203,7 @@ public struct ExtractedDocument: Codable, Sendable, Equatable {
       (DocumentMetadataKey.pageCount, "Pages"),
       (DocumentMetadataKey.chapterCount, "Chapters"),
       (DocumentMetadataKey.slideCount, "Slides"),
+      (DocumentMetadataKey.duration, "Duration"),
     ]
 
     for field in orderedFields {

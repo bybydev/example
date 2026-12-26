@@ -17,6 +17,8 @@ public enum BYOKFileFormat: String, Codable, CaseIterable, Sendable, Equatable, 
   case srt
   case vtt
   case epub
+  case audio
+  case video
   case binaryUnknown
 
   public var displayName: String {
@@ -36,6 +38,8 @@ public enum BYOKFileFormat: String, Codable, CaseIterable, Sendable, Equatable, 
     case .srt: return "SubRip Subtitles"
     case .vtt: return "WebVTT Subtitles"
     case .epub: return "EPUB"
+    case .audio: return "Audio"
+    case .video: return "Video"
     case .binaryUnknown: return "Binary File"
     }
   }
@@ -110,6 +114,14 @@ public enum FileFormatSniffer {
         return DetectedFileInfo(
           format: .rtf,
           mimeType: "application/rtf",
+          isImage: false,
+          isTextLike: false
+        )
+      }
+      if let audioMIME = detectAudioMagicMIME(data) {
+        return DetectedFileInfo(
+          format: .audio,
+          mimeType: audioMIME,
           isImage: false,
           isTextLike: false
         )
@@ -190,6 +202,14 @@ public enum FileFormatSniffer {
 
     // 6. Content sniffing fallback for unknown extensions / application/octet-stream.
     if let data, !data.isEmpty {
+      if let ftypMedia = detectISOContainerMedia(data) {
+        return DetectedFileInfo(
+          format: ftypMedia.format,
+          mimeType: ftypMedia.mimeType,
+          isImage: false,
+          isTextLike: false
+        )
+      }
       if isZIPMagic(data) {
         return DetectedFileInfo(
           format: .binaryUnknown,
@@ -228,6 +248,14 @@ public enum FileFormatSniffer {
 
   private static let imageExtensions: Set<String> = [
     "png", "jpg", "jpeg", "gif", "webp", "heic", "heif", "tif", "tiff", "bmp", "avif",
+  ]
+
+  private static let audioExtensions: Set<String> = [
+    "m4a", "mp3", "wav", "aac", "aif", "aiff", "caf", "flac",
+  ]
+
+  private static let videoExtensions: Set<String> = [
+    "mp4", "mov", "m4v",
   ]
 
   private static let markdownExtensions: Set<String> = [
@@ -278,6 +306,8 @@ public enum FileFormatSniffer {
       }
 
       if imageExtensions.contains(ext) { return .image }
+      if audioExtensions.contains(ext) { return .audio }
+      if videoExtensions.contains(ext) { return .video }
       if markdownExtensions.contains(ext) { return .markdown }
       if structuredTextExtensions.contains(ext) { return .structuredText }
       if sourceCodeExtensions.contains(ext) { return .sourceCode }
@@ -303,6 +333,12 @@ public enum FileFormatSniffer {
     case "application/x-subrip", "text/srt": return .srt
     case "text/vtt": return .vtt
     case "application/epub+zip": return .epub
+    case "audio/mp4", "audio/x-m4a", "audio/m4a", "audio/mpeg", "audio/mp3",
+      "audio/wav", "audio/x-wav", "audio/wave", "audio/aac", "audio/aiff",
+      "audio/x-aiff", "audio/x-caf", "audio/flac", "audio/x-flac":
+      return .audio
+    case "video/mp4", "video/quicktime", "video/x-m4v":
+      return .video
     case "text/markdown", "text/x-markdown": return .markdown
     case "application/json", "application/xml", "text/xml", "application/yaml",
       "application/x-yaml", "text/yaml", "text/csv", "text/tab-separated-values":
@@ -333,6 +369,27 @@ public enum FileFormatSniffer {
     case .srt: return "application/x-subrip"
     case .vtt: return "text/vtt"
     case .epub: return "application/epub+zip"
+    case .audio:
+      switch ext {
+      case "m4a": return "audio/mp4"
+      case "mp3": return "audio/mpeg"
+      case "wav": return "audio/wav"
+      case "aac": return "audio/aac"
+      case "aif", "aiff": return "audio/aiff"
+      case "caf": return "audio/x-caf"
+      case "flac": return "audio/flac"
+      default:
+        if let providedMIME, providedMIME.hasPrefix("audio/") { return providedMIME }
+        return utType?.preferredMIMEType ?? "audio/mp4"
+      }
+    case .video:
+      switch ext {
+      case "mov": return "video/quicktime"
+      case "m4v": return "video/x-m4v"
+      default:
+        if let providedMIME, providedMIME.hasPrefix("video/") { return providedMIME }
+        return "video/mp4"
+      }
     case .markdown: return "text/markdown"
     case .image:
       if let providedMIME, providedMIME.hasPrefix("image/") { return providedMIME }
@@ -437,5 +494,50 @@ public enum FileFormatSniffer {
 
   private static func isZIPMagic(_ data: Data) -> Bool {
     data.count >= 4 && data.prefix(4) == Data([0x50, 0x4B, 0x03, 0x04])
+  }
+
+  private static func detectAudioMagicMIME(_ data: Data) -> String? {
+    if data.count >= 12,
+      data.prefix(4) == Data("RIFF".utf8),
+      data.dropFirst(8).prefix(4) == Data("WAVE".utf8)
+    {
+      return "audio/wav"
+    }
+    if data.count >= 4, data.prefix(4) == Data("fLaC".utf8) {
+      return "audio/flac"
+    }
+    if data.count >= 3, data.prefix(3) == Data("ID3".utf8) {
+      return "audio/mpeg"
+    }
+    if data.count >= 12, data.prefix(4) == Data("FORM".utf8) {
+      let formType = data.dropFirst(8).prefix(4)
+      if formType == Data("AIFF".utf8) || formType == Data("AIFC".utf8) {
+        return "audio/aiff"
+      }
+    }
+    if data.count >= 4, data.prefix(4) == Data("caff".utf8) {
+      return "audio/x-caf"
+    }
+    return nil
+  }
+
+  private static func detectISOContainerMedia(_ data: Data) -> (format: BYOKFileFormat, mimeType: String)? {
+    guard data.count >= 12, data.dropFirst(4).prefix(4) == Data("ftyp".utf8) else {
+      return nil
+    }
+    let brand = String(data: data.dropFirst(8).prefix(4), encoding: .ascii)?.lowercased() ?? ""
+    if brand == "m4a " {
+      return (.audio, "audio/mp4")
+    }
+    if brand == "qt  " {
+      return (.video, "video/quicktime")
+    }
+    if brand == "m4v " {
+      return (.video, "video/x-m4v")
+    }
+    if ["isom", "iso2", "mp41", "mp42", "avc1"].contains(brand) {
+      return (.video, "video/mp4")
+    }
+    return nil
   }
 }

@@ -31,11 +31,11 @@ BYOKchat/
 │   │   │   ├── BYOKChatRendererUIKit/         # iOS UICollectionView host
 │   │   │   └── BYOKChatRendererAppKit/        # macOS NSTableView host
 │   │   └── Tests/BYOKChatRendererCoreTests/
-│   └── BYOKFiles/                             # Stateless file import, image normalization & document extraction
+│   └── BYOKFiles/                             # Stateless file import, image normalization & document/media extraction
 │       ├── Package.swift                      # swift-tools-version: 6.2 (Swift 6)
 │       ├── Sources/
 │       │   ├── BYOKFileImport/                # Zero-dep format sniffing, text decoding & ImageIO normalization
-│       │   └── BYOKFiles/                     # DocumentExtractor wrapping PDFKitAudio, TextExtractor & EpubKit
+│       │   └── BYOKFiles/                     # DocumentExtractor (PDFKitAudio, TextExtractor, EpubKit, AVFoundation + Speech)
 │       └── Tests/
 │           ├── BYOKFileImportTests/
 │           └── BYOKFilesTests/

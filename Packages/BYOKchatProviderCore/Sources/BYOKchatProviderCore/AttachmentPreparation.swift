@@ -102,6 +102,24 @@ public enum AttachmentPreparation {
     }
   }
 
+  /// Returns whether `kind` + `capabilities` should send audio natively instead
+  /// of transcribing locally via Apple Speech.
+  public static func prefersNativeAudio(
+    kind: ProviderKind,
+    capabilities: ResolvedModelCapabilities
+  ) -> Bool {
+    kind == .gemini && capabilities[.audioInput] != .unsupported
+  }
+
+  /// Returns whether `kind` + `capabilities` should send video natively instead
+  /// of extracting and transcribing its audio track locally.
+  public static func prefersNativeVideo(
+    kind: ProviderKind,
+    capabilities: ResolvedModelCapabilities
+  ) -> Bool {
+    kind == .gemini && capabilities[.fileInput] != .unsupported
+  }
+
   /// Pre-send validation for raw user attachments before `prepare(...)` runs.
   ///
   /// Enforces count/byte caps, image/text modality requirements, and unsupported
@@ -136,6 +154,26 @@ public enum AttachmentPreparation {
 
     if detected.format == .pdf {
       if prefersNativePDF(kind: kind, capabilities: capabilities) {
+        return nil
+      }
+      if capabilities[.textInput] == .unsupported {
+        return "\(attachment.filename) is not supported by the selected model. Choose another model or remove the attachment."
+      }
+      return nil
+    }
+
+    if detected.format == .audio {
+      if prefersNativeAudio(kind: kind, capabilities: capabilities) {
+        return nil
+      }
+      if capabilities[.textInput] == .unsupported {
+        return "\(attachment.filename) is not supported by the selected model. Choose another model or remove the attachment."
+      }
+      return nil
+    }
+
+    if detected.format == .video {
+      if prefersNativeVideo(kind: kind, capabilities: capabilities) {
         return nil
       }
       if capabilities[.textInput] == .unsupported {
@@ -315,7 +353,39 @@ public enum AttachmentPreparation {
       )
     }
 
-    // 3. Extractable containers (DOCX, ODT, PPTX, DOC, RTF, HTML, SRT, VTT, EPUB).
+    // 3. Audio: keep native on Gemini, else transcribe locally via Apple Speech.
+    if detected.format == .audio {
+      if prefersNativeAudio(kind: kind, capabilities: capabilities) {
+        var audio = attachment
+        audio.mimeType = detected.mimeType
+        return audio
+      }
+      return try await extractDocumentAttachment(
+        attachment,
+        format: .audio,
+        diskURL: diskURL,
+        isLatestUser: isLatestUser,
+        backend: backend
+      )
+    }
+
+    // 4. Video: keep native on Gemini, else extract audio track and transcribe locally.
+    if detected.format == .video {
+      if prefersNativeVideo(kind: kind, capabilities: capabilities) {
+        var video = attachment
+        video.mimeType = detected.mimeType
+        return video
+      }
+      return try await extractDocumentAttachment(
+        attachment,
+        format: .video,
+        diskURL: diskURL,
+        isLatestUser: isLatestUser,
+        backend: backend
+      )
+    }
+
+    // 5. Extractable containers (DOCX, ODT, PPTX, DOC, RTF, HTML, SRT, VTT, EPUB).
     if detected.format.isExtractableDocument {
       return try await extractDocumentAttachment(
         attachment,
@@ -460,6 +530,9 @@ public enum AttachmentPreparation {
     case .pptx:
       let notesFlag = options.includePPTXSpeakerNotes ? "notes" : "nonotes"
       return "v\(ExtractedDocument.currentExtractorVersion)-pptx-\(notesFlag)"
+    case .audio, .video:
+      let localeTag = options.speechLocaleIdentifier ?? "auto"
+      return "v\(ExtractedDocument.currentExtractorVersion)-\(format.rawValue)-\(localeTag)"
     default:
       return "v\(ExtractedDocument.currentExtractorVersion)-\(format.rawValue)"
     }

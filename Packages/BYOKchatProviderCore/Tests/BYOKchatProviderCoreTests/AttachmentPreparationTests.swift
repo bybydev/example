@@ -549,4 +549,114 @@ struct AttachmentPreparationTests {
       try AttachmentPreparation.validateBeforeSend([zip], kind: .anthropic, capabilities: anthropicCaps)
     }
   }
+
+  @Test("Gemini keeps native audio and video while non-Gemini providers allow pre-send validation and use cached transcripts")
+  func audioAndVideoNativeOnGeminiAndCachedFallbackElsewhere() async throws {
+    let audioBytes = Data("RIFF\u{24}\u{00}\u{00}\u{00}WAVEfmt ".utf8)
+    let videoBytes = Data([0x00, 0x00, 0x00, 0x18]) + Data("ftypmp42".utf8)
+
+    let audioAttachment = ChatAttachment(
+      id: "audio-1",
+      kind: .file,
+      filename: "voice-memo.wav",
+      mimeType: "audio/wav",
+      data: audioBytes
+    )
+    let videoAttachment = ChatAttachment(
+      id: "video-1",
+      kind: .file,
+      filename: "clip.mp4",
+      mimeType: "video/mp4",
+      data: videoBytes
+    )
+
+    // 1. Gemini keeps native audio and video payloads untouched.
+    let geminiCaps = ModelCapabilityResolver.resolve(kind: .gemini, modelID: "gemini-2.5-pro")
+    try AttachmentPreparation.validateBeforeSend([audioAttachment, videoAttachment], kind: .gemini, capabilities: geminiCaps)
+
+    let geminiConvo = ChatConversation(
+      providerID: BuiltInProviders.geminiID,
+      accountID: "acc",
+      modelID: "gemini-2.5-pro",
+      messages: [
+        ChatMessage(
+          role: .user,
+          content: "Summarize these clips",
+          attachments: [audioAttachment, videoAttachment],
+          status: .complete
+        ),
+      ]
+    )
+    let geminiPrepared = try await AttachmentPreparation.prepare(
+      conversation: geminiConvo,
+      kind: .gemini,
+      capabilities: geminiCaps,
+      backend: .blobs(InMemoryAttachmentBlobStore())
+    )
+    let geminiWire = try #require(geminiPrepared.messages.first?.attachments)
+    #expect(geminiWire[0].mimeType == "audio/wav")
+    #expect(geminiWire[0].data == audioBytes)
+    #expect(geminiWire[1].mimeType == "video/mp4")
+    #expect(geminiWire[1].data == videoBytes)
+
+    // 2. Anthropic & Ollama allow audio/video pre-send validation and consume cached transcripts cleanly.
+    let anthropicCaps = ModelCapabilityResolver.resolve(kind: .anthropic, modelID: "claude-sonnet-4-5")
+    try AttachmentPreparation.validateBeforeSend([audioAttachment, videoAttachment], kind: .anthropic, capabilities: anthropicCaps)
+
+    let blobs = InMemoryAttachmentBlobStore()
+    try await blobs.writeIfAbsent("audio-1", data: audioBytes)
+    let cachedAudioJSON = Data("""
+      {
+        "extractorVersion": 3,
+        "filename": "voice-memo.wav",
+        "format": "audio",
+        "metadata": { "duration": "00:12" },
+        "units": [
+          {
+            "location": { "timestamp": { "_0": "00:00–00:12" } },
+            "text": "[00:00] Ship audio and video support.",
+            "provenance": "native",
+            "estimatedTokens": 10
+          }
+        ],
+        "warnings": [],
+        "estimatedTokenCount": 10
+      }
+      """.utf8)
+    await blobs.saveDerivedExtractedData(cachedAudioJSON, for: "audio-1", cacheKey: "v3-audio-auto")
+
+    let anthropicConvo = ChatConversation(
+      providerID: BuiltInProviders.anthropicID,
+      accountID: "acc",
+      modelID: "claude-sonnet-4-5",
+      messages: [
+        ChatMessage(
+          role: .user,
+          content: "Summarize memo",
+          attachments: [
+            ChatAttachment(
+              id: "audio-1",
+              kind: .file,
+              filename: "voice-memo.wav",
+              mimeType: "audio/wav",
+              data: Data(),
+              declaredByteCount: audioBytes.count
+            ),
+          ],
+          status: .complete
+        ),
+      ]
+    )
+    let anthropicPrepared = try await AttachmentPreparation.prepare(
+      conversation: anthropicConvo,
+      kind: .anthropic,
+      capabilities: anthropicCaps,
+      backend: .blobs(blobs)
+    )
+    let anthropicWire = try #require(anthropicPrepared.messages.first?.attachments?.first)
+    #expect(anthropicWire.mimeType == "text/plain")
+    #expect(anthropicWire.utf8Text?.contains("Duration: 00:12") == true)
+    #expect(anthropicWire.utf8Text?.contains("Ship audio and video support.") == true)
+    try ModelRequestPolicy.validateAttachments([anthropicWire], kind: .anthropic, capabilities: anthropicCaps)
+  }
 }

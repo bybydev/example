@@ -20,6 +20,8 @@ public struct DocumentExtractor: Sendable {
       PDFDocumentReader(),
       OfficeAndTextReader(),
       EPUBDocumentReader(),
+      AudioDocumentReader(),
+      VideoDocumentReader(),
     ]
   }
 
