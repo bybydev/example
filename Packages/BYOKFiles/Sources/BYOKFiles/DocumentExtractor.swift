@@ -29,6 +29,8 @@ public struct DocumentExtractor: Sendable {
 
   public func extract(
     at url: URL,
+    filename: String? = nil,
+    mimeType: String? = nil,
     options: DocumentExtractionOptions = .default
   ) async throws -> ExtractedDocument {
     try Task.checkCancellation()
@@ -42,25 +44,25 @@ public struct DocumentExtractor: Sendable {
       }
     }
 
-    let filename = try FileImportPolicy.validateFilename(url.lastPathComponent)
+    let resolvedFilename = try FileImportPolicy.validateFilename(filename ?? url.lastPathComponent)
 
     let values: URLResourceValues
     do {
       values = try url.resourceValues(forKeys: [.contentTypeKey, .fileSizeKey, .isDirectoryKey])
     } catch {
-      throw BYOKFileError.unreadableFile(filename: filename, reason: error.localizedDescription)
+      throw BYOKFileError.unreadableFile(filename: resolvedFilename, reason: error.localizedDescription)
     }
 
     if values.isDirectory == true {
-      throw BYOKFileError.folderNotSupported(filename: filename)
+      throw BYOKFileError.folderNotSupported(filename: resolvedFilename)
     }
     if let fileSize = values.fileSize {
       if fileSize == 0 {
-        throw BYOKFileError.emptyFile(filename: filename)
+        throw BYOKFileError.emptyFile(filename: resolvedFilename)
       }
       if fileSize > options.maxInputBytes {
         throw BYOKFileError.fileTooLarge(
-          filename: filename,
+          filename: resolvedFilename,
           actualBytes: fileSize,
           maxBytes: options.maxInputBytes
         )
@@ -70,15 +72,15 @@ public struct DocumentExtractor: Sendable {
     // Read a small prefix for magic-byte / encoding sniffing without loading huge archives twice.
     let prefixData = readPrefix(from: url, maxBytes: 8_192)
     let info = FileFormatSniffer.detect(
-      filename: filename,
-      mimeType: values.contentType?.preferredMIMEType,
+      filename: resolvedFilename,
+      mimeType: mimeType ?? values.contentType?.preferredMIMEType,
       data: prefixData,
-      contentType: values.contentType
+      contentType: filename == nil ? values.contentType : nil
     )
 
     return try await dispatch(
       source: .fileURL(url),
-      filename: filename,
+      filename: resolvedFilename,
       info: info,
       options: options
     )

@@ -1,3 +1,4 @@
+import BYOKFiles
 import Foundation
 
 public struct ConversationID: RawRepresentable, Hashable, Codable, Sendable,
@@ -85,19 +86,22 @@ public struct ChatAttachment: Codable, Sendable, Equatable, Identifiable {
   }
 
   public var isTextLike: Bool {
-    let value = mimeType.lowercased()
-    return value.hasPrefix("text/")
-      || value == "application/json"
-      || value == "application/xml"
-      || value == "application/javascript"
-      || value == "application/x-javascript"
-      || value == "application/yaml"
-      || value == "application/x-yaml"
+    guard !isImage else { return false }
+    if mimeType.lowercased() == "text/plain" {
+      return true
+    }
+    let detected = FileFormatSniffer.detect(
+      filename: filename,
+      mimeType: mimeType,
+      data: data.isEmpty ? nil : data
+    )
+    return detected.isTextLike
   }
 
   public var utf8Text: String? {
     guard isTextLike else { return nil }
-    return String(data: data, encoding: .utf8)
+    if data.isEmpty { return "" }
+    return TextEncodingDetector.decode(data)?.text
   }
 
   public var dataURL: String {

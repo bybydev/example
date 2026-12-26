@@ -72,7 +72,8 @@ jobs:
           path: |
             Packages/BYOKchatProviderCore/.build
             Packages/BYOKChatRenderer/.build
-          key: byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKchatProviderCore/Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved') }}
+            Packages/BYOKFiles/.build
+          key: byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKchatProviderCore/Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved', 'Packages/BYOKFiles/Package.swift', 'Packages/BYOKFiles/Package.resolved') }}
           restore-keys: |
             byokchat-spm-build-${{ runner.os }}-${{ runner.arch }}-
 
@@ -87,6 +88,12 @@ jobs:
         run: |
           set -euo pipefail
           swift test --package-path Packages/BYOKChatRenderer
+
+      - name: Run BYOKFiles package tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          swift test --package-path Packages/BYOKFiles
 
       - name: Ensure XcodeGen is installed
         shell: bash
@@ -107,7 +114,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/BYOKchat-SourcePackages
-          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKchatProviderCore/Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved') }}
+          key: byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Packages/BYOKchatProviderCore/Package.swift', 'Packages/BYOKchatProviderCore/Package.resolved', 'Packages/BYOKChatRenderer/Package.swift', 'Packages/BYOKChatRenderer/Package.resolved', 'Packages/BYOKFiles/Package.swift', 'Packages/BYOKFiles/Package.resolved') }}
           restore-keys: |
             byokchat-source-packages-${{ runner.os }}-${{ runner.arch }}-
 

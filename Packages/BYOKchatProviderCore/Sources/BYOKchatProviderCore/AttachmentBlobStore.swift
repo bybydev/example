@@ -64,9 +64,18 @@ public protocol AttachmentBlobStoring: Sendable {
   func thumbnailData(_ id: String, maxPixelSize: CGFloat) async throws -> Data?
   func deleteIDs(_ ids: Set<String>) async throws
   func storedIDs() async throws -> Set<String>
+  /// Local disk URL for the stored blob when backed by files on disk.
+  func blobFileURL(_ id: String) async -> URL?
+  /// Loads raw cached extraction bytes derived from the blob, or nil on miss.
+  func loadDerivedExtractedData(for blobID: String, cacheKey: String) async -> Data?
+  /// Persists rebuildable extraction bytes under the derived cache.
+  func saveDerivedExtractedData(_ data: Data, for blobID: String, cacheKey: String) async
 }
 
 public extension AttachmentBlobStoring {
+  func blobFileURL(_ id: String) async -> URL? { nil }
+  func loadDerivedExtractedData(for blobID: String, cacheKey: String) async -> Data? { nil }
+  func saveDerivedExtractedData(_ data: Data, for blobID: String, cacheKey: String) async {}
   /// Back-compat overload for callers that have no metadata (tests, imports
   /// of byte-only payloads).
   func writeIfAbsent(_ id: String, data: Data) async throws {
@@ -107,6 +116,7 @@ private enum AttachmentBlobIndexSupport {
 
 public actor FileAttachmentBlobStore: AttachmentBlobStoring {
   static let derivedDirectoryName = "derived"
+  static let extractedSubdirectoryName = "extracted"
   static let indexFileName = "index.json"
 
   private let directory: URL
@@ -178,6 +188,37 @@ public actor FileAttachmentBlobStore: AttachmentBlobStoring {
     guard Self.isValidID(id) else { return nil }
     guard fileManager.fileExists(atPath: url(for: id).path) else { return nil }
     return try Data(contentsOf: url(for: id), options: .mappedIfSafe)
+  }
+
+  public func blobFileURL(_ id: String) async -> URL? {
+    guard Self.isValidID(id) else { return nil }
+    let target = url(for: id)
+    guard fileManager.fileExists(atPath: target.path) else { return nil }
+    return target
+  }
+
+  public func loadDerivedExtractedData(for blobID: String, cacheKey: String) async -> Data? {
+    guard Self.isValidID(blobID) else { return nil }
+    let fileURL = extractedURL(for: blobID, cacheKey: cacheKey)
+    guard let data = try? Data(contentsOf: fileURL, options: .mappedIfSafe), !data.isEmpty else {
+      return nil
+    }
+    return data
+  }
+
+  public func saveDerivedExtractedData(
+    _ data: Data,
+    for blobID: String,
+    cacheKey: String
+  ) async {
+    guard Self.isValidID(blobID), !data.isEmpty else { return }
+    do {
+      try ensureDerivedDirectory()
+      try fileManager.createDirectory(at: extractedDirectory, withIntermediateDirectories: true)
+      try data.write(to: extractedURL(for: blobID, cacheKey: cacheKey), options: .atomic)
+    } catch {
+      // Derived cache writes are best-effort and always rebuildable.
+    }
   }
 
   public func metadata(for id: String) async throws -> AttachmentBlobMetadata? {
@@ -252,12 +293,22 @@ public actor FileAttachmentBlobStore: AttachmentBlobStoring {
     // size suffix instead of using a raw prefix match (which could collide
     // with another imported ID that happens to start with the same text).
     let derivedNames = (try? fileManager.contentsOfDirectory(atPath: derivedDirectory.path)) ?? []
-    for name in derivedNames {
+    for name in derivedNames where name != Self.extractedSubdirectoryName {
       let ownerID = Self.derivedBlobID(from: name)
       let isLegacyExactName = removedIDs.contains(name)
       guard isLegacyExactName || ownerID.map(removedIDs.contains) == true else { continue }
       try? fileManager.removeItem(
         at: derivedDirectory.appendingPathComponent(name, isDirectory: false)
+      )
+    }
+
+    let extractedNames = (try? fileManager.contentsOfDirectory(atPath: extractedDirectory.path)) ?? []
+    for name in extractedNames {
+      guard let ownerID = Self.extractedBlobID(from: name), removedIDs.contains(ownerID) else {
+        continue
+      }
+      try? fileManager.removeItem(
+        at: extractedDirectory.appendingPathComponent(name, isDirectory: false)
       )
     }
 
@@ -286,7 +337,7 @@ public actor FileAttachmentBlobStore: AttachmentBlobStoring {
     }
 
     let derivedNames = (try? fileManager.contentsOfDirectory(atPath: derivedDirectory.path)) ?? []
-    for name in derivedNames {
+    for name in derivedNames where name != Self.extractedSubdirectoryName {
       let ownerID: String?
       if let parsed = Self.derivedBlobID(from: name) {
         ownerID = parsed
@@ -300,16 +351,37 @@ public actor FileAttachmentBlobStore: AttachmentBlobStoring {
         at: derivedDirectory.appendingPathComponent(name, isDirectory: false)
       )
     }
+
+    let extractedNames = (try? fileManager.contentsOfDirectory(atPath: extractedDirectory.path)) ?? []
+    for name in extractedNames {
+      guard let ownerID = Self.extractedBlobID(from: name), !liveIDs.contains(ownerID) else {
+        continue
+      }
+      try? fileManager.removeItem(
+        at: extractedDirectory.appendingPathComponent(name, isDirectory: false)
+      )
+    }
   }
 
-  /// Removes every regenerable thumbnail under `derived/` to reclaim local disk
-  /// space without affecting original attachments or library files.
+  /// Removes every regenerable thumbnail and extracted-text cache file under
+  /// `derived/` to reclaim local disk space without affecting original
+  /// attachments or library files.
   @discardableResult
   public func clearDerivedCache() async -> Int {
     guard fileManager.fileExists(atPath: derivedDirectory.path) else { return 0 }
     let derivedNames = (try? fileManager.contentsOfDirectory(atPath: derivedDirectory.path)) ?? []
     var removed = 0
     for name in derivedNames {
+      if name == Self.extractedSubdirectoryName {
+        let extractedNames = (try? fileManager.contentsOfDirectory(atPath: extractedDirectory.path)) ?? []
+        for extractedName in extractedNames {
+          let target = extractedDirectory.appendingPathComponent(extractedName, isDirectory: false)
+          if (try? fileManager.removeItem(at: target)) != nil {
+            removed += 1
+          }
+        }
+        continue
+      }
       let target = derivedDirectory.appendingPathComponent(name, isDirectory: false)
       if (try? fileManager.removeItem(at: target)) != nil {
         removed += 1
@@ -449,6 +521,20 @@ public actor FileAttachmentBlobStore: AttachmentBlobStoring {
     return id
   }
 
+  private static func extractedBlobID(from fileName: String) -> String? {
+    guard let range = fileName.range(of: "--") else { return nil }
+    let id = String(fileName[..<range.lowerBound])
+    return isValidID(id) ? id : nil
+  }
+
+  private func extractedURL(for id: String, cacheKey: String) -> URL {
+    let safeKey = String(cacheKey.map { ch in
+      ch.isASCII && (ch.isLetter || ch.isNumber || ch == "." || ch == "_" || ch == "-") ? ch : "_"
+    })
+    let suffix = safeKey.isEmpty ? "default" : safeKey
+    return extractedDirectory.appendingPathComponent("\(id)--\(suffix).json", isDirectory: false)
+  }
+
   private func derivedURL(for id: String, maxPixelSize: Int) -> URL {
     derivedDirectory
       .appendingPathComponent("\(id)-\(maxPixelSize)", isDirectory: false)
@@ -468,6 +554,10 @@ public actor FileAttachmentBlobStore: AttachmentBlobStoring {
 
   private var derivedDirectory: URL {
     directory.appendingPathComponent(Self.derivedDirectoryName, isDirectory: true)
+  }
+
+  private var extractedDirectory: URL {
+    derivedDirectory.appendingPathComponent(Self.extractedSubdirectoryName, isDirectory: true)
   }
 
   private var indexURL: URL {
@@ -491,6 +581,7 @@ public actor FileAttachmentBlobStore: AttachmentBlobStoring {
 public actor InMemoryAttachmentBlobStore: AttachmentBlobStoring {
   private var blobs: [String: Data]
   private var metadataByID: [String: AttachmentBlobMetadata]
+  private var extractedByBlobID: [String: [String: Data]] = [:]
 
   public init(
     initial: [String: Data] = [:],
@@ -526,10 +617,26 @@ public actor InMemoryAttachmentBlobStore: AttachmentBlobStoring {
     return FileAttachmentBlobStore.downsampledThumbnail(from: original, maxPixelSize: maxPixelSize)
   }
 
+  public func loadDerivedExtractedData(for blobID: String, cacheKey: String) async -> Data? {
+    extractedByBlobID[blobID]?[cacheKey]
+  }
+
+  public func saveDerivedExtractedData(
+    _ data: Data,
+    for blobID: String,
+    cacheKey: String
+  ) async {
+    guard !data.isEmpty else { return }
+    var entries = extractedByBlobID[blobID] ?? [:]
+    entries[cacheKey] = data
+    extractedByBlobID[blobID] = entries
+  }
+
   public func deleteIDs(_ ids: Set<String>) async throws {
     for id in ids {
       blobs.removeValue(forKey: id)
       metadataByID.removeValue(forKey: id)
+      extractedByBlobID.removeValue(forKey: id)
     }
   }
 

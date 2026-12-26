@@ -39,7 +39,13 @@ struct OfficeAndTextReader: DocumentReading {
         let extractor = TextExtractor()
         switch source {
         case .fileURL(let url):
-          return try extractor.extract(from: url, options: extractorOptions)
+          if url.lastPathComponent.caseInsensitiveCompare(filename) == .orderedSame {
+            return try extractor.extract(from: url, options: extractorOptions)
+          }
+          // Extensionless blob URLs (e.g. files-v1/<uuid>) need the logical filename
+          // for deterministic format dispatch in TextExtractor.
+          let data = try Data(contentsOf: url, options: [.mappedIfSafe])
+          return try extractor.extract(data: data, fileName: filename, options: extractorOptions)
         case .data(let data):
           return try extractor.extract(data: data, fileName: filename, options: extractorOptions)
         }

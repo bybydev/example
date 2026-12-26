@@ -1189,6 +1189,25 @@ public actor ConversationStore {
     return (try? await blobs.loadData(id)) ?? nil
   }
 
+  public func attachmentFileURL(_ id: String) async -> URL? {
+    guard !id.isEmpty else { return nil }
+    return await blobs.blobFileURL(id)
+  }
+
+  public func loadDerivedExtractedAttachmentData(_ id: String, cacheKey: String) async -> Data? {
+    guard !id.isEmpty else { return nil }
+    return await blobs.loadDerivedExtractedData(for: id, cacheKey: cacheKey)
+  }
+
+  public func saveDerivedExtractedAttachmentData(
+    _ data: Data,
+    for id: String,
+    cacheKey: String
+  ) async {
+    guard !id.isEmpty else { return }
+    await blobs.saveDerivedExtractedData(data, for: id, cacheKey: cacheKey)
+  }
+
   public func attachmentThumbnail(_ id: String, maxPixelSize: CGFloat) async -> Data? {
     guard !id.isEmpty else { return nil }
     return (try? await blobs.thumbnailData(id, maxPixelSize: maxPixelSize)) ?? nil

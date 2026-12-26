@@ -74,9 +74,9 @@ public actor ChatRuntime {
   private let maxToolRounds: Int
   private let telemetry: ChatRuntimeTelemetry
   /// Attachment rows are metadata-only; bytes are fetched into the built
-  /// request messages right before the provider call. nil (tests) skips the
-  /// fetch, matching legacy in-memory fixtures.
+  /// request messages right before the provider call.
   private let attachmentByteLoader: (@Sendable (String) async -> Data?)?
+  private let hasCustomAttachmentByteLoader: Bool
   private let injectCurrentDateContext: Bool
   private let currentDateProvider: @Sendable () -> Date
   private let currentTimeZoneProvider: @Sendable () -> TimeZone
@@ -118,6 +118,7 @@ public actor ChatRuntime {
     self.telemetry = ChatRuntimeTelemetry(recorder: telemetryRecorder)
     self.maxToolRounds = max(1, maxToolRounds)
     self.partialPersistenceInterval = partialPersistenceInterval
+    self.hasCustomAttachmentByteLoader = (attachmentByteLoader != nil)
     self.attachmentByteLoader = attachmentByteLoader
       ?? { [conversations] id in await conversations.attachmentData(id) }
     self.injectCurrentDateContext = injectCurrentDateContext
@@ -341,8 +342,19 @@ public actor ChatRuntime {
         turnMemoryContext = nil
       }
 
-      let context = try ChatContextBuilder.build(
+      let attachmentBackend = AttachmentPreparation.Backend.store(
+        conversations,
+        byteLoaderOverride: hasCustomAttachmentByteLoader ? attachmentByteLoader : nil
+      )
+      let preparedConversation = try await AttachmentPreparation.prepare(
         conversation: conversation,
+        kind: resolvedKind,
+        capabilities: capabilities,
+        backend: attachmentBackend
+      )
+
+      let context = try ChatContextBuilder.build(
+        conversation: preparedConversation,
         contextWindow: capabilities.contextWindow,
         contextWindowKind: contextWindowKind,
         reservedOutputTokens: effectiveOptions.maxOutputTokens,
@@ -766,7 +778,7 @@ public actor ChatRuntime {
           toolRoundCount += 1
 
           let continuedContext = try ChatContextBuilder.build(
-            conversation: conversation,
+            conversation: preparedConversation,
             contextWindow: capabilities.contextWindow,
             contextWindowKind: contextWindowKind,
             reservedOutputTokens: effectiveOptions.maxOutputTokens,
