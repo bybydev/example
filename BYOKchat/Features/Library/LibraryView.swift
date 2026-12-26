@@ -247,8 +247,8 @@ struct LibraryView: View {
             .accessibilityLabel("Importing files")
         } else {
           Menu {
-            Button("Photo", systemImage: "photo") { isPhotoPickerPresented = true }
-            Button("File", systemImage: "doc") { isFileImporterPresented = true }
+            Button("From Photos", systemImage: "photo") { isPhotoPickerPresented = true }
+            Button("From Files", systemImage: "doc") { isFileImporterPresented = true }
           } label: {
             Image(systemName: "plus")
               .font(.system(size: 17, weight: .semibold))

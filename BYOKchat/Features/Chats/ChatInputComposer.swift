@@ -680,9 +680,9 @@ struct ChatComposer: View {
         Button("Camera", systemImage: "camera", action: takePhoto)
           .disabled(!canAddMoreAttachments)
       }
-      Button("Photo", systemImage: "photo", action: pickPhoto)
+      Button("From Photos", systemImage: "photo", action: pickPhoto)
         .disabled(!canAddMoreAttachments)
-      Button("File", systemImage: "doc", action: pickFile)
+      Button("From Files", systemImage: "doc", action: pickFile)
         .disabled(!canAddMoreAttachments)
       if let pickFromLibrary {
         Button("From Library", systemImage: "books.vertical", action: pickFromLibrary)

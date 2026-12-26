@@ -418,8 +418,8 @@ struct ChatAttachmentStrip: View {
       if let takePhoto {
         Button("Camera", systemImage: "camera", action: takePhoto)
       }
-      Button("Photo", systemImage: "photo", action: pickPhoto)
-      Button("File", systemImage: "doc", action: pickFile)
+      Button("From Photos", systemImage: "photo", action: pickPhoto)
+      Button("From Files", systemImage: "doc", action: pickFile)
       if let pickFromLibrary {
         Button("From Library", systemImage: "books.vertical", action: pickFromLibrary)
       }
