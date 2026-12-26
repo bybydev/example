@@ -35,6 +35,9 @@ export const ByokIos18PromoVideo: React.FC = () => {
   useAppFonts(BYOKCHAT_FONTS);
   const { width, height } = useVideoConfig();
   const format = detectFormat(width, height);
+  // Match remotion-youtube-template grid cell sizing (64px on landscape/square, 56px on portrait)
+  // with higher opacity so crisp lines survive aubergine glows + H.264 video compression.
+  const gridDivisions = format === "portrait" ? 1080 / 56 : 1080 / 64;
 
   return (
     <AbsoluteFill style={{ background: AUBERGINE.bg, overflow: "hidden" }}>
@@ -46,8 +49,8 @@ export const ByokIos18PromoVideo: React.FC = () => {
         glowBOpacity={0.26}
         grid
         gridColor="255,255,255"
-        gridOpacity={0.036}
-        gridDivisions={20}
+        gridOpacity={0.075}
+        gridDivisions={gridDivisions}
         animate
       >
         {format === "landscape" ? (

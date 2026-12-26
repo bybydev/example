@@ -814,7 +814,13 @@ const SquareThemesPrivacy: React.FC = () => {
         <AbsoluteFill
           style={{
             opacity: 1 - swapP,
-            background: `radial-gradient(circle at 74% 52%, ${activeTheme.accent}38 0%, transparent 56%), linear-gradient(155deg, ${activeTheme.gradientStart} 0%, ${activeTheme.bg} 56%, ${activeTheme.gradientEnd} 100%)`,
+            backgroundImage: `
+              radial-gradient(circle at 74% 52%, ${activeTheme.accent}38 0%, transparent 56%),
+              linear-gradient(${isLight ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.075)"} 1.8px, transparent 1.8px),
+              linear-gradient(90deg, ${isLight ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.075)"} 1.8px, transparent 1.8px),
+              linear-gradient(155deg, ${activeTheme.gradientStart} 0%, ${activeTheme.bg} 56%, ${activeTheme.gradientEnd} 100%)
+            `,
+            backgroundSize: "100% 100%, 64px 64px, 64px 64px, 100% 100%",
             fontFamily: IOS18_FONT,
           }}
         >
