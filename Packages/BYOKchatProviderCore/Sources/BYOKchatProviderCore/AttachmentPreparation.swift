@@ -102,6 +102,76 @@ public enum AttachmentPreparation {
     }
   }
 
+  /// Pre-send validation for raw user attachments before `prepare(...)` runs.
+  ///
+  /// Enforces count/byte caps, image/text modality requirements, and unsupported
+  /// binary rejection while allowing attachments that `prepare(...)` will
+  /// extract (Office/EPUB/RTF/HTML/subtitles, fallback PDFs) or auto-downscale
+  /// (oversized raster images for stricter provider limits like Anthropic's 5 MB cap).
+  public static func preSendAttachmentError(
+    _ attachment: ChatAttachment,
+    kind: ProviderKind,
+    capabilities: ResolvedModelCapabilities
+  ) -> String? {
+    if attachment.byteCount > 20 * 1_024 * 1_024 {
+      return "\(attachment.filename) exceeds the 20 MB attachment limit."
+    }
+
+    if attachment.isImage {
+      if capabilities[.imageInput] == .unsupported {
+        return "\(attachment.filename) is not supported by the selected model. Choose another model or remove the attachment."
+      }
+      let mime = attachment.mimeType.lowercased()
+      if mime == "image/svg+xml", !ModelRequestPolicy.supportsImageMIME(mime, for: kind) {
+        return "Unsupported image type for \(attachment.filename). Convert it to PNG or JPEG."
+      }
+      return nil
+    }
+
+    let detected = FileFormatSniffer.detect(
+      filename: attachment.filename,
+      mimeType: attachment.mimeType,
+      data: attachment.data.isEmpty ? nil : attachment.data
+    )
+
+    if detected.format == .pdf {
+      if prefersNativePDF(kind: kind, capabilities: capabilities) {
+        return nil
+      }
+      if capabilities[.textInput] == .unsupported {
+        return "\(attachment.filename) is not supported by the selected model. Choose another model or remove the attachment."
+      }
+      return nil
+    }
+
+    if detected.format.isRawTextFamily || detected.format.isExtractableDocument {
+      if capabilities[.textInput] == .unsupported {
+        return "\(attachment.filename) is not supported by the selected model. Choose another model or remove the attachment."
+      }
+      return nil
+    }
+
+    return "\(attachment.filename) is not a supported file format."
+  }
+
+  public static func validateBeforeSend(
+    _ attachments: [ChatAttachment],
+    kind: ProviderKind,
+    capabilities: ResolvedModelCapabilities
+  ) throws {
+    guard attachments.count <= 8 else {
+      throw ProviderError.invalidRequest("A message can include at most 8 attachments.")
+    }
+    guard attachments.reduce(0, { $0 + $1.byteCount }) <= 40 * 1_024 * 1_024 else {
+      throw ProviderError.invalidRequest("Attachments in one message cannot exceed 40 MB total.")
+    }
+    for attachment in attachments {
+      if let error = preSendAttachmentError(attachment, kind: kind, capabilities: capabilities) {
+        throw ProviderError.invalidRequest(error)
+      }
+    }
+  }
+
   /// Prepares attachments across eligible messages of `conversation` for a
   /// single provider request (hydrating bytes, auto-fitting images to provider
   /// limits, normalizing text encodings, and extracting Office/EPUB/rich-text

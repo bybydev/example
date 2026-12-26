@@ -13,7 +13,7 @@ enum MacAttachmentCompatibility {
     }
     let model = ProviderModel(providerID: providerKind.defaultProviderID ?? "custom", id: "",
       displayName: "", inputModalities: inputModalities, capabilityEvidence: evidence)
-    try ModelRequestPolicy.validateAttachments(attachments, kind: providerKind,
+    try AttachmentPreparation.validateBeforeSend(attachments, kind: providerKind,
       capabilities: ModelCapabilityResolver.resolve(kind: providerKind, modelID: "", model: model))
   }
 }
@@ -25,7 +25,7 @@ extension MacProviderModel {
       throw ProviderError.accountNotFound(target.accountID)
     }
 
-    try ModelRequestPolicy.validateAttachments(attachments, kind: account.kind,
+    try AttachmentPreparation.validateBeforeSend(attachments, kind: account.kind,
       capabilities: capabilities(accountID: target.accountID, modelID: target.modelID))
   }
 
@@ -52,7 +52,7 @@ extension MacProviderModel {
       prepared = attachments
     }
 
-    try ModelRequestPolicy.validateAttachments(
+    try AttachmentPreparation.validateBeforeSend(
       prepared,
       kind: account.kind,
       capabilities: resolvedCapabilities

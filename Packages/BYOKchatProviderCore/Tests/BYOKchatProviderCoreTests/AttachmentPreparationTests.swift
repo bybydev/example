@@ -485,4 +485,55 @@ struct AttachmentPreparationTests {
       )
     }
   }
+
+  @Test("Pre-send validation allows preparable documents, fallback PDFs, and oversized raster images while rejecting binaries and SVG")
+  func preSendValidationMatchesPreparationCapabilities() throws {
+    let anthropicCaps = ModelCapabilityResolver.resolve(kind: .anthropic, modelID: "claude-sonnet-4-5")
+    let docx = ChatAttachment(
+      kind: .file,
+      filename: "spec.docx",
+      mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      data: Data([0x50, 0x4B, 0x03, 0x04])
+    )
+    let largePNG = ChatAttachment(
+      kind: .image,
+      filename: "large.png",
+      mimeType: "image/png",
+      data: Data(),
+      declaredByteCount: 8 * 1_024 * 1_024
+    )
+    try AttachmentPreparation.validateBeforeSend([docx, largePNG], kind: .anthropic, capabilities: anthropicCaps)
+
+    var textOnlyEvidence = ModelCapabilityEvidence()
+    textOnlyEvidence.set(.fileInput, supported: false, source: .discovery)
+    textOnlyEvidence.set(.imageInput, supported: false, source: .discovery)
+    let textOnlyModel = ProviderModel(
+      providerID: BuiltInProviders.ollamaID,
+      id: "llama3.2",
+      displayName: "Llama 3.2",
+      capabilityEvidence: textOnlyEvidence
+    )
+    let ollamaCaps = ModelCapabilityResolver.resolve(kind: .ollama, modelID: textOnlyModel.id, model: textOnlyModel)
+    let pdf = ChatAttachment(
+      kind: .file,
+      filename: "paper.pdf",
+      mimeType: "application/pdf",
+      data: Data("%PDF-1.7".utf8)
+    )
+    try AttachmentPreparation.validateBeforeSend([pdf], kind: .ollama, capabilities: ollamaCaps)
+
+    #expect(throws: ProviderError.self) {
+      try AttachmentPreparation.validateBeforeSend([largePNG], kind: .ollama, capabilities: ollamaCaps)
+    }
+
+    let svg = ChatAttachment(kind: .image, filename: "diagram.svg", mimeType: "image/svg+xml", data: Data([1]))
+    #expect(throws: ProviderError.self) {
+      try AttachmentPreparation.validateBeforeSend([svg], kind: .anthropic, capabilities: anthropicCaps)
+    }
+
+    let zip = ChatAttachment(kind: .file, filename: "archive.zip", mimeType: "application/zip", data: Data([1, 2, 3]))
+    #expect(throws: ProviderError.self) {
+      try AttachmentPreparation.validateBeforeSend([zip], kind: .anthropic, capabilities: anthropicCaps)
+    }
+  }
 }

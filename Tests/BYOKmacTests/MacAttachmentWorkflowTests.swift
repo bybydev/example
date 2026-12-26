@@ -177,6 +177,29 @@ struct MacAttachmentWorkflowTests {
     }
   }
 
+  @Test("Anthropic allows extractable Office/EPUB documents and >5 MB raster images through pre-send validation")
+  func anthropicAllowsPreparableDocumentsAndOversizedImages() throws {
+    let docx = ChatAttachment(
+      kind: .file,
+      filename: "proposal.docx",
+      mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      data: Data([0x50, 0x4B, 0x03, 0x04])
+    )
+    let largePNG = ChatAttachment(
+      kind: .image,
+      filename: "screenshot.png",
+      mimeType: "image/png",
+      data: Data(),
+      declaredByteCount: 7 * 1_024 * 1_024
+    )
+
+    try MacAttachmentCompatibility.validate(
+      [docx, largePNG],
+      providerKind: .anthropic,
+      inputModalities: ["text", "image", "file"]
+    )
+  }
+
   @Test("Pasteboard heuristic prefers attachments for files and pure images, but preserves rich text paste")
   func pasteboardAttachHeuristic() {
     #expect(
