@@ -2189,9 +2189,11 @@ nonisolated enum MacComposerSupport: Sendable {
   }
 
   /// Checks whether any pending composer attachment is incompatible with the
-  /// currently selected provider/model. Uses `isTextLike` for metadata-only
-  /// pending files (whose bytes live on disk) and allows unsupported image
-  /// MIME types that will be auto-transcoded to JPEG on send.
+  /// currently selected provider/model before send. Delegates directly to
+  /// `AttachmentPreparation.preSendAttachmentError` so macOS matches iOS and
+  /// allows extractable documents (DOCX/PPTX/ODT/EPUB/RTF/HTML/subtitles,
+  /// fallback PDFs, audio/video) and auto-fittable raster images through to
+  /// `ChatRuntime`.
   static func attachmentCompatibilityWarning(
     attachments: [ChatAttachment],
     providerKind: ProviderKind,
@@ -2200,32 +2202,12 @@ nonisolated enum MacComposerSupport: Sendable {
     guard !attachments.isEmpty else { return nil }
 
     for attachment in attachments {
-      if attachment.byteCount > MacAttachmentImporter.maximumFileBytes {
-        return "\(attachment.filename) exceeds the 20 MB attachment limit."
-      }
-
-      let mime = attachment.mimeType.lowercased()
-      let capability: ModelCapability = if attachment.isImage {
-        .imageInput
-      } else if mime.hasPrefix("audio/") {
-        .audioInput
-      } else if attachment.isTextLike {
-        .textInput
-      } else {
-        .fileInput
-      }
-
-      if capabilities[capability] == .unsupported {
-        return "\(attachment.filename) is not supported by the selected model. Choose another model or remove it."
-      }
-
-      if providerKind == .anthropic {
-        if attachment.isImage, attachment.byteCount > 5 * 1_024 * 1_024 {
-          return "\(attachment.filename) exceeds Anthropic's 5 MB image limit."
-        }
-        if !attachment.isImage, !attachment.isTextLike, mime != "application/pdf" {
-          return "Anthropic supports text files, images, and PDFs. Remove \(attachment.filename) or switch models."
-        }
+      if let error = AttachmentPreparation.preSendAttachmentError(
+        attachment,
+        kind: providerKind,
+        capabilities: capabilities
+      ) {
+        return error
       }
     }
 

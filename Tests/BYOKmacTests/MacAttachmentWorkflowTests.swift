@@ -364,7 +364,7 @@ struct MacAttachmentWorkflowTests {
       ) == nil
     )
 
-    // Image over 5 MB triggers Anthropic's 5 MB limit warning.
+    // Image over 5 MB is allowed because ChatRuntime auto-downscales raster images for Anthropic.
     let largeAnthropicImage = ChatAttachment(
       kind: .image,
       filename: "huge.jpg",
@@ -377,10 +377,56 @@ struct MacAttachmentWorkflowTests {
         attachments: [largeAnthropicImage],
         providerKind: .anthropic,
         capabilities: visionCapabilities
-      )?.contains("5 MB") == true
+      ) == nil
     )
 
-    // Non-PDF binary triggers Anthropic's format warning.
+    // Extractable documents and audio/video are allowed on Anthropic and text-only models.
+    let extractableAttachments: [ChatAttachment] = [
+      ChatAttachment(
+        kind: .file,
+        filename: "proposal.docx",
+        mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        data: Data(),
+        declaredByteCount: 4_096
+      ),
+      ChatAttachment(
+        kind: .file,
+        filename: "book.epub",
+        mimeType: "application/epub+zip",
+        data: Data(),
+        declaredByteCount: 8_192
+      ),
+      ChatAttachment(
+        kind: .file,
+        filename: "memo.m4a",
+        mimeType: "audio/mp4",
+        data: Data(),
+        declaredByteCount: 16_384
+      ),
+      ChatAttachment(
+        kind: .file,
+        filename: "clip.mp4",
+        mimeType: "video/mp4",
+        data: Data(),
+        declaredByteCount: 32_768
+      ),
+      ChatAttachment(
+        kind: .file,
+        filename: "report.pdf",
+        mimeType: "application/pdf",
+        data: Data(),
+        declaredByteCount: 12_288
+      ),
+    ]
+    #expect(
+      MacComposerSupport.attachmentCompatibilityWarning(
+        attachments: extractableAttachments,
+        providerKind: .anthropic,
+        capabilities: textOnlyCapabilities
+      ) == nil
+    )
+
+    // Unsupported binary archive still triggers a clear composer warning.
     let archiveFile = ChatAttachment(
       kind: .file,
       filename: "bundle.zip",
@@ -393,7 +439,7 @@ struct MacAttachmentWorkflowTests {
         attachments: [archiveFile],
         providerKind: .anthropic,
         capabilities: visionCapabilities
-      )?.contains("PDFs") == true
+      )?.contains("supported") == true
     )
   }
 

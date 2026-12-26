@@ -472,17 +472,12 @@ struct MacShellView: View {
     let key = attachmentKey(conversationID)
 
     do {
-      var prepared = additions
-      if let target = chats.target(for: conversationID) {
-        prepared = try await providers.prepareAttachments(additions, for: target)
-      }
-
       if let store = model.pendingAttachmentStore {
-        pendingAttachmentsByKey[key] = try await store.append(prepared, to: key)
+        pendingAttachmentsByKey[key] = try await store.append(additions, to: key)
       } else {
         pendingAttachmentsByKey[key] = try MacAttachmentImporter.validateCombined(
           existing: pendingAttachmentsByKey[key] ?? [],
-          additions: prepared
+          additions: additions
         )
       }
     } catch {
